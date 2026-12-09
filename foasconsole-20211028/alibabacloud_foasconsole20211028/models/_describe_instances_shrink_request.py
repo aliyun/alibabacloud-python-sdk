@@ -33,7 +33,7 @@ class DescribeInstancesShrinkRequest(DaraModel):
         self.namespace_name = namespace_name
         # The current page number.
         self.page_index = page_index
-        # The number of entries to return on each page in the paging Settings for a paged query. Maximum value: 100. Default value: 10.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
         # The region ID.
         # 

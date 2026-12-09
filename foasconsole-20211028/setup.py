@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_foasconsole20211028.
 
-Created on 30/11/2026
+Created on 09/12/2026
 
 @author: Alibaba Cloud SDK
 """

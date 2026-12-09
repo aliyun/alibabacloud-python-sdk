@@ -9,9 +9,20 @@ from ._fluss_resource_spec import FlussResourceSpec
 from ._fluss_vswitch import FlussVswitch
 from ._stage_with_weight import StageWithWeight
 from ._token_usage_detail_dto import TokenUsageDetailDTO
+from ._clone_namespaces_namespace_clone_context_renamed_meta_data_value import CloneNamespacesNamespaceCloneContextRenamedMetaDataValue
+from ._buy_lx_commodity_request import BuyLxCommodityRequest
+from ._buy_lx_commodity_response_body import BuyLxCommodityResponseBody
+from ._buy_lx_commodity_response import BuyLxCommodityResponse
+from ._cancel_clone_namespace_request import CancelCloneNamespaceRequest
+from ._cancel_clone_namespace_response_body import CancelCloneNamespaceResponseBody
+from ._cancel_clone_namespace_response import CancelCloneNamespaceResponse
 from ._change_resource_group_request import ChangeResourceGroupRequest
 from ._change_resource_group_response_body import ChangeResourceGroupResponseBody
 from ._change_resource_group_response import ChangeResourceGroupResponse
+from ._clone_namespace_request import CloneNamespaceRequest
+from ._clone_namespace_shrink_request import CloneNamespaceShrinkRequest
+from ._clone_namespace_response_body import CloneNamespaceResponseBody
+from ._clone_namespace_response import CloneNamespaceResponse
 from ._close_flink_ai_service_request import CloseFlinkAiServiceRequest
 from ._close_flink_ai_service_response_body import CloseFlinkAiServiceResponseBody
 from ._close_flink_ai_service_response import CloseFlinkAiServiceResponse
@@ -44,6 +55,9 @@ from ._delete_instance_response import DeleteInstanceResponse
 from ._delete_namespace_request import DeleteNamespaceRequest
 from ._delete_namespace_response_body import DeleteNamespaceResponseBody
 from ._delete_namespace_response import DeleteNamespaceResponse
+from ._describe_clone_namespace_request import DescribeCloneNamespaceRequest
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBody
+from ._describe_clone_namespace_response import DescribeCloneNamespaceResponse
 from ._describe_fluss_instances_request import DescribeFlussInstancesRequest
 from ._describe_fluss_instances_response_body import DescribeFlussInstancesResponseBody
 from ._describe_fluss_instances_response import DescribeFlussInstancesResponse
@@ -72,6 +86,10 @@ from ._list_tag_resources_response import ListTagResourcesResponse
 from ._modify_ai_service_protection_request import ModifyAiServiceProtectionRequest
 from ._modify_ai_service_protection_response_body import ModifyAiServiceProtectionResponseBody
 from ._modify_ai_service_protection_response import ModifyAiServiceProtectionResponse
+from ._modify_dns_request import ModifyDnsRequest
+from ._modify_dns_shrink_request import ModifyDnsShrinkRequest
+from ._modify_dns_response_body import ModifyDnsResponseBody
+from ._modify_dns_response import ModifyDnsResponse
 from ._modify_elastic_resource_spec_request import ModifyElasticResourceSpecRequest
 from ._modify_elastic_resource_spec_shrink_request import ModifyElasticResourceSpecShrinkRequest
 from ._modify_elastic_resource_spec_response_body import ModifyElasticResourceSpecResponseBody
@@ -80,6 +98,12 @@ from ._modify_fluss_instance_spec_request import ModifyFlussInstanceSpecRequest
 from ._modify_fluss_instance_spec_shrink_request import ModifyFlussInstanceSpecShrinkRequest
 from ._modify_fluss_instance_spec_response_body import ModifyFlussInstanceSpecResponseBody
 from ._modify_fluss_instance_spec_response import ModifyFlussInstanceSpecResponse
+from ._modify_instance_metadata_request import ModifyInstanceMetadataRequest
+from ._modify_instance_metadata_response_body import ModifyInstanceMetadataResponseBody
+from ._modify_instance_metadata_response import ModifyInstanceMetadataResponse
+from ._modify_instance_monitor_type_request import ModifyInstanceMonitorTypeRequest
+from ._modify_instance_monitor_type_response_body import ModifyInstanceMonitorTypeResponseBody
+from ._modify_instance_monitor_type_response import ModifyInstanceMonitorTypeResponse
 from ._modify_instance_spec_request import ModifyInstanceSpecRequest
 from ._modify_instance_spec_shrink_request import ModifyInstanceSpecShrinkRequest
 from ._modify_instance_spec_response_body import ModifyInstanceSpecResponseBody
@@ -135,6 +159,7 @@ from ._untag_resources_response_body import UntagResourcesResponseBody
 from ._untag_resources_response import UntagResourcesResponse
 from ._token_usage_detail_dto import TokenUsageDetailDTOBizObjects
 from ._token_usage_detail_dto import TokenUsageDetailDTOScopeConfig
+from ._buy_lx_commodity_request import BuyLxCommodityRequestBuyLxCommodityRequest
 from ._convert_hybrid_instance_request import ConvertHybridInstanceRequestResourceSpec
 from ._convert_hybrid_instance_response_body import ConvertHybridInstanceResponseBodyOrderInfo
 from ._convert_instance_request import ConvertInstanceRequestNamespaceResourceSpecsResourceSpec
@@ -149,6 +174,14 @@ from ._create_instance_request import CreateInstanceRequestStorage
 from ._create_instance_request import CreateInstanceRequestTag
 from ._create_instance_response_body import CreateInstanceResponseBodyOrderInfo
 from ._create_namespace_request import CreateNamespaceRequestResourceSpec
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithState
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithoutState
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContext
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgressCloneProgress
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgress
+from ._describe_clone_namespace_response_body import DescribeCloneNamespaceResponseBodyCloneNamespaces
 from ._describe_instances_request import DescribeInstancesRequestTags
 from ._describe_instances_response_body import DescribeInstancesResponseBodyInstancesClusterStateClusterStageTotalStageWithWeight
 from ._describe_instances_response_body import DescribeInstancesResponseBodyInstancesClusterStateClusterStage
@@ -182,6 +215,7 @@ from ._get_flink_ai_service_free_quota_response_body import GetFlinkAiServiceFre
 from ._get_flink_ai_service_free_quota_response_body import GetFlinkAiServiceFreeQuotaResponseBodyFlinkAiFreeQuotaDTO
 from ._list_tag_resources_request import ListTagResourcesRequestTag
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
+from ._modify_dns_request import ModifyDnsRequestHostAliases
 from ._modify_elastic_resource_spec_request import ModifyElasticResourceSpecRequestResourceSpec
 from ._modify_instance_spec_request import ModifyInstanceSpecRequestHaResourceSpec
 from ._modify_instance_spec_request import ModifyInstanceSpecRequestResourceSpec
@@ -230,9 +264,20 @@ __all__ = [
     FlussVswitch,
     StageWithWeight,
     TokenUsageDetailDTO,
+    CloneNamespacesNamespaceCloneContextRenamedMetaDataValue,
+    BuyLxCommodityRequest,
+    BuyLxCommodityResponseBody,
+    BuyLxCommodityResponse,
+    CancelCloneNamespaceRequest,
+    CancelCloneNamespaceResponseBody,
+    CancelCloneNamespaceResponse,
     ChangeResourceGroupRequest,
     ChangeResourceGroupResponseBody,
     ChangeResourceGroupResponse,
+    CloneNamespaceRequest,
+    CloneNamespaceShrinkRequest,
+    CloneNamespaceResponseBody,
+    CloneNamespaceResponse,
     CloseFlinkAiServiceRequest,
     CloseFlinkAiServiceResponseBody,
     CloseFlinkAiServiceResponse,
@@ -265,6 +310,9 @@ __all__ = [
     DeleteNamespaceRequest,
     DeleteNamespaceResponseBody,
     DeleteNamespaceResponse,
+    DescribeCloneNamespaceRequest,
+    DescribeCloneNamespaceResponseBody,
+    DescribeCloneNamespaceResponse,
     DescribeFlussInstancesRequest,
     DescribeFlussInstancesResponseBody,
     DescribeFlussInstancesResponse,
@@ -293,6 +341,10 @@ __all__ = [
     ModifyAiServiceProtectionRequest,
     ModifyAiServiceProtectionResponseBody,
     ModifyAiServiceProtectionResponse,
+    ModifyDnsRequest,
+    ModifyDnsShrinkRequest,
+    ModifyDnsResponseBody,
+    ModifyDnsResponse,
     ModifyElasticResourceSpecRequest,
     ModifyElasticResourceSpecShrinkRequest,
     ModifyElasticResourceSpecResponseBody,
@@ -301,6 +353,12 @@ __all__ = [
     ModifyFlussInstanceSpecShrinkRequest,
     ModifyFlussInstanceSpecResponseBody,
     ModifyFlussInstanceSpecResponse,
+    ModifyInstanceMetadataRequest,
+    ModifyInstanceMetadataResponseBody,
+    ModifyInstanceMetadataResponse,
+    ModifyInstanceMonitorTypeRequest,
+    ModifyInstanceMonitorTypeResponseBody,
+    ModifyInstanceMonitorTypeResponse,
     ModifyInstanceSpecRequest,
     ModifyInstanceSpecShrinkRequest,
     ModifyInstanceSpecResponseBody,
@@ -356,6 +414,7 @@ __all__ = [
     UntagResourcesResponse,
     TokenUsageDetailDTOBizObjects,
     TokenUsageDetailDTOScopeConfig,
+    BuyLxCommodityRequestBuyLxCommodityRequest,
     ConvertHybridInstanceRequestResourceSpec,
     ConvertHybridInstanceResponseBodyOrderInfo,
     ConvertInstanceRequestNamespaceResourceSpecsResourceSpec,
@@ -370,6 +429,14 @@ __all__ = [
     CreateInstanceRequestTag,
     CreateInstanceResponseBodyOrderInfo,
     CreateNamespaceRequestResourceSpec,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithState,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithoutState,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContext,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgressCloneProgress,
+    DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgress,
+    DescribeCloneNamespaceResponseBodyCloneNamespaces,
     DescribeInstancesRequestTags,
     DescribeInstancesResponseBodyInstancesClusterStateClusterStageTotalStageWithWeight,
     DescribeInstancesResponseBodyInstancesClusterStateClusterStage,
@@ -403,6 +470,7 @@ __all__ = [
     GetFlinkAiServiceFreeQuotaResponseBodyFlinkAiFreeQuotaDTO,
     ListTagResourcesRequestTag,
     ListTagResourcesResponseBodyTagResources,
+    ModifyDnsRequestHostAliases,
     ModifyElasticResourceSpecRequestResourceSpec,
     ModifyInstanceSpecRequestHaResourceSpec,
     ModifyInstanceSpecRequestResourceSpec,

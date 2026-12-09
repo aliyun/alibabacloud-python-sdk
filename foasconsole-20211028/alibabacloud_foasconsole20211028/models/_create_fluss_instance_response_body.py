@@ -12,7 +12,7 @@ class CreateFlussInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The order information returned after the instance is created, including the order ID and the instance ID.
+        # The order information returned after the instance is created, including the order ID and instance ID.
         self.order_info = order_info
         # The request ID.
         self.request_id = request_id

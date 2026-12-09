@@ -1,3 +1,13 @@
+2026-12-09 Version: 2.6.0
+- Support API BuyLxCommodity.
+- Support API CancelCloneNamespace.
+- Support API CloneNamespace.
+- Support API DescribeCloneNamespace.
+- Support API ModifyDns.
+- Support API ModifyInstanceMetadata.
+- Support API ModifyInstanceMonitorType.
+
+
 2026-12-01 Version: 2.5.0
 - Generated python 2021-10-28 for foasconsole.
 

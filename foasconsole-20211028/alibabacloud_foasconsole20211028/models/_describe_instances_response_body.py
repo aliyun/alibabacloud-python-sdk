@@ -183,7 +183,7 @@ class DescribeInstancesResponseBodyInstances(DaraModel):
         self.ha_vswitch_ids = ha_vswitch_ids
         # The information about the vSwitch group in the secondary zone for zone-disaster recovery.
         self.ha_vswitch_info = ha_vswitch_info
-        # The secondary zone ID for zone-disaster recovery.
+        # The ID of the secondary zone for zone-disaster recovery.
         self.ha_zone_id = ha_zone_id
         # The domain name information added by the user.
         # 
@@ -195,15 +195,15 @@ class DescribeInstancesResponseBodyInstances(DaraModel):
         self.instance_name = instance_name
         # The type of the monitoring and alerting service. Valid values: ARMS and CloudMonitor.
         self.monitor_type = monitor_type
-        # The order status of the Realtime Compute for Apache Flink service. Valid values:
+        # The order status of the Flink compute service. Valid values:
         # - NOT_INIT: The order is placed but components are not deployed.
         # - NORMAL: Normal.
         # - CEASE: Expired.
         # - RELEASE: Overdue.
         self.order_state = order_state
-        # The access configuration for OSS.
+        # The access configuration information for OSS storage.
         self.oss_info = oss_info
-        # The region to which the instance belongs.
+        # The region of the instance.
         self.region = region
         # The time when the instance was created. The value is a UNIX timestamp in milliseconds.
         self.resource_create_time = resource_create_time
@@ -223,7 +223,7 @@ class DescribeInstancesResponseBodyInstances(DaraModel):
         self.tags = tags
         # The ID of the user to which the instance belongs.
         self.uid = uid
-        # The list of vSwitch IDs.
+        # The vSwitch IDs.
         self.v_switch_ids = v_switch_ids
         # The primary vSwitch group information.
         self.v_switch_info = v_switch_info
@@ -641,7 +641,7 @@ class DescribeInstancesResponseBodyInstancesVSwitchInfo(DaraModel):
         self.v_switch_cidr = v_switch_cidr
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The name of the vSwitch.
+        # The vSwitch name.
         self.v_switch_name = v_switch_name
         # The VPC ID.
         self.vpc_id = vpc_id
@@ -756,9 +756,9 @@ class DescribeInstancesResponseBodyInstancesStorage(DaraModel):
         support_create_fully_managed_storage: bool = None,
         support_migration_progress_detection: bool = None,
     ):
-        # Specifies whether fully managed storage is selected. Valid values:
-        # - true: Fully managed storage is used.
-        # - false: Fully managed storage is not used.
+        # Specifies whether fully managed storage is used. Valid values:
+        # - true: Used.
+        # - false: Not used.
         self.fully_managed = fully_managed
         # The order status of fully managed storage. Valid values:
         # - NOT_INIT: The order is placed but components are not deployed.
@@ -768,7 +768,7 @@ class DescribeInstancesResponseBodyInstancesStorage(DaraModel):
         self.order_state = order_state
         # The OSS storage information.
         self.oss = oss
-        # Specifies whether fully managed storage can be created.
+        # Specifies whether the creation of fully managed storage is supported.
         self.support_create_fully_managed_storage = support_create_fully_managed_storage
         # Specifies whether migration progress detection is supported.
         self.support_migration_progress_detection = support_migration_progress_detection
@@ -1003,7 +1003,7 @@ class DescribeInstancesResponseBodyInstancesHaVSwitchInfo(DaraModel):
     ):
         # The number of available IP addresses in the vSwitch.
         self.available_ip_address_count = available_ip_address_count
-        # The description of the VPC.
+        # The VPC description.
         self.description = description
         # The region ID.
         self.region_id = region_id
@@ -1215,19 +1215,19 @@ class DescribeInstancesResponseBodyInstancesClusterUsedResources(DaraModel):
         self.elastic_used_cpu = elastic_used_cpu
         # The amount of elastic memory used.
         self.elastic_used_memory = elastic_used_memory
-        # The number of elastic resources used.
+        # The resource count of elastic resources used.
         self.elastic_used_resource = elastic_used_resource
         # The number of guaranteed CPUs used.
         self.guaranteed_used_cpu = guaranteed_used_cpu
         # The amount of guaranteed memory used.
         self.guaranteed_used_memory = guaranteed_used_memory
-        # The number of guaranteed resources used.
+        # The resource count of guaranteed resources used.
         self.guaranteed_used_resource = guaranteed_used_resource
         # Indicates whether zone-disaster recovery resources are selected.
         self.ha = ha
         # The number of zone-disaster recovery CPUs used.
         self.ha_used_cpu = ha_used_cpu
-        # The amount of zone-disaster recovery memory used.
+        # The amount of active available memory used for zone-disaster recovery.
         self.ha_used_memory = ha_used_memory
         # The number of zone-disaster recovery compute units used.
         self.ha_used_resource = ha_used_resource
@@ -1378,11 +1378,11 @@ class DescribeInstancesResponseBodyInstancesClusterState(DaraModel):
         # 
         # - DELETED: The cluster is deleted.
         self.sub_status = sub_status
-        # The URLs related to the cluster.
+        # The cluster-related URLs.
         self.url = url
         # The user-side load balancing information.
         self.user_slb_dto = user_slb_dto
-        # The CIDR block of the VPC where the cluster is located.
+        # The CIDR block of the VPC where the cluster is deployed.
         self.vpc_cidr = vpc_cidr
 
     def validate(self):
@@ -1467,7 +1467,7 @@ class DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto(DaraModel):
         self.slb_id = slb_id
         # The IP address of the load balancing instance.
         self.slb_ip = slb_ip
-        # The status of the load balancing instance.
+        # The instance status of the load balancing instance.
         self.slb_status = slb_status
         # The list of user-side load balancing listeners.
         self.user_slb_listeners = user_slb_listeners

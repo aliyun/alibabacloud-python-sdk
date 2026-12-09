@@ -18,17 +18,17 @@ class DescribeFlussInstancesResponseBody(DaraModel):
         total_count: int = None,
         total_page: int = None,
     ):
-        # The list of Fluss instances returned in this request.
+        # The list of Fluss instances returned in this query.
         self.instances = instances
-        # The page number returned in this request.
+        # The page number returned in this query.
         self.page_index = page_index
         # The maximum number of records returned in this request.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the query was successful. A value of `true` indicates success. A value of `false` indicates failure.
+        # Indicates whether the query was successful. A value of `true` indicates success, and a value of `false` indicates failure.
         self.success = success
-        # The total number of records that meet the query conditions. This parameter is optional and is not returned by default.
+        # The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
         # The total number of pages that meet the query conditions.
         self.total_page = total_page

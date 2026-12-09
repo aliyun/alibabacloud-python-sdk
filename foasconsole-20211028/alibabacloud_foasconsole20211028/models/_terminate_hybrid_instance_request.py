@@ -14,7 +14,7 @@ class TerminateHybridInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The region ID of the instance.
+        # The ID of the region where the instance resides.
         # 
         # This parameter is required.
         self.region = region

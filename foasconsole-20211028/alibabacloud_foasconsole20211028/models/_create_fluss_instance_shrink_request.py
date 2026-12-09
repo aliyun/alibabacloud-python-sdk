@@ -25,7 +25,7 @@ class CreateFlussInstanceShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.duration = duration
-        # The resource specifications of the Fluss instance, including the specifications and quantity of TabletServers, the cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
+        # The resource specifications of the Fluss instance, including the specifications and number of TabletServers, cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
         # 
         # This parameter is required.
         self.fluss_resource_spec_shrink = fluss_resource_spec_shrink
@@ -35,7 +35,7 @@ class CreateFlussInstanceShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # The unit of the subscription duration. Only `Year` and `Month` are supported.
+        # The unit of the subscription duration. Valid values: `Year` and `Month`.
         # 
         # This parameter is required.
         self.pricing_cycle = pricing_cycle

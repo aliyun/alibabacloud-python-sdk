@@ -14,15 +14,15 @@ class DescribeFlussInstancesRequest(DaraModel):
         page_size: int = None,
         region: str = None,
     ):
-        # The ID of the Fluss instance used to filter results.
+        # The Fluss instance ID used to filter results.
         self.instance_id = instance_id
-        # The maximum number of instances to return in this request.
+        # The maximum number of instances to return in this query.
         self.max_results = max_results
-        # The mark used to continue paging in a paged query.
+        # The token used to continue the paging query. This parameter is not currently supported.
         self.next_token = next_token
-        # The page number. Pages start from 1.
+        # The page number to query. Pages start from 1.
         self.page_index = page_index
-        # The maximum number of records to return in this request.
+        # The maximum number of data records to read in this request.
         self.page_size = page_size
         # The region ID of the Fluss instances to query.
         # 

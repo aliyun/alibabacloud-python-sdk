@@ -10,6 +10,7 @@ from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
 from darabonba.core import DaraCore as DaraCore
+from darabonba.core import DaraCore
 from darabonba.runtime import RuntimeOptions
 
 """
@@ -63,6 +64,158 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(endpoint_map) and not DaraCore.is_null(endpoint_map.get(region_id)):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
+
+    def buy_lx_commodity_with_options(
+        self,
+        request: main_models.BuyLxCommodityRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BuyLxCommodityResponse:
+        request.validate()
+        body = {}
+        body_flat = {}
+        if not DaraCore.is_null(request.buy_lx_commodity_request):
+            body_flat['BuyLxCommodityRequest'] = request.buy_lx_commodity_request
+        body = DaraCore.merge({}, body, Utils.query(body_flat))
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BuyLxCommodity',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BuyLxCommodityResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def buy_lx_commodity_with_options_async(
+        self,
+        request: main_models.BuyLxCommodityRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BuyLxCommodityResponse:
+        request.validate()
+        body = {}
+        body_flat = {}
+        if not DaraCore.is_null(request.buy_lx_commodity_request):
+            body_flat['BuyLxCommodityRequest'] = request.buy_lx_commodity_request
+        body = DaraCore.merge({}, body, Utils.query(body_flat))
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BuyLxCommodity',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BuyLxCommodityResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def buy_lx_commodity(
+        self,
+        request: main_models.BuyLxCommodityRequest,
+    ) -> main_models.BuyLxCommodityResponse:
+        runtime = RuntimeOptions()
+        return self.buy_lx_commodity_with_options(request, runtime)
+
+    async def buy_lx_commodity_async(
+        self,
+        request: main_models.BuyLxCommodityRequest,
+    ) -> main_models.BuyLxCommodityResponse:
+        runtime = RuntimeOptions()
+        return await self.buy_lx_commodity_with_options_async(request, runtime)
+
+    def cancel_clone_namespace_with_options(
+        self,
+        request: main_models.CancelCloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelCloneNamespaceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace):
+            query['Namespace'] = request.namespace
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelCloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelCloneNamespaceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_clone_namespace_with_options_async(
+        self,
+        request: main_models.CancelCloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelCloneNamespaceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace):
+            query['Namespace'] = request.namespace
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelCloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelCloneNamespaceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_clone_namespace(
+        self,
+        request: main_models.CancelCloneNamespaceRequest,
+    ) -> main_models.CancelCloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_clone_namespace_with_options(request, runtime)
+
+    async def cancel_clone_namespace_async(
+        self,
+        request: main_models.CancelCloneNamespaceRequest,
+    ) -> main_models.CancelCloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_clone_namespace_with_options_async(request, runtime)
 
     def change_resource_group_with_options(
         self,
@@ -141,6 +294,136 @@ class Client(OpenApiClient):
     ) -> main_models.ChangeResourceGroupResponse:
         runtime = RuntimeOptions()
         return await self.change_resource_group_with_options_async(request, runtime)
+
+    def clone_namespace_with_options(
+        self,
+        tmp_req: main_models.CloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloneNamespaceResponse:
+        tmp_req.validate()
+        request = main_models.CloneNamespaceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.deployment_ids):
+            request.deployment_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.deployment_ids, 'DeploymentIds', 'json')
+        if not DaraCore.is_null(tmp_req.selected_clone_types):
+            request.selected_clone_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.selected_clone_types, 'SelectedCloneTypes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.clone_deployment_with_state):
+            query['CloneDeploymentWithState'] = request.clone_deployment_with_state
+        if not DaraCore.is_null(request.clone_type):
+            query['CloneType'] = request.clone_type
+        if not DaraCore.is_null(request.clone_version):
+            query['CloneVersion'] = request.clone_version
+        if not DaraCore.is_null(request.deployment_clone_type):
+            query['DeploymentCloneType'] = request.deployment_clone_type
+        if not DaraCore.is_null(request.deployment_ids_shrink):
+            query['DeploymentIds'] = request.deployment_ids_shrink
+        if not DaraCore.is_null(request.error_handling_mode):
+            query['ErrorHandlingMode'] = request.error_handling_mode
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.running_stream_deployment_clone_mode):
+            query['RunningStreamDeploymentCloneMode'] = request.running_stream_deployment_clone_mode
+        if not DaraCore.is_null(request.selected_clone_types_shrink):
+            query['SelectedCloneTypes'] = request.selected_clone_types_shrink
+        if not DaraCore.is_null(request.source_instance_id):
+            query['SourceInstanceId'] = request.source_instance_id
+        if not DaraCore.is_null(request.source_namespace):
+            query['SourceNamespace'] = request.source_namespace
+        if not DaraCore.is_null(request.target_instance_id):
+            query['TargetInstanceId'] = request.target_instance_id
+        if not DaraCore.is_null(request.target_namespace):
+            query['TargetNamespace'] = request.target_namespace
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloneNamespaceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def clone_namespace_with_options_async(
+        self,
+        tmp_req: main_models.CloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CloneNamespaceResponse:
+        tmp_req.validate()
+        request = main_models.CloneNamespaceShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.deployment_ids):
+            request.deployment_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.deployment_ids, 'DeploymentIds', 'json')
+        if not DaraCore.is_null(tmp_req.selected_clone_types):
+            request.selected_clone_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.selected_clone_types, 'SelectedCloneTypes', 'json')
+        query = {}
+        if not DaraCore.is_null(request.clone_deployment_with_state):
+            query['CloneDeploymentWithState'] = request.clone_deployment_with_state
+        if not DaraCore.is_null(request.clone_type):
+            query['CloneType'] = request.clone_type
+        if not DaraCore.is_null(request.clone_version):
+            query['CloneVersion'] = request.clone_version
+        if not DaraCore.is_null(request.deployment_clone_type):
+            query['DeploymentCloneType'] = request.deployment_clone_type
+        if not DaraCore.is_null(request.deployment_ids_shrink):
+            query['DeploymentIds'] = request.deployment_ids_shrink
+        if not DaraCore.is_null(request.error_handling_mode):
+            query['ErrorHandlingMode'] = request.error_handling_mode
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        if not DaraCore.is_null(request.running_stream_deployment_clone_mode):
+            query['RunningStreamDeploymentCloneMode'] = request.running_stream_deployment_clone_mode
+        if not DaraCore.is_null(request.selected_clone_types_shrink):
+            query['SelectedCloneTypes'] = request.selected_clone_types_shrink
+        if not DaraCore.is_null(request.source_instance_id):
+            query['SourceInstanceId'] = request.source_instance_id
+        if not DaraCore.is_null(request.source_namespace):
+            query['SourceNamespace'] = request.source_namespace
+        if not DaraCore.is_null(request.target_instance_id):
+            query['TargetInstanceId'] = request.target_instance_id
+        if not DaraCore.is_null(request.target_namespace):
+            query['TargetNamespace'] = request.target_namespace
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CloneNamespaceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def clone_namespace(
+        self,
+        request: main_models.CloneNamespaceRequest,
+    ) -> main_models.CloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return self.clone_namespace_with_options(request, runtime)
+
+    async def clone_namespace_async(
+        self,
+        request: main_models.CloneNamespaceRequest,
+    ) -> main_models.CloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return await self.clone_namespace_with_options_async(request, runtime)
 
     def close_flink_ai_service_with_options(
         self,
@@ -1036,6 +1319,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_namespace_with_options_async(request, runtime)
 
+    def describe_clone_namespace_with_options(
+        self,
+        request: main_models.DescribeCloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeCloneNamespaceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_index):
+            query['PageIndex'] = request.page_index
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeCloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeCloneNamespaceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_clone_namespace_with_options_async(
+        self,
+        request: main_models.DescribeCloneNamespaceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeCloneNamespaceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.page_index):
+            query['PageIndex'] = request.page_index
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region):
+            query['Region'] = request.region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeCloneNamespace',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeCloneNamespaceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_clone_namespace(
+        self,
+        request: main_models.DescribeCloneNamespaceRequest,
+    ) -> main_models.DescribeCloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_clone_namespace_with_options(request, runtime)
+
+    async def describe_clone_namespace_async(
+        self,
+        request: main_models.DescribeCloneNamespaceRequest,
+    ) -> main_models.DescribeCloneNamespaceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_clone_namespace_with_options_async(request, runtime)
+
     def describe_fluss_instances_with_options(
         self,
         request: main_models.DescribeFlussInstancesRequest,
@@ -1690,6 +2055,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_ai_service_protection_with_options_async(request, runtime)
 
+    def modify_dns_with_options(
+        self,
+        tmp_req: main_models.ModifyDnsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyDnsResponse:
+        tmp_req.validate()
+        request = main_models.ModifyDnsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.host_aliases):
+            request.host_aliases_shrink = Utils.array_to_string_with_specified_style(tmp_req.host_aliases, 'HostAliases', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cluster_id):
+            body['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.host_aliases_shrink):
+            body['HostAliases'] = request.host_aliases_shrink
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyDns',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyDnsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_dns_with_options_async(
+        self,
+        tmp_req: main_models.ModifyDnsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyDnsResponse:
+        tmp_req.validate()
+        request = main_models.ModifyDnsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.host_aliases):
+            request.host_aliases_shrink = Utils.array_to_string_with_specified_style(tmp_req.host_aliases, 'HostAliases', 'json')
+        body = {}
+        if not DaraCore.is_null(request.cluster_id):
+            body['ClusterId'] = request.cluster_id
+        if not DaraCore.is_null(request.host_aliases_shrink):
+            body['HostAliases'] = request.host_aliases_shrink
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyDns',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyDnsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_dns(
+        self,
+        request: main_models.ModifyDnsRequest,
+    ) -> main_models.ModifyDnsResponse:
+        runtime = RuntimeOptions()
+        return self.modify_dns_with_options(request, runtime)
+
+    async def modify_dns_async(
+        self,
+        request: main_models.ModifyDnsRequest,
+    ) -> main_models.ModifyDnsResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_dns_with_options_async(request, runtime)
+
     def modify_elastic_resource_spec_with_options(
         self,
         tmp_req: main_models.ModifyElasticResourceSpecRequest,
@@ -1869,6 +2324,166 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyFlussInstanceSpecResponse:
         runtime = RuntimeOptions()
         return await self.modify_fluss_instance_spec_with_options_async(request, runtime)
+
+    def modify_instance_metadata_with_options(
+        self,
+        request: main_models.ModifyInstanceMetadataRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyInstanceMetadataResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.instance_name):
+            body['InstanceName'] = request.instance_name
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyInstanceMetadata',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyInstanceMetadataResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_instance_metadata_with_options_async(
+        self,
+        request: main_models.ModifyInstanceMetadataRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyInstanceMetadataResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.instance_name):
+            body['InstanceName'] = request.instance_name
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyInstanceMetadata',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyInstanceMetadataResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_instance_metadata(
+        self,
+        request: main_models.ModifyInstanceMetadataRequest,
+    ) -> main_models.ModifyInstanceMetadataResponse:
+        runtime = RuntimeOptions()
+        return self.modify_instance_metadata_with_options(request, runtime)
+
+    async def modify_instance_metadata_async(
+        self,
+        request: main_models.ModifyInstanceMetadataRequest,
+    ) -> main_models.ModifyInstanceMetadataResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_instance_metadata_with_options_async(request, runtime)
+
+    def modify_instance_monitor_type_with_options(
+        self,
+        request: main_models.ModifyInstanceMonitorTypeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyInstanceMonitorTypeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.monitor_type):
+            body['MonitorType'] = request.monitor_type
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.uid):
+            body['Uid'] = request.uid
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyInstanceMonitorType',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyInstanceMonitorTypeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_instance_monitor_type_with_options_async(
+        self,
+        request: main_models.ModifyInstanceMonitorTypeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyInstanceMonitorTypeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.instance_id):
+            body['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.monitor_type):
+            body['MonitorType'] = request.monitor_type
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.uid):
+            body['Uid'] = request.uid
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyInstanceMonitorType',
+            version = '2021-10-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyInstanceMonitorTypeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_instance_monitor_type(
+        self,
+        request: main_models.ModifyInstanceMonitorTypeRequest,
+    ) -> main_models.ModifyInstanceMonitorTypeResponse:
+        runtime = RuntimeOptions()
+        return self.modify_instance_monitor_type_with_options(request, runtime)
+
+    async def modify_instance_monitor_type_async(
+        self,
+        request: main_models.ModifyInstanceMonitorTypeRequest,
+    ) -> main_models.ModifyInstanceMonitorTypeResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_instance_monitor_type_with_options_async(request, runtime)
 
     def modify_instance_spec_with_options(
         self,

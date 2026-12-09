@@ -12,7 +12,7 @@ class GetFlinkAiServiceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The data transfer object for the Flink AI service.
+        # The data transfer object of the Flink AI service.
         self.flink_ai_service_dto = flink_ai_service_dto
         # The request ID.
         self.request_id = request_id
@@ -62,7 +62,7 @@ class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
         region: str = None,
         resource_create_time: int = None,
     ):
-        # Indicates whether release protection is enabled.
+        # Indicates whether deletion protection is enabled.
         self.deletion_protection = deletion_protection
         # The status of the Flink AI instance. Valid values:
         # - CLOSED: Closed or not activated.
@@ -76,7 +76,7 @@ class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO(DaraModel):
         self.main_instance_id = main_instance_id
         # The region ID.
         self.region = region
-        # The time when the AI service was activated, in the millisecond timestamp format.
+        # The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
         self.resource_create_time = resource_create_time
 
     def validate(self):
