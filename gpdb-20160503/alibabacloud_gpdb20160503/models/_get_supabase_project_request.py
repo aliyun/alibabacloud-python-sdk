@@ -10,12 +10,11 @@ class GetSupabaseProjectRequest(DaraModel):
         project_id: str = None,
         region_id: str = None,
     ):
-        # The Supabase instance ID. You can obtain this value from the Supabase page in the console.
+        # Instance ID of the Supabase instance. You can obtain instance ID on the Supabase page in the console.
         # 
         # This parameter is required.
         self.project_id = project_id
         # The region ID.
-        # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
         self.region_id = region_id
 

@@ -1,3 +1,13 @@
+2026-12-09 Version: 5.14.3
+- Update API CreateSupabaseProject: add request parameters EnableMultiTenant.
+- Update API GetSupabaseProject: add response parameters Body.ElasticMaxCu.
+- Update API GetSupabaseProject: add response parameters Body.ElasticMinCu.
+- Update API GetSupabaseProject: add response parameters Body.EnableDynamicElastic.
+- Update API GetSupabaseProject: add response parameters Body.EnableHA.
+- Update API GetSupabaseProject: add response parameters Body.EnableMultiTenant.
+- Update API UpdateSupabaseVersion: add request parameters EnableMultiTenant.
+
+
 2026-11-12 Version: 5.13.1
 - Update API CreateModelOperatorApiKey: add response parameters Body.Status.
 - Update API DescribeDBInstanceAttribute: add response parameters Body.Items.$.DiskNotifyThreshold.

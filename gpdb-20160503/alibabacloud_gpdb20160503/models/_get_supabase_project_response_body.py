@@ -14,6 +14,11 @@ class GetSupabaseProjectResponseBody(DaraModel):
         dashboard_password: str = None,
         dashboard_user_name: str = None,
         disk_performance_level: str = None,
+        elastic_max_cu: float = None,
+        elastic_min_cu: float = None,
+        enable_dynamic_elastic: bool = None,
+        enable_ha: bool = None,
+        enable_multi_tenant: bool = None,
         engine: str = None,
         engine_version: str = None,
         eni: str = None,
@@ -36,65 +41,70 @@ class GetSupabaseProjectResponseBody(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The auto-pause duration in hours.
+        # The automatic pause time.
         self.applied_idle_time_hours = applied_idle_time_hours
-        # Specifies whether **auto start/stop** is enabled.
-        # 
-        # Valid values:
-        # - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.
-        # - false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.
+        # Indicates whether the **auto-pause and resume** feature is enabled. Valid values:
+        # - true: enabled. After this feature is enabled, Supabase automatically pauses and resumes the instance based on traffic.
+        # - false: disabled. After this feature is disabled, the auto-pause and resume feature of Supabase is turned off.
         self.auto_scale = auto_scale
-        # The creation time.
+        # The time when the instance was created.
         self.create_time = create_time
         # The database whitelist.
         self.dbsecurity_ip_list = dbsecurity_ip_list
-        # The Supabase Dashboard password (not currently used).
+        # The password for the Supabase Dashboard. This parameter is not used.
         self.dashboard_password = dashboard_password
-        # The Supabase Dashboard username (not currently used).
+        # The username for the Supabase Dashboard. This parameter is not used.
         self.dashboard_user_name = dashboard_user_name
-        # The cloud disk performance level. Valid values:
+        # The performance level (PL) of the cloud disk. Valid values:
         # - PL0
         # - PL1
         self.disk_performance_level = disk_performance_level
-        # The database engine type.
+        # The upper limit of the dynamic elastic capacity. Unit: CU.
+        self.elastic_max_cu = elastic_max_cu
+        # The lower limit of the dynamic elastic capacity. Unit: CU.
+        self.elastic_min_cu = elastic_min_cu
+        # Indicates whether dynamic elastic scaling is enabled for the instance. A value of true indicates that dynamic elastic scaling is enabled, and a value of false indicates that dynamic elastic scaling is disabled.
+        self.enable_dynamic_elastic = enable_dynamic_elastic
+        # Indicates whether high availability is enabled for the instance. A value of true indicates that high availability is enabled, and a value of false indicates that high availability is disabled. This field is omitted when the status cannot be obtained.
+        self.enable_ha = enable_ha
+        # Indicates whether the multi-tenant mode is enabled for the instance. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled.
+        self.enable_multi_tenant = enable_multi_tenant
+        # The type of the database engine.
         self.engine = engine
-        # The database DPI engine version.
+        # The DPI engine version.
         self.engine_version = engine_version
-        # The elastic network interface controller (NIC) ID.
+        # The ID of the elastic network interface controller (NIC).
         self.eni = eni
-        # The current instance version.
+        # The current version of the instance.
         self.instance_version = instance_version
-        # Indicates whether the project is a lightweight edition.
+        # Indicates whether the project is a lightweight project.
         self.lightweight = lightweight
         # The billing method. Valid values:
-        # 
         # - POSTPAY: pay-as-you-go.
-        # 
         # - PREPAY: subscription.
         self.pay_type = pay_type
-        # The Supabase Dashboard internal network connection string.
+        # The internal network connection string for the Supabase Dashboard.
         self.private_connect_url = private_connect_url
         # The detailed description of the Supabase project.
         self.project_description = project_description
-        # The Supabase instance ID.
+        # The instance ID of the Supabase instance.
         self.project_id = project_id
-        # The Supabase project name.
+        # The name of the Supabase project.
         self.project_name = project_name
-        # The Supabase instance specifications.
+        # The specifications of the Supabase instance.
         self.project_spec = project_spec
-        # The Supabase Dashboard public network connection string.
+        # The public network connection string for the Supabase Dashboard.
         self.public_connect_url = public_connect_url
         # The region ID.
-        # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The list of IP addresses in the IP whitelist group, separated by commas.
+        # The IP addresses in the IP whitelist, separated by commas.
         self.security_ip_list = security_ip_list
-        # The Supabase instance status.
+        # The status of the Supabase instance.
         self.status = status
-        # The storage size, in GB.
+        # The size of the storage space. Unit: GB.
         self.storage_size = storage_size
         # The storage type. Valid values:
         # - **cloud_essd_pl0**
@@ -102,14 +112,13 @@ class GetSupabaseProjectResponseBody(DaraModel):
         # - **cloud_essd_pl2**
         # - **cloud_essd_pl3**
         self.storage_type = storage_type
-        # The vSwitch ID. This parameter is required if a VPC ID is specified.
+        # The vSwitch ID. This parameter is required if the VPC ID is specified.
         self.v_switch_id = v_switch_id
         # The VPC ID.
-        # >  - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
+        # > - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
         # > - This parameter is required.
         self.vpc_id = vpc_id
         # The zone ID.
-        # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available zone IDs.
         self.zone_id = zone_id
 
@@ -141,6 +150,21 @@ class GetSupabaseProjectResponseBody(DaraModel):
 
         if self.disk_performance_level is not None:
             result['DiskPerformanceLevel'] = self.disk_performance_level
+
+        if self.elastic_max_cu is not None:
+            result['ElasticMaxCu'] = self.elastic_max_cu
+
+        if self.elastic_min_cu is not None:
+            result['ElasticMinCu'] = self.elastic_min_cu
+
+        if self.enable_dynamic_elastic is not None:
+            result['EnableDynamicElastic'] = self.enable_dynamic_elastic
+
+        if self.enable_ha is not None:
+            result['EnableHA'] = self.enable_ha
+
+        if self.enable_multi_tenant is not None:
+            result['EnableMultiTenant'] = self.enable_multi_tenant
 
         if self.engine is not None:
             result['Engine'] = self.engine
@@ -229,6 +253,21 @@ class GetSupabaseProjectResponseBody(DaraModel):
 
         if m.get('DiskPerformanceLevel') is not None:
             self.disk_performance_level = m.get('DiskPerformanceLevel')
+
+        if m.get('ElasticMaxCu') is not None:
+            self.elastic_max_cu = m.get('ElasticMaxCu')
+
+        if m.get('ElasticMinCu') is not None:
+            self.elastic_min_cu = m.get('ElasticMinCu')
+
+        if m.get('EnableDynamicElastic') is not None:
+            self.enable_dynamic_elastic = m.get('EnableDynamicElastic')
+
+        if m.get('EnableHA') is not None:
+            self.enable_ha = m.get('EnableHA')
+
+        if m.get('EnableMultiTenant') is not None:
+            self.enable_multi_tenant = m.get('EnableMultiTenant')
 
         if m.get('Engine') is not None:
             self.engine = m.get('Engine')

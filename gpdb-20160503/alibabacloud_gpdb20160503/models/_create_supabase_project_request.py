@@ -16,6 +16,7 @@ class CreateSupabaseProjectRequest(DaraModel):
         client_token: str = None,
         create_options: str = None,
         disk_performance_level: str = None,
+        enable_multi_tenant: bool = None,
         engine_version: str = None,
         lightweight: bool = None,
         pay_type: str = None,
@@ -32,7 +33,7 @@ class CreateSupabaseProjectRequest(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The initial account password.
+        # The initial password of the account.
         # 
         # Password rules:
         # 
@@ -44,11 +45,11 @@ class CreateSupabaseProjectRequest(DaraModel):
         self.account_password = account_password
         # Specifies whether to enable auto-start and auto-stop. If you do not specify this parameter, the default value is false.
         self.auto_scale = auto_scale
-        # The backup set ID.
+        # The ID of the backup set.
         # 
-        # > You can call [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) to view the IDs of all backup sets under the target Supabase project.
+        # > You can call the [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) operation to query the IDs of all backup sets under the target Supabase project.
         self.backup_id = backup_id
-        # The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.
+        # The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.
         self.client_token = client_token
         # The optional creation parameters. The default value is empty.
         self.create_options = create_options
@@ -61,6 +62,8 @@ class CreateSupabaseProjectRequest(DaraModel):
         # - PL2
         # - PL3
         self.disk_performance_level = disk_performance_level
+        # Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.
+        self.enable_multi_tenant = enable_multi_tenant
         # The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.
         # 
         # Valid values:
@@ -78,12 +81,12 @@ class CreateSupabaseProjectRequest(DaraModel):
         # - Postpaid: pay-as-you-go.
         # - Prepaid: subscription.
         self.pay_type = pay_type
-        # The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.
+        # The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.
         # 
         # Valid values:
         # 
-        # - Month: month.
-        # - Year: year.
+        # - Month: months.
+        # - Year: years.
         self.period = period
         # The name of the Supabase project.
         # 
@@ -95,11 +98,11 @@ class CreateSupabaseProjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.
+        # The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.
         # 
         # This parameter is required.
         self.project_spec = project_spec
-        # The region ID.
+        # The region ID. Specifies the region where the query or operation is performed.
         self.region_id = region_id
         # The IP address whitelist. Separate multiple IP addresses or CIDR blocks with commas (,). If you do not specify this parameter, the default value 0.0.0.0/0 is used.
         # 
@@ -107,13 +110,13 @@ class CreateSupabaseProjectRequest(DaraModel):
         self.security_iplist = security_iplist
         # The ID of the Supabase project to which the backup set belongs.
         self.src_project_id = src_project_id
-        # The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.
+        # The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.
         self.storage_size = storage_size
         # The list of tags.
         self.tags = tags
-        # The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.
+        # The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.
         self.used_time = used_time
-        # The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.
+        # The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.
         # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
@@ -154,6 +157,9 @@ class CreateSupabaseProjectRequest(DaraModel):
 
         if self.disk_performance_level is not None:
             result['DiskPerformanceLevel'] = self.disk_performance_level
+
+        if self.enable_multi_tenant is not None:
+            result['EnableMultiTenant'] = self.enable_multi_tenant
 
         if self.engine_version is not None:
             result['EngineVersion'] = self.engine_version
@@ -224,6 +230,9 @@ class CreateSupabaseProjectRequest(DaraModel):
         if m.get('DiskPerformanceLevel') is not None:
             self.disk_performance_level = m.get('DiskPerformanceLevel')
 
+        if m.get('EnableMultiTenant') is not None:
+            self.enable_multi_tenant = m.get('EnableMultiTenant')
+
         if m.get('EngineVersion') is not None:
             self.engine_version = m.get('EngineVersion')
 
@@ -282,11 +291,11 @@ class CreateSupabaseProjectRequestTags(DaraModel):
     ):
         # The tag key. Limits:
         # 
-        # - It cannot be an empty string.
-        # - It can be up to 128 characters in length.
-        # - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # - The tag key cannot be an empty string.
+        # - The tag key can be up to 128 characters in length.
+        # - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

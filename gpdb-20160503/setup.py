@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_gpdb20160503.
 
-Created on 12/11/2026
+Created on 09/12/2026
 
 @author: Alibaba Cloud SDK
 """
@@ -40,7 +40,7 @@ REQUIRES = [
     "darabonba-core>=1.0.0, <2.0.0",
     "alibabacloud_gateway_pop>=0.0.8, <1.0.0",
     "alibabacloud_credentials>=1.0.2, <2.0.0",
-    "alibabacloud_tea_openapi>=0.4.6, <1.0.0"
+    "alibabacloud_tea_openapi>=0.4.8, <1.0.0"
 ]
 
 LONG_DESCRIPTION = ''

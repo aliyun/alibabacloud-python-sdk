@@ -11,7 +11,7 @@ class CreateSupabaseProjectResponseBody(DaraModel):
         project_id: str = None,
         request_id: str = None,
     ):
-        # The associated order ID.
+        # The ID of the associated order.
         self.order_id = order_id
         # The Supabase instance ID.
         self.project_id = project_id

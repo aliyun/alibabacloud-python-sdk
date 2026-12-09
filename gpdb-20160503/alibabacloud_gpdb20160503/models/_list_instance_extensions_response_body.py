@@ -16,15 +16,15 @@ class ListInstanceExtensionsResponseBody(DaraModel):
         request_id: str = None,
         total_record_count: int = None,
     ):
-        # The queried extensions.
+        # The extensions.
         self.items = items
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries on the current page.
         self.page_record_count = page_record_count
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_record_count = total_record_count
 
     def validate(self):
@@ -95,11 +95,11 @@ class ListInstanceExtensionsResponseBodyItems(DaraModel):
         self.current_version = current_version
         # The description of the extension.
         self.description = description
-        # The extension ID.
+        # The ID of the extension.
         self.extension_id = extension_id
-        # The names of the databases in which the extension is installed.
+        # The databases where the extension is installed.
         self.installed_databases = installed_databases
-        # Indicates whether an instance restart is required after you install the extension for the extension to take effect.
+        # Specifies whether the instance must be restarted to install the extension.
         self.is_install_need_restart = is_install_need_restart
         # The latest version.
         self.latest_version = latest_version

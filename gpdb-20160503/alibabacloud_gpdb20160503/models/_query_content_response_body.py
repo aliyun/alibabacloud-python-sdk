@@ -33,10 +33,10 @@ class QueryContentResponseBody(DaraModel):
         self.request_id = request_id
         # The status. Valid values:
         # 
-        # - **success**: Successful.
-        # - **fail**: Failed.
+        # - **success**: Success.
+        # - **fail**: Failure.
         self.status = status
-        # The resource usage of the current query.
+        # The resource usage of this query.
         self.usage = usage
         self.window_matches = window_matches
 

@@ -19,8 +19,8 @@ class EnableCollectionGraphRAGResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The status. Valid values:
-        # - **success**: Success.
-        # - **fail**: Failure.
+        # - **success**: The operation is successful.
+        # - **fail**: The operation failed.
         self.status = status
 
     def validate(self):

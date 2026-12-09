@@ -13,17 +13,17 @@ class DeleteDBInstancePlanResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The ID of the instance.
+        # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The error message returned.
+        # The error message.
         # 
-        # This parameter is returned only when the operation fails.
+        # This parameter is returned only when the API operation fails.
         self.error_message = error_message
-        # The ID of the plan.
+        # The plan ID.
         self.plan_id = plan_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The state of the operation.
+        # The execution status of the API operation.
         # 
         # If the operation is successful, **success** is returned. If the operation fails, this parameter is not returned.
         self.status = status

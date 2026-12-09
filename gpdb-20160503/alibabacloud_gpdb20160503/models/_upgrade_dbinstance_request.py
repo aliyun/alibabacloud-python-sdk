@@ -25,7 +25,7 @@ class UpgradeDBInstanceRequest(DaraModel):
         storage_size: str = None,
         upgrade_type: int = None,
     ):
-        # The Serverless cache storage capacity. Unit: GB.
+        # The cache space of the Serverless instance. Unit: GB.
         # > This parameter is required only for Serverless Pro instances.
         self.cache_storage_size = cache_storage_size
         # **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
@@ -34,17 +34,17 @@ class UpgradeDBInstanceRequest(DaraModel):
         self.dbinstance_group_count = dbinstance_group_count
         # The instance ID.
         # 
-        # > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.
+        # > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The effective period. Valid values:
+        # The effective time. Valid values:
         # * **Immediate** (default): The change takes effect immediately.
-        # * **MaintainTime**: The change takes effect during the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+        # * **MaintainTime**: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.
         self.effective_time = effective_time
-        # The specifications of segment nodes. For information about supported node specifications, see [Instance specifications](https://help.aliyun.com/document_detail/35406.html).
+        # The specifications of segment nodes. For more information about supported node specifications, see [Specifications and selection](https://help.aliyun.com/document_detail/35406.html).
         # 
-        # > This parameter is supported only for elastic storage mode instances.
+        # > This parameter is supported only for instances in elastic storage mode.
         self.instance_spec = instance_spec
         # **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
         self.master_node_num = master_node_num
@@ -55,48 +55,49 @@ class UpgradeDBInstanceRequest(DaraModel):
         # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
         self.region_id = region_id
-        # The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see [View basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
+        # The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see [View the basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
         self.resource_group_id = resource_group_id
-        # The performance level (PL) of the disk. Valid values:
+        # The performance level (PL) of the cloud disk. Valid values:
         # 
         # - **pl0**: PL0.
         # - **pl1**: PL1.
         # - **pl2**: PL2.
         self.seg_disk_performance_level = seg_disk_performance_level
-        # The number of segment nodes. The supported number of nodes varies based on the instance resource type and instance edition:
+        # The number of segment nodes. The supported number of nodes varies based on the instance resource type and edition as follows:
         # 
-        # - Elastic storage mode, high-availability edition: valid values are 4 to 512, in increments of 4.
-        # - Elastic storage mode, <props="china">basic edition (formerly high-performance edition)<props="intl">high-performance edition: valid values are 2 to 512, in increments of 2.
-        # - Serverless manual scheduling mode: valid values are 2 to 512, in increments of 2.
+        # - High-availability Edition in elastic storage mode: Valid values: 4 to 512. Step: 4.
+        # - <props="china">Basic Edition (formerly High-instance edition)<props="intl">High-instance edition in elastic storage mode: Valid values: 2 to 512. Step: 2.
+        # - Serverless manual scheduling mode: Valid values: 2 to 512. Step: 2.
         self.seg_node_num = seg_node_num
-        # The cloud disk storage type after the change. Currently, only ESSD cloud disks are supported. Set the value to **cloud_essd**.
+        # The new disk storage type. Currently, only ESSDs (standard SSDs) are supported. Set the value to **cloud_essd**.
         self.seg_storage_type = seg_storage_type
-        # - Serverless instances:
-        # The compute resource threshold. Valid values: 8 to 32, in increments of 8. Unit: ACU. Default value: 32.
+        # - Serverless instance:
+        # The threshold of compute resources. Valid values: 8 to 32. Step: 8. Unit: ACU. Default value: 32.
         # 
-        # - Serverless Pro instances: The reserved compute resources. Valid values: 16 to 1024. Unit: ACU. Default value: 16. The increment rules are as follows:
-        #   - Range 16 to 32: increments of 4.
-        #   - Range 32 to 64: increments of 8.
-        #   - Range 64 to 128: increments of 16.
-        #   - Range 128 to 256: increments of 32.
-        #   - Range greater than 256: increments of 64.
-        # > This parameter is required only for Serverless automatic scheduling mode and Serverless Pro instances.
+        # - Serverless Pro instance:
+        # The reserved compute resources. Valid values: 16 to 1024. Unit: ACU. Default value: 16. Step rules:
+        #   - 16 to 32: Step is 4.
+        #   - 32 to 64: Step is 8.
+        #   - 64 to 128: Step is 16.
+        #   - 128 to 256: Step is 32.
+        #   - Greater than 256: Step is 64.
+        # > This parameter is required only for instances in Serverless automatic scheduling mode and Serverless Pro instances.
         self.serverless_resource = serverless_resource
-        # The storage capacity of segment nodes. Unit: GB. Valid values: 50 to <props="china">8000<props="intl">6000, in increments of 50.
+        # The storage capacity of segment nodes. Unit: GB. Valid values: 50 to <props="china">8000<props="intl">6000. Step: 50.
         # 
-        # > This parameter is supported only for elastic storage mode instances.
+        # > This parameter is supported only for instances in elastic storage mode.
         self.storage_size = storage_size
-        # The type of the specification change. Valid values:
+        # The type of instance specification change. Valid values:
         # 
-        # - **0** (default): Changes the number of segment nodes. SegNodeNum is required. Other parameters do not take effect.
-        # - **1**: Changes the segment node specifications and instance storage capacity. InstanceSpec is required. StorageSize is optional and must be greater than or equal to the current instance storage capacity.
-        # - **2**: Changes the number of master nodes. MasterNodeNum is required. Other parameters do not take effect.
-        # - **3**: Changes the cloud disk storage type and performance level (PL). SegDiskPerformanceLevel and SegStorageType are required. Other parameters do not take effect.
+        # - **0** (default): Changes the number of segment nodes. The SegNodeNum parameter is required, and other parameters do not take effect.
+        # - **1**: Changes the node specifications and storage space size of segment nodes. The InstanceSpec parameter is required. The StorageSize parameter is optional and must be greater than or equal to the current instance storage.
+        # - **2**: Changes the number of master nodes. The MasterNodeNum parameter is required, and other parameters do not take effect.
+        # - **3**: Changes the disk storage type and performance level (PL). The SegDiskPerformanceLevel and SegStorageType parameters are required, and other parameters do not take effect.
         # 
-        # > - Different instance resource types support different Upgrade/Downgrade operations for compute nodes. For more information, see [Precautions](https://help.aliyun.com/document_detail/50956.html).
-        # - After you select a specification change type, only the corresponding parameters take effect. Other parameters do not take effect. For example, if **UpgradeType** is set to 0 and you specify both the number of segment nodes and the number of master nodes, only the number of segment nodes is changed.
-        # - Changing the number of master nodes is supported only on the China site (aliyun.com).
-        # - You can change the cloud disk storage type only from standard SSD to ESSD cloud disk.
+        # > - The support for changing the specifications of compute nodes varies based on the instance resource type. For more information, see [Precautions](https://help.aliyun.com/document_detail/50956.html).
+        # - After you select a change type, only the corresponding parameters take effect. For example, if you set the **UpgradeType** parameter to 0 and specify parameters for changing both the number of segment nodes and the number of master nodes, only the parameters for changing the number of segment nodes take effect.
+        # - Only the China site supports changing the number of master nodes.
+        # - You can only change the disk storage type from ultra disk to ESSD (standard SSD).
         self.upgrade_type = upgrade_type
 
     def validate(self):

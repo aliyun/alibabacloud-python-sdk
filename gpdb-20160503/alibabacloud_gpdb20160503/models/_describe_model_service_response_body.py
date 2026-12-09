@@ -42,7 +42,7 @@ class DescribeModelServiceResponseBody(DaraModel):
         self.public_connect_url = public_connect_url
         # The request ID.
         self.request_id = request_id
-        # The list of IP addresses in the IP whitelist, separated by commas.
+        # The list of IP addresses in the IP whitelist group, separated by commas.
         self.security_ip_list = security_ip_list
         # The model service status.
         self.status = status

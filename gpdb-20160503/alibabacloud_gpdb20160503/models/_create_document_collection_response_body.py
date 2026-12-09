@@ -11,13 +11,13 @@ class CreateDocumentCollectionResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # The API execution status. Valid values:
-        # - **success**: The operation was successful.
-        # - **fail**: The operation failed.
+        # - **success**: The execution is successful.
+        # - **fail**: The execution fails.
         self.status = status
 
     def validate(self):

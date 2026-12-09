@@ -24,7 +24,7 @@ class EnableCollectionGraphRAGRequest(DaraModel):
     ):
         # The name of the document collection.
         # 
-        # > The document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
+        # > A document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
         # 
         # This parameter is required.
         self.collection = collection
@@ -43,13 +43,13 @@ class EnableCollectionGraphRAGRequest(DaraModel):
         # The name of the large language model (LLM).
         # 
         # > Valid values:
-        # > - knowledge-extract-standard: Default value.
+        # > - knowledge-extract-standard: the default value.
         # > - knowledge-extract-mini
         # 
         # > This parameter takes effect only when knowledge graph construction is enabled.
         self.llmmodel = llmmodel
         # The language used to construct the knowledge graph. Valid values:
-        # - Simplified Chinese: Simplified Chinese. Default value.
+        # - Simplified Chinese: simplified Chinese. Default value.
         # - English: English.
         # 
         # > This parameter takes effect only when knowledge graph construction is enabled.
@@ -68,7 +68,7 @@ class EnableCollectionGraphRAGRequest(DaraModel):
         # 
         # > You can call the CreateNamespace operation to create a namespace and call the ListNamespaces operation to view the namespace list.
         self.namespace = namespace
-        # The password for the namespace.
+        # The password corresponding to the namespace.
         # 
         # > This value is specified when you call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation.
         # 
