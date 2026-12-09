@@ -21,7 +21,7 @@ class GetInstanceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response result.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,9 +31,9 @@ class GetInstanceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID, which you can use to troubleshoot and locate issues.
+        # The request ID. Each request has a unique ID that can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the operation was successful.
+        # Indicates whether the execution is successful.
         self.success = success
 
     def validate(self):
@@ -138,19 +138,19 @@ class GetInstanceResponseBodyData(DaraModel):
         self.account_info = account_info
         # The access control information.
         self.acl_info = acl_info
-        # Indicates whether auto-renewal is enabled.
+        # Specifies whether auto-renewal is enabled.
         self.auto_renew = auto_renew
-        # Indicates whether auto-renewal is enabled.
+        # Specifies whether auto-renewal is enabled.
         self.auto_renew_period = auto_renew_period
-        # The BID of the sales channel for the commodity.
+        # The business ID (BID) of the sales channel for the commodity.
         self.bid = bid
-        # The commodity code of an MSMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+        # The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
         self.commodity_code = commodity_code
-        # The time when the instance was created. The value is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
-        # The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
+        # The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.expire_time = expire_time
-        # **[Deprecated]** The extended configuration. This field is no longer recommended. Use the productInfo, internetInfo, and aclInfo fields instead.
+        # The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
         self.ext_config = ext_config
         # The number of consumer groups.
         self.group_count = group_count
@@ -162,35 +162,35 @@ class GetInstanceResponseBodyData(DaraModel):
         self.instance_quotas = instance_quotas
         # The network information.
         self.network_info = network_info
-        # The payment type of the instance.
+        # The billing method of the instance.
         self.payment_type = payment_type
         # The extended configuration of the instance.
         self.product_info = product_info
         # The ID of the region where the instance resides.
         self.region_id = region_id
-        # The time when the instance was released. The format is YYYY-MM-DD HH:mm:ss.
+        # The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.release_time = release_time
-        # The remarks for the instance.
+        # The remarks of the instance.
         self.remark = remark
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The primary series code of the instance. For differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+        # The primary series code of the instance. For more information about the differences between primary series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
         self.series_code = series_code
-        # The service code of the instance. The service code for MSMQ for RocketMQ is rmq.
+        # The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
         self.service_code = service_code
         # The instance software information.
         self.software = software
-        # The time when the instance was started. The format is YYYY-MM-DD HH:mm:ss.
+        # The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
         # The instance status.
         self.status = status
-        # The sub-series code of the instance. For differences between sub-series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+        # The sub-series code of the instance. For more information about the differences between sub-series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
         self.sub_series_code = sub_series_code
-        # The resource tags.
+        # The list of resource tags.
         self.tags = tags
         # The number of topics.
         self.topic_count = topic_count
-        # The time when the instance was last modified. The value is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
         # The ID of the user to whom the instance belongs.
         self.user_id = user_id
@@ -468,7 +468,7 @@ class GetInstanceResponseBodyDataSoftware(DaraModel):
         software_version: str = None,
         upgrade_method: str = None,
     ):
-        # The upgrade time window, in the format of HH:mm-HH:mm.
+        # The upgrade time window. Format: HH:mm-HH:mm.
         self.maintain_time = maintain_time
         # The software version.
         self.software_version = software_version
@@ -513,6 +513,7 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
         adaptive_elasticity: bool = None,
         auto_scaling: bool = None,
         capacity_type: str = None,
+        chip_type: str = None,
         dr_replication_mode: str = None,
         max_delay_time: int = None,
         message_retention_time: int = None,
@@ -526,48 +527,48 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
     ):
         # The adaptive elasticity.
         self.adaptive_elasticity = adaptive_elasticity
-        # Indicates whether burstable elastic capacity beyond the base specification is enabled for seamless scaling.
+        # Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
         # 
-        # This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+        # This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         self.auto_scaling = auto_scaling
         # The capacity mode.
         self.capacity_type = capacity_type
+        # The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+        self.chip_type = chip_type
         # The cross-region replication mode.
         self.dr_replication_mode = dr_replication_mode
         # The maximum interval for scheduled messages. Unit: seconds.
         self.max_delay_time = max_delay_time
         # The message retention period. Unit: hours.
         # 
-        # For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+        # For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         # 
-        # The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        # The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         self.message_retention_time = message_retention_time
-        # The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.msg_process_spec = msg_process_spec
         # The provisioned capacity.
         self.provisioned_capacity = provisioned_capacity
-        # The ratio of message sending to message receiving.
+        # The ratio of sent messages to received messages.
         self.send_receive_ratio = send_receive_ratio
-        # Indicates whether storage encryption is enabled.
+        # Specifies whether storage encryption is enabled.
         self.storage_encryption = storage_encryption
         # The storage encryption key.
         self.storage_secret_key = storage_secret_key
-        # Indicates whether the burstable elastic capability beyond the base specification is enabled.
+        # Specifies whether burstable elasticity beyond the defined specifications is supported.
         # 
+        # After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
         # 
-        # After the burstable elastic capability is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
-        # 
-        # 
-        # > Only instances of specific specifications support the burstable elastic capability. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.support_auto_scaling = support_auto_scaling
-        # Indicates whether the message trace feature is enabled.
+        # Specifies whether the message trace feature is enabled. Valid values:
         # - true: The message trace feature is enabled.
         # - false: The message trace feature is disabled.
         # 
-        # <props="intl">This parameter does not take effect. Instances support the message trace feature by default regardless of whether this parameter is enabled.
-        # <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
+        # <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
+        # <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
         # 
-        # <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.
+        # <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
         self.trace_on = trace_on
 
     def validate(self):
@@ -586,6 +587,9 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
 
         if self.capacity_type is not None:
             result['capacityType'] = self.capacity_type
+
+        if self.chip_type is not None:
+            result['chipType'] = self.chip_type
 
         if self.dr_replication_mode is not None:
             result['drReplicationMode'] = self.dr_replication_mode
@@ -629,6 +633,9 @@ class GetInstanceResponseBodyDataProductInfo(DaraModel):
 
         if m.get('capacityType') is not None:
             self.capacity_type = m.get('capacityType')
+
+        if m.get('chipType') is not None:
+            self.chip_type = m.get('chipType')
 
         if m.get('drReplicationMode') is not None:
             self.dr_replication_mode = m.get('drReplicationMode')
@@ -730,15 +737,15 @@ class GetInstanceResponseBodyDataNetworkInfoVpcInfo(DaraModel):
         v_switches: List[main_models.GetInstanceResponseBodyDataNetworkInfoVpcInfoVSwitches] = None,
         vpc_id: str = None,
     ):
-        # The security group ID.
+        # The security group IDs.
         self.security_group_ids = security_group_ids
-        # The ID of the vSwitch associated with the instance.
+        # The ID of the vSwitch with which the instance is associated.
         # 
-        # <notice>This field is not recommended. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
+        # <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
         self.v_switch_id = v_switch_id
         # The list of vSwitches.
         self.v_switches = v_switches
-        # The ID of the VPC associated with the instance.
+        # The ID of the VPC with which the instance is associated.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -832,18 +839,18 @@ class GetInstanceResponseBodyDataNetworkInfoInternetInfo(DaraModel):
         internet_spec: str = None,
         ip_whitelist: List[str] = None,
     ):
-        # The Internet bandwidth specification. Unit: Mbit/s.
+        # The Internet bandwidth. Unit: Mbit/s.
         self.flow_out_bandwidth = flow_out_bandwidth
-        # The billing type for public network usage.
+        # The Internet billing method.
         self.flow_out_type = flow_out_type
-        # Indicates whether public network access is enabled.
+        # Specifies whether public network access is enabled.
         # 
-        # The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        # By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         self.internet_spec = internet_spec
-        # The IP whitelist for public network access.
+        # The IP address whitelist for public network access.
         # 
-        # - If the IP whitelist is not configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ broker over the public network by default.
-        # - If the IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ broker over the public network.
+        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
+        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
         self.ip_whitelist = ip_whitelist
 
     def validate(self):
@@ -898,12 +905,12 @@ class GetInstanceResponseBodyDataNetworkInfoEndpoints(DaraModel):
         self.endpoint_type = endpoint_type
         # The endpoint of the instance.
         self.endpoint_url = endpoint_url
-        # The IP whitelist for public network access. IP whitelists are supported only for Internet endpoints and are not supported for VPC endpoints.
+        # The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
         # 
-        # - If no IP whitelist is configured, all IP address ranges are allowed to access the MSMQ for RocketMQ queue broker over the Internet by default.
-        # - If an IP whitelist is configured, only IP addresses in the whitelist are allowed to access the MSMQ for RocketMQ queue broker over the Internet.
+        # - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
+        # - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
         # 
-        # This field is no longer recommended. Use the internetInfo.ipWhitelist field instead.
+        # This field is deprecated. Use the internetInfo.ipWhitelist field instead.
         self.ip_whitelist = ip_whitelist
 
     def validate(self):
@@ -952,13 +959,13 @@ class GetInstanceResponseBodyDataInstanceQuotas(DaraModel):
         total_count: float = None,
         used_count: float = None,
     ):
-        # The free quota. Unit: count.
+        # The free quota.
         self.free_count = free_count
-        # The quota name of the instance.
+        # The name of the instance quota.
         self.quota_name = quota_name
-        # The total quota. Unit: count.
+        # The total quota.
         self.total_count = total_count
-        # The used quota. Unit: count.
+        # The used amount.
         self.used_count = used_count
 
     def validate(self):
@@ -1014,33 +1021,33 @@ class GetInstanceResponseBodyDataExtConfig(DaraModel):
     ):
         # The authentication type of the instance.
         self.acl_type = acl_type
-        # Indicates whether burstable elastic capacity beyond the base specification is enabled.
+        # Specifies whether to enable the burstable elastic capability beyond the instance specifications.
         # 
-        # This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+        # This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
         self.auto_scaling = auto_scaling
-        # The Internet bandwidth specification. Unit: Mbit/s.
+        # The Internet bandwidth. Unit: Mbit/s.
         self.flow_out_bandwidth = flow_out_bandwidth
-        # The billing type for public network usage.
+        # The Internet billing method.
         self.flow_out_type = flow_out_type
-        # Indicates whether public network access is enabled.
+        # Specifies whether public network access is enabled.
         # 
-        # The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+        # By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
         self.internet_spec = internet_spec
         # The message retention period. Unit: hours.
         # 
-        # For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+        # For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
         # 
-        # The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+        # The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
         self.message_retention_time = message_retention_time
-        # The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.msg_process_spec = msg_process_spec
-        # The ratio of message sending to message receiving.
+        # The ratio of sent messages to received messages.
         self.send_receive_ratio = send_receive_ratio
-        # Indicates whether the instance supports enabling burstable elastic capacity beyond the base specification.
+        # Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
         # 
-        # After burstable elastic capacity is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing fees](https://help.aliyun.com/document_detail/427237.html).
+        # After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
         # 
-        # > Only instances of specific specifications support burstable elastic capacity. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+        # > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
         self.support_auto_scaling = support_auto_scaling
 
     def validate(self):
@@ -1118,11 +1125,11 @@ class GetInstanceResponseBodyDataAclInfo(DaraModel):
         acl_types: List[str] = None,
         default_vpc_auth_free: bool = None,
     ):
-        # The authentication type of the instance. This parameter is deprecated. Use the aclTypes parameter instead.
+        # The authentication type of the instance. **[Deprecated]** We recommend that you use the aclTypes field.
         self.acl_type = acl_type
-        # The authentication types of the instance.
+        # The list of authentication types for the instance.
         self.acl_types = acl_types
-        # Indicates whether the authentication-free in VPC feature is enabled.
+        # Specifies whether authentication-free access over the internal network is enabled.
         self.default_vpc_auth_free = default_vpc_auth_free
 
     def validate(self):
@@ -1162,7 +1169,7 @@ class GetInstanceResponseBodyDataAccountInfo(DaraModel):
         self,
         username: str = None,
     ):
-        # The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code for identity verification.
+        # The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
         self.username = username
 
     def validate(self):

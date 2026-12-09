@@ -17,11 +17,11 @@ class DeleteConsumerGroupSubscriptionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+        # The access denial details. This parameter is returned only when access is denied due to insufficient RAM permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
-        # The returned result.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code

@@ -21,7 +21,7 @@ class ListMigrationOperationsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -33,7 +33,7 @@ class ListMigrationOperationsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -178,9 +178,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         stage_type: str = None,
         update_time: str = None,
     ):
-        # The operation business status.
+        # The business status of the operation.
         self.business_status = business_status
-        # The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The migration ID.
         self.migration_id = migration_id
@@ -190,9 +190,9 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         # 
         # 
         # > 
-        # > - During the message migration stage, the operation object is the topic name.
+        # > - In the message migration stage, the operation object is the topic name.
         self.operation_key = operation_key
-        # The operation parameter.
+        # The operation parameters.
         self.operation_param = operation_param
         # The operation result.
         self.operation_result = operation_result
@@ -202,7 +202,7 @@ class ListMigrationOperationsResponseBodyDataList(DaraModel):
         self.operation_type = operation_type
         # The migration stage type.
         self.stage_type = stage_type
-        # The update time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
 
     def validate(self):

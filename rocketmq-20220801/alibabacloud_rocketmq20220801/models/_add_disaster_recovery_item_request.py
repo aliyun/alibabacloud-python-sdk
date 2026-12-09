@@ -55,17 +55,17 @@ class AddDisasterRecoveryItemRequestTopics(DaraModel):
         region_id: str = None,
         topic_name: str = None,
     ):
-        # The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.
+        # The ID of the consumer group. Required for active-active bidirectional backup.
         self.consumer_group_id = consumer_group_id
-        # The delivery order of messages to the target instance. Valid values for the parameter:
-        # - Concurrently: concurrent delivery
-        # - Orderly: ordered delivery
+        # The order in which messages are delivered to the target instance. Valid values for the parameter:
+        # - Concurrently: Concurrent delivery.
+        # - Orderly: Ordered delivery.
         self.delivery_order_type = delivery_order_type
         # The instance ID. If instanceType is set to EXTERNAL_ROCKETMQ, an instance ID is automatically generated. You can obtain this ID by querying the backup plan.
         self.instance_id = instance_id
         # The instance type. Valid values:
-        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-        #   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+        # - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        # - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
         # The region ID.
         self.region_id = region_id

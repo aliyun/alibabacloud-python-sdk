@@ -19,21 +19,21 @@ class ListMetricMetaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Error code
+        # The error code.
         self.code = code
-        # Return result
+        # The returned data.
         self.data = data
-        # Dynamic error code
+        # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message.
         self.dynamic_message = dynamic_message
-        # HTTP status code
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Error message
+        # The error message.
         self.message = message
-        # Request ID
+        # The request ID.
         self.request_id = request_id
-        # Whether the operation was successful
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -108,13 +108,13 @@ class ListMetricMetaResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # Paged data
+        # The paged data.
         self.list = list
-        # Current page number
+        # The current page number.
         self.page_number = page_number
-        # Page size
+        # The number of entries per page.
         self.page_size = page_size
-        # Total record count
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -170,11 +170,11 @@ class ListMetricMetaResponseBodyDataList(DaraModel):
         description: str = None,
         metric_name: str = None,
     ):
-        # Monitoring item tag
+        # The tag of the monitoring metric.
         self.category = category
-        # Monitoring item description
+        # The description of the monitoring metric.
         self.description = description
-        # Monitoring item name
+        # The name of the monitoring metric.
         self.metric_name = metric_name
 
     def validate(self):

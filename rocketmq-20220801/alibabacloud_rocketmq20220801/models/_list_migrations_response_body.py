@@ -33,7 +33,7 @@ class ListMigrationsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -108,11 +108,11 @@ class ListMigrationsResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The paged data.
+        # The paginated data.
         self.list = list
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The total number of records.
         self.total_count = total_count
@@ -177,7 +177,7 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         update_time: str = None,
         user_id: str = None,
     ):
-        # The creation time, in YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
         # The current migration stage.
         self.current_stage = current_stage
@@ -188,17 +188,17 @@ class ListMigrationsResponseBodyDataList(DaraModel):
         # The migration source.
         self.migration_source = migration_source
         # The migration status. Valid values:
-        #  - CREATED: Created.
-        #  - MIGRATING: Migrating.
-        #  - COMPLETED: Completed.
-        #  - CANCELLED: Cancelled.
+        #  - CREATED: created
+        #  - MIGRATING: migrating
+        #  - COMPLETED: completed
+        #  - CANCELLED: canceled
         self.migration_status = migration_status
         # The migration target.
         self.migration_target = migration_target
         # The migration type. Valid values:
-        #  - INSTANCE_MIGRATION: instance migration
+        # - INSTANCE_MIGRATION: instance migration
         self.migration_type = migration_type
-        # The modification time, in YYYY-MM-DD HH:mm:ss format.
+        # The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
         # The user ID.
         self.user_id = user_id
@@ -291,10 +291,10 @@ class ListMigrationsResponseBodyDataListMigrationTarget(DaraModel):
         target_data: Any = None,
         target_type: str = None,
     ):
-        # The migration target data.
+        # The target data.
         self.target_data = target_data
-        # The migration target type. Valid values:
-        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+        # The target type. Valid values:
+        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
         self.target_type = target_type
 
     def validate(self):
@@ -329,11 +329,11 @@ class ListMigrationsResponseBodyDataListMigrationSource(DaraModel):
         source_data: Any = None,
         source_type: str = None,
     ):
-        # The migration source data.
+        # The source data.
         self.source_data = source_data
-        # The migration source type. Valid values:
-        #  - EXTERNAL_INSTANCE: External instance.
-        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+        # The source type. Valid values:
+        #  - EXTERNAL_INSTANCE: external instance
+        #  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
         self.source_type = source_type
 
     def validate(self):
@@ -372,15 +372,15 @@ class ListMigrationsResponseBodyDataListCurrentStage(DaraModel):
         # The stage data.
         self.stage_data = stage_data
         # The stage status. Valid values:
-        #  - INIT: Not started.
-        #  - DOING: In progress.
-        #  - DONE: Completed.
+        #  - INIT: not started
+        #  - DOING: in progress
+        #  - DONE: completed
         self.stage_status = stage_status
         # The stage type. Valid values:
-        #  - CONNECT_NETWORK: Network connection.
-        #  - MIGRATE_METADATA: Metadata migration.
-        #  - REPLACE_ENDPOINT: Endpoint replacement.
-        #  - MIGRATE_MESSAGE: Message migration.
+        #  - CONNECT_NETWORK: network connection
+        #  - MIGRATE_METADATA: metadata migration
+        #  - REPLACE_ENDPOINT: endpoint replacement
+        #  - MIGRATE_MESSAGE: message migration
         self.stage_type = stage_type
 
     def validate(self):

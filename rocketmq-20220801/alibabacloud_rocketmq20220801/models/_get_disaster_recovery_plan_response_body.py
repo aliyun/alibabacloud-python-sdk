@@ -20,7 +20,7 @@ class GetDisasterRecoveryPlanResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details. This field is returned only when the request is denied because the RAM user does not have the required permissions.
+        # The details of the access denial. This parameter is returned only when user access is denied due to lack of RAM permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
@@ -36,7 +36,7 @@ class GetDisasterRecoveryPlanResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -124,34 +124,34 @@ class GetDisasterRecoveryPlanResponseBodyData(DaraModel):
         sync_checkpoint_enabled: bool = None,
         update_time: str = None,
     ):
-        # Specifies whether automatic consumer automatic synchronization is enabled.
+        # Specifies whether automatic synchronization of consumer offsets is enabled.
         # 
-        # > This field is valid only when consumer automatic synchronization is enabled, that is, when the `syncCheckpointEnabled` field is set to true.
+        # > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
         self.auto_sync_checkpoint = auto_sync_checkpoint
-        # The creation time, in YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
         # The extended information.
         self.ext_info = ext_info
-        # The instances participating in the backup plan.
+        # The instances that participate in the backup plan.
         self.instances = instances
-        # The plan description.
+        # The description of the plan.
         self.plan_desc = plan_desc
-        # The plan ID.
+        # The ID of the plan.
         self.plan_id = plan_id
-        # The plan name.
+        # The name of the plan.
         self.plan_name = plan_name
-        # The plan status. Valid values:
-        #   - CREATED: created.
-        #   - RUNNING: running.
-        #   - DELETED: deleted.
+        # The status of the plan. Valid values:
+        # - CREATED: Created.
+        # - RUNNING: Running.
+        # - DELETED: Deleted.
         self.plan_status = plan_status
-        # The plan type. Valid values:
-        #   - ACTIVE_PASSIVE: one-way backup.
-        #   - ACTIVE_ACTIVE: two-way backup.
+        # The type of the plan. Valid values:
+        # - ACTIVE_PASSIVE: One-way backup.
+        # - ACTIVE_ACTIVE: Two-way backup.
         self.plan_type = plan_type
         # Specifies whether consumer offset synchronization is enabled.
         self.sync_checkpoint_enabled = sync_checkpoint_enabled
-        # The modification time, in YYYY-MM-DD HH:mm:ss format.
+        # The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.update_time = update_time
 
     def validate(self):
@@ -262,29 +262,29 @@ class GetDisasterRecoveryPlanResponseBodyDataInstances(DaraModel):
     ):
         # The authentication method.
         self.auth_type = auth_type
-        # The consumer group ID used to pull messages from the source instance.
+        # The ID of the consumer group, which is used to pull messages from the source instance.
         self.consumer_group_id = consumer_group_id
-        # The endpoint address.
+        # The endpoint.
         self.endpoint_url = endpoint_url
         # The instance ID.
         self.instance_id = instance_id
-        # The instance role.
+        # The role of the instance.
         self.instance_role = instance_role
-        # The instance type.
+        # The type of the instance.
         self.instance_type = instance_type
         # The message filtering property.
         self.message_property = message_property
         # The network type.
         self.network_type = network_type
-        # The authentication password.
+        # The password for authentication.
         self.password = password
-        # The region where the instance resides.
+        # The region where the instance is deployed.
         self.region_id = region_id
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
-        # The authentication username.
+        # The username for authentication.
         self.username = username
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
         # VPC ID
         self.vpc_id = vpc_id

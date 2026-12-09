@@ -21,7 +21,7 @@ class ExecuteMigrationOperationResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The return result.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -33,7 +33,7 @@ class ExecuteMigrationOperationResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -115,9 +115,9 @@ class ExecuteMigrationOperationResponseBodyData(DaraModel):
         stage_type: str = None,
         update_time: str = None,
     ):
-        # The operation business status.
+        # The business status of the operation.
         self.business_status = business_status
-        # The creation time, in YYYY-MM-DD HH:mm:ss format.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The migration ID.
         self.migration_id = migration_id
@@ -125,7 +125,7 @@ class ExecuteMigrationOperationResponseBodyData(DaraModel):
         self.operation_id = operation_id
         # The primary key of the operation object.
         self.operation_key = operation_key
-        # The operation parameter.
+        # The operation parameters.
         self.operation_param = operation_param
         # The operation result.
         self.operation_result = operation_result
@@ -135,7 +135,7 @@ class ExecuteMigrationOperationResponseBodyData(DaraModel):
         self.operation_type = operation_type
         # The migration stage type.
         self.stage_type = stage_type
-        # The modification time, in YYYY-MM-DD HH:mm:ss format.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
 
     def validate(self):

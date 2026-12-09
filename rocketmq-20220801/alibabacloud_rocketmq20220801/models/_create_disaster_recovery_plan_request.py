@@ -23,13 +23,14 @@ class CreateDisasterRecoveryPlanRequest(DaraModel):
         self.auto_sync_checkpoint = auto_sync_checkpoint
         # The instances involved in the backup plan. This parameter is required.
         self.instances = instances
-        # The description of the plan.
+        # The description of the backup plan.
         self.plan_desc = plan_desc
-        # The name of the plan. This parameter is required.
+        # The name of the backup plan. This parameter is required.
         self.plan_name = plan_name
-        # The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html). Valid values:
-        #   - ACTIVE_PASSIVE: one-way backup
-        #   - ACTIVE_ACTIVE: two-way backup
+        # The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html).
+        # Valid values:
+        #   - ACTIVE_PASSIVE: One-way backup.
+        #   - ACTIVE_ACTIVE: Two-way backup.
         self.plan_type = plan_type
         # Specifies whether to enable consumer offset synchronization.
         self.sync_checkpoint_enabled = sync_checkpoint_enabled
@@ -111,10 +112,10 @@ class CreateDisasterRecoveryPlanRequestInstances(DaraModel):
         vpc_id: str = None,
     ):
         # The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:
-        #   - NO_AUTH: no authentication
-        #   - ACL_AUTH: ACL authentication
+        #   - NO_AUTH: No authentication.
+        #   - ACL_AUTH: ACL authentication.
         self.auth_type = auth_type
-        # The ID of the consumer group, which is used to pull messages from the source instance.
+        # The ID of the consumer group used to pull messages from the source instance.
         # <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice>
         self.consumer_group_id = consumer_group_id
         # The endpoint URL. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ.
@@ -122,18 +123,18 @@ class CreateDisasterRecoveryPlanRequestInstances(DaraModel):
         # The instance ID. This parameter is not required if instanceType is set to EXTERNAL_ROCKETMQ. This parameter is required if instanceType is set to ALIYUN_ROCKETMQ.
         self.instance_id = instance_id
         # The role of the instance. Valid values:
-        #   - ACTIVE: primary
-        #   - PASSIVE: secondary
+        #   - ACTIVE: Primary.
+        #   - PASSIVE: Secondary.
         self.instance_role = instance_role
         # The type of the instance. Valid values:
-        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-        #   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        #   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
         # The message filtering property. When a message is synchronized to the destination cluster, this property is automatically added to the message for SQL-based filtering during message consumption.
         self.message_property = message_property
         # The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:
-        #   - TCP_INTERNET: TCP over the Internet
-        #   - TCP_VPC: TCP over a VPC
+        #   - TCP_INTERNET: TCP over the Internet.
+        #   - TCP_VPC: TCP over a VPC.
         self.network_type = network_type
         # The password for authentication. This parameter is required if authType is set to ACL_AUTH. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ.
         self.password = password

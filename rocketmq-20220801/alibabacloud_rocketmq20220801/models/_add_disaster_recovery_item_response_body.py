@@ -17,7 +17,7 @@ class AddDisasterRecoveryItemResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details. This parameter is returned only when user access is denied due to lack of RAM permissions.
+        # The details of the access denial. This parameter is returned only when access is denied due to lack of RAM permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
@@ -33,7 +33,7 @@ class AddDisasterRecoveryItemResponseBody(DaraModel):
         self.message = message
         # The request ID. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the execution was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

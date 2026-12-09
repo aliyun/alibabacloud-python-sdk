@@ -15,11 +15,11 @@ class CreateInstanceAclRequest(DaraModel):
         resource_name: str = None,
         resource_type: str = None,
     ):
-        # The type of the authorized operation.
+        # The authorized operation types.
         # 
-        # Valid operations vary by resource type:
-        # - Topic: Pub, Sub, and Pub|Sub
-        # - Consumer group: Sub
+        # The following operation types are supported for different resource types:
+        # - Topic: Pub, Sub, and Pub|Sub.
+        # - Consumer group: Sub.
         # 
         # This parameter is required.
         self.actions = actions
@@ -33,7 +33,7 @@ class CreateInstanceAclRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_name = resource_name
-        # The type of the authorized resource.
+        # The authorized resource type.
         # 
         # This parameter is required.
         self.resource_type = resource_type

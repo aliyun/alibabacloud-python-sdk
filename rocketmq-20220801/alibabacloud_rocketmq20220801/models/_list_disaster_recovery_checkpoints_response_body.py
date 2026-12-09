@@ -21,7 +21,7 @@ class ListDisasterRecoveryCheckpointsResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,7 +31,7 @@ class ListDisasterRecoveryCheckpointsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success
@@ -173,11 +173,11 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataList(DaraModel):
         source_progress: main_models.ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress = None,
         target_progress: main_models.ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress = None,
     ):
-        # The consumer offset checkpoint ID.
+        # The ID of the consumer offset.
         self.checkpoint_id = checkpoint_id
         # The ID of the backup mapping.
         self.item_id = item_id
-        # The most recent synchronization time. The value is a UNIX timestamp in milliseconds.
+        # The last synchronization time. The value is a UNIX timestamp in milliseconds.
         self.last_sync_time = last_sync_time
         # The ID of the backup plan.
         self.plan_id = plan_id
@@ -252,13 +252,13 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress(DaraMode
         region_id: str = None,
         topic_name: str = None,
     ):
-        # The consumer group ID.
+        # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type. Valid values:
-        # - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-        # - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+        # The instance type.
+        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        #   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
         # The latest fetch time. The value is a UNIX timestamp in milliseconds.
         self.last_fetch_time = last_fetch_time
@@ -266,7 +266,7 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress(DaraMode
         self.progress_data = progress_data
         # The region ID.
         self.region_id = region_id
-        # The topic name.
+        # The name of the topic.
         self.topic_name = topic_name
 
     def validate(self):
@@ -366,21 +366,21 @@ class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress(DaraMode
         region_id: str = None,
         topic_name: str = None,
     ):
-        # The consumer group ID.
+        # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type. Valid values:
-        # - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-        # - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+        # The instance type.
+        #   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+        #   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
         self.instance_type = instance_type
-        # The most recent fetch time. The value is a UNIX timestamp in milliseconds.
+        # The last fetch time. The value is a UNIX timestamp in milliseconds.
         self.last_fetch_time = last_fetch_time
         # The consumer offset data.
         self.progress_data = progress_data
         # The region ID.
         self.region_id = region_id
-        # The topic name.
+        # The name of the topic.
         self.topic_name = topic_name
 
     def validate(self):

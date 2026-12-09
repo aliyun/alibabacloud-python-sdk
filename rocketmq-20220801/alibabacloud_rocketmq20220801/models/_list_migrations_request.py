@@ -16,19 +16,19 @@ class ListMigrationsRequest(DaraModel):
         # The filter conditions for the query.
         self.filter = filter
         # The migration type. Valid values:
-        #  - INSTANCE_MIGRATION: instance migration
+        # - INSTANCE_MIGRATION: instance migration
         # 
         # This parameter is required.
         self.migration_type = migration_type
-        # The page number of the page to return.
+        # The page number.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

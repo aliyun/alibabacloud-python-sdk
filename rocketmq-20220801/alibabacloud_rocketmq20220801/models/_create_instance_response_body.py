@@ -28,9 +28,9 @@ class CreateInstanceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request ID is unique and can be used to troubleshoot issues.
+        # The request ID. Each request ID is unique and can be used to troubleshoot and locate issues.
         self.request_id = request_id
-        # Indicates whether the operation is successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

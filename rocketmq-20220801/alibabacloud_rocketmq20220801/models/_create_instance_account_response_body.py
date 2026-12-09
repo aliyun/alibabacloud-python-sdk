@@ -21,7 +21,7 @@ class CreateInstanceAccountResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
-        # The response data.
+        # The returned result.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code

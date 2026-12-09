@@ -21,13 +21,13 @@ class GetConsumerGroupSubscriptionResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The data returned.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message.
         self.dynamic_message = dynamic_message
-        # The response code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
@@ -114,7 +114,7 @@ class GetConsumerGroupSubscriptionResponseBodyData(DaraModel):
     ):
         # The connection details.
         self.connection_dto = connection_dto
-        # The subscription details.
+        # The subscription information.
         self.subscription_dto = subscription_dto
 
     def validate(self):
@@ -162,22 +162,19 @@ class GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO(DaraModel):
         self.consumer_group_id = consumer_group_id
         # The filter expression.
         self.filter_expression = filter_expression
-        # The type of the filter expression. Valid values:
-        # 
-        # *   SQL: filters messages by using SQL expressions.
-        # *   TAG: filters messages by using tags.
+        # The filter expression type. Valid values:
+        # - SQL: SQL filtering.
+        # - TAG: Tag filtering.
         self.filter_expression_type = filter_expression_type
         # The consumption mode of the consumer group. Valid values:
-        # 
-        # *   BROADCASTING: broadcasting consumption
-        # *   CLUSTERING: clustering consumption
+        # - BROADCASTING: Broadcasting consumption.
+        # - CLUSTERING: Clustering consumption.
         self.message_model = message_model
         # The subscription status. Valid values:
-        # 
-        # *   ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.
-        # *   OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.
+        # - ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.
+        # - OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.
         self.subscription_status = subscription_status
-        # The topic to which the consumer group subscribes.
+        # The subscribed topic.
         self.topic_name = topic_name
 
     def validate(self):
@@ -242,16 +239,15 @@ class GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO(DaraModel):
     ):
         # The client ID.
         self.client_id = client_id
-        # The public IP address of the host.
+        # The IP address of the host or the Internet egress IP address.
         self.egress_ip = egress_ip
-        # The host name.
+        # The hostname.
         self.hostname = hostname
-        # The language used by the client.
+        # The client language.
         self.language = language
         # The consumption mode of the consumer group. Valid values:
-        # 
-        # *   BROADCASTING: broadcasting consumption
-        # *   CLUSTERING: clustering consumption
+        # - BROADCASTING: Broadcasting consumption.
+        # - CLUSTERING: Clustering consumption.
         self.message_model = message_model
         # The client version.
         self.version = version

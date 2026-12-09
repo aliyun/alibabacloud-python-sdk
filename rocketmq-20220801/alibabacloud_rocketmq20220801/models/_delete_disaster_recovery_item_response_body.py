@@ -17,11 +17,11 @@ class DeleteDisasterRecoveryItemResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial. This field is returned only when the request is denied due to insufficient RAM permissions.
+        # The details of the access denial. This field is returned only when access is denied because the RAM user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code

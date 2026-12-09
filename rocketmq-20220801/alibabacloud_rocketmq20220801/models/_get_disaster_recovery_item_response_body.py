@@ -20,7 +20,7 @@ class GetDisasterRecoveryItemResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+        # The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code
@@ -36,7 +36,7 @@ class GetDisasterRecoveryItemResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -120,24 +120,24 @@ class GetDisasterRecoveryItemResponseBodyData(DaraModel):
         topics: List[main_models.GetDisasterRecoveryItemResponseBodyDataTopics] = None,
         update_time: str = None,
     ):
-        # The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The creation time. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The extended information.
         self.ext_info = ext_info
         # The ID of the backup plan.
         self.item_id = item_id
-        # The status of the backup mapping. Valid values:
-        # - CREATING: Being created.
-        # - CHANGING: Being modified.
-        # - RUNNING: Running.
-        # - MANUAL_STOPPED: Manually stopped.
-        # - OVERDUE_STOPPED: Stopped due to overdue payment.
+        # The backup mapping status. Valid values:
+        # - CREATING: The mapping is being created.
+        # - CHANGING: The mapping is being changed.
+        # - RUNNING: The mapping is running.
+        # - MANUAL_STOPPED: The mapping is manually stopped.
+        # - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
         self.item_status = item_status
         # The mapping ID.
         self.plan_id = plan_id
         # The topics included in the backup mapping.
         self.topics = topics
-        # The update time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The update time. The format is YYYY-MM-DD HH:mm:ss.
         self.update_time = update_time
 
     def validate(self):
@@ -216,9 +216,7 @@ class GetDisasterRecoveryItemResponseBodyDataTopics(DaraModel):
     ):
         # The consumer group ID.
         self.consumer_group_id = consumer_group_id
-        # The ordering of message delivery to the target instance.
-        # 
-        # The parameter has the following valid values:
+        # The order in which messages are delivered to the target instance. Valid values for this parameter:
         # - Concurrently: Concurrent delivery.
         # - Orderly: Ordered delivery.
         self.delivery_order_type = delivery_order_type

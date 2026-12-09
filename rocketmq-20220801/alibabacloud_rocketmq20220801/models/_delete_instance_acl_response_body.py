@@ -17,7 +17,7 @@ class DeleteInstanceAclResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
+        # The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code

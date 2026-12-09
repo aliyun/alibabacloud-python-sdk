@@ -17,7 +17,7 @@ class DeleteInstanceIpWhitelistResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+        # The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.
         self.access_denied_detail = access_denied_detail
         # The error code.
         self.code = code

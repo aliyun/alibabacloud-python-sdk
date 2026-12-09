@@ -19,7 +19,7 @@ class GetConsumeTimespanResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The data returned.
+        # The returned data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -29,7 +29,7 @@ class GetConsumeTimespanResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The unique ID of the request. Use this ID to troubleshoot issues.
+        # The request ID. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success
@@ -108,17 +108,17 @@ class GetConsumeTimespanResponseBodyData(DaraModel):
         min_timestamp: int = None,
         topic_name: str = None,
     ):
-        # The last time the consumer group consumed a message from this topic.
+        # The latest time when the current group consumed messages from the topic.
         self.consume_timestamp = consume_timestamp
         # The ID of the consumer group.
         self.consumer_group_id = consumer_group_id
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The production time of the latest message in the topic.
+        # The production time of the latest message currently stored in the topic.
         self.max_timestamp = max_timestamp
-        # The production time of the earliest message in the topic.
+        # The production time of the earliest message currently stored in the topic.
         self.min_timestamp = min_timestamp
-        # The topic to which the consumer group subscribes.
+        # The topic to which the specified consumer group subscribes.
         self.topic_name = topic_name
 
     def validate(self):

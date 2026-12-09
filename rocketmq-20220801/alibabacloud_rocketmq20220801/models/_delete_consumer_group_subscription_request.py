@@ -15,9 +15,9 @@ class DeleteConsumerGroupSubscriptionRequest(DaraModel):
         # 
         # This parameter is required.
         self.filter_expression = filter_expression
-        # The type of the filter expression. Valid values:
-        # - SQL: SQL filtering
-        # - TAG: tag filtering
+        # The filter expression type. Valid values:
+        # - SQL: SQL filtering.
+        # - TAG: Tag filtering.
         # 
         # This parameter is required.
         self.filter_type = filter_type

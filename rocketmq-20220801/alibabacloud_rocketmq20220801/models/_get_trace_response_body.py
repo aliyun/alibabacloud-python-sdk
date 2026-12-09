@@ -21,7 +21,7 @@ class GetTraceResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The returned result.
+        # The response data.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
@@ -31,9 +31,9 @@ class GetTraceResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message.
         self.message = message
-        # The request ID. Each request has a unique ID that you can use to troubleshoot issues.
+        # The request ID. Each request ID is unique and can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -111,15 +111,15 @@ class GetTraceResponseBodyData(DaraModel):
         region_id: str = None,
         topic_name: str = None,
     ):
-        # The broker message trace information.
+        # The broker trace information.
         self.broker_info = broker_info
-        # The consumer message trace information.
+        # The consumer trace information.
         self.consumer_infos = consumer_infos
         # The instance ID.
         self.instance_id = instance_id
         # The message information.
         self.message_info = message_info
-        # The producer message trace information.
+        # The producer trace information.
         self.producer_info = producer_info
         # The region ID.
         self.region_id = region_id
@@ -204,7 +204,7 @@ class GetTraceResponseBodyDataProducerInfo(DaraModel):
         self,
         records: List[main_models.GetTraceResponseBodyDataProducerInfoRecords] = None,
     ):
-        # The list of producer records.
+        # The list of production records.
         self.records = records
 
     def validate(self):
@@ -249,23 +249,23 @@ class GetTraceResponseBodyDataProducerInfoRecords(DaraModel):
         recall_time: str = None,
         user_name: str = None,
     ):
-        # The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.
+        # The arrival time. Format: YYYY-MM-DD HH:mm:ss.
         self.arrive_time = arrive_time
         # The hostname.
         self.client_host = client_host
-        # The dead-letter queue message ID.
+        # The message ID in the dead-letter queue.
         self.dlq_origin_message_id = dlq_origin_message_id
         # The dead-letter queue topic.
         self.dlq_origin_topic = dlq_origin_topic
         # The message source.
         self.message_source = message_source
-        # The time taken to send the message.
+        # The send duration.
         self.produce_duration = produce_duration
         # The send status.
         self.produce_status = produce_status
-        # The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
         self.produce_time = produce_time
-        # The time when the recall request was initiated. This field is non-empty when messageSource is "recall".
+        # The time when the recall request was initiated. This field is not empty when the messageSource is recall.
         self.recall_time = recall_time
         # The producer name.
         self.user_name = user_name
@@ -366,15 +366,15 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
     ):
         # The message body.
         self.body = body
-        # The origin of the message.
+        # The host that generated the message.
         self.born_host = born_host
-        # The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
         self.born_time = born_time
         # The instance ID.
         self.instance_id = instance_id
         # The lite topic name.
         self.lite_topic_name = lite_topic_name
-        # The previous sharding key. This field is exclusive to ordered messages.
+        # The message group. This field was previously known as the sharding key and is specific to ordered messages.
         self.message_group = message_group
         # The message ID.
         self.message_id = message_id
@@ -386,9 +386,9 @@ class GetTraceResponseBodyDataMessageInfo(DaraModel):
         self.message_type = message_type
         # The region ID.
         self.region_id = region_id
-        # The log broker address where the message is stored.
+        # The log broker where the message is stored.
         self.store_host = store_host
-        # The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
         self.store_time = store_time
         # The topic name.
         self.topic_name = topic_name
@@ -520,7 +520,7 @@ class GetTraceResponseBodyDataConsumerInfos(DaraModel):
         self.consume_status = consume_status
         # The consumer group ID.
         self.consumer_group_id = consumer_group_id
-        # The dead-letter message information.
+        # The dead-letter information.
         self.dead_letter_info = dead_letter_info
         # Indicates whether the message is a dead-letter message.
         self.dead_message = dead_message
@@ -673,9 +673,9 @@ class GetTraceResponseBodyDataConsumerInfosRecordsOperations(DaraModel):
     ):
         # Indicates whether the message is a dead-letter message.
         self.dead_message = dead_message
-        # The invisible time, in milliseconds.
+        # The invisibility duration in milliseconds.
         self.invisible_time = invisible_time
-        # The operation time, in YYYY-MM-DD HH:mm:ss format.
+        # The operation time. Format: YYYY-MM-DD HH:mm:ss.
         self.operate_time = operate_time
         # The operation type.
         self.operate_type = operate_type
@@ -727,7 +727,7 @@ class GetTraceResponseBodyDataConsumerInfosDeadLetterInfo(DaraModel):
     ):
         # The message ID.
         self.message_id = message_id
-        # The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.
+        # The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
         self.to_dlq_time = to_dlq_time
         # The topic name.
         self.topic_name = topic_name
@@ -772,13 +772,13 @@ class GetTraceResponseBodyDataBrokerInfo(DaraModel):
         preset_delay_time: str = None,
         recall_result: str = None,
     ):
-        # The scheduled message status.
+        # The scheduled status.
         self.delay_status = delay_status
         # The list of operations.
         self.operations = operations
-        # The preset delivery time, in YYYY-MM-DD HH:mm:ss format.
+        # The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
         self.preset_delay_time = preset_delay_time
-        # The recall result. This field is non-empty when a recall record exists.
+        # The recall result. This field is not empty when a recall record exists.
         self.recall_result = recall_result
 
     def validate(self):
@@ -833,7 +833,7 @@ class GetTraceResponseBodyDataBrokerInfoOperations(DaraModel):
         operate_time: str = None,
         operate_type: str = None,
     ):
-        # The operation time, in YYYY-MM-DD HH:mm:ss format.
+        # The operation time. Format: YYYY-MM-DD HH:mm:ss.
         self.operate_time = operate_time
         # The operation type.
         self.operate_type = operate_type

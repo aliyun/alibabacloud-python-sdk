@@ -17,12 +17,12 @@ class ListMigrationOperationsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The operation business status.
+        # The business status of the operation.
         self.business_status = business_status
-        # The filter condition for the query.
+        # The filter conditions for the query.
         # 
         # >
-        # > - Supports filtering by operationKey, which is the topic name.
+        # > - Supports filtering based on the operationKey, which is the topic name.
         self.filter = filter
         # The instance ID.
         self.instance_id = instance_id
@@ -32,11 +32,11 @@ class ListMigrationOperationsRequest(DaraModel):
         # 
         # This parameter is required.
         self.operation_type = operation_type
-        # The page number of the results to return.
+        # The page number.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The page size, which specifies the maximum number of results to return per page.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size

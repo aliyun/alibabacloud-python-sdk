@@ -1,3 +1,32 @@
+2026-12-09 Version: 6.0.0
+- Delete API CreateAgentConversation.
+- Delete API CreateInstanceInspection.
+- Delete API DeleteAgentConversation.
+- Delete API DeleteInstanceInspection.
+- Delete API GetAgentConversation.
+- Delete API GetAgentConversationEvents.
+- Delete API GetAgentConversationTimeline.
+- Delete API GetInstanceInspection.
+- Delete API GetInstanceInspectionReport.
+- Delete API GetInstanceInspectionRun.
+- Delete API ListAgentConversations.
+- Delete API ListInspectionTemplates.
+- Delete API ListInstanceInspectionResources.
+- Delete API ListInstanceInspectionRuns.
+- Delete API ListInstanceInspections.
+- Delete API RespondAgentConversationAction.
+- Delete API RunInstanceInspection.
+- Delete API SendAgentConversationMessage.
+- Delete API SteerAgentConversation.
+- Delete API StopAgentConversation.
+- Delete API UpdateAgentConversation.
+- Delete API UpdateAgentConversationShareScope.
+- Delete API UpdateInstanceInspection.
+- Delete API UploadAgentConversationLog.
+- Update API CreateInstance: add request parameters body.productInfo.chipType.
+- Update API GetInstance: add response parameters Body.data.productInfo.chipType.
+
+
 2026-10-26 Version: 5.1.0
 - Support API CreateAgentConversation.
 - Support API CreateInstanceInspection.

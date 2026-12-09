@@ -12,15 +12,15 @@ class ListDisasterRecoveryCheckpointsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The filter condition.
+        # The filter conditions.
         self.filter = filter
-        # The instance ID of the source instance.
+        # The source instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The current page number, starting from 1.
+        # The current page number. Pages start from 1.
         self.page_number = page_number
-        # The page size. The maximum number of results to return per page.
+        # The page size, which specifies the maximum number of entries to return per page.
         self.page_size = page_size
 
     def validate(self):
