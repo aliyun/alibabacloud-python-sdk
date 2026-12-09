@@ -12,7 +12,9 @@ class EcIdAccountId(DaraModel):
         account_ids: List[int] = None,
         ec_id: str = None,
     ):
+        # The list of accessed accounts. An empty value indicates that all accounts under the current entity ID are selected.
         self.account_ids = account_ids
+        # The enterprise entity ID.
         self.ec_id = ec_id
 
     def validate(self):

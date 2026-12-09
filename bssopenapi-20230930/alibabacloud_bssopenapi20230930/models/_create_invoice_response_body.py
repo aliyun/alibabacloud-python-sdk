@@ -16,7 +16,7 @@ class CreateInvoiceResponseBody(DaraModel):
     ):
         # The data list.
         self.data = data
-        # The metadata of the response structure.
+        # The response structure metadata.
         self.metadata = metadata
         # The request ID.
         self.request_id = request_id
@@ -76,7 +76,7 @@ class CreateInvoiceResponseBodyData(DaraModel):
         self.amount = amount
         # The error code.
         self.error_code = error_code
-        # The invoicing entity.
+        # The invoice issuer.
         self.invoice_issuer = invoice_issuer
         # The error message.
         self.message = message

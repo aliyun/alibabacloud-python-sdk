@@ -19,9 +19,9 @@ class ListConsumeSummaryResponseBody(DaraModel):
         self.data = data
         # The maximum number of records per page used in this query.
         self.max_results = max_results
-        # The query token for the next page. If a non-empty value is returned, pass it as is to the next request and keep other query conditions unchanged. If it is not returned or is empty, pagination ends.
+        # The token for the next page of query results. If a non-empty value is returned, pass it as is in the next request and keep other query conditions unchanged. If the value is not returned or is empty, pagination ends.
         self.next_token = next_token
-        # The unique identifier of the request, used for troubleshooting.
+        # The unique identifier of this request, used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -115,57 +115,57 @@ class ListConsumeSummaryResponseBodyData(DaraModel):
         saving_plan_deduct_list_price: str = None,
         service_entity: str = None,
     ):
-        # The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, it equals AmountAfterPromotionDeduction - CouponAmount.
+        # The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, this value equals `AmountAfterPromotionDeduction - CouponAmount`.
         self.amount_after_coupon_deduction = amount_after_coupon_deduction
-        # The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
+        # The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this stage. When all related fields are available, this value equals `AmountAfterSavingPlanDeduction - PromotionAmount`.
         self.amount_after_promotion_deduction = amount_after_promotion_deduction
-        # The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
+        # The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, this value equals `ListPrice - SavingPlanDeductListPrice`.
         self.amount_after_saving_plan_deduction = amount_after_saving_plan_deduction
-        # The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.
+        # The billing date, which is the consumption date of the cloud product. The format is yyyy-MM-dd. This field has a value only when data is summarized by day.
         self.billing_date = billing_date
-        # The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
+        # The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
         self.billing_formula = billing_formula
         # The billing item code, which identifies the billing item to which the fee belongs.
         self.billing_item_code = billing_item_code
         # The billing item name, which is the display name of the billing item to which the fee belongs.
         self.billing_item_name = billing_item_name
-        # The billing month, which represents the billing month to which the fee belongs, in the format of yyyy-MM.
+        # The billing month, which represents the billing month to which the fee belongs. The format is yyyy-MM.
         self.billing_month = billing_month
         # The usage that is ultimately used for fee calculation. If usage deduction is applied, this value is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
         self.billing_quantity = billing_quantity
         # The usage unit, used in conjunction with BillingQuantity.
         self.billing_quantity_unit = billing_quantity_unit
-        # The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this value is the duration before deduction minus the deducted duration.
+        # The duration, which represents the purchase or usage duration involved in billing. This field has a value only when the billing formula involves time. If duration deduction is applied, this value is the duration before deduction minus the deducted duration.
         self.charge_duration = charge_duration
         # The duration unit, used in conjunction with ChargeDuration.
         self.charge_duration_unit = charge_duration_unit
-        # The billing method. The display name such as prepaid or pay-as-you-go is returned.
+        # The billing method. Returns the display name, such as subscription or pay-as-you-go.
         self.charge_type = charge_type
         # The commodity code, used to uniquely identify a specific commodity under a cloud product.
         self.commodity_code = commodity_code
         # The commodity name, which is the display name of a specific commodity under a cloud product.
         self.commodity_name = commodity_name
-        # The transaction type, which describes the transaction behavior that generated the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. The display name is returned.
+        # The transaction type, which describes the transaction behavior that generated the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. Returns the display name.
         self.consume_type = consume_type
         # The coupon deduction amount, which is the fee covered by coupons. This amount cannot be used for invoicing.
         self.coupon_amount = coupon_amount
         # The currency, which represents the currency used for the list price and amounts in this record. For example, CNY indicates Chinese Yuan.
         self.currency = currency
-        # The summary record identifier, used as an opaque string. It can be empty.
+        # The summary record identifier, used as an opaque string. This field can be empty.
         self.hash_key = hash_key
-        # The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud product generates a bill. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
+        # The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud product generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.
         self.instance_id = instance_id
-        # The resource name, which is the name set by the user for the cloud resource. Whether it is returned depends on whether the product supports querying and whether the resource information is available.
+        # The resource name, which is the name set by the user for the cloud resource. Whether this field is returned depends on whether the product supports querying and whether the resource information is available.
         self.instance_name = instance_name
-        # The specification, used to describe the specification information corresponding to the billing item.
+        # The specifications, used to describe the specification information corresponding to the billing item.
         self.instance_spec = instance_spec
-        # The line item type, which describes the nature of the fee, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. The display name is returned.
+        # The fee type, which describes the nature of the fee generation, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.
         self.line_item_type = line_item_type
-        # The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the list unit price, see ListUnitPrice.
+        # The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this operation is the total amount. For the unit list price, see ListUnitPrice.
         self.list_price = list_price
-        # The price unit, which is the unit corresponding to the list unit price ListUnitPrice, such as CNY/GB.
+        # The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.
         self.list_price_unit = list_price_unit
-        # The list price on the Alibaba Cloud website, which is the list unit price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
+        # The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
         self.list_unit_price = list_unit_price
         # The product code, used to uniquely identify a specific cloud product.
         self.product_code = product_code
@@ -177,21 +177,21 @@ class ListConsumeSummaryResponseBodyData(DaraModel):
         self.purchase_configuration = purchase_configuration
         # The region code, which represents the code of the logical region where the cloud resource is located.
         self.region_code = region_code
-        # The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.
+        # The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.
         self.region_name = region_name
-        # The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) definition. For fee verification, refer to the actual return value of this field.
+        # The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions are applied. In the new version of bills, this corresponds to the "Payable amount (tax-inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
         self.require_amount = require_amount
         # The resource ID, used to uniquely identify a cloud resource in the corresponding cloud product or service.
         self.resource_id = resource_id
-        # The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+        # The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. This may differ from the purchasing account.
         self.resource_owner_account_id = resource_owner_account_id
-        # The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+        # The resource ownership account, which is the name of the account that actually uses the cloud resource instance. This may differ from the purchasing account.
         self.resource_owner_account_name = resource_owner_account_name
-        # The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.
+        # The ID of the resource purchasing account, which is the ID of the account that placed the order for the cloud resource instance.
         self.resource_purchase_account_id = resource_purchase_account_id
-        # The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.
+        # The resource purchasing account, which is the name of the account that placed the order for the cloud resource instance.
         self.resource_purchase_account_name = resource_purchase_account_name
-        # The savings plan deduction amount, which is the committed spend of the savings plan consumed to complete this deduction. It is not the list price amount of the deducted resource and cannot replace SavingPlanDeductListPrice for deduction from the total list price.
+        # The savings plan deduction amount, which is the committed spend of the savings plan consumed to complete this deduction. It is not the list price amount of the deducted resource and cannot replace SavingPlanDeductListPrice when deducting from the total list price.
         self.saving_plan_deduct_amount = saving_plan_deduct_amount
         # The savings plan deduction list price, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
         self.saving_plan_deduct_list_price = saving_plan_deduct_list_price

@@ -15,7 +15,7 @@ class CreateFundAccountTransferRequest(DaraModel):
         to_fund_account_id: int = None,
         transfer_type: str = None,
     ):
-        # The transfer amount.
+        # The transfer amount. The value must be greater than 0.
         # 
         # This parameter is required.
         self.amount = amount

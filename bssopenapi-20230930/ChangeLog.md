@@ -1,3 +1,8 @@
+2026-12-09 Version: 3.1.0
+- Support API ListConsumeDetailSummary.
+- Support API ListSplitDetailSummary.
+
+
 2026-11-16 Version: 3.0.0
 - Support API ListConsumeSummary.
 - Support API ListSplitSummary.

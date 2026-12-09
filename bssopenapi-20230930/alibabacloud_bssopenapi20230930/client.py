@@ -3194,6 +3194,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_saving_plan_user_deduct_rule_with_options_async(request, runtime)
 
+    def list_consume_detail_summary_with_options(
+        self,
+        tmp_req: main_models.ListConsumeDetailSummaryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConsumeDetailSummaryResponse:
+        tmp_req.validate()
+        request = main_models.ListConsumeDetailSummaryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.common_filters):
+            request.common_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.common_filters, 'CommonFilters', 'json')
+        if not DaraCore.is_null(tmp_req.ec_id_account_ids):
+            request.ec_id_account_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ec_id_account_ids, 'EcIdAccountIds', 'json')
+        if not DaraCore.is_null(tmp_req.period):
+            request.period_shrink = Utils.array_to_string_with_specified_style(tmp_req.period, 'Period', 'json')
+        query = {}
+        if not DaraCore.is_null(request.common_filters_shrink):
+            query['CommonFilters'] = request.common_filters_shrink
+        if not DaraCore.is_null(request.dimension_type):
+            query['DimensionType'] = request.dimension_type
+        if not DaraCore.is_null(request.ec_id_account_ids_shrink):
+            query['EcIdAccountIds'] = request.ec_id_account_ids_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nbid):
+            query['Nbid'] = request.nbid
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.period_shrink):
+            query['Period'] = request.period_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConsumeDetailSummary',
+            version = '2023-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConsumeDetailSummaryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_consume_detail_summary_with_options_async(
+        self,
+        tmp_req: main_models.ListConsumeDetailSummaryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListConsumeDetailSummaryResponse:
+        tmp_req.validate()
+        request = main_models.ListConsumeDetailSummaryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.common_filters):
+            request.common_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.common_filters, 'CommonFilters', 'json')
+        if not DaraCore.is_null(tmp_req.ec_id_account_ids):
+            request.ec_id_account_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ec_id_account_ids, 'EcIdAccountIds', 'json')
+        if not DaraCore.is_null(tmp_req.period):
+            request.period_shrink = Utils.array_to_string_with_specified_style(tmp_req.period, 'Period', 'json')
+        query = {}
+        if not DaraCore.is_null(request.common_filters_shrink):
+            query['CommonFilters'] = request.common_filters_shrink
+        if not DaraCore.is_null(request.dimension_type):
+            query['DimensionType'] = request.dimension_type
+        if not DaraCore.is_null(request.ec_id_account_ids_shrink):
+            query['EcIdAccountIds'] = request.ec_id_account_ids_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nbid):
+            query['Nbid'] = request.nbid
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.period_shrink):
+            query['Period'] = request.period_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListConsumeDetailSummary',
+            version = '2023-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListConsumeDetailSummaryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_consume_detail_summary(
+        self,
+        request: main_models.ListConsumeDetailSummaryRequest,
+    ) -> main_models.ListConsumeDetailSummaryResponse:
+        runtime = RuntimeOptions()
+        return self.list_consume_detail_summary_with_options(request, runtime)
+
+    async def list_consume_detail_summary_async(
+        self,
+        request: main_models.ListConsumeDetailSummaryRequest,
+    ) -> main_models.ListConsumeDetailSummaryResponse:
+        runtime = RuntimeOptions()
+        return await self.list_consume_detail_summary_with_options_async(request, runtime)
+
     def list_consume_summary_with_options(
         self,
         tmp_req: main_models.ListConsumeSummaryRequest,
@@ -3815,6 +3925,128 @@ class Client(OpenApiClient):
     ) -> main_models.ListReportDefinitionsResponse:
         runtime = RuntimeOptions()
         return await self.list_report_definitions_with_options_async(request, runtime)
+
+    def list_split_detail_summary_with_options(
+        self,
+        tmp_req: main_models.ListSplitDetailSummaryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSplitDetailSummaryResponse:
+        tmp_req.validate()
+        request = main_models.ListSplitDetailSummaryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.common_filters):
+            request.common_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.common_filters, 'CommonFilters', 'json')
+        if not DaraCore.is_null(tmp_req.cost_categories_filters):
+            request.cost_categories_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.cost_categories_filters, 'CostCategoriesFilters', 'json')
+        if not DaraCore.is_null(tmp_req.ec_id_account_ids):
+            request.ec_id_account_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ec_id_account_ids, 'EcIdAccountIds', 'json')
+        if not DaraCore.is_null(tmp_req.period):
+            request.period_shrink = Utils.array_to_string_with_specified_style(tmp_req.period, 'Period', 'json')
+        if not DaraCore.is_null(tmp_req.tag_filters):
+            request.tag_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag_filters, 'TagFilters', 'json')
+        query = {}
+        if not DaraCore.is_null(request.common_filters_shrink):
+            query['CommonFilters'] = request.common_filters_shrink
+        if not DaraCore.is_null(request.cost_categories_filters_shrink):
+            query['CostCategoriesFilters'] = request.cost_categories_filters_shrink
+        if not DaraCore.is_null(request.ec_id_account_ids_shrink):
+            query['EcIdAccountIds'] = request.ec_id_account_ids_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nbid):
+            query['Nbid'] = request.nbid
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.period_shrink):
+            query['Period'] = request.period_shrink
+        if not DaraCore.is_null(request.tag_filters_shrink):
+            query['TagFilters'] = request.tag_filters_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSplitDetailSummary',
+            version = '2023-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSplitDetailSummaryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_split_detail_summary_with_options_async(
+        self,
+        tmp_req: main_models.ListSplitDetailSummaryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSplitDetailSummaryResponse:
+        tmp_req.validate()
+        request = main_models.ListSplitDetailSummaryShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.common_filters):
+            request.common_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.common_filters, 'CommonFilters', 'json')
+        if not DaraCore.is_null(tmp_req.cost_categories_filters):
+            request.cost_categories_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.cost_categories_filters, 'CostCategoriesFilters', 'json')
+        if not DaraCore.is_null(tmp_req.ec_id_account_ids):
+            request.ec_id_account_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ec_id_account_ids, 'EcIdAccountIds', 'json')
+        if not DaraCore.is_null(tmp_req.period):
+            request.period_shrink = Utils.array_to_string_with_specified_style(tmp_req.period, 'Period', 'json')
+        if not DaraCore.is_null(tmp_req.tag_filters):
+            request.tag_filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.tag_filters, 'TagFilters', 'json')
+        query = {}
+        if not DaraCore.is_null(request.common_filters_shrink):
+            query['CommonFilters'] = request.common_filters_shrink
+        if not DaraCore.is_null(request.cost_categories_filters_shrink):
+            query['CostCategoriesFilters'] = request.cost_categories_filters_shrink
+        if not DaraCore.is_null(request.ec_id_account_ids_shrink):
+            query['EcIdAccountIds'] = request.ec_id_account_ids_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.nbid):
+            query['Nbid'] = request.nbid
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.period_shrink):
+            query['Period'] = request.period_shrink
+        if not DaraCore.is_null(request.tag_filters_shrink):
+            query['TagFilters'] = request.tag_filters_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSplitDetailSummary',
+            version = '2023-09-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSplitDetailSummaryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_split_detail_summary(
+        self,
+        request: main_models.ListSplitDetailSummaryRequest,
+    ) -> main_models.ListSplitDetailSummaryResponse:
+        runtime = RuntimeOptions()
+        return self.list_split_detail_summary_with_options(request, runtime)
+
+    async def list_split_detail_summary_async(
+        self,
+        request: main_models.ListSplitDetailSummaryRequest,
+    ) -> main_models.ListSplitDetailSummaryResponse:
+        runtime = RuntimeOptions()
+        return await self.list_split_detail_summary_with_options_async(request, runtime)
 
     def list_split_summary_with_options(
         self,

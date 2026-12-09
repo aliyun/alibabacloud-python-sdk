@@ -12,7 +12,7 @@ class CreateFundAccountTransferResponseBody(DaraModel):
         metadata: Any = None,
         request_id: str = None,
     ):
-        # The metadata of the response struct.
+        # The metadata of the response structure.
         self.metadata = metadata
         # The request ID.
         self.request_id = request_id
