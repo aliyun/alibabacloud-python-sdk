@@ -17,6 +17,7 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         image_name: List[str] = None,
         label: List[str] = None,
         malicious_image: bool = None,
+        registry_scope_shrink: str = None,
         rule_action: int = None,
         scopes: List[main_models.CreateOpaStrategyNewShrinkRequestScopes] = None,
         strategy_id: int = None,
@@ -28,11 +29,11 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         # The details of the alert content included in the policy.
         self.alarm_detail_shrink = alarm_detail_shrink
         # The cluster ID.
-        # >Notice: **[Deprecated]**</notice>
+        # >Notice: Deprecated.</notice>
         self.cluster_id = cluster_id
         # The cluster name.
         # 
-        # >Notice: **[Deprecated]**</notice>
+        # >Notice: Deprecated.</notice>
         self.cluster_name = cluster_name
         # The policy description.
         self.description = description
@@ -40,11 +41,13 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         self.image_name = image_name
         # The list of container labels.
         self.label = label
-        # Specifies whether the policy supports malicious images from the Internet. Valid values:
+        # Specifies whether the policy applies to malicious images from the Internet. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.malicious_image = malicious_image
+        # The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+        self.registry_scope_shrink = registry_scope_shrink
         # The action to perform when the policy is matched. Valid values:
         # 
         # - **1**: Alert.
@@ -53,17 +56,15 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         self.rule_action = rule_action
         # The list of policy scopes.
         self.scopes = scopes
-        # The policy ID.
-        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+        # The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
         # 
-        # <notice>This parameter does not take effect when you create a policy.</notice>
+        # <notice>This parameter is ignored when creating a policy.</notice>
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
-        # The policy template ID.
-        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+        # The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
         self.strategy_template_id = strategy_template_id
-        # Specifies whether the policy supports unscanned images. Valid values:
+        # Specifies whether the policy applies to unscanned images. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
@@ -102,6 +103,9 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
 
         if self.malicious_image is not None:
             result['MaliciousImage'] = self.malicious_image
+
+        if self.registry_scope_shrink is not None:
+            result['RegistryScope'] = self.registry_scope_shrink
 
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
@@ -151,6 +155,9 @@ class CreateOpaStrategyNewShrinkRequest(DaraModel):
         if m.get('MaliciousImage') is not None:
             self.malicious_image = m.get('MaliciousImage')
 
+        if m.get('RegistryScope') is not None:
+            self.registry_scope_shrink = m.get('RegistryScope')
+
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')
 
@@ -187,15 +194,14 @@ class CreateOpaStrategyNewShrinkRequestScopes(DaraModel):
     ):
         # The instance ID of the policy in the cluster.
         # 
-        # >Notice: This parameter is not required during creation.
+        # >Notice: This parameter is not required when creating a policy.</notice>
         self.ack_policy_instance_id = ack_policy_instance_id
         # Specifies whether all namespaces are included. Valid values:
         # 
         # - **1**: Yes.
         # - **0**: No.
         self.all_namespace = all_namespace
-        # The ID of the cluster included in the policy.
-        # > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+        # The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
         self.cluster_id = cluster_id
         # The list of namespaces.
         # 

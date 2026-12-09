@@ -17,6 +17,7 @@ class UpdateOpaStrategyNewRequest(DaraModel):
         image_name: List[str] = None,
         label: List[str] = None,
         malicious_image: bool = None,
+        registry_scope: main_models.UpdateOpaStrategyNewRequestRegistryScope = None,
         rule_action: int = None,
         scopes: List[main_models.UpdateOpaStrategyNewRequestScopes] = None,
         strategy_id: int = None,
@@ -27,25 +28,27 @@ class UpdateOpaStrategyNewRequest(DaraModel):
     ):
         # The details of the alert content included in the policy.
         self.alarm_detail = alarm_detail
-        # The cluster ID.
+        # The ID of the cluster.
         # 
-        # >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
+        # >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         # >Notice: This parameter is deprecated.</notice>
         self.cluster_name = cluster_name
-        # The policy description.
+        # The description of the policy.
         self.description = description
         # The list of image names included in the policy.
         self.image_name = image_name
         # The list of image tags included in the policy.
         self.label = label
-        # Specifies whether the policy supports malicious images from the Internet. Valid values:
+        # Specifies whether the policy applies to malicious images from the Internet. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
         self.malicious_image = malicious_image
-        # The action to perform when the policy is triggered. Valid values:
+        # The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+        self.registry_scope = registry_scope
+        # The action to perform when the policy is matched. Valid values:
         # 
         # - **1**: Alert.
         # - **2**: Block.
@@ -53,15 +56,15 @@ class UpdateOpaStrategyNewRequest(DaraModel):
         self.rule_action = rule_action
         # The scope.
         self.scopes = scopes
-        # The policy ID.
-        # > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
+        # The ID of the policy.
+        # >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
         self.strategy_id = strategy_id
         # The policy name.
         self.strategy_name = strategy_name
-        # The policy template ID.
-        # > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
+        # The ID of the policy template.
+        # >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
         self.strategy_template_id = strategy_template_id
-        # Specifies whether the policy supports unscanned images. Valid values:
+        # Specifies whether the policy applies to unscanned images. Valid values:
         # 
         # - **true**: Supported.
         # - **false**: Not supported.
@@ -72,6 +75,8 @@ class UpdateOpaStrategyNewRequest(DaraModel):
     def validate(self):
         if self.alarm_detail:
             self.alarm_detail.validate()
+        if self.registry_scope:
+            self.registry_scope.validate()
         if self.scopes:
             for v1 in self.scopes:
                  if v1:
@@ -102,6 +107,9 @@ class UpdateOpaStrategyNewRequest(DaraModel):
 
         if self.malicious_image is not None:
             result['MaliciousImage'] = self.malicious_image
+
+        if self.registry_scope is not None:
+            result['RegistryScope'] = self.registry_scope.to_map()
 
         if self.rule_action is not None:
             result['RuleAction'] = self.rule_action
@@ -152,6 +160,10 @@ class UpdateOpaStrategyNewRequest(DaraModel):
         if m.get('MaliciousImage') is not None:
             self.malicious_image = m.get('MaliciousImage')
 
+        if m.get('RegistryScope') is not None:
+            temp_model = main_models.UpdateOpaStrategyNewRequestRegistryScope()
+            self.registry_scope = temp_model.from_map(m.get('RegistryScope'))
+
         if m.get('RuleAction') is not None:
             self.rule_action = m.get('RuleAction')
 
@@ -186,13 +198,13 @@ class UpdateOpaStrategyNewRequestScopes(DaraModel):
         cluster_id: str = None,
         namespace_list: List[str] = None,
     ):
-        # The instance ID of the policy in the cluster.
+        # The policy instance ID in the cluster.
         # > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
         self.ack_policy_instance_id = ack_policy_instance_id
-        # Specifies whether all namespaces are included. Valid values:
+        # Specifies whether to include all namespaces. Valid values:
         # 
-        # - **0**: no
-        # - **1**: yes
+        # - **0**: No.
+        # - **1**: Yes.
         self.all_namespace = all_namespace
         # The ID of the container cluster.
         # > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
@@ -240,6 +252,161 @@ class UpdateOpaStrategyNewRequestScopes(DaraModel):
 
         return self
 
+class UpdateOpaStrategyNewRequestRegistryScope(DaraModel):
+    def __init__(
+        self,
+        clear: bool = None,
+        exclude: List[main_models.UpdateOpaStrategyNewRequestRegistryScopeExclude] = None,
+        include: List[main_models.UpdateOpaStrategyNewRequestRegistryScopeInclude] = None,
+    ):
+        # Specifies whether to clear the configured sources. Set to true to clear the include and exclude lists.
+        self.clear = clear
+        # The list of sources to exclude. If an image matches both an include item and an exclude item, the exclude item takes precedence.
+        self.exclude = exclude
+        # The list of sources to include in the check. If left empty, all sources are included.
+        self.include = include
+
+    def validate(self):
+        if self.exclude:
+            for v1 in self.exclude:
+                 if v1:
+                    v1.validate()
+        if self.include:
+            for v1 in self.include:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.clear is not None:
+            result['Clear'] = self.clear
+
+        result['Exclude'] = []
+        if self.exclude is not None:
+            for k1 in self.exclude:
+                result['Exclude'].append(k1.to_map() if k1 else None)
+
+        result['Include'] = []
+        if self.include is not None:
+            for k1 in self.include:
+                result['Include'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Clear') is not None:
+            self.clear = m.get('Clear')
+
+        self.exclude = []
+        if m.get('Exclude') is not None:
+            for k1 in m.get('Exclude'):
+                temp_model = main_models.UpdateOpaStrategyNewRequestRegistryScopeExclude()
+                self.exclude.append(temp_model.from_map(k1))
+
+        self.include = []
+        if m.get('Include') is not None:
+            for k1 in m.get('Include'):
+                temp_model = main_models.UpdateOpaStrategyNewRequestRegistryScopeInclude()
+                self.include.append(temp_model.from_map(k1))
+
+        return self
+
+class UpdateOpaStrategyNewRequestRegistryScopeInclude(DaraModel):
+    def __init__(
+        self,
+        namespace: str = None,
+        registry: str = None,
+        repository: str = None,
+    ):
+        # The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+        self.namespace = namespace
+        # The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+        self.registry = registry
+        # The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+        self.repository = repository
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.namespace is not None:
+            result['Namespace'] = self.namespace
+
+        if self.registry is not None:
+            result['Registry'] = self.registry
+
+        if self.repository is not None:
+            result['Repository'] = self.repository
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Namespace') is not None:
+            self.namespace = m.get('Namespace')
+
+        if m.get('Registry') is not None:
+            self.registry = m.get('Registry')
+
+        if m.get('Repository') is not None:
+            self.repository = m.get('Repository')
+
+        return self
+
+class UpdateOpaStrategyNewRequestRegistryScopeExclude(DaraModel):
+    def __init__(
+        self,
+        namespace: str = None,
+        registry: str = None,
+        repository: str = None,
+    ):
+        # The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+        self.namespace = namespace
+        # The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+        self.registry = registry
+        # The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+        self.repository = repository
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.namespace is not None:
+            result['Namespace'] = self.namespace
+
+        if self.registry is not None:
+            result['Registry'] = self.registry
+
+        if self.repository is not None:
+            result['Repository'] = self.repository
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Namespace') is not None:
+            self.namespace = m.get('Namespace')
+
+        if m.get('Registry') is not None:
+            self.registry = m.get('Registry')
+
+        if m.get('Repository') is not None:
+            self.repository = m.get('Repository')
+
+        return self
+
 class UpdateOpaStrategyNewRequestAlarmDetail(DaraModel):
     def __init__(
         self,
@@ -257,7 +424,7 @@ class UpdateOpaStrategyNewRequestAlarmDetail(DaraModel):
         self.malicious_file = malicious_file
         # The sensitive file information.
         self.sensitive_file = sensitive_file
-        # The vulnerability information.
+        # The vulnerability item information.
         self.vul = vul
 
     def validate(self):
@@ -388,8 +555,8 @@ class UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass(DaraModel):
         name: str = None,
     ):
         # The ID of the vulnerability type. Valid values:
-        # - **cve**: system vulnerability
-        # - **app**: application vulnerability
+        # - **cve**: System vulnerability.
+        # - **app**: Application vulnerability.
         self.id = id
         # The name of the vulnerability type. Valid values:
         # - **System vulnerability**
@@ -428,10 +595,10 @@ class UpdateOpaStrategyNewRequestAlarmDetailVulItem(DaraModel):
         id: str = None,
         name: str = None,
     ):
-        # The vulnerability ID.
+        # The ID of the vulnerability.
         # > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
         self.id = id
-        # The vulnerability name.
+        # The name of the vulnerability.
         # > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
         self.name = name
 

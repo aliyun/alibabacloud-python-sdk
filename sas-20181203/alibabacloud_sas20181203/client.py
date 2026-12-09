@@ -7561,6 +7561,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.alarm_detail):
             request.alarm_detail_shrink = Utils.array_to_string_with_specified_style(tmp_req.alarm_detail, 'AlarmDetail', 'json')
+        if not DaraCore.is_null(tmp_req.registry_scope):
+            request.registry_scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.registry_scope, 'RegistryScope', 'json')
         query = {}
         if not DaraCore.is_null(request.alarm_detail_shrink):
             query['AlarmDetail'] = request.alarm_detail_shrink
@@ -7576,6 +7578,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.malicious_image):
             query['MaliciousImage'] = request.malicious_image
+        if not DaraCore.is_null(request.registry_scope_shrink):
+            query['RegistryScope'] = request.registry_scope_shrink
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.scopes):
@@ -7619,6 +7623,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.alarm_detail):
             request.alarm_detail_shrink = Utils.array_to_string_with_specified_style(tmp_req.alarm_detail, 'AlarmDetail', 'json')
+        if not DaraCore.is_null(tmp_req.registry_scope):
+            request.registry_scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.registry_scope, 'RegistryScope', 'json')
         query = {}
         if not DaraCore.is_null(request.alarm_detail_shrink):
             query['AlarmDetail'] = request.alarm_detail_shrink
@@ -7634,6 +7640,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.malicious_image):
             query['MaliciousImage'] = request.malicious_image
+        if not DaraCore.is_null(request.registry_scope_shrink):
+            query['RegistryScope'] = request.registry_scope_shrink
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.scopes):
@@ -79033,6 +79041,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.alarm_detail):
             request.alarm_detail_shrink = Utils.array_to_string_with_specified_style(tmp_req.alarm_detail, 'AlarmDetail', 'json')
+        if not DaraCore.is_null(tmp_req.registry_scope):
+            request.registry_scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.registry_scope, 'RegistryScope', 'json')
         query = {}
         if not DaraCore.is_null(request.alarm_detail_shrink):
             query['AlarmDetail'] = request.alarm_detail_shrink
@@ -79048,6 +79058,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.malicious_image):
             query['MaliciousImage'] = request.malicious_image
+        if not DaraCore.is_null(request.registry_scope_shrink):
+            query['RegistryScope'] = request.registry_scope_shrink
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.scopes):
@@ -79091,6 +79103,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.alarm_detail):
             request.alarm_detail_shrink = Utils.array_to_string_with_specified_style(tmp_req.alarm_detail, 'AlarmDetail', 'json')
+        if not DaraCore.is_null(tmp_req.registry_scope):
+            request.registry_scope_shrink = Utils.array_to_string_with_specified_style(tmp_req.registry_scope, 'RegistryScope', 'json')
         query = {}
         if not DaraCore.is_null(request.alarm_detail_shrink):
             query['AlarmDetail'] = request.alarm_detail_shrink
@@ -79106,6 +79120,8 @@ class Client(OpenApiClient):
             query['Label'] = request.label
         if not DaraCore.is_null(request.malicious_image):
             query['MaliciousImage'] = request.malicious_image
+        if not DaraCore.is_null(request.registry_scope_shrink):
+            query['RegistryScope'] = request.registry_scope_shrink
         if not DaraCore.is_null(request.rule_action):
             query['RuleAction'] = request.rule_action
         if not DaraCore.is_null(request.scopes):

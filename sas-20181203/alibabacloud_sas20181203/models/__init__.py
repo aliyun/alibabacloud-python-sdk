@@ -3026,6 +3026,9 @@ from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestAlarmDe
 from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestAlarmDetailVulRiskClass
 from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestAlarmDetailVul
 from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestAlarmDetail
+from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestRegistryScopeExclude
+from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestRegistryScopeInclude
+from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestRegistryScope
 from ._create_opa_strategy_new_request import CreateOpaStrategyNewRequestScopes
 from ._create_opa_strategy_new_shrink_request import CreateOpaStrategyNewShrinkRequestScopes
 from ._create_sas_trial_request import CreateSasTrialRequestRequestForm
@@ -3639,6 +3642,9 @@ from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewR
 from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulRiskClass
 from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVul
 from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataAlarmDetail
+from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude
+from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude
+from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataRegistryScope
 from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyDataScopes
 from ._get_opa_strategy_detail_new_response_body import GetOpaStrategyDetailNewResponseBodyData
 from ._get_opa_strategy_template_summary_response_body import GetOpaStrategyTemplateSummaryResponseBodyData
@@ -4038,6 +4044,9 @@ from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestAlarmDe
 from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass
 from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestAlarmDetailVul
 from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestAlarmDetail
+from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestRegistryScopeExclude
+from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestRegistryScopeInclude
+from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestRegistryScope
 from ._update_opa_strategy_new_request import UpdateOpaStrategyNewRequestScopes
 from ._update_opa_strategy_new_shrink_request import UpdateOpaStrategyNewShrinkRequestScopes
 from ._update_post_paid_bind_rel_request import UpdatePostPaidBindRelRequestBindAction
@@ -7081,6 +7090,9 @@ __all__ = [
     CreateOpaStrategyNewRequestAlarmDetailVulRiskClass,
     CreateOpaStrategyNewRequestAlarmDetailVul,
     CreateOpaStrategyNewRequestAlarmDetail,
+    CreateOpaStrategyNewRequestRegistryScopeExclude,
+    CreateOpaStrategyNewRequestRegistryScopeInclude,
+    CreateOpaStrategyNewRequestRegistryScope,
     CreateOpaStrategyNewRequestScopes,
     CreateOpaStrategyNewShrinkRequestScopes,
     CreateSasTrialRequestRequestForm,
@@ -7694,6 +7706,9 @@ __all__ = [
     GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulRiskClass,
     GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVul,
     GetOpaStrategyDetailNewResponseBodyDataAlarmDetail,
+    GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude,
+    GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude,
+    GetOpaStrategyDetailNewResponseBodyDataRegistryScope,
     GetOpaStrategyDetailNewResponseBodyDataScopes,
     GetOpaStrategyDetailNewResponseBodyData,
     GetOpaStrategyTemplateSummaryResponseBodyData,
@@ -8093,6 +8108,9 @@ __all__ = [
     UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass,
     UpdateOpaStrategyNewRequestAlarmDetailVul,
     UpdateOpaStrategyNewRequestAlarmDetail,
+    UpdateOpaStrategyNewRequestRegistryScopeExclude,
+    UpdateOpaStrategyNewRequestRegistryScopeInclude,
+    UpdateOpaStrategyNewRequestRegistryScope,
     UpdateOpaStrategyNewRequestScopes,
     UpdateOpaStrategyNewShrinkRequestScopes,
     UpdatePostPaidBindRelRequestBindAction,

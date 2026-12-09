@@ -21,22 +21,24 @@ class AddCheckResultWhiteListRequest(DaraModel):
         rule_type: str = None,
     ):
         # The IDs of the check items.
-        # > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the value of this parameter.
+        # > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
         self.check_ids = check_ids
-        # The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
+        # Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
         self.dry_run = dry_run
-        # The effective end time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM. The whitelist automatically expires after the specified end time.
+        # The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
         self.effect_end_time = effect_end_time
-        # The effective start time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be less than or equal to the value of EffectEndTime.
+        # The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
         self.effect_start_time = effect_start_time
-        # The effective pattern of the whitelist rule. Valid values: PERMANENT (permanently effective, default value) and CUSTOM (custom effective period). If you set this parameter to CUSTOM, you must specify both EffectStartTime and EffectEndTime.
+        # The effective mode of the whitelist.
         self.effect_type = effect_type
-        # The instance IDs of the cloud services to be added to the whitelist. Separate multiple instance IDs with commas (,).
+        # The instance IDs of the cloud service instances to be added to the whitelist. Separate multiple instance IDs with commas (,).
         self.instance_ids = instance_ids
-        # The remark. The maximum length is 65,535 bytes.
+        # The remark. The maximum size is 65,535 bytes.
         self.remark = remark
+        # The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The rule type. Default value: **WHITE**. Valid values:
         # - **WHITE**: Adds the check items to the whitelist.

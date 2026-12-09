@@ -1,3 +1,9 @@
+2026-12-09 Version: 12.1.2
+- Update API CreateOpaStrategyNew: add request parameters RegistryScope.
+- Update API GetOpaStrategyDetailNew: add response parameters Body.Data.RegistryScope.
+- Update API UpdateOpaStrategyNew: add request parameters RegistryScope.
+
+
 2026-12-07 Version: 12.1.1
 - Update API DescribeCheckWarningDetail: add request parameters Source.
 

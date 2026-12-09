@@ -10,8 +10,8 @@ class GetOpaStrategyDetailNewRequest(DaraModel):
         strategy_id: int = None,
     ):
         # The policy ID.
-        # >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
-        # This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+        # >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain the value of this parameter.
+        # This parameter is required. If it is not provided, the API returns an HTTP 400 error with the error code -101.
         self.strategy_id = strategy_id
 
     def validate(self):
