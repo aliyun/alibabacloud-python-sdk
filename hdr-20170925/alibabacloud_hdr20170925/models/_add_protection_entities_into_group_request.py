@@ -16,7 +16,9 @@ class AddProtectionEntitiesIntoGroupRequest(DaraModel):
     ):
         # The agent port.
         self.agent_port = agent_port
-        # Specifies whether to enable deletion protection.
+        # Specifies whether to enable deletion protection. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.deletion_protection = deletion_protection
         # The ID of the protection group.
         # 
@@ -24,7 +26,7 @@ class AddProtectionEntitiesIntoGroupRequest(DaraModel):
         self.group_id = group_id
         # The ECS instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.
         self.instance_ids = instance_ids
-        # The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.
+        # The ID of the storage set. Specify the storage set to be used by drill cloud disks.
         self.storage_set_id = storage_set_id
         # The partition number of the storage set.
         self.storage_set_partition_number = storage_set_partition_number

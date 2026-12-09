@@ -19,19 +19,19 @@ class DescribeProtectionEntitiesResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+        # The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
         self.code = code
         # The returned message. The value is successful if the call succeeds, or an error description if the call fails.
         self.message = message
-        # The current page number for the paged query. Default value: 1.
+        # The current page number for paging in the paged query. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page for the paged query. Default value: 10.
+        # The paging Settings for the number of entries per page in the paged query. Default value: 10.
         self.page_size = page_size
         # The protection instances.
         self.protection_entities = protection_entities
         # The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+        # Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
         self.success = success
         # The total number of records that meet the query conditions.
         self.total_count = total_count
@@ -186,9 +186,9 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
     ):
         # The actual RPO, in seconds.
         self.actual_rpo = actual_rpo
-        # The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are enum names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced switch), commitFailover (commit switch), failback (failback), commitFailback (commit failback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
+        # The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are the enumeration names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced fault switch), commitFailover (commit fault switch), failback (fault switchback), commitFailback (commit fault switchback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
         self.allow_actions = allow_actions
-        # The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+        # The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication (hdr_ebs).
         self.cdr_extend_dto = cdr_extend_dto
         # Indicates whether release protection is enabled for the production instance. Valid values:
         # - true: Release protection is enabled. The protection instance cannot be removed from the protection group.
@@ -222,23 +222,23 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
         self.drill_status = drill_status
         # **[Deprecated]** Use ProtectionInstanceId instead.
         self.entity_id = entity_id
-        # The error code. This field is returned when the protection instance is in an abnormal state and is used to locate replication task faults.
+        # The error code. This field is returned when the protection instance is in an abnormal state and is used to locate faults in the replication task.
         self.errno = errno
         # The list of events for the protection instance, which records recent alerts and configuration change events for the instance. An empty array is returned if no events exist.
         self.events = events
         # The expected recovery point objective (RPO), in seconds.
         self.expect_rpo = expect_rpo
-        # The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+        # The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
         self.failover_strategy = failover_strategy
         # The size of replicated data, in bytes.
         self.full_sync_current_size = full_sync_current_size
         # The progress of full replication, as an integer percentage ranging from 0 to 100. This field is returned only when the instance is in the full replication state.
         self.full_sync_progress = full_sync_progress
-        # The start time of full replication, in seconds. The value is a UNIX timestamp in UTC. This field is returned only when the instance is in the full replication state.
+        # The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This field is returned only when the instance is in the full replication state.
         self.full_sync_start_time = full_sync_start_time
         # The total size of full replication, in bytes.
         self.full_sync_total_size = full_sync_total_size
-        # The protection group ID used for filtering.
+        # The protection group ID used to filter the results.
         self.group_id = group_id
         # The billing type of the production site.
         self.product_charge_type = product_charge_type
@@ -246,7 +246,7 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
         self.product_instance_id = product_instance_id
         # The name of the ECS instance at the production site.
         self.product_instance_name = product_instance_name
-        # The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+        # The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
         self.protection_instance_id = protection_instance_id
         # **[Deprecated]** Use DrInstanceId instead.
         self.recovered_instance_id = recovered_instance_id
@@ -259,7 +259,7 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
         self.replication_instance_id = replication_instance_id
         # The name of the replication instance at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp).
         self.replication_instance_name = replication_instance_name
-        # The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+        # The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
         self.replication_strategy = replication_strategy
         # The ID of the site pair.
         self.site_pair_id = site_pair_id
@@ -267,11 +267,11 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
         self.source_instance_id = source_instance_id
         # **[Deprecated]** Use ProductInstanceName instead.
         self.source_instance_name = source_instance_name
-        # The time when protection was enabled, in seconds. The value is a UNIX timestamp in UTC.
+        # The time when protection was enabled. The value is a UNIX timestamp in seconds (UTC).
         self.start_protect_timestamp = start_protect_timestamp
         # The protection instance status. Valid values:
         # - preparing: Preparing.
-        # - agentInstalling: Agent installation in progress.
+        # - agentInstalling: Installing the agent.
         # - agentInstalled: Agent installed.
         # - agentInstallError: Agent installation failed.
         # - registering: Registering.
@@ -280,39 +280,39 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity(D
         # - initialized: Initialized.
         # - enableReplicating: Starting replication.
         # - enableReplicatingError: Failed to start replication.
-        # - initialFullSync: Full replication in progress.
-        # - replicating: Incremental replication in progress.
+        # - initialFullSync: Performing full replication.
+        # - replicating: Performing incremental replication.
         # - replicatingError: Replication fault.
         # - disableReplicating: Stopping replication.
         # - disableReplicatingError: Failed to stop replication.
-        # - failovering: Switch in progress.
-        # - failovered: Switch completed.
-        # - failoverError: Switch failed.
+        # - failovering: Fault switch in progress.
+        # - failovered: Fault switch completed.
+        # - failoverError: Fault switch failed.
         # - committing: Committing.
         # - committed: Committed.
         # - commitError: Commit failed.
-        # - failbackCommitting: Failback commit in progress.
-        # - failbackCommitError: Failback commit failed.
-        # - reversedRegistering: Reverse registration in progress.
+        # - failbackCommitting: Committing fault switchback.
+        # - failbackCommitError: Fault switchback commit failed.
+        # - reversedRegistering: Performing reverse registration.
         # - reversedRegistered: Reverse registration completed.
         # - reversedRegisterError: Reverse registration failed.
         # - reversedInitialized: Reverse initialization completed.
         # - reversedEnableReplicating: Starting reverse replication.
         # - reversedEnableReplicatingError: Failed to start reverse replication.
-        # - reversedInitialFullSync: Reverse full replication in progress.
-        # - reversedReplicating: Reverse incremental replication in progress.
+        # - reversedInitialFullSync: Performing reverse full replication.
+        # - reversedReplicating: Performing reverse incremental replication.
         # - reversedReplicatingError: Reverse replication fault.
         # - reversedDisableReplicating: Stopping reverse replication.
         # - reversedDisableReplicatingError: Failed to stop reverse replication.
-        # - failbacking: Failback in progress.
-        # - failbacked: Failback completed.
-        # - failbackError: Failback failed.
+        # - failbacking: Performing fault switchback.
+        # - failbacked: Fault switchback completed.
+        # - failbackError: Fault switchback failed.
         # - unregistering: Unregistering.
         # - unregisterError: Unregistration failed.
         # - repairReplicating: Repairing replication.
         # - repairReplicatingError: Replication repair failed.
         self.status = status
-        # The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+        # The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
         self.target_instance_id = target_instance_id
         # The name of the recovery instance at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp).
         self.target_instance_name = target_instance_name
@@ -703,7 +703,7 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEv
         param: str = None,
         relation_id: str = None,
     ):
-        # The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+        # The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
         self.code = code
         # The event type. Valid values:
         # - ALARM: Alert event.
@@ -784,7 +784,7 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCd
         recovery_storage_set_partition_number: int = None,
         replication_use_original_instance: bool = None,
     ):
-        # The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+        # The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
         self.protection_instance_id = protection_instance_id
         # The number of vCPUs of the ECS instance at the disaster recovery site.
         self.recovery_cpu = recovery_cpu
@@ -800,11 +800,11 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCd
         self.recovery_memory = recovery_memory
         # The ID of the recovery point.
         self.recovery_point_id = recovery_point_id
-        # The time of the recovery point, in seconds. The value is a UNIX timestamp in UTC.
+        # The time of the recovery point. The value is a UNIX timestamp in seconds (UTC).
         self.recovery_point_time = recovery_point_time
-        # The content of the script executed after recovery. This field is empty if the script type is NONE.
+        # The content of the script to execute after recovery. This field is empty if the script type is NONE.
         self.recovery_post_script_content = recovery_post_script_content
-        # The type of script executed after the ECS instance at the disaster recovery site is recovered. Valid values:
+        # The type of script to execute after the ECS instance at the disaster recovery site is recovered. Valid values:
         # - NONE: No script is executed.
         # - BAT: Windows batch script.
         # - POWERSHELL: PowerShell script.
@@ -814,7 +814,7 @@ class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCd
         self.recovery_storage_set_id = recovery_storage_set_id
         # The number of partitions in the storage set at the disaster recovery site.
         self.recovery_storage_set_partition_number = recovery_storage_set_partition_number
-        # Specifies whether to reuse the original production ECS instance for replication. Valid values:
+        # Specifies whether to reuse the original ECS instance at the production site for replication. Valid values:
         # - true: Reuses the original instance.
         # - false: Creates a new disaster recovery instance.
         self.replication_use_original_instance = replication_use_original_instance

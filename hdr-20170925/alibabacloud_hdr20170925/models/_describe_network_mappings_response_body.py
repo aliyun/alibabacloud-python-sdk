@@ -16,9 +16,9 @@ class DescribeNetworkMappingsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+        # The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
         self.code = code
-        # The return message. The value is successful for a successful call, or the error description for a failed call.
+        # The return message. The value is successful if the call is successful, or the error description if the call fails.
         self.message = message
         # The vSwitch mappings.
         self.network_mappings = network_mappings
@@ -112,6 +112,7 @@ class DescribeNetworkMappingsResponseBodyNetworkMappings(DaraModel):
 class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel):
     def __init__(
         self,
+        create_time: str = None,
         error_code: str = None,
         error_params: str = None,
         network_mapping_id: str = None,
@@ -124,11 +125,15 @@ class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel
         secondary_network_id: str = None,
         secondary_network_name: str = None,
         site_pair_id: str = None,
+        site_scope_type: str = None,
         status: str = None,
+        zone_mapping_id: str = None,
     ):
-        # The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.
+        # The creation time in ISO 8601 format.
+        self.create_time = create_time
+        # The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.
         self.error_code = error_code
-        # The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.
+        # The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
         self.error_params = error_params
         # The network mapping ID.
         self.network_mapping_id = network_mapping_id
@@ -150,11 +155,17 @@ class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel
         self.secondary_network_name = secondary_network_name
         # The site pair ID.
         self.site_pair_id = site_pair_id
+        # The resource mapping type. Valid values:
+        # - DR: Production to disaster recovery.
+        # - DRILL: Production to drill.
+        self.site_scope_type = site_scope_type
         # The mapping consistency status. Valid values:
         # - compliant: Consistent.
         # - notcompliant: Inconsistent.
         # - creating: Creating.
         self.status = status
+        # The associated zone mapping ID.
+        self.zone_mapping_id = zone_mapping_id
 
     def validate(self):
         pass
@@ -164,6 +175,9 @@ class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.create_time is not None:
+            result['CreateTime'] = self.create_time
+
         if self.error_code is not None:
             result['ErrorCode'] = self.error_code
 
@@ -200,13 +214,22 @@ class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel
         if self.site_pair_id is not None:
             result['SitePairId'] = self.site_pair_id
 
+        if self.site_scope_type is not None:
+            result['SiteScopeType'] = self.site_scope_type
+
         if self.status is not None:
             result['Status'] = self.status
+
+        if self.zone_mapping_id is not None:
+            result['ZoneMappingId'] = self.zone_mapping_id
 
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CreateTime') is not None:
+            self.create_time = m.get('CreateTime')
+
         if m.get('ErrorCode') is not None:
             self.error_code = m.get('ErrorCode')
 
@@ -243,8 +266,14 @@ class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping(DaraModel
         if m.get('SitePairId') is not None:
             self.site_pair_id = m.get('SitePairId')
 
+        if m.get('SiteScopeType') is not None:
+            self.site_scope_type = m.get('SiteScopeType')
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
+
+        if m.get('ZoneMappingId') is not None:
+            self.zone_mapping_id = m.get('ZoneMappingId')
 
         return self
 

@@ -13,21 +13,21 @@ class DescribeDrSitePairsRequest(DaraModel):
         site_pair_type: str = None,
         statistics: bool = None,
     ):
-        # The page number of the current page in a paged query. Default value: 1.
+        # The current page number for a paging query. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page in a paged query. Default value: 10.
+        # The number of entries per page for a paging query. Default value: 10.
         self.page_size = page_size
-        # The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.
+        # The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.
         self.site_pair_ids = site_pair_ids
-        # Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:
-        # - zone2zone: cross-zone disaster recovery
-        # - cloud2cloud: cross-region disaster recovery
-        # - cross2cloud: cross-cloud disaster recovery
-        # - onpremise2cloud: on-premises to Alibaba Cloud
+        # Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:
+        # - zone2zone: Cross-zone disaster recovery.
+        # - cloud2cloud: Cross-region disaster recovery.
+        # - cross2cloud: Cross-cloud disaster recovery.
+        # - onpremise2cloud: On-premises to Alibaba Cloud.
         self.site_pair_type = site_pair_type
         # Specifies whether to return statistics information. Valid values:
-        # - true: returns statistics information such as the number of protection groups
-        # - false: does not return statistics information
+        # - true: Returns statistics information such as the number of protection groups.
+        # - false: Does not return statistics information.
         self.statistics = statistics
 
     def validate(self):

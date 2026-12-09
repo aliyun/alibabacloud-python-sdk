@@ -7,18 +7,17 @@ from darabonba.model import DaraModel
 class DescribeSitePairSecurityGroupMappingsRequest(DaraModel):
     def __init__(
         self,
+        security_group_mapping_id: str = None,
         site_pair_id: str = None,
         site_scope_type: str = None,
     ):
-        # The site pair ID.
+        # The ID of the security group mapping.
+        self.security_group_mapping_id = security_group_mapping_id
+        # The ID of the site pair.
         # 
         # This parameter is required.
         self.site_pair_id = site_pair_id
-        # The resource mapping type. Valid values:
-        # - DR: production to disaster recovery
-        # - DRILL: production to drill
-        # - PRODUCT: non-cloud to Alibaba Cloud
-        # Default value: DR.
+        # The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
         self.site_scope_type = site_scope_type
 
     def validate(self):
@@ -29,6 +28,9 @@ class DescribeSitePairSecurityGroupMappingsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.security_group_mapping_id is not None:
+            result['SecurityGroupMappingId'] = self.security_group_mapping_id
+
         if self.site_pair_id is not None:
             result['SitePairId'] = self.site_pair_id
 
@@ -39,6 +41,9 @@ class DescribeSitePairSecurityGroupMappingsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('SecurityGroupMappingId') is not None:
+            self.security_group_mapping_id = m.get('SecurityGroupMappingId')
+
         if m.get('SitePairId') is not None:
             self.site_pair_id = m.get('SitePairId')
 

@@ -23,17 +23,17 @@ class DescribeProtectionGroupsResponseBody(DaraModel):
         self.code = code
         # The returned message. A value of successful indicates success. An error description indicates failure.
         self.message = message
-        # The page number of the current page in a paged query. Default value: 1.
+        # The page number of the current page in a paging query. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page in a paged query. Default value: 10.
+        # The Settings of the number of entries per page in a paging query. Default value: 10.
         self.page_size = page_size
         # The protection groups.
         self.protection_groups = protection_groups
         # The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+        # Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
         self.success = success
-        # The total number of entries that meet the query conditions.
+        # The total number of records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -140,6 +140,7 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
     def __init__(
         self,
         allow_actions: List[str] = None,
+        create_time: str = None,
         direction: str = None,
         dr_storage_set_id: str = None,
         dr_storage_set_name: str = None,
@@ -160,6 +161,7 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         product_storage_set_name: str = None,
         real_rpo: int = None,
         replica_bandwidth: int = None,
+        replication_enabled: bool = None,
         rpo: int = None,
         secondary_zone_id: str = None,
         site_pair_id: str = None,
@@ -167,11 +169,13 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         task_id: str = None,
         total_target_instances: int = None,
     ):
-        # The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
+        # The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
         self.allow_actions = allow_actions
+        # The creation time in ISO 8601 format.
+        self.create_time = create_time
         # The current replication direction. Valid values:
-        # - FORWARD: forward replication
-        # - REVERSED: reverse replication
+        # - FORWARD: Forward replication.
+        # - REVERSED: Reverse replication.
         self.direction = direction
         # The ID of the storage set at the production site.
         self.dr_storage_set_id = dr_storage_set_id
@@ -179,21 +183,21 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         self.dr_storage_set_name = dr_storage_set_name
         # The ID of the drill group.
         self.drill_group_id = drill_group_id
-        # The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+        # The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
         self.error_code = error_code
         # The parameters attached to the error code in JSON string format. These parameters are used to fill placeholders in the error message.
         self.error_params = error_params
         # The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.
         self.events = events
-        # The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.
+        # The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.
         self.full_sync_progress = full_sync_progress
-        # The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.
+        # The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.
         self.full_sync_remaining_time = full_sync_remaining_time
         # The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This parameter is returned only when the protection group is in the full replication state.
         self.full_sync_start_time = full_sync_start_time
         # The ID of the protection group.
         self.group_id = group_id
-        # The actual recovery time objective (RTO) of the last failover or failback, in seconds.
+        # The actual recovery time objective (RTO) of the most recent failover or failback in seconds.
         self.last_rto = last_rto
         # The time of the latest recovery point. The value is a UNIX timestamp in seconds (UTC).
         self.latest_recovery_point = latest_recovery_point
@@ -207,48 +211,52 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         self.product_storage_set_id = product_storage_set_id
         # The name of the storage set at the production site.
         self.product_storage_set_name = product_storage_set_name
-        # The actual RPO of the protection group, in seconds. The minimum value is 5.
+        # The actual current RPO of the protection group in seconds. Minimum value: 5.
         self.real_rpo = real_rpo
-        # The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
+        # The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
         self.replica_bandwidth = replica_bandwidth
-        # The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
+        # Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:
+        # - false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.
+        # - true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.
+        self.replication_enabled = replication_enabled
+        # The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
         self.rpo = rpo
         # The zone ID of the disaster recovery site.
         self.secondary_zone_id = secondary_zone_id
         # The site pair ID.
         self.site_pair_id = site_pair_id
         # The status of the protection group. Valid values:
-        # - initial: initializing
-        # - addingEntities: adding instances
-        # - addingEntitiesError: failed to add instances
-        # - removingEntities: removing instances
-        # - removingEntitiesError: failed to remove instances
-        # - enableReplicating: enabling replication
-        # - enableReplicatingError: failed to enable replication
-        # - disableReplicating: disabling replication
-        # - disableReplicatingError: failed to disable replication
-        # - fullReplicating: performing full replication
-        # - replicating: performing incremental replication
-        # - replicatingError: replication error
-        # - failovering: performing failover
-        # - failoverError: failover error
-        # - failovered: failover completed
-        # - committing: committing failover
-        # - commitError: failover commit error
-        # - committed: failover committed
-        # - reversedRegistering: performing reverse registration (continuous replication only)
-        # - reversedRegistered: reverse registration completed (continuous replication only)
-        # - reversedRegisterError: reverse registration error (continuous replication only)
-        # - reversedFullReplicating: performing reverse full replication
-        # - reversedReplicatingError: reverse replication error
-        # - reversedReplicating: performing reverse incremental replication
-        # - reversedEnableReplicating: enabling reverse replication
-        # - reversedEnableReplicatingError: failed to enable reverse replication
-        # - reversedDisableReplicating: disabling reverse replication
-        # - reversedDisableReplicatingError: failed to disable reverse replication
-        # - failbacking: performing failback
-        # - failbacked: failback completed
-        # - failbackError: failback failed
+        # - initial: Initializing.
+        # - addingEntities: Adding instances.
+        # - addingEntitiesError: Failed to add instances.
+        # - removingEntities: Removing instances.
+        # - removingEntitiesError: Failed to remove instances.
+        # - enableReplicating: Starting replication.
+        # - enableReplicatingError: Failed to start replication.
+        # - disableReplicating: Stopping replication.
+        # - disableReplicatingError: Failed to stop replication.
+        # - fullReplicating: Performing full replication.
+        # - replicating: Performing incremental replication.
+        # - replicatingError: Replication error.
+        # - failovering: Performing failover.
+        # - failoverError: Failover error.
+        # - failovered: Failover completed.
+        # - committing: Confirming failover.
+        # - commitError: Failover confirmation error.
+        # - committed: Failover confirmation completed.
+        # - reversedRegistering: Performing reverse registration (continuous replication only).
+        # - reversedRegistered: Reverse registration completed (continuous replication only).
+        # - reversedRegisterError: Reverse registration error (continuous replication only).
+        # - reversedFullReplicating: Performing reverse full replication.
+        # - reversedReplicatingError: Reverse replication error.
+        # - reversedReplicating: Performing reverse incremental replication.
+        # - reversedEnableReplicating: Starting reverse replication.
+        # - reversedEnableReplicatingError: Failed to start reverse replication.
+        # - reversedDisableReplicating: Stopping reverse replication.
+        # - reversedDisableReplicatingError: Failed to stop reverse replication.
+        # - failbacking: Performing failback.
+        # - failbacked: Failback completed.
+        # - failbackError: Failback failed.
         self.status = status
         # The ID of the task. This parameter is returned when a task is being executed for the protection group. If no task is being executed, this parameter is empty.
         self.task_id = task_id
@@ -268,6 +276,9 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
             result = _map
         if self.allow_actions is not None:
             result['AllowActions'] = self.allow_actions
+
+        if self.create_time is not None:
+            result['CreateTime'] = self.create_time
 
         if self.direction is not None:
             result['Direction'] = self.direction
@@ -331,6 +342,9 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         if self.replica_bandwidth is not None:
             result['ReplicaBandwidth'] = self.replica_bandwidth
 
+        if self.replication_enabled is not None:
+            result['ReplicationEnabled'] = self.replication_enabled
+
         if self.rpo is not None:
             result['Rpo'] = self.rpo
 
@@ -355,6 +369,9 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         m = m or dict()
         if m.get('AllowActions') is not None:
             self.allow_actions = m.get('AllowActions')
+
+        if m.get('CreateTime') is not None:
+            self.create_time = m.get('CreateTime')
 
         if m.get('Direction') is not None:
             self.direction = m.get('Direction')
@@ -419,6 +436,9 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup(DaraMo
         if m.get('ReplicaBandwidth') is not None:
             self.replica_bandwidth = m.get('ReplicaBandwidth')
 
+        if m.get('ReplicationEnabled') is not None:
+            self.replication_enabled = m.get('ReplicationEnabled')
+
         if m.get('Rpo') is not None:
             self.rpo = m.get('Rpo')
 
@@ -453,11 +473,11 @@ class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents(
         # The event type. Valid values: ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, and SET_USER_AKSK.
         self.event_type = event_type
         # The level of the event. Valid values:
-        # - CRITICAL: critical
-        # - WARNING: warning
-        # - INFO: info
+        # - CRITICAL: Critical.
+        # - WARNING: Warning.
+        # - INFO: Info.
         self.level = level
-        # The detailed parameters of the event in JSON string format.
+        # The event detail parameters in JSON string format.
         self.param = param
         # The ID of the associated resource.
         self.relation_id = relation_id

@@ -19,19 +19,19 @@ class DescribeDrSitePairsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+        # The return code. A value of 200 indicates success. A value of a numeric string indicates the corresponding error code for a failure.
         self.code = code
-        # The return message. The value is successful if the call is successful, or the error description if the call fails.
+        # The return message. A value of successful indicates success. A failure returns an error description.
         self.message = message
-        # The page number of the current page in a paged query. Default value: 1.
+        # The current page number for a paging query. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page in a paged query. Default value: 10.
+        # The number of entries per page for a paging query. Default value: 10.
         self.page_size = page_size
         # The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
         # The list of site pairs.
         self.site_pairs = site_pairs
-        # Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
+        # Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.
         self.success = success
         # The total number of records that meet the query conditions.
         self.total_count = total_count
@@ -140,6 +140,7 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
     def __init__(
         self,
         allow_actions: List[str] = None,
+        create_time: str = None,
         created_time: int = None,
         organization_id: str = None,
         primary_cloud_id: str = None,
@@ -163,17 +164,19 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
         upgrade_status: str = None,
         version: str = None,
     ):
-        # The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.
+        # The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.
         self.allow_actions = allow_actions
-        # The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.
+        # The creation time in ISO 8601 format.
+        self.create_time = create_time
+        # The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.
         self.created_time = created_time
         # The organization ID.
         self.organization_id = organization_id
         # The ID of the production cloud.
         self.primary_cloud_id = primary_cloud_id
-        # The region ID of the production site.
+        # The region of the production site.
         self.primary_region_id = primary_region_id
-        # The brief statistics information of the production site. The current site pair list query API returns a null object.
+        # The brief statistics of the production site. The current site pair list query operation returns a null object.
         self.primary_site_info = primary_site_info
         # The name of the production site.
         self.primary_site_name = primary_site_name
@@ -182,16 +185,16 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
         # The VPC ID of the production site.
         self.primary_vpc_id = primary_vpc_id
         # The replication technology type. Valid values:
-        # - hdr_ebs: asynchronous cloud disk replication disaster recovery
-        # - hdr_cdp: continuous replication disaster recovery
+        # - hdr_ebs: Asynchronous cloud disk replication disaster recovery.
+        # - hdr_cdp: Continuous replication disaster recovery.
         self.replication_type = replication_type
         # The ID of the resource group to which the site pair belongs.
         self.resource_group_id = resource_group_id
         # The ID of the disaster recovery cloud.
         self.secondary_cloud_id = secondary_cloud_id
-        # The region ID of the disaster recovery site.
+        # The region of the disaster recovery site.
         self.secondary_region_id = secondary_region_id
-        # The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.
+        # The brief statistics of the disaster recovery site. The current site pair list query operation returns a null object.
         self.secondary_site_info = secondary_site_info
         # The name of the disaster recovery site.
         self.secondary_site_name = secondary_site_name
@@ -199,23 +202,23 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
         self.secondary_site_type = secondary_site_type
         # The VPC ID of the disaster recovery site.
         self.secondary_vpc_id = secondary_vpc_id
-        # **[Deprecated]** The number of protected instances in the site pair.
+        # **[Deprecated]** The number of protected instances under the site pair.
         self.server_count = server_count
         # The ID of the site pair.
         self.site_pair_id = site_pair_id
         # The disaster recovery type. Valid values:
-        # - zone2zone: cross-zone disaster recovery
-        # - cloud2cloud: cross-region disaster recovery
-        # - cross2cloud: cross-cloud disaster recovery
-        # - onpremise2cloud: on-premises to Alibaba Cloud
+        # - zone2zone: Cross-zone disaster recovery.
+        # - cloud2cloud: Cross-region disaster recovery.
+        # - cross2cloud: Cross-cloud disaster recovery.
+        # - onpremise2cloud: On-premises to Alibaba Cloud.
         self.site_pair_type = site_pair_type
-        # The brief statistics information of the site pair.
+        # The brief statistics of the site pair.
         self.statistics = statistics
         # The upgrade status of the site pair. Valid values:
-        # - NonUpgradeable: not upgradeable
-        # - Upgradeable: upgradeable
-        # - UpgradeError: upgrade error
-        # - WaitForRestart: waiting for restart
+        # - NonUpgradeable: Not upgradeable.
+        # - Upgradeable: Upgradeable.
+        # - UpgradeError: Upgrade error.
+        # - WaitForRestart: Waiting for restart.
         self.upgrade_status = upgrade_status
         # The version of the site pair. The version increments when the site pair is modified.
         self.version = version
@@ -235,6 +238,9 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
             result = _map
         if self.allow_actions is not None:
             result['AllowActions'] = self.allow_actions
+
+        if self.create_time is not None:
+            result['CreateTime'] = self.create_time
 
         if self.created_time is not None:
             result['CreatedTime'] = self.created_time
@@ -308,6 +314,9 @@ class DescribeDrSitePairsResponseBodySitePairsSitePair(DaraModel):
         m = m or dict()
         if m.get('AllowActions') is not None:
             self.allow_actions = m.get('AllowActions')
+
+        if m.get('CreateTime') is not None:
+            self.create_time = m.get('CreateTime')
 
         if m.get('CreatedTime') is not None:
             self.created_time = m.get('CreatedTime')
@@ -394,25 +403,25 @@ class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics(DaraModel):
         number_of_shadow_servers: int = None,
         number_of_un_protected_servers: int = None,
     ):
-        # The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.
+        # The number of disks of protected instances under the site pair. The current site pair list query operation does not return this statistical field.
         self.disk_count_of_protected_servers = disk_count_of_protected_servers
-        # The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.
+        # The number of disks of unprotected instances under the site pair. The current site pair list query operation does not return this statistical field.
         self.disk_count_of_unprotected_servers = disk_count_of_unprotected_servers
-        # The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+        # The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
         self.disk_size_of_protected_servers = disk_size_of_protected_servers
-        # The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+        # The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
         self.disk_size_of_shadow_servers = disk_size_of_shadow_servers
-        # The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.
+        # The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query operation does not return this statistical field.
         self.disk_size_of_unprotected_servers = disk_size_of_unprotected_servers
-        # The number of protected instances in the site pair.
+        # The number of protected instances under the site pair.
         self.number_of_protected_servers = number_of_protected_servers
-        # The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.
+        # The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query operation does not return this statistical field.
         self.number_of_protection_groups = number_of_protection_groups
         # The number of recovery points.
         self.number_of_recovery_points = number_of_recovery_points
         # The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
         self.number_of_shadow_servers = number_of_shadow_servers
-        # The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+        # The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
         self.number_of_un_protected_servers = number_of_un_protected_servers
 
     def validate(self):
@@ -501,17 +510,17 @@ class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo(DaraMode
         user_security_group_id: str = None,
         zone_id: str = None,
     ):
-        # The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+        # The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
         self.disk_size_of_protected_servers = disk_size_of_protected_servers
-        # The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+        # The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
         self.disk_size_of_shadow_servers = disk_size_of_shadow_servers
-        # The number of protected instances in the site pair.
+        # The number of protected instances under the site pair.
         self.number_of_protected_servers = number_of_protected_servers
         # The number of recovery points.
         self.number_of_recovery_points = number_of_recovery_points
         # The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
         self.number_of_shadow_servers = number_of_shadow_servers
-        # The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+        # The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
         self.number_of_un_protected_servers = number_of_un_protected_servers
         # The security group ID.
         self.user_security_group_id = user_security_group_id
@@ -592,17 +601,17 @@ class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo(DaraModel)
         user_security_group_id: str = None,
         zone_id: str = None,
     ):
-        # The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+        # The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
         self.disk_size_of_protected_servers = disk_size_of_protected_servers
-        # The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+        # The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
         self.disk_size_of_shadow_servers = disk_size_of_shadow_servers
-        # The number of protected instances in the site pair.
+        # The number of protected instances under the site pair.
         self.number_of_protected_servers = number_of_protected_servers
         # The number of recovery points.
         self.number_of_recovery_points = number_of_recovery_points
         # The number of shadow ECS instances for protected instances. This field is returned only in continuous replication disaster recovery scenarios.
         self.number_of_shadow_servers = number_of_shadow_servers
-        # The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+        # The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
         self.number_of_un_protected_servers = number_of_un_protected_servers
         # The security group ID.
         self.user_security_group_id = user_security_group_id

@@ -8,23 +8,26 @@ class AddProtectionEntitiesIntoGroupResponseBody(DaraModel):
     def __init__(
         self,
         code: str = None,
+        entity_ids: str = None,
         message: str = None,
         request_id: str = None,
         success: bool = None,
         task_id: str = None,
         task_type: str = None,
     ):
-        # The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+        # The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
         self.code = code
-        # The return message. The value is successful if the call is successful, or an error description if the call fails.
+        # Instance IDs of the created protected instances. Separate multiple IDs with commas. The order of instance IDs is the same as that of the InstanceIds request parameter. The protected instances are in the preparing state. You can call the DescribeProtectionEntities operation to query the status convergence.
+        self.entity_ids = entity_ids
+        # The return message. The value is successful if the call is successful, or the error description if the call fails.
         self.message = message
-        # The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
+        # The request ID. It is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
+        # Indicates whether the call was successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.
         self.success = success
-        # The ID of the asynchronous task created by this operation. Adding protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task execution progress.
+        # The ID of the asynchronous task created by this operation. Adding protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task progress.
         self.task_id = task_id
-        # The task type. The value is consistent with the asynchronous task created by this operation. Examples: BatchAddInstancesIntoEbsGroupTask (asynchronous cloud disk replication) and BatchAddInstancesIntoCdrGroupTask (continuous replication).
+        # The task type, which is consistent with the asynchronous task created by this operation. Examples: BatchAddInstancesIntoEbsGroupTask (asynchronous replication for cloud disks) and BatchAddInstancesIntoCdrGroupTask (continuous replication).
         self.task_type = task_type
 
     def validate(self):
@@ -37,6 +40,9 @@ class AddProtectionEntitiesIntoGroupResponseBody(DaraModel):
             result = _map
         if self.code is not None:
             result['Code'] = self.code
+
+        if self.entity_ids is not None:
+            result['EntityIds'] = self.entity_ids
 
         if self.message is not None:
             result['Message'] = self.message
@@ -59,6 +65,9 @@ class AddProtectionEntitiesIntoGroupResponseBody(DaraModel):
         m = m or dict()
         if m.get('Code') is not None:
             self.code = m.get('Code')
+
+        if m.get('EntityIds') is not None:
+            self.entity_ids = m.get('EntityIds')
 
         if m.get('Message') is not None:
             self.message = m.get('Message')

@@ -13,7 +13,7 @@ class RemoveProtectionEntitiesFromGroupRequest(DaraModel):
     ):
         # Specifies whether to enable deletion protection. Valid values: true and false.
         self.deletion_protection = deletion_protection
-        # The protected instance IDs. Separate multiple IDs with commas. You can specify a maximum of 10 IDs.
+        # The protected instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.
         # 
         # This parameter is required.
         self.entity_ids = entity_ids

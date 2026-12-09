@@ -14,17 +14,17 @@ class RemoveProtectionEntitiesFromGroupResponseBody(DaraModel):
         task_id: str = None,
         task_type: str = None,
     ):
-        # The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+        # The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
         self.code = code
-        # The return message. The value is successful if the call is successful, or the error description if the call fails.
+        # The return message. The value is successful if the call is successful, or an error description if the call fails.
         self.message = message
-        # The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+        # The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
+        # Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
         self.success = success
         # The ID of the asynchronous task created by this operation. Removing protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task execution progress.
         self.task_id = task_id
-        # The task type. The value is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).
+        # The task type, which is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).
         self.task_type = task_type
 
     def validate(self):

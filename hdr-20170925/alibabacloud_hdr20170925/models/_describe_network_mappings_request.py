@@ -7,10 +7,13 @@ from darabonba.model import DaraModel
 class DescribeNetworkMappingsRequest(DaraModel):
     def __init__(
         self,
+        network_mapping_id: str = None,
         site_pair_id: str = None,
         site_scope_type: str = None,
         zone_mapping_id: str = None,
     ):
+        # The vSwitch mapping ID.
+        self.network_mapping_id = network_mapping_id
         # The site pair ID.
         # 
         # This parameter is required.
@@ -32,6 +35,9 @@ class DescribeNetworkMappingsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.network_mapping_id is not None:
+            result['NetworkMappingId'] = self.network_mapping_id
+
         if self.site_pair_id is not None:
             result['SitePairId'] = self.site_pair_id
 
@@ -45,6 +51,9 @@ class DescribeNetworkMappingsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('NetworkMappingId') is not None:
+            self.network_mapping_id = m.get('NetworkMappingId')
+
         if m.get('SitePairId') is not None:
             self.site_pair_id = m.get('SitePairId')
 

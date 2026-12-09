@@ -27,7 +27,7 @@ class DescribeProtectionEntitiesRequest(DaraModel):
         self.page_size = page_size
         # The instance ID of the protected instance.
         self.protection_instance_id = protection_instance_id
-        # The instance status of the protected instance. Refer to the output.
+        # The instance status of the protected instances. Refer to the output.
         self.statuses = statuses
 
     def validate(self):

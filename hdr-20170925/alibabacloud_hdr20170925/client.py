@@ -1209,6 +1209,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.group_id):
             body['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.site_pair_id):
+            body['SitePairId'] = request.site_pair_id
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )
@@ -1237,6 +1239,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.group_id):
             body['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.site_pair_id):
+            body['SitePairId'] = request.site_pair_id
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )
@@ -1859,6 +1863,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeNetworkMappingsResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.network_mapping_id):
+            body['NetworkMappingId'] = request.network_mapping_id
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
         if not DaraCore.is_null(request.site_scope_type):
@@ -1891,6 +1897,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeNetworkMappingsResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.network_mapping_id):
+            body['NetworkMappingId'] = request.network_mapping_id
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
         if not DaraCore.is_null(request.site_scope_type):
@@ -2663,6 +2671,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSitePairSecurityGroupMappingsResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.security_group_mapping_id):
+            body['SecurityGroupMappingId'] = request.security_group_mapping_id
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
         if not DaraCore.is_null(request.site_scope_type):
@@ -2693,6 +2703,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeSitePairSecurityGroupMappingsResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.security_group_mapping_id):
+            body['SecurityGroupMappingId'] = request.security_group_mapping_id
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
         if not DaraCore.is_null(request.site_scope_type):
@@ -3117,6 +3129,10 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
+        if not DaraCore.is_null(request.site_scope_type):
+            body['SiteScopeType'] = request.site_scope_type
+        if not DaraCore.is_null(request.zone_mapping_id):
+            body['ZoneMappingId'] = request.zone_mapping_id
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )
@@ -3145,6 +3161,10 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.site_pair_id):
             body['SitePairId'] = request.site_pair_id
+        if not DaraCore.is_null(request.site_scope_type):
+            body['SiteScopeType'] = request.site_scope_type
+        if not DaraCore.is_null(request.zone_mapping_id):
+            body['ZoneMappingId'] = request.zone_mapping_id
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )

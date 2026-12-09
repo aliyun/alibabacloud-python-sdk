@@ -45,7 +45,7 @@ class ReversedRegisterServerRequest(DaraModel):
         self.security_token = security_token
         # The ID of the protected server.
         self.server_id = server_id
-        # -
+        # The UID of the Alibaba Cloud account to which the protected instance belongs.
         self.user_uid = user_uid
         # The data volume information.
         self.volumes = volumes

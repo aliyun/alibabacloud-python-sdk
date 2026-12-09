@@ -8,11 +8,14 @@ class DeleteProtectionGroupRequest(DaraModel):
     def __init__(
         self,
         group_id: str = None,
+        site_pair_id: str = None,
     ):
         # The ID of the protection group.
         # 
         # This parameter is required.
         self.group_id = group_id
+        # The ID of the site pair.
+        self.site_pair_id = site_pair_id
 
     def validate(self):
         pass
@@ -25,12 +28,18 @@ class DeleteProtectionGroupRequest(DaraModel):
         if self.group_id is not None:
             result['GroupId'] = self.group_id
 
+        if self.site_pair_id is not None:
+            result['SitePairId'] = self.site_pair_id
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('GroupId') is not None:
             self.group_id = m.get('GroupId')
+
+        if m.get('SitePairId') is not None:
+            self.site_pair_id = m.get('SitePairId')
 
         return self
 

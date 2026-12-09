@@ -16,11 +16,11 @@ class DescribeZoneMappingsResponseBody(DaraModel):
         success: bool = None,
         zone_mappings: main_models.DescribeZoneMappingsResponseBodyZoneMappings = None,
     ):
-        # The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+        # The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
         self.code = code
-        # The return message. The value is successful if the call is successful, or the error description if the call fails.
+        # The return message. The value is successful for a successful call, or the error description for a failed call.
         self.message = message
-        # The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+        # The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
         self.request_id = request_id
         # Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
         self.success = success
@@ -112,6 +112,7 @@ class DescribeZoneMappingsResponseBodyZoneMappings(DaraModel):
 class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
     def __init__(
         self,
+        create_time: str = None,
         primary_infrastructure_id: str = None,
         primary_region_id: str = None,
         primary_zone_id: str = None,
@@ -124,7 +125,9 @@ class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
         will_create: bool = None,
         zone_mapping_id: str = None,
     ):
-        # The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+        # The creation time in ISO 8601 format.
+        self.create_time = create_time
+        # The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.
         self.primary_infrastructure_id = primary_infrastructure_id
         # The region of the production site.
         self.primary_region_id = primary_region_id
@@ -132,7 +135,7 @@ class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
         self.primary_zone_id = primary_zone_id
         # The zone name of the production site.
         self.primary_zone_name = primary_zone_name
-        # The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+        # The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.
         self.secondary_infrastructure_id = secondary_infrastructure_id
         # The region of the disaster recovery site.
         self.secondary_region_id = secondary_region_id
@@ -140,11 +143,11 @@ class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
         self.secondary_zone_id = secondary_zone_id
         # The zone name of the disaster recovery site.
         self.secondary_zone_name = secondary_zone_name
-        # The site pair ID.
+        # The ID of the site pair.
         self.site_pair_id = site_pair_id
         # An unused reserved field. The value is always false.
         self.will_create = will_create
-        # The zone mapping ID.
+        # The ID of the zone mapping.
         self.zone_mapping_id = zone_mapping_id
 
     def validate(self):
@@ -155,6 +158,9 @@ class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.create_time is not None:
+            result['CreateTime'] = self.create_time
+
         if self.primary_infrastructure_id is not None:
             result['PrimaryInfrastructureId'] = self.primary_infrastructure_id
 
@@ -192,6 +198,9 @@ class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CreateTime') is not None:
+            self.create_time = m.get('CreateTime')
+
         if m.get('PrimaryInfrastructureId') is not None:
             self.primary_infrastructure_id = m.get('PrimaryInfrastructureId')
 
