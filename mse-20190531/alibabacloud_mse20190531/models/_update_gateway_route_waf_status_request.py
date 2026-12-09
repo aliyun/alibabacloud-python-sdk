@@ -14,14 +14,14 @@ class UpdateGatewayRouteWafStatusRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # - en: English.
         self.accept_language = accept_language
-        # Specifies whether to activate Web Application Firewall (WAF).
+        # Specifies whether to enable WAF.
         self.enable_waf = enable_waf
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
-        # The ID of the route.
+        # The route entry ID.
         self.route_id = route_id
 
     def validate(self):

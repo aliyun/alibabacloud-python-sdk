@@ -24,7 +24,8 @@ class AddGatewayDomainRequest(DaraModel):
         tls_min: str = None,
     ):
         # The language of the response. Valid values:
-        # - zh: Chinese. This is the default value.
+        # 
+        # - zh: Chinese.
         # - en: English.
         self.accept_language = accept_language
         # The content of the CA certificate.
@@ -33,10 +34,10 @@ class AddGatewayDomainRequest(DaraModel):
         self.cert_identifier = cert_identifier
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
-        # Specifies whether to enable HTTP/2. Valid values:
-        # - `open`: Enables HTTP/2.
-        # - `close`: Disables HTTP/2.
-        # - `globalConfig`: Uses the global configuration.
+        # Specifies whether to enable `Http2`. Valid values:
+        # - `open`: enables `Http2`.
+        # - `close`: disables `Http2`.
+        # - `globalConfig`: uses the global configuration.
         self.http_2 = http_2
         # Specifies whether to enable mTLS.
         self.mtls_enabled = mtls_enabled

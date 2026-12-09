@@ -16,10 +16,10 @@ class ListApplicationsWithTagRulesRequest(DaraModel):
         region: str = None,
         source: str = None,
     ):
-        # The language of the returned information. Valid values:
+        # The language of the response. Valid values:
         # 
-        # - zh: Chinese
-        # - en: English
+        # - zh: Chinese.
+        # - en: English.
         self.accept_language = accept_language
         # The ID of the application.
         self.app_id = app_id

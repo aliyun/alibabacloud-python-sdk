@@ -127,6 +127,9 @@ from ._create_nacos_mcp_server_response import CreateNacosMcpServerResponse
 from ._create_nacos_service_request import CreateNacosServiceRequest
 from ._create_nacos_service_response_body import CreateNacosServiceResponseBody
 from ._create_nacos_service_response import CreateNacosServiceResponse
+from ._create_nacos_skill_draft_request import CreateNacosSkillDraftRequest
+from ._create_nacos_skill_draft_response_body import CreateNacosSkillDraftResponseBody
+from ._create_nacos_skill_draft_response import CreateNacosSkillDraftResponse
 from ._create_namespace_request import CreateNamespaceRequest
 from ._create_namespace_shrink_request import CreateNamespaceShrinkRequest
 from ._create_namespace_response_body import CreateNamespaceResponseBody
@@ -230,6 +233,9 @@ from ._delete_nacos_mcp_server_response import DeleteNacosMcpServerResponse
 from ._delete_nacos_service_request import DeleteNacosServiceRequest
 from ._delete_nacos_service_response_body import DeleteNacosServiceResponseBody
 from ._delete_nacos_service_response import DeleteNacosServiceResponse
+from ._delete_nacos_skill_request import DeleteNacosSkillRequest
+from ._delete_nacos_skill_response_body import DeleteNacosSkillResponseBody
+from ._delete_nacos_skill_response import DeleteNacosSkillResponse
 from ._delete_namespace_request import DeleteNamespaceRequest
 from ._delete_namespace_response_body import DeleteNamespaceResponseBody
 from ._delete_namespace_response import DeleteNamespaceResponse
@@ -269,6 +275,9 @@ from ._export_zookeeper_data_response import ExportZookeeperDataResponse
 from ._fetch_lossless_rule_list_request import FetchLosslessRuleListRequest
 from ._fetch_lossless_rule_list_response_body import FetchLosslessRuleListResponseBody
 from ._fetch_lossless_rule_list_response import FetchLosslessRuleListResponse
+from ._force_publish_nacos_skill_version_request import ForcePublishNacosSkillVersionRequest
+from ._force_publish_nacos_skill_version_response_body import ForcePublishNacosSkillVersionResponseBody
+from ._force_publish_nacos_skill_version_response import ForcePublishNacosSkillVersionResponse
 from ._gateway_black_white_list_request import GatewayBlackWhiteListRequest
 from ._gateway_black_white_list_shrink_request import GatewayBlackWhiteListShrinkRequest
 from ._gateway_black_white_list_response_body import GatewayBlackWhiteListResponseBody
@@ -346,6 +355,9 @@ from ._get_nacos_history_config_response import GetNacosHistoryConfigResponse
 from ._get_nacos_mcp_server_request import GetNacosMcpServerRequest
 from ._get_nacos_mcp_server_response_body import GetNacosMcpServerResponseBody
 from ._get_nacos_mcp_server_response import GetNacosMcpServerResponse
+from ._get_nacos_skill_detail_request import GetNacosSkillDetailRequest
+from ._get_nacos_skill_detail_response_body import GetNacosSkillDetailResponseBody
+from ._get_nacos_skill_detail_response import GetNacosSkillDetailResponse
 from ._get_overview_request import GetOverviewRequest
 from ._get_overview_response_body import GetOverviewResponseBody
 from ._get_overview_response import GetOverviewResponse
@@ -512,6 +524,9 @@ from ._list_nacos_history_configs_response import ListNacosHistoryConfigsRespons
 from ._list_nacos_mcp_servers_request import ListNacosMcpServersRequest
 from ._list_nacos_mcp_servers_response_body import ListNacosMcpServersResponseBody
 from ._list_nacos_mcp_servers_response import ListNacosMcpServersResponse
+from ._list_nacos_skills_request import ListNacosSkillsRequest
+from ._list_nacos_skills_response_body import ListNacosSkillsResponseBody
+from ._list_nacos_skills_response import ListNacosSkillsResponse
 from ._list_namespaces_request import ListNamespacesRequest
 from ._list_namespaces_shrink_request import ListNamespacesShrinkRequest
 from ._list_namespaces_response_body import ListNamespacesResponseBody
@@ -560,12 +575,21 @@ from ._modify_lossless_rule_response import ModifyLosslessRuleResponse
 from ._offline_gateway_route_request import OfflineGatewayRouteRequest
 from ._offline_gateway_route_response_body import OfflineGatewayRouteResponseBody
 from ._offline_gateway_route_response import OfflineGatewayRouteResponse
+from ._offline_nacos_skill_request import OfflineNacosSkillRequest
+from ._offline_nacos_skill_response_body import OfflineNacosSkillResponseBody
+from ._offline_nacos_skill_response import OfflineNacosSkillResponse
+from ._online_nacos_skill_request import OnlineNacosSkillRequest
+from ._online_nacos_skill_response_body import OnlineNacosSkillResponseBody
+from ._online_nacos_skill_response import OnlineNacosSkillResponse
 from ._order_cluster_health_check_risk_notice_request import OrderClusterHealthCheckRiskNoticeRequest
 from ._order_cluster_health_check_risk_notice_response_body import OrderClusterHealthCheckRiskNoticeResponseBody
 from ._order_cluster_health_check_risk_notice_response import OrderClusterHealthCheckRiskNoticeResponse
 from ._preserve_header_format_request import PreserveHeaderFormatRequest
 from ._preserve_header_format_response_body import PreserveHeaderFormatResponseBody
 from ._preserve_header_format_response import PreserveHeaderFormatResponse
+from ._publish_nacos_skill_version_request import PublishNacosSkillVersionRequest
+from ._publish_nacos_skill_version_response_body import PublishNacosSkillVersionResponseBody
+from ._publish_nacos_skill_version_response import PublishNacosSkillVersionResponse
 from ._pull_services_request import PullServicesRequest
 from ._pull_services_response_body import PullServicesResponseBody
 from ._pull_services_response import PullServicesResponse
@@ -626,6 +650,9 @@ from ._query_swimming_lane_by_id_response import QuerySwimmingLaneByIdResponse
 from ._query_znode_detail_request import QueryZnodeDetailRequest
 from ._query_znode_detail_response_body import QueryZnodeDetailResponseBody
 from ._query_znode_detail_response import QueryZnodeDetailResponse
+from ._redraft_nacos_skill_version_request import RedraftNacosSkillVersionRequest
+from ._redraft_nacos_skill_version_response_body import RedraftNacosSkillVersionResponseBody
+from ._redraft_nacos_skill_version_response import RedraftNacosSkillVersionResponse
 from ._remove_application_request import RemoveApplicationRequest
 from ._remove_application_response_body import RemoveApplicationResponseBody
 from ._remove_application_response import RemoveApplicationResponse
@@ -645,6 +672,9 @@ from ._retry_cluster_response import RetryClusterResponse
 from ._select_gateway_slb_request import SelectGatewaySlbRequest
 from ._select_gateway_slb_response_body import SelectGatewaySlbResponseBody
 from ._select_gateway_slb_response import SelectGatewaySlbResponse
+from ._submit_nacos_skill_version_request import SubmitNacosSkillVersionRequest
+from ._submit_nacos_skill_version_response_body import SubmitNacosSkillVersionResponseBody
+from ._submit_nacos_skill_version_response import SubmitNacosSkillVersionResponse
 from ._tag_resources_request import TagResourcesRequest
 from ._tag_resources_response_body import TagResourcesResponseBody
 from ._tag_resources_response import TagResourcesResponse
@@ -796,6 +826,18 @@ from ._update_nacos_instance_response import UpdateNacosInstanceResponse
 from ._update_nacos_service_request import UpdateNacosServiceRequest
 from ._update_nacos_service_response_body import UpdateNacosServiceResponseBody
 from ._update_nacos_service_response import UpdateNacosServiceResponse
+from ._update_nacos_skill_biz_tags_request import UpdateNacosSkillBizTagsRequest
+from ._update_nacos_skill_biz_tags_response_body import UpdateNacosSkillBizTagsResponseBody
+from ._update_nacos_skill_biz_tags_response import UpdateNacosSkillBizTagsResponse
+from ._update_nacos_skill_draft_request import UpdateNacosSkillDraftRequest
+from ._update_nacos_skill_draft_response_body import UpdateNacosSkillDraftResponseBody
+from ._update_nacos_skill_draft_response import UpdateNacosSkillDraftResponse
+from ._update_nacos_skill_labels_request import UpdateNacosSkillLabelsRequest
+from ._update_nacos_skill_labels_response_body import UpdateNacosSkillLabelsResponseBody
+from ._update_nacos_skill_labels_response import UpdateNacosSkillLabelsResponse
+from ._update_nacos_skill_scope_request import UpdateNacosSkillScopeRequest
+from ._update_nacos_skill_scope_response_body import UpdateNacosSkillScopeResponseBody
+from ._update_nacos_skill_scope_response import UpdateNacosSkillScopeResponse
 from ._update_plugin_config_request import UpdatePluginConfigRequest
 from ._update_plugin_config_shrink_request import UpdatePluginConfigShrinkRequest
 from ._update_plugin_config_response_body import UpdatePluginConfigResponseBody
@@ -820,6 +862,9 @@ from ._update_zoo_keeper_sasl_user_response import UpdateZooKeeperSaslUserRespon
 from ._upgrade_cluster_request import UpgradeClusterRequest
 from ._upgrade_cluster_response_body import UpgradeClusterResponseBody
 from ._upgrade_cluster_response import UpgradeClusterResponse
+from ._upload_nacos_skill_via_oss_request import UploadNacosSkillViaOssRequest
+from ._upload_nacos_skill_via_oss_response_body import UploadNacosSkillViaOssResponseBody
+from ._upload_nacos_skill_via_oss_response import UploadNacosSkillViaOssResponse
 from ._gateway_option import GatewayOptionLogConfigDetails
 from ._gateway_option import GatewayOptionTraceDetails
 from ._traffic_policy import TrafficPolicyLoadBalancerSettingsConsistentHashLBConfigHttpCookie
@@ -972,6 +1017,8 @@ from ._get_nacos_mcp_server_response_body import GetNacosMcpServerResponseBodyDa
 from ._get_nacos_mcp_server_response_body import GetNacosMcpServerResponseBodyDataToolSpec
 from ._get_nacos_mcp_server_response_body import GetNacosMcpServerResponseBodyDataVersionDetail
 from ._get_nacos_mcp_server_response_body import GetNacosMcpServerResponseBodyData
+from ._get_nacos_skill_detail_response_body import GetNacosSkillDetailResponseBodyDataVersions
+from ._get_nacos_skill_detail_response_body import GetNacosSkillDetailResponseBodyData
 from ._get_plugin_config_response_body import GetPluginConfigResponseBodyDataGatewayConfigListResourceList
 from ._get_plugin_config_response_body import GetPluginConfigResponseBodyDataGatewayConfigList
 from ._get_plugin_config_response_body import GetPluginConfigResponseBodyData
@@ -1099,6 +1146,8 @@ from ._list_nacos_history_configs_response_body import ListNacosHistoryConfigsRe
 from ._list_nacos_mcp_servers_response_body import ListNacosMcpServersResponseBodyDataPageItemsVersionDetail
 from ._list_nacos_mcp_servers_response_body import ListNacosMcpServersResponseBodyDataPageItems
 from ._list_nacos_mcp_servers_response_body import ListNacosMcpServersResponseBodyData
+from ._list_nacos_skills_response_body import ListNacosSkillsResponseBodyDataPageItems
+from ._list_nacos_skills_response_body import ListNacosSkillsResponseBodyData
 from ._list_namespaces_request import ListNamespacesRequestTag
 from ._list_namespaces_response_body import ListNamespacesResponseBodyDataResult
 from ._list_namespaces_response_body import ListNamespacesResponseBodyDataResults
@@ -1324,6 +1373,9 @@ __all__ = [
     CreateNacosServiceRequest,
     CreateNacosServiceResponseBody,
     CreateNacosServiceResponse,
+    CreateNacosSkillDraftRequest,
+    CreateNacosSkillDraftResponseBody,
+    CreateNacosSkillDraftResponse,
     CreateNamespaceRequest,
     CreateNamespaceShrinkRequest,
     CreateNamespaceResponseBody,
@@ -1427,6 +1479,9 @@ __all__ = [
     DeleteNacosServiceRequest,
     DeleteNacosServiceResponseBody,
     DeleteNacosServiceResponse,
+    DeleteNacosSkillRequest,
+    DeleteNacosSkillResponseBody,
+    DeleteNacosSkillResponse,
     DeleteNamespaceRequest,
     DeleteNamespaceResponseBody,
     DeleteNamespaceResponse,
@@ -1466,6 +1521,9 @@ __all__ = [
     FetchLosslessRuleListRequest,
     FetchLosslessRuleListResponseBody,
     FetchLosslessRuleListResponse,
+    ForcePublishNacosSkillVersionRequest,
+    ForcePublishNacosSkillVersionResponseBody,
+    ForcePublishNacosSkillVersionResponse,
     GatewayBlackWhiteListRequest,
     GatewayBlackWhiteListShrinkRequest,
     GatewayBlackWhiteListResponseBody,
@@ -1543,6 +1601,9 @@ __all__ = [
     GetNacosMcpServerRequest,
     GetNacosMcpServerResponseBody,
     GetNacosMcpServerResponse,
+    GetNacosSkillDetailRequest,
+    GetNacosSkillDetailResponseBody,
+    GetNacosSkillDetailResponse,
     GetOverviewRequest,
     GetOverviewResponseBody,
     GetOverviewResponse,
@@ -1709,6 +1770,9 @@ __all__ = [
     ListNacosMcpServersRequest,
     ListNacosMcpServersResponseBody,
     ListNacosMcpServersResponse,
+    ListNacosSkillsRequest,
+    ListNacosSkillsResponseBody,
+    ListNacosSkillsResponse,
     ListNamespacesRequest,
     ListNamespacesShrinkRequest,
     ListNamespacesResponseBody,
@@ -1757,12 +1821,21 @@ __all__ = [
     OfflineGatewayRouteRequest,
     OfflineGatewayRouteResponseBody,
     OfflineGatewayRouteResponse,
+    OfflineNacosSkillRequest,
+    OfflineNacosSkillResponseBody,
+    OfflineNacosSkillResponse,
+    OnlineNacosSkillRequest,
+    OnlineNacosSkillResponseBody,
+    OnlineNacosSkillResponse,
     OrderClusterHealthCheckRiskNoticeRequest,
     OrderClusterHealthCheckRiskNoticeResponseBody,
     OrderClusterHealthCheckRiskNoticeResponse,
     PreserveHeaderFormatRequest,
     PreserveHeaderFormatResponseBody,
     PreserveHeaderFormatResponse,
+    PublishNacosSkillVersionRequest,
+    PublishNacosSkillVersionResponseBody,
+    PublishNacosSkillVersionResponse,
     PullServicesRequest,
     PullServicesResponseBody,
     PullServicesResponse,
@@ -1823,6 +1896,9 @@ __all__ = [
     QueryZnodeDetailRequest,
     QueryZnodeDetailResponseBody,
     QueryZnodeDetailResponse,
+    RedraftNacosSkillVersionRequest,
+    RedraftNacosSkillVersionResponseBody,
+    RedraftNacosSkillVersionResponse,
     RemoveApplicationRequest,
     RemoveApplicationResponseBody,
     RemoveApplicationResponse,
@@ -1842,6 +1918,9 @@ __all__ = [
     SelectGatewaySlbRequest,
     SelectGatewaySlbResponseBody,
     SelectGatewaySlbResponse,
+    SubmitNacosSkillVersionRequest,
+    SubmitNacosSkillVersionResponseBody,
+    SubmitNacosSkillVersionResponse,
     TagResourcesRequest,
     TagResourcesResponseBody,
     TagResourcesResponse,
@@ -1993,6 +2072,18 @@ __all__ = [
     UpdateNacosServiceRequest,
     UpdateNacosServiceResponseBody,
     UpdateNacosServiceResponse,
+    UpdateNacosSkillBizTagsRequest,
+    UpdateNacosSkillBizTagsResponseBody,
+    UpdateNacosSkillBizTagsResponse,
+    UpdateNacosSkillDraftRequest,
+    UpdateNacosSkillDraftResponseBody,
+    UpdateNacosSkillDraftResponse,
+    UpdateNacosSkillLabelsRequest,
+    UpdateNacosSkillLabelsResponseBody,
+    UpdateNacosSkillLabelsResponse,
+    UpdateNacosSkillScopeRequest,
+    UpdateNacosSkillScopeResponseBody,
+    UpdateNacosSkillScopeResponse,
     UpdatePluginConfigRequest,
     UpdatePluginConfigShrinkRequest,
     UpdatePluginConfigResponseBody,
@@ -2017,6 +2108,9 @@ __all__ = [
     UpgradeClusterRequest,
     UpgradeClusterResponseBody,
     UpgradeClusterResponse,
+    UploadNacosSkillViaOssRequest,
+    UploadNacosSkillViaOssResponseBody,
+    UploadNacosSkillViaOssResponse,
     GatewayOptionLogConfigDetails,
     GatewayOptionTraceDetails,
     TrafficPolicyLoadBalancerSettingsConsistentHashLBConfigHttpCookie,
@@ -2169,6 +2263,8 @@ __all__ = [
     GetNacosMcpServerResponseBodyDataToolSpec,
     GetNacosMcpServerResponseBodyDataVersionDetail,
     GetNacosMcpServerResponseBodyData,
+    GetNacosSkillDetailResponseBodyDataVersions,
+    GetNacosSkillDetailResponseBodyData,
     GetPluginConfigResponseBodyDataGatewayConfigListResourceList,
     GetPluginConfigResponseBodyDataGatewayConfigList,
     GetPluginConfigResponseBodyData,
@@ -2296,6 +2392,8 @@ __all__ = [
     ListNacosMcpServersResponseBodyDataPageItemsVersionDetail,
     ListNacosMcpServersResponseBodyDataPageItems,
     ListNacosMcpServersResponseBodyData,
+    ListNacosSkillsResponseBodyDataPageItems,
+    ListNacosSkillsResponseBodyData,
     ListNamespacesRequestTag,
     ListNamespacesResponseBodyDataResult,
     ListNamespacesResponseBodyDataResults,

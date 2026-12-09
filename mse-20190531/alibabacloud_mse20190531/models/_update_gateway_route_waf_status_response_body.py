@@ -17,20 +17,19 @@ class UpdateGatewayRouteWafStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned. A value of 200 indicates that the request is successful.
+        # The status code. A value of 200 indicates success.
         self.code = code
         # The returned data.
         self.data = data
-        # The HTTP status code returned.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # The message returned.
+        # The response message.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # *   `true`: The request was successful.
-        # *   `false`: The request failed.
+        # The request result. Valid values:
+        # - `true`: The request is successful.
+        # - `false`: The request failed.
         self.success = success
 
     def validate(self):
@@ -116,7 +115,7 @@ class UpdateGatewayRouteWafStatusResponseBodyData(DaraModel):
         status: int = None,
         timeout: main_models.UpdateGatewayRouteWafStatusResponseBodyDataTimeout = None,
     ):
-        # The configuration for cross-origin resource sharing (CORS).
+        # The CORS configuration.
         self.cors = cors
         # The default service ID.
         self.default_service_id = default_service_id
@@ -124,19 +123,19 @@ class UpdateGatewayRouteWafStatusResponseBodyData(DaraModel):
         self.default_service_name = default_service_name
         # The destination service type.
         self.destination_type = destination_type
-        # The information about service mocking.
+        # The mock information.
         self.direct_response = direct_response
-        # The domain ID.
+        # The domain name ID.
         self.domain_id = domain_id
-        # The list of domain IDs.
+        # The list of domain name IDs.
         self.domain_id_list = domain_id_list
         # The domain name.
         self.domain_name = domain_name
-        # The domain names.
+        # The list of domain names.
         self.domain_name_list = domain_name_list
-        # Indicates whether WAF is activated.
+        # Specifies whether to enable WAF.
         self.enable_waf = enable_waf
-        # The ID of the gateway.
+        # The gateway ID.
         self.gateway_id = gateway_id
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
@@ -144,29 +143,29 @@ class UpdateGatewayRouteWafStatusResponseBodyData(DaraModel):
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The information about the rewrite policy.
+        # The rewrite policy information.
         self.httprewrite = httprewrite
-        # The header settings.
+        # The header operation information.
         self.header_op = header_op
-        # The ID of the route.
+        # The route ID.
         self.id = id
-        # The name of the route.
+        # The message route name.
         self.name = name
-        # The matching rule.
+        # The matching rules.
         self.predicates = predicates
-        # The configuration of the redirection.
+        # The redirect configuration.
         self.redirect = redirect
         # The retry configuration.
         self.retry = retry
-        # The sequence number of the route.
+        # The route order.
         self.route_order = route_order
-        # The information about route matching.
+        # The route predicates.
         self.route_predicates = route_predicates
-        # The information about services.
+        # The services.
         self.route_services = route_services
-        # The information about services.
+        # The services.
         self.services = services
-        # The status of the route.
+        # The route status.
         self.status = status
         # The timeout configuration.
         self.timeout = timeout
@@ -390,7 +389,7 @@ class UpdateGatewayRouteWafStatusResponseBodyDataTimeout(DaraModel):
         self.status = status
         # The time unit.
         self.time_unit = time_unit
-        # The unit number.
+        # The time value.
         self.unit_num = unit_num
 
     def validate(self):
@@ -437,21 +436,21 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices(DaraModel):
         source_type: str = None,
         version: str = None,
     ):
-        # The name of the group to which the service belongs.
+        # The service group name.
         self.group_name = group_name
-        # The name of the service.
+        # The service name.
         self.name = name
         # The namespace.
         self.namespace = namespace
         # The weight.
         self.percent = percent
-        # The ID of the service.
+        # The service ID.
         self.service_id = service_id
-        # The name of the service.
+        # The service name.
         self.service_name = service_name
-        # The source type of the service.
+        # The service source.
         self.source_type = source_type
-        # The version of the service.
+        # The service version.
         self.version = version
 
     def validate(self):
@@ -524,11 +523,11 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates(DaraModel):
         path_predicates: main_models.UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates = None,
         query_predicates: List[main_models.UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates] = None,
     ):
-        # The information about matching based on request headers.
+        # The request header matching rules.
         self.header_predicates = header_predicates
-        # The information about method matching.
+        # The matching methods.
         self.method_predicates = method_predicates
-        # The information about route matching.
+        # The route predicates.
         self.path_predicates = path_predicates
         # The parameter matching rules.
         self.query_predicates = query_predicates
@@ -598,11 +597,11 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates(
         type: str = None,
         value: str = None,
     ):
-        # The name of the parameter.
+        # The parameter name.
         self.key = key
         # The type.
         self.type = type
-        # The value of the parameter.
+        # The match value.
         self.value = value
 
     def validate(self):
@@ -644,11 +643,11 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates(D
         path: str = None,
         type: str = None,
     ):
-        # Indicates whether case sensitivity is ignored.
+        # Specifies whether to ignore case.
         self.ignore_case = ignore_case
         # The path.
         self.path = path
-        # The matching type.
+        # The match type.
         self.type = type
 
     def validate(self):
@@ -690,11 +689,11 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates
         type: str = None,
         value: str = None,
     ):
-        # The key of the request header.
+        # The request header key.
         self.key = key
-        # The matching type.
+        # The match type.
         self.type = type
-        # The value of the request header.
+        # The value.
         self.value = value
 
     def validate(self):
@@ -737,11 +736,11 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRetry(DaraModel):
         retry_on: List[str] = None,
         status: str = None,
     ):
-        # The number of retries allowed for a request.
+        # The maximum number of retries allowed for a given request.
         self.attempts = attempts
         # The HTTP status code.
         self.http_codes = http_codes
-        # The retry condition.
+        # The retry conditions.
         self.retry_on = retry_on
         # The retry status.
         self.status = status
@@ -791,9 +790,9 @@ class UpdateGatewayRouteWafStatusResponseBodyDataRedirect(DaraModel):
         host: str = None,
         path: str = None,
     ):
-        # The response code returned.
+        # The response code.
         self.code = code
-        # The hostname.
+        # The host.
         self.host = host
         # The path.
         self.path = path
@@ -836,7 +835,7 @@ class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp(DaraModel):
         header_op_items: List[main_models.UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems] = None,
         status: str = None,
     ):
-        # The policy.
+        # The operation policies.
         self.header_op_items = header_op_items
         # The status.
         self.status = status
@@ -883,13 +882,13 @@ class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems(DaraModel
         op_type: str = None,
         value: str = None,
     ):
-        # The request or response.
+        # The direction type.
         self.direction_type = direction_type
         # The header key.
         self.key = key
         # The operation type.
         self.op_type = op_type
-        # The header value.
+        # The configured value.
         self.value = value
 
     def validate(self):
@@ -942,15 +941,15 @@ class UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite(DaraModel):
     ):
         # The domain name.
         self.host = host
-        # The HTTP request path.
+        # The path of the HTTP request.
         self.path = path
-        # The path type of the HTTP request.
+        # The type of the HTTP request path.
         self.path_type = path_type
         # The matching pattern.
         self.pattern = pattern
         # The HTTP status.
         self.status = status
-        # The replacement.
+        # The substitution.
         self.substitution = substitution
 
     def validate(self):
@@ -1052,21 +1051,21 @@ class UpdateGatewayRouteWafStatusResponseBodyDataCors(DaraModel):
         time_unit: str = None,
         unit_num: int = None,
     ):
-        # The credentials allowed.
+        # Specifies whether to allow credentials.
         self.allow_credentials = allow_credentials
-        # The headers allowed.
+        # The allowed headers.
         self.allow_headers = allow_headers
-        # The methods allowed.
+        # The allowed methods.
         self.allow_methods = allow_methods
-        # The origins allowed.
+        # The allowed origins.
         self.allow_origins = allow_origins
-        # The response headers.
+        # The exposed headers.
         self.expose_headers = expose_headers
         # The status.
         self.status = status
         # The time unit.
         self.time_unit = time_unit
-        # The unit number.
+        # The time value.
         self.unit_num = unit_num
 
     def validate(self):

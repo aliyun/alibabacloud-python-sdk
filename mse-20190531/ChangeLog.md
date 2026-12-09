@@ -1,3 +1,21 @@
+2026-12-09 Version: 6.24.0
+- Support API CreateNacosSkillDraft.
+- Support API DeleteNacosSkill.
+- Support API ForcePublishNacosSkillVersion.
+- Support API GetNacosSkillDetail.
+- Support API ListNacosSkills.
+- Support API OfflineNacosSkill.
+- Support API OnlineNacosSkill.
+- Support API PublishNacosSkillVersion.
+- Support API RedraftNacosSkillVersion.
+- Support API SubmitNacosSkillVersion.
+- Support API UpdateNacosSkillBizTags.
+- Support API UpdateNacosSkillDraft.
+- Support API UpdateNacosSkillLabels.
+- Support API UpdateNacosSkillScope.
+- Support API UploadNacosSkillViaOss.
+
+
 2026-11-07 Version: 6.23.4
 - Update API GetGatewayConfig: add response parameters Body.Data.LogRequestResponseConfig.
 - Update API GetGatewayDomainDetail: add response parameters Body.Data.EnableWaf.

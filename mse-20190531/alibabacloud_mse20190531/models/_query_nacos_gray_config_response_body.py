@@ -58,11 +58,11 @@ class QueryNacosGrayConfigResponseBodyData(DaraModel):
         last_modified: str = None,
         md_5: str = None,
     ):
-        # The application name.
+        # The name of the application.
         self.app_name = app_name
-        # The configuration content.
+        # The content of the configuration.
         self.content = content
-        # The DataId of the configuration.
+        # The data ID of the configuration.
         self.data_id = data_id
         # The canary release rule.
         self.gray_rule = gray_rule
@@ -70,11 +70,11 @@ class QueryNacosGrayConfigResponseBodyData(DaraModel):
         self.gray_rule_name = gray_rule_name
         # The priority of the canary release version.
         self.gray_rule_priority = gray_rule_priority
-        # The canary release type. Valid values: Beta or Tag.
+        # The type of the canary release. Valid values: Beta, Tag.
         self.gray_type = gray_type
         # The configuration group.
         self.group = group
-        # The last modification time of the configuration.
+        # The time when the configuration was last modified.
         self.last_modified = last_modified
         # The MD5 hash of the configuration content.
         self.md_5 = md_5

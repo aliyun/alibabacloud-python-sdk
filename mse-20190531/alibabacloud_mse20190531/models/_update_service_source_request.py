@@ -21,34 +21,33 @@ class UpdateServiceSourceRequest(DaraModel):
         source: str = None,
         type: str = None,
     ):
-        # The language of the response. Valid values:
-        # 
-        # *   zh: Chinese.
-        # *   en: English.
+        # The language of the returned information. Valid values:
+        # - zh: Chinese.
+        # - en: English.
         self.accept_language = accept_language
         # The address.
         self.address = address
-        # The ID of the gateway.
+        # The gateway ID.
         self.gateway_id = gateway_id
-        # The unique ID of the gateway.
+        # The unique ID of the gateway. Note: This parameter is actually required.
         self.gateway_unique_id = gateway_unique_id
-        # The ID of the service source.
+        # The service source ID.
         self.id = id
-        # The configurations of Ingress resources.
+        # The Ingress configurations.
         self.ingress_options_request = ingress_options_request
         # The name.
         self.name = name
-        # An array of service root paths.
+        # The array of service root paths.
         self.path_list = path_list
-        # The service source. Valid values:
-        # 
-        # *   K8s: ACK cluster.
-        # *   MSE: Nacos instance.
+        # The source. Valid values:
+        # - K8s: container service.
+        # - MSE: Nacos.
+        # Note: This parameter is actually required.
         self.source = source
-        # The type of the service source. Valid values:
-        # 
-        # *   K8s: ACK cluster.
-        # *   NACOS: Nacos instance.
+        # The type. Valid values:
+        # - K8s: container service.
+        # - NACOS: Nacos.
+        # Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.
         self.type = type
 
     def validate(self):
@@ -139,9 +138,9 @@ class UpdateServiceSourceRequestIngressOptionsRequest(DaraModel):
         self.enable_ingress = enable_ingress
         # Specifies whether to update the Ingress status.
         self.enable_status = enable_status
-        # Specifies whether to monitor Ingress classes.
+        # The Ingress class for the listener.
         self.ingress_class = ingress_class
-        # The namespace whose resources you want to monitor.
+        # The target namespace to watch.
         self.watch_namespace = watch_namespace
 
     def validate(self):

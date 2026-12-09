@@ -84,9 +84,9 @@ class ApplyTagPoliciesResponseBodyData(DaraModel):
         status: int = None,
         tag: str = None,
     ):
-        # Indicates whether it is a primary key.
+        # Indicates whether the item is a primary key.
         self.carry_data = carry_data
-        # Indicates whether the feature is enabled. Valid values:
+        # Specifies whether the feature is enabled. Valid values:
         # 
         # - `true`: Enabled.
         # - `false`: Disabled.

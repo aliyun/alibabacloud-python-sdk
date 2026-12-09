@@ -14,7 +14,7 @@ class ListGatewayAuthShrinkRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The language of the response. Valid values: zh (default): Chinese, en: English.
+        # The language of the returned results. Valid values: zh (default): Chinese. en: English.
         self.accept_language = accept_language
         # The sort order.
         self.desc_sort = desc_sort
@@ -24,7 +24,7 @@ class ListGatewayAuthShrinkRequest(DaraModel):
         self.order_item = order_item
         # The page number.
         self.page_number = page_number
-        # The number of items per page.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

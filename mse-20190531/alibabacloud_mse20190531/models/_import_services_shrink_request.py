@@ -19,27 +19,29 @@ class ImportServicesShrinkRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - zh: Chinese.
-        # - en: English.
+        # - zh: Chinese
+        # - en: English
+        # 
+        # Default value: zh.
         self.accept_language = accept_language
-        # The Function Compute service alias. This parameter is required when the service source is Function Compute.
+        # The alias of the FC service. This parameter is required when the service source is FC.
         self.fc_alias = fc_alias
-        # The Function Compute service name. This parameter is required when the service source is Function Compute.
+        # The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
         self.fc_service_name = fc_service_name
-        # The Function Compute service version. This parameter is required when the service source is Function Compute.
+        # The version of the FC service. This parameter is required when the service source is FC.
         self.fc_version = fc_version
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
-        # The service list.
+        # The list of services.
         self.service_list_shrink = service_list_shrink
-        # The service source ID. This parameter is used when you add a service from a specified source.
+        # The ID of the service source. This parameter is used when you add services from a specified source.
         self.source_id = source_id
-        # The service source. Valid values:
+        # The source of the service. Valid values:
         # 
-        # - MSE: Microservices Engine (MSE Nacos).
-        # - K8s: Container Service for Kubernetes (ACK).
-        # - VIP: Fixed address.
-        # - DNS: DNS domain name.
+        # - MSE: Microservices Engine (MSE Nacos)
+        # - K8s: Container Service for Kubernetes (ACK)
+        # - VIP: Fixed address
+        # - DNS: DNS domain name
         self.source_type = source_type
         # The TLS settings.
         # 

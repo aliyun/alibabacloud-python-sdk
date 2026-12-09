@@ -13,7 +13,9 @@ class GetNacosMcpServerRequest(DaraModel):
         mcp_server_version: str = None,
         namespace_id: str = None,
     ):
-        # The language of the response. Valid values: zh (default): Chinese. en: English.
+        # The language in which the response is displayed. Valid values:
+        # - zh: Chinese. This is the default value.
+        # - en: English.
         self.accept_language = accept_language
         # The instance ID.
         self.instance_id = instance_id

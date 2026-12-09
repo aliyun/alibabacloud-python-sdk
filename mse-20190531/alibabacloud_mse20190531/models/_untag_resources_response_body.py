@@ -18,8 +18,8 @@ class UntagResourcesResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The request result. Valid values:
-        # - `true`: The request succeeded.
+        # Indicates whether the request was successful. Valid values:
+        # - `true`: The request was successful.
         # - `false`: The request failed.
         self.success = success
 

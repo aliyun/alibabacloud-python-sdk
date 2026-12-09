@@ -26,7 +26,7 @@ class ListClusterHealthCheckTaskResponseBody(DaraModel):
         self.data = data
         # The dynamic part in the error message.
         self.dynamic_code = dynamic_code
-        # The dynamic error message used to replace \\*\\*%s\\*\\* in the **ErrMessage** parameter.
+        # The dynamic error message used to replace \*\*%s\*\* in the **ErrMessage** parameter.
         # 
         # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid**, and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message

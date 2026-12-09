@@ -14,21 +14,19 @@ class QueryConfigRequest(DaraModel):
         need_running_conf: bool = None,
         request_pars: str = None,
     ):
-        # The language of the response. Valid values:
-        # 
-        # - zh: Chinese
-        # 
-        # - en: English
+        # The language of the returned information. Valid values:
+        # - zh: Chinese.
+        # - en: English.
         self.accept_language = accept_language
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # A reserved field.
+        # The reserved field.
         self.config_type = config_type
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # Specifies whether to query the runtime configuration.
+        # Specifies whether runtime configuration is required.
         self.need_running_conf = need_running_conf
-        # The extended request parameters in the JSON format.
+        # The extended request parameters in JSON format.
         self.request_pars = request_pars
 
     def validate(self):

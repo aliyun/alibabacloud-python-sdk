@@ -17,21 +17,19 @@ class QueryConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code returned.
+        # The result code.
         self.code = code
         # The data overview.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The message returned.
+        # The message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - `true`: The request was successful.
-        # 
-        # - `false`: The request failed.
+        # The request result. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -124,117 +122,97 @@ class QueryConfigResponseBodyData(DaraModel):
         tick_time: str = None,
         user_name: str = None,
     ):
-        # The switch for ZooKeeper SASL-based forced identity authentication.
+        # The ZooKeeper SASL forced authentication switch.
         self.auth_enabled = auth_enabled
-        # A reserved field.
+        # The reserved field.
         self.autopurge_purge_interval = autopurge_purge_interval
-        # A reserved field.
+        # The reserved field.
         self.autopurge_snap_retain_count = autopurge_snap_retain_count
-        # The name of the cluster.
+        # The cluster name.
         self.cluster_name = cluster_name
-        # The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the configuration center. Valid values:
-        # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # The Nacos configuration. Specifies whether RAM authentication is enabled for the configuration center. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.config_auth_enabled = config_auth_enabled
-        # The Nacos configuration. This parameter indicates whether the configuration center of the current cluster supports RAM authentication. Valid values:
-        # 
-        # - `true`: supported
-        # 
-        # - `false`: not supported
+        # The Nacos configuration. Specifies whether the configuration center of the current cluster supports Resource Access Management (RAM) authentication. Valid values:
+        # - true: Supported.
+        # - false: Not supported.
         self.config_auth_supported = config_auth_supported
-        # The maximum size of the content of a single configuration. Unit: KB.
+        # The maximum content size for a single configuration, in KB.
         self.config_content_limit = config_content_limit
-        # The Nacos configuration. This parameter indicates whether configuration encryption is enabled for the cluster. Valid values:
-        # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # The Nacos configuration. Specifies whether configuration encryption is enabled in the configuration center of the current cluster. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.config_secret_enabled = config_secret_enabled
-        # The Nacos configuration. This parameter indicates whether the cluster supports configuration encryption. Valid values:
-        # 
-        # - `true`: supported
-        # 
-        # - `false`: not supported
+        # The Nacos configuration. Specifies whether the current cluster supports configuration encryption in the configuration center. Valid values:
+        # - true: Supported.
+        # - false: Not supported.
         self.config_secret_supported = config_secret_supported
-        # Specifies whether to enable the Nacos open source console.
+        # Specifies whether the Nacos open source console is enabled.
         self.console_uienabled = console_uienabled
-        # Specifies whether to enable the four-letter words command.
+        # Specifies whether four-letter-word commands are enabled.
         self.enable_4lw = enable_4lw
-        # Specifies whether to enable port 8761 for access to the Eureka protocol. If you disable this port, applications cannot use the Eureka protocol for service registration and discovery.
+        # Specifies whether to open port 8761 for Eureka protocol access. If this port is closed, applications cannot use the Eureka protocol for service registration and discovery.
         self.eureka_supported = eureka_supported
-        # The ZooKeeper parameter that specifies whether to enable the TTL configuration.
+        # The ZooKeeper parameter. Specifies whether TTL configuration is enabled.
         self.extended_types_enable = extended_types_enable
-        # The ZooKeeper configuration. This parameter indicates the maximum connection duration of an instance. Unit: seconds.
+        # The ZooKeeper configuration. The maximum connection time for the instance, in seconds.
         self.init_limit = init_limit
-        # The ZooKeeper configuration. This parameter indicates the maximum data size of each node. Unit: bytes.
+        # The ZooKeeper configuration. The maximum amount of data for each node, in bytes.
         self.jute_maxbuffer = jute_maxbuffer
-        # A reserved field.
+        # The reserved field.
         self.jvm_flags_custom = jvm_flags_custom
-        # The Nacos configuration. This parameter indicates whether Mesh Configuration Protocol (MCP) is enabled. Valid values:
-        # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # The Nacos configuration. Specifies whether MCP is enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.mcpenabled = mcpenabled
-        # The Nacos configuration. This parameter indicates whether MCP is supported. Valid values:
-        # 
-        # - `true`: supported
-        # 
-        # - `false`: not supported
+        # The Nacos configuration. Specifies whether MCP is supported. Valid values:
+        # - true: Supported.
+        # - false: Not supported.
         self.mcpsupported = mcpsupported
-        # The ZooKeeper configuration. This parameter indicates the number of connections between a client and a server.<br>
-        # If this parameter is set to 0, no limit is imposed.<br>
+        # The ZooKeeper configuration. The maximum number of connections between a single client and a single server. If this parameter is set to 0, no limit is imposed.
         self.max_client_cnxns = max_client_cnxns
-        # The ZooKeeper configuration. This parameter indicates the maximum timeout duration.
+        # The ZooKeeper configuration. The maximum timeout period.
         self.max_session_timeout = max_session_timeout
-        # The ZooKeeper configuration. This parameter indicates the minimum timeout duration.
+        # The ZooKeeper configuration. The minimum timeout period.
         self.min_session_timeout = min_session_timeout
-        # The runtime configuration of Nacos.
+        # The Nacos runtime configuration.
         self.nacos_running_env = nacos_running_env
-        # The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the service registry. Valid values:
-        # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # The Nacos configuration. Specifies whether RAM authentication is enabled for the registry center. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.naming_auth_enabled = naming_auth_enabled
-        # The Nacos configuration. This parameter indicates whether the cluster supports RAM authentication for services. Valid values:
-        # 
-        # - `true`: supported
-        # 
-        # - `false`: not supported
+        # The Nacos configuration. Specifies whether the current cluster supports RAM authentication for services. Valid values:
+        # - true: Supported.
+        # - false: Not supported.
         self.naming_auth_supported = naming_auth_supported
-        # The Nacos configuration. This parameter indicates whether the cluster supports service creation. Valid values:
-        # 
-        # - `true`: supported
-        # 
-        # - `false`: not supported
+        # The Nacos configuration. Specifies whether the current cluster supports service creation. Valid values:
+        # - true: Supported.
+        # - false: Not supported.
         self.naming_create_service_supported = naming_create_service_supported
-        # The ZooKeeper configuration. This parameter indicates whether the super permission is enabled. Valid values:
-        # 
-        # - `true`: enabled
-        # 
-        # - `false`: disabled
+        # The ZooKeeper configuration. Specifies whether super permissions are enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.open_super_acl = open_super_acl
-        # The password. This parameter is returned only when OpenSuperAcl is set to true.
+        # The user password. This value is displayed when OpenSuperAcl is set to true.
         self.pass_word = pass_word
+        # Specifies whether the Prometheus service discovery protocol is enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.prometheus_sd_protocol_enabled = prometheus_sd_protocol_enabled
-        # Indicates whether the cluster is restarted and the new configuration is applied. Valid values:
-        # 
-        # - `true`: The cluster is restarted.
-        # 
-        # - `false`: The cluster fails to be restarted.
+        # Specifies whether the current cluster has been restarted and the new configuration is applied. Valid values:
+        # - true: The restart succeeded.
+        # - false: The restart failed.
         self.restart_flag = restart_flag
-        # The ZooKeeper configuration. This parameter indicates the frequency of generating snapshots.
+        # The ZooKeeper configuration. The frequency of generating snapshots.
         self.snapshot_count = snapshot_count
-        # The ZooKeeper configuration. This parameter indicates the connection timeout duration of an instance. Unit: seconds.
+        # The ZooKeeper configuration. The connection timeout period for the instance, in seconds.
         self.sync_limit = sync_limit
-        # MSE Nacos instances of version 2.1.2.1 or later support Transport Layer Security (TLS) encryption. The version of the Nacos client must be 2.2.1 or later. After you enable TLS, the performance may decrease by about 10%. You must evaluate the system capacity. For more information about the operations, see Nacos TLS transport encryption.
+        # MSE Nacos supports TLS encryption in transit starting from version 2.1.2.1. You must upgrade nacos-client to version 2.2.1 or later. After TLS is enabled, performance decreases by about 10%. Evaluate the system capacity properly. For operation guidelines, refer to Nacos TLS encryption in transit.
         self.tlsenabled = tlsenabled
-        # The ZooKeeper configuration. This parameter indicates a unit of time in the engine. The default value is 2000. Unit: milliseconds.
+        # The ZooKeeper configuration. A time unit in the engine. The default value is 2000 milliseconds.
         self.tick_time = tick_time
-        # The username. This parameter is returned only when OpenSuperAcl is set to true.
+        # The username. This value is displayed when OpenSuperAcl is set to true.
         self.user_name = user_name
 
     def validate(self):
@@ -465,10 +443,17 @@ class QueryConfigResponseBodyDataNacosRunningEnv(DaraModel):
         fence_policy: main_models.QueryConfigResponseBodyDataNacosRunningEnvFencePolicy = None,
         gray_auth: str = None,
     ):
-        # The switch for push-empty protection.
+        # Specifies whether empty push protection is enabled.
         self.empty_protect = empty_protect
+        # Specifies whether Nacos security protection is enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.fence_enabled = fence_enabled
+        # The Nacos security protection policy.
         self.fence_policy = fence_policy
+        # Specifies whether Nacos canary authentication is enabled. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.gray_auth = gray_auth
 
     def validate(self):
@@ -518,8 +503,11 @@ class QueryConfigResponseBodyDataNacosRunningEnvFencePolicy(DaraModel):
         intercept_policy: Dict[str, str] = None,
         service_name: str = None,
     ):
+        # The list of modules for which security protection is enabled.
         self.enabled_modules = enabled_modules
+        # The interception policy mapping for security protection.
         self.intercept_policy = intercept_policy
+        # The service name for security protection.
         self.service_name = service_name
 
     def validate(self):

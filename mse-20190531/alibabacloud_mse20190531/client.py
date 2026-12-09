@@ -4064,6 +4064,100 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_nacos_service_with_options_async(request, runtime)
 
+    def create_nacos_skill_draft_with_options(
+        self,
+        request: main_models.CreateNacosSkillDraftRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNacosSkillDraftResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.based_on_version):
+            query['BasedOnVersion'] = request.based_on_version
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_card):
+            query['SkillCard'] = request.skill_card
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.target_version):
+            query['TargetVersion'] = request.target_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNacosSkillDraft',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNacosSkillDraftResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_nacos_skill_draft_with_options_async(
+        self,
+        request: main_models.CreateNacosSkillDraftRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateNacosSkillDraftResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.based_on_version):
+            query['BasedOnVersion'] = request.based_on_version
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_card):
+            query['SkillCard'] = request.skill_card
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.target_version):
+            query['TargetVersion'] = request.target_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateNacosSkillDraft',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateNacosSkillDraftResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_nacos_skill_draft(
+        self,
+        request: main_models.CreateNacosSkillDraftRequest,
+    ) -> main_models.CreateNacosSkillDraftResponse:
+        runtime = RuntimeOptions()
+        return self.create_nacos_skill_draft_with_options(request, runtime)
+
+    async def create_nacos_skill_draft_async(
+        self,
+        request: main_models.CreateNacosSkillDraftRequest,
+    ) -> main_models.CreateNacosSkillDraftResponse:
+        runtime = RuntimeOptions()
+        return await self.create_nacos_skill_draft_with_options_async(request, runtime)
+
     def create_namespace_with_options(
         self,
         tmp_req: main_models.CreateNamespaceRequest,
@@ -6928,6 +7022,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_nacos_service_with_options_async(request, runtime)
 
+    def delete_nacos_skill_with_options(
+        self,
+        request: main_models.DeleteNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteNacosSkillResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_nacos_skill_with_options_async(
+        self,
+        request: main_models.DeleteNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteNacosSkillResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_nacos_skill(
+        self,
+        request: main_models.DeleteNacosSkillRequest,
+    ) -> main_models.DeleteNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return self.delete_nacos_skill_with_options(request, runtime)
+
+    async def delete_nacos_skill_async(
+        self,
+        request: main_models.DeleteNacosSkillRequest,
+    ) -> main_models.DeleteNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_nacos_skill_with_options_async(request, runtime)
+
     def delete_namespace_with_options(
         self,
         request: main_models.DeleteNamespaceRequest,
@@ -8001,6 +8173,92 @@ class Client(OpenApiClient):
     ) -> main_models.FetchLosslessRuleListResponse:
         runtime = RuntimeOptions()
         return await self.fetch_lossless_rule_list_with_options_async(request, runtime)
+
+    def force_publish_nacos_skill_version_with_options(
+        self,
+        request: main_models.ForcePublishNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ForcePublishNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        if not DaraCore.is_null(request.update_latest_label):
+            query['UpdateLatestLabel'] = request.update_latest_label
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ForcePublishNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ForcePublishNacosSkillVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def force_publish_nacos_skill_version_with_options_async(
+        self,
+        request: main_models.ForcePublishNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ForcePublishNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        if not DaraCore.is_null(request.update_latest_label):
+            query['UpdateLatestLabel'] = request.update_latest_label
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ForcePublishNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ForcePublishNacosSkillVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def force_publish_nacos_skill_version(
+        self,
+        request: main_models.ForcePublishNacosSkillVersionRequest,
+    ) -> main_models.ForcePublishNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return self.force_publish_nacos_skill_version_with_options(request, runtime)
+
+    async def force_publish_nacos_skill_version_async(
+        self,
+        request: main_models.ForcePublishNacosSkillVersionRequest,
+    ) -> main_models.ForcePublishNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.force_publish_nacos_skill_version_with_options_async(request, runtime)
 
     def gateway_black_white_list_with_options(
         self,
@@ -10103,6 +10361,84 @@ class Client(OpenApiClient):
     ) -> main_models.GetNacosMcpServerResponse:
         runtime = RuntimeOptions()
         return await self.get_nacos_mcp_server_with_options_async(request, runtime)
+
+    def get_nacos_skill_detail_with_options(
+        self,
+        request: main_models.GetNacosSkillDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetNacosSkillDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetNacosSkillDetail',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetNacosSkillDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_nacos_skill_detail_with_options_async(
+        self,
+        request: main_models.GetNacosSkillDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetNacosSkillDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetNacosSkillDetail',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetNacosSkillDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_nacos_skill_detail(
+        self,
+        request: main_models.GetNacosSkillDetailRequest,
+    ) -> main_models.GetNacosSkillDetailResponse:
+        runtime = RuntimeOptions()
+        return self.get_nacos_skill_detail_with_options(request, runtime)
+
+    async def get_nacos_skill_detail_async(
+        self,
+        request: main_models.GetNacosSkillDetailRequest,
+    ) -> main_models.GetNacosSkillDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.get_nacos_skill_detail_with_options_async(request, runtime)
 
     def get_overview_with_options(
         self,
@@ -14858,6 +15194,116 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_nacos_mcp_servers_with_options_async(request, runtime)
 
+    def list_nacos_skills_with_options(
+        self,
+        request: main_models.ListNacosSkillsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNacosSkillsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.order_by):
+            query['OrderBy'] = request.order_by
+        if not DaraCore.is_null(request.owner):
+            query['Owner'] = request.owner
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.search):
+            query['Search'] = request.search
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNacosSkills',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNacosSkillsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_nacos_skills_with_options_async(
+        self,
+        request: main_models.ListNacosSkillsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListNacosSkillsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.order_by):
+            query['OrderBy'] = request.order_by
+        if not DaraCore.is_null(request.owner):
+            query['Owner'] = request.owner
+        if not DaraCore.is_null(request.page_no):
+            query['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.search):
+            query['Search'] = request.search
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListNacosSkills',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListNacosSkillsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_nacos_skills(
+        self,
+        request: main_models.ListNacosSkillsRequest,
+    ) -> main_models.ListNacosSkillsResponse:
+        runtime = RuntimeOptions()
+        return self.list_nacos_skills_with_options(request, runtime)
+
+    async def list_nacos_skills_async(
+        self,
+        request: main_models.ListNacosSkillsRequest,
+    ) -> main_models.ListNacosSkillsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_nacos_skills_with_options_async(request, runtime)
+
     def list_namespaces_with_options(
         self,
         tmp_req: main_models.ListNamespacesRequest,
@@ -16152,6 +16598,178 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.offline_gateway_route_with_options_async(request, runtime)
 
+    def offline_nacos_skill_with_options(
+        self,
+        request: main_models.OfflineNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineNacosSkillResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def offline_nacos_skill_with_options_async(
+        self,
+        request: main_models.OfflineNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OfflineNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OfflineNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OfflineNacosSkillResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def offline_nacos_skill(
+        self,
+        request: main_models.OfflineNacosSkillRequest,
+    ) -> main_models.OfflineNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return self.offline_nacos_skill_with_options(request, runtime)
+
+    async def offline_nacos_skill_async(
+        self,
+        request: main_models.OfflineNacosSkillRequest,
+    ) -> main_models.OfflineNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return await self.offline_nacos_skill_with_options_async(request, runtime)
+
+    def online_nacos_skill_with_options(
+        self,
+        request: main_models.OnlineNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OnlineNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OnlineNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OnlineNacosSkillResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def online_nacos_skill_with_options_async(
+        self,
+        request: main_models.OnlineNacosSkillRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OnlineNacosSkillResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'OnlineNacosSkill',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OnlineNacosSkillResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def online_nacos_skill(
+        self,
+        request: main_models.OnlineNacosSkillRequest,
+    ) -> main_models.OnlineNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return self.online_nacos_skill_with_options(request, runtime)
+
+    async def online_nacos_skill_async(
+        self,
+        request: main_models.OnlineNacosSkillRequest,
+    ) -> main_models.OnlineNacosSkillResponse:
+        runtime = RuntimeOptions()
+        return await self.online_nacos_skill_with_options_async(request, runtime)
+
     def order_cluster_health_check_risk_notice_with_options(
         self,
         request: main_models.OrderClusterHealthCheckRiskNoticeRequest,
@@ -16323,6 +16941,92 @@ class Client(OpenApiClient):
     ) -> main_models.PreserveHeaderFormatResponse:
         runtime = RuntimeOptions()
         return await self.preserve_header_format_with_options_async(request, runtime)
+
+    def publish_nacos_skill_version_with_options(
+        self,
+        request: main_models.PublishNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PublishNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        if not DaraCore.is_null(request.update_latest_label):
+            query['UpdateLatestLabel'] = request.update_latest_label
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PublishNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PublishNacosSkillVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def publish_nacos_skill_version_with_options_async(
+        self,
+        request: main_models.PublishNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PublishNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        if not DaraCore.is_null(request.update_latest_label):
+            query['UpdateLatestLabel'] = request.update_latest_label
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'PublishNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PublishNacosSkillVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def publish_nacos_skill_version(
+        self,
+        request: main_models.PublishNacosSkillVersionRequest,
+    ) -> main_models.PublishNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return self.publish_nacos_skill_version_with_options(request, runtime)
+
+    async def publish_nacos_skill_version_async(
+        self,
+        request: main_models.PublishNacosSkillVersionRequest,
+    ) -> main_models.PublishNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.publish_nacos_skill_version_with_options_async(request, runtime)
 
     def pull_services_with_options(
         self,
@@ -17936,6 +18640,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_znode_detail_with_options_async(request, runtime)
 
+    def redraft_nacos_skill_version_with_options(
+        self,
+        request: main_models.RedraftNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RedraftNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RedraftNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RedraftNacosSkillVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def redraft_nacos_skill_version_with_options_async(
+        self,
+        request: main_models.RedraftNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RedraftNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RedraftNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RedraftNacosSkillVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def redraft_nacos_skill_version(
+        self,
+        request: main_models.RedraftNacosSkillVersionRequest,
+    ) -> main_models.RedraftNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return self.redraft_nacos_skill_version_with_options(request, runtime)
+
+    async def redraft_nacos_skill_version_async(
+        self,
+        request: main_models.RedraftNacosSkillVersionRequest,
+    ) -> main_models.RedraftNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.redraft_nacos_skill_version_with_options_async(request, runtime)
+
     def remove_application_with_options(
         self,
         request: main_models.RemoveApplicationRequest,
@@ -18431,6 +19217,88 @@ class Client(OpenApiClient):
     ) -> main_models.SelectGatewaySlbResponse:
         runtime = RuntimeOptions()
         return await self.select_gateway_slb_with_options_async(request, runtime)
+
+    def submit_nacos_skill_version_with_options(
+        self,
+        request: main_models.SubmitNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitNacosSkillVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_nacos_skill_version_with_options_async(
+        self,
+        request: main_models.SubmitNacosSkillVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitNacosSkillVersionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        if not DaraCore.is_null(request.skill_version):
+            query['SkillVersion'] = request.skill_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitNacosSkillVersion',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitNacosSkillVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_nacos_skill_version(
+        self,
+        request: main_models.SubmitNacosSkillVersionRequest,
+    ) -> main_models.SubmitNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return self.submit_nacos_skill_version_with_options(request, runtime)
+
+    async def submit_nacos_skill_version_async(
+        self,
+        request: main_models.SubmitNacosSkillVersionRequest,
+    ) -> main_models.SubmitNacosSkillVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_nacos_skill_version_with_options_async(request, runtime)
 
     def tag_resources_with_options(
         self,
@@ -23256,6 +24124,338 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_nacos_service_with_options_async(request, runtime)
 
+    def update_nacos_skill_biz_tags_with_options(
+        self,
+        request: main_models.UpdateNacosSkillBizTagsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillBizTagsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_tags):
+            query['BizTags'] = request.biz_tags
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillBizTags',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillBizTagsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_nacos_skill_biz_tags_with_options_async(
+        self,
+        request: main_models.UpdateNacosSkillBizTagsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillBizTagsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_tags):
+            query['BizTags'] = request.biz_tags
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillBizTags',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillBizTagsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_nacos_skill_biz_tags(
+        self,
+        request: main_models.UpdateNacosSkillBizTagsRequest,
+    ) -> main_models.UpdateNacosSkillBizTagsResponse:
+        runtime = RuntimeOptions()
+        return self.update_nacos_skill_biz_tags_with_options(request, runtime)
+
+    async def update_nacos_skill_biz_tags_async(
+        self,
+        request: main_models.UpdateNacosSkillBizTagsRequest,
+    ) -> main_models.UpdateNacosSkillBizTagsResponse:
+        runtime = RuntimeOptions()
+        return await self.update_nacos_skill_biz_tags_with_options_async(request, runtime)
+
+    def update_nacos_skill_draft_with_options(
+        self,
+        request: main_models.UpdateNacosSkillDraftRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillDraftResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_card):
+            query['SkillCard'] = request.skill_card
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillDraft',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillDraftResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_nacos_skill_draft_with_options_async(
+        self,
+        request: main_models.UpdateNacosSkillDraftRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillDraftResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_card):
+            query['SkillCard'] = request.skill_card
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillDraft',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillDraftResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_nacos_skill_draft(
+        self,
+        request: main_models.UpdateNacosSkillDraftRequest,
+    ) -> main_models.UpdateNacosSkillDraftResponse:
+        runtime = RuntimeOptions()
+        return self.update_nacos_skill_draft_with_options(request, runtime)
+
+    async def update_nacos_skill_draft_async(
+        self,
+        request: main_models.UpdateNacosSkillDraftRequest,
+    ) -> main_models.UpdateNacosSkillDraftResponse:
+        runtime = RuntimeOptions()
+        return await self.update_nacos_skill_draft_with_options_async(request, runtime)
+
+    def update_nacos_skill_labels_with_options(
+        self,
+        request: main_models.UpdateNacosSkillLabelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillLabelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.labels):
+            query['Labels'] = request.labels
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillLabels',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillLabelsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_nacos_skill_labels_with_options_async(
+        self,
+        request: main_models.UpdateNacosSkillLabelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillLabelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.labels):
+            query['Labels'] = request.labels
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillLabels',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillLabelsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_nacos_skill_labels(
+        self,
+        request: main_models.UpdateNacosSkillLabelsRequest,
+    ) -> main_models.UpdateNacosSkillLabelsResponse:
+        runtime = RuntimeOptions()
+        return self.update_nacos_skill_labels_with_options(request, runtime)
+
+    async def update_nacos_skill_labels_async(
+        self,
+        request: main_models.UpdateNacosSkillLabelsRequest,
+    ) -> main_models.UpdateNacosSkillLabelsResponse:
+        runtime = RuntimeOptions()
+        return await self.update_nacos_skill_labels_with_options_async(request, runtime)
+
+    def update_nacos_skill_scope_with_options(
+        self,
+        request: main_models.UpdateNacosSkillScopeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillScopeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillScope',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillScopeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_nacos_skill_scope_with_options_async(
+        self,
+        request: main_models.UpdateNacosSkillScopeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNacosSkillScopeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.skill_name):
+            query['SkillName'] = request.skill_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNacosSkillScope',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNacosSkillScopeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_nacos_skill_scope(
+        self,
+        request: main_models.UpdateNacosSkillScopeRequest,
+    ) -> main_models.UpdateNacosSkillScopeResponse:
+        runtime = RuntimeOptions()
+        return self.update_nacos_skill_scope_with_options(request, runtime)
+
+    async def update_nacos_skill_scope_async(
+        self,
+        request: main_models.UpdateNacosSkillScopeRequest,
+    ) -> main_models.UpdateNacosSkillScopeResponse:
+        runtime = RuntimeOptions()
+        return await self.update_nacos_skill_scope_with_options_async(request, runtime)
+
     def update_plugin_config_with_options(
         self,
         tmp_req: main_models.UpdatePluginConfigRequest,
@@ -23961,3 +25161,93 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeClusterResponse:
         runtime = RuntimeOptions()
         return await self.upgrade_cluster_with_options_async(request, runtime)
+
+    def upload_nacos_skill_via_oss_with_options(
+        self,
+        request: main_models.UploadNacosSkillViaOssRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadNacosSkillViaOssResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.oss_object_name):
+            query['OssObjectName'] = request.oss_object_name
+        if not DaraCore.is_null(request.overwrite):
+            query['Overwrite'] = request.overwrite
+        if not DaraCore.is_null(request.target_version):
+            query['TargetVersion'] = request.target_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadNacosSkillViaOss',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadNacosSkillViaOssResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def upload_nacos_skill_via_oss_with_options_async(
+        self,
+        request: main_models.UploadNacosSkillViaOssRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadNacosSkillViaOssResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.commit_msg):
+            query['CommitMsg'] = request.commit_msg
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.namespace_id):
+            query['NamespaceId'] = request.namespace_id
+        if not DaraCore.is_null(request.oss_object_name):
+            query['OssObjectName'] = request.oss_object_name
+        if not DaraCore.is_null(request.overwrite):
+            query['Overwrite'] = request.overwrite
+        if not DaraCore.is_null(request.target_version):
+            query['TargetVersion'] = request.target_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadNacosSkillViaOss',
+            version = '2019-05-31',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadNacosSkillViaOssResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def upload_nacos_skill_via_oss(
+        self,
+        request: main_models.UploadNacosSkillViaOssRequest,
+    ) -> main_models.UploadNacosSkillViaOssResponse:
+        runtime = RuntimeOptions()
+        return self.upload_nacos_skill_via_oss_with_options(request, runtime)
+
+    async def upload_nacos_skill_via_oss_async(
+        self,
+        request: main_models.UploadNacosSkillViaOssRequest,
+    ) -> main_models.UploadNacosSkillViaOssResponse:
+        runtime = RuntimeOptions()
+        return await self.upload_nacos_skill_via_oss_with_options_async(request, runtime)

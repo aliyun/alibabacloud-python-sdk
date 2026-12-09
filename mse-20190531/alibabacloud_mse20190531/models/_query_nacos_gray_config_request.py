@@ -18,7 +18,7 @@ class QueryNacosGrayConfigRequest(DaraModel):
     ):
         # The language of the response. Valid values: zh (default): Chinese. en: English.
         self.accept_language = accept_language
-        # The DataId of the configuration.
+        # The data ID of the configuration.
         # 
         # This parameter is required.
         self.data_id = data_id
@@ -32,9 +32,9 @@ class QueryNacosGrayConfigRequest(DaraModel):
         self.instance_id = instance_id
         # The namespace ID.
         self.namespace_id = namespace_id
-        # The region where the cluster resides.
+        # The region where the cluster is located.
         self.region_id = region_id
-        # This field is deprecated.
+        # **[Deprecated]** This field is deprecated.
         self.request_pars = request_pars
 
     def validate(self):

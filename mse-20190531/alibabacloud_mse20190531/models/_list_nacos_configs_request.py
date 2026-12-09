@@ -19,7 +19,7 @@ class ListNacosConfigsRequest(DaraModel):
         request_pars: str = None,
         tags: str = None,
     ):
-        # The language of the response. Valid values:
+        # The language of the returned information. Valid values:
         # 
         # - zh: Chinese
         # - en: English
@@ -44,7 +44,7 @@ class ListNacosConfigsRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.
+        # The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).
         self.region_id = region_id
         # The extended request parameters. JSON format is supported.
         self.request_pars = request_pars

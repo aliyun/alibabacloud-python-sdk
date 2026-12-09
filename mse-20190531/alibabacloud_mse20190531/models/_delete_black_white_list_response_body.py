@@ -15,7 +15,7 @@ class DeleteBlackWhiteListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.
+        # The code used only to synchronize with the success status.
         self.code = code
         # The data structure.
         self.data = data
@@ -25,9 +25,9 @@ class DeleteBlackWhiteListResponseBody(DaraModel):
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # - `true`: The request was successful.
-        # - `false`: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -107,27 +107,22 @@ class DeleteBlackWhiteListResponseBodyData(DaraModel):
         self.gmt_create = gmt_create
         # The update time.
         self.gmt_modified = gmt_modified
-        # The ID of the blacklists and whitelists entry.
+        # The ID of the blacklists and whitelists.
         self.id = id
-        # Indicates whether the entry is a whitelist.
+        # Indicates whether the list is a whitelist.
         self.is_white = is_white
-        # Deprecated.
+        # **[Deprecated]**
         self.resource_id = resource_id
-        # The granularity at which the blacklist or whitelist takes effect. Valid values:
-        # 
-        # - GATEWAY: gateway-wide
-        # 
-        # - DOMAIN: domain name
-        # 
-        # - ROUTE: route
+        # The effective granularity. Valid values:
+        # - GATEWAY: The gateway level.
+        # - DOMAIN: The domain name level.
+        # - ROUTE: The route level.
         self.resource_type = resource_type
         # The enabling status. Valid values:
-        # 
-        # - 0: disabled
-        # 
-        # - 1: enabled
+        # - 0: Disabled.
+        # - 1: Enabled.
         self.status = status
-        # Deprecated. A fixed value.
+        # **[Deprecated]** The fixed value.
         self.type = type
 
     def validate(self):

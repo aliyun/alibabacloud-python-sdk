@@ -14,9 +14,9 @@ class ImportServicesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code.
+        # The return code.
         self.code = code
-        # The returned data.
+        # The returned result.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -24,10 +24,10 @@ class ImportServicesResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - `true`: The request is successful.
-        # - `false`: The request fails.
+        # - `true`: The request was successful.
+        # - `false`: The request failed.
         self.success = success
 
     def validate(self):

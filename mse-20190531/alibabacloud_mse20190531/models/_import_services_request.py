@@ -22,27 +22,29 @@ class ImportServicesRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - zh: Chinese.
-        # - en: English.
+        # - zh: Chinese
+        # - en: English
+        # 
+        # Default value: zh.
         self.accept_language = accept_language
-        # The Function Compute service alias. This parameter is required when the service source is Function Compute.
+        # The alias of the FC service. This parameter is required when the service source is FC.
         self.fc_alias = fc_alias
-        # The Function Compute service name. This parameter is required when the service source is Function Compute.
+        # The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
         self.fc_service_name = fc_service_name
-        # The Function Compute service version. This parameter is required when the service source is Function Compute.
+        # The version of the FC service. This parameter is required when the service source is FC.
         self.fc_version = fc_version
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
-        # The service list.
+        # The list of services.
         self.service_list = service_list
-        # The service source ID. This parameter is used when you add a service from a specified source.
+        # The ID of the service source. This parameter is used when you add services from a specified source.
         self.source_id = source_id
-        # The service source. Valid values:
+        # The source of the service. Valid values:
         # 
-        # - MSE: Microservices Engine (MSE Nacos).
-        # - K8s: Container Service for Kubernetes (ACK).
-        # - VIP: Fixed address.
-        # - DNS: DNS domain name.
+        # - MSE: Microservices Engine (MSE Nacos)
+        # - K8s: Container Service for Kubernetes (ACK)
+        # - VIP: Fixed address
+        # - DNS: DNS domain name
         self.source_type = source_type
         # The TLS settings.
         # 
@@ -145,21 +147,21 @@ class ImportServicesRequestServiceList(DaraModel):
         service_port: int = None,
         service_protocol: str = None,
     ):
-        # The list of DNS servers (for DNS domain name services only).
+        # The list of DNS servers. This parameter is only applicable to DNS domain services.
         self.dns_server_list = dns_server_list
-        # The group name.
+        # The group.
         self.group_name = group_name
         # The list of IP addresses.
         self.ips = ips
-        # The service name.
+        # The name of the service.
         self.name = name
         # The namespace.
         self.namespace = namespace
-        # The SAE application ID.
+        # The ID of the SAE application.
         self.sae_app_id = sae_app_id
-        # The service port.
+        # The port of the service.
         self.service_port = service_port
-        # The service protocol version.
+        # The protocol version of the service.
         self.service_protocol = service_protocol
 
     def validate(self):

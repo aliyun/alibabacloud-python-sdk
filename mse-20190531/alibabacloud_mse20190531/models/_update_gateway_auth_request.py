@@ -36,82 +36,78 @@ class UpdateGatewayAuthRequest(DaraModel):
         token_position: str = None,
         type: str = None,
     ):
-        # The language of the response. Valid values: zh (default): Chinese. en: English.
+        # The language of the returned result. Valid values:
+        # - zh: Chinese. This is the default value.
+        # - en: English.
         self.accept_language = accept_language
-        # The YAML configuration for complex mode.
+        # The YAML configuration for the complex mode.
         self.auth_resource_config = auth_resource_config
-        # The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.
+        # The list of authorization rules for authentication. Multiple rule conditions have an "OR" relationship, and multiple matching items within a rule condition have an "AND" relationship.
         self.auth_resource_list = auth_resource_list
         # The authorization resource mode. Valid values:
-        # 
         # - 0: simple mode.
         # - 1: complex mode.
         self.auth_resource_mode = auth_resource_mode
-        # The application ID registered with the service. This parameter is used for OIDC/IDaaS.
+        # The application ID registered in the service. This parameter is used for OIDC or IDaaS.
         self.client_id = client_id
-        # The application secret registered with the OIDC authentication service.
+        # The application secret registered in the OIDC authentication service.
         self.client_secret = client_secret
-        # The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.
+        # The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.
         # 
-        # Example: If you set `Cookie-domain=a.example.com`, the cookie is sent to the domain name `a.example.com`. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
+        # For example, if you set `Cookie-domain=a.example.com`, the cookie is sent to the `a.example.com` domain name. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
         self.cookie_domain = cookie_domain
-        # The list of resource record IDs to delete.
+        # The list of IDs of the deleted resource records.
         self.delete_resource_id_list = delete_resource_id_list
         # The custom authentication information.
         self.external_auth_zjson = external_auth_zjson
         # The unique ID of the gateway.
         self.gateway_unique_id = gateway_unique_id
-        # The authentication rule ID.
+        # The ID of the authentication rule.
         self.id = id
-        # The authorization blacklist/whitelist mode. Valid values:
-        # 
-        # - true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.
-        # - false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.
+        # The authorization blacklist and whitelist mode. Valid values:
+        # - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+        # - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
         self.is_white = is_white
-        # Used when the authentication type is JWT or OIDC:
-        # 
-        # - JWT: the iss (issuer) in JWT claims, which specifies the token issuer.
-        # - OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.
+        # The issuer. This parameter is used when the authentication type is JWT or OIDC.
+        # - JWT: specifies the `iss` (issuer) claim in the JWT.
+        # - OIDC: specifies the `iss` (issuer) claim in the OIDC token.
         self.issuer = issuer
         # The JWT public key. JSON format is supported.
         self.jwks = jwks
-        # The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.
+        # The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
         self.login_url = login_url
         # The authentication name.
         self.name = name
-        # The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.
+        # The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
         self.redirect_url = redirect_url
         # The OIDC authorization scopes. This parameter is used for OIDC.
         self.scopes_list = scopes_list
-        # The enabled status. Valid values:
-        # 
+        # The enabling status. Valid values:
         # - false: disabled.
         # - true: enabled.
         self.status = status
-        # Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.
+        # The subject. This parameter is used when the authentication type is JWT. It specifies the `sub` (subject) claim in the JWT. Make sure that the value of the `sub` field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.
         self.sub = sub
-        # The location where the JWT token is stored.
+        # The name of the JWT token.
         # 
-        # The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+        # The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
         self.token_name = token_name
         # The prefix of the JWT token.
         # 
-        # The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+        # The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
         self.token_name_prefix = token_name_prefix
         # Specifies whether to pass through the token.
         self.token_pass = token_pass
-        # The JWT token type. Valid values:
+        # The JWT token position. Valid values:
+        # - HEADER: transmitted through the HTTP header.
         # 
-        # - HEADER: transmitted through a header.
-        # 
-        # The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.
+        # The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
         self.token_position = token_position
         # The authentication type. Valid values:
-        # 
         # - JWT
         # - OIDC
         # - IDaaS
-        # - ExternalAuthZ: a self-managed authentication service.
+        # - ExternalAuthZ: self-managed authentication service
         self.type = type
 
     def validate(self):
@@ -303,28 +299,27 @@ class UpdateGatewayAuthRequestExternalAuthZJSON(DaraModel):
         with_rematch_route: bool = None,
         with_request_body: bool = None,
     ):
-        # The allowed request header names.
+        # The names of the allowed request headers.
         self.allow_request_headers = allow_request_headers
-        # The allowed response header names.
+        # The names of the allowed response headers.
         self.allow_upstream_headers = allow_upstream_headers
-        # The maximum number of bytes for the body.
+        # The maximum number of bytes for the request body.
         self.body_max_bytes = body_max_bytes
         # The custom authentication mode. Valid values:
-        # 
-        # - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.
-        # - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.
+        # - true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.
+        # - false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.
         self.is_restrict = is_restrict
-        # The path of the authentication API provided by the authentication service. The API path must use prefix matching.
+        # The path of the authentication API provided by the authentication service. The API path must be prefix-matched.
         self.prefix_path = prefix_path
-        # The authentication service ID.
+        # The ID of the authentication service.
         self.service_id = service_id
         # The timeout period of the authentication service. Unit: seconds.
         self.timeout = timeout
-        # The header in which the token is located in the request message. Common values include Authorization and Cookie.
+        # The header in the request message that contains the token. Common headers include Authorization and Cookie.
         self.token_key = token_key
-        # Specifies whether to re-match routes after authentication is complete.
+        # Specifies whether to rematch the route after authentication is completed.
         self.with_rematch_route = with_rematch_route
-        # Specifies whether to allow carrying the body.
+        # Specifies whether to allow the request body.
         self.with_request_body = with_request_body
 
     def validate(self):
@@ -411,19 +406,17 @@ class UpdateGatewayAuthRequestAuthResourceList(DaraModel):
         match_type: str = None,
         path: str = None,
     ):
-        # The request headers of the rule. Currently only used for custom authentication.
+        # The request headers of the rule. This parameter is currently only used for custom authentication.
         self.auth_resource_header_list = auth_resource_header_list
         # The ID of the domain name in the rule.
         self.domain_id = domain_id
-        # The resource record ID.
+        # The ID of the resource record.
         self.id = id
-        # Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:
-        # 
-        # - true: case sensitivity is enabled.
-        # - false: case sensitivity is disabled.
+        # Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:
+        # - true: case-sensitive.
+        # - false: case-insensitive.
         self.ignore_case = ignore_case
-        # The matching type for the request path. Valid values:
-        # 
+        # The matching type of the request path. Valid values:
         # - EQUAL: exact match.
         # - PRE: prefix match.
         # - ERGULAR: regular expression match.
@@ -496,16 +489,15 @@ class UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList(DaraModel):
         header_method: str = None,
         header_value: str = None,
     ):
-        # The request header name.
+        # The name of the request header.
         self.header_key = header_key
         # The matching condition. Valid values:
-        # 
         # - EQUAL: equal to.
         # - NOT_EQUAL: not equal to.
         # - EXIST: exists.
         # - NOT_EXIST: does not exist.
-        # - INCLUDE: contains.
-        # - EXCLUDE: does not contain.
+        # - INCLUDE: includes.
+        # - EXCLUDE: excludes.
         # - PREFIX: prefix.
         # - SUFFIX: suffix.
         # - REGREX: regular expression.

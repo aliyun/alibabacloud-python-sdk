@@ -14,9 +14,9 @@ class UpdateGatewayAuthResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. The value is synchronized with the success parameter.
+        # The code. This field is used only to synchronize with the success field.
         self.code = code
-        # The authentication rule ID.
+        # The ID of the authentication rule.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -24,10 +24,9 @@ class UpdateGatewayAuthResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - `true`: The request was successful.                                
-        # - `false`: The request failed.
+        # The request result. Valid values:
+        # - `true`: The request is successful.
+        # - `false`: The request fails.
         self.success = success
 
     def validate(self):

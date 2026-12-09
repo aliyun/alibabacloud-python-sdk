@@ -138,7 +138,7 @@ class ListEurekaInstancesResponseBodyData(DaraModel):
     ):
         # The name of the application.
         self.app = app
-        # The timeout period of the instance.\\
+        # The timeout period of the instance.\
         # After the specified timeout period expires, the service is unavailable by default and is deleted.
         self.duration_in_secs = duration_in_secs
         # The URL of the homepage.
@@ -157,7 +157,7 @@ class ListEurekaInstancesResponseBodyData(DaraModel):
         self.metadata = metadata
         # The service port number.
         self.port = port
-        # The maximum interval between two heartbeat checks after a heartbeat check times out.\\
+        # The maximum interval between two heartbeat checks after a heartbeat check times out.\
         # Default value: 10.
         self.renewal_interval_in_secs = renewal_interval_in_secs
         # The security port.

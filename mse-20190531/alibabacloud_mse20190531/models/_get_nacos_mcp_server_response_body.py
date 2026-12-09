@@ -13,7 +13,7 @@ class GetNacosMcpServerResponseBody(DaraModel):
         data: main_models.GetNacosMcpServerResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response data.
+        # The returned data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -72,13 +72,13 @@ class GetNacosMcpServerResponseBodyData(DaraModel):
         self.capabilities = capabilities
         # The description.
         self.description = description
-        # Indicates whether the gateway is enabled.
+        # Specifies whether the gateway is enabled.
         # 
         # - true: Enabled.
         # 
         # - false: Disabled.
         self.enabled = enabled
-        # The exposed protocol type.
+        # The externally exposed protocol type.
         self.front_protocol = front_protocol
         # The ID.
         self.id = id
@@ -284,7 +284,7 @@ class GetNacosMcpServerResponseBodyDataToolSpec(DaraModel):
         self.tool_decrypt_status = tool_decrypt_status
         # The list of tools.
         self.tools = tools
-        # The tool metadata map.
+        # The metadata map of the tool.
         self.tools_meta = tools_meta
 
     def validate(self):

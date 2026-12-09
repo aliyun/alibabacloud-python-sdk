@@ -16,13 +16,12 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # The language of the response information:
+        # The language of the response. Valid values:
         # 
         # - zh: Chinese
         # - en: English
         self.accept_language = accept_language
-        # Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: 
-        # 
+        # Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:
         # - true
         # - false
         # 
@@ -38,9 +37,9 @@ class UntagResourcesRequest(DaraModel):
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
-        # - CLUSTER: registration and configuration center.
+        # - CLUSTER: Registration configuration center.
         # 
-        # - GATEWAY: cloud-native gateway.
+        # - GATEWAY: Cloud-native gateway.
         # 
         # This parameter is required.
         self.resource_type = resource_type

@@ -30,7 +30,7 @@ class ListApplicationsWithTagRulesResponseBody(DaraModel):
         # Indicates whether the request is successful. Valid values:
         # 
         # - `true`: The request is successful.
-        # - `false`: The request fails.
+        # - `false`: The request failed.
         self.success = success
 
     def validate(self):
@@ -89,7 +89,7 @@ class ListApplicationsWithTagRulesResponseBodyData(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The data structure.
         self.result = result
@@ -241,9 +241,9 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRules(DaraModel):
         self.instance_num = instance_num
         # The rule name.
         self.name = name
-        # The proportion.
+        # The percentage.
         self.rate = rate
-        # The applicable routes of the rule.
+        # The applicable routes for the rule.
         self.rules = rules
         # The status.
         self.status = status
@@ -320,9 +320,9 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRules(DaraMode
         dubbo: List[main_models.ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubbo] = None,
         springcloud: List[main_models.ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringcloud] = None,
     ):
-        # The Dubbo rule.
+        # The Dubbo rules.
         self.dubbo = dubbo
-        # The Spring Cloud rule.
+        # The Spring Cloud rules.
         self.springcloud = springcloud
 
     def validate(self):
@@ -383,7 +383,7 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringclo
     ):
         # The ID of the application.
         self.app_id = app_id
-        # The logical relationship among the following items. Valid values: AND and OR.
+        # The logical operation relationship among the following items. Valid values: AND and OR.
         self.condition = condition
         # Specifies whether the feature is enabled.
         self.enable = enable
@@ -500,9 +500,9 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringclo
         self.name = name
         # The field required for the list operator.
         self.name_list = name_list
-        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
         self.operator = operator
-        # The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+        # The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
         self.rate = rate
         # The field required for the percentage operation, which is the percentage value.
         self.remainder = remainder
@@ -601,9 +601,9 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubbo(Dar
     ):
         # The ID of the application.
         self.app_id = app_id
-        # The list of parameter arguments.
+        # The list of parameter content.
         self.argument_items = argument_items
-        # The logical relationship among the following items. Valid values: AND and OR.
+        # The logical operation relationship among the following items. Valid values: AND and OR.
         self.condition = condition
         # The Dubbo service group.
         self.group = group
@@ -728,9 +728,9 @@ class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubboArgu
         self.index = index
         # The list of names.
         self.name_list = name_list
-        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
         self.operator = operator
-        # The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+        # The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
         self.rate = rate
         # The field required for the percentage operation, which is the percentage value.
         self.remainder = remainder

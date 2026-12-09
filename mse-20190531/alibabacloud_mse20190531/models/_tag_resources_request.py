@@ -113,7 +113,7 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \\`aliyun\\` or \\`acs:\\`. The tag key cannot contain \\`http\\://\\` or \\`https\\://\\`.
+        # The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \`aliyun\` or \`acs:\`. The tag key cannot contain \`http\://\` or \`https\://\`.
         self.key = key
         # The tag value.
         self.value = value

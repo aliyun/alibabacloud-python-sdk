@@ -35,12 +35,31 @@ class CreateClusterRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # - zh: Chinese.
-        # - en: English.
+        # - zh: Chinese
+        # - en: English
         self.accept_language = accept_language
-        # The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go). This parameter is ignored for Serverless Edition.
+        # The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go).
+        # 
+        # This parameter is ignored for the Serverless Edition.
         self.charge_type = charge_type
         # The engine specifications. Valid values:
+        # 
+        # [Professional edition]
+        # 
+        # - `MSE_SC_2_4_60_c`: 2 vCPUs and 4 GiB of memory
+        # - `MSE_SC_1_2_60_c`: 1 vCPU and 2 GiB of memory
+        # - `MSE_SC_4_8_60_c`: 4 vCPUs and 8 GiB of memory
+        # - `MSE_SC_8_16_60_c`: 8 vCPUs and 16 GiB of memory
+        # - `MSE_SC_16_32_60_c`: 16 vCPUs and 32 GiB of memory
+        # 
+        # [Developer edition]
+        # 
+        # - `MSE_SC_1_2_60_c`: 1 vCPU and 2 GiB of memory
+        # - `MSE_SC_2_4_60_c`: 2 vCPUs and 4 GiB of memory
+        # 
+        # [Serverless edition]
+        # 
+        # Ignore this parameter. You can also set this parameter to `MSE_SC_SERVERLESS`.
         # 
         # This parameter is required.
         self.cluster_specification = cluster_specification
@@ -50,9 +69,24 @@ class CreateClusterRequest(DaraModel):
         self.cluster_type = cluster_type
         # The cluster version. Valid values:
         # 
+        # [Professional edition]
+        # 
+        # - `NACOS_2_0_0`: indicates Nacos 2.x.x.
+        # - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+        # 
+        # [Developer edition]
+        # 
+        # - `NACOS_2_0_0`: indicates Nacos 2.x.
+        # - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+        # 
+        # [Serverless edition]
+        # 
+        # - `NACOS_2_0_0`: indicates Nacos 2.x.
+        # - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+        # 
         # This parameter is required.
         self.cluster_version = cluster_version
-        # The network access type. Valid values: `slb` and `single_eni`. In some regions, Developer Edition supports only `single_eni`.
+        # The network access type. Valid values: `slb` and `single_eni`. In some regions, the Developer Edition supports only `single_eni`.
         self.connection_type = connection_type
         # This parameter is deprecated.
         self.disk_type = disk_type
@@ -61,22 +95,22 @@ class CreateClusterRequest(DaraModel):
         # The number of nodes in the instance. Valid values: 1 to 9.
         # [Professional Edition] 
         # 
-        # -  `NACOS_2_0_0`: Nacos 2.x.x.
+        # - `NACOS_2_0_0`: Nacos 2.x.x.
         # - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
         # [Developer Edition] 
         # 
-        # -  `NACOS_2_0_0`: Nacos 2.x.
+        # - `NACOS_2_0_0`: Nacos 2.x.
         # - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
         # [Serverless Edition]
         # 
-        # -  `NACOS_2_0_0`: Nacos 2.x.
+        # - `NACOS_2_0_0`: Nacos 2.x.
         # - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
         # 
         # This parameter is required.
         self.instance_count = instance_count
         # The custom name of the instance.
         self.instance_name = instance_name
-        # The instance edition. This parameter is required unless otherwise specified. Valid values:
+        # The edition of the instance. This parameter is required unless otherwise specified. Valid values:
         # 
         # - `mse_pro`: Professional Edition.
         # - `mse_dev`: Developer Edition.
@@ -90,7 +124,7 @@ class CreateClusterRequest(DaraModel):
         self.net_type = net_type
         # This parameter is deprecated.
         self.private_slb_specification = private_slb_specification
-        # The bandwidth of the Internet-facing Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to `slb`. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 1 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.
+        # The public network bandwidth of the Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to `slb`. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 0 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.
         self.pub_network_flow = pub_network_flow
         # This parameter is deprecated.
         self.pub_slb_specification = pub_slb_specification
@@ -103,9 +137,9 @@ class CreateClusterRequest(DaraModel):
         self.region = region
         # The extended request parameters in JSON format.
         self.request_pars = request_pars
-        # The resource group ID. For more information, see [View the basic information of a resource group](https://help.aliyun.com/document_detail/457230.html).
+        # The resource group ID. For more information, see [Basic information of a resource group](https://help.aliyun.com/document_detail/457230.html).
         self.resource_group_id = resource_group_id
-        # The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to `single_eni`. Valid values:
+        # The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to `single_eni`.
         self.security_group_type = security_group_type
         # The tags to be added. You can add up to 20 tags.
         self.tag = tag

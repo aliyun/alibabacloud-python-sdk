@@ -31,7 +31,7 @@ class BindSentinelBlockFallbackDefinitionRequest(DaraModel):
         # 
         # This parameter is required.
         self.namespace = namespace
-        # Interface Name: The resource to which the rule applies. It must match the interface name in the console\\"s interface details.
+        # Interface Name: The resource to which the rule applies. It must match the interface name in the console\"s interface details.
         # 
         # This parameter is required.
         self.resource = resource

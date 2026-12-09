@@ -37,8 +37,8 @@ class ListNacosConfigsResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - `true`: The request is successful.
+        # The request result. Valid values:
+        # - `true`: The request succeeds.
         # - `false`: The request fails.
         self.success = success
         # The total number of instances.
@@ -138,7 +138,7 @@ class ListNacosConfigsResponseBodyConfigurations(DaraModel):
     ):
         # The application name.
         self.app_name = app_name
-        # The tags of the configuration. Multiple tags are separated by commas.
+        # The tags of the configuration. Separate multiple tags with commas (,).
         self.config_tags = config_tags
         # The configuration ID.
         self.data_id = data_id

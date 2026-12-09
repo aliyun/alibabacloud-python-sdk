@@ -174,7 +174,7 @@ class RulesValueRulesDubbo(DaraModel):
         self.tags = tags
         # The policy type.
         self.trigger_policy = trigger_policy
-        # The service name (interface).
+        # The name of the service (interface).
         self.service_name = service_name
         # The Dubbo service group.
         self.group = group
@@ -184,9 +184,9 @@ class RulesValueRulesDubbo(DaraModel):
         self.method_name = method_name
         # The list of parameter types.
         self.param_types = param_types
-        # The logical operator used between the following items. Valid values: AND and OR.
+        # The logical operator for the items. Valid values: AND and OR.
         self.condition = condition
-        # The list of parameter content.
+        # The list of parameter contents.
         self.argument_items = argument_items
 
     def validate(self):
@@ -285,7 +285,7 @@ class RulesValueRulesDubboArgumentItems(DaraModel):
         expr: str = None,
         value: Any = None,
     ):
-        # The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
         self.operator = operator
         # The list of names.
         self.name_list = name_list
@@ -297,13 +297,13 @@ class RulesValueRulesDubboArgumentItems(DaraModel):
         self.divisor = divisor
         # The percentage value field required for the percentage operation.
         self.remainder = remainder
-        # The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+        # The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
         self.rate = rate
-        # The position of the parameter, starting from 0.
+        # The index of the parameter, starting from 0.
         self.index = index
         # The expression. See other field descriptions for details.
         self.expr = expr
-        # The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
+        # The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
         self.value = value
 
     def validate(self):
@@ -393,9 +393,9 @@ class RulesValueRulesSpringcloud(DaraModel):
         paths: List[str] = None,
         path: str = None,
     ):
-        # The logical operator used between the following items. Valid values: AND and OR.
+        # The logical operator for the items. Valid values: AND and OR.
         self.condition = condition
-        # The list of matching conditions for REST requests.
+        # The list of REST request matching conditions.
         self.rest_items = rest_items
         # The policy type.
         self.trigger_policy = trigger_policy
@@ -504,7 +504,7 @@ class RulesValueRulesSpringcloudRestItems(DaraModel):
     ):
         # The value to be compared for operators such as rawvalue.
         self.datum = datum
-        # The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+        # The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
         self.operator = operator
         # The field required for the list operator.
         self.name_list = name_list
@@ -514,7 +514,7 @@ class RulesValueRulesSpringcloudRestItems(DaraModel):
         self.divisor = divisor
         # The percentage value field required for the percentage operation.
         self.remainder = remainder
-        # The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+        # The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
         self.rate = rate
         # The type.
         self.type = type
