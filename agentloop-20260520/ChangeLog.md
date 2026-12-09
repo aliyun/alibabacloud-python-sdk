@@ -1,3 +1,12 @@
+2026-12-09 Version: 2.9.0
+- Support API CreateGym.
+- Support API DeleteGym.
+- Support API GetGym.
+- Support API InvokeGymAction.
+- Support API ListGyms.
+- Support API UpdateGym.
+
+
 2026-12-07 Version: 2.8.4
 - Update API CreateExperimentPlan: add request parameters body.config.
 - Update API CreatePipeline: add request parameters body.executePolicy.scheduled.dataWindow.

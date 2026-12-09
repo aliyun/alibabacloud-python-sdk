@@ -1397,6 +1397,110 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_experiment_run_with_options_async(agent_space, request, headers, runtime)
 
+    def create_gym_with_options(
+        self,
+        agent_space: str,
+        request: main_models.CreateGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.gym_id):
+            body['gymId'] = request.gym_id
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGymResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_gym_with_options_async(
+        self,
+        agent_space: str,
+        request: main_models.CreateGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.gym_id):
+            body['gymId'] = request.gym_id
+        if not DaraCore.is_null(request.type):
+            body['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGymResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_gym(
+        self,
+        agent_space: str,
+        request: main_models.CreateGymRequest,
+    ) -> main_models.CreateGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_gym_with_options(agent_space, request, headers, runtime)
+
+    async def create_gym_async(
+        self,
+        agent_space: str,
+        request: main_models.CreateGymRequest,
+    ) -> main_models.CreateGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_gym_with_options_async(agent_space, request, headers, runtime)
+
     def create_multi_modal_task_with_options(
         self,
         request: main_models.CreateMultiModalTaskRequest,
@@ -2693,6 +2797,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_experiment_run_with_options_async(agent_space, record_id, request, headers, runtime)
 
+    def delete_gym_with_options(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.DeleteGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force):
+            query['force'] = request.force
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteGymResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_gym_with_options_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.DeleteGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force):
+            query['force'] = request.force
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteGymResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_gym(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.DeleteGymRequest,
+    ) -> main_models.DeleteGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_gym_with_options(agent_space, gym_id, request, headers, runtime)
+
+    async def delete_gym_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.DeleteGymRequest,
+    ) -> main_models.DeleteGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
+
     def delete_optimize_task_with_options(
         self,
         agent_space: str,
@@ -3929,6 +4117,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_experiment_run_with_options_async(agent_space, record_id, request, headers, runtime)
 
+    def get_gym_with_options(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.GetGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.include_assets):
+            query['includeAssets'] = request.include_assets
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGymResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_gym_with_options_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.GetGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.include_assets):
+            query['includeAssets'] = request.include_assets
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGymResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_gym(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.GetGymRequest,
+    ) -> main_models.GetGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_gym_with_options(agent_space, gym_id, request, headers, runtime)
+
+    async def get_gym_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.GetGymRequest,
+    ) -> main_models.GetGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
+
     def get_optimize_run_with_options(
         self,
         agent_space: str,
@@ -4332,6 +4604,106 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_pipeline_stats_with_options_async(agent_space, pipeline_name, request, headers, runtime)
+
+    def invoke_gym_action_with_options(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.InvokeGymActionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeGymActionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
+        if not DaraCore.is_null(request.trigger_id):
+            body['triggerId'] = request.trigger_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeGymAction',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}/actions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeGymActionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def invoke_gym_action_with_options_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.InvokeGymActionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.InvokeGymActionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
+        if not DaraCore.is_null(request.trigger_id):
+            body['triggerId'] = request.trigger_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'InvokeGymAction',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}/actions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.InvokeGymActionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def invoke_gym_action(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.InvokeGymActionRequest,
+    ) -> main_models.InvokeGymActionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.invoke_gym_action_with_options(agent_space, gym_id, request, headers, runtime)
+
+    async def invoke_gym_action_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.InvokeGymActionRequest,
+    ) -> main_models.InvokeGymActionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.invoke_gym_action_with_options_async(agent_space, gym_id, request, headers, runtime)
 
     def list_agent_spaces_with_options(
         self,
@@ -5400,6 +5772,106 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_experiment_runs_with_options_async(agent_space, request, headers, runtime)
+
+    def list_gyms_with_options(
+        self,
+        agent_space: str,
+        request: main_models.ListGymsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGymsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desired_state):
+            query['desiredState'] = request.desired_state
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGyms',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGymsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_gyms_with_options_async(
+        self,
+        agent_space: str,
+        request: main_models.ListGymsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGymsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.desired_state):
+            query['desiredState'] = request.desired_state
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.type):
+            query['type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGyms',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGymsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_gyms(
+        self,
+        agent_space: str,
+        request: main_models.ListGymsRequest,
+    ) -> main_models.ListGymsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_gyms_with_options(agent_space, request, headers, runtime)
+
+    async def list_gyms_async(
+        self,
+        agent_space: str,
+        request: main_models.ListGymsRequest,
+    ) -> main_models.ListGymsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_gyms_with_options_async(agent_space, request, headers, runtime)
 
     def list_optimize_runs_with_options(
         self,
@@ -7804,6 +8276,110 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_experiment_run_with_options_async(agent_space, record_id, request, headers, runtime)
+
+    def update_gym_with_options(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.UpdateGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.desired_state):
+            body['desiredState'] = request.desired_state
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGymResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_gym_with_options_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.UpdateGymRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGymResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.desired_state):
+            body['desiredState'] = request.desired_state
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGym',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/gyms/{DaraURL.percent_encode(gym_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGymResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_gym(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.UpdateGymRequest,
+    ) -> main_models.UpdateGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_gym_with_options(agent_space, gym_id, request, headers, runtime)
+
+    async def update_gym_async(
+        self,
+        agent_space: str,
+        gym_id: str,
+        request: main_models.UpdateGymRequest,
+    ) -> main_models.UpdateGymResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
 
     def update_optimize_run_with_options(
         self,

@@ -13,6 +13,9 @@ from ._evaluator import Evaluator
 from ._experiment_config import ExperimentConfig
 from ._experiment_plan_data import ExperimentPlanData
 from ._experiment_record import ExperimentRecord
+from ._gym import Gym
+from ._gym_action import GymAction
+from ._gym_asset import GymAsset
 from ._index_json_key import IndexJsonKey
 from ._index_key import IndexKey
 from ._model_parameters import ModelParameters
@@ -61,6 +64,9 @@ from ._create_experiment_plan_response import CreateExperimentPlanResponse
 from ._create_experiment_run_request import CreateExperimentRunRequest
 from ._create_experiment_run_response_body import CreateExperimentRunResponseBody
 from ._create_experiment_run_response import CreateExperimentRunResponse
+from ._create_gym_request import CreateGymRequest
+from ._create_gym_response_body import CreateGymResponseBody
+from ._create_gym_response import CreateGymResponse
 from ._create_multi_modal_task_request import CreateMultiModalTaskRequest
 from ._create_multi_modal_task_response_body import CreateMultiModalTaskResponseBody
 from ._create_multi_modal_task_response import CreateMultiModalTaskResponse
@@ -106,6 +112,9 @@ from ._delete_experiment_plan_response import DeleteExperimentPlanResponse
 from ._delete_experiment_run_request import DeleteExperimentRunRequest
 from ._delete_experiment_run_response_body import DeleteExperimentRunResponseBody
 from ._delete_experiment_run_response import DeleteExperimentRunResponse
+from ._delete_gym_request import DeleteGymRequest
+from ._delete_gym_response_body import DeleteGymResponseBody
+from ._delete_gym_response import DeleteGymResponse
 from ._delete_optimize_task_request import DeleteOptimizeTaskRequest
 from ._delete_optimize_task_response_body import DeleteOptimizeTaskResponseBody
 from ._delete_optimize_task_response import DeleteOptimizeTaskResponse
@@ -151,6 +160,9 @@ from ._get_experiment_plan_response import GetExperimentPlanResponse
 from ._get_experiment_run_request import GetExperimentRunRequest
 from ._get_experiment_run_response_body import GetExperimentRunResponseBody
 from ._get_experiment_run_response import GetExperimentRunResponse
+from ._get_gym_request import GetGymRequest
+from ._get_gym_response_body import GetGymResponseBody
+from ._get_gym_response import GetGymResponse
 from ._get_optimize_run_request import GetOptimizeRunRequest
 from ._get_optimize_run_response_body import GetOptimizeRunResponseBody
 from ._get_optimize_run_response import GetOptimizeRunResponse
@@ -166,6 +178,9 @@ from ._get_pipeline_run_response import GetPipelineRunResponse
 from ._get_pipeline_stats_request import GetPipelineStatsRequest
 from ._get_pipeline_stats_response_body import GetPipelineStatsResponseBody
 from ._get_pipeline_stats_response import GetPipelineStatsResponse
+from ._invoke_gym_action_request import InvokeGymActionRequest
+from ._invoke_gym_action_response_body import InvokeGymActionResponseBody
+from ._invoke_gym_action_response import InvokeGymActionResponse
 from ._list_agent_spaces_request import ListAgentSpacesRequest
 from ._list_agent_spaces_shrink_request import ListAgentSpacesShrinkRequest
 from ._list_agent_spaces_response_body import ListAgentSpacesResponseBody
@@ -201,6 +216,9 @@ from ._list_experiment_plans_response import ListExperimentPlansResponse
 from ._list_experiment_runs_request import ListExperimentRunsRequest
 from ._list_experiment_runs_response_body import ListExperimentRunsResponseBody
 from ._list_experiment_runs_response import ListExperimentRunsResponse
+from ._list_gyms_request import ListGymsRequest
+from ._list_gyms_response_body import ListGymsResponseBody
+from ._list_gyms_response import ListGymsResponse
 from ._list_optimize_runs_request import ListOptimizeRunsRequest
 from ._list_optimize_runs_response_body import ListOptimizeRunsResponseBody
 from ._list_optimize_runs_response import ListOptimizeRunsResponse
@@ -274,6 +292,9 @@ from ._update_experiment_plan_response import UpdateExperimentPlanResponse
 from ._update_experiment_run_request import UpdateExperimentRunRequest
 from ._update_experiment_run_response_body import UpdateExperimentRunResponseBody
 from ._update_experiment_run_response import UpdateExperimentRunResponse
+from ._update_gym_request import UpdateGymRequest
+from ._update_gym_response_body import UpdateGymResponseBody
+from ._update_gym_response import UpdateGymResponse
 from ._update_optimize_run_request import UpdateOptimizeRunRequest
 from ._update_optimize_run_response_body import UpdateOptimizeRunResponseBody
 from ._update_optimize_run_response import UpdateOptimizeRunResponse
@@ -284,6 +305,7 @@ from ._update_pipeline_request import UpdatePipelineRequest
 from ._update_pipeline_response_body import UpdatePipelineResponseBody
 from ._update_pipeline_response import UpdatePipelineResponse
 from ._audit_task_state import AuditTaskStateRuntimeError
+from ._gym import GymAssets
 from ._model_parameters import ModelParametersResponseFormatJsonSchema
 from ._model_parameters import ModelParametersResponseFormat
 from ._create_context_store_request import CreateContextStoreRequestConfigAudit
@@ -496,6 +518,9 @@ __all__ = [
     ExperimentConfig,
     ExperimentPlanData,
     ExperimentRecord,
+    Gym,
+    GymAction,
+    GymAsset,
     IndexJsonKey,
     IndexKey,
     ModelParameters,
@@ -544,6 +569,9 @@ __all__ = [
     CreateExperimentRunRequest,
     CreateExperimentRunResponseBody,
     CreateExperimentRunResponse,
+    CreateGymRequest,
+    CreateGymResponseBody,
+    CreateGymResponse,
     CreateMultiModalTaskRequest,
     CreateMultiModalTaskResponseBody,
     CreateMultiModalTaskResponse,
@@ -589,6 +617,9 @@ __all__ = [
     DeleteExperimentRunRequest,
     DeleteExperimentRunResponseBody,
     DeleteExperimentRunResponse,
+    DeleteGymRequest,
+    DeleteGymResponseBody,
+    DeleteGymResponse,
     DeleteOptimizeTaskRequest,
     DeleteOptimizeTaskResponseBody,
     DeleteOptimizeTaskResponse,
@@ -634,6 +665,9 @@ __all__ = [
     GetExperimentRunRequest,
     GetExperimentRunResponseBody,
     GetExperimentRunResponse,
+    GetGymRequest,
+    GetGymResponseBody,
+    GetGymResponse,
     GetOptimizeRunRequest,
     GetOptimizeRunResponseBody,
     GetOptimizeRunResponse,
@@ -649,6 +683,9 @@ __all__ = [
     GetPipelineStatsRequest,
     GetPipelineStatsResponseBody,
     GetPipelineStatsResponse,
+    InvokeGymActionRequest,
+    InvokeGymActionResponseBody,
+    InvokeGymActionResponse,
     ListAgentSpacesRequest,
     ListAgentSpacesShrinkRequest,
     ListAgentSpacesResponseBody,
@@ -684,6 +721,9 @@ __all__ = [
     ListExperimentRunsRequest,
     ListExperimentRunsResponseBody,
     ListExperimentRunsResponse,
+    ListGymsRequest,
+    ListGymsResponseBody,
+    ListGymsResponse,
     ListOptimizeRunsRequest,
     ListOptimizeRunsResponseBody,
     ListOptimizeRunsResponse,
@@ -757,6 +797,9 @@ __all__ = [
     UpdateExperimentRunRequest,
     UpdateExperimentRunResponseBody,
     UpdateExperimentRunResponse,
+    UpdateGymRequest,
+    UpdateGymResponseBody,
+    UpdateGymResponse,
     UpdateOptimizeRunRequest,
     UpdateOptimizeRunResponseBody,
     UpdateOptimizeRunResponse,
@@ -767,6 +810,7 @@ __all__ = [
     UpdatePipelineResponseBody,
     UpdatePipelineResponse,
     AuditTaskStateRuntimeError,
+    GymAssets,
     ModelParametersResponseFormatJsonSchema,
     ModelParametersResponseFormat,
     CreateContextStoreRequestConfigAudit,
