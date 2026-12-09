@@ -72,7 +72,7 @@ class DeleteJobsRequestJobSpec(DaraModel):
         job_id: str = None,
         task_spec: List[main_models.DeleteJobsRequestJobSpecTaskSpec] = None,
     ):
-        # The ID of the job to be deleted.\\
+        # The ID of the job to be deleted.\
         # You can call the ListJobs operation to query job IDs.
         self.job_id = job_id
         # The task details of the job to be deleted.

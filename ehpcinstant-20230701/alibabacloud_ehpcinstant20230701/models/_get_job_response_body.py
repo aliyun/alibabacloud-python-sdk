@@ -63,15 +63,15 @@ class GetJobResponseBodyJobInfo(DaraModel):
         status: str = None,
         tasks: List[main_models.GetJobResponseBodyJobInfoTasks] = None,
     ):
-        # The additional application information.
+        # The additional information about the application.
         self.app_extra_info = app_extra_info
-        # The time when the job was submitted. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job was submitted. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
         # The dependency policy.
         self.dependency_policy = dependency_policy
         # The resource deployment policy.
         self.deployment_policy = deployment_policy
-        # The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.end_time = end_time
         # The job description.
         self.job_description = job_description
@@ -82,23 +82,22 @@ class GetJobResponseBodyJobInfo(DaraModel):
         self.job_scheduler = job_scheduler
         # The security policy.
         self.security_policy = security_policy
-        # The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
         # The job status. Valid values:
-        # 
         # - Pending: The job is queued.
         # - Initing: The job is being initialized.
-        # - Succeed: The job ran successfully.
-        # - Failed: The job failed to run.
+        # - Succeed: The job completed successfully.
+        # - Failed: The job failed.
         # - Running: The job is running.
         # - Exception: A scheduling exception occurred.
         # - Retrying: The job is being retried.
         # - Expired: The job timed out.
         # - Deleted: The job is deleted.
-        # - Suspended: The job is hibernated.
+        # - Suspended: The job is suspended.
         # - Restarting: The job is being restarted.
         self.status = status
-        # The task list. Currently, only one task is supported.
+        # The list of tasks. Currently, only one task is supported.
         self.tasks = tasks
 
     def validate(self):
@@ -373,20 +372,20 @@ class GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount(DaraModel):
         mount_path: str = None,
         volume_driver: str = None,
     ):
-        # The list of mount parameters for the data volume. The parameters are key-value pairs in JSON format.
-        # - Format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
-        # > server specifies the mount target address of the NAS file system. path specifies the subdirectory under the NAS path, which must start with / and must already exist. vers specifies the NFS protocol version used to mount the NAS file system. Use v3. options specifies the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
+        # The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
+        # - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
+        # > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
         # 
-        # - Format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
-        # > bucket specifies the name of the OSS bucket. url specifies the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path specifies the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId specifies the AccessKey ID used for direct authorization with an AccessKey pair. akSecret specifies the AccessKey secret used for direct authorization with an AccessKey pair.
+        # - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
+        # > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
         self.mount_options = mount_options
-        # The directory where the data volume is mounted to the task.
+        # The directory where the data volume is mounted.
         # 
-        # > The content in the mount directory will be directly overwritten by the content of the volume. Use this parameter with caution.
+        # > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
         self.mount_path = mount_path
         # The supported data volume types. Valid values:
-        # - alicloud/nas: Mount a NAS file system.
-        # - alicloud/oss: Mount an OSS bucket.
+        # - alicloud/nas: mounts a NAS file system.
+        # - alicloud/oss: mounts an OSS bucket.
         self.volume_driver = volume_driver
 
     def validate(self):
@@ -426,7 +425,7 @@ class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutor(DaraModel):
         self,
         vm: main_models.GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM = None,
     ):
-        # The ECS instance used.
+        # The ECS instance.
         self.vm = vm
 
     def validate(self):
@@ -460,9 +459,9 @@ class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM(DaraModel):
     ):
         # The image ID.
         self.image = image
-        # The pre-processing script. Base64 encoding is required.
+        # The pre-processing script. The script must be Base64-encoded.
         self.prolog_script = prolog_script
-        # The script used to run the job. Base64 encoding is required.
+        # The job execution script. The script must be Base64-encoded.
         self.script = script
 
     def validate(self):
@@ -548,7 +547,7 @@ class GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicyExitCodeActions(DaraModel
         action: str = None,
         exit_code: int = None,
     ):
-        # The next action for the task. Valid values:
+        # The next action of the task. Valid values:
         # 
         # - Retry: The job starts a new retry when a specific exit code is matched.
         # 
@@ -597,15 +596,15 @@ class GetJobResponseBodyJobInfoTasksTaskSpecResource(DaraModel):
         self.cores = cores
         # The cloud disk array.
         self.disks = disks
-        # Specifies whether to enable hyper-threading for the runtime environment. Default value: true.
+        # Specifies whether to enable hyper-threading in the runtime environment. Default value: true.
         self.enable_ht = enable_ht
-        # The hostname prefix of the runtime environment. The limits are as follows:
+        # The hostname prefix of the runtime environment. The following limits apply:
         # 
-        # - A period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.
-        # - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. Uppercase and lowercase letters, digits, and hyphens (-) are allowed.
-        # - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between periods is considered a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+        # - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+        # - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+        # - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
         self.host_name_prefix = host_name_prefix
-        # The instance types of the runtime environment. A maximum of 5 instance types are supported.
+        # The instance types of the runtime environment. A maximum of five instance types are supported.
         self.instance_types = instance_types
         # The total amount of memory resources. Unit: GiB.
         self.memory = memory
@@ -674,12 +673,12 @@ class GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks(DaraModel):
         size: int = None,
         type: str = None,
     ):
-        # The cloud disk size.
+        # The size of the cloud disk.
         self.size = size
         # The cloud disk type. Valid values:
         # 
-        # - System: System cloud disk.
-        # - Data: Data cloud disk.
+        # - System: system cloud disk.
+        # - Data: data cloud disk.
         self.type = type
 
     def validate(self):
@@ -720,11 +719,11 @@ class GetJobResponseBodyJobInfoTasksExecutorStatus(DaraModel):
     ):
         # The sub-job ID.
         self.array_id = array_id
-        # The time when the job was created. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job was created. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
-        # The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.end_time = end_time
-        # The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+        # The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
         # The job status.
         self.status = status
@@ -827,12 +826,12 @@ class GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec(DaraModel):
         index_start: int = None,
         index_step: int = None,
     ):
-        # The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+        # The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
         self.index_end = index_end
         # The start value of the array job index. Valid values: 0 to 4999.
         self.index_start = index_start
         # The step size of the array job index.
-        # > If the array job attributes are IndexStart=1, IndexEnd=5, and IndexStep=2, the array job contains three subtasks with indexes 1, 3, and 5.
+        # > For example, if IndexStart is 1, IndexEnd is 5, and IndexStep is 2, the array job contains three subtasks with indexes 1, 3, and 5.
         self.index_step = index_step
 
     def validate(self):
@@ -870,12 +869,17 @@ class GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec(DaraModel):
 class GetJobResponseBodyJobInfoSecurityPolicy(DaraModel):
     def __init__(
         self,
+        fire_wall_policy: main_models.GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy = None,
         security_group: main_models.GetJobResponseBodyJobInfoSecurityPolicySecurityGroup = None,
     ):
+        # The firewall policy.
+        self.fire_wall_policy = fire_wall_policy
         # The security group.
         self.security_group = security_group
 
     def validate(self):
+        if self.fire_wall_policy:
+            self.fire_wall_policy.validate()
         if self.security_group:
             self.security_group.validate()
 
@@ -884,6 +888,9 @@ class GetJobResponseBodyJobInfoSecurityPolicy(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.fire_wall_policy is not None:
+            result['FireWallPolicy'] = self.fire_wall_policy.to_map()
+
         if self.security_group is not None:
             result['SecurityGroup'] = self.security_group.to_map()
 
@@ -891,6 +898,10 @@ class GetJobResponseBodyJobInfoSecurityPolicy(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('FireWallPolicy') is not None:
+            temp_model = main_models.GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy()
+            self.fire_wall_policy = temp_model.from_map(m.get('FireWallPolicy'))
+
         if m.get('SecurityGroup') is not None:
             temp_model = main_models.GetJobResponseBodyJobInfoSecurityPolicySecurityGroup()
             self.security_group = temp_model.from_map(m.get('SecurityGroup'))
@@ -925,6 +936,34 @@ class GetJobResponseBodyJobInfoSecurityPolicySecurityGroup(DaraModel):
 
         return self
 
+class GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy(DaraModel):
+    def __init__(
+        self,
+        firewall_policy_ids: List[str] = None,
+    ):
+        # The firewall policy array.
+        self.firewall_policy_ids = firewall_policy_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.firewall_policy_ids is not None:
+            result['FirewallPolicyIds'] = self.firewall_policy_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FirewallPolicyIds') is not None:
+            self.firewall_policy_ids = m.get('FirewallPolicyIds')
+
+        return self
+
 class GetJobResponseBodyJobInfoDeploymentPolicy(DaraModel):
     def __init__(
         self,
@@ -935,11 +974,11 @@ class GetJobResponseBodyJobInfoDeploymentPolicy(DaraModel):
         priority: int = None,
         tags: List[main_models.GetJobResponseBodyJobInfoDeploymentPolicyTags] = None,
     ):
-        # The resource type. Currently, only Dedicated is supported. You must be added to the whitelist to use this feature.
+        # The resource type. Currently, only Dedicated is supported. To use this value, you must apply to be added to the whitelist.
         self.allocation_spec = allocation_spec
         # The computing power level. Valid values:
-        # - General: General-purpose.
-        # - Performance: Performance-optimized.
+        # - General: general-purpose.
+        # - Performance: high-performance.
         # 
         # Default value: General.
         self.level = level
@@ -1055,16 +1094,19 @@ class GetJobResponseBodyJobInfoDeploymentPolicyNetwork(DaraModel):
         self,
         enable_enimapping: bool = None,
         enable_external_ip_address: bool = None,
+        vpc_connection_id: str = None,
         vswitch: List[str] = None,
     ):
-        # Specifies whether the resource is created in the zone corresponding to the specified vSwitch parameter. Valid values:
+        # Specifies whether to create the resource in the zone corresponding to the passed vSwitch parameter. Valid values:
         # 
-        # - true: The resource is created in the zone corresponding to the specified vSwitch parameter.
+        # - true: The resource is created in the zone corresponding to the passed vSwitch parameter.
         # 
         # - false: The resource is created in any zone with available resources.
         self.enable_enimapping = enable_enimapping
         # Specifies whether to create a public IP address.
         self.enable_external_ip_address = enable_external_ip_address
+        # The VPC connection ID.
+        self.vpc_connection_id = vpc_connection_id
         # The vSwitch array.
         self.vswitch = vswitch
 
@@ -1082,6 +1124,9 @@ class GetJobResponseBodyJobInfoDeploymentPolicyNetwork(DaraModel):
         if self.enable_external_ip_address is not None:
             result['EnableExternalIpAddress'] = self.enable_external_ip_address
 
+        if self.vpc_connection_id is not None:
+            result['VpcConnectionId'] = self.vpc_connection_id
+
         if self.vswitch is not None:
             result['Vswitch'] = self.vswitch
 
@@ -1094,6 +1139,9 @@ class GetJobResponseBodyJobInfoDeploymentPolicyNetwork(DaraModel):
 
         if m.get('EnableExternalIpAddress') is not None:
             self.enable_external_ip_address = m.get('EnableExternalIpAddress')
+
+        if m.get('VpcConnectionId') is not None:
+            self.vpc_connection_id = m.get('VpcConnectionId')
 
         if m.get('Vswitch') is not None:
             self.vswitch = m.get('Vswitch')
@@ -1145,12 +1193,10 @@ class GetJobResponseBodyJobInfoDependencyPolicyJobDependency(DaraModel):
         # The job ID.
         self.job_id = job_id
         # The dependency type. Valid values:
-        # 
         # - AfterSucceeded: All subtasks of the dependent job or array job run successfully (the exit code is 0).
         # - AfterFailed: Any subtask of the dependent job or array job fails (the exit code is not 0).
         # - AfterAny: The dependent job finishes running, regardless of success or failure.
         # - AfterCorresponding: The corresponding subtask of the dependent array job runs successfully (the exit code is 0).
-        # 
         # Default value: AfterSucceeded.
         self.type = type
 

@@ -10,6 +10,10 @@ from ._create_action_plan_request import CreateActionPlanRequest
 from ._create_action_plan_shrink_request import CreateActionPlanShrinkRequest
 from ._create_action_plan_response_body import CreateActionPlanResponseBody
 from ._create_action_plan_response import CreateActionPlanResponse
+from ._create_firewall_policy_request import CreateFirewallPolicyRequest
+from ._create_firewall_policy_shrink_request import CreateFirewallPolicyShrinkRequest
+from ._create_firewall_policy_response_body import CreateFirewallPolicyResponseBody
+from ._create_firewall_policy_response import CreateFirewallPolicyResponse
 from ._create_job_request import CreateJobRequest
 from ._create_job_shrink_request import CreateJobShrinkRequest
 from ._create_job_response_body import CreateJobResponseBody
@@ -22,9 +26,18 @@ from ._create_pool_request import CreatePoolRequest
 from ._create_pool_shrink_request import CreatePoolShrinkRequest
 from ._create_pool_response_body import CreatePoolResponseBody
 from ._create_pool_response import CreatePoolResponse
+from ._create_scheduling_policy_request import CreateSchedulingPolicyRequest
+from ._create_scheduling_policy_response_body import CreateSchedulingPolicyResponseBody
+from ._create_scheduling_policy_response import CreateSchedulingPolicyResponse
+from ._create_vpc_connection_request import CreateVpcConnectionRequest
+from ._create_vpc_connection_response_body import CreateVpcConnectionResponseBody
+from ._create_vpc_connection_response import CreateVpcConnectionResponse
 from ._delete_action_plan_request import DeleteActionPlanRequest
 from ._delete_action_plan_response_body import DeleteActionPlanResponseBody
 from ._delete_action_plan_response import DeleteActionPlanResponse
+from ._delete_firewall_policy_request import DeleteFirewallPolicyRequest
+from ._delete_firewall_policy_response_body import DeleteFirewallPolicyResponseBody
+from ._delete_firewall_policy_response import DeleteFirewallPolicyResponse
 from ._delete_job_records_request import DeleteJobRecordsRequest
 from ._delete_job_records_shrink_request import DeleteJobRecordsShrinkRequest
 from ._delete_job_records_response_body import DeleteJobRecordsResponseBody
@@ -39,6 +52,15 @@ from ._delete_jobs_response import DeleteJobsResponse
 from ._delete_pool_request import DeletePoolRequest
 from ._delete_pool_response_body import DeletePoolResponseBody
 from ._delete_pool_response import DeletePoolResponse
+from ._delete_scheduling_policy_request import DeleteSchedulingPolicyRequest
+from ._delete_scheduling_policy_response_body import DeleteSchedulingPolicyResponseBody
+from ._delete_scheduling_policy_response import DeleteSchedulingPolicyResponse
+from ._delete_vpc_connection_request import DeleteVpcConnectionRequest
+from ._delete_vpc_connection_response_body import DeleteVpcConnectionResponseBody
+from ._delete_vpc_connection_response import DeleteVpcConnectionResponse
+from ._describe_firewall_policy_request import DescribeFirewallPolicyRequest
+from ._describe_firewall_policy_response_body import DescribeFirewallPolicyResponseBody
+from ._describe_firewall_policy_response import DescribeFirewallPolicyResponse
 from ._describe_job_metric_data_request import DescribeJobMetricDataRequest
 from ._describe_job_metric_data_shrink_request import DescribeJobMetricDataShrinkRequest
 from ._describe_job_metric_data_response_body import DescribeJobMetricDataResponseBody
@@ -50,6 +72,9 @@ from ._describe_job_metric_last_response import DescribeJobMetricLastResponse
 from ._describe_job_results_request import DescribeJobResultsRequest
 from ._describe_job_results_response_body import DescribeJobResultsResponseBody
 from ._describe_job_results_response import DescribeJobResultsResponse
+from ._describe_scheduling_policy_request import DescribeSchedulingPolicyRequest
+from ._describe_scheduling_policy_response_body import DescribeSchedulingPolicyResponseBody
+from ._describe_scheduling_policy_response import DescribeSchedulingPolicyResponse
 from ._get_action_plan_request import GetActionPlanRequest
 from ._get_action_plan_response_body import GetActionPlanResponseBody
 from ._get_action_plan_response import GetActionPlanResponse
@@ -87,6 +112,10 @@ from ._list_executors_request import ListExecutorsRequest
 from ._list_executors_shrink_request import ListExecutorsShrinkRequest
 from ._list_executors_response_body import ListExecutorsResponseBody
 from ._list_executors_response import ListExecutorsResponse
+from ._list_firewall_policies_request import ListFirewallPoliciesRequest
+from ._list_firewall_policies_shrink_request import ListFirewallPoliciesShrinkRequest
+from ._list_firewall_policies_response_body import ListFirewallPoliciesResponseBody
+from ._list_firewall_policies_response import ListFirewallPoliciesResponse
 from ._list_images_request import ListImagesRequest
 from ._list_images_shrink_request import ListImagesShrinkRequest
 from ._list_images_response_body import ListImagesResponseBody
@@ -105,9 +134,16 @@ from ._list_pools_request import ListPoolsRequest
 from ._list_pools_shrink_request import ListPoolsShrinkRequest
 from ._list_pools_response_body import ListPoolsResponseBody
 from ._list_pools_response import ListPoolsResponse
+from ._list_scheduling_policies_request import ListSchedulingPoliciesRequest
+from ._list_scheduling_policies_response_body import ListSchedulingPoliciesResponseBody
+from ._list_scheduling_policies_response import ListSchedulingPoliciesResponse
 from ._list_tag_resources_request import ListTagResourcesRequest
 from ._list_tag_resources_response_body import ListTagResourcesResponseBody
 from ._list_tag_resources_response import ListTagResourcesResponse
+from ._list_vpc_connections_request import ListVpcConnectionsRequest
+from ._list_vpc_connections_shrink_request import ListVpcConnectionsShrinkRequest
+from ._list_vpc_connections_response_body import ListVpcConnectionsResponseBody
+from ._list_vpc_connections_response import ListVpcConnectionsResponse
 from ._remove_image_request import RemoveImageRequest
 from ._remove_image_response_body import RemoveImageResponseBody
 from ._remove_image_response import RemoveImageResponse
@@ -124,6 +160,10 @@ from ._un_tag_resources_response import UnTagResourcesResponse
 from ._update_action_plan_request import UpdateActionPlanRequest
 from ._update_action_plan_response_body import UpdateActionPlanResponseBody
 from ._update_action_plan_response import UpdateActionPlanResponse
+from ._update_firewall_policy_request import UpdateFirewallPolicyRequest
+from ._update_firewall_policy_shrink_request import UpdateFirewallPolicyShrinkRequest
+from ._update_firewall_policy_response_body import UpdateFirewallPolicyResponseBody
+from ._update_firewall_policy_response import UpdateFirewallPolicyResponse
 from ._update_job_record_duration_request import UpdateJobRecordDurationRequest
 from ._update_job_record_duration_response_body import UpdateJobRecordDurationResponseBody
 from ._update_job_record_duration_response import UpdateJobRecordDurationResponse
@@ -135,16 +175,21 @@ from ._update_pool_request import UpdatePoolRequest
 from ._update_pool_shrink_request import UpdatePoolShrinkRequest
 from ._update_pool_response_body import UpdatePoolResponseBody
 from ._update_pool_response import UpdatePoolResponse
+from ._update_scheduling_policy_request import UpdateSchedulingPolicyRequest
+from ._update_scheduling_policy_response_body import UpdateSchedulingPolicyResponseBody
+from ._update_scheduling_policy_response import UpdateSchedulingPolicyResponse
 from ._add_image_request import AddImageRequestContainerImageSpecRegistryCredential
 from ._add_image_request import AddImageRequestContainerImageSpec
 from ._add_image_request import AddImageRequestVMImageSpec
 from ._create_action_plan_request import CreateActionPlanRequestRegions
 from ._create_action_plan_request import CreateActionPlanRequestResources
+from ._create_firewall_policy_request import CreateFirewallPolicyRequestFirewallRules
 from ._create_job_request import CreateJobRequestDependencyPolicyJobDependency
 from ._create_job_request import CreateJobRequestDependencyPolicy
 from ._create_job_request import CreateJobRequestDeploymentPolicyNetwork
 from ._create_job_request import CreateJobRequestDeploymentPolicyTag
 from ._create_job_request import CreateJobRequestDeploymentPolicy
+from ._create_job_request import CreateJobRequestSecurityPolicyFireWallPolicy
 from ._create_job_request import CreateJobRequestSecurityPolicySecurityGroup
 from ._create_job_request import CreateJobRequestSecurityPolicy
 from ._create_job_request import CreateJobRequestTasksExecutorPolicyArraySpec
@@ -165,6 +210,7 @@ from ._create_job_response_body import CreateJobResponseBodyTasks
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy
+from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigSecurityPolicy
 from ._create_job_template_request import CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec
@@ -185,6 +231,7 @@ from ._create_pool_request import CreatePoolRequestResourceLimits
 from ._create_pool_request import CreatePoolRequestTags
 from ._delete_jobs_request import DeleteJobsRequestJobSpecTaskSpec
 from ._delete_jobs_request import DeleteJobsRequestJobSpec
+from ._describe_firewall_policy_response_body import DescribeFirewallPolicyResponseBodyFirewallRules
 from ._describe_job_metric_last_response_body import DescribeJobMetricLastResponseBodyMetrics
 from ._get_action_plan_response_body import GetActionPlanResponseBodyRegions
 from ._get_action_plan_response_body import GetActionPlanResponseBodyResources
@@ -200,6 +247,7 @@ from ._get_job_response_body import GetJobResponseBodyJobInfoDependencyPolicy
 from ._get_job_response_body import GetJobResponseBodyJobInfoDeploymentPolicyNetwork
 from ._get_job_response_body import GetJobResponseBodyJobInfoDeploymentPolicyTags
 from ._get_job_response_body import GetJobResponseBodyJobInfoDeploymentPolicy
+from ._get_job_response_body import GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy
 from ._get_job_response_body import GetJobResponseBodyJobInfoSecurityPolicySecurityGroup
 from ._get_job_response_body import GetJobResponseBodyJobInfoSecurityPolicy
 from ._get_job_response_body import GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec
@@ -218,6 +266,7 @@ from ._get_job_response_body import GetJobResponseBodyJobInfo
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyTags
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicy
+from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy
 from ._get_job_template_response_body import GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec
@@ -246,6 +295,8 @@ from ._list_executors_response_body import ListExecutorsResponseBodyExecutorsRes
 from ._list_executors_response_body import ListExecutorsResponseBodyExecutorsResource
 from ._list_executors_response_body import ListExecutorsResponseBodyExecutorsTags
 from ._list_executors_response_body import ListExecutorsResponseBodyExecutors
+from ._list_firewall_policies_request import ListFirewallPoliciesRequestFilter
+from ._list_firewall_policies_response_body import ListFirewallPoliciesResponseBodyFirewallPolicies
 from ._list_images_response_body import ListImagesResponseBodyImages
 from ._list_job_executors_response_body import ListJobExecutorsResponseBodyExecutorStatus
 from ._list_job_executors_response_body import ListJobExecutorsResponseBodyExecutorsTags
@@ -260,13 +311,20 @@ from ._list_jobs_response_body import ListJobsResponseBodyJobList
 from ._list_pools_request import ListPoolsRequestFilter
 from ._list_pools_response_body import ListPoolsResponseBodyPoolListTags
 from ._list_pools_response_body import ListPoolsResponseBodyPoolList
+from ._list_scheduling_policies_response_body import ListSchedulingPoliciesResponseBodySchedulingPolicies
 from ._list_tag_resources_request import ListTagResourcesRequestTag
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResourcesTagResource
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
+from ._list_vpc_connections_request import ListVpcConnectionsRequestFilter
+from ._list_vpc_connections_response_body import ListVpcConnectionsResponseBodyVpcConnectionsManagedVpc
+from ._list_vpc_connections_response_body import ListVpcConnectionsResponseBodyVpcConnectionsUserVpc
+from ._list_vpc_connections_response_body import ListVpcConnectionsResponseBodyVpcConnections
 from ._tag_resources_request import TagResourcesRequestTag
+from ._update_firewall_policy_request import UpdateFirewallPolicyRequestFirewallRules
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy
+from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy
 from ._update_job_template_request import UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec
@@ -294,6 +352,10 @@ __all__ = [
     CreateActionPlanShrinkRequest,
     CreateActionPlanResponseBody,
     CreateActionPlanResponse,
+    CreateFirewallPolicyRequest,
+    CreateFirewallPolicyShrinkRequest,
+    CreateFirewallPolicyResponseBody,
+    CreateFirewallPolicyResponse,
     CreateJobRequest,
     CreateJobShrinkRequest,
     CreateJobResponseBody,
@@ -306,9 +368,18 @@ __all__ = [
     CreatePoolShrinkRequest,
     CreatePoolResponseBody,
     CreatePoolResponse,
+    CreateSchedulingPolicyRequest,
+    CreateSchedulingPolicyResponseBody,
+    CreateSchedulingPolicyResponse,
+    CreateVpcConnectionRequest,
+    CreateVpcConnectionResponseBody,
+    CreateVpcConnectionResponse,
     DeleteActionPlanRequest,
     DeleteActionPlanResponseBody,
     DeleteActionPlanResponse,
+    DeleteFirewallPolicyRequest,
+    DeleteFirewallPolicyResponseBody,
+    DeleteFirewallPolicyResponse,
     DeleteJobRecordsRequest,
     DeleteJobRecordsShrinkRequest,
     DeleteJobRecordsResponseBody,
@@ -323,6 +394,15 @@ __all__ = [
     DeletePoolRequest,
     DeletePoolResponseBody,
     DeletePoolResponse,
+    DeleteSchedulingPolicyRequest,
+    DeleteSchedulingPolicyResponseBody,
+    DeleteSchedulingPolicyResponse,
+    DeleteVpcConnectionRequest,
+    DeleteVpcConnectionResponseBody,
+    DeleteVpcConnectionResponse,
+    DescribeFirewallPolicyRequest,
+    DescribeFirewallPolicyResponseBody,
+    DescribeFirewallPolicyResponse,
     DescribeJobMetricDataRequest,
     DescribeJobMetricDataShrinkRequest,
     DescribeJobMetricDataResponseBody,
@@ -334,6 +414,9 @@ __all__ = [
     DescribeJobResultsRequest,
     DescribeJobResultsResponseBody,
     DescribeJobResultsResponse,
+    DescribeSchedulingPolicyRequest,
+    DescribeSchedulingPolicyResponseBody,
+    DescribeSchedulingPolicyResponse,
     GetActionPlanRequest,
     GetActionPlanResponseBody,
     GetActionPlanResponse,
@@ -371,6 +454,10 @@ __all__ = [
     ListExecutorsShrinkRequest,
     ListExecutorsResponseBody,
     ListExecutorsResponse,
+    ListFirewallPoliciesRequest,
+    ListFirewallPoliciesShrinkRequest,
+    ListFirewallPoliciesResponseBody,
+    ListFirewallPoliciesResponse,
     ListImagesRequest,
     ListImagesShrinkRequest,
     ListImagesResponseBody,
@@ -389,9 +476,16 @@ __all__ = [
     ListPoolsShrinkRequest,
     ListPoolsResponseBody,
     ListPoolsResponse,
+    ListSchedulingPoliciesRequest,
+    ListSchedulingPoliciesResponseBody,
+    ListSchedulingPoliciesResponse,
     ListTagResourcesRequest,
     ListTagResourcesResponseBody,
     ListTagResourcesResponse,
+    ListVpcConnectionsRequest,
+    ListVpcConnectionsShrinkRequest,
+    ListVpcConnectionsResponseBody,
+    ListVpcConnectionsResponse,
     RemoveImageRequest,
     RemoveImageResponseBody,
     RemoveImageResponse,
@@ -408,6 +502,10 @@ __all__ = [
     UpdateActionPlanRequest,
     UpdateActionPlanResponseBody,
     UpdateActionPlanResponse,
+    UpdateFirewallPolicyRequest,
+    UpdateFirewallPolicyShrinkRequest,
+    UpdateFirewallPolicyResponseBody,
+    UpdateFirewallPolicyResponse,
     UpdateJobRecordDurationRequest,
     UpdateJobRecordDurationResponseBody,
     UpdateJobRecordDurationResponse,
@@ -419,16 +517,21 @@ __all__ = [
     UpdatePoolShrinkRequest,
     UpdatePoolResponseBody,
     UpdatePoolResponse,
+    UpdateSchedulingPolicyRequest,
+    UpdateSchedulingPolicyResponseBody,
+    UpdateSchedulingPolicyResponse,
     AddImageRequestContainerImageSpecRegistryCredential,
     AddImageRequestContainerImageSpec,
     AddImageRequestVMImageSpec,
     CreateActionPlanRequestRegions,
     CreateActionPlanRequestResources,
+    CreateFirewallPolicyRequestFirewallRules,
     CreateJobRequestDependencyPolicyJobDependency,
     CreateJobRequestDependencyPolicy,
     CreateJobRequestDeploymentPolicyNetwork,
     CreateJobRequestDeploymentPolicyTag,
     CreateJobRequestDeploymentPolicy,
+    CreateJobRequestSecurityPolicyFireWallPolicy,
     CreateJobRequestSecurityPolicySecurityGroup,
     CreateJobRequestSecurityPolicy,
     CreateJobRequestTasksExecutorPolicyArraySpec,
@@ -449,6 +552,7 @@ __all__ = [
     CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork,
     CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags,
     CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy,
+    CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy,
     CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup,
     CreateJobTemplateRequestJobTemplateConfigSecurityPolicy,
     CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec,
@@ -469,6 +573,7 @@ __all__ = [
     CreatePoolRequestTags,
     DeleteJobsRequestJobSpecTaskSpec,
     DeleteJobsRequestJobSpec,
+    DescribeFirewallPolicyResponseBodyFirewallRules,
     DescribeJobMetricLastResponseBodyMetrics,
     GetActionPlanResponseBodyRegions,
     GetActionPlanResponseBodyResources,
@@ -484,6 +589,7 @@ __all__ = [
     GetJobResponseBodyJobInfoDeploymentPolicyNetwork,
     GetJobResponseBodyJobInfoDeploymentPolicyTags,
     GetJobResponseBodyJobInfoDeploymentPolicy,
+    GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy,
     GetJobResponseBodyJobInfoSecurityPolicySecurityGroup,
     GetJobResponseBodyJobInfoSecurityPolicy,
     GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec,
@@ -502,6 +608,7 @@ __all__ = [
     GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork,
     GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyTags,
     GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicy,
+    GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy,
     GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup,
     GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy,
     GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec,
@@ -530,6 +637,8 @@ __all__ = [
     ListExecutorsResponseBodyExecutorsResource,
     ListExecutorsResponseBodyExecutorsTags,
     ListExecutorsResponseBodyExecutors,
+    ListFirewallPoliciesRequestFilter,
+    ListFirewallPoliciesResponseBodyFirewallPolicies,
     ListImagesResponseBodyImages,
     ListJobExecutorsResponseBodyExecutorStatus,
     ListJobExecutorsResponseBodyExecutorsTags,
@@ -544,13 +653,20 @@ __all__ = [
     ListPoolsRequestFilter,
     ListPoolsResponseBodyPoolListTags,
     ListPoolsResponseBodyPoolList,
+    ListSchedulingPoliciesResponseBodySchedulingPolicies,
     ListTagResourcesRequestTag,
     ListTagResourcesResponseBodyTagResourcesTagResource,
     ListTagResourcesResponseBodyTagResources,
+    ListVpcConnectionsRequestFilter,
+    ListVpcConnectionsResponseBodyVpcConnectionsManagedVpc,
+    ListVpcConnectionsResponseBodyVpcConnectionsUserVpc,
+    ListVpcConnectionsResponseBodyVpcConnections,
     TagResourcesRequestTag,
+    UpdateFirewallPolicyRequestFirewallRules,
     UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork,
     UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags,
     UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy,
+    UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy,
     UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup,
     UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy,
     UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec,

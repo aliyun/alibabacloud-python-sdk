@@ -18,7 +18,7 @@ class CreateJobResponseBody(DaraModel):
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id
-        # The list of tasks.
+        # The task list.
         self.tasks = tasks
 
     def validate(self):

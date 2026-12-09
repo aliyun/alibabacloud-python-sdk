@@ -20,9 +20,9 @@ class CreateJobShrinkRequest(DaraModel):
         self.dependency_policy_shrink = dependency_policy_shrink
         # The resource deployment policy.
         self.deployment_policy_shrink = deployment_policy_shrink
-        # The job description.
+        # The description of the job.
         self.job_description = job_description
-        # The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+        # The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
         # 
         # This parameter is required.
         self.job_name = job_name

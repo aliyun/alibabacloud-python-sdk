@@ -25,7 +25,7 @@ class GetJobTemplateResponseBody(DaraModel):
         self.job_template_config = job_template_config
         # The template description.
         self.job_template_description = job_template_description
-        # The job template ID.
+        # The ID of the job template.
         self.job_template_id = job_template_id
         # The template name.
         self.job_template_name = job_template_name
@@ -195,13 +195,16 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasks(DaraModel):
         task_spec: main_models.GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec = None,
         task_sustainable: bool = None,
     ):
-        # The execution policy of the task.
+        # The execution policy for the task.
         self.executor_policy = executor_policy
         # The task name.
         self.task_name = task_name
         # The task specifications.
         self.task_spec = task_spec
-        # Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
+        # Specifies whether the job is a long-running job. Valid values:
+        # - true: The job is a background service job.
+        # - false: The job is a batch job.
+        # Default value: false.
         self.task_sustainable = task_sustainable
 
     def validate(self):
@@ -333,13 +336,13 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount(DaraMo
         read_only: bool = None,
         volume_driver: str = None,
     ):
-        # The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.
+        # The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
         self.mount_options = mount_options
-        # The mount path of the data volume for the task.
+        # The directory where the data volume is mounted to the task.
         self.mount_path = mount_path
-        # Indicates whether the data volume is read-only.
+        # Specifies whether the data volume is read-only.
         self.read_only = read_only
-        # The type of the data volume.
+        # The supported data volume type.
         self.volume_driver = volume_driver
 
     def validate(self):
@@ -431,15 +434,15 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM(Dar
         prolog_script: str = None,
         script: str = None,
     ):
-        # The VM application ID.
+        # The ID of the virtual machine application.
         self.app_id = app_id
         # The image ID.
         self.image = image
-        # The logon password for the VM environment.
+        # The logon password for the virtual machine environment.
         self.password = password
-        # The prolog script. It must be Base64-encoded.
+        # The prolog script. The script must be Base64-encoded.
         self.prolog_script = prolog_script
-        # The job script. It must be Base64-encoded.
+        # The job execution script. The script must be Base64-encoded.
         self.script = script
 
     def validate(self):
@@ -499,9 +502,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContai
         privileged: bool = None,
         working_dir: str = None,
     ):
-        # The application ID of the container.
+        # The ID of the container application.
         self.app_id = app_id
-        # The arguments for the container startup commands.
+        # The arguments for the startup commands of the container.
         self.arg = arg
         # The startup commands of the container.
         self.command = command
@@ -511,7 +514,7 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContai
         self.gpu_driver_version = gpu_driver_version
         # The container image.
         self.image = image
-        # The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.
+        # The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
         self.image_registry_options = image_registry_options
         # Specifies whether the container runs in privileged mode. Default value: false.
         self.privileged = privileged
@@ -602,7 +605,7 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContai
     ):
         # The name of the environment variable.
         self.name = name
-        # The value of the environment variable.
+        # The environment variable value.
         self.value = value
 
     def validate(self):
@@ -682,9 +685,11 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCod
         action: str = None,
         exit_code: int = None,
     ):
-        # The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.
+        # The next action for the task. Valid values:
+        # - Retry: Retries the task.
+        # - Exit: Exits the task.
         self.action = action
-        # The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.
+        # The task exit code. This code is used together with Action to form the job retry rule. Valid values: 0 to 255.
         self.exit_code = exit_code
 
     def validate(self):
@@ -725,9 +730,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource(DaraModel
     ):
         # The number of CPU cores in the runtime environment.
         self.cores = cores
-        # The array of cloud disks.
+        # The cloud disk array.
         self.disks = disks
-        # Indicates whether hyper-threading is enabled in the runtime environment.
+        # Specifies whether hyper-threading is enabled in the runtime environment.
         self.enable_ht = enable_ht
         # The hostname prefix of the runtime environment.
         self.host_name_prefix = host_name_prefix
@@ -800,9 +805,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks(Dara
         size: int = None,
         type: str = None,
     ):
-        # The size of the cloud disk. Unit: GiB.
+        # The cloud disk size. Unit: GiB.
         self.size = size
-        # The type of the cloud disk.
+        # The cloud disk type.
         self.type = type
 
     def validate(self):
@@ -877,7 +882,7 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec(Da
         index_start: int = None,
         index_step: int = None,
     ):
-        # The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+        # The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
         self.index_end = index_end
         # The start index of the array job. Valid values: 0 to 4999.
         self.index_start = index_start
@@ -919,12 +924,17 @@ class GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec(Da
 class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy(DaraModel):
     def __init__(
         self,
+        fire_wall_policy: main_models.GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy = None,
         security_group: main_models.GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup = None,
     ):
+        # The firewall policy.
+        self.fire_wall_policy = fire_wall_policy
         # The security group.
         self.security_group = security_group
 
     def validate(self):
+        if self.fire_wall_policy:
+            self.fire_wall_policy.validate()
         if self.security_group:
             self.security_group.validate()
 
@@ -933,6 +943,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.fire_wall_policy is not None:
+            result['FireWallPolicy'] = self.fire_wall_policy.to_map()
+
         if self.security_group is not None:
             result['SecurityGroup'] = self.security_group.to_map()
 
@@ -940,6 +953,10 @@ class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('FireWallPolicy') is not None:
+            temp_model = main_models.GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy()
+            self.fire_wall_policy = temp_model.from_map(m.get('FireWallPolicy'))
+
         if m.get('SecurityGroup') is not None:
             temp_model = main_models.GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup()
             self.security_group = temp_model.from_map(m.get('SecurityGroup'))
@@ -971,6 +988,34 @@ class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup(Dar
         m = m or dict()
         if m.get('SecurityGroupIds') is not None:
             self.security_group_ids = m.get('SecurityGroupIds')
+
+        return self
+
+class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy(DaraModel):
+    def __init__(
+        self,
+        firewall_policy_ids: List[str] = None,
+    ):
+        # The firewall policy IDs.
+        self.firewall_policy_ids = firewall_policy_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.firewall_policy_ids is not None:
+            result['FirewallPolicyIds'] = self.firewall_policy_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FirewallPolicyIds') is not None:
+            self.firewall_policy_ids = m.get('FirewallPolicyIds')
 
         return self
 
@@ -1101,10 +1146,13 @@ class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork(DaraMod
     def __init__(
         self,
         enable_external_ip_address: bool = None,
+        vpc_connection_id: str = None,
         vswitch: List[str] = None,
     ):
         # Specifies whether to create a public IP address for the job. Default value: false.
         self.enable_external_ip_address = enable_external_ip_address
+        # The network connectivity ID.
+        self.vpc_connection_id = vpc_connection_id
         # The vSwitches.
         self.vswitch = vswitch
 
@@ -1119,6 +1167,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork(DaraMod
         if self.enable_external_ip_address is not None:
             result['EnableExternalIpAddress'] = self.enable_external_ip_address
 
+        if self.vpc_connection_id is not None:
+            result['VpcConnectionId'] = self.vpc_connection_id
+
         if self.vswitch is not None:
             result['Vswitch'] = self.vswitch
 
@@ -1128,6 +1179,9 @@ class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork(DaraMod
         m = m or dict()
         if m.get('EnableExternalIpAddress') is not None:
             self.enable_external_ip_address = m.get('EnableExternalIpAddress')
+
+        if m.get('VpcConnectionId') is not None:
+            self.vpc_connection_id = m.get('VpcConnectionId')
 
         if m.get('Vswitch') is not None:
             self.vswitch = m.get('Vswitch')

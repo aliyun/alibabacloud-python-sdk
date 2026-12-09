@@ -268,6 +268,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_action_plan_with_options_async(request, runtime)
 
+    def create_firewall_policy_with_options(
+        self,
+        tmp_req: main_models.CreateFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFirewallPolicyResponse:
+        tmp_req.validate()
+        request = main_models.CreateFirewallPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.firewall_rules):
+            request.firewall_rules_shrink = Utils.array_to_string_with_specified_style(tmp_req.firewall_rules, 'FirewallRules', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.firewall_rules_shrink):
+            query['FirewallRules'] = request.firewall_rules_shrink
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFirewallPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_firewall_policy_with_options_async(
+        self,
+        tmp_req: main_models.CreateFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFirewallPolicyResponse:
+        tmp_req.validate()
+        request = main_models.CreateFirewallPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.firewall_rules):
+            request.firewall_rules_shrink = Utils.array_to_string_with_specified_style(tmp_req.firewall_rules, 'FirewallRules', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.firewall_rules_shrink):
+            query['FirewallRules'] = request.firewall_rules_shrink
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFirewallPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_firewall_policy(
+        self,
+        request: main_models.CreateFirewallPolicyRequest,
+    ) -> main_models.CreateFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.create_firewall_policy_with_options(request, runtime)
+
+    async def create_firewall_policy_async(
+        self,
+        request: main_models.CreateFirewallPolicyRequest,
+    ) -> main_models.CreateFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.create_firewall_policy_with_options_async(request, runtime)
+
     def create_job_with_options(
         self,
         tmp_req: main_models.CreateJobRequest,
@@ -570,6 +656,162 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_pool_with_options_async(request, runtime)
 
+    def create_scheduling_policy_with_options(
+        self,
+        request: main_models.CreateSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allocation_policy):
+            query['AllocationPolicy'] = request.allocation_policy
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.time_out):
+            query['TimeOut'] = request.time_out
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSchedulingPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_scheduling_policy_with_options_async(
+        self,
+        request: main_models.CreateSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allocation_policy):
+            query['AllocationPolicy'] = request.allocation_policy
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.time_out):
+            query['TimeOut'] = request.time_out
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSchedulingPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_scheduling_policy(
+        self,
+        request: main_models.CreateSchedulingPolicyRequest,
+    ) -> main_models.CreateSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.create_scheduling_policy_with_options(request, runtime)
+
+    async def create_scheduling_policy_async(
+        self,
+        request: main_models.CreateSchedulingPolicyRequest,
+    ) -> main_models.CreateSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.create_scheduling_policy_with_options_async(request, runtime)
+
+    def create_vpc_connection_with_options(
+        self,
+        request: main_models.CreateVpcConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateVpcConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateVpcConnection',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateVpcConnectionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_vpc_connection_with_options_async(
+        self,
+        request: main_models.CreateVpcConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateVpcConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.vpc_id):
+            query['VpcId'] = request.vpc_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateVpcConnection',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateVpcConnectionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_vpc_connection(
+        self,
+        request: main_models.CreateVpcConnectionRequest,
+    ) -> main_models.CreateVpcConnectionResponse:
+        runtime = RuntimeOptions()
+        return self.create_vpc_connection_with_options(request, runtime)
+
+    async def create_vpc_connection_async(
+        self,
+        request: main_models.CreateVpcConnectionRequest,
+    ) -> main_models.CreateVpcConnectionResponse:
+        runtime = RuntimeOptions()
+        return await self.create_vpc_connection_with_options_async(request, runtime)
+
     def delete_action_plan_with_options(
         self,
         request: main_models.DeleteActionPlanRequest,
@@ -639,6 +881,76 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteActionPlanResponse:
         runtime = RuntimeOptions()
         return await self.delete_action_plan_with_options_async(request, runtime)
+
+    def delete_firewall_policy_with_options(
+        self,
+        request: main_models.DeleteFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFirewallPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFirewallPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_firewall_policy_with_options_async(
+        self,
+        request: main_models.DeleteFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFirewallPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFirewallPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_firewall_policy(
+        self,
+        request: main_models.DeleteFirewallPolicyRequest,
+    ) -> main_models.DeleteFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.delete_firewall_policy_with_options(request, runtime)
+
+    async def delete_firewall_policy_async(
+        self,
+        request: main_models.DeleteFirewallPolicyRequest,
+    ) -> main_models.DeleteFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_firewall_policy_with_options_async(request, runtime)
 
     def delete_job_records_with_options(
         self,
@@ -948,6 +1260,216 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_pool_with_options_async(request, runtime)
 
+    def delete_scheduling_policy_with_options(
+        self,
+        request: main_models.DeleteSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSchedulingPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_scheduling_policy_with_options_async(
+        self,
+        request: main_models.DeleteSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSchedulingPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_scheduling_policy(
+        self,
+        request: main_models.DeleteSchedulingPolicyRequest,
+    ) -> main_models.DeleteSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.delete_scheduling_policy_with_options(request, runtime)
+
+    async def delete_scheduling_policy_async(
+        self,
+        request: main_models.DeleteSchedulingPolicyRequest,
+    ) -> main_models.DeleteSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_scheduling_policy_with_options_async(request, runtime)
+
+    def delete_vpc_connection_with_options(
+        self,
+        request: main_models.DeleteVpcConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteVpcConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_connection_id):
+            query['VpcConnectionId'] = request.vpc_connection_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteVpcConnection',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteVpcConnectionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_vpc_connection_with_options_async(
+        self,
+        request: main_models.DeleteVpcConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteVpcConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.vpc_connection_id):
+            query['VpcConnectionId'] = request.vpc_connection_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteVpcConnection',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteVpcConnectionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_vpc_connection(
+        self,
+        request: main_models.DeleteVpcConnectionRequest,
+    ) -> main_models.DeleteVpcConnectionResponse:
+        runtime = RuntimeOptions()
+        return self.delete_vpc_connection_with_options(request, runtime)
+
+    async def delete_vpc_connection_async(
+        self,
+        request: main_models.DeleteVpcConnectionRequest,
+    ) -> main_models.DeleteVpcConnectionResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_vpc_connection_with_options_async(request, runtime)
+
+    def describe_firewall_policy_with_options(
+        self,
+        request: main_models.DescribeFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeFirewallPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeFirewallPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_firewall_policy_with_options_async(
+        self,
+        request: main_models.DescribeFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeFirewallPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeFirewallPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_firewall_policy(
+        self,
+        request: main_models.DescribeFirewallPolicyRequest,
+    ) -> main_models.DescribeFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.describe_firewall_policy_with_options(request, runtime)
+
+    async def describe_firewall_policy_async(
+        self,
+        request: main_models.DescribeFirewallPolicyRequest,
+    ) -> main_models.DescribeFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_firewall_policy_with_options_async(request, runtime)
+
     def describe_job_metric_data_with_options(
         self,
         tmp_req: main_models.DescribeJobMetricDataRequest,
@@ -1213,6 +1735,76 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeJobResultsResponse:
         runtime = RuntimeOptions()
         return await self.describe_job_results_with_options_async(request, runtime)
+
+    def describe_scheduling_policy_with_options(
+        self,
+        request: main_models.DescribeSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSchedulingPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_scheduling_policy_with_options_async(
+        self,
+        request: main_models.DescribeSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSchedulingPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_scheduling_policy(
+        self,
+        request: main_models.DescribeSchedulingPolicyRequest,
+    ) -> main_models.DescribeSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.describe_scheduling_policy_with_options(request, runtime)
+
+    async def describe_scheduling_policy_async(
+        self,
+        request: main_models.DescribeSchedulingPolicyRequest,
+    ) -> main_models.DescribeSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_scheduling_policy_with_options_async(request, runtime)
 
     def get_action_plan_with_options(
         self,
@@ -2066,6 +2658,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_executors_with_options_async(request, runtime)
 
+    def list_firewall_policies_with_options(
+        self,
+        tmp_req: main_models.ListFirewallPoliciesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFirewallPoliciesResponse:
+        tmp_req.validate()
+        request = main_models.ListFirewallPoliciesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFirewallPolicies',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFirewallPoliciesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_firewall_policies_with_options_async(
+        self,
+        tmp_req: main_models.ListFirewallPoliciesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFirewallPoliciesResponse:
+        tmp_req.validate()
+        request = main_models.ListFirewallPoliciesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFirewallPolicies',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFirewallPoliciesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_firewall_policies(
+        self,
+        request: main_models.ListFirewallPoliciesRequest,
+    ) -> main_models.ListFirewallPoliciesResponse:
+        runtime = RuntimeOptions()
+        return self.list_firewall_policies_with_options(request, runtime)
+
+    async def list_firewall_policies_async(
+        self,
+        request: main_models.ListFirewallPoliciesRequest,
+    ) -> main_models.ListFirewallPoliciesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_firewall_policies_with_options_async(request, runtime)
+
     def list_images_with_options(
         self,
         tmp_req: main_models.ListImagesRequest,
@@ -2508,6 +3186,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_pools_with_options_async(request, runtime)
 
+    def list_scheduling_policies_with_options(
+        self,
+        request: main_models.ListSchedulingPoliciesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSchedulingPoliciesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSchedulingPolicies',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSchedulingPoliciesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_scheduling_policies_with_options_async(
+        self,
+        request: main_models.ListSchedulingPoliciesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSchedulingPoliciesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSchedulingPolicies',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSchedulingPoliciesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_scheduling_policies(
+        self,
+        request: main_models.ListSchedulingPoliciesRequest,
+    ) -> main_models.ListSchedulingPoliciesResponse:
+        runtime = RuntimeOptions()
+        return self.list_scheduling_policies_with_options(request, runtime)
+
+    async def list_scheduling_policies_async(
+        self,
+        request: main_models.ListSchedulingPoliciesRequest,
+    ) -> main_models.ListSchedulingPoliciesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_scheduling_policies_with_options_async(request, runtime)
+
     def list_tag_resources_with_options(
         self,
         request: main_models.ListTagResourcesRequest,
@@ -2593,6 +3345,92 @@ class Client(OpenApiClient):
     ) -> main_models.ListTagResourcesResponse:
         runtime = RuntimeOptions()
         return await self.list_tag_resources_with_options_async(request, runtime)
+
+    def list_vpc_connections_with_options(
+        self,
+        tmp_req: main_models.ListVpcConnectionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcConnectionsResponse:
+        tmp_req.validate()
+        request = main_models.ListVpcConnectionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcConnections',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcConnectionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_vpc_connections_with_options_async(
+        self,
+        tmp_req: main_models.ListVpcConnectionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVpcConnectionsResponse:
+        tmp_req.validate()
+        request = main_models.ListVpcConnectionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVpcConnections',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVpcConnectionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_vpc_connections(
+        self,
+        request: main_models.ListVpcConnectionsRequest,
+    ) -> main_models.ListVpcConnectionsResponse:
+        runtime = RuntimeOptions()
+        return self.list_vpc_connections_with_options(request, runtime)
+
+    async def list_vpc_connections_async(
+        self,
+        request: main_models.ListVpcConnectionsRequest,
+    ) -> main_models.ListVpcConnectionsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_vpc_connections_with_options_async(request, runtime)
 
     def remove_image_with_options(
         self,
@@ -2992,6 +3830,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_action_plan_with_options_async(request, runtime)
 
+    def update_firewall_policy_with_options(
+        self,
+        tmp_req: main_models.UpdateFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateFirewallPolicyResponse:
+        tmp_req.validate()
+        request = main_models.UpdateFirewallPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.firewall_rules):
+            request.firewall_rules_shrink = Utils.array_to_string_with_specified_style(tmp_req.firewall_rules, 'FirewallRules', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        if not DaraCore.is_null(request.firewall_rules_shrink):
+            query['FirewallRules'] = request.firewall_rules_shrink
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateFirewallPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_firewall_policy_with_options_async(
+        self,
+        tmp_req: main_models.UpdateFirewallPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateFirewallPolicyResponse:
+        tmp_req.validate()
+        request = main_models.UpdateFirewallPolicyShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.firewall_rules):
+            request.firewall_rules_shrink = Utils.array_to_string_with_specified_style(tmp_req.firewall_rules, 'FirewallRules', 'json')
+        query = {}
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.firewall_policy_id):
+            query['FirewallPolicyId'] = request.firewall_policy_id
+        if not DaraCore.is_null(request.firewall_rules_shrink):
+            query['FirewallRules'] = request.firewall_rules_shrink
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateFirewallPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateFirewallPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_firewall_policy(
+        self,
+        request: main_models.UpdateFirewallPolicyRequest,
+    ) -> main_models.UpdateFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.update_firewall_policy_with_options(request, runtime)
+
+    async def update_firewall_policy_async(
+        self,
+        request: main_models.UpdateFirewallPolicyRequest,
+    ) -> main_models.UpdateFirewallPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.update_firewall_policy_with_options_async(request, runtime)
+
     def update_job_record_duration_with_options(
         self,
         request: main_models.UpdateJobRecordDurationRequest,
@@ -3241,3 +4169,81 @@ class Client(OpenApiClient):
     ) -> main_models.UpdatePoolResponse:
         runtime = RuntimeOptions()
         return await self.update_pool_with_options_async(request, runtime)
+
+    def update_scheduling_policy_with_options(
+        self,
+        request: main_models.UpdateSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allocation_policy):
+            query['AllocationPolicy'] = request.allocation_policy
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        if not DaraCore.is_null(request.time_out):
+            query['TimeOut'] = request.time_out
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSchedulingPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_scheduling_policy_with_options_async(
+        self,
+        request: main_models.UpdateSchedulingPolicyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSchedulingPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.allocation_policy):
+            query['AllocationPolicy'] = request.allocation_policy
+        if not DaraCore.is_null(request.scheduling_policy_id):
+            query['SchedulingPolicyId'] = request.scheduling_policy_id
+        if not DaraCore.is_null(request.time_out):
+            query['TimeOut'] = request.time_out
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSchedulingPolicy',
+            version = '2023-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSchedulingPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_scheduling_policy(
+        self,
+        request: main_models.UpdateSchedulingPolicyRequest,
+    ) -> main_models.UpdateSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return self.update_scheduling_policy_with_options(request, runtime)
+
+    async def update_scheduling_policy_async(
+        self,
+        request: main_models.UpdateSchedulingPolicyRequest,
+    ) -> main_models.UpdateSchedulingPolicyResponse:
+        runtime = RuntimeOptions()
+        return await self.update_scheduling_policy_with_options_async(request, runtime)

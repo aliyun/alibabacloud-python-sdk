@@ -12,15 +12,15 @@ class UpdateJobTemplateShrinkRequest(DaraModel):
         job_template_id: str = None,
         job_template_name: str = None,
     ):
-        # The template configuration.
+        # The configuration of the template.
         self.job_template_config_shrink = job_template_config_shrink
-        # The template description.
+        # The description of the template.
         self.job_template_description = job_template_description
-        # The job template ID.
+        # The ID of the job template.
         # 
         # This parameter is required.
         self.job_template_id = job_template_id
-        # The template name.
+        # The name of the template.
         self.job_template_name = job_template_name
 
     def validate(self):

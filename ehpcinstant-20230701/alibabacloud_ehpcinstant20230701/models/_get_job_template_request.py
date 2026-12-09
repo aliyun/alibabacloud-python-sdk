@@ -9,7 +9,7 @@ class GetJobTemplateRequest(DaraModel):
         self,
         job_template_id: str = None,
     ):
-        # The job template ID.
+        # The ID of the job template.
         # 
         # This parameter is required.
         self.job_template_id = job_template_id

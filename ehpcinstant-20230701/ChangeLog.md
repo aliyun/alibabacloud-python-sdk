@@ -1,3 +1,19 @@
+2026-12-09 Version: 4.2.0
+- Support API CreateFirewallPolicy.
+- Support API CreateSchedulingPolicy.
+- Support API CreateVpcConnection.
+- Support API DeleteFirewallPolicy.
+- Support API DeleteSchedulingPolicy.
+- Support API DeleteVpcConnection.
+- Support API DescribeFirewallPolicy.
+- Support API DescribeSchedulingPolicy.
+- Support API ListFirewallPolicies.
+- Support API ListSchedulingPolicies.
+- Support API ListVpcConnections.
+- Support API UpdateFirewallPolicy.
+- Support API UpdateSchedulingPolicy.
+
+
 2026-11-18 Version: 4.1.1
 - Update API CreateJob: add request parameters DeploymentPolicy.Network.EnableENIMapping.
 - Update API CreateJob: add request parameters Tasks.$.TaskSpec.TaskExecutor.$.Container.GpuDriverVersion.

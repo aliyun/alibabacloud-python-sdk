@@ -15,15 +15,15 @@ class UpdateJobTemplateRequest(DaraModel):
         job_template_id: str = None,
         job_template_name: str = None,
     ):
-        # The template configuration.
+        # The configuration of the template.
         self.job_template_config = job_template_config
-        # The template description.
+        # The description of the template.
         self.job_template_description = job_template_description
-        # The job template ID.
+        # The ID of the job template.
         # 
         # This parameter is required.
         self.job_template_id = job_template_id
-        # The template name.
+        # The name of the template.
         self.job_template_name = job_template_name
 
     def validate(self):
@@ -78,15 +78,15 @@ class UpdateJobTemplateRequestJobTemplateConfig(DaraModel):
     ):
         # The resource deployment policy.
         self.deployment_policy = deployment_policy
-        # The job description.
+        # The description of the job.
         self.job_description = job_description
-        # The job name.
+        # The name of the job.
         self.job_name = job_name
-        # The job scheduler type.
+        # The type of the job scheduler.
         self.job_scheduler = job_scheduler
         # The security policy.
         self.security_policy = security_policy
-        # The task list. A maximum of five tasks are supported.
+        # The list of tasks. A maximum of 5 tasks are supported.
         self.tasks = tasks
 
     def validate(self):
@@ -167,7 +167,10 @@ class UpdateJobTemplateRequestJobTemplateConfigTasks(DaraModel):
         self.task_name = task_name
         # The task specification details.
         self.task_spec = task_spec
-        # Specifies whether the job is long-running. Valid values: true: Background service job. false: Batch job. Default value: false.
+        # Specifies whether the job is a long-running job. Valid values:
+        # - true: The job is a background service job.
+        # - false: The job is a batch job.
+        # Default value: false.
         self.task_sustainable = task_sustainable
 
     def validate(self):
@@ -227,7 +230,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec(DaraModel):
         self.retry_policy = retry_policy
         # The task execution configuration.
         self.task_executor = task_executor
-        # The list of data volumes mounted to the task. You can mount up to 10 data volumes.
+        # The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
         self.volume_mount = volume_mount
 
     def validate(self):
@@ -299,9 +302,9 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount(DaraMode
         read_only: bool = None,
         volume_driver: str = None,
     ):
-        # The list of mount options for the data volume. The options are passed as key-value pairs in JSON format.
+        # The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
         self.mount_options = mount_options
-        # The directory where the data volume is mounted for the task.
+        # The directory where the data volume is mounted to the task.
         self.mount_path = mount_path
         # Specifies whether the data volume is read-only.
         self.read_only = read_only
@@ -403,7 +406,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorVM(DaraM
         self.image = image
         # The logon password for the virtual machine environment.
         self.password = password
-        # The preprocessing script. The script must be Base64-encoded.
+        # The prolog script. The script must be Base64-encoded.
         self.prolog_script = prolog_script
         # The job execution script. The script must be Base64-encoded.
         self.script = script
@@ -467,7 +470,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContaine
     ):
         # The ID of the container application.
         self.app_id = app_id
-        # The arguments for the container startup command.
+        # The arguments for the container startup commands.
         self.arg = arg
         # The list of container startup commands.
         self.command = command
@@ -477,7 +480,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContaine
         self.gpu_driver_version = gpu_driver_version
         # The container image.
         self.image = image
-        # The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.
+        # The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
         self.image_registry_options = image_registry_options
         # Specifies whether the container runs in privileged mode. Default value: false.
         self.privileged = privileged
@@ -652,7 +655,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeA
         # - Retry: Retries the task.
         # - Exit: Exits the task.
         self.action = action
-        # The task exit code. This parameter is used together with Action to form the job retry rule. Valid values: 0 to 255.
+        # The exit code of the task. This code is used with Action to define the retry rules for the job. Valid values: 0 to 255.
         self.exit_code = exit_code
 
     def validate(self):
@@ -691,7 +694,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource(DaraModel):
         instance_types: List[str] = None,
         memory: float = None,
     ):
-        # The number of CPUs in the runtime environment.
+        # The number of CPU cores in the runtime environment.
         self.cores = cores
         # The cloud disk array.
         self.disks = disks
@@ -770,7 +773,7 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks(DaraMo
     ):
         # The size of the cloud disk. Unit: GiB.
         self.size = size
-        # The type of the cloud disk.
+        # The cloud disk type.
         self.type = type
 
     def validate(self):
@@ -805,9 +808,9 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy(DaraModel):
         array_spec: main_models.UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec = None,
         max_count: int = None,
     ):
-        # The array job details.
+        # The details of the array job.
         self.array_spec = array_spec
-        # The maximum number of nodes for job execution.
+        # The maximum number of nodes on which the job can run.
         self.max_count = max_count
 
     def validate(self):
@@ -845,11 +848,11 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec(Dara
         index_start: int = None,
         index_step: int = None,
     ):
-        # The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+        # The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
         self.index_end = index_end
-        # The start value of the array job index. Valid values: 0 to 4999.
+        # The start index of the array job. Valid values: 0 to 4999.
         self.index_start = index_start
-        # The step size of the array job index.
+        # The index step of the array job.
         self.index_step = index_step
 
     def validate(self):
@@ -887,12 +890,17 @@ class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec(Dara
 class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy(DaraModel):
     def __init__(
         self,
+        fire_wall_policy: main_models.UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy = None,
         security_group: main_models.UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup = None,
     ):
+        # The firewall policy.
+        self.fire_wall_policy = fire_wall_policy
         # The security group.
         self.security_group = security_group
 
     def validate(self):
+        if self.fire_wall_policy:
+            self.fire_wall_policy.validate()
         if self.security_group:
             self.security_group.validate()
 
@@ -901,6 +909,9 @@ class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.fire_wall_policy is not None:
+            result['FireWallPolicy'] = self.fire_wall_policy.to_map()
+
         if self.security_group is not None:
             result['SecurityGroup'] = self.security_group.to_map()
 
@@ -908,6 +919,10 @@ class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('FireWallPolicy') is not None:
+            temp_model = main_models.UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy()
+            self.fire_wall_policy = temp_model.from_map(m.get('FireWallPolicy'))
+
         if m.get('SecurityGroup') is not None:
             temp_model = main_models.UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup()
             self.security_group = temp_model.from_map(m.get('SecurityGroup'))
@@ -919,7 +934,7 @@ class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup(DaraM
         self,
         security_group_ids: List[str] = None,
     ):
-        # The security group IDs.
+        # The IDs of the security groups.
         self.security_group_ids = security_group_ids
 
     def validate(self):
@@ -942,6 +957,34 @@ class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup(DaraM
 
         return self
 
+class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy(DaraModel):
+    def __init__(
+        self,
+        firewall_policy_ids: List[str] = None,
+    ):
+        # The firewall policy array.
+        self.firewall_policy_ids = firewall_policy_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.firewall_policy_ids is not None:
+            result['FirewallPolicyIds'] = self.firewall_policy_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FirewallPolicyIds') is not None:
+            self.firewall_policy_ids = m.get('FirewallPolicyIds')
+
+        return self
+
 class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy(DaraModel):
     def __init__(
         self,
@@ -954,15 +997,15 @@ class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy(DaraModel):
     ):
         # The resource type.
         self.allocation_spec = allocation_spec
-        # The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: performance-enhanced.
+        # The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General: general-purpose. Performance: compute-optimized.
         self.level = level
         # The network configuration.
         self.network = network
-        # The job resource pool.
+        # The resource pool of the job.
         self.pool = pool
-        # The job priority. A larger value indicates a higher scheduling priority for the job.
+        # The priority of the job. A larger value indicates a higher scheduling priority.
         self.priority = priority
-        # The job tags.
+        # The tags of the job.
         self.tags = tags
 
     def validate(self):
@@ -1032,11 +1075,11 @@ class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The job tag key.
+        # The key of the tag.
         # 
         # This parameter is required.
         self.key = key
-        # The job tag value.
+        # The value of the tag.
         self.value = value
 
     def validate(self):
@@ -1069,10 +1112,13 @@ class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork(DaraModel
     def __init__(
         self,
         enable_external_ip_address: bool = None,
+        vpc_connection_id: str = None,
         vswitch: List[str] = None,
     ):
         # Specifies whether to assign a public IP address to the job. Default value: false.
         self.enable_external_ip_address = enable_external_ip_address
+        # The network connectivity ID.
+        self.vpc_connection_id = vpc_connection_id
         # The vSwitches.
         self.vswitch = vswitch
 
@@ -1087,6 +1133,9 @@ class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork(DaraModel
         if self.enable_external_ip_address is not None:
             result['EnableExternalIpAddress'] = self.enable_external_ip_address
 
+        if self.vpc_connection_id is not None:
+            result['VpcConnectionId'] = self.vpc_connection_id
+
         if self.vswitch is not None:
             result['Vswitch'] = self.vswitch
 
@@ -1096,6 +1145,9 @@ class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork(DaraModel
         m = m or dict()
         if m.get('EnableExternalIpAddress') is not None:
             self.enable_external_ip_address = m.get('EnableExternalIpAddress')
+
+        if m.get('VpcConnectionId') is not None:
+            self.vpc_connection_id = m.get('VpcConnectionId')
 
         if m.get('Vswitch') is not None:
             self.vswitch = m.get('Vswitch')
