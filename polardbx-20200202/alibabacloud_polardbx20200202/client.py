@@ -16115,6 +16115,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_columnar_log_ssewith_options_async(request, runtime)
 
+    def query_show_with_options(
+        self,
+        request: main_models.QueryShowRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryShowResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.database_name):
+            query['DatabaseName'] = request.database_name
+        if not DaraCore.is_null(request.full):
+            query['Full'] = request.full
+        if not DaraCore.is_null(request.key):
+            query['Key'] = request.key
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.variable_name):
+            query['VariableName'] = request.variable_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryShow',
+            version = '2020-02-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryShowResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_show_with_options_async(
+        self,
+        request: main_models.QueryShowRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryShowResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.database_name):
+            query['DatabaseName'] = request.database_name
+        if not DaraCore.is_null(request.full):
+            query['Full'] = request.full
+        if not DaraCore.is_null(request.key):
+            query['Key'] = request.key
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.table_name):
+            query['TableName'] = request.table_name
+        if not DaraCore.is_null(request.variable_name):
+            query['VariableName'] = request.variable_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryShow',
+            version = '2020-02-02',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryShowResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_show(
+        self,
+        request: main_models.QueryShowRequest,
+    ) -> main_models.QueryShowResponse:
+        runtime = RuntimeOptions()
+        return self.query_show_with_options(request, runtime)
+
+    async def query_show_async(
+        self,
+        request: main_models.QueryShowRequest,
+    ) -> main_models.QueryShowResponse:
+        runtime = RuntimeOptions()
+        return await self.query_show_with_options_async(request, runtime)
+
     def refresh_import_meta_with_options(
         self,
         request: main_models.RefreshImportMetaRequest,

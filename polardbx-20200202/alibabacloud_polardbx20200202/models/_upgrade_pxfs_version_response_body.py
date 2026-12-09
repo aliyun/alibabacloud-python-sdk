@@ -12,11 +12,11 @@ class UpgradePxfsVersionResponseBody(DaraModel):
         data: main_models.UpgradePxfsVersionResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the unauthorized access.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The response data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -70,7 +70,7 @@ class UpgradePxfsVersionResponseBodyData(DaraModel):
         self.minor_version = minor_version
         # The Agent file service instance ID.
         self.pxfs_instance_id = pxfs_instance_id
-        # The ID of the task.
+        # The task ID.
         self.task_id = task_id
 
     def validate(self):
@@ -122,7 +122,7 @@ class UpgradePxfsVersionResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The authorization action.
+        # The authentication action.
         self.auth_action = auth_action
         # The identity used for authentication in the request.
         self.auth_principal_display_name = auth_principal_display_name
@@ -130,11 +130,11 @@ class UpgradePxfsVersionResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_owner_id = auth_principal_owner_id
         # The type of the authenticated principal.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic information.
+        # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the access denial.
+        # The type of the permission denial.
         self.no_permission_type = no_permission_type
-        # The type of the policy.
+        # The policy type.
         self.policy_type = policy_type
 
     def validate(self):

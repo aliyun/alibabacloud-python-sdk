@@ -113,13 +113,13 @@ class RestartPxfsResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The authorization action.
+        # The authentication action.
         self.auth_action = auth_action
-        # The display name of the authorization principal.
+        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authorization principal.
+        # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of the authorization principal.
+        # The type of the authentication principal.
         self.auth_principal_type = auth_principal_type
         # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message

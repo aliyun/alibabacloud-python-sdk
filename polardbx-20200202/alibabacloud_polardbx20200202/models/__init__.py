@@ -581,6 +581,9 @@ from ._query_columnar_log_response import QueryColumnarLogResponse
 from ._query_columnar_log_sserequest import QueryColumnarLogSSERequest
 from ._query_columnar_log_sseresponse_body import QueryColumnarLogSSEResponseBody
 from ._query_columnar_log_sseresponse import QueryColumnarLogSSEResponse
+from ._query_show_request import QueryShowRequest
+from ._query_show_response_body import QueryShowResponseBody
+from ._query_show_response import QueryShowResponse
 from ._refresh_import_meta_request import RefreshImportMetaRequest
 from ._refresh_import_meta_response_body import RefreshImportMetaResponseBody
 from ._refresh_import_meta_response import RefreshImportMetaResponse
@@ -1006,6 +1009,7 @@ from ._pre_check_sql_flashback_task_response_body import PreCheckSqlFlashbackTas
 from ._pre_check_sql_flashback_task_response_body import PreCheckSqlFlashbackTaskResponseBodyData
 from ._query_columnar_log_response_body import QueryColumnarLogResponseBodyAccessDeniedDetail
 from ._query_columnar_log_sseresponse_body import QueryColumnarLogSSEResponseBodyAccessDeniedDetail
+from ._query_show_response_body import QueryShowResponseBodyAccessDeniedDetail
 from ._refresh_import_meta_response_body import RefreshImportMetaResponseBodyData
 from ._release_context_0public_connection_response_body import ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail
 from ._release_context_0public_connection_response_body import ReleaseContext0PublicConnectionResponseBodyData
@@ -1624,6 +1628,9 @@ __all__ = [
     QueryColumnarLogSSERequest,
     QueryColumnarLogSSEResponseBody,
     QueryColumnarLogSSEResponse,
+    QueryShowRequest,
+    QueryShowResponseBody,
+    QueryShowResponse,
     RefreshImportMetaRequest,
     RefreshImportMetaResponseBody,
     RefreshImportMetaResponse,
@@ -2049,6 +2056,7 @@ __all__ = [
     PreCheckSqlFlashbackTaskResponseBodyData,
     QueryColumnarLogResponseBodyAccessDeniedDetail,
     QueryColumnarLogSSEResponseBodyAccessDeniedDetail,
+    QueryShowResponseBodyAccessDeniedDetail,
     RefreshImportMetaResponseBodyData,
     ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail,
     ReleaseContext0PublicConnectionResponseBodyData,

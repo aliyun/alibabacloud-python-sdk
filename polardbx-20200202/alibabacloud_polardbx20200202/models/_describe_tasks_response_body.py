@@ -94,11 +94,11 @@ class DescribeTasksResponseBodyItems(DaraModel):
         task_error_message: str = None,
         task_id: str = None,
     ):
-        # The start time of the task. The format is yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+        # The start time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.begin_time = begin_time
         # The name of the database associated with the task. This parameter is usually empty.
         self.dbname = dbname
-        # The end time of the task. The format is yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+        # The end time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.finish_time = finish_time
         # The task progress, in percentage.
         self.progress = progress

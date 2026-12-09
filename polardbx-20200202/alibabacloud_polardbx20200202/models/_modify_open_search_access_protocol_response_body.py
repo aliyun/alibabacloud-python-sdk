@@ -13,9 +13,9 @@ class ModifyOpenSearchAccessProtocolResponseBody(DaraModel):
         protocol: str = None,
         request_id: str = None,
     ):
-        # The details of the access denied error.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
-        # The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
+        # The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
         self.message = message
         # The backend protocol. Valid values:
         # 
@@ -81,20 +81,20 @@ class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The authentication action.
+        # The authorization action.
         self.auth_action = auth_action
         # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
         # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of identity used for authentication in the request. Valid values:
-        # - SubUser: RAM user
-        # - AssumedRoleUser: RAM role
-        # - Federated: SSO federated identity
+        # The type of the identity used for authentication in the request. Valid values:
+        # - SubUser: RAM user.
+        # - AssumedRoleUser: RAM role.
+        # - Federated: SSO federated identity.
         self.auth_principal_type = auth_principal_type
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The permission denial type.
+        # The type of the access denial.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

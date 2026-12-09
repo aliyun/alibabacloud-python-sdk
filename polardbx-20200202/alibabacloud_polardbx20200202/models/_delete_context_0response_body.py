@@ -69,9 +69,9 @@ class DeleteContext0ResponseBodyData(DaraModel):
         self.context_0instance_name = context_0instance_name
         # The name of the instance.
         self.dbinstance_name = dbinstance_name
-        # The name of the dashboard instance for the context service.
+        # The name of the dashboard replica set for the context service.
         self.dashboard_replica_set_name = dashboard_replica_set_name
-        # The name of the service instance for the context service.
+        # The name of the service replica set for the context service.
         self.service_replica_set_name = service_replica_set_name
         # The task ID.
         self.task_id = task_id

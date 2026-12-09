@@ -12,7 +12,7 @@ class ReleaseContext0PublicConnectionResponseBody(DaraModel):
         data: main_models.ReleaseContext0PublicConnectionResponseBodyData = None,
         request_id: str = None,
     ):
-        # The detailed reasons for the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The task details.
         self.data = data
@@ -160,15 +160,15 @@ class ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The description as mentioned above.
+        # The authentication action.
         self.auth_action = auth_action
         # The identity used for authentication in the request.
         self.auth_principal_display_name = auth_principal_display_name
-        # The description as mentioned above.
+        # The authentication action.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The description as mentioned above.
+        # The authentication action.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic information.
+        # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
         # NoPermissionType
         self.no_permission_type = no_permission_type

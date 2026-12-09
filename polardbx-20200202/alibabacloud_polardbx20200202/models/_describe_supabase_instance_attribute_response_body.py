@@ -66,6 +66,7 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         dbinstance_name: str = None,
         engine_version: str = None,
         expired: bool = None,
+        latest_minor_version: str = None,
         lock_mode: str = None,
         minor_version: str = None,
         node_class: str = None,
@@ -79,6 +80,8 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         topology_type: str = None,
         v_switch_id: str = None,
         vpc_id: str = None,
+        web_apps_http_url: str = None,
+        web_apps_url: str = None,
         zone_id: str = None,
     ):
         # The endpoints.
@@ -87,10 +90,12 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         self.create_time = create_time
         # The instance name.
         self.dbinstance_name = dbinstance_name
-        # The DPI engine version.
+        # The database engine version.
         self.engine_version = engine_version
         # Indicates whether the instance has expired.
         self.expired = expired
+        # The latest minor version.
+        self.latest_minor_version = latest_minor_version
         # The lock mode.
         self.lock_mode = lock_mode
         # The minor version.
@@ -107,7 +112,7 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         self.region_id = region_id
         # The instance status.
         self.status = status
-        # The Supabase specification code.
+        # The Supabase class code.
         self.supabase_class_code = supabase_class_code
         # The multi-tenant mode.
         self.tenant_mode = tenant_mode
@@ -117,6 +122,10 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         self.v_switch_id = v_switch_id
         # VPC ID
         self.vpc_id = vpc_id
+        # The HTTP access URL of the app.
+        self.web_apps_http_url = web_apps_http_url
+        # The HTTPS access URL of the app.
+        self.web_apps_url = web_apps_url
         # The zone ID.
         self.zone_id = zone_id
 
@@ -151,6 +160,9 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
 
         if self.expired is not None:
             result['Expired'] = self.expired
+
+        if self.latest_minor_version is not None:
+            result['LatestMinorVersion'] = self.latest_minor_version
 
         if self.lock_mode is not None:
             result['LockMode'] = self.lock_mode
@@ -193,6 +205,12 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         if self.vpc_id is not None:
             result['VpcId'] = self.vpc_id
 
+        if self.web_apps_http_url is not None:
+            result['WebAppsHttpUrl'] = self.web_apps_http_url
+
+        if self.web_apps_url is not None:
+            result['WebAppsUrl'] = self.web_apps_url
+
         if self.zone_id is not None:
             result['ZoneId'] = self.zone_id
 
@@ -217,6 +235,9 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
 
         if m.get('Expired') is not None:
             self.expired = m.get('Expired')
+
+        if m.get('LatestMinorVersion') is not None:
+            self.latest_minor_version = m.get('LatestMinorVersion')
 
         if m.get('LockMode') is not None:
             self.lock_mode = m.get('LockMode')
@@ -260,6 +281,12 @@ class DescribeSupabaseInstanceAttributeResponseBodyData(DaraModel):
         if m.get('VpcId') is not None:
             self.vpc_id = m.get('VpcId')
 
+        if m.get('WebAppsHttpUrl') is not None:
+            self.web_apps_http_url = m.get('WebAppsHttpUrl')
+
+        if m.get('WebAppsUrl') is not None:
+            self.web_apps_url = m.get('WebAppsUrl')
+
         if m.get('ZoneId') is not None:
             self.zone_id = m.get('ZoneId')
 
@@ -273,7 +300,7 @@ class DescribeSupabaseInstanceAttributeResponseBodyDataNodes(DaraModel):
         name: str = None,
         zone_id: str = None,
     ):
-        # The specification code.
+        # The class code.
         self.class_code = class_code
         # The node ID.
         self.id = id
@@ -388,7 +415,7 @@ class DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail(DaraModel)
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The name of the authentication principal.
+        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
         # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id

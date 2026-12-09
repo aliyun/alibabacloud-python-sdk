@@ -61,7 +61,7 @@ class DeleteOpenSearchWhitelistGroupResponseBodyData(DaraModel):
         self,
         message: str = None,
     ):
-        # The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+        # The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.
         self.message = message
 
     def validate(self):
@@ -97,7 +97,7 @@ class DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The display name of the authentication principal.
+        # The name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
         # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
@@ -105,7 +105,7 @@ class DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_type = auth_principal_type
         # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the permission denial.
+        # The type of the access denial.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

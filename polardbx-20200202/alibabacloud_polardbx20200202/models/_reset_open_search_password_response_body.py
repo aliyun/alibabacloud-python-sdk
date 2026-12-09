@@ -12,7 +12,7 @@ class ResetOpenSearchPasswordResponseBody(DaraModel):
         data: main_models.ResetOpenSearchPasswordResponseBodyData = None,
         request_id: str = None,
     ):
-        # The detailed reasons for access denial.
+        # The details about the access denial.
         self.access_denied_detail = access_denied_detail
         # The monitoring data.
         self.data = data
@@ -62,7 +62,7 @@ class ResetOpenSearchPasswordResponseBodyData(DaraModel):
         message: str = None,
         password_last_modified: str = None,
     ):
-        # The additional information returned by the API operation. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+        # The additional information returned by the API operation. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
         self.message = message
         # The time when the password was last modified.
         self.password_last_modified = password_last_modified
@@ -106,15 +106,15 @@ class ResetOpenSearchPasswordResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The display name of the authentication principal.
+        # The name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
         # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
         # The type of the authentication principal.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic message.
+        # The diagnostic information.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the missing permission.
+        # The no-permission type.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

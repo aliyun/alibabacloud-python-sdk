@@ -75,7 +75,7 @@ class ModifyContextDBSecurityIpsResponseBodyData(DaraModel):
         self.dbinstance_name = dbinstance_name
         # The task ID.
         self.task_id = task_id
-        # The list of task IDs in the task group.
+        # The list of task IDs under the task group.
         self.task_ids = task_ids
 
     def validate(self):
@@ -146,7 +146,7 @@ class ModifyContextDBSecurityIpsResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_type = auth_principal_type
         # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The no permission type.
+        # The no-permission type.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

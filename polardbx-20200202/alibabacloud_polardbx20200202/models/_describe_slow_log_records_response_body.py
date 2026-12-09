@@ -21,7 +21,7 @@ class DescribeSlowLogRecordsResponseBody(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The list of slow log details.
         self.items = items
-        # The page number of the current query.
+        # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_record_count = page_record_count
@@ -118,60 +118,60 @@ class DescribeSlowLogRecordsResponseBodyItems(DaraModel):
         trx_id: str = None,
         wt: str = None,
     ):
-        # The compute node name. This field is available only for CN.
+        # The name of the compute node. This field is available only for CNs.
         self.cnname = cnname
-        # The database name.
+        # The name of the database.
         self.dbname = dbname
-        # The extension field. This field is available only for CN.
+        # The extension field. This field is available only for CNs.
         self.extension = extension
-        # Indicates whether the execution failed. This field is available only for CN.
+        # Indicates whether the query failed. This field is available only for CNs.
         self.fail = fail
-        # The number of rows fetched. This field is available only for CN.
+        # The number of fetched rows. This field is available only for CNs.
         self.frows = frows
-        # The client name and address that connects to the database.
+        # The name and address of the client that connects to the database.
         self.host_address = host_address
-        # The instance name. This field is available only for DN.
+        # The name of the instance. This field is available only for DNs.
         self.ins_name = ins_name
-        # Indicates whether the Prepare mode is used. This field is available only for CN.
+        # Indicates whether the prepare mode is used. This field is available only for CNs.
         self.is_bind = is_bind
-        # The lock duration. Unit: milliseconds (ms). This field is available only for DN.
+        # The lock duration. Unit: milliseconds. This field is available only for DNs.
         self.lock_time_ms = lock_time_ms
-        # The parameters in Prepare mode. This field is available only for CN.
+        # The parameters in prepare mode. This field is available only for CNs.
         self.params = params
-        # The number of rows scanned. This field is available only for DN.
+        # The number of scanned rows. This field is available only for DNs.
         self.parse_row_counts = parse_row_counts
-        # The timestamp. Format: YYYY-MM-ddTHH:mm.ss.SSSZ (UTC).
+        # The timestamp. Format: YYYY-MM-ddTHH:mm:ss.SSSZ (UTC).
         # 
-        # - In CN slow logs, this field indicates the execution start time.
-        # - In DN slow logs, this field indicates the execution end time.
+        # - For CN slow logs, this field indicates the execution start time.
+        # - For DN slow logs, this field indicates the execution completion time.
         self.query_start_time = query_start_time
-        # The execution duration of the SQL statement. Unit: seconds (s).
+        # The execution duration of the SQL statement. Unit: seconds.
         self.query_time = query_time
-        # The execution duration of the SQL statement. Unit: milliseconds (ms).
+        # The execution duration of the SQL statement. Unit: milliseconds.
         self.query_time_ms = query_time_ms
-        # The number of rows returned. This field is available only for DN.
+        # The number of returned rows. This field is available only for DNs.
         self.return_row_counts = return_row_counts
-        # The number of rows affected or returned. This field is available only for CN.
+        # The number of affected or returned rows. This field is available only for CNs.
         self.rows = rows
-        # The number of physical SQL statements. This field is available only for CN.
+        # The number of physical SQL statements. This field is available only for CNs.
         self.scnt = scnt
         # The unique identity of the SQL statement in slow query log statistics.
         self.sqlhash = sqlhash
         # The SQL statement.
         self.sqltext = sqltext
-        # The SQL type. This field is available only for CN.
+        # The SQL type. This field is available only for CNs.
         self.sql_type = sql_type
-        # The kernel template ID. This field is available only for CN.
+        # The kernel template ID. This field is available only for CNs.
         self.template_id = template_id
-        # Indicates whether the SQL statement is too long. This field is available only for CN.
+        # Indicates whether the SQL statement is too long. This field is available only for CNs.
         self.too_long = too_long
-        # The trace ID. This field is available only for CN.
+        # The trace ID. This field is available only for CNs.
         self.trace_id = trace_id
-        # The transaction policy. This field is available only for CN.
+        # The transaction policy. This field is available only for CNs.
         self.transaction_policy = transaction_policy
-        # The transaction ID. This field is available only for CN.
+        # The transaction ID. This field is available only for CNs.
         self.trx_id = trx_id
-        # The workload type. This field is available only for CN.
+        # The workload type. This field is available only for CNs.
         self.wt = wt
 
     def validate(self):

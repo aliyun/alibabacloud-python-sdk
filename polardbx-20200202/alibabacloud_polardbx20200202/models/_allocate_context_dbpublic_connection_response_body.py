@@ -16,7 +16,7 @@ class AllocateContextDBPublicConnectionResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The task details.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -75,7 +75,7 @@ class AllocateContextDBPublicConnectionResponseBodyData(DaraModel):
         self.context_dbinstance_name = context_dbinstance_name
         # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The instance ID.
+        # The ID of the instance.
         self.dbinstance_name = dbinstance_name
         # The network type of the connection string.
         self.dbinstance_net_type = dbinstance_net_type
@@ -83,7 +83,7 @@ class AllocateContextDBPublicConnectionResponseBodyData(DaraModel):
         self.node_type = node_type
         # The port number.
         self.port = port
-        # The backend task ID.
+        # The ID of the backend task.
         self.task_id = task_id
         # The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.
         self.vip = vip
@@ -171,11 +171,11 @@ class AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail(DaraModel)
         self.auth_action = auth_action
         # The identity used for authentication in the request.
         self.auth_principal_display_name = auth_principal_display_name
-        # See the preceding description.
+        # Same as above.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # See the preceding description.
+        # Same as above.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic information.
+        # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
         # The type of the missing permission.
         self.no_permission_type = no_permission_type

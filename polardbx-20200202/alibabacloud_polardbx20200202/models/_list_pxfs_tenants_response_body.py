@@ -113,7 +113,7 @@ class ListPxfsTenantsResponseBodyDataTenants(DaraModel):
         self.dedup_bytes = dedup_bytes
         # The current logical usage of the tenant, in bytes.
         self.logical_bytes = logical_bytes
-        # The current number of logical files for the tenant.
+        # The current number of logical files of the tenant.
         self.logical_files = logical_files
         # The actual physical storage space occupied by the tenant, in bytes.
         self.physical_bytes = physical_bytes

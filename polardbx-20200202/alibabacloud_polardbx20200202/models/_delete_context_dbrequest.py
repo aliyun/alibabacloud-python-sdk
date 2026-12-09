@@ -14,7 +14,7 @@ class DeleteContextDBRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # The region in which the instance resides.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

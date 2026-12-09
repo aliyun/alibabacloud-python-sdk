@@ -47,12 +47,11 @@ class CreateDBInstanceRequest(DaraModel):
         self.auto_renew = auto_renew
         # The number of compute nodes.
         self.cnnode_count = cnnode_count
-        # The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.
+        # The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
         self.client_token = client_token
-        # The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+        # The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
         # 
-        # Local SSD specifications for Enterprise Edition:
-        # 
+        # Local disk specifications for Enterprise Edition:
         # - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
         # - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
         # - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
@@ -66,7 +65,6 @@ class CreateDBInstanceRequest(DaraModel):
         # - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
         # - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
         # - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
-        # 
         # 
         # Cloud disk specifications for Enterprise Edition:
         # - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
@@ -83,9 +81,9 @@ class CreateDBInstanceRequest(DaraModel):
         # - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
         # - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
         self.cn_class = cn_class
-        # The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.
+        # The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
         # 
-        # Local SSD specifications for Standard Edition:
+        # Local disk specifications for Standard Edition:
         # - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
         # - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
         # - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
@@ -146,18 +144,17 @@ class CreateDBInstanceRequest(DaraModel):
         # - **polarx.mysql.x4.8xlarge.c25**: 64 cores, 256 GB (dedicated)
         # - **polarx.mysql.x8.8xlarge.c25**: 64 cores, 512 GB (dedicated)
         self.dbnode_class = dbnode_class
-        # The number of nodes in the instance.
-        # * Standard Edition: 1
-        # * Enterprise Edition: >=2
+        # The number of nodes in the instance. Valid values:
+        # - Standard Edition: 1
+        # - Enterprise Edition: >=2
         self.dbnode_count = dbnode_count
         # The number of storage nodes.
         self.dnnode_count = dnnode_count
         # The description of the database.
         self.description = description
-        # The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+        # The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
         # 
-        # Local SSD specifications for Enterprise Edition:
-        # 
+        # Local disk specifications for Enterprise Edition:
         # - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
         # - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
         # - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
@@ -176,9 +173,7 @@ class CreateDBInstanceRequest(DaraModel):
         # - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
         # - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
         # 
-        # 
         # Cloud disk specifications for Enterprise Edition:
-        # 
         # - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
         # - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
         # - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
@@ -197,13 +192,13 @@ class CreateDBInstanceRequest(DaraModel):
         # - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
         # - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
         self.dn_class = dn_class
-        # The disk space size of the storage node.
+        # The disk space of the storage node.
         self.dn_storage_space = dn_storage_space
         # The MySQL DPI engine version. Valid values: 5.7 and 8.0.
         # 
         # This parameter is required.
         self.engine_version = engine_version
-        # The extra parameters.
+        # The additional parameters.
         self.extra_params = extra_params
         # Specifies whether the instance to be created is a column store read-only instance.
         self.is_columnar_read_dbinstance = is_columnar_read_dbinstance
@@ -211,9 +206,9 @@ class CreateDBInstanceRequest(DaraModel):
         # - **true**: yes
         # - **false**: no
         self.is_read_dbinstance = is_read_dbinstance
-        # The network type of the instance. Only VPC is supported.
+        # The network type. Only VPC is supported.
         self.network_type = network_type
-        # The minor engine version. This parameter is generally not required.
+        # The minor version number. This parameter is generally not required.
         self.origin_minor_version = origin_minor_version
         # The billing method of the instance. Valid values:
         # - **PREPAY**: subscription
@@ -221,7 +216,7 @@ class CreateDBInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.pay_type = pay_type
-        # The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.
+        # The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
         self.period = period
         # The name of the primary instance. This parameter is required if the instance is a read-only instance.
         self.primary_dbinstance_name = primary_dbinstance_name
@@ -231,27 +226,27 @@ class CreateDBInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID. This parameter is not supported and can be left empty.
+        # The resource group ID. This parameter can be left empty. Resource groups are not supported.
         self.resource_group_id = resource_group_id
         # The secondary zone.
         self.secondary_zone = secondary_zone
-        # The edition of the instance. Valid values:
+        # The instance edition. Valid values:
         # - enterprise: Enterprise Edition
         # - standard: Standard Edition
         self.series = series
         # The storage type. Valid values:
-        # * custom_local_ssd: local SSD
-        # * cloud_auto: cloud disk
+        # - custom_local_ssd: local disk
+        # - cloud_auto: cloud disk
         self.storage_type = storage_type
-        # The tertiary zone. This is the third active zone in a Three-zone deployment.
+        # The third active zone in a Three-zone deployment.
         self.tertiary_zone = tertiary_zone
         # The topology type. Valid values:
-        # - **3azones**: Three-zone deployment
-        # - **1azone**: single active zone
+        # - **3azones**: Three-zone deployment (three active zones).
+        # - **1azone**: Single-zone deployment (one active zone).
         # 
         # This parameter is required.
         self.topology_type = topology_type
-        # The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.
+        # The subscription duration. This parameter is valid when the billing method is subscription.
         # 
         # > If Period is set to Year, valid values are 1, 2, and 3.
         self.used_time = used_time

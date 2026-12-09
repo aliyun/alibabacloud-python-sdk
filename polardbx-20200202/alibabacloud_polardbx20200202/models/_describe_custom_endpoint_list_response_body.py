@@ -106,7 +106,7 @@ class DescribeCustomEndpointListResponseBodyDataEndpoints(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # [\\"pxc-i-vb1sqa7llp\\",\\"pxc-i-bemprx50ad\\"]
+        # [\"pxc-i-vb1sqa7llp\",\"pxc-i-bemprx50ad\"]
         self.cn_names = cn_names
         # The endpoint of the instance.
         self.connection_string = connection_string

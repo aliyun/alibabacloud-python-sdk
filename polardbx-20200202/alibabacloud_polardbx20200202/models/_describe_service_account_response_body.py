@@ -20,7 +20,7 @@ class DescribeServiceAccountResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The instance details.
         self.data = data
-        # The message returned. If the request is successful, \\"success\\" is returned. If the request fails, the corresponding error code is returned.
+        # The message returned. If the request is successful, \"success\" is returned. If the request fails, the corresponding error code is returned.
         self.message = message
         # Id of the request
         self.request_id = request_id

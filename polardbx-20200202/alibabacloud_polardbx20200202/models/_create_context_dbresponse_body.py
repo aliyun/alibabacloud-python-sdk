@@ -67,17 +67,17 @@ class CreateContextDBResponseBodyData(DaraModel):
         service_replica_set_name: str = None,
         task_id: int = None,
     ):
-        # The administrator key of the context service.
+        # The administrator key for the context service.
         self.context_dbadmin_key = context_dbadmin_key
         # The name of the context service instance.
         self.context_dbinstance_name = context_dbinstance_name
         # The instance ID.
         self.dbinstance_name = dbinstance_name
-        # The name of the context service dashboard replica set.
+        # The name of the dashboard replica set for the context service.
         self.dashboard_replica_set_name = dashboard_replica_set_name
         # The name of the PolarDB-X Search instance.
         self.open_search_instance_name = open_search_instance_name
-        # The name of the context service replica set.
+        # The name of the service replica set for the context service.
         self.service_replica_set_name = service_replica_set_name
         # The task ID.
         self.task_id = task_id
@@ -149,7 +149,7 @@ class CreateContextDBResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The description as above.
+        # The description is as stated above.
         self.auth_action = auth_action
         # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name

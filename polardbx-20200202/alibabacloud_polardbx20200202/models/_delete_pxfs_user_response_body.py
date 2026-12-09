@@ -12,11 +12,11 @@ class DeletePxfsUserResponseBody(DaraModel):
         data: main_models.DeletePxfsUserResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the access denial.
+        # The access denial details.
         self.access_denied_detail = access_denied_detail
         # The response data.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -65,9 +65,9 @@ class DeletePxfsUserResponseBodyData(DaraModel):
     ):
         # Indicates whether the identity is deleted.
         self.deleted = deleted
-        # The name of the identity.
+        # The identity name.
         self.identity_name = identity_name
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):
@@ -121,7 +121,7 @@ class DeletePxfsUserResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_owner_id = auth_principal_owner_id
         # The type of the authentication principal.
         self.auth_principal_type = auth_principal_type
-        # The diagnostic information.
+        # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
         # The no-permission type.
         self.no_permission_type = no_permission_type

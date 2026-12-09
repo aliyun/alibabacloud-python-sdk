@@ -21,11 +21,11 @@ class DescribeSlowLogRecordsRequest(DaraModel):
         # 
         # This parameter is required.
         self.character_type = character_type
-        # The instance name.
+        # The name of the instance.
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # The database name.
+        # The name of the database.
         self.dbname = dbname
         # The node IDs. You can specify multiple node IDs separated by commas (`,`). This parameter is required when you query storage nodes.
         self.dbnode_ids = dbnode_ids

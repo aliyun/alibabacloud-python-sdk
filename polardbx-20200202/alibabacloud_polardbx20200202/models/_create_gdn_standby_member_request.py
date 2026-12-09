@@ -32,10 +32,11 @@ class CreateGdnStandbyMemberRequest(DaraModel):
         vpcid: str = None,
         v_switch_id: str = None,
     ):
-        # Specifies whether to enable auto-renewal. Default value: true. Valid values:
+        # Specifies whether to enable auto-renewal. Default value: true.
         # 
-        # - **true**: yes
-        # - **false**: no
+        # Valid values:
+        # - **true**: Enables auto-renewal.
+        # - **false**: Disables auto-renewal.
         self.auto_renew = auto_renew
         # The number of compute nodes.
         self.cnnode_count = cnnode_count
@@ -49,35 +50,34 @@ class CreateGdnStandbyMemberRequest(DaraModel):
         # 
         # Enterprise Edition with local disks:
         # 
-        # - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
-        # - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
-        # - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
-        # - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB (general-purpose)
-        # - **polarx.x8.large.2e**: 4 cores, 32 GB (dedicated)
-        # - **polarx.x2.large.2x**: 8 cores, 16 GB (dedicated)
-        # - **polarx.x4.xlarge.2x**: 8 cores, 32 GB (dedicated)
-        # - **polarx.x8.xlarge.2e**: 8 cores, 64 GB (dedicated)
-        # - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB (dedicated)
-        # - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB (dedicated)
-        # - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
-        # - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
-        # - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
-        # 
+        # - **polarx.x4.medium.2e**: 2 vCPUs, 8 GB (general-purpose)
+        # - **polarx.x4.large.2e**: 4 vCPUs, 16 GB (general-purpose)
+        # - **polarx.x4.xlarge.2e**: 8 vCPUs, 32 GB (general-purpose)
+        # - **polarx.x4.2xlarge.2e**: 16 vCPUs, 64 GB (general-purpose)
+        # - **polarx.x8.large.2e**: 4 vCPUs, 32 GB (dedicated)
+        # - **polarx.x2.large.2x**: 8 vCPUs, 16 GB (dedicated)
+        # - **polarx.x4.xlarge.2x**: 8 vCPUs, 32 GB (dedicated)
+        # - **polarx.x8.xlarge.2e**: 8 vCPUs, 64 GB (dedicated)
+        # - **polarx.x8.2xlarge.2e**: 16 vCPUs, 128 GB (dedicated)
+        # - **polarx.x4.4xlarge.2e**: 32 vCPUs, 128 GB (dedicated)
+        # - **polarx.x8.4xlarge.2e**: 32 vCPUs, 256 GB (dedicated)
+        # - **polarx.st.8xlarge.2e**: 60 vCPUs, 470 GB (dedicated)
+        # - **polarx.st.12xlarge.2e**: 90 vCPUs, 720 GB (dedicated)
         # 
         # Enterprise Edition with cloud disks:
-        # - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
-        # - **polarx.x4.large.c2e**: 4 cores, 16 GB (general-purpose)
-        # - **polarx.x4.xlarge.c2e**: 8 cores, 32 GB (general-purpose)
-        # - **polarx.x4.2xlarge.c2e**: 16 cores, 64 GB (general-purpose)
-        # - **polarx.x8.large.c2e**: 4 cores, 32 GB (dedicated)
-        # - **polarx.x2.large.c2x**: 8 cores, 16 GB (dedicated)
-        # - **polarx.x4.xlarge.c2x**: 8 cores, 32 GB (dedicated)
-        # - **polarx.x8.xlarge.c2e**: 8 cores, 64 GB (dedicated)
-        # - **polarx.x8.2xlarge.c2e**: 16 cores, 128 GB (dedicated)
-        # - **polarx.x4.4xlarge.c2e**: 32 cores, 128 GB (dedicated)
-        # - **polarx.x8.4xlarge.c2e**: 32 cores, 256 GB (dedicated)
-        # - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
-        # - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
+        # - **polarx.x4.medium.c2e**: 2 vCPUs, 8 GB (general-purpose)
+        # - **polarx.x4.large.c2e**: 4 vCPUs, 16 GB (general-purpose)
+        # - **polarx.x4.xlarge.c2e**: 8 vCPUs, 32 GB (general-purpose)
+        # - **polarx.x4.2xlarge.c2e**: 16 vCPUs, 64 GB (general-purpose)
+        # - **polarx.x8.large.c2e**: 4 vCPUs, 32 GB (dedicated)
+        # - **polarx.x2.large.c2x**: 8 vCPUs, 16 GB (dedicated)
+        # - **polarx.x4.xlarge.c2x**: 8 vCPUs, 32 GB (dedicated)
+        # - **polarx.x8.xlarge.c2e**: 8 vCPUs, 64 GB (dedicated)
+        # - **polarx.x8.2xlarge.c2e**: 16 vCPUs, 128 GB (dedicated)
+        # - **polarx.x4.4xlarge.c2e**: 32 vCPUs, 128 GB (dedicated)
+        # - **polarx.x8.4xlarge.c2e**: 32 vCPUs, 256 GB (dedicated)
+        # - **polarx.st.8xlarge.c2e**: 60 vCPUs, 470 GB (dedicated)
+        # - **polarx.st.12xlarge.c2e**: 90 vCPUs, 720 GB (dedicated)
         self.cn_class = cn_class
         # The number of storage nodes.
         self.dnnode_count = dnnode_count
@@ -87,50 +87,49 @@ class CreateGdnStandbyMemberRequest(DaraModel):
         # 
         # Enterprise Edition with local disks:
         # 
-        # - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
-        # - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
-        # - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
-        # - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
-        # - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
-        # - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
-        # - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
-        # - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
-        # - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
-        # - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
-        # - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
-        # - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
-        # - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
-        # - **mysql.st.8xlarge.25**: 60 cores, 470 GB (dedicated)
-        # - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
-        # - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
-        # - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
-        # 
+        # - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
+        # - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
+        # - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
+        # - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
+        # - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
+        # - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
+        # - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
+        # - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
+        # - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
+        # - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
+        # - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
+        # - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
+        # - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
+        # - **mysql.st.8xlarge.25**: 60 vCPUs, 470 GB (dedicated)
+        # - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
+        # - **mysql.x8.45xlarge.25**: 180 vCPUs, 1440 GB (dedicated)
+        # - **mysql.x8.60xlarge.25**: 240 vCPUs, 1920 GB (dedicated)
         # 
         # Enterprise Edition with cloud disks:
         # 
-        # - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
-        # - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
-        # - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
-        # - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
-        # - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
-        # - **polarx.mysql.n4.2xlarge.c25**: 16 cores, 64 GB (general-purpose)
-        # - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
-        # - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
-        # - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
-        # - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
-        # - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
-        # - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
-        # - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
-        # - **polarx.mysql.st.8xlarge.c25**: 60 cores, 470 GB (dedicated)
-        # - **polarx.mysql.st.12xlarge.c25**: 90 cores, 720 GB (dedicated)
-        # - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
-        # - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
+        # - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
+        # - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
+        # - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
+        # - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
+        # - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
+        # - **polarx.mysql.n4.2xlarge.c25**: 16 vCPUs, 64 GB (general-purpose)
+        # - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
+        # - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
+        # - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
+        # - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
+        # - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
+        # - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
+        # - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
+        # - **polarx.mysql.st.8xlarge.c25**: 60 vCPUs, 470 GB (dedicated)
+        # - **polarx.mysql.st.12xlarge.c25**: 90 vCPUs, 720 GB (dedicated)
+        # - **polarx.mysql.x8.45xlarge.c25**: 180 vCPUs, 1440 GB (dedicated)
+        # - **polarx.mysql.x8.60xlarge.c25**: 240 vCPUs, 1920 GB (dedicated)
         self.dn_class = dn_class
-        # The MySQL DPI engine version. Valid values: 5.7 or 8.0
+        # The MySQL DPI engine version. Valid values: 5.7 and 8.0.
         # 
         # This parameter is required.
         self.engine_version = engine_version
-        # The network type. Only VPC is supported.
+        # The network type of the instance. Only virtual private cloud (VPC) is supported.
         self.network_type = network_type
         # The billing method of the instance. Valid values:
         # 
@@ -139,15 +138,15 @@ class CreateGdnStandbyMemberRequest(DaraModel):
         # 
         # This parameter is required.
         self.pay_type = pay_type
-        # The billing cycle. Valid values for the subscription billing method are Year and Month. The default value for the pay-as-you-go billing method is Hour.
+        # The billing cycle. If the billing method is subscription, valid values are Year and Month. If the billing method is pay-as-you-go, the default value is Hour.
         self.period = period
         # The primary zone.
         self.primary_zone = primary_zone
-        # The region where the instance resides.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID. This parameter can be left empty. Resource groups are not supported.
+        # The ID of the resource group. This parameter can be left empty. Resource groups are currently not supported.
         self.resource_group_id = resource_group_id
         # The secondary zone.
         self.secondary_zone = secondary_zone
@@ -156,22 +155,22 @@ class CreateGdnStandbyMemberRequest(DaraModel):
         # - **enterprise**: Enterprise Edition
         # - **standard**: Standard Edition
         self.series = series
-        # The region where the source instance resides.
+        # The region ID of the source instance.
         # 
         # This parameter is required.
         self.source_instance_region = source_instance_region
         # The storage type.
         self.storage_type = storage_type
-        # The third active zone in a Three-zone deployment.
+        # The third active zone.
         self.tertiary_zone = tertiary_zone
         # The topology type. Valid values:
         # 
-        # - **3azones**: three-zone deployment
-        # - **1azone**: single-zone deployment
+        # - **3azones**: Three active zones
+        # - **1azone**: Single active zone
         # 
         # This parameter is required.
         self.topology_type = topology_type
-        # The subscription duration. You can specify a duration in months or years.
+        # The subscription duration. You can specify the duration in months or years.
         # 
         # > If Period is set to Year, valid values are 1, 2, and 3.
         self.used_time = used_time

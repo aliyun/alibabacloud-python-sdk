@@ -12,7 +12,7 @@ class DeleteContextDBResponseBody(DaraModel):
         data: main_models.DeleteContextDBResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the access denial.
+        # The access denied details.
         self.access_denied_detail = access_denied_detail
         # The parameter details.
         self.data = data
@@ -69,9 +69,9 @@ class DeleteContextDBResponseBodyData(DaraModel):
         self.context_dbinstance_name = context_dbinstance_name
         # The instance name.
         self.dbinstance_name = dbinstance_name
-        # The context service dashboard instance name.
+        # The dashboard instance name of the context service.
         self.dashboard_replica_set_name = dashboard_replica_set_name
-        # The context service service instance name.
+        # The service instance name of the context service.
         self.service_replica_set_name = service_replica_set_name
         # The task ID.
         self.task_id = task_id
@@ -137,11 +137,11 @@ class DeleteContextDBResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_display_name = auth_principal_display_name
         # The owner ID of the authentication principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of the authentication principal.
+        # The authentication principal type.
         self.auth_principal_type = auth_principal_type
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the permission denial.
+        # The no permission type.
         self.no_permission_type = no_permission_type
         # The policy type.
         self.policy_type = policy_type

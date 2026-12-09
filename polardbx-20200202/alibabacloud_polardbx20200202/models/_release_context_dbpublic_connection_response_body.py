@@ -12,7 +12,7 @@ class ReleaseContextDBPublicConnectionResponseBody(DaraModel):
         data: main_models.ReleaseContextDBPublicConnectionResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the access denial.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
         # The operation result.
         self.data = data
@@ -72,17 +72,17 @@ class ReleaseContextDBPublicConnectionResponseBodyData(DaraModel):
         self.context_dbinstance_name = context_dbinstance_name
         # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The instance ID.
+        # The instance name.
         self.dbinstance_name = dbinstance_name
         # The network type.
         self.net_type = net_type
-        # The query node type. Valid values:
+        # The queried node type. Valid values:
         # - service
         # - dashboard
         self.node_type = node_type
-        # The database endpoint before the switchover.
+        # The database connection address before the switchover.
         self.old_connection_string = old_connection_string
-        # The previous port value.
+        # The previous port number.
         self.old_port = old_port
         # The task ID.
         self.task_id = task_id
@@ -170,7 +170,7 @@ class ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail(DaraModel):
         self.auth_principal_type = auth_principal_type
         # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The type of the permission denial.
+        # The type of missing permissions.
         self.no_permission_type = no_permission_type
         # PolicyType
         self.policy_type = policy_type

@@ -14,8 +14,9 @@ class DescribeMem0InfoResponseBody(DaraModel):
         data: main_models.DescribeMem0InfoResponseBodyData = None,
         request_id: str = None,
     ):
+        # The authentication failure details.
         self.access_denied_detail = access_denied_detail
-        # The returned data.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -233,7 +234,7 @@ class DescribeMem0InfoResponseBodyDataInstanceConnAddrs(DaraModel):
         self.vpcid = vpcid
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The VPC instance ID.
+        # The VPC-connected instance ID.
         self.vpc_instance_id = vpc_instance_id
 
     def validate(self):
@@ -297,12 +298,19 @@ class DescribeMem0InfoResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
+        # The authentication action.
         self.auth_action = auth_action
+        # The display name of the authentication principal.
         self.auth_principal_display_name = auth_principal_display_name
+        # The ID of the account to which the authentication principal belongs.
         self.auth_principal_owner_id = auth_principal_owner_id
+        # The authentication principal type.
         self.auth_principal_type = auth_principal_type
+        # The encoded diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
+        # The no-permission type: ImplicitDeny or ExplicitDeny.
         self.no_permission_type = no_permission_type
+        # The policy type.
         self.policy_type = policy_type
 
     def validate(self):

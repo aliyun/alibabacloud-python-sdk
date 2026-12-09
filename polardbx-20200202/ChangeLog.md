@@ -1,3 +1,7 @@
+2026-12-09 Version: 3.15.0
+- Support API QueryShow.
+
+
 2026-11-24 Version: 3.14.1
 - Generated python 2020-02-02 for polardbx.
 

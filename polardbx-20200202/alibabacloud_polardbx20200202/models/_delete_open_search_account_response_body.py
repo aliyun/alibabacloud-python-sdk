@@ -12,9 +12,9 @@ class DeleteOpenSearchAccountResponseBody(DaraModel):
         data: main_models.DeleteOpenSearchAccountResponseBodyData = None,
         request_id: str = None,
     ):
-        # The access denial details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The data structure.
+        # The data struct.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -106,11 +106,11 @@ class DeleteOpenSearchAccountResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The display name of the authentication principal.
+        # The display name of the security principal.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authentication principal.
+        # The owner ID of the security principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of the authentication principal.
+        # The type of the security principal.
         self.auth_principal_type = auth_principal_type
         # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message

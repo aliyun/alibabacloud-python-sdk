@@ -23,7 +23,7 @@ class AllocateContextDBPublicConnectionRequest(DaraModel):
         self.node_type = node_type
         # The port number.
         self.port = port
-        # The region ID.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id

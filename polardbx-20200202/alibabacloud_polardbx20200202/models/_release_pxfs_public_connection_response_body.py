@@ -12,7 +12,7 @@ class ReleasePxfsPublicConnectionResponseBody(DaraModel):
         data: main_models.ReleasePxfsPublicConnectionResponseBodyData = None,
         request_id: str = None,
     ):
-        # The detailed cause of the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The response data.
         self.data = data
@@ -65,7 +65,7 @@ class ReleasePxfsPublicConnectionResponseBodyData(DaraModel):
     ):
         # The PolarDB-X instance ID.
         self.dbinstance_name = dbinstance_name
-        # The Agent file service instance ID.
+        # The agent file service instance ID.
         self.pxfs_instance_id = pxfs_instance_id
         # The task ID.
         self.task_id = task_id
@@ -115,11 +115,11 @@ class ReleasePxfsPublicConnectionResponseBodyAccessDeniedDetail(DaraModel):
     ):
         # The authentication action.
         self.auth_action = auth_action
-        # The identity used for authentication in the request.
+        # The display name of the identity used for authentication in the request.
         self.auth_principal_display_name = auth_principal_display_name
-        # The owner ID of the authentication principal.
+        # The owner ID of the authenticated principal.
         self.auth_principal_owner_id = auth_principal_owner_id
-        # The type of the authentication principal.
+        # The type of the authenticated principal.
         self.auth_principal_type = auth_principal_type
         # The diagnostic message.
         self.encoded_diagnostic_message = encoded_diagnostic_message
