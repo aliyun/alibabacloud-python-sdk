@@ -1,3 +1,11 @@
+2026-12-09 Version: 2.5.2
+- Update API CreateWorkspaceQueue: add request parameters body.resourceSpec.exclusive.
+- Update API CreateWorkspaceQueue: add request parameters body.resourceSpec.minCu.
+- Update API EditWorkspaceQueue: add request parameters body.resourceSpec.exclusive.
+- Update API EditWorkspaceQueue: add request parameters body.resourceSpec.minCu.
+- Update API ListWorkspaceQueues: add response parameters Body.queues.$.exclusive.
+
+
 2026-12-07 Version: 2.5.1
 - Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.itemCode.
 - Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.meterKind.

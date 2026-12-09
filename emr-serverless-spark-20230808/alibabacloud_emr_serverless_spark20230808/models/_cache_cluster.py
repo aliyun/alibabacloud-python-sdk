@@ -34,16 +34,17 @@ class CacheCluster(DaraModel):
         used_resource_spec: main_models.CacheClusterUsedResourceSpec = None,
         version: str = None,
     ):
-        # The associated workspaces.
+        # The bound workspaces.
         self.binded_workspaces = binded_workspaces
         # The cache cluster ID.
         self.cache_cluster_id = cache_cluster_id
         # The cache cluster name.
         self.cache_cluster_name = cache_cluster_name
-        # The list of cache sets associated with the cache cluster.
+        # The list of cachesets associated with the cache cluster.
         self.cachesets = cachesets
         # The cache cluster ID.
         self.cluster_id = cluster_id
+        # The cacheset configuration, represented as a JSON string.
         self.configuration = configuration
         # The list of configuration files for the cache cluster.
         self.configurations = configurations
@@ -56,7 +57,7 @@ class CacheCluster(DaraModel):
         self.gmt_created = gmt_created
         # The modification time. The value is a UNIX timestamp in milliseconds.
         self.gmt_modified = gmt_modified
-        # The modifier UID.
+        # The updater UID.
         self.modifier = modifier
         # The cache cluster name.
         self.name = name
@@ -74,7 +75,7 @@ class CacheCluster(DaraModel):
         self.tables = tables
         # The list of tags for the cache cluster.
         self.tags = tags
-        # The resource specifications used by the cache cluster.
+        # The used resource specifications of the cache cluster.
         self.used_resource_spec = used_resource_spec
         # The cache cluster version.
         self.version = version
@@ -501,9 +502,9 @@ class CacheClusterCachesets(DaraModel):
         name: str = None,
         path: str = None,
     ):
-        # The name of the cache set.
+        # The cacheset name.
         self.name = name
-        # The path of the cache set.
+        # The cacheset path.
         self.path = path
 
     def validate(self):

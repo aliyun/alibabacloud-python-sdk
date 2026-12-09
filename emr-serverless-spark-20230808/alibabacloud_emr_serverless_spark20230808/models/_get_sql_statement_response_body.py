@@ -56,17 +56,17 @@ class GetSqlStatementResponseBodyData(DaraModel):
         state: str = None,
         statement_id: str = None,
     ):
-        # The list of SQL query execution durations.
+        # The list of execution durations for the SQL query.
         self.execution_time = execution_time
-        # The SQL query error code.
+        # The error code of the SQL query.
         self.sql_error_code = sql_error_code
-        # The SQL query error message.
+        # The error message of the SQL query.
         self.sql_error_message = sql_error_message
         # The list of SQL query results.
         self.sql_outputs = sql_outputs
-        # The query status.
+        # The query state.
         self.state = state
-        # The query ID.
+        # The interactive query ID.
         self.statement_id = statement_id
 
     def validate(self):
@@ -134,10 +134,11 @@ class GetSqlStatementResponseBodyDataSqlOutputs(DaraModel):
         rows_file_path: str = None,
         schema: str = None,
     ):
-        # The query data, formatted as a string serialized in JSON.
+        # The query data, formatted as a JSON-serialized string.
         self.rows = rows
+        # The full path of the file that contains the query result data. You can call the ListSqlStatementContents operation to read the query results from this file.
         self.rows_file_path = rows_file_path
-        # The detailed schema information, formatted as a string serialized in JSON.
+        # The detailed schema information, formatted as a JSON-serialized string.
         self.schema = schema
 
     def validate(self):

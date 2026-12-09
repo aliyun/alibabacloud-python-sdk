@@ -17,15 +17,15 @@ class StartProcessInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The backend return code for the API request.
+        # The backend return code of the API request.
         self.code = code
         # The returned data.
         self.data = data
-        # Specifies whether the manual workflow run failed.
+        # Indicates whether the workflow failed to run manually.
         self.failed = failed
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The detailed description corresponding to the return code.
+        # The detailed description corresponding to the request code.
         self.msg = msg
         # Id of the request
         self.request_id = request_id

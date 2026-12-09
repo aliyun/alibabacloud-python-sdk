@@ -21,11 +21,15 @@ class StartProcessInstanceRequest(DaraModel):
         version_hash_code: str = None,
         version_number: int = None,
     ):
+        # The trigger method of the workflow.
         self.action = action
+        # The remarks.
         self.comments = comments
+        # The email address for receiving alert notifications.
         self.email = email
         # The expected concurrency.
         self.expected_parallelism_number = expected_parallelism_number
+        # The business time range for data backfill.
         self.interval = interval
         # Specifies whether the workflow runs in the production environment.
         self.is_prod = is_prod
@@ -39,7 +43,7 @@ class StartProcessInstanceRequest(DaraModel):
         self.product_namespace = product_namespace
         # The region ID.
         self.region_id = region_id
-        # The execution policy.
+        # The execution strategy.
         self.run_mode = run_mode
         # The runtime queue.
         self.runtime_queue = runtime_queue

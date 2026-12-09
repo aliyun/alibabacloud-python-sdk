@@ -21,9 +21,9 @@ class EditWorkspaceQueueRequest(DaraModel):
     ):
         # The description.
         self.description = description
-        # The environment type of the queue.
+        # The queue environment types.
         self.environments = environments
-        # The list of GPU instance types.
+        # The list of GPU models.
         self.gpu_spec = gpu_spec
         # The ID of the subscription GPU quota instance.
         self.instance_id = instance_id
@@ -104,18 +104,24 @@ class EditWorkspaceQueueRequestResourceSpec(DaraModel):
     def __init__(
         self,
         cu: int = None,
+        exclusive: bool = None,
         gpu: int = None,
         gpu_machine_num: int = None,
         max_cu: int = None,
+        min_cu: int = None,
     ):
-        # The maximum resource limit for the workspace queue.
+        # The upper limit of resources for the workspace queue.
         self.cu = cu
+        # Specifies whether the CPU subqueue is declared as exclusive. If set to true, the queue reserves minCu CUs (requires 1 ≤ minCu ≤ cu or maxCu; missing or out-of-bounds values are rejected by the backend with a 400 error), and the corresponding quota is deducted from the minimum quota of the workspace root. If set to false or not provided, the minimum quota of the queue is always 0, which is consistent with the historical semantics since version 1.23.0. Only CPU subqueues participate in this semantics: parent_queue and GPU queues ignore this field, and the minCu value passed for non-exclusive queues is treated as 0. This value is stored in the database as user intent (workspace_queue.exclusive), and the actual reserved amount is carried by minResource.cpu. The exclusive flag delivered to the scheduling side is only allowed to appear on the workspace root quota. It is derived by the backend based on whether there are direct CPU subqueues declared as exclusive, and is not delivered along with the subqueues.
+        self.exclusive = exclusive
         # The number of GPUs.
         self.gpu = gpu
         # The number of GPU machines.
         self.gpu_machine_num = gpu_machine_num
         # The maximum number of CUs.
         self.max_cu = max_cu
+        # The reserved amount (minimum CUs) for an exclusive queue. The cu and maxCu parameters still represent the upper limit. This parameter is valid only when exclusive is set to true, and must meet the condition 1 ≤ minCu ≤ cu or maxCu. If exclusive is not set to true, this value is ignored and treated as 0. The minimum quota for non-exclusive queues is always 0.
+        self.min_cu = min_cu
 
     def validate(self):
         pass
@@ -128,6 +134,9 @@ class EditWorkspaceQueueRequestResourceSpec(DaraModel):
         if self.cu is not None:
             result['cu'] = self.cu
 
+        if self.exclusive is not None:
+            result['exclusive'] = self.exclusive
+
         if self.gpu is not None:
             result['gpu'] = self.gpu
 
@@ -137,12 +146,18 @@ class EditWorkspaceQueueRequestResourceSpec(DaraModel):
         if self.max_cu is not None:
             result['maxCu'] = self.max_cu
 
+        if self.min_cu is not None:
+            result['minCu'] = self.min_cu
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('cu') is not None:
             self.cu = m.get('cu')
+
+        if m.get('exclusive') is not None:
+            self.exclusive = m.get('exclusive')
 
         if m.get('gpu') is not None:
             self.gpu = m.get('gpu')
@@ -152,6 +167,9 @@ class EditWorkspaceQueueRequestResourceSpec(DaraModel):
 
         if m.get('maxCu') is not None:
             self.max_cu = m.get('maxCu')
+
+        if m.get('minCu') is not None:
+            self.min_cu = m.get('minCu')
 
         return self
 

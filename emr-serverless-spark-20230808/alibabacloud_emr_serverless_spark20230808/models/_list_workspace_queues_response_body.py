@@ -16,13 +16,13 @@ class ListWorkspaceQueuesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of records to return per request.
+        # The maximum number of records returned per request.
         self.max_results = max_results
         # The token for the next page.
         self.next_token = next_token
         # The list of queues.
         self.queues = queues
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of records.
         self.total_count = total_count
@@ -87,6 +87,7 @@ class ListWorkspaceQueuesResponseBodyQueues(DaraModel):
         creator: str = None,
         description: str = None,
         environments: List[str] = None,
+        exclusive: bool = None,
         gpu_machine_num: int = None,
         gpu_spec: List[str] = None,
         instance_id: str = None,
@@ -108,12 +109,14 @@ class ListWorkspaceQueuesResponseBodyQueues(DaraModel):
         self.allow_actions = allow_actions
         # The time when the workspace was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The UID of the creator.
+        # The UID of the user who created the queue.
         self.creator = creator
         # The description.
         self.description = description
         # The list of environment types for the queue.
         self.environments = environments
+        # Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.
+        self.exclusive = exclusive
         # The number of GPU machines.
         self.gpu_machine_num = gpu_machine_num
         # The list of GPU instance types.
@@ -131,17 +134,17 @@ class ListWorkspaceQueuesResponseBodyQueues(DaraModel):
         self.payment_type = payment_type
         # Specifies whether resource prefetching is performed.
         self.preheat = preheat
-        # The queue label.
+        # The labels of the queue.
         self.properties = properties
-        # The queue category, such as CPU or GPU.
+        # The category of the queue, such as CPU or GPU.
         self.queue_category = queue_category
-        # The queue name.
+        # The name of the queue.
         self.queue_name = queue_name
-        # The queue architecture.
+        # The architecture of the queue.
         self.queue_scope = queue_scope
-        # The queue status.
+        # The status of the queue.
         self.queue_status = queue_status
-        # The queue type. Valid values:
+        # The type of the queue. Valid values:
         # 
         # - instance: single task type
         # - instanceChildren: parent task type
@@ -180,6 +183,9 @@ class ListWorkspaceQueuesResponseBodyQueues(DaraModel):
 
         if self.environments is not None:
             result['environments'] = self.environments
+
+        if self.exclusive is not None:
+            result['exclusive'] = self.exclusive
 
         if self.gpu_machine_num is not None:
             result['gpuMachineNum'] = self.gpu_machine_num
@@ -251,6 +257,9 @@ class ListWorkspaceQueuesResponseBodyQueues(DaraModel):
         if m.get('environments') is not None:
             self.environments = m.get('environments')
 
+        if m.get('exclusive') is not None:
+            self.exclusive = m.get('exclusive')
+
         if m.get('gpuMachineNum') is not None:
             self.gpu_machine_num = m.get('gpuMachineNum')
 
@@ -312,7 +321,7 @@ class ListWorkspaceQueuesResponseBodyQueuesAllowActions(DaraModel):
     ):
         # The ARN of the action.
         self.action_arn = action_arn
-        # The permission name.
+        # The name of the permission.
         self.action_name = action_name
         # The list of dependencies for the action.
         self.dependencies = dependencies

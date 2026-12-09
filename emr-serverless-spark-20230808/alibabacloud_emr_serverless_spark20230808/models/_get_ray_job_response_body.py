@@ -61,7 +61,7 @@ class GetRayJobResponseBody(DaraModel):
         self.cluster_state = cluster_state
         # The nickname of the creator.
         self.creator_name = creator_name
-        # The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.
+        # The consumed CU resources. This value is returned 10 minutes after the cluster is released.
         self.cu_hours = cu_hours
         # The URL of the Ray cluster dashboard. When the Ray cluster is in the Running state, this is the Runtime UI. When the cluster is in the Deleted state, this is the History UI. The History UI is supported only in err-1.2.0 and later.
         self.dashboard_url = dashboard_url
@@ -69,19 +69,19 @@ class GetRayJobResponseBody(DaraModel):
         self.dashboard_url_extra = dashboard_url_extra
         # The Ray DPI engine version.
         self.display_release_version = display_release_version
-        # The task duration in seconds.
+        # The duration of the job, in seconds.
         self.duration = duration
-        # The task end time. It is a UNIX timestamp in milliseconds.
+        # The end time of the job. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # The startup command.
+        # The entrypoint command.
         self.entrypoint = entrypoint
-        # The memory size requested by the entrypoint task.
+        # The memory size requested by the entrypoint job.
         self.entrypoint_memory = entrypoint_memory
-        # The number of CPUs requested by the entrypoint task.
+        # The number of CPUs requested by the entrypoint job.
         self.entrypoint_num_cpus = entrypoint_num_cpus
-        # The number of GPUs requested by the entrypoint task.
+        # The number of GPUs requested by the entrypoint job.
         self.entrypoint_num_gpus = entrypoint_num_gpus
-        # The JSON string of custom resource requests for the entrypoint task.
+        # The JSON string of custom resource requests for the entrypoint job.
         self.entrypoint_resources = entrypoint_resources
         # The additional parameters in JSON format.
         self.extra_param = extra_param
@@ -95,47 +95,47 @@ class GetRayJobResponseBody(DaraModel):
         self.log_path = log_path
         # The execution message.
         self.message = message
-        # The JSON string of the task metadata.
+        # The JSON string of the job metadata.
         self.metadata_json = metadata_json
         # The name of the Ray cluster.
         self.name = name
-        # The name of the network connectivity.
+        # The network connectivity name.
         self.network_service_name = network_service_name
         # The request ID.
         self.request_id = request_id
         # The JSON string of the Ray runtime environment.
         self.runtime_env_json = runtime_env_json
-        # Specifies whether to automatically destroy the temporary cluster after the task is completed. Default value: true.
+        # Specifies whether to automatically destroy the temporary cluster after the job is completed. Default value: true.
         self.shutdown_after_job_finishes = shutdown_after_job_finishes
-        # The start time. It is a UNIX timestamp in milliseconds.
+        # The start time. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
-        # The task status. Valid values:
-        # - Submitted: The task is submitted.
+        # The job status. Valid values:
+        # - Submitted: The job is submitted.
         # - Pending: The cluster is being created.
-        # - Running: The task is running.
-        # - Succeeded: The task succeeded.
-        # - Failed: The task failed.
-        # - Cancelling: The task is being cancelled.
-        # - Cancelled: The task is cancelled.
-        # - Timeout: The task is cancelled due to a timeout.
+        # - Running: The job is running.
+        # - Succeeded: The job succeeded.
+        # - Failed: The job failed.
+        # - Cancelling: The job is being cancelled.
+        # - Cancelled: The job is cancelled.
+        # - Timeout: The job is cancelled due to a timeout.
         self.status = status
         # The ID of the Ray job.
         self.submission_id = submission_id
-        # The job submission method.
+        # The method used to submit the job.
         self.submission_mode = submission_mode
-        # The task submission time. It is a UNIX timestamp in milliseconds.
+        # The time when the job was submitted. The value is a UNIX timestamp in milliseconds.
         self.submit_time = submit_time
         # The tags.
         self.tags = tags
         # The ID of the data development task.
         self.task_biz_id = task_biz_id
-        # The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
+        # The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
         self.ttl_seconds_after_finished = ttl_seconds_after_finished
         # The list of managed file IDs.
         self.volume_ids = volume_ids
         # The information about worker nodes in the Ray cluster.
         self.worker_specs = worker_specs
-        # The URL of the working directory for the task code.
+        # The URL of the working directory for the job code.
         self.working_dir = working_dir
 
     def validate(self):
@@ -426,7 +426,7 @@ class GetRayJobResponseBodyWorkerSpecs(DaraModel):
         self.group_name = group_name
         # The maximum number of worker nodes.
         self.max_replica = max_replica
-        # The memory size in GiB.
+        # The memory size, in GiB.
         self.memory = memory
         # The minimum number of worker nodes.
         self.min_replica = min_replica
@@ -525,7 +525,7 @@ class GetRayJobResponseBodyHeadSpec(DaraModel):
         self.gpu_spec = gpu_spec
         # The idle time of worker nodes after auto-scaling is enabled.
         self.idle_timeout_seconds = idle_timeout_seconds
-        # The memory size in GiB.
+        # The memory size, in GiB.
         self.memory = memory
         # The name of the queue.
         self.queue_name = queue_name
