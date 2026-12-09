@@ -21,7 +21,7 @@ class ListConnector2InstanceResponseBody(DaraModel):
         self.code = code
         # The returned data.
         self.data = data
-        # The message about the request processing result.
+        # The message about the request result.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -90,13 +90,13 @@ class ListConnector2InstanceResponseBodyData(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # Indicates whether there is a next page.
+        # Indicates whether a next page is available.
         self.has_next = has_next
         # The list of instances.
         self.instance_list = instance_list
-        # The maximum number of returned entries.
+        # The maximum number of entries to return.
         self.max_results = max_results
-        # The pagination token. To retrieve the next page, pass this token in the subsequent request.
+        # The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.
         self.next_token = next_token
 
     def validate(self):
@@ -155,11 +155,11 @@ class ListConnector2InstanceResponseBodyDataInstanceList(DaraModel):
         toolkit_description: str = None,
         toolkit_name: str = None,
     ):
-        # The description of the connector instance.
+        # The description of the connector connection instance.
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
-        # The name of the connector instance.
+        # The name of the connection instance.
         self.instance_name = instance_name
         # app code
         self.toolkit_code = toolkit_code

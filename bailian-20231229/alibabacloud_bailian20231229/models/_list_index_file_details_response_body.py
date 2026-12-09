@@ -17,20 +17,20 @@ class ListIndexFileDetailsResponseBody(DaraModel):
         status: str = None,
         success: bool = None,
     ):
-        # The error status code.
+        # The error code.
         self.code = code
-        # The business data field of the operation.
+        # The business data field.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The status code returned by the operation.
+        # The status code returned.
         self.status = status
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -94,15 +94,15 @@ class ListIndexFileDetailsResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).
+        # The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.
         self.documents = documents
         # The knowledge base ID.
         self.index_id = index_id
-        # The returned page number.
+        # The page number returned.
         self.page_number = page_number
-        # The returned number of items per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of returned results.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -178,15 +178,15 @@ class ListIndexFileDetailsResponseBodyDataDocuments(DaraModel):
     ):
         # The custom chunking mode.
         self.chunk_mode = chunk_mode
-        # The chunk length, which is the number of characters in a text chunk.
+        # The chunk size, which is the number of characters in a text chunk.
         self.chunk_size = chunk_size
-        # The file import error status code.
+        # The error code for the file import.
         self.code = code
-        # The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.
+        # The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.
         self.document_type = document_type
-        # Indicates whether Excel file headers support concatenation.
+        # Specifies whether header assembly is supported for Excel files.
         self.enable_headers = enable_headers
-        # The time when the file was imported to the knowledge base, in UNIX timestamp format.
+        # The time when the file was imported to the knowledge base. The value is a UNIX timestamp.
         self.gmt_modified = gmt_modified
         # The file ID.
         self.id = id
@@ -196,7 +196,7 @@ class ListIndexFileDetailsResponseBodyDataDocuments(DaraModel):
         self.meta_extract_info = meta_extract_info
         # The file name.
         self.name = name
-        # The chunk overlap length.
+        # The chunk overlap size.
         self.overlap_size = overlap_size
         # The file size, in bytes.
         self.size = size
@@ -204,10 +204,10 @@ class ListIndexFileDetailsResponseBodyDataDocuments(DaraModel):
         self.source_id = source_id
         # The file import status. Valid values:
         # 
-        # - INSERT_ERROR: File import failed.
-        # - RUNNING: File import in progress.
-        # - DELETED: File deleted.
-        # - FINISH: File import succeeded.
+        # - INSERT_ERROR: The file import failed.
+        # - RUNNING: The file is being imported.
+        # - DELETED: The file is deleted.
+        # - FINISH: The file is imported.
         self.status = status
         # The sentence separator.
         self.separator = separator

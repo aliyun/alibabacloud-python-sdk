@@ -148,6 +148,7 @@ from ._list_index_documents_request import ListIndexDocumentsRequest
 from ._list_index_documents_response_body import ListIndexDocumentsResponseBody
 from ._list_index_documents_response import ListIndexDocumentsResponse
 from ._list_index_file_details_request import ListIndexFileDetailsRequest
+from ._list_index_file_details_shrink_request import ListIndexFileDetailsShrinkRequest
 from ._list_index_file_details_response_body import ListIndexFileDetailsResponseBody
 from ._list_index_file_details_response import ListIndexFileDetailsResponse
 from ._list_indices_request import ListIndicesRequest
@@ -474,6 +475,7 @@ __all__ = [
     ListIndexDocumentsResponseBody,
     ListIndexDocumentsResponse,
     ListIndexFileDetailsRequest,
+    ListIndexFileDetailsShrinkRequest,
     ListIndexFileDetailsResponseBody,
     ListIndexFileDetailsResponse,
     ListIndicesRequest,

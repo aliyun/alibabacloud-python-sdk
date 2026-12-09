@@ -1,3 +1,8 @@
+2026-12-09 Version: 2.15.1
+- Update API ListIndexFileDetails: add request parameters FileIds.
+- Update API ListIndices: add request parameters IndexId.
+
+
 2026-12-03 Version: 2.15.0
 - Support API ListConnector2Instance.
 

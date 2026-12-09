@@ -4080,11 +4080,15 @@ class Client(OpenApiClient):
     def list_index_file_details_with_options(
         self,
         workspace_id: str,
-        request: main_models.ListIndexFileDetailsRequest,
+        tmp_req: main_models.ListIndexFileDetailsRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.ListIndexFileDetailsResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListIndexFileDetailsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.file_ids):
+            request.file_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.file_ids, 'FileIds', 'json')
         query = {}
         if not DaraCore.is_null(request.document_name):
             query['DocumentName'] = request.document_name
@@ -4092,6 +4096,8 @@ class Client(OpenApiClient):
             query['DocumentStatus'] = request.document_status
         if not DaraCore.is_null(request.enable_name_like):
             query['EnableNameLike'] = request.enable_name_like
+        if not DaraCore.is_null(request.file_ids_shrink):
+            query['FileIds'] = request.file_ids_shrink
         if not DaraCore.is_null(request.index_id):
             query['IndexId'] = request.index_id
         if not DaraCore.is_null(request.page_number):
@@ -4121,11 +4127,15 @@ class Client(OpenApiClient):
     async def list_index_file_details_with_options_async(
         self,
         workspace_id: str,
-        request: main_models.ListIndexFileDetailsRequest,
+        tmp_req: main_models.ListIndexFileDetailsRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.ListIndexFileDetailsResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListIndexFileDetailsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.file_ids):
+            request.file_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.file_ids, 'FileIds', 'json')
         query = {}
         if not DaraCore.is_null(request.document_name):
             query['DocumentName'] = request.document_name
@@ -4133,6 +4143,8 @@ class Client(OpenApiClient):
             query['DocumentStatus'] = request.document_status
         if not DaraCore.is_null(request.enable_name_like):
             query['EnableNameLike'] = request.enable_name_like
+        if not DaraCore.is_null(request.file_ids_shrink):
+            query['FileIds'] = request.file_ids_shrink
         if not DaraCore.is_null(request.index_id):
             query['IndexId'] = request.index_id
         if not DaraCore.is_null(request.page_number):
@@ -4186,6 +4198,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListIndicesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.index_id):
+            query['IndexId'] = request.index_id
         if not DaraCore.is_null(request.index_name):
             query['IndexName'] = request.index_name
         if not DaraCore.is_null(request.page_number):
@@ -4221,6 +4235,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListIndicesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.index_id):
+            query['IndexId'] = request.index_id
         if not DaraCore.is_null(request.index_name):
             query['IndexName'] = request.index_name
         if not DaraCore.is_null(request.page_number):

@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class ListIndexFileDetailsRequest(DaraModel):
@@ -10,35 +12,38 @@ class ListIndexFileDetailsRequest(DaraModel):
         document_name: str = None,
         document_status: str = None,
         enable_name_like: str = None,
+        file_ids: List[str] = None,
         index_id: str = None,
         page_number: int = None,
         page_size: int = None,
     ):
-        # Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.
+        # Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.
         self.document_name = document_name
         # Filters the returned file list by file import status. Valid values:
         # 
-        # - INSERT_ERROR: Import to index failed.
+        # - INSERT_ERROR: Index import failed.
         # - RUNNING: Index building in progress.
         # - DELETED: Deleted.
-        # - FINISH: Index building succeeded.
+        # - FINISH: Index built successfully.
         # - PARSE_FAILED: Parsing failed.
         # - DOC_PARSING: Parsing in progress.
         # 
-        # Default value: empty, which means no filtering by file import status.
+        # Default value: empty. This indicates that the results are not filtered by file import status.
         self.document_status = document_status
-        # Specifies whether to enable fuzzy matching for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
+        # Specifies whether to enable fuzzy match for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
         # 
-        # - true: Performs fuzzy matching on the returned file list based on the file name.
-        # - false: Performs exact matching on the returned file list based on the file name.
+        # - true: Enables fuzzy match for the returned file list based on file names.
+        # - false: Disables fuzzy match and uses exact match based on file names.
         # 
         # Default value: false.
         self.enable_name_like = enable_name_like
-        # The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+        # The list of file IDs to query. You can specify up to 100 file IDs in a single query.
+        self.file_ids = file_ids
+        # The knowledge base ID, which is the `Data.Id` value returned by the **CreateIndex** operation.
         self.index_id = index_id
-        # The page number to query. Minimum value: 1. Default value: 1.
+        # The page number to query. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of files to display per page in a paging query. Maximum value: 10.
+        # Specifies the number of files to return per page for a paged query. Maximum value: 10.
         self.page_size = page_size
 
     def validate(self):
@@ -57,6 +62,9 @@ class ListIndexFileDetailsRequest(DaraModel):
 
         if self.enable_name_like is not None:
             result['EnableNameLike'] = self.enable_name_like
+
+        if self.file_ids is not None:
+            result['FileIds'] = self.file_ids
 
         if self.index_id is not None:
             result['IndexId'] = self.index_id
@@ -79,6 +87,9 @@ class ListIndexFileDetailsRequest(DaraModel):
 
         if m.get('EnableNameLike') is not None:
             self.enable_name_like = m.get('EnableNameLike')
+
+        if m.get('FileIds') is not None:
+            self.file_ids = m.get('FileIds')
 
         if m.get('IndexId') is not None:
             self.index_id = m.get('IndexId')
