@@ -1,3 +1,38 @@
+2026-12-09 Version: 16.2.2
+- Update API DescribeBackupPolicy: add response parameters Body.DisablePublicAccess.
+- Update API DescribeBackupPolicy: add response parameters Body.HighFrequencyBackupRetentionPeriod.
+- Update API DescribeBackupPolicy: add response parameters Body.IncrementBackupRetentionPeriod.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.BaselineCredit.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EniIpv6AddressQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EniPrivateIpAddressQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EniQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EniTotalQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EniTrunkSupported.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.EriQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InitialCredit.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstanceBandwidthRx.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstanceBandwidthTx.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstanceCategory.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstanceFamilyLevel.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstancePpsRx.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.InstancePpsTx.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.LocalStorageAmount.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.LocalStorageCapacity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.LocalStorageCategory.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.MaximumQueueNumberPerEni.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.NetworkCardQuantity.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.NetworkEncryptionSupport.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.NvmeSupport.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.PrimaryEniQueueNumber.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.QueuePairNumber.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.SecondaryEniQueueNumber.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.SupportedBootModes.
+- Update API DescribeRCInstanceTypes: add response parameters Body.InstanceTypes.InstanceType.$.TotalEniQueueQuantity.
+- Update API ModifyBackupPolicy: add request parameters DisablePublicAccess.
+- Update API ModifyBackupPolicy: add request parameters HighFrequencyBackupRetentionPeriod.
+- Update API ModifyBackupPolicy: add request parameters IncrementBackupRetentionPeriod.
+
+
 2026-12-04 Version: 16.2.1
 - Generated python 2014-08-15 for Rds.
 

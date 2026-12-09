@@ -23,12 +23,15 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         backup_retention_period: int = None,
         category: str = None,
         compress_type: str = None,
+        disable_public_access: bool = None,
         enable_backup_log: str = None,
         enable_immutable_backup: bool = None,
         enable_increment_data_backup: bool = None,
         enable_pitr_protection: bool = None,
+        high_frequency_backup_retention_period: int = None,
         high_space_usage_protection: str = None,
         inc_backup_interval: int = None,
+        increment_backup_retention_period: int = None,
         local_log_retention_hours: int = None,
         local_log_retention_space: str = None,
         log_backup_frequency: str = None,
@@ -49,128 +52,138 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         self.advanced_backup_policy_enabled = advanced_backup_policy_enabled
         self.advanced_data_policies = advanced_data_policies
         self.advanced_log_policies = advanced_log_policies
-        # The number of archive backups retained for the **ApsaraDB RDS for MySQL** instance.
+        # The number of archived backups retained for a **MySQL** instance.
         self.archive_backup_keep_count = archive_backup_keep_count
-        # The retention period of archive backups for the **ApsaraDB RDS for MySQL** instance.
+        # The retention period of archived backups for a **MySQL** instance.
         self.archive_backup_keep_policy = archive_backup_keep_policy
-        # The number of days for which archive backups are retained for the **ApsaraDB RDS for MySQL** instance.
+        # The number of days for which archived backups are retained for a **MySQL** instance.
         self.archive_backup_retention_period = archive_backup_retention_period
         # The backup interval. Unit: minutes.
-        # * For ApsaraDB RDS for MySQL instances: the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html), not the snapshot backup cycle.
-        # * For ApsaraDB RDS for SQL Server instances: the log backup frequency.
+        # * For a MySQL instance: the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html), not the snapshot backup cycle.
+        # * For an SQL Server instance: the log backup frequency.
         self.backup_interval = backup_interval
         # Indicates whether log backup is enabled. Valid values:
-        # * **Enable**: yes.
-        # * **Disabled**: no.
+        # * **Enable**: yes
+        # * **Disabled**: no
         # 
-        # **For ApsaraDB RDS for SQL Server instances:**
+        # **For an SQL Server instance:**
         # 
         # - **Enable** is returned only when instance log backup frequency is **every 5 minutes**.
-        # - **Disabled** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
+        # - **Disabled** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the BackupInterval value for accurate information**.
         self.backup_log = backup_log
-        # The backup method for **ApsaraDB RDS for SQL Server instances with cloud disks**. Valid values:
-        # * **Physical**: physical backup.
-        # * **Snapshot**: snapshot backup.
+        # The backup method for an **SQL Server instance with cloud disks**. Valid values:
+        # * **Physical**: physical backup
+        # * **Snapshot**: snapshot backup
         self.backup_method = backup_method
-        # The secondary node backup setting for **ApsaraDB RDS for SQL Server Cluster Edition** instances. Valid values:
-        # - **1**: prefer secondary node.
-        # - **2**: force primary node.
+        # The secondary instance backup setting for an **SQL Server Enterprise Edition** instance. Valid values:
+        # - **1**: prefer secondary instance
+        # - **2**: force primary instance
         # 
-        # > This parameter is returned only when SupportModifyBackupPriority is set to True.
+        # > This parameter is returned only when SupportModifyBackupPriority is True.
         self.backup_priority = backup_priority
         # The number of days for which data backups are retained.
         self.backup_retention_period = backup_retention_period
-        # Indicates whether backup within seconds is enabled for **ApsaraDB RDS for MySQL** and **ApsaraDB RDS for PostgreSQL** instances. Valid values:
+        # Indicates whether backup within seconds is enabled for **MySQL** and **PostgreSQL** instances. Valid values:
         # 
-        # - **Flash**: enabled.
-        # - **Standard**: disabled.
+        # - **Flash**: enabled
+        # - **Standard**: disabled
         # 
-        # > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
+        # > This parameter takes effect only when the **BackupPolicyMode** parameter is set to **DataBackupPolicy**.
         self.category = category
         # The backup compression method. Valid values:
-        # * **0**: no compression.
-        # * **1**: zlib compression.
-        # * **2**: parallel zlib compression.
-        # * **4**: quicklz compression with database and table restoration enabled.
-        # * **8**: quicklz compression without database and table restoration supported.
+        # * **0**: no compression
+        # * **1**: zlib compression
+        # * **2**: parallel zlib compression
+        # * **4**: quicklz compression with database and table restoration enabled
+        # * **8**: quicklz compression without database and table restoration supported
         self.compress_type = compress_type
-        # Indicates whether log backup is enabled. Valid values:
-        # * **1**: enabled.
-        # * **0**: disabled.
+        # Indicates whether the public download URL for backups is disabled. Valid values:
         # 
-        # **For ApsaraDB RDS for SQL Server instances:**
+        # - True: yes
+        # 
+        # - False: no
+        self.disable_public_access = disable_public_access
+        # Indicates whether log backup is enabled. Valid values:
+        # * **1**: enabled
+        # * **0**: disabled
+        # 
+        # **For an SQL Server instance:**
         # - **1** is returned only when instance log backup frequency is **every 5 minutes**.
-        # - **0** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
+        # - **0** is returned when instance log backup frequency is **every 30 minutes** or **the same as the data backup frequency**. **Refer to the BackupInterval value for accurate information**.
         self.enable_backup_log = enable_backup_log
         # Indicates whether immutable backup is enabled. This parameter takes effect only when Engine is set to PostgreSQL.
         self.enable_immutable_backup = enable_immutable_backup
-        # Indicates whether incremental backup is enabled for the **ApsaraDB RDS for SQL Server** instance. Valid values:
-        # * **True**: yes.
-        # * **False**: no.
+        # Indicates whether incremental backup is enabled for an **SQL Server** instance. Valid values:
+        # * **True**: yes
+        # * **False**: no
         self.enable_increment_data_backup = enable_increment_data_backup
-        # Indicates whether point-in-time recovery (PITR) is enabled for the **ApsaraDB RDS for MySQL** instance. PITR is an upgraded version of log backup. Valid values:
-        # - **True**: yes.
-        # - **False**: no.
+        # Indicates whether point-in-time recovery (PITR) is enabled for a **MySQL** instance. PITR is an upgraded version of log backup. Valid values:
+        # - **True**: yes
+        # - **False**: no
         # 
         # > For more information, see [Configure a point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
         self.enable_pitr_protection = enable_pitr_protection
-        # Indicates whether binary logs are forcibly deleted when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
+        # The retention period for high-frequency backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with cloud disks.
+        self.high_frequency_backup_retention_period = high_frequency_backup_retention_period
+        # Indicates whether binary logs are forcibly deleted when the storage usage of a **MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
         # 
-        # * **Disable**: no.
-        # * **Enable**: yes.
+        # * **Disable**: do not delete
+        # * **Enable**: delete
         self.high_space_usage_protection = high_space_usage_protection
-        # The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
+        # The interval for high-frequency incremental backups. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
         self.inc_backup_interval = inc_backup_interval
-        # The number of hours for which binary log backups are retained for the **ApsaraDB RDS for MySQL** instance.
+        # The retention period for incremental backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with local disks.
+        self.increment_backup_retention_period = increment_backup_retention_period
+        # The number of hours for which local log backups are retained for a **MySQL** instance.
         self.local_log_retention_hours = local_log_retention_hours
-        # The maximum storage usage of binary logs for the **ApsaraDB RDS for MySQL** instance.
+        # The maximum storage usage of local binary logs for a **MySQL** instance.
         self.local_log_retention_space = local_log_retention_space
-        # The log backup frequency for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+        # The log backup frequency for an **SQL Server** instance. Valid values:
         # 
-        # * **LogInterval**: every 30 minutes.
-        # * Default value: the same as the data backup cycle specified by **PreferredBackupPeriod**.
+        # * **LogInterval**: every 30 minutes
+        # * Default: the same as the data backup cycle specified by **PreferredBackupPeriod**
         self.log_backup_frequency = log_backup_frequency
-        # The number of local binary logs retained for the **ApsaraDB RDS for MySQL** instance.
+        # The number of local binary logs retained for a **MySQL** instance.
         self.log_backup_local_retention_number = log_backup_local_retention_number
         # The number of days for which log backups are retained.
         self.log_backup_retention_period = log_backup_retention_period
-        # The number of days for which point-in-time recovery is supported for the **ApsaraDB RDS for MySQL** instance.
+        # The number of days for which point-in-time recovery is available for a **MySQL** instance.
         self.pitr_retention_period = pitr_retention_period
         # The data backup cycle. Separate multiple values with commas (,). Valid values:
-        # * **Monday**: Monday.
-        # * **Tuesday**: Tuesday.
-        # * **Wednesday**: Wednesday.
-        # * **Thursday**: Thursday.
-        # * **Friday**: Friday.
-        # * **Saturday**: Saturday.
-        # * **Sunday**: Sunday.
+        # * **Monday**: Monday
+        # * **Tuesday**: Tuesday
+        # * **Wednesday**: Wednesday
+        # * **Thursday**: Thursday
+        # * **Friday**: Friday
+        # * **Saturday**: Saturday
+        # * **Sunday**: Sunday
         self.preferred_backup_period = preferred_backup_period
         # The data backup time. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC).
         self.preferred_backup_time = preferred_backup_time
         # The next backup time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
         self.preferred_next_backup_time = preferred_next_backup_time
-        # The data retention policy for archive backups of deleted **ApsaraDB RDS for MySQL** instances. Valid values:
-        # * **None**: do not retain.
-        # * **Lastest**: retain the last one.
-        # * **All**: retain all.
+        # The data retention policy for archived backups of a deleted **MySQL** instance. Valid values:
+        # * **None**: do not retain
+        # * **Lastest**: retain the last one
+        # * **All**: retain all
         self.released_keep_policy = released_keep_policy
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the secondary node backup option can be modified for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+        # Indicates whether the secondary instance backup option can be modified for an **SQL Server** instance. Valid values:
         # 
-        # - **True**: yes.
-        # - **False**: no.
+        # - **True**: yes
+        # - **False**: no
         self.support_modify_backup_priority = support_modify_backup_priority
         # The reserved parameter.
         self.support_released_keep = support_released_keep
-        # Indicates whether snapshot backup is supported for the **ApsaraDB RDS for SQL Server** instance. Valid values:
+        # Indicates whether snapshot backup is supported for an **SQL Server** instance. Valid values:
         # 
-        # - **1**: yes.
-        # - **0**: no.
+        # - **1**: yes
+        # - **0**: no
         self.support_volume_shadow_copy = support_volume_shadow_copy
-        # Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for the **ApsaraDB RDS for SQL Server** instance. Valid values:
-        # - **0**: not supported.
-        # - **1**: supported.
+        # Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for an **SQL Server** instance. Valid values:
+        # - **0**: not supported
+        # - **1**: supported
         self.supports_high_frequency_backup = supports_high_frequency_backup
 
     def validate(self):
@@ -223,6 +236,9 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         if self.compress_type is not None:
             result['CompressType'] = self.compress_type
 
+        if self.disable_public_access is not None:
+            result['DisablePublicAccess'] = self.disable_public_access
+
         if self.enable_backup_log is not None:
             result['EnableBackupLog'] = self.enable_backup_log
 
@@ -235,11 +251,17 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         if self.enable_pitr_protection is not None:
             result['EnablePitrProtection'] = self.enable_pitr_protection
 
+        if self.high_frequency_backup_retention_period is not None:
+            result['HighFrequencyBackupRetentionPeriod'] = self.high_frequency_backup_retention_period
+
         if self.high_space_usage_protection is not None:
             result['HighSpaceUsageProtection'] = self.high_space_usage_protection
 
         if self.inc_backup_interval is not None:
             result['IncBackupInterval'] = self.inc_backup_interval
+
+        if self.increment_backup_retention_period is not None:
+            result['IncrementBackupRetentionPeriod'] = self.increment_backup_retention_period
 
         if self.local_log_retention_hours is not None:
             result['LocalLogRetentionHours'] = self.local_log_retention_hours
@@ -331,6 +353,9 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         if m.get('CompressType') is not None:
             self.compress_type = m.get('CompressType')
 
+        if m.get('DisablePublicAccess') is not None:
+            self.disable_public_access = m.get('DisablePublicAccess')
+
         if m.get('EnableBackupLog') is not None:
             self.enable_backup_log = m.get('EnableBackupLog')
 
@@ -343,11 +368,17 @@ class DescribeBackupPolicyResponseBody(DaraModel):
         if m.get('EnablePitrProtection') is not None:
             self.enable_pitr_protection = m.get('EnablePitrProtection')
 
+        if m.get('HighFrequencyBackupRetentionPeriod') is not None:
+            self.high_frequency_backup_retention_period = m.get('HighFrequencyBackupRetentionPeriod')
+
         if m.get('HighSpaceUsageProtection') is not None:
             self.high_space_usage_protection = m.get('HighSpaceUsageProtection')
 
         if m.get('IncBackupInterval') is not None:
             self.inc_backup_interval = m.get('IncBackupInterval')
+
+        if m.get('IncrementBackupRetentionPeriod') is not None:
+            self.increment_backup_retention_period = m.get('IncrementBackupRetentionPeriod')
 
         if m.get('LocalLogRetentionHours') is not None:
             self.local_log_retention_hours = m.get('LocalLogRetentionHours')

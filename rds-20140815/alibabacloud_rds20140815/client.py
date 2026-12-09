@@ -27752,6 +27752,8 @@ class Client(OpenApiClient):
             query['CompressType'] = request.compress_type
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.disable_public_access):
+            query['DisablePublicAccess'] = request.disable_public_access
         if not DaraCore.is_null(request.enable_advanced_backup_policy):
             query['EnableAdvancedBackupPolicy'] = request.enable_advanced_backup_policy
         if not DaraCore.is_null(request.enable_backup_log):
@@ -27762,10 +27764,14 @@ class Client(OpenApiClient):
             query['EnableIncrementDataBackup'] = request.enable_increment_data_backup
         if not DaraCore.is_null(request.enable_pitr_protection):
             query['EnablePitrProtection'] = request.enable_pitr_protection
+        if not DaraCore.is_null(request.high_frequency_backup_retention_period):
+            query['HighFrequencyBackupRetentionPeriod'] = request.high_frequency_backup_retention_period
         if not DaraCore.is_null(request.high_space_usage_protection):
             query['HighSpaceUsageProtection'] = request.high_space_usage_protection
         if not DaraCore.is_null(request.inc_backup_interval):
             query['IncBackupInterval'] = request.inc_backup_interval
+        if not DaraCore.is_null(request.increment_backup_retention_period):
+            query['IncrementBackupRetentionPeriod'] = request.increment_backup_retention_period
         if not DaraCore.is_null(request.local_log_retention_hours):
             query['LocalLogRetentionHours'] = request.local_log_retention_hours
         if not DaraCore.is_null(request.local_log_retention_space):
@@ -27844,6 +27850,8 @@ class Client(OpenApiClient):
             query['CompressType'] = request.compress_type
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.disable_public_access):
+            query['DisablePublicAccess'] = request.disable_public_access
         if not DaraCore.is_null(request.enable_advanced_backup_policy):
             query['EnableAdvancedBackupPolicy'] = request.enable_advanced_backup_policy
         if not DaraCore.is_null(request.enable_backup_log):
@@ -27854,10 +27862,14 @@ class Client(OpenApiClient):
             query['EnableIncrementDataBackup'] = request.enable_increment_data_backup
         if not DaraCore.is_null(request.enable_pitr_protection):
             query['EnablePitrProtection'] = request.enable_pitr_protection
+        if not DaraCore.is_null(request.high_frequency_backup_retention_period):
+            query['HighFrequencyBackupRetentionPeriod'] = request.high_frequency_backup_retention_period
         if not DaraCore.is_null(request.high_space_usage_protection):
             query['HighSpaceUsageProtection'] = request.high_space_usage_protection
         if not DaraCore.is_null(request.inc_backup_interval):
             query['IncBackupInterval'] = request.inc_backup_interval
+        if not DaraCore.is_null(request.increment_backup_retention_period):
+            query['IncrementBackupRetentionPeriod'] = request.increment_backup_retention_period
         if not DaraCore.is_null(request.local_log_retention_hours):
             query['LocalLogRetentionHours'] = request.local_log_retention_hours
         if not DaraCore.is_null(request.local_log_retention_space):
