@@ -24,7 +24,7 @@ class GetResourcePackagePriceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -84,7 +84,7 @@ class GetResourcePackagePriceResponseBodyData(DaraModel):
     ):
         # The currency.
         self.currency = currency
-        # The discount price. Unit: CNY.
+        # The discount amount. Unit: CNY.
         self.discount_price = discount_price
         # The original price. Unit: CNY.
         self.original_price = original_price

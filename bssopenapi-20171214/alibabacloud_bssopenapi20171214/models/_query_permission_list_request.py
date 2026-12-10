@@ -9,7 +9,7 @@ class QueryPermissionListRequest(DaraModel):
         self,
         relation_id: int = None,
     ):
-        # The relationship ID. Obtain this ID from the RelationId parameter in the response of the QueryRelationList operation.
+        # The relationship ID. You can obtain the value from the relationId field in the response of the QueryRelationList operation.
         # 
         # This parameter is required.
         self.relation_id = relation_id

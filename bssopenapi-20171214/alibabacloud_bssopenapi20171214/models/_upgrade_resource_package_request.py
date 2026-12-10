@@ -12,16 +12,16 @@ class UpgradeResourcePackageRequest(DaraModel):
         owner_id: int = None,
         specification: str = None,
     ):
-        # The time when the resource plan takes effect. If you leave this parameter empty, the resource plan immediately takes effect by default.
+        # The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect in the next epoch by default.
         # 
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The date format follows the ISO 8601 standard and must be in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.effective_date = effective_date
-        # The ID of the resource plan.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         self.owner_id = owner_id
-        # The specifications to which you want to upgrade the resource plan.
+        # The upgraded specification of the resource plan.
         self.specification = specification
 
     def validate(self):

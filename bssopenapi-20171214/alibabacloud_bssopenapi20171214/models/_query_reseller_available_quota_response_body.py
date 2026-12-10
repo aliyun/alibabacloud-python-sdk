@@ -13,15 +13,15 @@ class QueryResellerAvailableQuotaResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned when the call fails. For more information, see Error codes.
+        # The error code returned if the call fails. For more information, see Error codes.
         self.code = code
-        # The available quota balance information for the user.
+        # The available quota balance information of the user.
         self.data = data
         # The additional information about the call result.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. A value of true indicates that the call was successful. A value of false indicates that an error occurred.
+        # Indicates whether the call is successful. A value of true indicates that the call is successful. A value of false indicates that an error occurred.
         self.success = success
 
     def validate(self):

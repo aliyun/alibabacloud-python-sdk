@@ -95,7 +95,7 @@ class GetSubscriptionPriceResponseBodyData(DaraModel):
         self.module_details = module_details
         # The original price.
         self.original_price = original_price
-        # The parameters for fixed-fee installments.
+        # The fixed-fee installment parameters.
         self.payment_scheme = payment_scheme
         self.promotion_details = promotion_details
         # The quantity.
@@ -260,13 +260,13 @@ class GetSubscriptionPriceResponseBodyDataPaymentScheme(DaraModel):
         order_total_settle_fee: str = None,
         payment_type: str = None,
     ):
-        # The payable amount for the order, in cents.
+        # The payable amount for this order. Unit: cents.
         self.order_down_payment_fee = order_down_payment_fee
-        # The payable amount in the settlement currency for the order, in cents.
+        # The payable amount in the settlement currency for this order. Unit: cents.
         self.order_down_payment_settle_fee = order_down_payment_settle_fee
-        # The total payable amount for the order, including the prepayment and installment parts, in cents.
+        # The total payable amount for the order, including the prepayment and installment parts. Unit: cents.
         self.order_total_fee = order_total_fee
-        # The total payable amount in the settlement currency for the order, including the prepayment and installment parts, in cents.
+        # The total payable amount in the settlement currency for the order, including the prepayment and installment parts. Unit: cents.
         self.order_total_settle_fee = order_total_settle_fee
         # The fixed-fee installment type. Valid values:
         # - PAYMENT_NORMAL: non-fixed-fee installment products.

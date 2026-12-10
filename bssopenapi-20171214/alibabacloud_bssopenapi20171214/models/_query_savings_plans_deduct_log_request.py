@@ -25,7 +25,7 @@ class QuerySavingsPlansDeductLogRequest(DaraModel):
         # 
         # - product: deducted cloud service instance
         self.instance_type = instance_type
-        # The language of the response. Default value: ZH. Valid values: \\`ZH\\`: Chinese. \\`EN\\`: English.
+        # The language of the response. Default value: ZH. Valid values: \`ZH\`: Chinese. \`EN\`: English.
         self.locale = locale
         # The page number.
         self.page_num = page_num

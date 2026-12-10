@@ -13,15 +13,15 @@ class RelieveAccountRelationRequest(DaraModel):
         relation_type: str = None,
         request_id: str = None,
     ):
-        # The UID of the RAM user. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+        # The Alibaba Cloud UID of the linked account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
         self.child_user_id = child_user_id
-        # The UID of the Alibaba Cloud account. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+        # The Alibaba Cloud UID of the main account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
         self.parent_user_id = parent_user_id
-        # The ID of the account association. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+        # The account association ID. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
         self.relation_id = relation_id
-        # The relationship type. Only enterprise_group is supported.
+        # The relationship type. Currently, only enterprise_group is supported.
         self.relation_type = relation_type
-        # The unique ID of the request. This ID is used to troubleshoot issues.
+        # The unique identifier of the request, which is used to trace and troubleshoot issues.
         # 
         # This parameter is required.
         self.request_id = request_id

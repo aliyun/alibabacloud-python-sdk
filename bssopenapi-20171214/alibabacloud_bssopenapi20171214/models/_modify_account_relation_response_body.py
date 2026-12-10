@@ -14,15 +14,15 @@ class ModifyAccountRelationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The business status code.
         self.code = code
         # The returned data.
         self.data = data
         # The returned message.
         self.message = message
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

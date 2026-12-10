@@ -16,7 +16,7 @@ class QueryRIUtilizationDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code.
         self.code = code
         # The returned data.
         self.data = data
@@ -86,7 +86,7 @@ class QueryRIUtilizationDetailResponseBodyData(DaraModel):
         self.page_num = page_num
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):

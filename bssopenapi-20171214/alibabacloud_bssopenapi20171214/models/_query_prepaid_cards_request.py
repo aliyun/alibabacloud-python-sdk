@@ -13,11 +13,11 @@ class QueryPrepaidCardsRequest(DaraModel):
     ):
         # Specifies whether the card package is effective. Valid values:
         # - true: Effective.
-        # - false: Ineffective.
+        # - false: Not effective.
         self.effective_or_not = effective_or_not
-        # The end time of card package expiration. Format: yyyy-MM-dd HH:mm:ss.
+        # The end time of the card package expiration range. Format: yyyy-MM-dd HH:mm:ss.
         self.expiry_time_end = expiry_time_end
-        # The start time of card package expiration. Format: yyyy-MM-dd.
+        # The start time of the card package expiration range. Format: yyyy-MM-dd.
         self.expiry_time_start = expiry_time_start
 
     def validate(self):

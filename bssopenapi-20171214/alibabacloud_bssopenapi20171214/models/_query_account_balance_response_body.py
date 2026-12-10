@@ -88,9 +88,9 @@ class QueryAccountBalanceResponseBodyData(DaraModel):
         # The credit limit.
         self.credit_amount = credit_amount
         # The currency. Valid values:
-        # - CNY: Chinese yuan
-        # - USD: US dollar
-        # - JPY: Japanese yen
+        # - CNY: Chinese yuan.
+        # - USD: US dollar.
+        # - JPY: Japanese yen.
         self.currency = currency
         # The MYbank credit limit.
         self.mybank_credit_amount = mybank_credit_amount

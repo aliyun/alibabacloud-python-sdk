@@ -22,26 +22,28 @@ class CreateInstanceRequest(DaraModel):
         renewal_status: str = None,
         subscription_type: str = None,
     ):
-        # The client idempotency token. The server checks whether a request with the same ClientToken has been made. If yes, the server returns the result of the previous call.
+        # The client token that is used to ensure idempotence. The server checks whether a request with the same client token has been sent. If such a request exists, the server directly returns the result of the last call.
         self.client_token = client_token
-        # The logistics address for this order. This parameter is typically valid for orders of physical products.
+        # The logistics address for the order. This parameter is generally valid only for orders of physical products.
         self.logistics = logistics
         self.owner_id = owner_id
-        # The list of modules.
+        # The list of modules. You can call the **DescribePricingModule** operation to query the modules.
+        # 
+        # > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to obtain the Module parameter.
         self.parameter = parameter
-        # The subscription period. Unit: months. For yearly subscription products, specify a multiple of 12.
+        # The subscription period. Unit: months. For products billed by year, enter a multiple of 12.
         self.period = period
         # The unit of the subscription period.
         # 
-        # - PricingCycle=1: The unit of the subscription period is year.
+        # - PricingCycle=1: The unit is years.
         # 
-        # - PricingCycle=2: The unit of the subscription period is month.
+        # - PricingCycle=2: The unit is months.
         # 
-        # - PricingCycle=3: The unit of the subscription period is day.
+        # - PricingCycle=3: The unit is days.
         # 
         # Default value: PricingCycle=2.
         # 
-        # This parameter is applicable only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).
+        # This parameter is applicable only to specific product types, such as ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, and ddoscoo_intl.
         self.pricing_cycle = pricing_cycle
         # The product code. You can call the **QueryProductList** operation to query the product code.
         # 
@@ -49,18 +51,18 @@ class CreateInstanceRequest(DaraModel):
         self.product_code = product_code
         # The product type.
         self.product_type = product_type
-        # The auto-renewal epoch. Unit: months.
-        # > This parameter is required when you set **RenewalStatus** to **AutoRenewal** in Settings.
+        # The auto-renewal cycle. Unit: months.
+        # > This parameter is required when **RenewalStatus** is set to **AutoRenewal**.
         self.renew_period = renew_period
         # The auto-renewal status. Valid values:
-        # - AutoRenewal: auto-renewal is enabled.
-        # - ManualRenewal: manual renewal.
+        # - AutoRenewal: Auto-renewal is enabled.
+        # - ManualRenewal: Manual renewal is enabled.
         # 
         # Default value: ManualRenewal.
         self.renewal_status = renewal_status
         # The billing method. Valid values:
-        # - Subscription: subscription.
-        # - PayAsYouGo: pay-as-you-go.
+        # - Subscription: subscription
+        # - PayAsYouGo: pay-as-you-go
         # 
         # This parameter is required.
         self.subscription_type = subscription_type
@@ -159,11 +161,11 @@ class CreateInstanceRequestParameter(DaraModel):
         code: str = None,
         value: str = None,
     ):
-        # The code of the Nth module property. Valid values of N: 1 to 100. If multiple module properties exist, concatenate them in the format of N=1, 2, 3...N.
+        # The code of the nth module property. Valid values of n: 1 to 100. If multiple module property parameters exist, concatenate the parameters in the format of n=1,2,3...n.
         # 
         # This parameter is required.
         self.code = code
-        # The value of the Nth module property. Valid values of N: 1 to 100.
+        # The value of the nth module property. Valid values of n: 1 to 100.
         # 
         # This parameter is required.
         self.value = value

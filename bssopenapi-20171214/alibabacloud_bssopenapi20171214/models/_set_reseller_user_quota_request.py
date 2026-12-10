@@ -12,13 +12,13 @@ class SetResellerUserQuotaRequest(DaraModel):
         out_biz_id: str = None,
         owner_id: int = None,
     ):
-        # The quota of a quota ledger. Unit: CNY.
+        # The amount. Unit: yuan.
         # 
         # This parameter is required.
         self.amount = amount
-        # You do not need to set the parameter.
+        # The currency type.
         self.currency = currency
-        # The ID of the business.
+        # The business ID.
         self.out_biz_id = out_biz_id
         # This parameter is required.
         self.owner_id = owner_id

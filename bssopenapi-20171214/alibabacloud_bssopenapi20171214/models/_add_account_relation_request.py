@@ -17,37 +17,35 @@ class AddAccountRelationRequest(DaraModel):
         request_id: str = None,
         role_codes: List[str] = None,
     ):
-        # The display name of the member. This helps clarify the scenario in which the account is used.
+        # The display name. It is displayed on the page to help identify the scenarios of the account.
         self.child_nick = child_nick
-        # The ID of the Alibaba Cloud account that is used as the member.
+        # The Alibaba Cloud account UID of the linked account.
         # 
         # This parameter is required.
         self.child_user_id = child_user_id
-        # The ID of the Alibaba Cloud account that is used as the management account.
+        # The Alibaba Cloud UID of the main account.
         # 
         # This parameter is required.
         self.parent_user_id = parent_user_id
-        # The permissions that can be granted to the member. Valid values:
+        # The permissions granted to the linked account. Valid values:
         # 
-        # *   SYNCHRONIZE_FINANCE_IDENTITY: allows the credit control identity to be shared with the member.
-        # *   SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: allows the discount policy to be shared with the member.
-        # *   FORBID_WITHDRAW_CASH: does not allow the member to withdraw the balance.
-        # *   FORBID_MANAGE_INVOICE: does not allow the member to manage invoices.
-        # *   CHECK_FINANCE_INFO: requests to view information about the financial relationship.
-        # *   MANAGE_TARGET_INVOICE: allows the member to manage invoices.
-        # *   CHECK_TARGET_CONSUMPTION: allows the member to view the bills.
-        # 
-        # The params[PermissionCodes, RoleCodes] can not be null at the same time.
+        # - SYNCHRONIZE_FINANCE_IDENTITY: Allows the synchronization of the credit-based payment identity to the associated account.
+        # - SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows the synchronization of discounts to the associated account.
+        # - FORBID_WITHDRAW_CASH: Prohibits the associated account from withdrawing cash from the account balance.
+        # - FORBID_MANAGE_INVOICE: Prohibits the associated account from managing invoices.
+        # - CHECK_FINANCE_INFO: Allows viewing the account linking information.
+        # - MANAGE_TARGET_INVOICE: Allows managing invoices of the associated account.
+        # - CHECK_TARGET_CONSUMPTION: Allows viewing the consumption information of the associated account.
         self.permission_codes = permission_codes
-        # The type of the financial relationship. Set the value to enterprise_group.
+        # The relationship type. Valid values: enterprise_group.
         # 
         # This parameter is required.
         self.relation_type = relation_type
-        # The unique ID of the request. The ID is used to mark a request and troubleshoot a problem.
+        # The unique identifier of the request. It is used to mark a request and facilitate troubleshooting.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # The roles that can be assigned to the member. Set the value to trusteeship.
+        # The role granted to the linked account. Currently, only the finance trusteeship role (trusteeship) is supported.
         self.role_codes = role_codes
 
     def validate(self):

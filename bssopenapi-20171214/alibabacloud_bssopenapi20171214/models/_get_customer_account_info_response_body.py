@@ -22,7 +22,7 @@ class GetCustomerAccountInfoResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.
+        # Indicates whether the request was successful. A value of true indicates that the request was successful. A value of false indicates that an error occurred.
         self.success = success
 
     def validate(self):
@@ -82,29 +82,18 @@ class GetCustomerAccountInfoResponseBodyData(DaraModel):
         mpk: int = None,
     ):
         # The account type. Valid values:
-        # 
-        # - 1: enterprise account.
-        # - 0: individual account.
+        # - 1: Enterprise.
+        # - 0: Individual.
         self.account_type = account_type
-        # The business type of the end user.
-        # 
-        # Valid values:
-        # 
-        # 1. Freeze: The user is in a frozen state.
-        # 
-        # 2. Thaw: The user is in a thawed state.
-        # 
-        # 3. Trusteeship: The user is in a trusteeship state.
-        # 
-        # 4. TrusteeshipCancel: The user is in a non-trusteeship state.
+        # The business type of the end user. Valid values:
+        # - Freeze: The user is frozen.
+        # - Thaw: The user is unfrozen.
+        # - Trusteeship: The user is hosted.
+        # - TrusteeshipCancel: The user is not hosted.
         self.credit_limit_status = credit_limit_status
-        # The hosting status. This parameter is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is managed, Alibaba Cloud handles resource suspension/resumption due to overdue payments.
-        # 
-        # Valid values:
-        # 
-        # 1. FREEZE: The user\\"s business is frozen.
-        # 
-        # 2. TRUSTEESHIP: The user\\"s business is under trusteeship.
+        # The hosting status. This status is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is hosted, Alibaba Cloud is responsible for stopping the instance due to overdue payment. Valid values:
+        # - FREEZE: The user\"s service is frozen.
+        # - TRUSTEESHIP: The user\"s service is hosted.
         self.hosting_status = hosting_status
         # The real-name verification status.
         self.is_certified = is_certified

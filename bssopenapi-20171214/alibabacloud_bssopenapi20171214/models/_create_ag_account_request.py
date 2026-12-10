@@ -17,11 +17,11 @@ class CreateAgAccountRequest(DaraModel):
         postcode: str = None,
         province_name: str = None,
     ):
-        # The attributes of the new account. To view the attributes, click Account Attributes in the top menu bar of the console to go to the **Security Settings** page.
+        # The attribute of the new account. To view the attribute, click Account Attribute in the top menu bar of the console to go to the **Security Settings** page.
         self.account_attr = account_attr
-        # The name of the city in English.
+        # The city name in English.
         self.city_name = city_name
-        # The name of the enterprise. The name must be the same as the enterprise name associated with the unified social credit code.
+        # The enterprise name, which corresponds to the unified social credit code.
         self.enterprise_name = enterprise_name
         # The name of the first-level category.
         self.first_name = first_name
@@ -37,7 +37,7 @@ class CreateAgAccountRequest(DaraModel):
         self.nation_code = nation_code
         # The postal code.
         self.postcode = postcode
-        # The name of the province. This parameter is optional.
+        # The province name. This parameter is optional.
         self.province_name = province_name
 
     def validate(self):

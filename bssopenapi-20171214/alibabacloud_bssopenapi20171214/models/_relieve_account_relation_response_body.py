@@ -20,7 +20,7 @@ class RelieveAccountRelationResponseBody(DaraModel):
         self.data = data
         # The returned message.
         self.message = message
-        # The unique ID of the request.
+        # The unique request ID.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success
@@ -76,7 +76,7 @@ class RelieveAccountRelationResponseBodyData(DaraModel):
         self,
         host_id: str = None,
     ):
-        # The ID of the host.
+        # hostid
         self.host_id = host_id
 
     def validate(self):

@@ -22,10 +22,10 @@ class GetCustomerListResponseBody(DaraModel):
         self.data = data
         # The error message.
         self.message = message
-        # The request ID. Used to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the call was successful.
-        # - **true**: The call was successful.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call succeeded.
         # - **false**: The call failed.
         self.success = success
 

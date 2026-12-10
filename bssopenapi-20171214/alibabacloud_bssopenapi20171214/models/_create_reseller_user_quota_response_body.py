@@ -15,13 +15,13 @@ class CreateResellerUserQuotaResponseBody(DaraModel):
     ):
         # The error code returned if the call fails. For more information, see Error codes.
         self.code = code
-        # Indicates whether the call is successful.
+        # Indicates whether the operation is successful.
         self.data = data
         # The additional information about the call result.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. A value of true indicates that the call is completed. A value of false indicates that an error occurred during execution.
+        # A value of true indicates that the call is completed. A value of false indicates that an error occurred.
         self.success = success
 
     def validate(self):

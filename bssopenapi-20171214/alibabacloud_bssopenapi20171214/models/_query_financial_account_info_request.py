@@ -9,7 +9,7 @@ class QueryFinancialAccountInfoRequest(DaraModel):
         self,
         user_id: int = None,
     ):
-        # The Alibaba Cloud account ID.
+        # The UID of the Alibaba Cloud account.
         # 
         # This parameter is required.
         self.user_id = user_id

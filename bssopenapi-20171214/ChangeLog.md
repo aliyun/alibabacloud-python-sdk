@@ -1,3 +1,6 @@
+2026-12-10 Version: 5.2.2
+- Generated python 2017-12-14 for BssOpenApi.
+
 2026-11-19 Version: 5.2.0
 - Support API ReleaseExpiredPrepaidInstance.
 

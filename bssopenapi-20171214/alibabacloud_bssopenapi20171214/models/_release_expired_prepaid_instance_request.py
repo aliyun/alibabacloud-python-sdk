@@ -11,7 +11,7 @@ class ReleaseExpiredPrepaidInstanceRequest(DaraModel):
         product_code: str = None,
         product_type: str = None,
     ):
-        # The instance IDs. Separate multiple IDs with commas. You can specify up to 20 IDs.
+        # The instance IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.
         # 
         # This parameter is required.
         self.instance_ids = instance_ids

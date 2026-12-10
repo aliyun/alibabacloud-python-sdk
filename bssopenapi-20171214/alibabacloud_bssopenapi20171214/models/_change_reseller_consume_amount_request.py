@@ -18,7 +18,7 @@ class ChangeResellerConsumeAmountRequest(DaraModel):
     ):
         # The adjustment direction of the consumption amount. Valid values:
         # - increase: Increases the consumption amount.
-        # - decrease: Decreases the consumption amount for user top-ups.
+        # - decrease: Decreases the recharge amount.
         # This parameter is required.
         # 
         # This parameter is required.
@@ -35,9 +35,9 @@ class ChangeResellerConsumeAmountRequest(DaraModel):
         # 
         # This parameter is required.
         self.currency = currency
-        # The extended message fields.
+        # The message extension fields.
         self.extend_map = extend_map
-        # The external business primary key ID used for idempotence verification.
+        # The external business primary key ID, used for idempotence verification.
         # 
         # This parameter is required.
         self.out_biz_id = out_biz_id

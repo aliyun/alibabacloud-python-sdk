@@ -16,13 +16,13 @@ class CreateInstanceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The response data.
+        # The returned information.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -77,9 +77,9 @@ class CreateInstanceResponseBodyData(DaraModel):
         instance_id: str = None,
         order_id: str = None,
     ):
-        # The instance ID associated with the order.
+        # The instance ID that corresponds to the order.
         self.instance_id = instance_id
-        # The ID of the order that was created.
+        # The ID of the created order.
         self.order_id = order_id
 
     def validate(self):

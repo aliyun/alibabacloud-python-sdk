@@ -16,13 +16,13 @@ class QueryFinancialAccountInfoResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The data message body.
+        # The data payload.
         self.data = data
-        # The message description.
+        # The message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -81,13 +81,13 @@ class QueryFinancialAccountInfoResponseBodyData(DaraModel):
         member_nick_name: str = None,
         user_name: str = None,
     ):
-        # The enterprise financial account type. Valid values:
-        # - MASTER: primary account.
-        # - MEMBER: member accounts.
+        # The type of the enterprise finance account. Valid values:
+        # - MASTER: The main account.
+        # - MEMBER: The member accounts.
         self.account_type = account_type
-        # Indicates whether the account is an enterprise financial account. Valid values:
-        # - true: The account is an enterprise financial account.
-        # - false: The account is not an enterprise financial account.
+        # Indicates whether the account is an enterprise finance account. Valid values:
+        # - true: Yes.
+        # - false: No.
         self.is_financial_account = is_financial_account
         # The ID of the group to which the member accounts belong.
         self.member_group_id = member_group_id

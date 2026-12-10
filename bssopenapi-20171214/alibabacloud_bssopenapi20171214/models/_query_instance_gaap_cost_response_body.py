@@ -18,13 +18,13 @@ class QueryInstanceGaapCostResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -82,9 +82,8 @@ class QueryInstanceGaapCostResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The ID of the host.
+        # The host ID.
         self.host_id = host_id
-        # A container for cost details.
         self.modules = modules
         # The page number.
         self.page_num = page_num

@@ -19,45 +19,37 @@ class ModifyAccountRelationRequest(DaraModel):
         request_id: str = None,
         role_codes: List[str] = None,
     ):
-        # The display name. This name is shown on the page to help you identify the use case of the account.
+        # The display name, which is displayed on the page to clarify the account usage scenarios.
         self.child_nick = child_nick
-        # The UID of the member account.
+        # The Alibaba Cloud account UID of the linked account.
         self.child_user_id = child_user_id
-        # The UID of the Alibaba Cloud account.
+        # The Alibaba Cloud UID of the main account.
         self.parent_user_id = parent_user_id
-        # The permissions that can be modified. Valid values:
+        # The permissions that can be updated. Valid values:
         # 
-        # - SYNCHRONIZE_FINANCE_IDENTITY: Allow synchronizing the credit control identity with the linked account.
-        # 
-        # - SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allow synchronizing discounts with the linked account.
-        # 
-        # - FORBID_WITHDRAW_CASH: Prohibit the linked account from withdrawing its balance.
-        # 
-        # - FORBID_MANAGE_INVOICE: Prohibit the linked account from managing invoices.
-        # 
-        # - CHECK_FINANCE_INFO: View information about the account linking relationship.
-        # 
-        # - MANAGE_TARGET_INVOICE: Manage invoices for the linked account.
-        # 
-        # - CHECK_TARGET_CONSUMPTION: View the consumption details of the linked account.
+        # - SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronizing the credit-based payment identity to the linked account.
+        # - SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronizing discounts to the linked account.
+        # - FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing the balance.
+        # - FORBID_MANAGE_INVOICE: Prohibits the linked account from managing invoices.
+        # - CHECK_FINANCE_INFO: Allows viewing the account linking information.
+        # - MANAGE_TARGET_INVOICE: Allows managing invoices of the target account.
+        # - CHECK_TARGET_CONSUMPTION: Allows viewing the consumption information of the linked account.
         self.permission_codes = permission_codes
-        # The relationship ID. Obtain this value from the relationId field returned by the QueryRelationList operation.
+        # The relationship ID. Obtain the value from the relationId field returned by the QueryRelationList operation.
         self.relation_id = relation_id
-        # The action to perform. Valid values:
-        # 
-        # - ADD: Adds the permission.
-        # 
-        # - DELETE: Deletes the permission.
+        # The update action. Valid values:
+        # - ADD: add
+        # - DELETE: delete
         # 
         # This parameter is required.
         self.relation_operation = relation_operation
         # The relationship type. Currently, only enterprise_group is supported.
         self.relation_type = relation_type
-        # The unique ID of the request. This ID is used to mark a request and troubleshoot issues.
+        # The unique request ID, which is used to identify the request and facilitate troubleshooting.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # Modifying roles is not supported.
+        # Role update is not currently supported.
         self.role_codes = role_codes
 
     def validate(self):

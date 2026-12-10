@@ -17,9 +17,9 @@ class ReleaseExpiredPrepaidInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # **[Deprecated]** The field is deprecated.
+        # **[Deprecated]** The host ID.
         self.class_ = class_
-        # The error code returned when the call fails. For more information, see Error codes.
+        # The error code returned when the call fails. For more information, see error codes.
         self.code = code
         # The returned data.
         self.data = data
@@ -89,7 +89,7 @@ class ReleaseExpiredPrepaidInstanceResponseBodyData(DaraModel):
         instance_results: List[main_models.ReleaseExpiredPrepaidInstanceResponseBodyDataInstanceResults] = None,
         release_result: bool = None,
     ):
-        # **[Deprecated]** The field is deprecated.
+        # **[Deprecated]** The host ID.
         self.host_id = host_id
         # The list of instance results.
         self.instance_results = instance_results

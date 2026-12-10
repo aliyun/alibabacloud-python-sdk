@@ -12,7 +12,7 @@ class GetAccountRelationRequest(DaraModel):
     ):
         # The account linking ID.
         self.relation_id = relation_id
-        # The unique request ID, used to identify the request and facilitate troubleshooting.
+        # The unique identifier of the request. This identifier is used to track the request and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

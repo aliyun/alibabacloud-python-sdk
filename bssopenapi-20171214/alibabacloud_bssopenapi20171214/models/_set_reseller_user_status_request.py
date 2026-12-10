@@ -12,25 +12,25 @@ class SetResellerUserStatusRequest(DaraModel):
         status: str = None,
         stop_mode: str = None,
     ):
-        # The type of business operation. Valid values:
-        # FREEZE: Freeze operations.
-        # TRUSTEESHIP: Hosting operations.
+        # The business type. Valid values:
+        # - FREEZE: User freeze.
+        # - TRUSTEESHIP: User trusteeship.
         # 
         # This parameter is required.
         self.business_type = business_type
         # This parameter is required.
         self.owner_id = owner_id
-        # The status to set for the user account. Valid values:
-        # Freeze: The user account is frozen.
-        # Thaw: The user account is restored.
-        # Trusteeship: The user account is hosted.
-        # TrusteeshipCancel: The user account is not hosted.
+        # The user status to set. Valid values:
+        # - Freeze: The frozen status.
+        # - Thaw: The unfrozen status.
+        # - Trusteeship: The trusteeship status.
+        # - TrusteeshipCancel: The non-trusteeship status.
         # 
         # This parameter is required.
         self.status = status
-        # The stopping mode. Valid values:
-        # 0: Normal shutdown.
-        # 1: Immediate shutdown.
+        # The shutdown mode. Valid values:
+        # - 0: Normal shutdown.
+        # - 1: Immediate shutdown.
         self.stop_mode = stop_mode
 
     def validate(self):

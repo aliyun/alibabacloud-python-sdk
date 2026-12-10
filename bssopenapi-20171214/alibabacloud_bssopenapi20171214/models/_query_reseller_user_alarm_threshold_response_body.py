@@ -17,13 +17,13 @@ class QueryResellerUserAlarmThresholdResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The code returned by the call. Typically, this is an error code.
+        # The code returned by the call. This is typically an error code.
         self.code = code
-        # The total count.
+        # The total number of entries returned.
         self.count = count
         # The returned data.
         self.data = data
-        # The message returned by the call. Typically, this is an error message.
+        # The message returned by the call. This is typically an error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -96,13 +96,13 @@ class QueryResellerUserAlarmThresholdResponseBodyData(DaraModel):
         threshold_amount: str = None,
         threshold_type: int = None,
     ):
-        # The denominator of the alert percentage. This parameter is valid when the alert type is 1.
+        # The denominator of the alert percentage. This parameter is valid when the alert type is set to 1.
         self.denominator = denominator
-        # The numerator of the alert percentage. This parameter is valid when the alert type is 1.
+        # The numerator of the alert percentage. This parameter is valid when the alert type is set to 1.
         self.numerator = numerator
-        # The alert threshold amount. This parameter is valid when the alert type is 0.
+        # The alert threshold amount. This parameter is valid when the alert type is set to 0.
         self.threshold_amount = threshold_amount
-        # The alert type. Valid values: 0: Numerical value. 1: Percentage.
+        # The threshold type. Valid values: 0: numeric value. 1: percentage.
         self.threshold_type = threshold_type
 
     def validate(self):

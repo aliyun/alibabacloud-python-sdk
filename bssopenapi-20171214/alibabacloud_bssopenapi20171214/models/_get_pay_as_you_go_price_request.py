@@ -19,6 +19,8 @@ class GetPayAsYouGoPriceRequest(DaraModel):
     ):
         # The list of pricing modules.
         # 
+        # > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
+        # 
         # This parameter is required.
         self.module_list = module_list
         self.owner_id = owner_id
@@ -100,16 +102,16 @@ class GetPayAsYouGoPriceRequestModuleList(DaraModel):
         module_code: str = None,
         price_type: str = None,
     ):
-        # The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.
+        # The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the attribute codes of the pricing module, and aa and bb are the attribute values of the pricing module.
         # 
-        # > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+        # > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
         # 
         # This parameter is required.
         self.config = config
-        # The identifier of the Nth pricing module.
+        # The module code of the Nth pricing module.
         # 
         # 
-        # > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+        # > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
         # 
         # This parameter is required.
         self.module_code = module_code
@@ -119,7 +121,7 @@ class GetPayAsYouGoPriceRequestModuleList(DaraModel):
         # - Month: monthly price.
         # - Year: yearly price.
         # 
-        # > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+        # > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
         # 
         # This parameter is required.
         self.price_type = price_type

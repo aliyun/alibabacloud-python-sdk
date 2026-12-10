@@ -14,7 +14,7 @@ class GetAccountRelationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request status code.
+        # The status code of the request.
         self.code = code
         # data
         self.data = data
@@ -85,26 +85,26 @@ class GetAccountRelationResponseBodyData(DaraModel):
     ):
         # The UID of the child account.
         self.child_user_id = child_user_id
-        # The end time of the account linking, in the YYYY-MM-DD format.
+        # The end time of the account linking. Format: YYYY-MM-DD.
         self.end_time = end_time
-        # The update time of the account linking.
+        # The time when the account linking was updated.
         self.gmt_modified = gmt_modified
         # The account linking ID.
         self.id = id
         # The UID of the parent account.
         self.parent_user_id = parent_user_id
-        # The start time of the account linking, in the YYYY-MM-DD format.
+        # The start time of the account linking. Format: YYYY-MM-DD.
         self.start_time = start_time
-        # The account linking status. Valid values:
-        # - RELATED: linked.
-        # - CONFIRMING: pending confirmation from the other party.
-        # - REJECTED: rejected by the other party.
-        # - CONNECTION_CANCELED: application canceled by the child account.
-        # - CONNECTION_MASTER_CANCEL: invitation canceled by the main account.
-        # - CHANGE_CONFIRMING: pending confirmation for relationship change.
-        # - INITIAL: initial status of a newly created linking.
+        # The status of the account linking. Valid values:
+        # - RELATED: The account linking is established.
+        # - CONFIRMING: The account linking is pending confirmation from the other party.
+        # - REJECTED: The account linking is rejected by the other party.
+        # - CONNECTION_CANCELED: The application is canceled by the child account.
+        # - CONNECTION_MASTER_CANCEL: The invitation is canceled by the parent account.
+        # - CHANGE_CONFIRMING: The relationship change is pending confirmation.
+        # - INITIAL: The account linking is in the initial state.
         self.status = status
-        # The account linking type.
+        # The type of the account linking.
         self.type = type
 
     def validate(self):

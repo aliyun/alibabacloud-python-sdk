@@ -21,7 +21,7 @@ class SetResellerUserAlarmThresholdResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.
+        # Indicates whether the call was successful. A value of true indicates that the call succeeded. A value of false indicates that an error occurred.
         self.success = success
 
     def validate(self):

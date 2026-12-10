@@ -18,23 +18,23 @@ class QueryOrdersRequest(DaraModel):
         product_type: str = None,
         subscription_type: str = None,
     ):
-        # The end time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.create_time_end = create_time_end
-        # The start time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.create_time_start = create_time_start
         # The order type. Valid values:
-        # - New: new purchase
-        # - Renew: renewal
-        # - Upgrade: upgrade
-        # - TempUpgrade: temporary upgrade
-        # - Downgrade: downgrade
-        # - Refund: refund
-        # - Convert: billing method conversion
-        # - ResizeDisk: disk resizing
-        # - CompensatoryRenew: compensatory renewal
-        # - IncreaseUpgrade: bandwidth upgrade
-        # - Exchange: exchange
-        # - ChangeOperatingSystem: operating system replacement
+        # - New: new purchase.
+        # - Renew: renewal.
+        # - Upgrade: upgrade.
+        # - TempUpgrade: temporary upgrade.
+        # - Downgrade: downgrade.
+        # - Refund: refund.
+        # - Convert: billing method change.
+        # - ResizeDisk: disk resize.
+        # - CompensatoryRenew: compensatory renewal.
+        # - IncreaseUpgrade: bandwidth upgrade.
+        # - Exchange: exchange.
+        # - ChangeOperatingSystem: operating system change.
         self.order_type = order_type
         self.owner_id = owner_id
         # The page number.
@@ -42,9 +42,9 @@ class QueryOrdersRequest(DaraModel):
         # The number of entries per page.
         self.page_size = page_size
         # The payment status. For non-refund orders, valid values:
-        # - Unpaid: unpaid
-        # - Paid: paid
-        # - Cancelled: canceled
+        # - Unpaid: unpaid.
+        # - Paid: paid.
+        # - Cancelled: canceled.
         # 
         # > For refund orders, this parameter can be set to NULL.
         self.payment_status = payment_status
@@ -53,8 +53,8 @@ class QueryOrdersRequest(DaraModel):
         # The product type.
         self.product_type = product_type
         # The subscription type. Valid values:
-        # - Subscription: subscription
-        # - PayAsYouGo: pay-as-you-go
+        # - Subscription: subscription.
+        # - PayAsYouGo: pay-as-you-go.
         self.subscription_type = subscription_type
 
     def validate(self):

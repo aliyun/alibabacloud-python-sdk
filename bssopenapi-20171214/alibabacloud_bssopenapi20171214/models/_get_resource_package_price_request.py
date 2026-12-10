@@ -17,16 +17,13 @@ class GetResourcePackagePriceRequest(DaraModel):
         product_code: str = None,
         specification: str = None,
     ):
-        # The validity period of the resource plan. The value must match the available validity period of the specification size.
+        # The validity period of the resource plan. The value must match the available validity period of the specifications.
         # 
         # This parameter is required.
         self.duration = duration
-        # The effective period of the resource plan. If you do not specify this parameter, the default is immediate.
-        # When the order type is **BUY**, you cannot query the price of a resource plan whose effective period is more than six months later than the current time.
-        # When the order type is **UPGRADE**, the effective period must be earlier than or equal to the actual expiration time of the resource plan to be upgraded.
-        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+        # The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. When the order type is **BUY**, you cannot query the price of a resource plan whose **effective period is more than six months later than the current time**. When the order type is **UPGRADE**, the effective period **must be earlier than or equal to** the actual expiration time of the resource plan to be upgraded. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.effective_date = effective_date
-        # The instance ID. **This parameter is required when the order type is renewal or upgrade.**
+        # The user instance ID. **This parameter is required when the order type is renewal or upgrade.**
         self.instance_id = instance_id
         # The order type. Valid values:
         # - BUY: new purchase.
@@ -36,19 +33,19 @@ class GetResourcePackagePriceRequest(DaraModel):
         # Default value: BUY.
         self.order_type = order_type
         self.owner_id = owner_id
-        # The resource plan type. The value must be the same as the Code value of **ResourcePackage** returned by the operation that describes resource plans.
+        # The resource plan type. The value must be the same as the Code value of **ResourcePackage** returned by the **describe resource plan** operation.
         # 
         # This parameter is required.
         self.package_type = package_type
-        # The unit of the validity period for the resource plan. Valid values:
+        # The unit of the validity period of the resource plan. Valid values:
         # - Month: months.
         # - Year: years.
         self.pricing_cycle = pricing_cycle
-        # The product code. You can obtain the product code by calling the **QueryProductList** operation or referring to the **Alibaba Cloud product code quick reference guide**.
+        # The product code. You can call the **QueryProductList** operation to query the product code, or view the **Alibaba Cloud Product Code Quick Reference Manual**.
         # 
         # This parameter is required.
         self.product_code = product_code
-        # The specification size of the resource plan.
+        # The specifications of the resource plan.
         # 
         # This parameter is required.
         self.specification = specification

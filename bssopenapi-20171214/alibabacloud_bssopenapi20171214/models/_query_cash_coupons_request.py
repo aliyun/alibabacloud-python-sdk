@@ -11,13 +11,13 @@ class QueryCashCouponsRequest(DaraModel):
         expiry_time_end: str = None,
         expiry_time_start: str = None,
     ):
-        # Specifies whether the voucher is valid. Valid values:
+        # Specifies whether the cash coupon is effective. Valid values:
         # - true
         # - false
         self.effective_or_not = effective_or_not
-        # The end of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The end of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.expiry_time_end = expiry_time_end
-        # The start of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.
+        # The start of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.expiry_time_start = expiry_time_start
 
     def validate(self):

@@ -86,7 +86,7 @@ class QueryRedeemResponseBodyData(DaraModel):
         # The number of entries per page.
         self.page_size = page_size
         self.redeem = redeem
-        # The total number of entries.
+        # The total number of records.
         self.total_count = total_count
 
     def validate(self):

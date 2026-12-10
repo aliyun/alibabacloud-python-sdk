@@ -13,9 +13,9 @@ class QueryRedeemRequest(DaraModel):
         page_num: int = None,
         page_size: int = None,
     ):
-        # Specifies whether the redemption ticket is effective. Valid values:
+        # Specifies whether the redemption voucher is effective. Valid values:
         # - true: Effective.
-        # - false: Not effective.
+        # - false: Ineffective.
         # 
         # Default value: false.
         self.effective_or_not = effective_or_not
@@ -25,7 +25,7 @@ class QueryRedeemRequest(DaraModel):
         self.expiry_time_start = expiry_time_start
         # The page number.
         self.page_num = page_num
-        # The number of entries per page. The value cannot exceed 300.
+        # The number of entries per page. The maximum number of entries per page is 300.
         self.page_size = page_size
 
     def validate(self):

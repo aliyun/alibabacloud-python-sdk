@@ -14,13 +14,13 @@ class AddAccountRelationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned.
+        # The status code.
         self.code = code
-        # The data returned.
+        # The data.
         self.data = data
-        # The message returned.
+        # The returned message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -77,9 +77,9 @@ class AddAccountRelationResponseBodyData(DaraModel):
         host_id: str = None,
         relation_id: int = None,
     ):
-        # The IP address of the request
+        # The source IP address of the request.
         self.host_id = host_id
-        # The ID of the financial relationship.
+        # The ID of the account linking relationship.
         self.relation_id = relation_id
 
     def validate(self):

@@ -19,11 +19,13 @@ class QueryCashCouponsResponseBody(DaraModel):
         # The status code.
         self.code = code
         self.data = data
-        # The execution result message.
+        # The description of the execution result.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values: true (the call is successful) and false (the call fails).
+        # Indicates whether the call is successful. Valid values:
+        # - true: The call is successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

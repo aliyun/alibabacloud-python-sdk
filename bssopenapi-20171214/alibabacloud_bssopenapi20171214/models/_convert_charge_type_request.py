@@ -19,7 +19,7 @@ class ConvertChargeTypeRequest(DaraModel):
         # This parameter is required.
         self.instance_id = instance_id
         self.owner_id = owner_id
-        # The subscription period in months. If you convert the billing method to subscription, specify the subscription period. Valid values:
+        # The subscription period in months. If you change the billing method to subscription, you must specify the subscription period. Valid values:
         # - 1 to 9.
         # - 12.
         # - 24.
@@ -35,7 +35,7 @@ class ConvertChargeTypeRequest(DaraModel):
         # - Subscription: subscription.
         # - PayAsYouGo: pay-as-you-go.
         # 
-        # > After a successful call, the resource is changed to the opposite billing method.
+        # > After the call succeeds, the billing method of the resource is changed to the opposite type.
         # 
         # This parameter is required.
         self.subscription_type = subscription_type

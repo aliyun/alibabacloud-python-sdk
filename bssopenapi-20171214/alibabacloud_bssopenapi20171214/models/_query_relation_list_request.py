@@ -18,7 +18,7 @@ class QueryRelationListRequest(DaraModel):
         self.page_num = page_num
         # The number of entries per page. Default value: 20.
         self.page_size = page_size
-        # The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the current effective statuses are queried by default.
+        # The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the system queries the currently effective statuses by default.
         self.status_list = status_list
         # The UID of the Alibaba Cloud account.
         # 

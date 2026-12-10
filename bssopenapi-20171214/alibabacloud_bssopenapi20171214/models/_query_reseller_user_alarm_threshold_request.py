@@ -10,7 +10,7 @@ class QueryResellerUserAlarmThresholdRequest(DaraModel):
         alarm_type: str = None,
         owner_id: int = None,
     ):
-        # The alert type. Required. Valid values: quota_low_balance: Quota low-balance alert.
+        # The alert type. This parameter is required. Valid values: quota_low_balance: low-balance alert for quotas.
         self.alarm_type = alarm_type
         self.owner_id = owner_id
 
