@@ -22,11 +22,11 @@ class DescribeScalingConfigurationsRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number of the scaling configuration list. The starting value is 1.
+        # The page number of the scaling configuration list. Pages start from 1.
         # 
         # Default value: 1.
         self.page_number = page_number
-        # The number of entries per page set in the paging Settings for a paged query. Maximum value: 50.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: 50.
         # 
         # Default value: 10.
         self.page_size = page_size
@@ -36,13 +36,13 @@ class DescribeScalingConfigurationsRequest(DaraModel):
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the scaling configuration to be queried.
+        # The IDs of the scaling configurations that you want to query.
         # 
-        # The query results include both active and inactive scaling configurations. The response parameter LifecycleState identifies the state.
+        # The query results include both active and inactive scaling configurations, which are identified by the `LifecycleState` response parameter.
         self.scaling_configuration_ids = scaling_configuration_ids
-        # The name of the scaling configuration to be queried.
+        # The names of the scaling configurations that you want to query.
         # 
-        # The query results ignore invalid scaling configuration names and do not return an error.
+        # Invalid scaling configuration names are ignored in the query results, and no error is returned.
         self.scaling_configuration_names = scaling_configuration_names
         # The ID of the scaling group. You can query all scaling configurations in the scaling group.
         self.scaling_group_id = scaling_group_id

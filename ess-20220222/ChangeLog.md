@@ -1,3 +1,9 @@
+2026-12-10 Version: 1.15.2
+- Update API CreateScalingConfiguration: add request parameters SecurityOptions.TrustedSystemMode.
+- Update API DescribeScalingConfigurations: add response parameters Body.ScalingConfigurations.$.SecurityOptions.TrustedSystemMode.
+- Update API ModifyScalingConfiguration: add request parameters SecurityOptions.TrustedSystemMode.
+
+
 2026-12-03 Version: 1.15.1
 - Generated python 2022-02-22 for Ess.
 

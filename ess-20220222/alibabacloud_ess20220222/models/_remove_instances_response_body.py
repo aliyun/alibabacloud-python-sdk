@@ -14,7 +14,7 @@ class RemoveInstancesResponseBody(DaraModel):
         request_id: str = None,
         scaling_activity_id: str = None,
     ):
-        # The list of ignored invalid instance information in the request.
+        # The list of information about the ignored invalid instances in the request.
         self.ignored_instances = ignored_instances
         # The request ID.
         self.request_id = request_id
@@ -68,11 +68,11 @@ class RemoveInstancesResponseBodyIgnoredInstances(DaraModel):
         instance_id: str = None,
         message: str = None,
     ):
-        # The code of the reason why the instance is ignored.
+        # The code for the reason why the instance was ignored.
         self.code = code
         # The instance ID of the ignored instance.
         self.instance_id = instance_id
-        # The description of the reason why the instance is ignored.
+        # The description of the reason why the instance was ignored.
         self.message = message
 
     def validate(self):

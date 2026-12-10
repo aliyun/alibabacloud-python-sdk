@@ -14,7 +14,7 @@ class DescribeWarmPoolInstancesRequest(DaraModel):
     ):
         # The maximum number of entries per page for a paged query. Valid values: 1 to 50. Default value: 10.
         self.max_results = max_results
-        # The query token. Set the value to the NextToken value returned from the previous API call. You do not need to specify this parameter for the first call. An empty NextToken indicates that no more results are available.
+        # The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. An empty NextToken indicates that no more results are available.
         self.next_token = next_token
         # The region ID of the scaling group.
         # 

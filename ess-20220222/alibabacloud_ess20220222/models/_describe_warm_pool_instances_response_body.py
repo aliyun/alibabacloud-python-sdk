@@ -85,7 +85,7 @@ class DescribeWarmPoolInstancesResponseBodyWarmPoolInstances(DaraModel):
         scaling_instance_id: str = None,
         zone_id: str = None,
     ):
-        # The time when the ECS instance was added to the warm pool, accurate to seconds. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+        # The time when the ECS instance was added to the warm pool. The time is accurate to seconds and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.created_time = created_time
         # The ID of the ECS instance.
         self.instance_id = instance_id
@@ -95,17 +95,17 @@ class DescribeWarmPoolInstancesResponseBodyWarmPoolInstances(DaraModel):
         self.launch_template_version = launch_template_version
         # The lifecycle state of the ECS instance in the warm pool. Valid values:
         # 
-        # - Pending: Joining. The ECS instance is being added to the warm pool.
+        # - Pending: The ECS instance is being added to the warm pool.
         # 
-        # - Pending:Wait: Joining suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when added to the warm pool and waits for the hook timeout period to end.
+        # - Pending:Wait: The addition is suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when being added to the warm pool and waits for the hook timeout period to end.
         # 
-        # - Removing: Removing. The ECS instance is being removed from the warm pool during a scale-in.
+        # - Removing: The ECS instance is being removed from the warm pool during scale-in.
         # 
-        # - Removing:Wait: Removing suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when removed from the warm pool and waits for the hook timeout period to end.
+        # - Removing:Wait: The removal is suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when being removed from the warm pool and waits for the hook timeout period to end.
         # 
-        # - Running: Running. The ECS instance is successfully added to the warm pool and is in the running state.
+        # - Running: The ECS instance is successfully added to the warm pool and is in the running state.
         # 
-        # - Stopped: Economical mode. The ECS instance is successfully added to the warm pool and is in the stopped state.
+        # - Stopped: The ECS instance is successfully added to the warm pool and is in the stopped state with economical mode enabled.
         self.lifecycle_state = lifecycle_state
         # The private IP address of the instance.
         self.private_ip_address = private_ip_address
@@ -115,9 +115,9 @@ class DescribeWarmPoolInstancesResponseBodyWarmPoolInstances(DaraModel):
         self.scaling_configuration_id = scaling_configuration_id
         # The ID of the scaling group.
         self.scaling_group_id = scaling_group_id
-        # The instance identity in the scaling group, which has a one-to-one correspondence with the ECS instance ID.
+        # The instance identity in the scaling group, which corresponds one-to-one with the ECS instance ID.
         self.scaling_instance_id = scaling_instance_id
-        # The zone ID of the ECS instance.
+        # The ID of the zone to which the ECS instance belongs.
         self.zone_id = zone_id
 
     def validate(self):

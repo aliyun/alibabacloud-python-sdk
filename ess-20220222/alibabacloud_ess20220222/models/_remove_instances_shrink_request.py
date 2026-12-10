@@ -23,11 +23,11 @@ class RemoveInstancesShrinkRequest(DaraModel):
         scaling_group_id: str = None,
         stop_instance_timeout: int = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
         self.client_token = client_token
         # Specifies whether to modify the expected number of instances. Valid values:
         # 
-        # - true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased by the number of removed instances.
+        # - true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased accordingly.
         # - false: After the ECS instances are removed from the scaling group, the expected number of instances remains unchanged.
         # 
         # Default value: true.
@@ -42,7 +42,7 @@ class RemoveInstancesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_ids = instance_ids
-        # The context information of the lifecycle hook.
+        # The context information of the lifecycle hooks.
         self.lifecycle_hook_context_shrink = lifecycle_hook_context_shrink
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -50,14 +50,14 @@ class RemoveInstancesShrinkRequest(DaraModel):
         self.region_id = region_id
         # Specifies the action for the removed ECS instances. Valid values:
         # 
-        # - recycle: The ECS instances are stopped in economical mode.
+        # - recycle: The ECS instances trigger the economical mode.
         # 
         #     > This value takes effect only when `ScalingPolicy` is set to `recycle`.
         # - release: The ECS instances are released.
         # 
         # The ScalingPolicy parameter of CreateScalingGroup specifies the reclaim mode of the scaling group, but the specific action when an instance is removed is determined by the RemovePolicy parameter of RemoveInstances. Examples:
         # 
-        # - If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances are stopped in economical mode.
+        # - If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances trigger the economical mode.
         # - If ScalingPolicy is set to recycle and RemovePolicy is set to release, the ECS instances are released.
         # - If ScalingPolicy is set to release and RemovePolicy is set to recycle, the ECS instances are released.
         # - If ScalingPolicy is set to release and RemovePolicy is set to release, the ECS instances are released.
