@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from typing import List
+
+from darabonba.model import DaraModel
+
+class GenerateSQLCatalogProfilesRequest(DaraModel):
+    def __init__(
+        self,
+        dbinstance_id: str = None,
+        force: bool = None,
+        region_id: str = None,
+        template_ids: List[str] = None,
+    ):
+        # The RDS instance ID.
+        # 
+        # This parameter is required.
+        self.dbinstance_id = dbinstance_id
+        # Specifies whether to forcibly regenerate existing profiles. Default value: false.
+        self.force = force
+        # The region ID.
+        # 
+        # This parameter is required.
+        self.region_id = region_id
+        # The IDs of the templates for which to generate profiles. You can specify 1 to 100 template IDs.
+        # 
+        # This parameter is required.
+        self.template_ids = template_ids
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.dbinstance_id is not None:
+            result['DBInstanceId'] = self.dbinstance_id
+
+        if self.force is not None:
+            result['Force'] = self.force
+
+        if self.region_id is not None:
+            result['RegionId'] = self.region_id
+
+        if self.template_ids is not None:
+            result['TemplateIds'] = self.template_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('DBInstanceId') is not None:
+            self.dbinstance_id = m.get('DBInstanceId')
+
+        if m.get('Force') is not None:
+            self.force = m.get('Force')
+
+        if m.get('RegionId') is not None:
+            self.region_id = m.get('RegionId')
+
+        if m.get('TemplateIds') is not None:
+            self.template_ids = m.get('TemplateIds')
+
+        return self
+

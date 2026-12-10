@@ -447,6 +447,152 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.add_tags_to_resource_with_options_async(request, runtime)
 
+    def aggregate_audit_logs_with_options(
+        self,
+        tmp_req: main_models.AggregateAuditLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AggregateAuditLogsResponse:
+        tmp_req.validate()
+        request = main_models.AggregateAuditLogsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.group_by):
+            request.group_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.group_by, 'GroupBy', 'json')
+        if not DaraCore.is_null(tmp_req.measures):
+            request.measures_shrink = Utils.array_to_string_with_specified_style(tmp_req.measures, 'Measures', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        if not DaraCore.is_null(tmp_req.time_bucket):
+            request.time_bucket_shrink = Utils.array_to_string_with_specified_style(tmp_req.time_bucket, 'TimeBucket', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            query['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.measures_shrink):
+            query['Measures'] = request.measures_shrink
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.require_committed):
+            query['RequireCommitted'] = request.require_committed
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.time_bucket_shrink):
+            query['TimeBucket'] = request.time_bucket_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AggregateAuditLogs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AggregateAuditLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def aggregate_audit_logs_with_options_async(
+        self,
+        tmp_req: main_models.AggregateAuditLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AggregateAuditLogsResponse:
+        tmp_req.validate()
+        request = main_models.AggregateAuditLogsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.group_by):
+            request.group_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.group_by, 'GroupBy', 'json')
+        if not DaraCore.is_null(tmp_req.measures):
+            request.measures_shrink = Utils.array_to_string_with_specified_style(tmp_req.measures, 'Measures', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        if not DaraCore.is_null(tmp_req.time_bucket):
+            request.time_bucket_shrink = Utils.array_to_string_with_specified_style(tmp_req.time_bucket, 'TimeBucket', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            query['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.measures_shrink):
+            query['Measures'] = request.measures_shrink
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.require_committed):
+            query['RequireCommitted'] = request.require_committed
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.time_bucket_shrink):
+            query['TimeBucket'] = request.time_bucket_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AggregateAuditLogs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AggregateAuditLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def aggregate_audit_logs(
+        self,
+        request: main_models.AggregateAuditLogsRequest,
+    ) -> main_models.AggregateAuditLogsResponse:
+        runtime = RuntimeOptions()
+        return self.aggregate_audit_logs_with_options(request, runtime)
+
+    async def aggregate_audit_logs_async(
+        self,
+        request: main_models.AggregateAuditLogsRequest,
+    ) -> main_models.AggregateAuditLogsResponse:
+        runtime = RuntimeOptions()
+        return await self.aggregate_audit_logs_with_options_async(request, runtime)
+
     def allocate_instance_public_connection_with_options(
         self,
         request: main_models.AllocateInstancePublicConnectionRequest,
@@ -2836,6 +2982,124 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAccountResponse:
         runtime = RuntimeOptions()
         return await self.create_account_with_options_async(request, runtime)
+
+    def create_audit_log_export_with_options(
+        self,
+        tmp_req: main_models.CreateAuditLogExportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAuditLogExportResponse:
+        tmp_req.validate()
+        request = main_models.CreateAuditLogExportShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'Fields', 'json')
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.export_format):
+            query['ExportFormat'] = request.export_format
+        if not DaraCore.is_null(request.fields_shrink):
+            query['Fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAuditLogExport',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAuditLogExportResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_audit_log_export_with_options_async(
+        self,
+        tmp_req: main_models.CreateAuditLogExportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAuditLogExportResponse:
+        tmp_req.validate()
+        request = main_models.CreateAuditLogExportShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'Fields', 'json')
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.export_format):
+            query['ExportFormat'] = request.export_format
+        if not DaraCore.is_null(request.fields_shrink):
+            query['Fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAuditLogExport',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAuditLogExportResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_audit_log_export(
+        self,
+        request: main_models.CreateAuditLogExportRequest,
+    ) -> main_models.CreateAuditLogExportResponse:
+        runtime = RuntimeOptions()
+        return self.create_audit_log_export_with_options(request, runtime)
+
+    async def create_audit_log_export_async(
+        self,
+        request: main_models.CreateAuditLogExportRequest,
+    ) -> main_models.CreateAuditLogExportResponse:
+        runtime = RuntimeOptions()
+        return await self.create_audit_log_export_with_options_async(request, runtime)
 
     def create_backup_with_options(
         self,
@@ -10331,6 +10595,306 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_analyticdb_by_primary_dbinstance_with_options_async(request, runtime)
 
+    def describe_audit_data_freshness_with_options(
+        self,
+        request: main_models.DescribeAuditDataFreshnessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditDataFreshnessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditDataFreshness',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditDataFreshnessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_audit_data_freshness_with_options_async(
+        self,
+        request: main_models.DescribeAuditDataFreshnessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditDataFreshnessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditDataFreshness',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditDataFreshnessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_audit_data_freshness(
+        self,
+        request: main_models.DescribeAuditDataFreshnessRequest,
+    ) -> main_models.DescribeAuditDataFreshnessResponse:
+        runtime = RuntimeOptions()
+        return self.describe_audit_data_freshness_with_options(request, runtime)
+
+    async def describe_audit_data_freshness_async(
+        self,
+        request: main_models.DescribeAuditDataFreshnessRequest,
+    ) -> main_models.DescribeAuditDataFreshnessResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_audit_data_freshness_with_options_async(request, runtime)
+
+    def describe_audit_log_export_with_options(
+        self,
+        request: main_models.DescribeAuditLogExportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditLogExportResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.export_id):
+            query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditLogExport',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditLogExportResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_audit_log_export_with_options_async(
+        self,
+        request: main_models.DescribeAuditLogExportRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditLogExportResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.export_id):
+            query['ExportId'] = request.export_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditLogExport',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditLogExportResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_audit_log_export(
+        self,
+        request: main_models.DescribeAuditLogExportRequest,
+    ) -> main_models.DescribeAuditLogExportResponse:
+        runtime = RuntimeOptions()
+        return self.describe_audit_log_export_with_options(request, runtime)
+
+    async def describe_audit_log_export_async(
+        self,
+        request: main_models.DescribeAuditLogExportRequest,
+    ) -> main_models.DescribeAuditLogExportResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_audit_log_export_with_options_async(request, runtime)
+
+    def describe_audit_log_schema_with_options(
+        self,
+        request: main_models.DescribeAuditLogSchemaRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditLogSchemaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.schema_version):
+            query['SchemaVersion'] = request.schema_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditLogSchema',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditLogSchemaResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_audit_log_schema_with_options_async(
+        self,
+        request: main_models.DescribeAuditLogSchemaRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditLogSchemaResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.schema_version):
+            query['SchemaVersion'] = request.schema_version
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditLogSchema',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditLogSchemaResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_audit_log_schema(
+        self,
+        request: main_models.DescribeAuditLogSchemaRequest,
+    ) -> main_models.DescribeAuditLogSchemaResponse:
+        runtime = RuntimeOptions()
+        return self.describe_audit_log_schema_with_options(request, runtime)
+
+    async def describe_audit_log_schema_async(
+        self,
+        request: main_models.DescribeAuditLogSchemaRequest,
+    ) -> main_models.DescribeAuditLogSchemaResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_audit_log_schema_with_options_async(request, runtime)
+
+    def describe_audit_storage_usage_with_options(
+        self,
+        request: main_models.DescribeAuditStorageUsageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditStorageUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditStorageUsage',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditStorageUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_audit_storage_usage_with_options_async(
+        self,
+        request: main_models.DescribeAuditStorageUsageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditStorageUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditStorageUsage',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditStorageUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_audit_storage_usage(
+        self,
+        request: main_models.DescribeAuditStorageUsageRequest,
+    ) -> main_models.DescribeAuditStorageUsageResponse:
+        runtime = RuntimeOptions()
+        return self.describe_audit_storage_usage_with_options(request, runtime)
+
+    async def describe_audit_storage_usage_async(
+        self,
+        request: main_models.DescribeAuditStorageUsageRequest,
+    ) -> main_models.DescribeAuditStorageUsageResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_audit_storage_usage_with_options_async(request, runtime)
+
     def describe_available_classes_with_options(
         self,
         request: main_models.DescribeAvailableClassesRequest,
@@ -17677,6 +18241,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_instance_linked_whitelist_template_with_options_async(request, runtime)
 
+    def describe_intelligent_audit_configs_with_options(
+        self,
+        request: main_models.DescribeIntelligentAuditConfigsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeIntelligentAuditConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.audit_status):
+            query['AuditStatus'] = request.audit_status
+        if not DaraCore.is_null(request.dbinstance_names):
+            query['DBInstanceNames'] = request.dbinstance_names
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeIntelligentAuditConfigs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeIntelligentAuditConfigsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_intelligent_audit_configs_with_options_async(
+        self,
+        request: main_models.DescribeIntelligentAuditConfigsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeIntelligentAuditConfigsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.audit_status):
+            query['AuditStatus'] = request.audit_status
+        if not DaraCore.is_null(request.dbinstance_names):
+            query['DBInstanceNames'] = request.dbinstance_names
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeIntelligentAuditConfigs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeIntelligentAuditConfigsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_intelligent_audit_configs(
+        self,
+        request: main_models.DescribeIntelligentAuditConfigsRequest,
+    ) -> main_models.DescribeIntelligentAuditConfigsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_intelligent_audit_configs_with_options(request, runtime)
+
+    async def describe_intelligent_audit_configs_async(
+        self,
+        request: main_models.DescribeIntelligentAuditConfigsRequest,
+    ) -> main_models.DescribeIntelligentAuditConfigsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_intelligent_audit_configs_with_options_async(request, runtime)
+
     def describe_kms_associate_resources_with_options(
         self,
         request: main_models.DescribeKmsAssociateResourcesRequest,
@@ -22771,6 +23421,218 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_resource_usage_with_options_async(request, runtime)
 
+    def describe_sqlcatalog_template_with_options(
+        self,
+        request: main_models.DescribeSQLCatalogTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSQLCatalogTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.include_anomaly_evidence):
+            query['IncludeAnomalyEvidence'] = request.include_anomaly_evidence
+        if not DaraCore.is_null(request.include_sql):
+            query['IncludeSQL'] = request.include_sql
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSQLCatalogTemplate',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSQLCatalogTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_sqlcatalog_template_with_options_async(
+        self,
+        request: main_models.DescribeSQLCatalogTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSQLCatalogTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.include_anomaly_evidence):
+            query['IncludeAnomalyEvidence'] = request.include_anomaly_evidence
+        if not DaraCore.is_null(request.include_sql):
+            query['IncludeSQL'] = request.include_sql
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSQLCatalogTemplate',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSQLCatalogTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_sqlcatalog_template(
+        self,
+        request: main_models.DescribeSQLCatalogTemplateRequest,
+    ) -> main_models.DescribeSQLCatalogTemplateResponse:
+        runtime = RuntimeOptions()
+        return self.describe_sqlcatalog_template_with_options(request, runtime)
+
+    async def describe_sqlcatalog_template_async(
+        self,
+        request: main_models.DescribeSQLCatalogTemplateRequest,
+    ) -> main_models.DescribeSQLCatalogTemplateResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_sqlcatalog_template_with_options_async(request, runtime)
+
+    def describe_sqlcatalog_templates_with_options(
+        self,
+        request: main_models.DescribeSQLCatalogTemplatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSQLCatalogTemplatesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.database_name):
+            query['DatabaseName'] = request.database_name
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.include_sql):
+            query['IncludeSQL'] = request.include_sql
+        if not DaraCore.is_null(request.include_trend):
+            query['IncludeTrend'] = request.include_trend
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.sqltype):
+            query['SQLType'] = request.sqltype
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.table_keyword):
+            query['TableKeyword'] = request.table_keyword
+        if not DaraCore.is_null(request.time_bucket_interval):
+            query['TimeBucketInterval'] = request.time_bucket_interval
+        if not DaraCore.is_null(request.window_analysis):
+            query['WindowAnalysis'] = request.window_analysis
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSQLCatalogTemplates',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSQLCatalogTemplatesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_sqlcatalog_templates_with_options_async(
+        self,
+        request: main_models.DescribeSQLCatalogTemplatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeSQLCatalogTemplatesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.database_name):
+            query['DatabaseName'] = request.database_name
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.include_sql):
+            query['IncludeSQL'] = request.include_sql
+        if not DaraCore.is_null(request.include_trend):
+            query['IncludeTrend'] = request.include_trend
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.sqltype):
+            query['SQLType'] = request.sqltype
+        if not DaraCore.is_null(request.sort_by):
+            query['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.table_keyword):
+            query['TableKeyword'] = request.table_keyword
+        if not DaraCore.is_null(request.time_bucket_interval):
+            query['TimeBucketInterval'] = request.time_bucket_interval
+        if not DaraCore.is_null(request.window_analysis):
+            query['WindowAnalysis'] = request.window_analysis
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeSQLCatalogTemplates',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeSQLCatalogTemplatesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_sqlcatalog_templates(
+        self,
+        request: main_models.DescribeSQLCatalogTemplatesRequest,
+    ) -> main_models.DescribeSQLCatalogTemplatesResponse:
+        runtime = RuntimeOptions()
+        return self.describe_sqlcatalog_templates_with_options(request, runtime)
+
+    async def describe_sqlcatalog_templates_async(
+        self,
+        request: main_models.DescribeSQLCatalogTemplatesRequest,
+    ) -> main_models.DescribeSQLCatalogTemplatesResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_sqlcatalog_templates_with_options_async(request, runtime)
+
     def describe_sqlcollector_policy_with_options(
         self,
         request: main_models.DescribeSQLCollectorPolicyRequest,
@@ -25388,6 +26250,96 @@ class Client(OpenApiClient):
     ) -> main_models.EvaluateLocalExtendDiskResponse:
         runtime = RuntimeOptions()
         return await self.evaluate_local_extend_disk_with_options_async(request, runtime)
+
+    def generate_sqlcatalog_profiles_with_options(
+        self,
+        tmp_req: main_models.GenerateSQLCatalogProfilesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateSQLCatalogProfilesResponse:
+        tmp_req.validate()
+        request = main_models.GenerateSQLCatalogProfilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.template_ids):
+            request.template_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.template_ids, 'TemplateIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.force):
+            query['Force'] = request.force
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.template_ids_shrink):
+            query['TemplateIds'] = request.template_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateSQLCatalogProfiles',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateSQLCatalogProfilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def generate_sqlcatalog_profiles_with_options_async(
+        self,
+        tmp_req: main_models.GenerateSQLCatalogProfilesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateSQLCatalogProfilesResponse:
+        tmp_req.validate()
+        request = main_models.GenerateSQLCatalogProfilesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.template_ids):
+            request.template_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.template_ids, 'TemplateIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.force):
+            query['Force'] = request.force
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.template_ids_shrink):
+            query['TemplateIds'] = request.template_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateSQLCatalogProfiles',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateSQLCatalogProfilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def generate_sqlcatalog_profiles(
+        self,
+        request: main_models.GenerateSQLCatalogProfilesRequest,
+    ) -> main_models.GenerateSQLCatalogProfilesResponse:
+        runtime = RuntimeOptions()
+        return self.generate_sqlcatalog_profiles_with_options(request, runtime)
+
+    async def generate_sqlcatalog_profiles_async(
+        self,
+        request: main_models.GenerateSQLCatalogProfilesRequest,
+    ) -> main_models.GenerateSQLCatalogProfilesResponse:
+        runtime = RuntimeOptions()
+        return await self.generate_sqlcatalog_profiles_with_options_async(request, runtime)
 
     def get_dbinstance_topology_with_options(
         self,
@@ -32521,6 +33473,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_instance_cross_backup_policy_with_options_async(request, runtime)
 
+    def modify_intelligent_audit_with_options(
+        self,
+        request: main_models.ModifyIntelligentAuditRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyIntelligentAuditResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.audit_retention_days):
+            query['AuditRetentionDays'] = request.audit_retention_days
+        if not DaraCore.is_null(request.audit_switch):
+            query['AuditSwitch'] = request.audit_switch
+        if not DaraCore.is_null(request.dbinstance_name):
+            query['DBInstanceName'] = request.dbinstance_name
+        if not DaraCore.is_null(request.keep_old_audit):
+            query['KeepOldAudit'] = request.keep_old_audit
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyIntelligentAudit',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyIntelligentAuditResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_intelligent_audit_with_options_async(
+        self,
+        request: main_models.ModifyIntelligentAuditRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyIntelligentAuditResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.audit_retention_days):
+            query['AuditRetentionDays'] = request.audit_retention_days
+        if not DaraCore.is_null(request.audit_switch):
+            query['AuditSwitch'] = request.audit_switch
+        if not DaraCore.is_null(request.dbinstance_name):
+            query['DBInstanceName'] = request.dbinstance_name
+        if not DaraCore.is_null(request.keep_old_audit):
+            query['KeepOldAudit'] = request.keep_old_audit
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyIntelligentAudit',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyIntelligentAuditResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_intelligent_audit(
+        self,
+        request: main_models.ModifyIntelligentAuditRequest,
+    ) -> main_models.ModifyIntelligentAuditResponse:
+        runtime = RuntimeOptions()
+        return self.modify_intelligent_audit_with_options(request, runtime)
+
+    async def modify_intelligent_audit_async(
+        self,
+        request: main_models.ModifyIntelligentAuditRequest,
+    ) -> main_models.ModifyIntelligentAuditResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_intelligent_audit_with_options_async(request, runtime)
+
     def modify_masking_rules_with_options(
         self,
         tmp_req: main_models.ModifyMaskingRulesRequest,
@@ -34661,6 +35699,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.modify_resource_group_with_options_async(request, runtime)
 
+    def modify_sqlcatalog_profile_with_options(
+        self,
+        tmp_req: main_models.ModifySQLCatalogProfileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifySQLCatalogProfileResponse:
+        tmp_req.validate()
+        request = main_models.ModifySQLCatalogProfileShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.manual_profile):
+            request.manual_profile_shrink = Utils.array_to_string_with_specified_style(tmp_req.manual_profile, 'ManualProfile', 'json')
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'Tags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.expected_profile_version):
+            query['ExpectedProfileVersion'] = request.expected_profile_version
+        if not DaraCore.is_null(request.manual_profile_shrink):
+            query['ManualProfile'] = request.manual_profile_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.tags_shrink):
+            query['Tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifySQLCatalogProfile',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifySQLCatalogProfileResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_sqlcatalog_profile_with_options_async(
+        self,
+        tmp_req: main_models.ModifySQLCatalogProfileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifySQLCatalogProfileResponse:
+        tmp_req.validate()
+        request = main_models.ModifySQLCatalogProfileShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.manual_profile):
+            request.manual_profile_shrink = Utils.array_to_string_with_specified_style(tmp_req.manual_profile, 'ManualProfile', 'json')
+        if not DaraCore.is_null(tmp_req.tags):
+            request.tags_shrink = Utils.array_to_string_with_specified_style(tmp_req.tags, 'Tags', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.expected_profile_version):
+            query['ExpectedProfileVersion'] = request.expected_profile_version
+        if not DaraCore.is_null(request.manual_profile_shrink):
+            query['ManualProfile'] = request.manual_profile_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.tags_shrink):
+            query['Tags'] = request.tags_shrink
+        if not DaraCore.is_null(request.template_id):
+            query['TemplateId'] = request.template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifySQLCatalogProfile',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifySQLCatalogProfileResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_sqlcatalog_profile(
+        self,
+        request: main_models.ModifySQLCatalogProfileRequest,
+    ) -> main_models.ModifySQLCatalogProfileResponse:
+        runtime = RuntimeOptions()
+        return self.modify_sqlcatalog_profile_with_options(request, runtime)
+
+    async def modify_sqlcatalog_profile_async(
+        self,
+        request: main_models.ModifySQLCatalogProfileRequest,
+    ) -> main_models.ModifySQLCatalogProfileResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_sqlcatalog_profile_with_options_async(request, runtime)
+
     def modify_sqlcollector_policy_with_options(
         self,
         request: main_models.ModifySQLCollectorPolicyRequest,
@@ -35550,6 +36690,132 @@ class Client(OpenApiClient):
     ) -> main_models.PurgeDBInstanceLogResponse:
         runtime = RuntimeOptions()
         return await self.purge_dbinstance_log_with_options_async(request, runtime)
+
+    def query_audit_logs_with_options(
+        self,
+        tmp_req: main_models.QueryAuditLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryAuditLogsResponse:
+        tmp_req.validate()
+        request = main_models.QueryAuditLogsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'Fields', 'json')
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.fields_shrink):
+            query['Fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryAuditLogs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryAuditLogsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_audit_logs_with_options_async(
+        self,
+        tmp_req: main_models.QueryAuditLogsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryAuditLogsResponse:
+        tmp_req.validate()
+        request = main_models.QueryAuditLogsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.fields):
+            request.fields_shrink = Utils.array_to_string_with_specified_style(tmp_req.fields, 'Fields', 'json')
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'Filter', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.fields_shrink):
+            query['Fields'] = request.fields_shrink
+        if not DaraCore.is_null(request.filter_shrink):
+            query['Filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.node_id):
+            query['NodeId'] = request.node_id
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryAuditLogs',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryAuditLogsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_audit_logs(
+        self,
+        request: main_models.QueryAuditLogsRequest,
+    ) -> main_models.QueryAuditLogsResponse:
+        runtime = RuntimeOptions()
+        return self.query_audit_logs_with_options(request, runtime)
+
+    async def query_audit_logs_async(
+        self,
+        request: main_models.QueryAuditLogsRequest,
+    ) -> main_models.QueryAuditLogsResponse:
+        runtime = RuntimeOptions()
+        return await self.query_audit_logs_with_options_async(request, runtime)
 
     def query_notify_with_options(
         self,

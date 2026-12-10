@@ -14,6 +14,10 @@ from ._add_rcinstances_to_deployment_set_response import AddRCInstancesToDeploym
 from ._add_tags_to_resource_request import AddTagsToResourceRequest
 from ._add_tags_to_resource_response_body import AddTagsToResourceResponseBody
 from ._add_tags_to_resource_response import AddTagsToResourceResponse
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequest
+from ._aggregate_audit_logs_shrink_request import AggregateAuditLogsShrinkRequest
+from ._aggregate_audit_logs_response_body import AggregateAuditLogsResponseBody
+from ._aggregate_audit_logs_response import AggregateAuditLogsResponse
 from ._allocate_instance_public_connection_request import AllocateInstancePublicConnectionRequest
 from ._allocate_instance_public_connection_response_body import AllocateInstancePublicConnectionResponseBody
 from ._allocate_instance_public_connection_response import AllocateInstancePublicConnectionResponse
@@ -93,6 +97,10 @@ from ._copy_database_between_instances_response import CopyDatabaseBetweenInstan
 from ._create_account_request import CreateAccountRequest
 from ._create_account_response_body import CreateAccountResponseBody
 from ._create_account_response import CreateAccountResponse
+from ._create_audit_log_export_request import CreateAuditLogExportRequest
+from ._create_audit_log_export_shrink_request import CreateAuditLogExportShrinkRequest
+from ._create_audit_log_export_response_body import CreateAuditLogExportResponseBody
+from ._create_audit_log_export_response import CreateAuditLogExportResponse
 from ._create_backup_request import CreateBackupRequest
 from ._create_backup_response_body import CreateBackupResponseBody
 from ._create_backup_response import CreateBackupResponse
@@ -315,6 +323,18 @@ from ._describe_all_whitelist_template_response import DescribeAllWhitelistTempl
 from ._describe_analyticdb_by_primary_dbinstance_request import DescribeAnalyticdbByPrimaryDBInstanceRequest
 from ._describe_analyticdb_by_primary_dbinstance_response_body import DescribeAnalyticdbByPrimaryDBInstanceResponseBody
 from ._describe_analyticdb_by_primary_dbinstance_response import DescribeAnalyticdbByPrimaryDBInstanceResponse
+from ._describe_audit_data_freshness_request import DescribeAuditDataFreshnessRequest
+from ._describe_audit_data_freshness_response_body import DescribeAuditDataFreshnessResponseBody
+from ._describe_audit_data_freshness_response import DescribeAuditDataFreshnessResponse
+from ._describe_audit_log_export_request import DescribeAuditLogExportRequest
+from ._describe_audit_log_export_response_body import DescribeAuditLogExportResponseBody
+from ._describe_audit_log_export_response import DescribeAuditLogExportResponse
+from ._describe_audit_log_schema_request import DescribeAuditLogSchemaRequest
+from ._describe_audit_log_schema_response_body import DescribeAuditLogSchemaResponseBody
+from ._describe_audit_log_schema_response import DescribeAuditLogSchemaResponse
+from ._describe_audit_storage_usage_request import DescribeAuditStorageUsageRequest
+from ._describe_audit_storage_usage_response_body import DescribeAuditStorageUsageResponseBody
+from ._describe_audit_storage_usage_response import DescribeAuditStorageUsageResponse
 from ._describe_available_classes_request import DescribeAvailableClassesRequest
 from ._describe_available_classes_response_body import DescribeAvailableClassesResponseBody
 from ._describe_available_classes_response import DescribeAvailableClassesResponse
@@ -540,6 +560,9 @@ from ._describe_instance_keywords_response import DescribeInstanceKeywordsRespon
 from ._describe_instance_linked_whitelist_template_request import DescribeInstanceLinkedWhitelistTemplateRequest
 from ._describe_instance_linked_whitelist_template_response_body import DescribeInstanceLinkedWhitelistTemplateResponseBody
 from ._describe_instance_linked_whitelist_template_response import DescribeInstanceLinkedWhitelistTemplateResponse
+from ._describe_intelligent_audit_configs_request import DescribeIntelligentAuditConfigsRequest
+from ._describe_intelligent_audit_configs_response_body import DescribeIntelligentAuditConfigsResponseBody
+from ._describe_intelligent_audit_configs_response import DescribeIntelligentAuditConfigsResponse
 from ._describe_kms_associate_resources_request import DescribeKmsAssociateResourcesRequest
 from ._describe_kms_associate_resources_response_body import DescribeKmsAssociateResourcesResponseBody
 from ._describe_kms_associate_resources_response import DescribeKmsAssociateResourcesResponse
@@ -710,6 +733,12 @@ from ._describe_resource_details_response import DescribeResourceDetailsResponse
 from ._describe_resource_usage_request import DescribeResourceUsageRequest
 from ._describe_resource_usage_response_body import DescribeResourceUsageResponseBody
 from ._describe_resource_usage_response import DescribeResourceUsageResponse
+from ._describe_sqlcatalog_template_request import DescribeSQLCatalogTemplateRequest
+from ._describe_sqlcatalog_template_response_body import DescribeSQLCatalogTemplateResponseBody
+from ._describe_sqlcatalog_template_response import DescribeSQLCatalogTemplateResponse
+from ._describe_sqlcatalog_templates_request import DescribeSQLCatalogTemplatesRequest
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBody
+from ._describe_sqlcatalog_templates_response import DescribeSQLCatalogTemplatesResponse
 from ._describe_sqlcollector_policy_request import DescribeSQLCollectorPolicyRequest
 from ._describe_sqlcollector_policy_response_body import DescribeSQLCollectorPolicyResponseBody
 from ._describe_sqlcollector_policy_response import DescribeSQLCollectorPolicyResponse
@@ -791,6 +820,10 @@ from ._enable_backup_encryption_response import EnableBackupEncryptionResponse
 from ._evaluate_local_extend_disk_request import EvaluateLocalExtendDiskRequest
 from ._evaluate_local_extend_disk_response_body import EvaluateLocalExtendDiskResponseBody
 from ._evaluate_local_extend_disk_response import EvaluateLocalExtendDiskResponse
+from ._generate_sqlcatalog_profiles_request import GenerateSQLCatalogProfilesRequest
+from ._generate_sqlcatalog_profiles_shrink_request import GenerateSQLCatalogProfilesShrinkRequest
+from ._generate_sqlcatalog_profiles_response_body import GenerateSQLCatalogProfilesResponseBody
+from ._generate_sqlcatalog_profiles_response import GenerateSQLCatalogProfilesResponse
 from ._get_dbinstance_topology_request import GetDBInstanceTopologyRequest
 from ._get_dbinstance_topology_response_body import GetDBInstanceTopologyResponseBody
 from ._get_dbinstance_topology_response import GetDBInstanceTopologyResponse
@@ -1003,6 +1036,9 @@ from ._modify_instance_auto_renewal_attribute_response import ModifyInstanceAuto
 from ._modify_instance_cross_backup_policy_request import ModifyInstanceCrossBackupPolicyRequest
 from ._modify_instance_cross_backup_policy_response_body import ModifyInstanceCrossBackupPolicyResponseBody
 from ._modify_instance_cross_backup_policy_response import ModifyInstanceCrossBackupPolicyResponse
+from ._modify_intelligent_audit_request import ModifyIntelligentAuditRequest
+from ._modify_intelligent_audit_response_body import ModifyIntelligentAuditResponseBody
+from ._modify_intelligent_audit_response import ModifyIntelligentAuditResponse
 from ._modify_masking_rules_request import ModifyMaskingRulesRequest
 from ._modify_masking_rules_shrink_request import ModifyMaskingRulesShrinkRequest
 from ._modify_masking_rules_response_body import ModifyMaskingRulesResponseBody
@@ -1072,6 +1108,10 @@ from ._modify_readonly_instance_delay_replication_time_response import ModifyRea
 from ._modify_resource_group_request import ModifyResourceGroupRequest
 from ._modify_resource_group_response_body import ModifyResourceGroupResponseBody
 from ._modify_resource_group_response import ModifyResourceGroupResponse
+from ._modify_sqlcatalog_profile_request import ModifySQLCatalogProfileRequest
+from ._modify_sqlcatalog_profile_shrink_request import ModifySQLCatalogProfileShrinkRequest
+from ._modify_sqlcatalog_profile_response_body import ModifySQLCatalogProfileResponseBody
+from ._modify_sqlcatalog_profile_response import ModifySQLCatalogProfileResponse
 from ._modify_sqlcollector_policy_request import ModifySQLCollectorPolicyRequest
 from ._modify_sqlcollector_policy_response_body import ModifySQLCollectorPolicyResponseBody
 from ._modify_sqlcollector_policy_response import ModifySQLCollectorPolicyResponse
@@ -1100,6 +1140,10 @@ from ._precheck_duck_dbdependency_response import PrecheckDuckDBDependencyRespon
 from ._purge_dbinstance_log_request import PurgeDBInstanceLogRequest
 from ._purge_dbinstance_log_response_body import PurgeDBInstanceLogResponseBody
 from ._purge_dbinstance_log_response import PurgeDBInstanceLogResponse
+from ._query_audit_logs_request import QueryAuditLogsRequest
+from ._query_audit_logs_shrink_request import QueryAuditLogsShrinkRequest
+from ._query_audit_logs_response_body import QueryAuditLogsResponseBody
+from ._query_audit_logs_response import QueryAuditLogsResponse
 from ._query_notify_request import QueryNotifyRequest
 from ._query_notify_response_body import QueryNotifyResponseBody
 from ._query_notify_response import QueryNotifyResponse
@@ -1285,6 +1329,16 @@ from ._validate_import_task_response_body import ValidateImportTaskResponseBody
 from ._validate_import_task_response import ValidateImportTaskResponse
 from ._add_rcinstances_to_deployment_set_response_body import AddRCInstancesToDeploymentSetResponseBodyResults
 from ._add_tags_to_resource_request import AddTagsToResourceRequestTag
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestFilterFilters
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestFilter
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestMeasuresFilterFilters
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestMeasuresFilter
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestMeasures
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestOrderBy
+from ._aggregate_audit_logs_request import AggregateAuditLogsRequestTimeBucket
+from ._aggregate_audit_logs_response_body import AggregateAuditLogsResponseBodyColumns
+from ._aggregate_audit_logs_response_body import AggregateAuditLogsResponseBodyDataCompleteness
+from ._aggregate_audit_logs_response_body import AggregateAuditLogsResponseBodyStatistics
 from ._attach_rcinstances_response_body import AttachRCInstancesResponseBodyResponses
 from ._attach_whitelist_template_to_instance_response_body import AttachWhitelistTemplateToInstanceResponseBodyData
 from ._authorize_rcsecurity_group_permission_request import AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions
@@ -1293,6 +1347,9 @@ from ._calculate_dbinstance_weight_response_body import CalculateDBInstanceWeigh
 from ._clone_dbinstance_request import CloneDBInstanceRequestServerlessConfig
 from ._clone_dbinstance_request import CloneDBInstanceRequestTag
 from ._clone_dbinstance_shrink_request import CloneDBInstanceShrinkRequestTag
+from ._create_audit_log_export_request import CreateAuditLogExportRequestFilterFilters
+from ._create_audit_log_export_request import CreateAuditLogExportRequestFilter
+from ._create_audit_log_export_request import CreateAuditLogExportRequestOrderBy
 from ._create_dbinstance_request import CreateDBInstanceRequestServerlessConfig
 from ._create_dbinstance_request import CreateDBInstanceRequestTag
 from ._create_dbinstance_shrink_request import CreateDBInstanceShrinkRequestTag
@@ -1328,6 +1385,8 @@ from ._describe_active_operation_maintain_conf_response_body import DescribeActi
 from ._describe_active_operation_tasks_response_body import DescribeActiveOperationTasksResponseBodyItems
 from ._describe_all_whitelist_template_response_body import DescribeAllWhitelistTemplateResponseBodyDataTemplates
 from ._describe_all_whitelist_template_response_body import DescribeAllWhitelistTemplateResponseBodyData
+from ._describe_audit_data_freshness_response_body import DescribeAuditDataFreshnessResponseBodyDataCompleteness
+from ._describe_audit_log_schema_response_body import DescribeAuditLogSchemaResponseBodyColumns
 from ._describe_available_classes_response_body import DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange
 from ._describe_available_classes_response_body import DescribeAvailableClassesResponseBodyDBInstanceClasses
 from ._describe_available_cross_region_response_body import DescribeAvailableCrossRegionResponseBodyRegions
@@ -1482,6 +1541,7 @@ from ._describe_instance_auto_renewal_attribute_response_body import DescribeIns
 from ._describe_instance_keywords_response_body import DescribeInstanceKeywordsResponseBodyWords
 from ._describe_instance_linked_whitelist_template_response_body import DescribeInstanceLinkedWhitelistTemplateResponseBodyDataTemplates
 from ._describe_instance_linked_whitelist_template_response_body import DescribeInstanceLinkedWhitelistTemplateResponseBodyData
+from ._describe_intelligent_audit_configs_response_body import DescribeIntelligentAuditConfigsResponseBodyItems
 from ._describe_kms_associate_resources_response_body import DescribeKmsAssociateResourcesResponseBodyAssociateDBInstances
 from ._describe_log_backup_files_response_body import DescribeLogBackupFilesResponseBodyItemsBinLogFile
 from ._describe_log_backup_files_response_body import DescribeLogBackupFilesResponseBodyItems
@@ -1631,6 +1691,13 @@ from ._describe_renewal_price_response_body import DescribeRenewalPriceResponseB
 from ._describe_renewal_price_response_body import DescribeRenewalPriceResponseBodyRules
 from ._describe_replication_link_logs_response_body import DescribeReplicationLinkLogsResponseBodyItems
 from ._describe_resource_details_response_body import DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel
+from ._describe_sqlcatalog_template_response_body import DescribeSQLCatalogTemplateResponseBodyTemplate
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyDataCompleteness
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyTemplates
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyTrendPoints
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics
+from ._describe_sqlcatalog_templates_response_body import DescribeSQLCatalogTemplatesResponseBodyTrendTemplates
 from ._describe_sqllog_files_response_body import DescribeSQLLogFilesResponseBodyItemsLogFile
 from ._describe_sqllog_files_response_body import DescribeSQLLogFilesResponseBodyItems
 from ._describe_sqllog_records_response_body import DescribeSQLLogRecordsResponseBodyItemsSQLRecord
@@ -1670,6 +1737,7 @@ from ._describe_whitelist_template_response_body import DescribeWhitelistTemplat
 from ._describe_whitelist_template_response_body import DescribeWhitelistTemplateResponseBodyData
 from ._describe_whitelist_template_linked_instance_response_body import DescribeWhitelistTemplateLinkedInstanceResponseBodyData
 from ._detach_whitelist_template_to_instance_response_body import DetachWhitelistTemplateToInstanceResponseBodyData
+from ._generate_sqlcatalog_profiles_response_body import GenerateSQLCatalogProfilesResponseBodyTasks
 from ._get_dbinstance_topology_response_body import GetDBInstanceTopologyResponseBodyDataConnections
 from ._get_dbinstance_topology_response_body import GetDBInstanceTopologyResponseBodyDataNodes
 from ._get_dbinstance_topology_response_body import GetDBInstanceTopologyResponseBodyData
@@ -1705,6 +1773,12 @@ from ._modify_whitelist_template_response_body import ModifyWhitelistTemplateRes
 from ._pre_check_create_order_for_delete_dbnodes_response_body import PreCheckCreateOrderForDeleteDBNodesResponseBodyFailuresFailures
 from ._pre_check_create_order_for_delete_dbnodes_response_body import PreCheckCreateOrderForDeleteDBNodesResponseBodyFailures
 from ._precheck_duck_dbdependency_response_body import PrecheckDuckDBDependencyResponseBodyFailedCheckItems
+from ._query_audit_logs_request import QueryAuditLogsRequestFilterFilters
+from ._query_audit_logs_request import QueryAuditLogsRequestFilter
+from ._query_audit_logs_request import QueryAuditLogsRequestOrderBy
+from ._query_audit_logs_response_body import QueryAuditLogsResponseBodyColumns
+from ._query_audit_logs_response_body import QueryAuditLogsResponseBodyDataCompleteness
+from ._query_audit_logs_response_body import QueryAuditLogsResponseBodyStatistics
 from ._query_notify_response_body import QueryNotifyResponseBodyDataNotifyItemList
 from ._query_notify_response_body import QueryNotifyResponseBodyData
 from ._remove_rcinstances_from_deployment_set_response_body import RemoveRCInstancesFromDeploymentSetResponseBodyResults
@@ -1734,6 +1808,10 @@ __all__ = [
     AddTagsToResourceRequest,
     AddTagsToResourceResponseBody,
     AddTagsToResourceResponse,
+    AggregateAuditLogsRequest,
+    AggregateAuditLogsShrinkRequest,
+    AggregateAuditLogsResponseBody,
+    AggregateAuditLogsResponse,
     AllocateInstancePublicConnectionRequest,
     AllocateInstancePublicConnectionResponseBody,
     AllocateInstancePublicConnectionResponse,
@@ -1813,6 +1891,10 @@ __all__ = [
     CreateAccountRequest,
     CreateAccountResponseBody,
     CreateAccountResponse,
+    CreateAuditLogExportRequest,
+    CreateAuditLogExportShrinkRequest,
+    CreateAuditLogExportResponseBody,
+    CreateAuditLogExportResponse,
     CreateBackupRequest,
     CreateBackupResponseBody,
     CreateBackupResponse,
@@ -2035,6 +2117,18 @@ __all__ = [
     DescribeAnalyticdbByPrimaryDBInstanceRequest,
     DescribeAnalyticdbByPrimaryDBInstanceResponseBody,
     DescribeAnalyticdbByPrimaryDBInstanceResponse,
+    DescribeAuditDataFreshnessRequest,
+    DescribeAuditDataFreshnessResponseBody,
+    DescribeAuditDataFreshnessResponse,
+    DescribeAuditLogExportRequest,
+    DescribeAuditLogExportResponseBody,
+    DescribeAuditLogExportResponse,
+    DescribeAuditLogSchemaRequest,
+    DescribeAuditLogSchemaResponseBody,
+    DescribeAuditLogSchemaResponse,
+    DescribeAuditStorageUsageRequest,
+    DescribeAuditStorageUsageResponseBody,
+    DescribeAuditStorageUsageResponse,
     DescribeAvailableClassesRequest,
     DescribeAvailableClassesResponseBody,
     DescribeAvailableClassesResponse,
@@ -2260,6 +2354,9 @@ __all__ = [
     DescribeInstanceLinkedWhitelistTemplateRequest,
     DescribeInstanceLinkedWhitelistTemplateResponseBody,
     DescribeInstanceLinkedWhitelistTemplateResponse,
+    DescribeIntelligentAuditConfigsRequest,
+    DescribeIntelligentAuditConfigsResponseBody,
+    DescribeIntelligentAuditConfigsResponse,
     DescribeKmsAssociateResourcesRequest,
     DescribeKmsAssociateResourcesResponseBody,
     DescribeKmsAssociateResourcesResponse,
@@ -2430,6 +2527,12 @@ __all__ = [
     DescribeResourceUsageRequest,
     DescribeResourceUsageResponseBody,
     DescribeResourceUsageResponse,
+    DescribeSQLCatalogTemplateRequest,
+    DescribeSQLCatalogTemplateResponseBody,
+    DescribeSQLCatalogTemplateResponse,
+    DescribeSQLCatalogTemplatesRequest,
+    DescribeSQLCatalogTemplatesResponseBody,
+    DescribeSQLCatalogTemplatesResponse,
     DescribeSQLCollectorPolicyRequest,
     DescribeSQLCollectorPolicyResponseBody,
     DescribeSQLCollectorPolicyResponse,
@@ -2511,6 +2614,10 @@ __all__ = [
     EvaluateLocalExtendDiskRequest,
     EvaluateLocalExtendDiskResponseBody,
     EvaluateLocalExtendDiskResponse,
+    GenerateSQLCatalogProfilesRequest,
+    GenerateSQLCatalogProfilesShrinkRequest,
+    GenerateSQLCatalogProfilesResponseBody,
+    GenerateSQLCatalogProfilesResponse,
     GetDBInstanceTopologyRequest,
     GetDBInstanceTopologyResponseBody,
     GetDBInstanceTopologyResponse,
@@ -2723,6 +2830,9 @@ __all__ = [
     ModifyInstanceCrossBackupPolicyRequest,
     ModifyInstanceCrossBackupPolicyResponseBody,
     ModifyInstanceCrossBackupPolicyResponse,
+    ModifyIntelligentAuditRequest,
+    ModifyIntelligentAuditResponseBody,
+    ModifyIntelligentAuditResponse,
     ModifyMaskingRulesRequest,
     ModifyMaskingRulesShrinkRequest,
     ModifyMaskingRulesResponseBody,
@@ -2792,6 +2902,10 @@ __all__ = [
     ModifyResourceGroupRequest,
     ModifyResourceGroupResponseBody,
     ModifyResourceGroupResponse,
+    ModifySQLCatalogProfileRequest,
+    ModifySQLCatalogProfileShrinkRequest,
+    ModifySQLCatalogProfileResponseBody,
+    ModifySQLCatalogProfileResponse,
     ModifySQLCollectorPolicyRequest,
     ModifySQLCollectorPolicyResponseBody,
     ModifySQLCollectorPolicyResponse,
@@ -2820,6 +2934,10 @@ __all__ = [
     PurgeDBInstanceLogRequest,
     PurgeDBInstanceLogResponseBody,
     PurgeDBInstanceLogResponse,
+    QueryAuditLogsRequest,
+    QueryAuditLogsShrinkRequest,
+    QueryAuditLogsResponseBody,
+    QueryAuditLogsResponse,
     QueryNotifyRequest,
     QueryNotifyResponseBody,
     QueryNotifyResponse,
@@ -3005,6 +3123,16 @@ __all__ = [
     ValidateImportTaskResponse,
     AddRCInstancesToDeploymentSetResponseBodyResults,
     AddTagsToResourceRequestTag,
+    AggregateAuditLogsRequestFilterFilters,
+    AggregateAuditLogsRequestFilter,
+    AggregateAuditLogsRequestMeasuresFilterFilters,
+    AggregateAuditLogsRequestMeasuresFilter,
+    AggregateAuditLogsRequestMeasures,
+    AggregateAuditLogsRequestOrderBy,
+    AggregateAuditLogsRequestTimeBucket,
+    AggregateAuditLogsResponseBodyColumns,
+    AggregateAuditLogsResponseBodyDataCompleteness,
+    AggregateAuditLogsResponseBodyStatistics,
     AttachRCInstancesResponseBodyResponses,
     AttachWhitelistTemplateToInstanceResponseBodyData,
     AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions,
@@ -3013,6 +3141,9 @@ __all__ = [
     CloneDBInstanceRequestServerlessConfig,
     CloneDBInstanceRequestTag,
     CloneDBInstanceShrinkRequestTag,
+    CreateAuditLogExportRequestFilterFilters,
+    CreateAuditLogExportRequestFilter,
+    CreateAuditLogExportRequestOrderBy,
     CreateDBInstanceRequestServerlessConfig,
     CreateDBInstanceRequestTag,
     CreateDBInstanceShrinkRequestTag,
@@ -3048,6 +3179,8 @@ __all__ = [
     DescribeActiveOperationTasksResponseBodyItems,
     DescribeAllWhitelistTemplateResponseBodyDataTemplates,
     DescribeAllWhitelistTemplateResponseBodyData,
+    DescribeAuditDataFreshnessResponseBodyDataCompleteness,
+    DescribeAuditLogSchemaResponseBodyColumns,
     DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange,
     DescribeAvailableClassesResponseBodyDBInstanceClasses,
     DescribeAvailableCrossRegionResponseBodyRegions,
@@ -3202,6 +3335,7 @@ __all__ = [
     DescribeInstanceKeywordsResponseBodyWords,
     DescribeInstanceLinkedWhitelistTemplateResponseBodyDataTemplates,
     DescribeInstanceLinkedWhitelistTemplateResponseBodyData,
+    DescribeIntelligentAuditConfigsResponseBodyItems,
     DescribeKmsAssociateResourcesResponseBodyAssociateDBInstances,
     DescribeLogBackupFilesResponseBodyItemsBinLogFile,
     DescribeLogBackupFilesResponseBodyItems,
@@ -3351,6 +3485,13 @@ __all__ = [
     DescribeRenewalPriceResponseBodyRules,
     DescribeReplicationLinkLogsResponseBodyItems,
     DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel,
+    DescribeSQLCatalogTemplateResponseBodyTemplate,
+    DescribeSQLCatalogTemplatesResponseBodyDataCompleteness,
+    DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics,
+    DescribeSQLCatalogTemplatesResponseBodyTemplates,
+    DescribeSQLCatalogTemplatesResponseBodyTrendPoints,
+    DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics,
+    DescribeSQLCatalogTemplatesResponseBodyTrendTemplates,
     DescribeSQLLogFilesResponseBodyItemsLogFile,
     DescribeSQLLogFilesResponseBodyItems,
     DescribeSQLLogRecordsResponseBodyItemsSQLRecord,
@@ -3390,6 +3531,7 @@ __all__ = [
     DescribeWhitelistTemplateResponseBodyData,
     DescribeWhitelistTemplateLinkedInstanceResponseBodyData,
     DetachWhitelistTemplateToInstanceResponseBodyData,
+    GenerateSQLCatalogProfilesResponseBodyTasks,
     GetDBInstanceTopologyResponseBodyDataConnections,
     GetDBInstanceTopologyResponseBodyDataNodes,
     GetDBInstanceTopologyResponseBodyData,
@@ -3425,6 +3567,12 @@ __all__ = [
     PreCheckCreateOrderForDeleteDBNodesResponseBodyFailuresFailures,
     PreCheckCreateOrderForDeleteDBNodesResponseBodyFailures,
     PrecheckDuckDBDependencyResponseBodyFailedCheckItems,
+    QueryAuditLogsRequestFilterFilters,
+    QueryAuditLogsRequestFilter,
+    QueryAuditLogsRequestOrderBy,
+    QueryAuditLogsResponseBodyColumns,
+    QueryAuditLogsResponseBodyDataCompleteness,
+    QueryAuditLogsResponseBodyStatistics,
     QueryNotifyResponseBodyDataNotifyItemList,
     QueryNotifyResponseBodyData,
     RemoveRCInstancesFromDeploymentSetResponseBodyResults,

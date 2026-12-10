@@ -1,3 +1,19 @@
+2026-12-10 Version: 16.3.0
+- Support API AggregateAuditLogs.
+- Support API CreateAuditLogExport.
+- Support API DescribeAuditDataFreshness.
+- Support API DescribeAuditLogExport.
+- Support API DescribeAuditLogSchema.
+- Support API DescribeAuditStorageUsage.
+- Support API DescribeIntelligentAuditConfigs.
+- Support API DescribeSQLCatalogTemplate.
+- Support API DescribeSQLCatalogTemplates.
+- Support API GenerateSQLCatalogProfiles.
+- Support API ModifyIntelligentAudit.
+- Support API ModifySQLCatalogProfile.
+- Support API QueryAuditLogs.
+
+
 2026-12-09 Version: 16.2.2
 - Update API DescribeBackupPolicy: add response parameters Body.DisablePublicAccess.
 - Update API DescribeBackupPolicy: add response parameters Body.HighFrequencyBackupRetentionPeriod.
