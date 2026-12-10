@@ -1,3 +1,14 @@
+2026-12-10 Version: 4.0.11
+- Update API CreateVpcEndpoint: add request parameters LinkType.
+- Update API CreateVpcEndpoint: add request parameters ResourceConfigurationId.
+- Update API GetVpcEndpointAttribute: add response parameters Body.LinkType.
+- Update API GetVpcEndpointAttribute: add response parameters Body.ResourceConfigurationId.
+- Update API ListVpcEndpoints: add request parameters ResourceConfigurationId.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.LinkType.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.ResourceConfigurationId.
+- Update API UpdateVpcEndpointAttribute: add request parameters LinkType.
+
+
 2026-12-04 Version: 4.0.10
 - Generated python 2020-04-15 for Privatelink.
 

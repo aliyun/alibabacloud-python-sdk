@@ -16,15 +16,15 @@ class ListVpcEndpointsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The endpoint information.
+        # The endpoints.
         self.endpoints = endpoints
         # The number of entries per page.
         self.max_results = max_results
         # The pagination token for the next query. Valid values:
-        # - If **NextToken** is empty, no subsequent query is required.
+        # - If **NextToken** is empty, no next query is required.
         # - If **NextToken** is returned, the value indicates the token for the next query.
         self.next_token = next_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count
@@ -96,9 +96,11 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         endpoint_name: str = None,
         endpoint_status: str = None,
         endpoint_type: str = None,
+        link_type: str = None,
         policy_document: str = None,
         protected_enabled: bool = None,
         region_id: str = None,
+        resource_configuration_id: str = None,
         resource_group_id: str = None,
         resource_owner: bool = None,
         service_id: str = None,
@@ -115,9 +117,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         self.address_ip_version = address_ip_version
         # The connection bandwidth of the endpoint. Unit: Mbit/s.
         self.bandwidth = bandwidth
-        # Endpoint connection status of the endpoint. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: Endpoint connection is being modified.
+        # - **Pending**: The connection is being modified.
         # 
         # - **Connecting**: The endpoint is being connected.
         # 
@@ -127,7 +129,7 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         # 
         # - **Disconnected**: The endpoint is disconnected.
         # 
-        # - **Deleting**: Endpoint connection is being deleted.
+        # - **Deleting**: The connection is being deleted.
         # 
         # - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
         self.connection_status = connection_status
@@ -139,7 +141,7 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         # 
         # - **Normal**: normal.
         # 
-        # - **FinancialLocked**: financial lock due to overdue payment.
+        # - **FinancialLocked**: financial lock.
         self.endpoint_business_status = endpoint_business_status
         # The description of the endpoint.
         self.endpoint_description = endpoint_description
@@ -166,9 +168,13 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         # - **Reverse**: reverse endpoint.
         # - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
         self.endpoint_type = endpoint_type
+        # The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+        # - Platinum: Platinum.
+        # - Gold: Gold.
+        self.link_type = link_type
         # The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
+        # Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
         # 
         # - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
         # 
@@ -176,6 +182,8 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         self.protected_enabled = protected_enabled
         # The region ID of the endpoint.
         self.region_id = region_id
+        # The ID of the resource configuration associated with the endpoint.
+        self.resource_configuration_id = resource_configuration_id
         # The resource instance ID.
         self.resource_group_id = resource_group_id
         # Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
@@ -194,7 +202,7 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         self.tags = tags
         # The VPC to which the endpoint belongs.
         self.vpc_id = vpc_id
-        # Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+        # Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
         # - **true**: yes.
         # 
         # - **false**: no.
@@ -247,6 +255,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         if self.endpoint_type is not None:
             result['EndpointType'] = self.endpoint_type
 
+        if self.link_type is not None:
+            result['LinkType'] = self.link_type
+
         if self.policy_document is not None:
             result['PolicyDocument'] = self.policy_document
 
@@ -255,6 +266,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
+
+        if self.resource_configuration_id is not None:
+            result['ResourceConfigurationId'] = self.resource_configuration_id
 
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
@@ -322,6 +336,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
         if m.get('EndpointType') is not None:
             self.endpoint_type = m.get('EndpointType')
 
+        if m.get('LinkType') is not None:
+            self.link_type = m.get('LinkType')
+
         if m.get('PolicyDocument') is not None:
             self.policy_document = m.get('PolicyDocument')
 
@@ -330,6 +347,9 @@ class ListVpcEndpointsResponseBodyEndpoints(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceConfigurationId') is not None:
+            self.resource_configuration_id = m.get('ResourceConfigurationId')
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')

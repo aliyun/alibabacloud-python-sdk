@@ -34,19 +34,19 @@ class CreateVpcEndpointResponseBody(DaraModel):
         self.bandwidth = bandwidth
         # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: Updating.
+        # - **Pending**: being modified.
         # 
-        # - **Connecting**: Connecting.
+        # - **Connecting**: being connected.
         # 
-        # - **Connected**: Connected.
+        # - **Connected**: connected.
         # 
-        # - **Disconnecting**: Disconnecting.
+        # - **Disconnecting**: being disconnected.
         # 
-        # - **Disconnected**: Disconnected.
+        # - **Disconnected**: disconnected.
         # 
-        # - **Deleting**: Deleting.
+        # - **Deleting**: being deleted.
         self.connection_status = connection_status
-        # The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+        # The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.create_time = create_time
         # The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.
         self.cross_region_bandwidth = cross_region_bandwidth
@@ -54,7 +54,7 @@ class CreateVpcEndpointResponseBody(DaraModel):
         # 
         # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: Locked due to overdue payment.
+        # - **FinancialLocked**: Locked due to overdue payments.
         self.endpoint_business_status = endpoint_business_status
         # The description of the endpoint.
         self.endpoint_description = endpoint_description
@@ -66,13 +66,13 @@ class CreateVpcEndpointResponseBody(DaraModel):
         self.endpoint_name = endpoint_name
         # The status of the endpoint. Valid values:
         # 
-        # - **Creating**: Creating.
+        # - **Creating**: being created.
         # 
-        # - **Active**: Active.
+        # - **Active**: available.
         # 
-        # - **Pending**: Updating.
+        # - **Pending**: being modified.
         # 
-        # - **Deleting**: Deleting.
+        # - **Deleting**: being deleted.
         self.endpoint_status = endpoint_status
         # The request ID.
         self.request_id = request_id
@@ -82,13 +82,13 @@ class CreateVpcEndpointResponseBody(DaraModel):
         self.service_name = service_name
         # The region ID of the endpoint service.
         self.service_region_id = service_region_id
-        # The VPC to which the endpoint belongs.
+        # The ID of the VPC to which the endpoint belongs.
         self.vpc_id = vpc_id
-        # Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
+        # Indicates whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
         # 
-        # - **true**: Yes.
+        # - **true**: yes.
         # 
-        # - **false**: No.
+        # - **false**: no.
         self.zone_affinity_enabled = zone_affinity_enabled
 
     def validate(self):

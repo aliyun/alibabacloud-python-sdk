@@ -19,6 +19,7 @@ class ListVpcEndpointsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
         region_id: str = None,
+        resource_configuration_id: str = None,
         resource_group_id: str = None,
         service_name: str = None,
         service_region_id: str = None,
@@ -30,9 +31,9 @@ class ListVpcEndpointsRequest(DaraModel):
         # - **IPv4**: IPv4.
         # - **DualStack**: dual-stack.
         self.address_ip_version = address_ip_version
-        # Endpoint connection status of the endpoint. Valid values:
+        # The endpoint connection status. Valid values:
         # 
-        # - **Pending**: Endpoint connection is being modified.
+        # - **Pending**: The connection is being modified.
         # 
         # - **Connecting**: The endpoint is being connected.
         # 
@@ -42,7 +43,7 @@ class ListVpcEndpointsRequest(DaraModel):
         # 
         # - **Disconnected**: The endpoint is disconnected.
         # 
-        # - **Deleting**: Endpoint connection is being deleted.
+        # - **Deleting**: The connection is being deleted.
         # 
         # - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
         self.connection_status = connection_status
@@ -70,15 +71,15 @@ class ListVpcEndpointsRequest(DaraModel):
         # The number of entries per page. Valid values: **1** to **1000**. Default value: **50**.
         self.max_results = max_results
         # The pagination token for the next query. Valid values:
-        # - For the first query or when no subsequent query is required, leave this parameter empty.
-        # - For a subsequent query, set the value to the **NextToken** value returned from the previous API call.
+        # - If this is the first query or no next query is required, leave this parameter empty.
+        # - If a next query is required, set this parameter to the value of **NextToken** returned from the previous API call.
         self.next_token = next_token
-        # The region ID of the endpoints to query.
-        # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+        # The region ID of the endpoints to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
+        # The ID of the resource configuration associated with the endpoint to query.
+        self.resource_configuration_id = resource_configuration_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The service name of the endpoint service associated with the endpoint to query.
@@ -128,6 +129,9 @@ class ListVpcEndpointsRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.resource_configuration_id is not None:
+            result['ResourceConfigurationId'] = self.resource_configuration_id
+
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
 
@@ -175,6 +179,9 @@ class ListVpcEndpointsRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('ResourceConfigurationId') is not None:
+            self.resource_configuration_id = m.get('ResourceConfigurationId')
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')

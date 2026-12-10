@@ -14,6 +14,7 @@ class UpdateVpcEndpointAttributeRequest(DaraModel):
         endpoint_description: str = None,
         endpoint_id: str = None,
         endpoint_name: str = None,
+        link_type: str = None,
         policy_document: str = None,
         region_id: str = None,
         reset_policy: bool = None,
@@ -23,33 +24,41 @@ class UpdateVpcEndpointAttributeRequest(DaraModel):
         # 
         # - **IPv4**: IPv4.
         # - **DualStack**: dual-stack.
-        # > To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.
+        # > To use dual-stack endpoints, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
         self.address_ip_version = address_ip_version
-        # The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The **ClientToken** parameter supports only ASCII characters.
+        # The client token that is used to ensure the idempotence of the request.
+        # 
+        # You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken** parameter can contain only ASCII characters.
         self.client_token = client_token
         # The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
         # 
         # - **Minimum value**: 100.
         # - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
-        # > To specify this parameter, make sure that the endpoint is a cross-region endpoint.
+        # > To specify this parameter, make sure that you are operating on a cross-region endpoint.
         self.cross_region_bandwidth = cross_region_bandwidth
         # Specifies whether to perform a dry run. Valid values:
-        # - **true**: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - **true**: performs a dry run and does not update the properties of the endpoint. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
         # - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
         # The description of the endpoint.
         # 
-        # The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+        # The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         self.endpoint_description = endpoint_description
-        # The ID of the endpoint that you want to modify.
+        # The ID of the endpoint that you want to update.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).
+        # The name of the endpoint. The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, hyphens (-), and underscores (_).
         self.endpoint_name = endpoint_name
-        # The RAM access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
+        # The link type for the cross-region bandwidth of the endpoint. This parameter takes effect only for cross-region endpoints. If this parameter is not specified, the default value is Gold. Valid values:
+        # - Platinum: Platinum.
+        # - Gold: Gold.
+        # 
+        # If you need other link types, contact your account manager.
+        self.link_type = link_type
+        # The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of access policies](https://help.aliyun.com/document_detail/93738.html).
         self.policy_document = policy_document
-        # The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+        # The region ID of the endpoint that you want to update. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -90,6 +99,9 @@ class UpdateVpcEndpointAttributeRequest(DaraModel):
         if self.endpoint_name is not None:
             result['EndpointName'] = self.endpoint_name
 
+        if self.link_type is not None:
+            result['LinkType'] = self.link_type
+
         if self.policy_document is not None:
             result['PolicyDocument'] = self.policy_document
 
@@ -126,6 +138,9 @@ class UpdateVpcEndpointAttributeRequest(DaraModel):
 
         if m.get('EndpointName') is not None:
             self.endpoint_name = m.get('EndpointName')
+
+        if m.get('LinkType') is not None:
+            self.link_type = m.get('LinkType')
 
         if m.get('PolicyDocument') is not None:
             self.policy_document = m.get('PolicyDocument')

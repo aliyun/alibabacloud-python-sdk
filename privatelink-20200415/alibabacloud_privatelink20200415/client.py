@@ -578,6 +578,8 @@ class Client(OpenApiClient):
             query['EndpointName'] = request.endpoint_name
         if not DaraCore.is_null(request.endpoint_type):
             query['EndpointType'] = request.endpoint_type
+        if not DaraCore.is_null(request.link_type):
+            query['LinkType'] = request.link_type
         if not DaraCore.is_null(request.policy_document):
             query['PolicyDocument'] = request.policy_document
         if not DaraCore.is_null(request.protected_enabled):
@@ -586,6 +588,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_configuration_id):
+            query['ResourceConfigurationId'] = request.resource_configuration_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.security_group_id):
@@ -646,6 +650,8 @@ class Client(OpenApiClient):
             query['EndpointName'] = request.endpoint_name
         if not DaraCore.is_null(request.endpoint_type):
             query['EndpointType'] = request.endpoint_type
+        if not DaraCore.is_null(request.link_type):
+            query['LinkType'] = request.link_type
         if not DaraCore.is_null(request.policy_document):
             query['PolicyDocument'] = request.policy_document
         if not DaraCore.is_null(request.protected_enabled):
@@ -654,6 +660,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_configuration_id):
+            query['ResourceConfigurationId'] = request.resource_configuration_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.security_group_id):
@@ -2712,6 +2720,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_configuration_id):
+            query['ResourceConfigurationId'] = request.resource_configuration_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.service_name):
@@ -2768,6 +2778,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_configuration_id):
+            query['ResourceConfigurationId'] = request.resource_configuration_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.service_name):
@@ -3282,6 +3294,8 @@ class Client(OpenApiClient):
             query['EndpointId'] = request.endpoint_id
         if not DaraCore.is_null(request.endpoint_name):
             query['EndpointName'] = request.endpoint_name
+        if not DaraCore.is_null(request.link_type):
+            query['LinkType'] = request.link_type
         if not DaraCore.is_null(request.policy_document):
             query['PolicyDocument'] = request.policy_document
         if not DaraCore.is_null(request.region_id):
@@ -3332,6 +3346,8 @@ class Client(OpenApiClient):
             query['EndpointId'] = request.endpoint_id
         if not DaraCore.is_null(request.endpoint_name):
             query['EndpointName'] = request.endpoint_name
+        if not DaraCore.is_null(request.link_type):
+            query['LinkType'] = request.link_type
         if not DaraCore.is_null(request.policy_document):
             query['PolicyDocument'] = request.policy_document
         if not DaraCore.is_null(request.region_id):
