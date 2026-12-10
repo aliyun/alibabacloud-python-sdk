@@ -15,7 +15,7 @@ class ModifyNodePoolAmountShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.app_instance_group_id = app_instance_group_id
-        # The parameters for node pool specification changes.
+        # The parameters for changing the specifications of the node pool.
         # 
         # This parameter is required.
         self.node_pool_shrink = node_pool_shrink

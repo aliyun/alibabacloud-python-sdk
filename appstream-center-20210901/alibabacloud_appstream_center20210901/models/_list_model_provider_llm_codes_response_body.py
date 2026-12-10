@@ -16,13 +16,13 @@ class ListModelProviderLlmCodesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The paginated data object that contains the list of LLM information.
+        # The paginated data object that contains a list of LLM information.
         self.data = data
         # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID, which is used to uniquely identify the request.
+        # The unique ID of the request.
         self.request_id = request_id
         # The total number of records after filtering.
         self.total_count = total_count
@@ -78,7 +78,7 @@ class ListModelProviderLlmCodesResponseBodyData(DaraModel):
         self,
         llm_info_list: List[main_models.ListModelProviderLlmCodesResponseBodyDataLlmInfoList] = None,
     ):
-        # The list of LLM information.
+        # The LLM information list.
         self.llm_info_list = llm_info_list
 
     def validate(self):
@@ -112,6 +112,7 @@ class ListModelProviderLlmCodesResponseBodyData(DaraModel):
 class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
     def __init__(
         self,
+        capabilities: List[str] = None,
         credit_multiplier: main_models.ListModelProviderLlmCodesResponseBodyDataLlmInfoListCreditMultiplier = None,
         description: str = None,
         features: List[str] = None,
@@ -126,6 +127,8 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
         recommended: bool = None,
         risk_type: str = None,
     ):
+        # The catalog capability codes matched by the model. This parameter is returned only for wuying-plan. An empty array is returned if no capabilities are matched.
+        self.capabilities = capabilities
         # The credit consumption multiplier. An empty value indicates that the model does not participate in credit billing.
         self.credit_multiplier = credit_multiplier
         # The model description.
@@ -138,7 +141,7 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
         self.llm_code = llm_code
         # The model brand, such as Qwen, Wanx, or DeepSeek. This parameter is returned only for models annotated in the platform-side model pool.
         self.model_brand = model_brand
-        # The model information, such as context window size and maximum input/output tokens.
+        # The model information, such as the context window size and the maximum number of input/output tokens.
         self.model_info = model_info
         # The model series, such as Qwen-Max or DeepSeek. This parameter is returned only for the wuying-credit provider.
         self.model_series = model_series
@@ -148,7 +151,7 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
         self.prices = prices
         # The time when the model was published, in ISO 8601 format, such as 2026-03-04T06:25:17.000+00:00.
         self.published_time = published_time
-        # Specifies whether the model is recommended. This is a tri-state parameter. A value of true indicates that the model is recommended for display. A value of false indicates that the model is explicitly not recommended. A value of null indicates that the parameter is not applicable, such as for non-Bailian models or unannotated models.
+        # Indicates whether the model is recommended. This is a tri-state parameter. Valid values: true (recommended for display), false (explicitly not recommended), and null (not applicable, such as non-Bailian or unannotated models).
         self.recommended = recommended
         # The model risk type. This parameter is returned only when includeRiskInfo is set to true.
         self.risk_type = risk_type
@@ -168,6 +171,9 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.capabilities is not None:
+            result['Capabilities'] = self.capabilities
+
         if self.credit_multiplier is not None:
             result['CreditMultiplier'] = self.credit_multiplier.to_map()
 
@@ -213,6 +219,9 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoList(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Capabilities') is not None:
+            self.capabilities = m.get('Capabilities')
+
         if m.get('CreditMultiplier') is not None:
             temp_model = main_models.ListModelProviderLlmCodesResponseBodyDataLlmInfoListCreditMultiplier()
             self.credit_multiplier = temp_model.from_map(m.get('CreditMultiplier'))
@@ -393,9 +402,9 @@ class ListModelProviderLlmCodesResponseBodyDataLlmInfoListCreditMultiplier(DaraM
         max: float = None,
         min: float = None,
     ):
-        # The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum multiplier is 1 and the maximum multiplier is empty, it is displayed as starting from 1x.
+        # The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum value is 1 and the maximum value is empty, it is displayed as starting from 1x.
         self.max = max
-        # The lower limit of the multiplier. When this value is equal to the maximum multiplier, it represents a fixed multiplier. For example, if both the minimum and maximum multipliers are 2, it is displayed as 2x.
+        # The lower limit of the multiplier. If this value is equal to the maximum value, it is a fixed multiplier. For example, if both the minimum and maximum values are 2, it is displayed as 2x.
         self.min = min
 
     def validate(self):

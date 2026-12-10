@@ -38,15 +38,15 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         user_info: main_models.CreateBrowserInstanceGroupRequestUserInfo = None,
         users: List[main_models.CreateBrowserInstanceGroupRequestUsers] = None,
     ):
-        # The package identifier.
+        # The package ID.
         # 
         # You do not need to specify this parameter.
         self.app_package_type = app_package_type
         # Specifies whether to send notification emails for authorization and deauthorization.
         # 
         # Valid values:
-        # - `true`: Sends notification emails.
-        # - `false`: Does not send notification emails.
+        # - `true`: sends notification emails.
+        # - `false`: does not send notification emails.
         self.auth_notification_enabled = auth_notification_enabled
         # The automatic payment parameter.
         # 
@@ -56,7 +56,7 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         # 
         # You do not need to specify this parameter.
         self.auto_renew = auto_renew
-        # The business region identifier. This parameter is required.
+        # The ID of the business region. This parameter is required.
         # 
         # This parameter is required.
         self.biz_region_id = biz_region_id
@@ -68,7 +68,7 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         self.charge_resource_mode = charge_resource_mode
         # The billing method.
         # 
-        # **For MAU scenarios:** Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+        # **For MAU scenarios:** Set this parameter to PostPaid, which indicates pay-as-you-go.
         self.charge_type = charge_type
         # The name of the cloud browser group. This parameter cannot be empty. It is used to distinguish different browser groups in business management scenarios.
         # 
@@ -76,17 +76,17 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         self.cloud_browser_name = cloud_browser_name
         # The image ID used by the cloud browser. The image must be compatible with the operating system.
         # 
-        # If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+        # If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
         # 
-        # **Usage condition:** When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+        # **Usage conditions:** When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
         self.image_id = image_id
-        # The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+        # The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
         # 
-        # If this parameter is omitted, the default instance type is used.
+        # If you omit this parameter, the default instance type is used.
         self.instance_type = instance_type
         # The capacity configuration for MAU billing scenarios.
         self.max_amount = max_amount
-        # The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+        # The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
         self.network = network
         # The node pool configuration.
         # 
@@ -94,19 +94,19 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         self.node_pool = node_pool
         # The operating system type. This parameter is required.
         # 
-        # Only Windows is supported. Other operating systems are not supported.
+        # Only `Windows` is supported. Other operating systems are not supported.
         self.os_type = os_type
-        # The number of billing cycles for the purchase.
+        # The number of billing cycles.
         # 
         # You do not need to specify this parameter.
         self.period = period
-        # The unit of the billing cycle for the purchase.
+        # The unit of the billing cycle.
         # 
         # You do not need to specify this parameter.
         self.period_unit = period_unit
-        # The configurations for clipboard, video, watermark, session, and client access policies.
+        # Configures policies for the clipboard, video, watermark, session, and client access.
         self.policy = policy
-        # The promotion identifier, which is used to specify the promotional offer applied to the order.
+        # The promotion ID, which is used to specify the promotional offer applied to the order.
         # 
         # Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
         self.promotion_id = promotion_id
@@ -116,21 +116,21 @@ class CreateBrowserInstanceGroupRequest(DaraModel):
         self.storage_policy = storage_policy
         # The billing sub-type.
         # 
-        # **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.** Omitting this field does not enable MAU billing.
+        # **You must explicitly set this parameter to mau, which indicates billing by monthly active users.** Omitting this parameter does not enable MAU billing.
         self.sub_pay_type = sub_pay_type
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.tag = tag
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.timers = timers
         # The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
         # 
-        # **Limits:** This parameter cannot be specified together with a non-empty Users parameter.
+        # **Limits:** This parameter cannot be specified together with a non-empty `Users` parameter.
         self.user_group_ids = user_group_ids
         # The authorized user account information. The information must match the user and office network types.
         self.user_info = user_info
-        # The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+        # The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
         # 
-        # **Limits:** This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+        # **Limits:** This parameter cannot be specified together with a non-empty UserGroupIds parameter.
         self.users = users
 
     def validate(self):
@@ -361,7 +361,7 @@ class CreateBrowserInstanceGroupRequestUsers(DaraModel):
         self,
         end_user_id: str = None,
     ):
-        # Authorized user identifier of authorized user to be authorized.
+        # Authorized user ID of authorized user to be authorized.
         self.end_user_id = end_user_id
 
     def validate(self):
@@ -392,7 +392,7 @@ class CreateBrowserInstanceGroupRequestUserInfo(DaraModel):
         # The account type of the authorized user.
         # 
         # Valid values:
-        # - `simple`: Convenience account.
+        # - `simple`: convenience account.
         # - `ad`: AD domain account.
         # 
         # The account type must match the user and office network account types.
@@ -424,9 +424,9 @@ class CreateBrowserInstanceGroupRequestTimers(DaraModel):
         interval: int = None,
         timer_type: str = None,
     ):
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.interval = interval
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.timer_type = timer_type
 
     def validate(self):
@@ -461,9 +461,9 @@ class CreateBrowserInstanceGroupRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.key = key
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.value = value
 
     def validate(self):
@@ -528,15 +528,15 @@ class CreateBrowserInstanceGroupRequestStoragePolicyUserProfile(DaraModel):
         user_profile_size: int = None,
         user_profile_switch: bool = None,
     ):
-        # The disk size for user data roaming, in GB.
+        # The size of the user data roaming disk. Unit: GB.
         self.user_profile_size = user_profile_size
         # Specifies whether to enable user data roaming.
         # 
         # Valid values:
-        # - `true`: Enables user data roaming.
-        # - `false`: Disables user data roaming.
+        # - `true`: enables user data roaming.
+        # - `false`: disables user data roaming.
         # 
-        # In Windows scenarios, if this parameter is explicitly specified, the specified value is used. If this parameter is omitted, the user roaming configuration of the current account is used.
+        # In Windows scenarios, if you explicitly specify this parameter, the specified value is used. If you omit this parameter, the user roaming configuration of the current account is used.
         self.user_profile_switch = user_profile_switch
 
     def validate(self):
@@ -573,10 +573,10 @@ class CreateBrowserInstanceGroupRequestSecurityPolicy(DaraModel):
         # Specifies whether to skip the user authorization check when connecting to the application.
         # 
         # Valid values:
-        # - `true`: Skips the check.
-        # - `false`: Performs the check.
+        # - `true`: skips the check.
+        # - `false`: performs the check.
         # 
-        # If you configure SecurityPolicy but omit this field, the user authorization check is performed.
+        # If you configure `SecurityPolicy` but omit this field, the user authorization check is performed.
         # 
         # **Note:** This field cannot be used to skip OpenAPI authentication and RAM permission verification.
         self.skip_user_auth_check = skip_user_auth_check
@@ -621,52 +621,58 @@ class CreateBrowserInstanceGroupRequestPolicy(DaraModel):
     ):
         # The screen capture prevention switch.
         # 
-        # - `on`: enables screen capture prevention.
-        # - `off`: disables screen capture prevention.
+        # - on: enables screen capture prevention.
+        # - off: disables screen capture prevention.
         self.app_content_protection = app_content_protection
         # The client access IP address whitelist, which is used to restrict the source IP addresses of clients that can access the cloud browser.
         self.authorize_access_policy_rules = authorize_access_policy_rules
         # The client access control list.
         self.client_types = client_types
-        # Sets the clipboard transfer direction, content types, and size limits. The value `read` indicates transfer from the local PC to the cloud browser, and `write` indicates transfer from the cloud browser to the local PC.
+        # Configures the clipboard transfer direction, content types, and size limits. The `read` value indicates transfer from the local PC to the cloud browser, and the `write` value indicates transfer from the cloud browser to the local PC.
         self.clipboard_policy = clipboard_policy
-        # The session data retention policy after disconnection. Valid values:
-        # - `customTime`: Retains the session based on the session data retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
-        # - `persistent`: The session is not subject to automatic release based on the disconnection duration.
+        # The data retention policy for sessions after disconnection. Valid values:
+        # 
+        # - `customTime`: Retains the session based on the session retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
+        # - `persistent`: Sessions are not subject to automatic release based on the disconnection duration.
         # 
         # **Note:** The `persistent` value is still subject to authorization and other release policies.
         self.disconnect_keep_session = disconnect_keep_session
-        # Not supported. Leave this parameter empty.
+        # Not supported. You do not need to specify this parameter.
         self.disconnect_keep_session_time = disconnect_keep_session_time
-        # Specifies whether to enable the file manager floating button. Valid values:
+        # The file manager toggle on the floating button. Valid values:
+        # 
         # - `on`: Enabled.
         # - `off`: Disabled.
         # 
         # **Default value:** `off`.
         self.file_manager = file_manager
         # The file transfer policy for the web client. Valid values:
-        # - `off`: Prohibits file transfer.
-        # - `upload`: Allows only uploads.
-        # - `download`: Allows only downloads.
-        # - `full`: Allows both uploads and downloads.
+        # 
+        # - `off`: Transfer is disabled.
+        # - `upload`: Only uploads are allowed.
+        # - `download`: Only downloads are allowed.
+        # - `full`: Both uploads and downloads are allowed.
         # 
         # Configure this parameter in conjunction with the clipboard policy.
         self.html_5file_transfer = html_5file_transfer
-        # Specifies whether to enable the dual-screen mode for the cloud browser. Valid values:
-        # - `on`: Enables dual-screen mode.
-        # - `off`: Disables dual-screen mode.
+        # The dual-screen toggle for the cloud browser. Valid values:
+        # 
+        # - `on`: Enables dual screens.
+        # - `off`: Disables dual screens.
         self.multi_screen = multi_screen
-        # Specifies whether to automatically disconnect the session after a period of inactivity. The value is not case-sensitive. Valid values:
+        # The automatic disconnection toggle for idle sessions. The value is not case-sensitive. Valid values:
+        # 
         # - `on`: Enabled.
         # - `off`: Disabled.
         # 
         # When enabled, use `NoOperationDisconnectTime` to set the idle timeout.
         self.no_operation_disconnect = no_operation_disconnect
-        # The idle timeout in seconds before the session is automatically disconnected.
+        # The idle timeout in seconds before the session is disconnected.
         # 
         # **Prerequisites:** When `NoOperationDisconnect` is enabled, you must specify a value greater than 0.
         self.no_operation_disconnect_time = no_operation_disconnect_time
         # The policy version. The value is not case-sensitive. Valid values:
+        # 
         # - `DEFAULT`: Legacy policy.
         # - `CENTER`: Centralized policy.
         # 
@@ -807,20 +813,20 @@ class CreateBrowserInstanceGroupRequestPolicyWatermarkPolicy(DaraModel):
         watermark_switch: str = None,
         watermark_types: List[str] = None,
     ):
-        # The watermark switch. The value is case-insensitive.
+        # Specifies whether to enable the watermark. The value is case-insensitive.
         # 
         # Valid values:
-        # - `ON`: Enables the watermark.
-        # - `OFF`: Disables the watermark.
+        # - `ON`: enables the watermark.
+        # - `OFF`: disables the watermark.
         # 
-        # When the watermark is disabled, the watermark content type list is not used.
+        # When the watermark is disabled, the list of watermark content types is not used.
         self.watermark_switch = watermark_switch
         # The list of watermark content types.
         # 
         # Valid values:
-        # - `EndUserId`: The user identifier.
-        # - `InstanceGroupId`: The delivery group identifier.
-        # - `ClientTime`: The current client time.
+        # - `EndUserId`: the user ID.
+        # - `InstanceGroupId`: the delivery group ID.
+        # - `ClientTime`: the current time of the client.
         # 
         # Use the watermark types supported by the browser and the client.
         self.watermark_types = watermark_types
@@ -902,22 +908,25 @@ class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy(DaraModel):
         text_clipboard_write_size_unit: str = None,
     ):
         # The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        # - `off`: Bidirectional transfer is prohibited.
-        # - `read`: Allows copy and paste from the local PC to the cloud browser.
-        # - `write`: Allows copy and paste from the cloud browser to the local PC.
+        # 
+        # - `off`: Bidirectional transfer is disabled.
+        # - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        # - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         # - `readwrite`: Bidirectional transfer is allowed.
         self.clipboard = clipboard
         # The clipboard size limit for inbound transfer from the local PC to the cloud browser.
         # 
         # **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.clipboard_read_limit = clipboard_read_limit
         # The clipboard control granularity. Valid values:
+        # 
         # - `global`: Unified control.
         # - `grained`: Separate control for text, rich text, and files.
         self.clipboard_scope = clipboard_scope
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         self.clipboard_size_unit = clipboard_size_unit
@@ -925,39 +934,43 @@ class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy(DaraModel):
         # 
         # **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.clipboard_write_limit = clipboard_write_limit
         # The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        # - `off`: Bidirectional transfer is prohibited.
-        # - `read`: Allows copy and paste from the local PC to the cloud browser.
-        # - `write`: Allows copy and paste from the cloud browser to the local PC.
+        # 
+        # - `off`: Bidirectional transfer is disabled.
+        # - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        # - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         # - `readwrite`: Bidirectional transfer is allowed.
         self.file_clipboard = file_clipboard
         # The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        # - `off`: Bidirectional transfer is prohibited.
-        # - `read`: Allows copy and paste from the local PC to the cloud browser.
-        # - `write`: Allows copy and paste from the cloud browser to the local PC.
+        # 
+        # - `off`: Bidirectional transfer is disabled.
+        # - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        # - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         # - `readwrite`: Bidirectional transfer is allowed.
         self.rich_text_clipboard = rich_text_clipboard
         # The clipboard size limit for rich text.
         # 
         # **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.rich_text_clipboard_limit = rich_text_clipboard_limit
         # The clipboard size limit for inbound rich text transfer from the local PC to the cloud browser.
         # 
         # **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardReadSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.rich_text_clipboard_read_limit = rich_text_clipboard_read_limit
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         # 
         # **Default value:** `KB`.
         self.rich_text_clipboard_read_size_unit = rich_text_clipboard_read_size_unit
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         self.rich_text_clipboard_size_unit = rich_text_clipboard_size_unit
@@ -965,27 +978,30 @@ class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy(DaraModel):
         # 
         # **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardWriteSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.rich_text_clipboard_write_limit = rich_text_clipboard_write_limit
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         # 
         # **Default value:** `KB`.
         self.rich_text_clipboard_write_size_unit = rich_text_clipboard_write_size_unit
         # The clipboard transfer direction. The value is not case-sensitive. Valid values:
-        # - `off`: Bidirectional transfer is prohibited.
-        # - `read`: Allows copy and paste from the local PC to the cloud browser.
-        # - `write`: Allows copy and paste from the cloud browser to the local PC.
+        # 
+        # - `off`: Bidirectional transfer is disabled.
+        # - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+        # - `write`: Copy and paste from the cloud browser to the local PC is allowed.
         # - `readwrite`: Bidirectional transfer is allowed.
         self.text_clipboard = text_clipboard
         # The clipboard size limit for inbound text transfer from the local PC to the cloud browser.
         # 
         # **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardReadSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.text_clipboard_read_limit = text_clipboard_read_limit
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         # 
@@ -995,9 +1011,10 @@ class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy(DaraModel):
         # 
         # **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardWriteSizeUnit.
         # 
-        # The value range remains unchanged regardless of the unit.
+        # The value range does not change with unit conversion.
         self.text_clipboard_write_limit = text_clipboard_write_limit
         # The clipboard size unit. Valid values:
+        # 
         # - `B`: Bytes.
         # - `KB`: 1024 bytes.
         # 
@@ -1134,16 +1151,16 @@ class CreateBrowserInstanceGroupRequestPolicyClientTypes(DaraModel):
     ):
         # The type of the client for which you want to configure an access policy.
         # 
-        # - `windows`: Windows client.
-        # - `macos`: macOS client.
-        # - `html5`: Web client.
-        # - `android`: Android client.
-        # - `ios`: iOS client.
+        # - windows: Windows client.
+        # - macos: macOS client.
+        # - html5: Web client.
+        # - android: Android client.
+        # - ios: iOS client.
         self.client_type = client_type
         # The access policy switch for the client type.
         # 
-        # - `on`: allows access from this type of client.
-        # - `off`: denies access from this type of client.
+        # - on: allows access from this type of client.
+        # - off: denies access from this type of client.
         self.status = status
 
     def validate(self):
@@ -1272,28 +1289,28 @@ class CreateBrowserInstanceGroupRequestNetwork(DaraModel):
     ):
         # The website access restriction mode.
         # 
-        # - `ALLOW_ALL`: allows access to all domain names.
-        # - `ALLOW_LIST`: allows access only to websites in the list.
+        # - ALLOW_ALL: allows access to all domain names.
+        # - ALLOW_LIST: allows access only to websites in the whitelist.
         self.access_restriction = access_restriction
-        # The identifier of the created office network. The office network must belong to the current account and the target region specified by BizRegionId. You can view the office network ID on the Network & Storage > Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query it.
+        # The ID of the created office network. The office network must belong to the current account and reside in the target region specified by BizRegionId. You can view the office network ID on the Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query the ID.
         self.office_site_id = office_site_id
-        # The list of websites that are allowed for access. This parameter is used in `ALLOW_LIST` mode.
+        # The list of websites that are allowed for access. This parameter is used in ALLOW_LIST mode.
         # 
         # **Limits:**
         # 
-        # - You can specify up to 20 URLs directly. To specify more than 20 URLs, use `RestrictedURLsFilePath` to import them from a file.
-        # - This parameter cannot be specified together with `RestrictedURLsFilePath`.
-        # - URLs in the list cannot be duplicated.
+        # - You can specify up to 20 URLs directly. To specify more than 20 URLs, use RestrictedURLsFilePath to import them from a file.
+        # - This parameter cannot be specified together with RestrictedURLsFilePath.
+        # - The URLs in the list cannot be duplicated.
         self.restricted_urls = restricted_urls
-        # The path of the uploaded website allowlist file. This parameter is used in `ALLOW_LIST` mode.
+        # The path of the uploaded website whitelist file. This parameter is used in ALLOW_LIST mode.
         # 
-        # To specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
+        # If you need to specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
         # 
-        # This parameter cannot be specified together with `RestrictedURLs`.
+        # This parameter cannot be specified together with RestrictedURLs.
         self.restricted_urls_file_path = restricted_urls_file_path
-        # The list of vSwitch identifiers.
+        # The list of vSwitch IDs.
         # 
-        # **Conditions:** This parameter is required only when a custom office network is used. Do not specify this parameter for other types of office networks.
+        # **Conditions:** This parameter is required only when you use a custom office network. Do not specify this parameter for other types of office networks.
         # 
         # Select vSwitches that match the target business region and the custom office network.
         self.v_switch_ids = v_switch_ids
@@ -1389,9 +1406,9 @@ class CreateBrowserInstanceGroupRequestBrowserConfig(DaraModel):
     ):
         # The list of browser bookmarks.
         # 
-        # **Limits:** This parameter cannot be specified together with a non-empty BookmarksFilePath, and bookmark URLs cannot be duplicated.
+        # **Limits:** This parameter cannot be specified together with a non-empty `BookmarksFilePath`, and bookmark URLs cannot be duplicated.
         self.bookmarks = bookmarks
-        # The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty Bookmarks parameter.
+        # The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty `Bookmarks` parameter.
         # 
         # **File format:** A CSV file without a header. Specify the following four columns in order:
         # 
@@ -1473,7 +1490,7 @@ class CreateBrowserInstanceGroupRequestBrowserConfigBookmarks(DaraModel):
     ):
         # The folder where the bookmark is located. The length cannot exceed 64 characters after leading and trailing spaces are removed.
         self.bookmark_folder = bookmark_folder
-        # The bookmark name. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
+        # The name of the bookmark. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
         # 
         # This parameter is required.
         self.bookmark_name = bookmark_name

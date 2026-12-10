@@ -54,7 +54,7 @@ class GetResourceRenewPriceResponseBodyData(DaraModel):
     ):
         # The price details.
         self.price = price
-        # The pricing rules.
+        # The price calculation rules.
         self.rules = rules
 
     def validate(self):
@@ -100,9 +100,9 @@ class GetResourceRenewPriceResponseBodyDataRules(DaraModel):
         description: str = None,
         rule_id: int = None,
     ):
-        # The pricing rule description.
+        # The description of the price calculation rule.
         self.description = description
-        # The pricing rule ID.
+        # The ID of the price calculation rule.
         self.rule_id = rule_id
 
     def validate(self):
@@ -142,13 +142,13 @@ class GetResourceRenewPriceResponseBodyDataPrice(DaraModel):
     ):
         # The currency.
         self.currency = currency
-        # The discount amount. The actual price equals the original price minus the discount amount.
+        # The discount amount. The actual price is the original price minus the discount amount.
         self.discount_price = discount_price
         # The original price.
         self.original_price = original_price
-        # The coupon descriptions.
+        # The coupon description.
         self.promotions = promotions
-        # The actual price. The actual price equals the original price minus the discount amount.
+        # The transaction price. The actual price is the original price minus the discount amount.
         self.trade_price = trade_price
 
     def validate(self):
@@ -212,9 +212,9 @@ class GetResourceRenewPriceResponseBodyDataPricePromotions(DaraModel):
         promotion_name: str = None,
         selected: bool = None,
     ):
-        # The coupon code.
+        # The coupon option code.
         self.option_code = option_code
-        # The coupon descriptions.
+        # The coupon description.
         self.promotion_desc = promotion_desc
         # The coupon ID.
         self.promotion_id = promotion_id

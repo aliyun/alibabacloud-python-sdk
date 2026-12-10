@@ -22,7 +22,7 @@ class CreateImageByInstanceRequest(DaraModel):
         sub_instance_id: str = None,
         tag_list: List[main_models.CreateImageByInstanceRequestTagList] = None,
     ):
-        # This parameter is applicable only to cloud desktop instances. Specifies whether to clear personal user data. If you set this parameter to true, the created image clears the data in all directories under C:\\Users except the Administrator and Public directories.
+        # This parameter is applicable only to cloud desktop instances. Specifies whether to clear personal user data. If you set this parameter to true, the created image clears the data in all directories under C:\Users except the Administrator and Public directories.
         self.auto_clean_userdata = auto_clean_userdata
         # This parameter is not publicly available.
         self.biz_type = biz_type

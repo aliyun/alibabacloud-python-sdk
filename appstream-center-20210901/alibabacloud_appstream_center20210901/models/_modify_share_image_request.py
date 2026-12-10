@@ -15,15 +15,15 @@ class ModifyShareImageRequest(DaraModel):
         product_type: str = None,
         remove_account: List[int] = None,
     ):
-        # The Alibaba Cloud account IDs to add for sharing.
+        # The list of destination Alibaba Cloud account IDs to which you want to share the image. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
         self.add_account = add_account
         # The business line. Only the Enterprise Edition scenario is supported. Default value: 1.
         self.biz_type = biz_type
-        # The source image ID.
+        # The ID of the source image.
         self.image_id = image_id
-        # The product type, such as cloud desktop, cloud application, and workstation.
+        # The product type, such as cloud desktop, cloud application, or workstation.
         self.product_type = product_type
-        # The Alibaba Cloud account IDs to remove from sharing.
+        # The list of destination Alibaba Cloud account IDs from which you want to cancel image sharing. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
         self.remove_account = remove_account
 
     def validate(self):

@@ -13,7 +13,7 @@ class GetRuntimeChannelQrCodeDetailResponseBody(DaraModel):
     ):
         # The QR code configuration details of the channel. If no QR code configuration process exists for the channel under the specified runtime, this field is empty.
         self.data = data
-        # The request ID, which uniquely identifies the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -54,11 +54,27 @@ class GetRuntimeChannelQrCodeDetailResponseBodyData(DaraModel):
     ):
         # The URL or content of the QR code. If the QR code is not yet generated or the content is empty, this field is empty.
         self.qr_code = qr_code
-        # The access URL of the QR code configuration channel page. This URL is generated and sent to the user when the QR code configuration is initiated, and carries the taskId, channel code, and region parameters of the current process. If the URL is not recorded, this field is empty.
+        # The access URL of the QR code configuration channel page. It is generated and sent to the user when the QR code configuration is initiated, and carries the taskId, channel code, and region parameters for the current process. If the URL is not recorded, this field is empty.
         self.qr_code_notify_url = qr_code_notify_url
-        # The scan status. Valid values: Generating (generating), Generated (generated), GenerateFailed (generation failed), Scanned (scanned), Configuring (configuring), Success (success), Failed (failed), and Expired (expired).
+        # The scan status of the QR code. Valid values:
+        # - Generating: The QR code is being generated.
+        # - Generated: The QR code is generated.
+        # - GenerateFailed: QR code generation failed.
+        # - Scanned: The QR code is scanned.
+        # - Configuring: Configuration is in progress.
+        # - Success: Configuration succeeded.
+        # - Failed: Configuration failed.
+        # - Expired: The QR code expired.
         self.qr_code_status = qr_code_status
-        # The status of the QR code configuration process. The valid values are the same as those of QrCodeStatus. Valid values: Generating (generating), Generated (generated), GenerateFailed (generation failed), Scanned (scanned), Configuring (configuring), Success (success), Failed (failed), and Expired (expired).
+        # The status of the QR code configuration process. The valid values are the same as those of QrCodeStatus. Valid values:
+        # - Generating: The QR code is being generated.
+        # - Generated: The QR code is generated.
+        # - GenerateFailed: QR code generation failed.
+        # - Scanned: The QR code is scanned.
+        # - Configuring: Configuration is in progress.
+        # - Success: Configuration succeeded.
+        # - Failed: Configuration failed.
+        # - Expired: The QR code expired.
         self.status = status
 
     def validate(self):

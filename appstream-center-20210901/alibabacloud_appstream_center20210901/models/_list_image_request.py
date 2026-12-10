@@ -33,12 +33,13 @@ class ListImageRequest(DaraModel):
         status: str = None,
         tag_list: List[main_models.ListImageRequestTagList] = None,
     ):
-        # The list of supported regions. WUYING images are centralized. Use this parameter to query the regions where the image is deployed.
+        # The list of supported regions. WUYING images are centralized. You can use this parameter to query the regions where the image is deployed.
         self.biz_region_id_list = biz_region_id_list
-        # The business type. This parameter is not publicly available.
+        # The business type. This parameter is not exposed for external use.
         self.biz_type = biz_type
-        # The list of all business types. This parameter is not publicly available.
+        # The list of all business types. This parameter is not exposed for external use.
         self.biz_type_list = biz_type_list
+        # The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.
         self.distro = distro
         # The list of features supported by the image.
         self.feature_list = feature_list
@@ -46,7 +47,7 @@ class ListImageRequest(DaraModel):
         self.fota_version = fota_version
         # The image ID.
         self.image_id = image_id
-        # The image name. Fuzzy match is supported.
+        # The image name. Fuzzy search is supported.
         self.image_name = image_name
         # The image type.
         self.image_type = image_type
@@ -58,23 +59,23 @@ class ListImageRequest(DaraModel):
         self.package_type = package_type
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page for paging queries. Maximum value: 100. Default value: 10.
+        # The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
         # The operating system platform name.
         self.platform_name = platform_name
-        # The list of supported platform types. For valid values, refer to PlatformName above.
+        # The list of supported platform types. For valid values, refer to PlatformName.
         self.platform_name_list = platform_name_list
         # The product type.
         self.product_type = product_type
-        # The list of products supported when the image supports multiple products.
+        # The list of supported products when the image supports multiple products.
         self.product_type_list = product_type_list
-        # The protocol type of the image.
+        # The image protocol type.
         self.protocol_type = protocol_type
-        # Queries images of specific defined specifications.
+        # The defined specifications of the images to query.
         self.resource_instance_type = resource_instance_type
-        # The image status. Specifies the status of images to query. By default, all images that are not deleted are queried.
+        # The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.
         self.status = status
-        # The tags for query.
+        # The tags used for the query.
         self.tag_list = tag_list
 
     def validate(self):
@@ -237,9 +238,9 @@ class ListImageRequestTagList(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The user-defined tag key.
+        # The custom tag key.
         self.key = key
-        # The user-defined tag value.
+        # The custom tag value.
         self.value = value
 
     def validate(self):

@@ -21,15 +21,15 @@ class GetRuntimeChannelQrCodeDetailRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_provider = agent_provider
-        # The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), or wecom (WeCom).
+        # The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), and wecom (WeCom).
         # 
         # This parameter is required.
         self.code = code
-        # The ID of the runtime, such as the ID of a cloud desktop.
+        # The ID of the runtime, such as a cloud desktop ID.
         # 
         # This parameter is required.
         self.runtime_id = runtime_id
-        # The runtime environment type of the runtime resource.
+        # The runtime environment type.
         # 
         # This parameter is required.
         self.runtime_type = runtime_type

@@ -13,7 +13,7 @@ class ModifyWuyingServerSpecResponseBody(DaraModel):
     ):
         # The processing result of the specification change.
         self.modify_wuying_server_spec_model = modify_wuying_server_spec_model
-        # The ID of the request. It is used for troubleshooting.
+        # The ID of the request, which is used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -49,7 +49,7 @@ class ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel(DaraModel):
         self,
         order_id: str = None,
     ):
-        # The ID of the order generated for this specification change. Returning an order ID does not mean that the specification change is complete.
+        # The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.
         self.order_id = order_id
 
     def validate(self):

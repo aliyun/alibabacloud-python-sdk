@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_appstream_center20210901.
 
-Created on 18/11/2026
+Created on 10/12/2026
 
 @author: Alibaba Cloud SDK
 """
@@ -39,7 +39,7 @@ VERSION = __import__(PACKAGE).__version__
 REQUIRES = [
     "darabonba-core>=1.0.0, <2.0.0",
     "alibabacloud_gateway_pop>=0.0.8, <1.0.0",
-    "alibabacloud_tea_openapi>=0.4.6, <1.0.0"
+    "alibabacloud_tea_openapi>=0.4.8, <1.0.0"
 ]
 
 LONG_DESCRIPTION = ''

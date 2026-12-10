@@ -21,37 +21,37 @@ class RunAppInstanceCommandRequest(DaraModel):
         run_script_type: str = None,
         timeout: int = None,
     ):
-        # The ID of the delivery group. This parameter is used to execute commands within a single delivery group. You can call the [ListAppInstanceGroup](~~ListAppInstanceGroup~~) operation to obtain the ID. If AppInstanceGroupIds is not specified, you must specify this parameter. Otherwise, a parameter error is returned. If AppInstanceGroupIds is specified, this parameter does not take effect.
+        # The ID of the delivery group, used to execute commands within a single delivery group. You can call [ListAppInstanceGroup](~~ListAppInstanceGroup~~) to obtain it. This parameter must be specified if AppInstanceGroupIds is not specified. Otherwise, a parameter error is returned. This parameter does not take effect if AppInstanceGroupIds is specified at the same time.
         self.app_instance_group_id = app_instance_group_id
-        # The list of delivery group IDs. This parameter is used to issue commands in batches to multiple delivery groups in the same region. The command is executed on all persistent sessions in each delivery group in the list, and only one command execution ID is returned. You can specify up to 100 delivery group IDs. Duplicate IDs are automatically deduplicated. All delivery groups must belong to the same region. Otherwise, the InvalidRegion.NotMatch error is returned. If any delivery group does not exist, the InvalidAppInstanceGroup.NotFound error is returned. If this parameter is specified, AppInstanceGroupId and AppInstancePersistentIds do not take effect.
+        # The list of delivery group IDs, used to issue commands in batches to multiple delivery groups in the same region. The command is executed on all persistent sessions in each delivery group in the list, and only one command execution ID is returned. A maximum of 100 delivery group IDs are supported, and duplicate IDs are deduplicated. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist, InvalidAppInstanceGroup.NotFound is returned. When this parameter is specified, AppInstanceGroupId and AppInstancePersistentIds do not take effect.
         self.app_instance_group_ids = app_instance_group_ids
-        # The ID of the persistent session. This parameter is used to select a single persistent session within the delivery group specified by AppInstanceGroupId to execute the command. The session must belong to the specified delivery group. Otherwise, an error is returned.
+        # The ID of the persistent session, used to select a single persistent session in the delivery group specified by AppInstanceGroupId to execute the command. The session must belong to the specified delivery group. Otherwise, an error is returned.
         self.app_instance_persistent_id = app_instance_persistent_id
-        # The list of persistent session IDs. This parameter is used to select multiple persistent sessions within the delivery group specified by AppInstanceGroupId to execute the command. You can specify up to 100 session IDs. If AppInstanceGroupIds is specified, this parameter does not take effect, and the command is executed on all persistent sessions in each delivery group.
+        # The list of persistent session IDs, used to select multiple persistent sessions in the delivery group specified by AppInstanceGroupId to execute commands. A maximum of 100 IDs are supported. This parameter does not take effect when AppInstanceGroupIds is specified, and the command is executed on all persistent sessions in each delivery group.
         self.app_instance_persistent_ids = app_instance_persistent_ids
-        # The command content, which is the script content executed in the session. The content must match the script type specified by RunScriptType.
+        # The command content, which is the script content executed in the session. It must match the script type specified by RunScriptType.
         # 
         # This parameter is required.
         self.command_content = command_content
-        # The command parameters, which are passed through to the session execution end along with the command content. Whether to specify this parameter and the specific format depend on the command content. If not required, you can leave this parameter empty.
+        # The command parameters, which are passed through to the session execution environment along with the command content. Whether to pass them and the specific format depend on the command content. You can leave it empty if it is not required.
         self.command_param = command_param
-        # The command type. Currently, only CloudAssistantCmd (Cloud Assistant command) is supported. Specifying other values results in a parameter error.
+        # The command type. Currently, only CloudAssistantCmd (Cloud Assistant command) is supported. Passing other values returns a parameter error.
         # 
         # This parameter is required.
         self.command_type = command_type
-        # The description of the command. This parameter is used to describe the purpose of the issued command for subsequent identification.
+        # The command description, used to describe the purpose of the issued command for subsequent identification.
         self.description = description
-        # The product type. Currently, only WuyingServer (WUYING Workspace) is supported. Specifying other values results in a parameter error.
+        # The product type. Currently, only WuyingServer (WUYING Workspace) is supported. Passing other values returns a parameter error.
         # 
         # This parameter is required.
         self.product_type = product_type
         # The type of the script to execute. Valid values:
-        # - RunBatScript: BAT script.
-        # - RunPowerShellScript: PowerShell script.
-        # - RunShellScript: Shell script.
-        # - RunAIAgentScript: AI agent script.
+        # - RunBatScript: bat script
+        # - RunPowerShellScript: PowerShell script
+        # - RunShellScript: Shell script
+        # - RunAIAgentScript: AI Agent script
         self.run_script_type = run_script_type
-        # The timeout period for command execution, in seconds. If this parameter is not specified, the default value is 60 seconds.
+        # The timeout period for command execution, in seconds. If you do not specify this parameter, the default value is 60 seconds.
         self.timeout = timeout
 
     def validate(self):

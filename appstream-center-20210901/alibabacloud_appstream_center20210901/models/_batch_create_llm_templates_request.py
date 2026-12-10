@@ -12,15 +12,16 @@ class BatchCreateLlmTemplatesRequest(DaraModel):
         self,
         llm_template_items: List[main_models.BatchCreateLlmTemplatesRequestLlmTemplateItems] = None,
         model_template_id: str = None,
+        provider_name: str = None,
         provider_template_id: str = None,
     ):
         # The list of model configurations to be created.
         self.llm_template_items = llm_template_items
         # The ID of the associated model group.
         self.model_template_id = model_template_id
-        # The ID of the model provider template.
-        # 
-        # This parameter is required.
+        # To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
+        self.provider_name = provider_name
+        # The ID of the associated model provider template.
         self.provider_template_id = provider_template_id
 
     def validate(self):
@@ -42,6 +43,9 @@ class BatchCreateLlmTemplatesRequest(DaraModel):
         if self.model_template_id is not None:
             result['ModelTemplateId'] = self.model_template_id
 
+        if self.provider_name is not None:
+            result['ProviderName'] = self.provider_name
+
         if self.provider_template_id is not None:
             result['ProviderTemplateId'] = self.provider_template_id
 
@@ -58,6 +62,9 @@ class BatchCreateLlmTemplatesRequest(DaraModel):
         if m.get('ModelTemplateId') is not None:
             self.model_template_id = m.get('ModelTemplateId')
 
+        if m.get('ProviderName') is not None:
+            self.provider_name = m.get('ProviderName')
+
         if m.get('ProviderTemplateId') is not None:
             self.provider_template_id = m.get('ProviderTemplateId')
 
@@ -72,15 +79,15 @@ class BatchCreateLlmTemplatesRequestLlmTemplateItems(DaraModel):
         llm_code: str = None,
         name: str = None,
     ):
-        # The model configuration JSON object.
+        # The JSON object for the model configuration.
         self.config = config
-        # The model description.
+        # The description of the model.
         self.description = description
         # Specifies whether to set the model as the default model. A model group can have at most one default model.
         self.is_default_model = is_default_model
-        # The model code. The code must be unique under the same provider.
+        # The model code, which must be unique under the same provider.
         self.llm_code = llm_code
-        # The model name.
+        # The name of the model.
         self.name = name
 
     def validate(self):

@@ -18,7 +18,7 @@ class ListNodeInstanceTypeResponseBody(DaraModel):
     ):
         # The list of resource specifications.
         self.node_instance_type_models = node_instance_type_models
-        # The page number of the query results currently displayed.
+        # The page number of the current query results.
         self.page_number = page_number
         # The number of query results per page.
         self.page_size = page_size
@@ -83,50 +83,63 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
     def __init__(
         self,
         cpu: str = None,
+        ecs_gpu_memory: int = None,
         gpu: str = None,
         gpu_memory: int = None,
+        gpu_spec: str = None,
         max_capacity: int = None,
         memory: int = None,
         node_instance_type: str = None,
         node_instance_type_family: str = None,
         node_type_name: str = None,
+        request_id: str = None,
+        wuying_server_model_meta_info: main_models.ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo = None,
     ):
         # The number of vCPUs.
         self.cpu = cpu
+        # The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+        self.ecs_gpu_memory = ecs_gpu_memory
         # The number of GPUs.
         self.gpu = gpu
-        # The GPU memory size. Unit: MB.
+        # The size of the GPU memory, in MB.
         self.gpu_memory = gpu_memory
-        # The maximum number of concurrent sessions, which is the number of sessions that can be simultaneously connected to a single resource. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary depending on the resource specification. The valid values for each resource specification are as follows:
+        # The GPU model for model configuration specifications.
+        self.gpu_spec = gpu_spec
+        # The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
         # 
-        # - appstreaming.general.2c4g: 1
-        # - appstreaming.general.4c8g: 1 to 2
-        # - appstreaming.general.8c16g: 1 to 4
-        # - appstreaming.vgpu.8c16g.4g: 1 to 4
-        # - appstreaming.vgpu.8c31g.16g: 1 to 4
-        # - appstreaming.vgpu.14c93g.12g: 1 to 7
-        # - appstreaming.vgpu.4c10g.2gt4: 1 to 2
-        # - appstreaming.vgpu.4c16g.2ga10: 1 to 2
-        # - appstreaming.vgpu.8c16g.4g: 1 to 4
-        # - appstreaming.vgpu.8c31g.16g: 1 to 4
-        # - appstreaming.vgpu.8c16g.4gt4: 1 to 4
-        # - appstreaming.vgpu.8c32g.4ga10: 1 to 4
-        # - appstreaming.vgpu.12c46g.11g28: 1 to 6
-        # - appstreaming.vgpu.14c93g.12g: 1 to 7
-        # - appstreaming.vgpu.16c32g.8g: 1 to 8
-        # - appstreaming.vgpu.16c62g.8ga10: 1 to 8
+        # - appstreaming.general.2c4g: 1.
+        # - appstreaming.general.4c8g: 1 to 2.
+        # - appstreaming.general.8c16g: 1 to 4.
+        # - appstreaming.vgpu.8c16g.4g: 1 to 4.
+        # - appstreaming.vgpu.8c31g.16g: 1 to 4.
+        # - appstreaming.vgpu.14c93g.12g: 1 to 7.
+        # - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
+        # - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
+        # - appstreaming.vgpu.8c16g.4g: 1 to 4.
+        # - appstreaming.vgpu.8c31g.16g: 1 to 4.
+        # - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
+        # - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
+        # - appstreaming.vgpu.12c46g.11g28: 1 to 6.
+        # - appstreaming.vgpu.14c93g.12g: 1 to 7.
+        # - appstreaming.vgpu.16c32g.8g: 1 to 8.
+        # - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
         self.max_capacity = max_capacity
         # The memory size. Unit: MB.
         self.memory = memory
-        # The resource specification type ID.
+        # The ID of the resource specification type.
         self.node_instance_type = node_instance_type
         # The resource specification family.
         self.node_instance_type_family = node_instance_type_family
-        # The resource specification name.
+        # The name of the resource specification.
         self.node_type_name = node_type_name
+        # The request ID.
+        self.request_id = request_id
+        # The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+        self.wuying_server_model_meta_info = wuying_server_model_meta_info
 
     def validate(self):
-        pass
+        if self.wuying_server_model_meta_info:
+            self.wuying_server_model_meta_info.validate()
 
     def to_map(self):
         result = dict()
@@ -136,11 +149,17 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         if self.cpu is not None:
             result['Cpu'] = self.cpu
 
+        if self.ecs_gpu_memory is not None:
+            result['EcsGpuMemory'] = self.ecs_gpu_memory
+
         if self.gpu is not None:
             result['Gpu'] = self.gpu
 
         if self.gpu_memory is not None:
             result['GpuMemory'] = self.gpu_memory
+
+        if self.gpu_spec is not None:
+            result['GpuSpec'] = self.gpu_spec
 
         if self.max_capacity is not None:
             result['MaxCapacity'] = self.max_capacity
@@ -157,6 +176,12 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         if self.node_type_name is not None:
             result['NodeTypeName'] = self.node_type_name
 
+        if self.request_id is not None:
+            result['RequestId'] = self.request_id
+
+        if self.wuying_server_model_meta_info is not None:
+            result['WuyingServerModelMetaInfo'] = self.wuying_server_model_meta_info.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -164,11 +189,17 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         if m.get('Cpu') is not None:
             self.cpu = m.get('Cpu')
 
+        if m.get('EcsGpuMemory') is not None:
+            self.ecs_gpu_memory = m.get('EcsGpuMemory')
+
         if m.get('Gpu') is not None:
             self.gpu = m.get('Gpu')
 
         if m.get('GpuMemory') is not None:
             self.gpu_memory = m.get('GpuMemory')
+
+        if m.get('GpuSpec') is not None:
+            self.gpu_spec = m.get('GpuSpec')
 
         if m.get('MaxCapacity') is not None:
             self.max_capacity = m.get('MaxCapacity')
@@ -184,6 +215,185 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
 
         if m.get('NodeTypeName') is not None:
             self.node_type_name = m.get('NodeTypeName')
+
+        if m.get('RequestId') is not None:
+            self.request_id = m.get('RequestId')
+
+        if m.get('WuyingServerModelMetaInfo') is not None:
+            temp_model = main_models.ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo()
+            self.wuying_server_model_meta_info = temp_model.from_map(m.get('WuyingServerModelMetaInfo'))
+
+        return self
+
+class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo(DaraModel):
+    def __init__(
+        self,
+        default_inference_engine: str = None,
+        description: str = None,
+        first_token_latency_seconds: float = None,
+        image_id: str = None,
+        input_modalities: List[str] = None,
+        machine_input_tokens_per_second: int = None,
+        machine_output_tokens_per_second: int = None,
+        max_model_len: int = None,
+        max_model_len_max: int = None,
+        max_model_len_min: int = None,
+        max_num_seqs_max: int = None,
+        max_num_seqs_min: int = None,
+        model_id: str = None,
+        model_name: str = None,
+        output_modalities: List[str] = None,
+        recommended: bool = None,
+        recommended_max_num_seqs: int = None,
+    ):
+        # The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+        self.default_inference_engine = default_inference_engine
+        # The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+        self.description = description
+        # The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+        self.first_token_latency_seconds = first_token_latency_seconds
+        # The ID of the central image used by the model for the current specification.
+        self.image_id = image_id
+        # The list of input modalities.
+        self.input_modalities = input_modalities
+        # The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+        self.machine_input_tokens_per_second = machine_input_tokens_per_second
+        # The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+        self.machine_output_tokens_per_second = machine_output_tokens_per_second
+        # The default maximum context, in tokens.
+        self.max_model_len = max_model_len
+        # The upper limit of the configurable maximum contextual length, in tokens, including the border.
+        self.max_model_len_max = max_model_len_max
+        # The lower limit of the configurable maximum contextual length, in tokens, including the border.
+        self.max_model_len_min = max_model_len_min
+        # The upper limit of the configurable maximum concurrency. The boundary value is included.
+        self.max_num_seqs_max = max_num_seqs_max
+        # The lower limit of the configurable maximum concurrency. The boundary value is included.
+        self.max_num_seqs_min = max_num_seqs_min
+        # The model ID.
+        self.model_id = model_id
+        # The display name of the model.
+        self.model_name = model_name
+        # The list of output modalities.
+        self.output_modalities = output_modalities
+        # Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+        self.recommended = recommended
+        # The recommended maximum concurrency.
+        self.recommended_max_num_seqs = recommended_max_num_seqs
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.default_inference_engine is not None:
+            result['DefaultInferenceEngine'] = self.default_inference_engine
+
+        if self.description is not None:
+            result['Description'] = self.description
+
+        if self.first_token_latency_seconds is not None:
+            result['FirstTokenLatencySeconds'] = self.first_token_latency_seconds
+
+        if self.image_id is not None:
+            result['ImageId'] = self.image_id
+
+        if self.input_modalities is not None:
+            result['InputModalities'] = self.input_modalities
+
+        if self.machine_input_tokens_per_second is not None:
+            result['MachineInputTokensPerSecond'] = self.machine_input_tokens_per_second
+
+        if self.machine_output_tokens_per_second is not None:
+            result['MachineOutputTokensPerSecond'] = self.machine_output_tokens_per_second
+
+        if self.max_model_len is not None:
+            result['MaxModelLen'] = self.max_model_len
+
+        if self.max_model_len_max is not None:
+            result['MaxModelLenMax'] = self.max_model_len_max
+
+        if self.max_model_len_min is not None:
+            result['MaxModelLenMin'] = self.max_model_len_min
+
+        if self.max_num_seqs_max is not None:
+            result['MaxNumSeqsMax'] = self.max_num_seqs_max
+
+        if self.max_num_seqs_min is not None:
+            result['MaxNumSeqsMin'] = self.max_num_seqs_min
+
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
+
+        if self.model_name is not None:
+            result['ModelName'] = self.model_name
+
+        if self.output_modalities is not None:
+            result['OutputModalities'] = self.output_modalities
+
+        if self.recommended is not None:
+            result['Recommended'] = self.recommended
+
+        if self.recommended_max_num_seqs is not None:
+            result['RecommendedMaxNumSeqs'] = self.recommended_max_num_seqs
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('DefaultInferenceEngine') is not None:
+            self.default_inference_engine = m.get('DefaultInferenceEngine')
+
+        if m.get('Description') is not None:
+            self.description = m.get('Description')
+
+        if m.get('FirstTokenLatencySeconds') is not None:
+            self.first_token_latency_seconds = m.get('FirstTokenLatencySeconds')
+
+        if m.get('ImageId') is not None:
+            self.image_id = m.get('ImageId')
+
+        if m.get('InputModalities') is not None:
+            self.input_modalities = m.get('InputModalities')
+
+        if m.get('MachineInputTokensPerSecond') is not None:
+            self.machine_input_tokens_per_second = m.get('MachineInputTokensPerSecond')
+
+        if m.get('MachineOutputTokensPerSecond') is not None:
+            self.machine_output_tokens_per_second = m.get('MachineOutputTokensPerSecond')
+
+        if m.get('MaxModelLen') is not None:
+            self.max_model_len = m.get('MaxModelLen')
+
+        if m.get('MaxModelLenMax') is not None:
+            self.max_model_len_max = m.get('MaxModelLenMax')
+
+        if m.get('MaxModelLenMin') is not None:
+            self.max_model_len_min = m.get('MaxModelLenMin')
+
+        if m.get('MaxNumSeqsMax') is not None:
+            self.max_num_seqs_max = m.get('MaxNumSeqsMax')
+
+        if m.get('MaxNumSeqsMin') is not None:
+            self.max_num_seqs_min = m.get('MaxNumSeqsMin')
+
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
+
+        if m.get('ModelName') is not None:
+            self.model_name = m.get('ModelName')
+
+        if m.get('OutputModalities') is not None:
+            self.output_modalities = m.get('OutputModalities')
+
+        if m.get('Recommended') is not None:
+            self.recommended = m.get('Recommended')
+
+        if m.get('RecommendedMaxNumSeqs') is not None:
+            self.recommended_max_num_seqs = m.get('RecommendedMaxNumSeqs')
 
         return self
 

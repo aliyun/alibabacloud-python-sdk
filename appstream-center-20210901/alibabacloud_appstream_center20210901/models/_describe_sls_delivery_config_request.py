@@ -17,11 +17,11 @@ class DescribeSlsDeliveryConfigRequest(DaraModel):
     ):
         # Filters delivery scopes by the product type to which the logs belong. If this parameter is omitted or an empty list is passed, delivery scopes are not filtered by product type.
         self.delivery_scopes = delivery_scopes
-        # The name of the SLS Logstore. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
+        # The name of the SLS Logstore. Exact match. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
         self.log_store_name = log_store_name
-        # The name of the SLS project. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by project name.
+        # The name of the SLS project. Exact match. If this parameter is omitted, delivery scopes are not filtered by project name.
         self.project_name = project_name
-        # The ID of the region where the SLS project is located. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by region.
+        # The ID of the region where the SLS project is located. Exact match. If this parameter is omitted, delivery scopes are not filtered by region.
         self.sls_region_id = sls_region_id
 
     def validate(self):
@@ -75,7 +75,9 @@ class DescribeSlsDeliveryConfigRequestDeliveryScopes(DaraModel):
         self,
         product_type: str = None,
     ):
-        # The query condition for the product type to which the logs belong. If you specify this parameter, delivery scopes are filtered by the specified product type. The value must be consistent with the existing delivery configurations. For example, `WuyingServer` indicates Enterprise Edition workstations.
+        # The query condition for the product type to which the logs belong. If specified, delivery scopes are filtered by this product type, which must be consistent with the existing delivery configurations.
+        # 
+        # For example, `WuyingServer` indicates Enterprise Edition workstations.
         # 
         # This parameter is required.
         self.product_type = product_type

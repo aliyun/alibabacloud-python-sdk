@@ -19,11 +19,11 @@ class ListCommandInvocationResultsRequest(DaraModel):
         page_size: int = None,
         product_type: str = None,
     ):
-        # The ID of the delivery group. Queries the command execution results under this delivery group. This parameter must be specified when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.
+        # The app instance group ID used to query the command execution results under the group. You must specify this parameter when AppInstanceGroupIds is not specified. If both are specified, AppInstanceGroupIds takes precedence and this parameter does not take effect.
         self.app_instance_group_id = app_instance_group_id
-        # The list of delivery group IDs. A maximum of 200 IDs can be specified, and all delivery groups must be in the same region. When specified, it takes precedence over AppInstanceGroupId and queries the command execution results of all persistent sessions under these delivery groups. The list cannot contain null values.
+        # The list of app instance group IDs. A maximum of 200 IDs can be specified, and all app instance groups must reside in the same region. If specified, this parameter takes precedence over AppInstanceGroupId and is used to query the command execution results of all persistent sessions under these app instance groups. The list cannot contain null values.
         self.app_instance_group_ids = app_instance_group_ids
-        # The list of persistent session IDs. A maximum of 100 IDs can be specified. It is used to query only the command execution results of the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned.
+        # The list of persistent session IDs. A maximum of 100 IDs can be specified to query the command execution results of only the specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned.
         self.app_instance_persistent_ids = app_instance_persistent_ids
         # The command execution ID, which is the InvocationId returned when you call RunAppInstanceCommand to deliver a command.
         # 
@@ -33,11 +33,11 @@ class ListCommandInvocationResultsRequest(DaraModel):
         self.max_results = max_results
         # This parameter does not take effect in the current version and does not affect the query results if passed. Use PageNumber and PageSize for pagination.
         self.next_token = next_token
-        # The page number of the query results to display. It is used together with PageSize for paging in a paged query. If not specified, the default value is 0, which indicates the first page.
+        # The page number of the query results to return. This parameter is used together with PageSize for a paged query. If this parameter is not passed, the default value is 0, which indicates the first page of the paging results.
         self.page_number = page_number
-        # The number of query results per page. Default value: 200.
+        # The number of entries to return on each page. Default value: 200.
         self.page_size = page_size
-        # The product type. Currently, only WuyingServer is supported. If you specify other values, a parameter error is returned.
+        # The product type. Currently, only WuyingServer is supported. If you pass other values, a parameter error is returned.
         # 
         # This parameter is required.
         self.product_type = product_type

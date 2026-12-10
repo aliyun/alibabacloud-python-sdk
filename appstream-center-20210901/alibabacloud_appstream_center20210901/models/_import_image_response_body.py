@@ -14,15 +14,15 @@ class ImportImageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
+        # The return code of the API. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
         self.code = code
-        # The image identifiers returned for the import request.
+        # The image identifier returned by the import request.
         self.data = data
         # The processing message returned by the API.
         self.message = message
         # The request ID, which is used to locate and troubleshoot the request.
         self.request_id = request_id
-        # Indicates whether the API call is successful. Valid values:
+        # Indicates whether the API call was successful. Valid values:
         # - true: Successful.
         # - false: Failed.
         self.success = success

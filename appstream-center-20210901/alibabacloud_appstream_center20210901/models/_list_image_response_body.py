@@ -21,15 +21,15 @@ class ListImageResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The total number of entries.
+        # The total count.
         self.count = count
         # The returned data object.
         self.data = data
-        # The message returned for the API request.
+        # The message returned in the response.
         self.message = message
         # The page number of the returned data.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items returned per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -168,20 +168,21 @@ class ListImageResponseBodyData(DaraModel):
         self.base_image_version = base_image_version
         # The business type.
         self.biz_type = biz_type
-        # Indicates whether the compatibility mode is enabled.
+        # Indicates whether compatibility mode is enabled.
         self.compatible_mode = compatible_mode
-        # The data cloud disk size. Unit: GiB.
+        # The size of the data cloud disk. Unit: GiB.
         self.data_disk_size = data_disk_size
         # The image description.
         self.description = description
         # The distribution name.
         self.distro = distro
-        # The list of driver information.
+        # The driver information list.
         self.driver_list = driver_list
+        # The ID of the environment where the image is used.
         self.environment_id = environment_id
         # The list of image feature tags.
         self.feature_list = feature_list
-        # > This parameter is not publicly available.
+        # > This parameter is not available for public use.
         self.fota_channel = fota_channel
         # The FOTA version.
         self.fota_version = fota_version
@@ -189,38 +190,39 @@ class ListImageResponseBodyData(DaraModel):
         self.gmt_create = gmt_create
         # The update time.
         self.gmt_modified = gmt_modified
-        # The image creation type.
+        # The image creation mode.
         self.image_create_mode = image_create_mode
+        # The URL of the image icon.
         self.image_icon_url = image_icon_url
-        # The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+        # The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
         self.image_id = image_id
         # The image name.
         self.image_name = image_name
-        # The overlay effective region information.
+        # The layered valid region information.
         self.image_region_distribute_list = image_region_distribute_list
-        # The regions.
+        # The region.
         self.image_region_list = image_region_list
         # The image type.
         self.image_type = image_type
-        # The image language. If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+        # The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
         self.language = language
         # The latest sub-version of the image. An image consists of multiple sub-versions.
         self.latest_version_id = latest_version_id
-        # Indicates whether the current version is the active version.
+        # Specifies whether the current version is the active version.
         self.online_version = online_version
-        # The sub-version from which the current image reads the main image information. An image consists of multiple sub-versions.
+        # The online version ID of the current image. The main image information is read from this sub-version. An image consists of multiple sub-versions.
         self.online_version_id = online_version_id
         # The image type.
         self.os_type = os_type
         # The image package type.
         self.package_type = package_type
-        # The parent image ID. This only indicates the inheritance relationship. System images have no parent image.
+        # The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.
         self.parent_image_id = parent_image_id
         # The parent image version.
         self.parent_image_version = parent_image_version
-        # The image operating system platform.
+        # The operating system platform of the image.
         # 
-        # > If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+        # > If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
         self.platform = platform
         # The system platform name.
         self.platform_name = platform_name
@@ -228,29 +230,33 @@ class ListImageResponseBodyData(DaraModel):
         self.product_type = product_type
         # The protocol type.
         self.protocol_type = protocol_type
+        # The image rating out of 100.
         self.rating = rating
-        # The resource type supported by the image.
+        # The supported resource type of the image.
         self.resource_instance_category = resource_instance_category
+        # The scenario description.
         self.scene = scene
         # The session type.
         self.session_type = session_type
+        # The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.
         self.snapshot_list = snapshot_list
         # The image status.
         self.status = status
-        # The list of supported languages.
+        # The supported language list.
         self.supported_language_list = supported_language_list
-        # The system cloud disk size. Unit: GiB.
+        # The size of the system cloud disk. Unit: GiB.
         # 
         # > The system cloud disk size cannot be smaller than the image file.
         self.system_disk_size = system_disk_size
+        # The tag list.
         self.tag_list = tag_list
         # The image version.
         self.version_id = version_id
         # The version name.
         self.version_name = version_name
-        # Indicates whether disk encryption is enabled.
+        # Indicates whether cloud disk encryption is enabled.
         self.volume_encryption_enabled = volume_encryption_enabled
-        # The KMS key ID used when disk encryption is enabled.
+        # The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.
         self.volume_encryption_key = volume_encryption_key
 
     def validate(self):
@@ -596,7 +602,9 @@ class ListImageResponseBodyDataTagList(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key.
         self.key = key
+        # The tag value.
         self.value = value
 
     def validate(self):
@@ -636,12 +644,38 @@ class ListImageResponseBodyDataSnapshotList(DaraModel):
         snapshot_id: str = None,
         version_id: str = None,
     ):
+        # The object type to which the disk associated with the snapshot is attached.
+        # - `user`: Attached to a user.
+        # - `node`: Attached to a resource node.
+        # - `appInstancePersistent`: Attached to a persistent session.
         self.bind_type = bind_type
+        # The cloud disk type of the disk corresponding to the snapshot. Valid values:
+        # - `cloud`: Standard cloud disk.
+        # - `cloud_efficiency`: Ultra disk.
+        # - `cloud_ssd`: Standard SSD.
+        # - `cloud_essd`: ESSD.
+        # - `cloud_auto`: ESSD AutoPL.
         self.disk_category = disk_category
+        # The specific purpose classification of the cloud disk. Valid values:
+        # - `COMPONENT_WY`: WUYING component disk.
+        # - `COMPONENT_BIZ`: business component disk.
+        # - `COMPONENT_GPU`: GPU component disk.
+        # - `USER_SYSTEM`: user system cloud disk.
+        # - `USER_DATA`: user data cloud disk.
+        # - `CONTAINER_IMAGE`: container image disk.
+        # - `CACHE_OSS`: Object Storage Service (OSS) cache disk.
         self.disk_sub_type = disk_sub_type
+        # The purpose of the cloud disk corresponding to the snapshot. Valid values:
+        # - `SYSTEM`: system cloud disk.
+        # - `DATA`: data cloud disk that retains data.
+        # - `IMMUTABLE_DATA`: read-only data cloud disk that does not retain data.
+        # - `COMPONENT`: component disk used to provide runtime components.
         self.disk_type = disk_type
+        # The size of the disk corresponding to the snapshot, in GB.
         self.size = size
+        # The snapshot ID, which is used together with VersionId to identify the snapshot and its version.
         self.snapshot_id = snapshot_id
+        # The snapshot version identifier, which is used together with SnapshotId.
         self.version_id = version_id
 
     def validate(self):
@@ -709,7 +743,7 @@ class ListImageResponseBodyDataImageRegionDistributeList(DaraModel):
         status: str = None,
         version_id: str = None,
     ):
-        # The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+        # The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
         self.image_id = image_id
         # The progress percentage.
         self.progress = progress

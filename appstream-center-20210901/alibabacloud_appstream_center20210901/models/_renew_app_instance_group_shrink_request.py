@@ -17,28 +17,28 @@ class RenewAppInstanceGroupShrinkRequest(DaraModel):
         renew_mode: str = None,
         renew_nodes_shrink: str = None,
     ):
-        # The delivery group ID.
+        # The ID of the delivery group.
         # 
         # This parameter is required.
         self.app_instance_group_id = app_instance_group_id
-        # Specifies whether to enable automatic payment. If RenewMode is set to RENEW_SPECIFIED_NODE_COUNT or RENEW_SPECIFIED_NODE_IDS, this parameter must be set to false.
+        # Specifies whether to enable automatic payment. When the RenewMode parameter is set to RENEW_SPECIFIED_NODE_COUNT or RENEW_SPECIFIED_NODE_IDS, this parameter must be set to false.
         self.auto_pay = auto_pay
-        # The numeric part of the resource purchase duration. Use this parameter together with `PeriodUnit` to specify the full purchase duration.
+        # The numeric part of the subscription duration. This parameter is used together with the PeriodUnit parameter to specify the complete subscription duration.
         # 
         # This parameter is required.
         self.period = period
-        # The unit part of the resource purchase duration. Use this parameter together with `Period` to specify the full purchase duration. The valid combinations of `Period` and `PeriodUnit` are as follows:
+        # The unit of the subscription duration. This parameter is used together with the Period parameter to specify the complete subscription duration. Valid combinations of Period and PeriodUnit are as follows:
         # 
-        # - 1 Week (1 week)
-        # - 1 Month (1 month)
-        # - 2 Month (2 months)
-        # - 3 Month (3 months)
-        # - 6 Month (6 months)
-        # - 1 Year (1 year)
-        # - 2 Year (2 years)
-        # - 3 Year (3 years)
+        # - 1 Week
+        # - 1 Month
+        # - 2 Month
+        # - 3 Month
+        # - 6 Month
+        # - 1 Year
+        # - 2 Year
+        # - 3 Year
         # 
-        # > This parameter is case-sensitive. For example, `Week` is valid, but `week` is not. If the request parameters do not match the combinations listed above, such as `2 Week`, the operation call succeeds but an error occurs during order placement.
+        # > This parameter is case-sensitive. For example, Week is valid, but week is invalid. If the request parameters do not match the preceding valid combinations, such as 2 Week, the API call may succeed, but an error will occur during the order placement stage.
         # 
         # This parameter is required.
         self.period_unit = period_unit
@@ -46,13 +46,13 @@ class RenewAppInstanceGroupShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.product_type = product_type
-        # The promotion ID. You can obtain this ID by calling the [GetResourcePrice](https://help.aliyun.com/document_detail/428503.html) operation.
+        # The promotion ID. You can obtain the ID by calling the [GetResourcePrice](https://help.aliyun.com/document_detail/428503.html) operation.
         self.promotion_id = promotion_id
         # The number of nodes to renew.
         self.renew_amount = renew_amount
         # The renewal mode.
         self.renew_mode = renew_mode
-        # The list of node IDs to renew.
+        # The IDs of the nodes to renew.
         self.renew_nodes_shrink = renew_nodes_shrink
 
     def validate(self):

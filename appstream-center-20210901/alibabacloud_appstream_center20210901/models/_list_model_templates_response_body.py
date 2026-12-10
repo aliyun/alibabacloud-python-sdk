@@ -18,7 +18,7 @@ class ListModelTemplatesResponseBody(DaraModel):
     ):
         # The list of returned data objects.
         self.data = data
-        # The page number of the current query results.
+        # The current page number of the query results.
         self.page_number = page_number
         # The number of query results per page.
         self.page_size = page_size
@@ -91,30 +91,33 @@ class ListModelTemplatesResponseBodyData(DaraModel):
         model_template_id: str = None,
         name: str = None,
         ref_scope: str = None,
+        source: str = None,
         user_count: int = None,
         user_group_count: int = None,
     ):
-        # The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).
+        # The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.
         self.agent_platform = agent_platform
-        # The Agent provider name.
+        # The name of the agent provider.
         self.agent_provider = agent_provider
-        # The model group configuration JSON object.
+        # The JSON object for the model group configuration.
         self.config = config
-        # The template group description.
+        # The description of the template group.
         self.description = description
-        # Specifies whether models are configured in the group.
+        # Specifies whether a model is configured in the group.
         self.has_model = has_model
-        # The number of models in the model group, including referenced system provider models.
+        # The number of models in the model group, including the number of referenced system provider models.
         self.model_count = model_count
-        # The model group ID.
+        # The ID of the model group.
         self.model_template_id = model_template_id
-        # The template group name.
+        # The name of the template group.
         self.name = name
-        # The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).
+        # The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.
         self.ref_scope = ref_scope
-        # The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+        # The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.
+        self.source = source
+        # The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
         self.user_count = user_count
-        # The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+        # The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
         self.user_group_count = user_group_count
 
     def validate(self):
@@ -152,6 +155,9 @@ class ListModelTemplatesResponseBodyData(DaraModel):
         if self.ref_scope is not None:
             result['RefScope'] = self.ref_scope
 
+        if self.source is not None:
+            result['Source'] = self.source
+
         if self.user_count is not None:
             result['UserCount'] = self.user_count
 
@@ -188,6 +194,9 @@ class ListModelTemplatesResponseBodyData(DaraModel):
 
         if m.get('RefScope') is not None:
             self.ref_scope = m.get('RefScope')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
 
         if m.get('UserCount') is not None:
             self.user_count = m.get('UserCount')

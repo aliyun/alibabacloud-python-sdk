@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._add_provider_template_to_model_template_request import AddProviderTemplateToModelTemplateRequest
+from ._add_provider_template_to_model_template_response_body import AddProviderTemplateToModelTemplateResponseBody
+from ._add_provider_template_to_model_template_response import AddProviderTemplateToModelTemplateResponse
 from ._approve_ota_task_request import ApproveOtaTaskRequest
 from ._approve_ota_task_response_body import ApproveOtaTaskResponseBody
 from ._approve_ota_task_response import ApproveOtaTaskResponse
@@ -65,6 +68,7 @@ from ._create_model_template_request import CreateModelTemplateRequest
 from ._create_model_template_response_body import CreateModelTemplateResponseBody
 from ._create_model_template_response import CreateModelTemplateResponse
 from ._create_wuying_server_request import CreateWuyingServerRequest
+from ._create_wuying_server_shrink_request import CreateWuyingServerShrinkRequest
 from ._create_wuying_server_response_body import CreateWuyingServerResponseBody
 from ._create_wuying_server_response import CreateWuyingServerResponse
 from ._delete_adaptor_request import DeleteAdaptorRequest
@@ -272,6 +276,9 @@ from ._list_model_provider_templates_request import ListModelProviderTemplatesRe
 from ._list_model_provider_templates_shrink_request import ListModelProviderTemplatesShrinkRequest
 from ._list_model_provider_templates_response_body import ListModelProviderTemplatesResponseBody
 from ._list_model_provider_templates_response import ListModelProviderTemplatesResponse
+from ._list_model_providers_for_routing_request import ListModelProvidersForRoutingRequest
+from ._list_model_providers_for_routing_response_body import ListModelProvidersForRoutingResponseBody
+from ._list_model_providers_for_routing_response import ListModelProvidersForRoutingResponse
 from ._list_model_template_resource_group_request import ListModelTemplateResourceGroupRequest
 from ._list_model_template_resource_group_response_body import ListModelTemplateResourceGroupResponseBody
 from ._list_model_template_resource_group_response import ListModelTemplateResourceGroupResponse
@@ -386,6 +393,12 @@ from ._query_dau_report_data_response import QueryDauReportDataResponse
 from ._query_mau_report_data_request import QueryMauReportDataRequest
 from ._query_mau_report_data_response_body import QueryMauReportDataResponseBody
 from ._query_mau_report_data_response import QueryMauReportDataResponse
+from ._query_model_usage_info_request import QueryModelUsageInfoRequest
+from ._query_model_usage_info_response_body import QueryModelUsageInfoResponseBody
+from ._query_model_usage_info_response import QueryModelUsageInfoResponse
+from ._query_model_usage_list_request import QueryModelUsageListRequest
+from ._query_model_usage_list_response_body import QueryModelUsageListResponseBody
+from ._query_model_usage_list_response import QueryModelUsageListResponse
 from ._query_network_rtt_report_request import QueryNetworkRttReportRequest
 from ._query_network_rtt_report_response_body import QueryNetworkRttReportResponseBody
 from ._query_network_rtt_report_response import QueryNetworkRttReportResponse
@@ -407,6 +420,9 @@ from ._query_user_app_usage_time_rank_response import QueryUserAppUsageTimeRankR
 from ._query_user_usage_report_request import QueryUserUsageReportRequest
 from ._query_user_usage_report_response_body import QueryUserUsageReportResponseBody
 from ._query_user_usage_report_response import QueryUserUsageReportResponse
+from ._remove_provider_template_from_model_template_request import RemoveProviderTemplateFromModelTemplateRequest
+from ._remove_provider_template_from_model_template_response_body import RemoveProviderTemplateFromModelTemplateResponseBody
+from ._remove_provider_template_from_model_template_response import RemoveProviderTemplateFromModelTemplateResponse
 from ._remove_resource_group_model_template_request import RemoveResourceGroupModelTemplateRequest
 from ._remove_resource_group_model_template_response_body import RemoveResourceGroupModelTemplateResponseBody
 from ._remove_resource_group_model_template_response import RemoveResourceGroupModelTemplateResponse
@@ -460,6 +476,9 @@ from ._tag_cloud_resources_response import TagCloudResourcesResponse
 from ._tag_resources_request import TagResourcesRequest
 from ._tag_resources_response_body import TagResourcesResponseBody
 from ._tag_resources_response import TagResourcesResponse
+from ._test_model_provider_connection_request import TestModelProviderConnectionRequest
+from ._test_model_provider_connection_response_body import TestModelProviderConnectionResponseBody
+from ._test_model_provider_connection_response import TestModelProviderConnectionResponse
 from ._unassign_wuying_server_private_addresses_request import UnassignWuyingServerPrivateAddressesRequest
 from ._unassign_wuying_server_private_addresses_response_body import UnassignWuyingServerPrivateAddressesResponseBody
 from ._unassign_wuying_server_private_addresses_response import UnassignWuyingServerPrivateAddressesResponse
@@ -552,6 +571,9 @@ from ._create_image_by_instance_response_body import CreateImageByInstanceRespon
 from ._create_model_provider_template_response_body import CreateModelProviderTemplateResponseBodyData
 from ._create_model_template_response_body import CreateModelTemplateResponseBodyData
 from ._create_wuying_server_request import CreateWuyingServerRequestDataDisk
+from ._create_wuying_server_request import CreateWuyingServerRequestModelConfigServerRunConfig
+from ._create_wuying_server_request import CreateWuyingServerRequestModelConfig
+from ._create_wuying_server_shrink_request import CreateWuyingServerShrinkRequestDataDisk
 from ._create_wuying_server_response_body import CreateWuyingServerResponseBodyData
 from ._delete_app_instances_response_body import DeleteAppInstancesResponseBodyDeleteAppInstanceModels
 from ._deliver_to_user_sls_request import DeliverToUserSlsRequestDeliveryScopes
@@ -567,6 +589,8 @@ from ._describe_user_profile_path_rules_response_body import DescribeUserProfile
 from ._describe_user_profile_path_rules_response_body import DescribeUserProfilePathRulesResponseBodyDataRules
 from ._describe_user_profile_path_rules_response_body import DescribeUserProfilePathRulesResponseBodyData
 from ._describe_wuying_server_response_body import DescribeWuyingServerResponseBodyDataPrivateIpSets
+from ._describe_wuying_server_response_body import DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo
+from ._describe_wuying_server_response_body import DescribeWuyingServerResponseBodyDataServerModelInfo
 from ._describe_wuying_server_response_body import DescribeWuyingServerResponseBodyData
 from ._describe_wuying_server_eip_info_response_body import DescribeWuyingServerEipInfoResponseBodyEipInfoModel
 from ._get_agent_runtime_statistic_response_body import GetAgentRuntimeStatisticResponseBodyData
@@ -709,9 +733,13 @@ from ._list_model_provider_llm_codes_response_body import ListModelProviderLlmCo
 from ._list_model_provider_llm_codes_response_body import ListModelProviderLlmCodesResponseBodyDataLlmInfoListPrices
 from ._list_model_provider_llm_codes_response_body import ListModelProviderLlmCodesResponseBodyDataLlmInfoList
 from ._list_model_provider_llm_codes_response_body import ListModelProviderLlmCodesResponseBodyData
+from ._list_model_provider_templates_response_body import ListModelProviderTemplatesResponseBodyDataModelTemplates
 from ._list_model_provider_templates_response_body import ListModelProviderTemplatesResponseBodyData
+from ._list_model_providers_for_routing_response_body import ListModelProvidersForRoutingResponseBodyDataProviderList
+from ._list_model_providers_for_routing_response_body import ListModelProvidersForRoutingResponseBodyData
 from ._list_model_template_resource_group_response_body import ListModelTemplateResourceGroupResponseBodyData
 from ._list_model_templates_response_body import ListModelTemplatesResponseBodyData
+from ._list_node_instance_type_response_body import ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo
 from ._list_node_instance_type_response_body import ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels
 from ._list_nodes_response_body import ListNodesResponseBodyNodeModels
 from ._list_ota_task_response_body import ListOtaTaskResponseBodyTaskList
@@ -731,6 +759,7 @@ from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyin
 from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerListInstanceInfoList
 from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerListPrivateIpSets
 from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo
+from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerListServerModelInfo
 from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerListSessions
 from ._list_wuying_server_response_body import ListWuyingServerResponseBodyWuyingServerList
 from ._list_wuying_server_workload_template_response_body import ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates
@@ -768,6 +797,9 @@ from ._query_app_instance_group_report_list_response_body import QueryAppInstanc
 from ._query_connection_report_response_body import QueryConnectionReportResponseBodyConnectionReportDataModel
 from ._query_dau_report_data_response_body import QueryDauReportDataResponseBodyDauReportDataModel
 from ._query_mau_report_data_response_body import QueryMauReportDataResponseBodyMauReportDataModel
+from ._query_model_usage_info_response_body import QueryModelUsageInfoResponseBodyData
+from ._query_model_usage_list_response_body import QueryModelUsageListResponseBodyDataCreditMultiplier
+from ._query_model_usage_list_response_body import QueryModelUsageListResponseBodyData
 from ._query_network_rtt_report_response_body import QueryNetworkRttReportResponseBodyNetworkRttReportDataModel
 from ._query_node_report_data_response_body import QueryNodeReportDataResponseBodyReportDataModel
 from ._query_session_data_response_body import QuerySessionDataResponseBodyIndexData
@@ -794,6 +826,9 @@ from ._validate_llm_template_config_response_body import ValidateLlmTemplateConf
 from ._validate_llm_template_config_response_body import ValidateLlmTemplateConfigResponseBodyData
 
 __all__ = [
+    AddProviderTemplateToModelTemplateRequest,
+    AddProviderTemplateToModelTemplateResponseBody,
+    AddProviderTemplateToModelTemplateResponse,
     ApproveOtaTaskRequest,
     ApproveOtaTaskResponseBody,
     ApproveOtaTaskResponse,
@@ -857,6 +892,7 @@ __all__ = [
     CreateModelTemplateResponseBody,
     CreateModelTemplateResponse,
     CreateWuyingServerRequest,
+    CreateWuyingServerShrinkRequest,
     CreateWuyingServerResponseBody,
     CreateWuyingServerResponse,
     DeleteAdaptorRequest,
@@ -1064,6 +1100,9 @@ __all__ = [
     ListModelProviderTemplatesShrinkRequest,
     ListModelProviderTemplatesResponseBody,
     ListModelProviderTemplatesResponse,
+    ListModelProvidersForRoutingRequest,
+    ListModelProvidersForRoutingResponseBody,
+    ListModelProvidersForRoutingResponse,
     ListModelTemplateResourceGroupRequest,
     ListModelTemplateResourceGroupResponseBody,
     ListModelTemplateResourceGroupResponse,
@@ -1178,6 +1217,12 @@ __all__ = [
     QueryMauReportDataRequest,
     QueryMauReportDataResponseBody,
     QueryMauReportDataResponse,
+    QueryModelUsageInfoRequest,
+    QueryModelUsageInfoResponseBody,
+    QueryModelUsageInfoResponse,
+    QueryModelUsageListRequest,
+    QueryModelUsageListResponseBody,
+    QueryModelUsageListResponse,
     QueryNetworkRttReportRequest,
     QueryNetworkRttReportResponseBody,
     QueryNetworkRttReportResponse,
@@ -1199,6 +1244,9 @@ __all__ = [
     QueryUserUsageReportRequest,
     QueryUserUsageReportResponseBody,
     QueryUserUsageReportResponse,
+    RemoveProviderTemplateFromModelTemplateRequest,
+    RemoveProviderTemplateFromModelTemplateResponseBody,
+    RemoveProviderTemplateFromModelTemplateResponse,
     RemoveResourceGroupModelTemplateRequest,
     RemoveResourceGroupModelTemplateResponseBody,
     RemoveResourceGroupModelTemplateResponse,
@@ -1252,6 +1300,9 @@ __all__ = [
     TagResourcesRequest,
     TagResourcesResponseBody,
     TagResourcesResponse,
+    TestModelProviderConnectionRequest,
+    TestModelProviderConnectionResponseBody,
+    TestModelProviderConnectionResponse,
     UnassignWuyingServerPrivateAddressesRequest,
     UnassignWuyingServerPrivateAddressesResponseBody,
     UnassignWuyingServerPrivateAddressesResponse,
@@ -1344,6 +1395,9 @@ __all__ = [
     CreateModelProviderTemplateResponseBodyData,
     CreateModelTemplateResponseBodyData,
     CreateWuyingServerRequestDataDisk,
+    CreateWuyingServerRequestModelConfigServerRunConfig,
+    CreateWuyingServerRequestModelConfig,
+    CreateWuyingServerShrinkRequestDataDisk,
     CreateWuyingServerResponseBodyData,
     DeleteAppInstancesResponseBodyDeleteAppInstanceModels,
     DeliverToUserSlsRequestDeliveryScopes,
@@ -1359,6 +1413,8 @@ __all__ = [
     DescribeUserProfilePathRulesResponseBodyDataRules,
     DescribeUserProfilePathRulesResponseBodyData,
     DescribeWuyingServerResponseBodyDataPrivateIpSets,
+    DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo,
+    DescribeWuyingServerResponseBodyDataServerModelInfo,
     DescribeWuyingServerResponseBodyData,
     DescribeWuyingServerEipInfoResponseBodyEipInfoModel,
     GetAgentRuntimeStatisticResponseBodyData,
@@ -1501,9 +1557,13 @@ __all__ = [
     ListModelProviderLlmCodesResponseBodyDataLlmInfoListPrices,
     ListModelProviderLlmCodesResponseBodyDataLlmInfoList,
     ListModelProviderLlmCodesResponseBodyData,
+    ListModelProviderTemplatesResponseBodyDataModelTemplates,
     ListModelProviderTemplatesResponseBodyData,
+    ListModelProvidersForRoutingResponseBodyDataProviderList,
+    ListModelProvidersForRoutingResponseBodyData,
     ListModelTemplateResourceGroupResponseBodyData,
     ListModelTemplatesResponseBodyData,
+    ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo,
     ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels,
     ListNodesResponseBodyNodeModels,
     ListOtaTaskResponseBodyTaskList,
@@ -1523,6 +1583,7 @@ __all__ = [
     ListWuyingServerResponseBodyWuyingServerListInstanceInfoList,
     ListWuyingServerResponseBodyWuyingServerListPrivateIpSets,
     ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo,
+    ListWuyingServerResponseBodyWuyingServerListServerModelInfo,
     ListWuyingServerResponseBodyWuyingServerListSessions,
     ListWuyingServerResponseBodyWuyingServerList,
     ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates,
@@ -1560,6 +1621,9 @@ __all__ = [
     QueryConnectionReportResponseBodyConnectionReportDataModel,
     QueryDauReportDataResponseBodyDauReportDataModel,
     QueryMauReportDataResponseBodyMauReportDataModel,
+    QueryModelUsageInfoResponseBodyData,
+    QueryModelUsageListResponseBodyDataCreditMultiplier,
+    QueryModelUsageListResponseBodyData,
     QueryNetworkRttReportResponseBodyNetworkRttReportDataModel,
     QueryNodeReportDataResponseBodyReportDataModel,
     QuerySessionDataResponseBodyIndexData,

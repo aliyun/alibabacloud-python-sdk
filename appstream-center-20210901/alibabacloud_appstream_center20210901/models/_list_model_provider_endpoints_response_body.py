@@ -15,7 +15,7 @@ class ListModelProviderEndpointsResponseBody(DaraModel):
     ):
         # The data object.
         self.data = data
-        # The unique ID of the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -62,11 +62,11 @@ class ListModelProviderEndpointsResponseBodyData(DaraModel):
     ):
         # The description of the provider, such as Alibaba Cloud Model Studio.
         self.description = description
-        # The list of all endpoints under this provider.
+        # The list of all endpoints under the provider.
         self.endpoints = endpoints
         # The name of the provider, such as bailian or moonshot.
         self.provider_name = provider_name
-        # The URL of the provider\\"s official website, which directs users to obtain an API key.
+        # The URL of the provider\"s official website, used to prompt users to obtain an API key.
         self.provider_url = provider_url
 
     def validate(self):
@@ -129,11 +129,11 @@ class ListModelProviderEndpointsResponseBodyDataEndpoints(DaraModel):
         self.api_type = api_type
         # The base URL of the API, such as https://coding.dashscope.aliyuncs.com/v1.
         self.base_url = base_url
-        # The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.
+        # The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.
         self.description = description
         # The identifier name of the endpoint, such as coding-openai or cn-beijing.
         self.name = name
-        # The provider URL.
+        # The URL of the provider.
         self.provider_url = provider_url
         # The list of tags used for classification and filtering, such as coding-plan, on-demand, or cn-beijing.
         self.tags = tags

@@ -74,11 +74,11 @@ class SendRuntimeQrCodeConfigChannelMessageResponseBodyData(DaraModel):
         self.code = code
         # The error message when the sending fails. This parameter is not returned when the sending is successful.
         self.message = message
-        # The access URL of the QR code configuration channel page. It carries the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
+        # The access URL of the QR code configuration channel page. The URL contains the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
         self.qr_code_notify_url = qr_code_notify_url
         # The ID of the runtime resource.
         self.runtime_id = runtime_id
-        # Indicates whether the QR code configuration channel message for the runtime was initiated successfully. If the value is false, you can check the Code and Message fields for the cause of the failure.
+        # Indicates whether the QR code configuration channel message for the runtime is successfully initiated. If the value is false, you can check Code and Message for the cause of the failure.
         self.success = success
 
     def validate(self):

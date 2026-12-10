@@ -15,13 +15,13 @@ class ListWuyingServerWorkloadTemplateResponseBody(DaraModel):
         request_id: str = None,
         workload_templates: List[main_models.ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates] = None,
     ):
-        # The compatibility field. The current version does not use this field to indicate the number of returned entries.
+        # A compatibility field. The current version does not use this field to indicate the number of returned entries.
         self.max_results = max_results
-        # The compatibility field. The current version does not generate a next page token.
+        # A compatibility field. The current version does not generate a next page token.
         self.next_token = next_token
-        # The unique identifier of the request. You can use this ID to troubleshoot request issues.
+        # The unique identifier of the request, which can be used to troubleshoot request issues.
         self.request_id = request_id
-        # The list of workload templates. The templates are returned in the order of their configuration, with a maximum of 100 entries.
+        # The list of workload templates. A maximum of 100 templates are returned, sorted by template configuration order.
         self.workload_templates = workload_templates
 
     def validate(self):
@@ -77,9 +77,9 @@ class ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates(DaraModel):
         description: str = None,
         name: str = None,
     ):
-        # The rendered template content. The original text is Base64-encoded after being encoded in UTF-8. You must decode the Base64 string before use.
+        # The rendered template content. The original text is Base64-encoded after UTF-8 encoding. You must perform Base64 decoding before use.
         self.content = content
-        # The description of the workload template.
+        # The purpose description of the workload template.
         self.description = description
         # The name of the workload template.
         self.name = name

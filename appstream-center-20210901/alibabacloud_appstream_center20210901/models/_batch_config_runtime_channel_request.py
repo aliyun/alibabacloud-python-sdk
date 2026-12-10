@@ -27,7 +27,7 @@ class BatchConfigRuntimeChannelRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_provider = agent_provider
-        # The list of channel configurations. A maximum of 200 configurations are supported. Each configuration item specifies an agent runtime and the third-party channel to be configured for it. Different channel configurations can be delivered to different runtimes. Multiple configuration items for the same runtime are processed sequentially.
+        # The list of channel configurations. Maximum: 200 items. Each configuration item specifies an agent runtime and the third-party channel to be configured. You can deliver different channel configurations to different runtimes. Multiple configuration items for the same runtime are processed sequentially.
         # 
         # This parameter is required.
         self.channel_configs = channel_configs
@@ -91,11 +91,11 @@ class BatchConfigRuntimeChannelRequestChannelConfigs(DaraModel):
         name: str = None,
         runtime_id: str = None,
     ):
-        # The third-party channel code, such as dingtalk-connector (DingTalk), feishu (Lark), and wecom (WeCom). System channel codes are not case-sensitive. Configuring wechat and jvsclaw is not supported. If these values are passed, the entire request fails and the error code ChannelConfig.NotSupported is returned.
+        # The third-party channel code, such as dingtalk-connector (DingTalk), feishu (Lark), and wecom (WeCom). System channel codes are case-insensitive. Configuring wechat and jvsclaw is not supported. If these values are passed, the entire request fails and the error code ChannelConfig.NotSupported is returned.
         # 
         # This parameter is required.
         self.code = code
-        # The JSON string for the channel configuration.
+        # The JSON string for channel configuration.
         # 
         # - Simple mode: only appKey and appSecret are allowed.
         # - Custom mode: all configuration items required for the channel under the current agent provider must be included.
@@ -106,14 +106,14 @@ class BatchConfigRuntimeChannelRequestChannelConfigs(DaraModel):
         self.config = config
         # The configuration mode. Valid values:
         # 
-        # - Simple: the simple configuration mode.
-        # - Custom: the custom configuration mode.
+        # - Simple: simple configuration mode.
+        # - Custom: custom configuration mode.
         # 
         # This parameter is required.
         self.config_mode = config_mode
         # The channel name.
         # 
-        # If this parameter is not specified, the system automatically uses the code as the name.
+        # If you do not specify this parameter, the system automatically uses the code as the name.
         self.name = name
         # The agent runtime ID. The ID mappings are as follows:
         # 

@@ -58,7 +58,7 @@ class GetModelProviderTemplateResponseBodyData(DaraModel):
         self.config = config
         # The description of the model provider template.
         self.description = description
-        # Indicates whether the Wuying security gateway proxy is enabled.
+        # Specifies whether the Wuying secure gateway proxy is enabled.
         self.enable_wuying_proxy = enable_wuying_proxy
         # The name of the model provider template.
         self.name = name

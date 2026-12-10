@@ -10,12 +10,12 @@ class DescribeWuyingServerEipInfoRequest(DaraModel):
         isp: str = None,
         wuying_server_id: str = None,
     ):
-        # The Internet service operation provider. Valid values:
+        # The Internet service operation provider. Valid values: 
         # - ChinaMobile: shift.
         # - ChinaTelecom: China Telecom.
         # - ChinaUnicom: China Unicom.
         self.isp = isp
-        # The ID of the workstation. You can obtain the ID from the WuyingServerIdList parameter returned after you call the CreateWuyingServer operation to create a workstation, or call the ListWuyingServer operation to query the IDs of existing workstations.
+        # The workstation ID. You can obtain the ID from the WuyingServerIdList returned after you call the CreateWuyingServer operation to create a workstation, or call the ListWuyingServer operation to query the IDs of existing workstations.
         # 
         # This parameter is required.
         self.wuying_server_id = wuying_server_id

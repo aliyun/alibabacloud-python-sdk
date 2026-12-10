@@ -8,13 +8,16 @@ class ListNodeInstanceTypeRequest(DaraModel):
     def __init__(
         self,
         biz_region_id: str = None,
+        biz_type: int = None,
         charge_type: str = None,
         cpu: float = None,
         gpu: float = None,
         gpu_memory: int = None,
+        gpu_spec: str = None,
         instance_type_for_modify: str = None,
         language: str = None,
         memory: int = None,
+        model_id: str = None,
         node_instance_type: str = None,
         node_instance_type_family: str = None,
         order_by: str = None,
@@ -27,35 +30,41 @@ class ListNodeInstanceTypeRequest(DaraModel):
     ):
         # The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
         self.biz_region_id = biz_region_id
-        # The billing type.
+        # The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+        self.biz_type = biz_type
+        # The billing method.
         self.charge_type = charge_type
         # The number of CPU cores.
         self.cpu = cpu
         # The number of GPUs.
         self.gpu = gpu
-        # The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
+        # The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.
         self.gpu_memory = gpu_memory
-        # The current specification of the instance for specification change.
+        # The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.
+        self.gpu_spec = gpu_spec
+        # The current instance type of the instance to be modified.
         self.instance_type_for_modify = instance_type_for_modify
         # The language type.
         self.language = language
         # The memory size. Unit: MB.
         self.memory = memory
-        # The resource specification type to query. If this parameter is not specified, all specification types are returned.
+        # The model ID. Specify this parameter when you configure a Wuying Model Server by model.
+        self.model_id = model_id
+        # The resource specification type to query. If you do not specify this parameter, all specification types are returned.
         self.node_instance_type = node_instance_type
         # The instance family.
         self.node_instance_type_family = node_instance_type_family
         # CPU/Memory
         self.order_by = order_by
-        # The specification change type.
+        # The modification type.
         self.order_type = order_type
         # The supported operating system type.
         self.os_type = os_type
-        # The page number of the query results to display.
+        # The page number of the page to return.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of query results per page. Valid values: 1 to 100.
+        # The number of entries to return on each page. Valid values: 1 to 100.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -77,6 +86,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
         if self.biz_region_id is not None:
             result['BizRegionId'] = self.biz_region_id
 
+        if self.biz_type is not None:
+            result['BizType'] = self.biz_type
+
         if self.charge_type is not None:
             result['ChargeType'] = self.charge_type
 
@@ -89,6 +101,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
         if self.gpu_memory is not None:
             result['GpuMemory'] = self.gpu_memory
 
+        if self.gpu_spec is not None:
+            result['GpuSpec'] = self.gpu_spec
+
         if self.instance_type_for_modify is not None:
             result['InstanceTypeForModify'] = self.instance_type_for_modify
 
@@ -97,6 +112,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
 
         if self.memory is not None:
             result['Memory'] = self.memory
+
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
 
         if self.node_instance_type is not None:
             result['NodeInstanceType'] = self.node_instance_type
@@ -132,6 +150,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
         if m.get('BizRegionId') is not None:
             self.biz_region_id = m.get('BizRegionId')
 
+        if m.get('BizType') is not None:
+            self.biz_type = m.get('BizType')
+
         if m.get('ChargeType') is not None:
             self.charge_type = m.get('ChargeType')
 
@@ -144,6 +165,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
         if m.get('GpuMemory') is not None:
             self.gpu_memory = m.get('GpuMemory')
 
+        if m.get('GpuSpec') is not None:
+            self.gpu_spec = m.get('GpuSpec')
+
         if m.get('InstanceTypeForModify') is not None:
             self.instance_type_for_modify = m.get('InstanceTypeForModify')
 
@@ -152,6 +176,9 @@ class ListNodeInstanceTypeRequest(DaraModel):
 
         if m.get('Memory') is not None:
             self.memory = m.get('Memory')
+
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
 
         if m.get('NodeInstanceType') is not None:
             self.node_instance_type = m.get('NodeInstanceType')

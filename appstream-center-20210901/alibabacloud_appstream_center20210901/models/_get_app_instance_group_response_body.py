@@ -114,7 +114,7 @@ class GetAppInstanceGroupResponseBodyAppInstanceGroupModels(DaraModel):
         self.charge_resource_mode = charge_resource_mode
         # The billing method.
         self.charge_type = charge_type
-        # The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\\"T\\"HH:mm:ss.SSSXXX.
+        # The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\"T\"HH:mm:ss.SSSXXX.
         self.expired_time = expired_time
         # The creation time.
         self.gmt_create = gmt_create

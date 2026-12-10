@@ -9,6 +9,7 @@ from darabonba.model import DaraModel
 class ListModelProviderLlmCodesRequest(DaraModel):
     def __init__(
         self,
+        capabilities: List[str] = None,
         language: str = None,
         llm_code: str = None,
         model_brands: List[str] = None,
@@ -19,11 +20,13 @@ class ListModelProviderLlmCodesRequest(DaraModel):
         recommended: bool = None,
         recommended_levels: List[str] = None,
     ):
-        # The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not recorded in Model Studio or the English text is missing, the original source text is retained without automatic translation.
+        # The list of Wuying model catalog capabilities. This parameter takes effect only for wuying-plan and supports multi-select. Valid values: text-generation, reasoning, vision-understanding, image-generation, video-generation, and realtime-text-to-speech. Models that match any of the specified capabilities and meet other filter conditions are returned. If this parameter is not specified or an empty array is passed, models are not filtered by capability. If an invalid code is specified, the InvalidParameter.ValueInvalid error is returned.
+        self.capabilities = capabilities
+        # The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If a model is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.
         self.language = language
-        # The LLM code for fuzzy match filtering.
+        # The LLM code used for fuzzy match filtering.
         self.llm_code = llm_code
-        # The list of model brands as a JSON array string. Supports multi-select filtering. Models matching any of the specified brands are returned.
+        # The list of model brands. This parameter is a JSON array string. Supports multi-select filtering. Models that match any of the specified brands are returned.
         self.model_brands = model_brands
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
@@ -33,13 +36,11 @@ class ListModelProviderLlmCodesRequest(DaraModel):
         # 
         # This parameter is required.
         self.provider_name = provider_name
-        # The ID of the provider template.
-        # 
-        # This parameter is required.
+        # The ID of the provider template. This parameter is optional when you query the wuying-plan model pool. If you need to use saved provider credentials, specify the corresponding template ID.
         self.provider_template_id = provider_template_id
-        # Specifies whether to filter models by recommendation status. If this parameter is not specified, models are not filtered by recommendation status.
+        # Specifies whether to filter recommended models. If this parameter is not specified, no filtering is applied based on recommendation status.
         self.recommended = recommended
-        # The list of recommended tiers. This parameter takes effect only for wuying-plan. Models matching any of the selected tiers and meeting other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by tier.
+        # The list of recommendation levels. This parameter takes effect only for wuying-plan. Models that match any of the specified levels and meet other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by level.
         self.recommended_levels = recommended_levels
 
     def validate(self):
@@ -50,6 +51,9 @@ class ListModelProviderLlmCodesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.capabilities is not None:
+            result['Capabilities'] = self.capabilities
+
         if self.language is not None:
             result['Language'] = self.language
 
@@ -81,6 +85,9 @@ class ListModelProviderLlmCodesRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Capabilities') is not None:
+            self.capabilities = m.get('Capabilities')
+
         if m.get('Language') is not None:
             self.language = m.get('Language')
 

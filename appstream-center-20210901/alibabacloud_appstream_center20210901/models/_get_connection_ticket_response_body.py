@@ -39,8 +39,8 @@ class GetConnectionTicketResponseBody(DaraModel):
         self.task_status = task_status
         # The tenant ID (Alibaba Cloud account UID).
         self.tenant_id = tenant_id
-        # The credential for connecting to the cloud application.
-        # > This parameter is returned only for non-initial calls.
+        # The credentials used to connect to the cloud application.
+        # > This parameter is returned for non-initial calls.
         self.ticket = ticket
 
     def validate(self):

@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from darabonba.model import DaraModel
 
 class ListModelProviderTemplatesShrinkRequest(DaraModel):
@@ -15,6 +17,7 @@ class ListModelProviderTemplatesShrinkRequest(DaraModel):
         page_size: int = None,
         provider_name: str = None,
         provider_template_ids_shrink: str = None,
+        provider_types: List[str] = None,
     ):
         # The Agent platform.
         self.agent_platform = agent_platform
@@ -22,20 +25,22 @@ class ListModelProviderTemplatesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_provider = agent_provider
-        # The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.
+        # The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.
         # 
         # This parameter is required.
         self.biz_type = biz_type
-        # The model group ID.
+        # The filter for the model group ID.
         self.model_template_id = model_template_id
-        # The page number. The value starts from 1. Entering 0 or 1 returns the same result.
+        # The page number. Pages start from 1. Entering 0 or 1 returns the same result.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The model provider name.
+        # The filter for the model provider name.
         self.provider_name = provider_name
-        # The model provider template IDs.
+        # The filter for the model provider template IDs.
         self.provider_template_ids_shrink = provider_template_ids_shrink
+        # Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.
+        self.provider_types = provider_types
 
     def validate(self):
         pass
@@ -69,6 +74,9 @@ class ListModelProviderTemplatesShrinkRequest(DaraModel):
         if self.provider_template_ids_shrink is not None:
             result['ProviderTemplateIds'] = self.provider_template_ids_shrink
 
+        if self.provider_types is not None:
+            result['ProviderTypes'] = self.provider_types
+
         return result
 
     def from_map(self, m: dict = None):
@@ -96,6 +104,9 @@ class ListModelProviderTemplatesShrinkRequest(DaraModel):
 
         if m.get('ProviderTemplateIds') is not None:
             self.provider_template_ids_shrink = m.get('ProviderTemplateIds')
+
+        if m.get('ProviderTypes') is not None:
+            self.provider_types = m.get('ProviderTypes')
 
         return self
 

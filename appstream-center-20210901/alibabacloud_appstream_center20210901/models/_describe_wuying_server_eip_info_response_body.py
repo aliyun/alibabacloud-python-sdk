@@ -56,7 +56,7 @@ class DescribeWuyingServerEipInfoResponseBodyEipInfoModel(DaraModel):
         self.eip_id = eip_id
         # The public IP address.
         self.ip_address = ip_address
-        # The ID of the network interface.
+        # The ID of the network interface controller (NIC).
         self.network_interface_id = network_interface_id
         # The port range.
         self.server_port_range = server_port_range

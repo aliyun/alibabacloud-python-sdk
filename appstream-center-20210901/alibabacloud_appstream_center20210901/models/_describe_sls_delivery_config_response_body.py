@@ -13,9 +13,9 @@ class DescribeSlsDeliveryConfigResponseBody(DaraModel):
         delivery_configs: List[main_models.DescribeSlsDeliveryConfigResponseBodyDeliveryConfigs] = None,
         request_id: str = None,
     ):
-        # The list of delivery configurations that match the filter conditions. If no configurations match the conditions, an empty list is returned.
+        # The list of delivery configurations that match the filter conditions. If no configurations match, an empty list is returned.
         self.delivery_configs = delivery_configs
-        # The request ID used to locate the current call.
+        # The request ID, which is used to locate this call.
         self.request_id = request_id
 
     def validate(self):
@@ -171,8 +171,8 @@ class DescribeSlsDeliveryConfigResponseBodyDeliveryConfigsLogStoresDeliveryScope
         # The current status of the delivery configuration. Valid values:
         # - `Stopped`: Delivery is stopped.
         # - `Enabled`: Delivery is enabled.
-        # - `AbnormalLogstoreDeleted`: The destination Logstore is deleted, and delivery is abnormal.
-        # - `AbnormalProjectDeleted`: The destination project is deleted, and delivery is abnormal.
+        # - `AbnormalLogstoreDeleted`: The destination Logstore is deleted, causing a delivery exception.
+        # - `AbnormalProjectDeleted`: The destination project is deleted, causing a delivery exception.
         self.status = status
 
     def validate(self):

@@ -45,6 +45,80 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_provider_template_to_model_template_with_options(
+        self,
+        request: main_models.AddProviderTemplateToModelTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddProviderTemplateToModelTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddProviderTemplateToModelTemplate',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddProviderTemplateToModelTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_provider_template_to_model_template_with_options_async(
+        self,
+        request: main_models.AddProviderTemplateToModelTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddProviderTemplateToModelTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddProviderTemplateToModelTemplate',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddProviderTemplateToModelTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_provider_template_to_model_template(
+        self,
+        request: main_models.AddProviderTemplateToModelTemplateRequest,
+    ) -> main_models.AddProviderTemplateToModelTemplateResponse:
+        runtime = RuntimeOptions()
+        return self.add_provider_template_to_model_template_with_options(request, runtime)
+
+    async def add_provider_template_to_model_template_async(
+        self,
+        request: main_models.AddProviderTemplateToModelTemplateRequest,
+    ) -> main_models.AddProviderTemplateToModelTemplateResponse:
+        runtime = RuntimeOptions()
+        return await self.add_provider_template_to_model_template_with_options_async(request, runtime)
+
     def approve_ota_task_with_options(
         self,
         request: main_models.ApproveOtaTaskRequest,
@@ -518,6 +592,8 @@ class Client(OpenApiClient):
             body['LlmTemplateItems'] = request.llm_template_items
         if not DaraCore.is_null(request.model_template_id):
             body['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_name):
+            body['ProviderName'] = request.provider_name
         if not DaraCore.is_null(request.provider_template_id):
             body['ProviderTemplateId'] = request.provider_template_id
         req = open_api_util_models.OpenApiRequest(
@@ -550,6 +626,8 @@ class Client(OpenApiClient):
             body['LlmTemplateItems'] = request.llm_template_items
         if not DaraCore.is_null(request.model_template_id):
             body['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_name):
+            body['ProviderName'] = request.provider_name
         if not DaraCore.is_null(request.provider_template_id):
             body['ProviderTemplateId'] = request.provider_template_id
         req = open_api_util_models.OpenApiRequest(
@@ -2061,10 +2139,14 @@ class Client(OpenApiClient):
 
     def create_wuying_server_with_options(
         self,
-        request: main_models.CreateWuyingServerRequest,
+        tmp_req: main_models.CreateWuyingServerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateWuyingServerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateWuyingServerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
         body = {}
         if not DaraCore.is_null(request.amount):
             body['Amount'] = request.amount
@@ -2093,6 +2175,8 @@ class Client(OpenApiClient):
             body['ImageId'] = request.image_id
         if not DaraCore.is_null(request.max_price):
             body['MaxPrice'] = request.max_price
+        if not DaraCore.is_null(request.model_config_shrink):
+            body['ModelConfig'] = request.model_config_shrink
         if not DaraCore.is_null(request.network_strategy_type):
             body['NetworkStrategyType'] = request.network_strategy_type
         if not DaraCore.is_null(request.office_site_id):
@@ -2103,6 +2187,8 @@ class Client(OpenApiClient):
             body['Period'] = request.period
         if not DaraCore.is_null(request.period_unit):
             body['PeriodUnit'] = request.period_unit
+        if not DaraCore.is_null(request.product_type):
+            body['ProductType'] = request.product_type
         if not DaraCore.is_null(request.promotion_id):
             body['PromotionId'] = request.promotion_id
         if not DaraCore.is_null(request.saving_plan_id):
@@ -2147,10 +2233,14 @@ class Client(OpenApiClient):
 
     async def create_wuying_server_with_options_async(
         self,
-        request: main_models.CreateWuyingServerRequest,
+        tmp_req: main_models.CreateWuyingServerRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateWuyingServerResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateWuyingServerShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.model_config):
+            request.model_config_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_config, 'ModelConfig', 'json')
         body = {}
         if not DaraCore.is_null(request.amount):
             body['Amount'] = request.amount
@@ -2179,6 +2269,8 @@ class Client(OpenApiClient):
             body['ImageId'] = request.image_id
         if not DaraCore.is_null(request.max_price):
             body['MaxPrice'] = request.max_price
+        if not DaraCore.is_null(request.model_config_shrink):
+            body['ModelConfig'] = request.model_config_shrink
         if not DaraCore.is_null(request.network_strategy_type):
             body['NetworkStrategyType'] = request.network_strategy_type
         if not DaraCore.is_null(request.office_site_id):
@@ -2189,6 +2281,8 @@ class Client(OpenApiClient):
             body['Period'] = request.period
         if not DaraCore.is_null(request.period_unit):
             body['PeriodUnit'] = request.period_unit
+        if not DaraCore.is_null(request.product_type):
+            body['ProductType'] = request.product_type
         if not DaraCore.is_null(request.promotion_id):
             body['PromotionId'] = request.promotion_id
         if not DaraCore.is_null(request.saving_plan_id):
@@ -2636,6 +2730,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.llm_template_id):
             query['LlmTemplateId'] = request.llm_template_id
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2664,6 +2760,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.llm_template_id):
             query['LlmTemplateId'] = request.llm_template_id
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8098,6 +8196,8 @@ class Client(OpenApiClient):
             query['AgentProvider'] = request.agent_provider
         if not DaraCore.is_null(request.biz_type):
             query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
         if not DaraCore.is_null(request.provider_name):
             query['ProviderName'] = request.provider_name
         req = open_api_util_models.OpenApiRequest(
@@ -8132,6 +8232,8 @@ class Client(OpenApiClient):
             query['AgentProvider'] = request.agent_provider
         if not DaraCore.is_null(request.biz_type):
             query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
         if not DaraCore.is_null(request.provider_name):
             query['ProviderName'] = request.provider_name
         req = open_api_util_models.OpenApiRequest(
@@ -8174,6 +8276,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListModelProviderLlmCodesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.capabilities):
+            query['Capabilities'] = request.capabilities
         if not DaraCore.is_null(request.language):
             query['Language'] = request.language
         if not DaraCore.is_null(request.llm_code):
@@ -8218,6 +8322,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListModelProviderLlmCodesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.capabilities):
+            query['Capabilities'] = request.capabilities
         if not DaraCore.is_null(request.language):
             query['Language'] = request.language
         if not DaraCore.is_null(request.llm_code):
@@ -8296,6 +8402,8 @@ class Client(OpenApiClient):
             query['ProviderName'] = request.provider_name
         if not DaraCore.is_null(request.provider_template_ids_shrink):
             query['ProviderTemplateIds'] = request.provider_template_ids_shrink
+        if not DaraCore.is_null(request.provider_types):
+            query['ProviderTypes'] = request.provider_types
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8342,6 +8450,8 @@ class Client(OpenApiClient):
             query['ProviderName'] = request.provider_name
         if not DaraCore.is_null(request.provider_template_ids_shrink):
             query['ProviderTemplateIds'] = request.provider_template_ids_shrink
+        if not DaraCore.is_null(request.provider_types):
+            query['ProviderTypes'] = request.provider_types
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -8374,6 +8484,76 @@ class Client(OpenApiClient):
     ) -> main_models.ListModelProviderTemplatesResponse:
         runtime = RuntimeOptions()
         return await self.list_model_provider_templates_with_options_async(request, runtime)
+
+    def list_model_providers_for_routing_with_options(
+        self,
+        request: main_models.ListModelProvidersForRoutingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListModelProvidersForRoutingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.routing_scene):
+            query['RoutingScene'] = request.routing_scene
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListModelProvidersForRouting',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListModelProvidersForRoutingResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_model_providers_for_routing_with_options_async(
+        self,
+        request: main_models.ListModelProvidersForRoutingRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListModelProvidersForRoutingResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.routing_scene):
+            query['RoutingScene'] = request.routing_scene
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListModelProvidersForRouting',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListModelProvidersForRoutingResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_model_providers_for_routing(
+        self,
+        request: main_models.ListModelProvidersForRoutingRequest,
+    ) -> main_models.ListModelProvidersForRoutingResponse:
+        runtime = RuntimeOptions()
+        return self.list_model_providers_for_routing_with_options(request, runtime)
+
+    async def list_model_providers_for_routing_async(
+        self,
+        request: main_models.ListModelProvidersForRoutingRequest,
+    ) -> main_models.ListModelProvidersForRoutingResponse:
+        runtime = RuntimeOptions()
+        return await self.list_model_providers_for_routing_with_options_async(request, runtime)
 
     def list_model_template_resource_group_with_options(
         self,
@@ -8480,6 +8660,10 @@ class Client(OpenApiClient):
             query['BizType'] = request.biz_type
         if not DaraCore.is_null(request.has_model):
             query['HasModel'] = request.has_model
+        if not DaraCore.is_null(request.include_system_default_group):
+            query['IncludeSystemDefaultGroup'] = request.include_system_default_group
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
         if not DaraCore.is_null(request.model_template_id_list_shrink):
             query['ModelTemplateIdList'] = request.model_template_id_list_shrink
         if not DaraCore.is_null(request.name):
@@ -8534,6 +8718,10 @@ class Client(OpenApiClient):
             query['BizType'] = request.biz_type
         if not DaraCore.is_null(request.has_model):
             query['HasModel'] = request.has_model
+        if not DaraCore.is_null(request.include_system_default_group):
+            query['IncludeSystemDefaultGroup'] = request.include_system_default_group
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
         if not DaraCore.is_null(request.model_template_id_list_shrink):
             query['ModelTemplateIdList'] = request.model_template_id_list_shrink
         if not DaraCore.is_null(request.name):
@@ -8588,6 +8776,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_region_id):
             query['BizRegionId'] = request.biz_region_id
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
         if not DaraCore.is_null(request.charge_type):
             query['ChargeType'] = request.charge_type
         if not DaraCore.is_null(request.cpu):
@@ -8596,12 +8786,16 @@ class Client(OpenApiClient):
             query['Gpu'] = request.gpu
         if not DaraCore.is_null(request.gpu_memory):
             query['GpuMemory'] = request.gpu_memory
+        if not DaraCore.is_null(request.gpu_spec):
+            query['GpuSpec'] = request.gpu_spec
         if not DaraCore.is_null(request.instance_type_for_modify):
             query['InstanceTypeForModify'] = request.instance_type_for_modify
         if not DaraCore.is_null(request.language):
             query['Language'] = request.language
         if not DaraCore.is_null(request.memory):
             query['Memory'] = request.memory
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
         if not DaraCore.is_null(request.node_instance_type):
             query['NodeInstanceType'] = request.node_instance_type
         if not DaraCore.is_null(request.node_instance_type_family):
@@ -8648,6 +8842,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_region_id):
             query['BizRegionId'] = request.biz_region_id
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
         if not DaraCore.is_null(request.charge_type):
             query['ChargeType'] = request.charge_type
         if not DaraCore.is_null(request.cpu):
@@ -8656,12 +8852,16 @@ class Client(OpenApiClient):
             query['Gpu'] = request.gpu
         if not DaraCore.is_null(request.gpu_memory):
             query['GpuMemory'] = request.gpu_memory
+        if not DaraCore.is_null(request.gpu_spec):
+            query['GpuSpec'] = request.gpu_spec
         if not DaraCore.is_null(request.instance_type_for_modify):
             query['InstanceTypeForModify'] = request.instance_type_for_modify
         if not DaraCore.is_null(request.language):
             query['Language'] = request.language
         if not DaraCore.is_null(request.memory):
             query['Memory'] = request.memory
+        if not DaraCore.is_null(request.model_id):
+            query['ModelId'] = request.model_id
         if not DaraCore.is_null(request.node_instance_type):
             query['NodeInstanceType'] = request.node_instance_type
         if not DaraCore.is_null(request.node_instance_type_family):
@@ -9707,6 +9907,8 @@ class Client(OpenApiClient):
             body['ExpiredTimeStart'] = request.expired_time_start
         if not DaraCore.is_null(request.image_id):
             body['ImageId'] = request.image_id
+        if not DaraCore.is_null(request.model_name):
+            body['ModelName'] = request.model_name
         if not DaraCore.is_null(request.network_interface_ip):
             body['NetworkInterfaceIp'] = request.network_interface_ip
         if not DaraCore.is_null(request.office_site_id):
@@ -9777,6 +9979,8 @@ class Client(OpenApiClient):
             body['ExpiredTimeStart'] = request.expired_time_start
         if not DaraCore.is_null(request.image_id):
             body['ImageId'] = request.image_id
+        if not DaraCore.is_null(request.model_name):
+            body['ModelName'] = request.model_name
         if not DaraCore.is_null(request.network_interface_ip):
             body['NetworkInterfaceIp'] = request.network_interface_ip
         if not DaraCore.is_null(request.office_site_id):
@@ -11663,6 +11867,198 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_mau_report_data_with_options_async(request, runtime)
 
+    def query_model_usage_info_with_options(
+        self,
+        request: main_models.QueryModelUsageInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryModelUsageInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.end_date):
+            query['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.start_date):
+            query['StartDate'] = request.start_date
+        if not DaraCore.is_null(request.stat_date_type):
+            query['StatDateType'] = request.stat_date_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryModelUsageInfo',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryModelUsageInfoResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_model_usage_info_with_options_async(
+        self,
+        request: main_models.QueryModelUsageInfoRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryModelUsageInfoResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.end_date):
+            query['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.start_date):
+            query['StartDate'] = request.start_date
+        if not DaraCore.is_null(request.stat_date_type):
+            query['StatDateType'] = request.stat_date_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryModelUsageInfo',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryModelUsageInfoResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_model_usage_info(
+        self,
+        request: main_models.QueryModelUsageInfoRequest,
+    ) -> main_models.QueryModelUsageInfoResponse:
+        runtime = RuntimeOptions()
+        return self.query_model_usage_info_with_options(request, runtime)
+
+    async def query_model_usage_info_async(
+        self,
+        request: main_models.QueryModelUsageInfoRequest,
+    ) -> main_models.QueryModelUsageInfoResponse:
+        runtime = RuntimeOptions()
+        return await self.query_model_usage_info_with_options_async(request, runtime)
+
+    def query_model_usage_list_with_options(
+        self,
+        request: main_models.QueryModelUsageListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryModelUsageListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.end_date):
+            query['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_type):
+            query['SortType'] = request.sort_type
+        if not DaraCore.is_null(request.start_date):
+            query['StartDate'] = request.start_date
+        if not DaraCore.is_null(request.stat_date_type):
+            query['StatDateType'] = request.stat_date_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryModelUsageList',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryModelUsageListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_model_usage_list_with_options_async(
+        self,
+        request: main_models.QueryModelUsageListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryModelUsageListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.end_date):
+            query['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_type):
+            query['SortType'] = request.sort_type
+        if not DaraCore.is_null(request.start_date):
+            query['StartDate'] = request.start_date
+        if not DaraCore.is_null(request.stat_date_type):
+            query['StatDateType'] = request.stat_date_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryModelUsageList',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryModelUsageListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_model_usage_list(
+        self,
+        request: main_models.QueryModelUsageListRequest,
+    ) -> main_models.QueryModelUsageListResponse:
+        runtime = RuntimeOptions()
+        return self.query_model_usage_list_with_options(request, runtime)
+
+    async def query_model_usage_list_async(
+        self,
+        request: main_models.QueryModelUsageListRequest,
+    ) -> main_models.QueryModelUsageListResponse:
+        runtime = RuntimeOptions()
+        return await self.query_model_usage_list_with_options_async(request, runtime)
+
     def query_network_rtt_report_with_options(
         self,
         request: main_models.QueryNetworkRttReportRequest,
@@ -12316,6 +12712,80 @@ class Client(OpenApiClient):
     ) -> main_models.QueryUserUsageReportResponse:
         runtime = RuntimeOptions()
         return await self.query_user_usage_report_with_options_async(request, runtime)
+
+    def remove_provider_template_from_model_template_with_options(
+        self,
+        request: main_models.RemoveProviderTemplateFromModelTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveProviderTemplateFromModelTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveProviderTemplateFromModelTemplate',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveProviderTemplateFromModelTemplateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_provider_template_from_model_template_with_options_async(
+        self,
+        request: main_models.RemoveProviderTemplateFromModelTemplateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveProviderTemplateFromModelTemplateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.model_template_id):
+            query['ModelTemplateId'] = request.model_template_id
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveProviderTemplateFromModelTemplate',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveProviderTemplateFromModelTemplateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_provider_template_from_model_template(
+        self,
+        request: main_models.RemoveProviderTemplateFromModelTemplateRequest,
+    ) -> main_models.RemoveProviderTemplateFromModelTemplateResponse:
+        runtime = RuntimeOptions()
+        return self.remove_provider_template_from_model_template_with_options(request, runtime)
+
+    async def remove_provider_template_from_model_template_async(
+        self,
+        request: main_models.RemoveProviderTemplateFromModelTemplateRequest,
+    ) -> main_models.RemoveProviderTemplateFromModelTemplateResponse:
+        runtime = RuntimeOptions()
+        return await self.remove_provider_template_from_model_template_with_options_async(request, runtime)
 
     def remove_resource_group_model_template_with_options(
         self,
@@ -13810,6 +14280,76 @@ class Client(OpenApiClient):
     ) -> main_models.TagResourcesResponse:
         runtime = RuntimeOptions()
         return await self.tag_resources_with_options_async(request, runtime)
+
+    def test_model_provider_connection_with_options(
+        self,
+        request: main_models.TestModelProviderConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TestModelProviderConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TestModelProviderConnection',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TestModelProviderConnectionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def test_model_provider_connection_with_options_async(
+        self,
+        request: main_models.TestModelProviderConnectionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TestModelProviderConnectionResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.provider_template_id):
+            query['ProviderTemplateId'] = request.provider_template_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TestModelProviderConnection',
+            version = '2021-09-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TestModelProviderConnectionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def test_model_provider_connection(
+        self,
+        request: main_models.TestModelProviderConnectionRequest,
+    ) -> main_models.TestModelProviderConnectionResponse:
+        runtime = RuntimeOptions()
+        return self.test_model_provider_connection_with_options(request, runtime)
+
+    async def test_model_provider_connection_async(
+        self,
+        request: main_models.TestModelProviderConnectionRequest,
+    ) -> main_models.TestModelProviderConnectionResponse:
+        runtime = RuntimeOptions()
+        return await self.test_model_provider_connection_with_options_async(request, runtime)
 
     def unassign_wuying_server_private_addresses_with_options(
         self,

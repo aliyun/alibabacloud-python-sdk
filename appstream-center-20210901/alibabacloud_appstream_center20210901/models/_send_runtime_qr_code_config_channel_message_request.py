@@ -27,11 +27,11 @@ class SendRuntimeQrCodeConfigChannelMessageRequest(DaraModel):
         # 
         # This parameter is required.
         self.code = code
-        # The IDs of the runtime resources, such as cloud desktop IDs. You can specify 1 to 200 IDs.
+        # The list of runtime resource IDs, such as cloud desktop IDs. You can specify 1 to 200 IDs.
         # 
         # This parameter is required.
         self.runtime_ids = runtime_ids
-        # The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.
+        # The runtime environment type. Only CloudDesktop (cloud desktop) is supported.
         # 
         # This parameter is required.
         self.runtime_type = runtime_type

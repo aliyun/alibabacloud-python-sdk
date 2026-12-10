@@ -18,7 +18,7 @@ class UpdateModelProviderTemplateRequest(DaraModel):
         self.config = config
         # The description of the model provider template.
         self.description = description
-        # Specifies whether to enable the WUYING security gateway proxy.
+        # Specifies whether to enable the Wuying secure gateway proxy.
         self.enable_wuying_proxy = enable_wuying_proxy
         # The name of the model provider template.
         self.name = name
@@ -80,11 +80,11 @@ class UpdateModelProviderTemplateRequestConfig(DaraModel):
         api_type: str = None,
         base_url: str = None,
     ):
-        # The API key of the model service, used for authentication. The key is stored in encrypted form after creation.
+        # The API key of the model service, used for authentication. The key is encrypted and stored after creation.
         self.api_key = api_key
         # The API protocol type.
         self.api_type = api_type
-        # The base URL of the model service API.
+        # The base API URL of the model service.
         self.base_url = base_url
 
     def validate(self):

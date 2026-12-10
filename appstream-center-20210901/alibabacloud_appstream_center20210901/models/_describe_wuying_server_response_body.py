@@ -13,7 +13,7 @@ class DescribeWuyingServerResponseBody(DaraModel):
         data: main_models.DescribeWuyingServerResponseBodyData = None,
         request_id: str = None,
     ):
-        # The details of the development host.
+        # The development host details.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -63,6 +63,8 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
         office_site_type: str = None,
         os_type: str = None,
         private_ip_sets: List[main_models.DescribeWuyingServerResponseBodyDataPrivateIpSets] = None,
+        server_instance_type_info: main_models.DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo = None,
+        server_model_info: main_models.DescribeWuyingServerResponseBodyDataServerModelInfo = None,
         status: str = None,
         support_asp: bool = None,
         system_disk_category: str = None,
@@ -76,11 +78,11 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
         self.biz_region_id = biz_region_id
         # The billing method.
         self.charge_type = charge_type
-        # The creation time. The time is displayed in the 12-hour US English date and time format.
+        # The creation time in the US English date and time format, using the 12-hour clock.
         self.create_time = create_time
         # The maximum number of private IP addresses per elastic network interface (ENI), including the primary IP address.
         self.eni_private_ip_address_quantity = eni_private_ip_address_quantity
-        # The expiration time. The time is displayed in the 12-hour US English date and time format.
+        # The expiration time in the US English date and time format, using the 12-hour clock.
         self.expired_time = expired_time
         # The image ID.
         self.image_id = image_id
@@ -98,11 +100,15 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
         self.os_type = os_type
         # The set of private IP addresses, including the primary and secondary IP addresses.
         self.private_ip_sets = private_ip_sets
+        # The instance type information.
+        self.server_instance_type_info = server_instance_type_info
+        # The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.
+        self.server_model_info = server_model_info
         # The status of the development host.
         self.status = status
         # Whether ASP streaming connection is supported.
         self.support_asp = support_asp
-        # The category of the system cloud disk.
+        # The type of the system cloud disk.
         self.system_disk_category = system_disk_category
         # The size of the system cloud disk. Unit: GB.
         self.system_disk_size = system_disk_size
@@ -116,6 +122,10 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
             for v1 in self.private_ip_sets:
                  if v1:
                     v1.validate()
+        if self.server_instance_type_info:
+            self.server_instance_type_info.validate()
+        if self.server_model_info:
+            self.server_model_info.validate()
 
     def to_map(self):
         result = dict()
@@ -165,6 +175,12 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
         if self.private_ip_sets is not None:
             for k1 in self.private_ip_sets:
                 result['PrivateIpSets'].append(k1.to_map() if k1 else None)
+
+        if self.server_instance_type_info is not None:
+            result['ServerInstanceTypeInfo'] = self.server_instance_type_info.to_map()
+
+        if self.server_model_info is not None:
+            result['ServerModelInfo'] = self.server_model_info.to_map()
 
         if self.status is not None:
             result['Status'] = self.status
@@ -233,6 +249,14 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
                 temp_model = main_models.DescribeWuyingServerResponseBodyDataPrivateIpSets()
                 self.private_ip_sets.append(temp_model.from_map(k1))
 
+        if m.get('ServerInstanceTypeInfo') is not None:
+            temp_model = main_models.DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo()
+            self.server_instance_type_info = temp_model.from_map(m.get('ServerInstanceTypeInfo'))
+
+        if m.get('ServerModelInfo') is not None:
+            temp_model = main_models.DescribeWuyingServerResponseBodyDataServerModelInfo()
+            self.server_model_info = temp_model.from_map(m.get('ServerModelInfo'))
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -253,13 +277,195 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
 
         return self
 
+class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
+    def __init__(
+        self,
+        inference_engine: str = None,
+        input_modalities: List[str] = None,
+        max_model_len: int = None,
+        max_num_seqs: int = None,
+        model_access_method: str = None,
+        model_id: str = None,
+        model_name: str = None,
+        model_service_inference_status: str = None,
+        output_modalities: List[str] = None,
+        served_model_name: str = None,
+    ):
+        # The default inference engine in the deployment configuration.
+        self.inference_engine = inference_engine
+        # The list of input modalities for the model.
+        self.input_modalities = input_modalities
+        # The maximum context length in the runtime configuration. Unit: tokens.
+        self.max_model_len = max_model_len
+        # The maximum concurrency in the runtime configuration.
+        self.max_num_seqs = max_num_seqs
+        # The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+        self.model_access_method = model_access_method
+        # The real model ID associated with the workstation.
+        self.model_id = model_id
+        # The display name of the model.
+        self.model_name = model_name
+        # The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.
+        self.model_service_inference_status = model_service_inference_status
+        # The list of output modalities for the model.
+        self.output_modalities = output_modalities
+        # The custom model ID used when integrating with the model service.
+        self.served_model_name = served_model_name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.inference_engine is not None:
+            result['InferenceEngine'] = self.inference_engine
+
+        if self.input_modalities is not None:
+            result['InputModalities'] = self.input_modalities
+
+        if self.max_model_len is not None:
+            result['MaxModelLen'] = self.max_model_len
+
+        if self.max_num_seqs is not None:
+            result['MaxNumSeqs'] = self.max_num_seqs
+
+        if self.model_access_method is not None:
+            result['ModelAccessMethod'] = self.model_access_method
+
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
+
+        if self.model_name is not None:
+            result['ModelName'] = self.model_name
+
+        if self.model_service_inference_status is not None:
+            result['ModelServiceInferenceStatus'] = self.model_service_inference_status
+
+        if self.output_modalities is not None:
+            result['OutputModalities'] = self.output_modalities
+
+        if self.served_model_name is not None:
+            result['ServedModelName'] = self.served_model_name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('InferenceEngine') is not None:
+            self.inference_engine = m.get('InferenceEngine')
+
+        if m.get('InputModalities') is not None:
+            self.input_modalities = m.get('InputModalities')
+
+        if m.get('MaxModelLen') is not None:
+            self.max_model_len = m.get('MaxModelLen')
+
+        if m.get('MaxNumSeqs') is not None:
+            self.max_num_seqs = m.get('MaxNumSeqs')
+
+        if m.get('ModelAccessMethod') is not None:
+            self.model_access_method = m.get('ModelAccessMethod')
+
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
+
+        if m.get('ModelName') is not None:
+            self.model_name = m.get('ModelName')
+
+        if m.get('ModelServiceInferenceStatus') is not None:
+            self.model_service_inference_status = m.get('ModelServiceInferenceStatus')
+
+        if m.get('OutputModalities') is not None:
+            self.output_modalities = m.get('OutputModalities')
+
+        if m.get('ServedModelName') is not None:
+            self.served_model_name = m.get('ServedModelName')
+
+        return self
+
+class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo(DaraModel):
+    def __init__(
+        self,
+        cpu: str = None,
+        gpu: str = None,
+        gpu_memory: int = None,
+        gpu_spec: str = None,
+        memory: int = None,
+        server_instance_type: str = None,
+    ):
+        # The number of CPU cores.
+        self.cpu = cpu
+        # The number of GPUs, represented as a string.
+        self.gpu = gpu
+        # The GPU memory size of the instance type, in MB.
+        self.gpu_memory = gpu_memory
+        # The description of the GPU specifications.
+        self.gpu_spec = gpu_spec
+        # The memory size. Unit: MB.
+        self.memory = memory
+        # The instance type.
+        self.server_instance_type = server_instance_type
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cpu is not None:
+            result['Cpu'] = self.cpu
+
+        if self.gpu is not None:
+            result['Gpu'] = self.gpu
+
+        if self.gpu_memory is not None:
+            result['GpuMemory'] = self.gpu_memory
+
+        if self.gpu_spec is not None:
+            result['GpuSpec'] = self.gpu_spec
+
+        if self.memory is not None:
+            result['Memory'] = self.memory
+
+        if self.server_instance_type is not None:
+            result['ServerInstanceType'] = self.server_instance_type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Cpu') is not None:
+            self.cpu = m.get('Cpu')
+
+        if m.get('Gpu') is not None:
+            self.gpu = m.get('Gpu')
+
+        if m.get('GpuMemory') is not None:
+            self.gpu_memory = m.get('GpuMemory')
+
+        if m.get('GpuSpec') is not None:
+            self.gpu_spec = m.get('GpuSpec')
+
+        if m.get('Memory') is not None:
+            self.memory = m.get('Memory')
+
+        if m.get('ServerInstanceType') is not None:
+            self.server_instance_type = m.get('ServerInstanceType')
+
+        return self
+
 class DescribeWuyingServerResponseBodyDataPrivateIpSets(DaraModel):
     def __init__(
         self,
         primary: bool = None,
         private_ip_address: str = None,
     ):
-        # Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.
+        # Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
         self.primary = primary
         # The private IP address.
         self.private_ip_address = private_ip_address

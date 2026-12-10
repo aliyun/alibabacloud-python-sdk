@@ -18,6 +18,7 @@ class ListWuyingServerRequest(DaraModel):
         expired_time_end: str = None,
         expired_time_start: str = None,
         image_id: str = None,
+        model_name: str = None,
         network_interface_ip: str = None,
         office_site_id: str = None,
         page_number: int = None,
@@ -39,16 +40,18 @@ class ListWuyingServerRequest(DaraModel):
         self.biz_type = biz_type
         # The billing method.
         self.charge_type = charge_type
-        # The end time of the creation time range. The time is in ISO 8601 format and exclusive.
+        # The end time of the creation time range in ISO 8601 format, exclusive.
         self.create_time_end = create_time_end
-        # The start time of the creation time range. The time is in ISO 8601 format and inclusive.
+        # The start time of the creation time range in ISO 8601 format, inclusive.
         self.create_time_start = create_time_start
-        # The end time of the expiration time range. The time is in ISO 8601 format and exclusive.
+        # The end time of the expiration time range in ISO 8601 format, exclusive.
         self.expired_time_end = expired_time_end
-        # The start time of the expiration time range. The time is in ISO 8601 format and inclusive.
+        # The start time of the expiration time range in ISO 8601 format, inclusive.
         self.expired_time_start = expired_time_start
         # The image ID.
         self.image_id = image_id
+        # The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.
+        self.model_name = model_name
         # The internal IP address.
         self.network_interface_ip = network_interface_ip
         # The office network ID.
@@ -108,6 +111,9 @@ class ListWuyingServerRequest(DaraModel):
 
         if self.image_id is not None:
             result['ImageId'] = self.image_id
+
+        if self.model_name is not None:
+            result['ModelName'] = self.model_name
 
         if self.network_interface_ip is not None:
             result['NetworkInterfaceIp'] = self.network_interface_ip
@@ -175,6 +181,9 @@ class ListWuyingServerRequest(DaraModel):
 
         if m.get('ImageId') is not None:
             self.image_id = m.get('ImageId')
+
+        if m.get('ModelName') is not None:
+            self.model_name = m.get('ModelName')
 
         if m.get('NetworkInterfaceIp') is not None:
             self.network_interface_ip = m.get('NetworkInterfaceIp')

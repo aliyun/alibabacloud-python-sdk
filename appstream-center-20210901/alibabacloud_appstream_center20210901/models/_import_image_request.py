@@ -26,7 +26,7 @@ class ImportImageRequest(DaraModel):
         self.biz_region_id = biz_region_id
         # The business line to which the image belongs. Default value: 1.
         self.biz_type = biz_type
-        # The image boot mode. Valid values:
+        # The boot mode of the image. Valid values:
         # - BIOS: Legacy BIOS boot.
         # - UEFI: UEFI boot.
         self.boot_mode = boot_mode
@@ -55,11 +55,11 @@ class ImportImageRequest(DaraModel):
         self.license_type = license_type
         # The operating system type of the image file. It must be consistent with the actual operating system of the image, such as Windows or Linux.
         self.os_type = os_type
-        # The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath.
+        # The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.
         self.oss_object_path = oss_object_path
-        # The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.
+        # The product type. Currently, only CloudDesktop is supported.
         self.product_type = product_type
-        # The image connection protocol. Valid values: ASP and HDX. Default value: ASP.
+        # The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.
         self.protocol_type = protocol_type
         # The size of the system cloud disk. Unit: GiB.
         self.system_disk_size = system_disk_size

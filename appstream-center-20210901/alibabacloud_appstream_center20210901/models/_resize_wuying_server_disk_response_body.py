@@ -49,7 +49,7 @@ class ResizeWuyingServerDiskResponseBodyData(DaraModel):
         self,
         order_id: str = None,
     ):
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
 
     def validate(self):

@@ -97,10 +97,11 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
         published_time: str = None,
         ref_scope: str = None,
         route_policy_count: int = None,
+        status: str = None,
     ):
         # The model configuration JSON object.
         self.config = config
-        # The credit consumption multiplier. An empty value indicates that the model is not billed by credits.
+        # The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.
         self.credit_multiplier = credit_multiplier
         # The template description.
         self.description = description
@@ -118,16 +119,18 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
         self.model_info = model_info
         # The template name.
         self.name = name
-        # The list of price information.
+        # The list of pricing information.
         self.prices = prices
-        # The model provider template ID.
+        # The ID of the parent model provider template.
         self.provider_template_id = provider_template_id
         # The time when the model was published. The time follows the ISO 8601 standard, such as 2026-03-04T06:25:17.000+00:00.
         self.published_time = published_time
-        # The authorization scope of the associated model group. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources). This parameter is returned only when SmartModel is true.
+        # The authorization scope of the associated model group. This field is returned only when SmartModel is set to true. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources).
         self.ref_scope = ref_scope
-        # The number of route policies. This is the number of route policies configured for the model tier. This parameter is returned only when SmartModel is true. If no policies are configured for the tier, 0 is returned.
+        # The number of route policies configured for the model tier. This field is returned only when SmartModel is set to true. If no policies are configured for the tier, 0 is returned.
         self.route_policy_count = route_policy_count
+        # The listing status of the model in the associated provider directory when you query common groups by ModelTemplateId. Enabled indicates that the model is listed. Disabled indicates that the model is explicitly delisted. This field is omitted when no authoritative basis is available.
+        self.status = status
 
     def validate(self):
         if self.credit_multiplier:
@@ -191,6 +194,9 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
         if self.route_policy_count is not None:
             result['RoutePolicyCount'] = self.route_policy_count
 
+        if self.status is not None:
+            result['Status'] = self.status
+
         return result
 
     def from_map(self, m: dict = None):
@@ -244,6 +250,9 @@ class ListLlmTemplatesResponseBodyData(DaraModel):
 
         if m.get('RoutePolicyCount') is not None:
             self.route_policy_count = m.get('RoutePolicyCount')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 
@@ -381,9 +390,9 @@ class ListLlmTemplatesResponseBodyDataCreditMultiplier(DaraModel):
         max: float = None,
         min: float = None,
     ):
-        # The upper limit of the multiplier. An empty value indicates no upper limit. For example, if Min=1 and Max is empty, it is displayed as starting from 1x.
+        # The upper limit of the multiplier. If this field is empty, there is no upper limit. For example, if Min is 1 and Max is empty, it is displayed as starting from 1x.
         self.max = max
-        # The lower limit of the multiplier. When it is equal to the maximum value, it is a fixed multiplier. For example, if Min=Max=2, it is displayed as 2x.
+        # The lower limit of the multiplier. When this value is equal to the maximum multiplier, it is a fixed multiplier. For example, if Min and Max are both 2, it is displayed as 2x.
         self.min = min
 
     def validate(self):

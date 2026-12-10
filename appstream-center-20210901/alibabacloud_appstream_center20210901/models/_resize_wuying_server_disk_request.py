@@ -15,13 +15,13 @@ class ResizeWuyingServerDiskRequest(DaraModel):
         system_disk_new_size: int = None,
         wuying_server_id: str = None,
     ):
-        # The size and specifications of the data cloud disks.
+        # The size and specification configurations of the data cloud disks.
         self.data_disk_list = data_disk_list
         # The product type.
         self.product_type = product_type
-        # The new size of the system cloud disk, in GB.
+        # The new capacity of the system cloud disk, in GB.
         self.system_disk_new_size = system_disk_new_size
-        # The ID of the WUYING Workspace.
+        # The workstation ID.
         self.wuying_server_id = wuying_server_id
 
     def validate(self):
@@ -82,9 +82,9 @@ class ResizeWuyingServerDiskRequestDataDiskList(DaraModel):
         self.disk_no = disk_no
         # The disk subtype.
         self.disk_sub_type = disk_sub_type
-        # The type of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
+        # The types of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
         self.disk_type = disk_type
-        # The new size.
+        # The new capacity.
         self.new_size = new_size
 
     def validate(self):

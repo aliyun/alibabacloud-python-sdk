@@ -18,7 +18,7 @@ class BatchConfigRuntimeChannelResponseBody(DaraModel):
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # The number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
+        # The total number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
         self.total_count = total_count
 
     def validate(self):

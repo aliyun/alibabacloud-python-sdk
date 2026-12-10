@@ -1,3 +1,23 @@
+2026-12-10 Version: 5.19.0
+- Support API AddProviderTemplateToModelTemplate.
+- Support API ListModelProvidersForRouting.
+- Support API RemoveProviderTemplateFromModelTemplate.
+- Support API TestModelProviderConnection.
+- Update API BatchCreateLlmTemplates: add request parameters ProviderName.
+- Update API DeleteLlmTemplate: add request parameters ModelTemplateId.
+- Update API ListLlmTemplates: add response parameters Body.Data.$.Status.
+- Update API ListModelProviderEndpoints: add request parameters Language.
+- Update API ListModelProviderLlmCodes: add request parameters Capabilities.
+- Update API ListModelProviderLlmCodes: add response parameters Body.Data.LlmInfoList.$.Capabilities.
+- Update API ListModelProviderTemplates: add request parameters ProviderTypes.
+- Update API ListModelProviderTemplates: add response parameters Body.Data.$.ModelCount.
+- Update API ListModelProviderTemplates: add response parameters Body.Data.$.ModelTemplates.
+- Update API ListModelProviderTemplates: add response parameters Body.Data.$.SupportConnectionTest.
+- Update API ListModelTemplates: add request parameters IncludeSystemDefaultGroup.
+- Update API ListModelTemplates: add request parameters Language.
+- Update API ListModelTemplates: add response parameters Body.Data.$.Source.
+
+
 2026-11-18 Version: 5.17.2
 - Generated python 2021-09-01 for appstream-center.
 

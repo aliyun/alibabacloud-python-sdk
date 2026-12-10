@@ -14,13 +14,13 @@ class GetOtaTaskByTaskIdResponseBody(DaraModel):
         request_id: str = None,
         task_start_time: str = None,
     ):
-        # The error code returned if the request failed.
+        # The error code returned when an error occurs.
         self.code = code
-        # The error message returned if the request failed.
+        # The error message returned when an error occurs.
         self.message = message
         # The OTA version.
         self.ota_version = ota_version
-        # The release note that describes the content of the over-the-air update.
+        # The release notes that describe the content of the over-the-air update.
         self.release_note = release_note
         # The request ID.
         self.request_id = request_id
