@@ -1,3 +1,9 @@
+2026-12-10 Version: 1.9.4
+- Update API CreateEmbodiedAIPlatform: add request parameters EnableLakeCache.
+- Update API CreateEmbodiedAIPlatform: add request parameters LakeCacheCapacityTB.
+- Update API DescribeEmbodiedAIPlatforms: add response parameters Body.Platforms.$.LakeCacheClusterName.
+
+
 2026-10-19 Version: 1.9.3
 - Update API CreateMultiModelKnowledgeBase: add request parameters Description.
 

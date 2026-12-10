@@ -225,13 +225,13 @@ class DescribeChatMessageResponseBodyData(DaraModel):
         name: str = None,
         output: str = None,
     ):
-        # The parameters of the invoked data API.
+        # The parameters of the called data API.
         self.arguments = arguments
-        # The ID of the invoked data API.
+        # The ID of the called data API.
         self.call_id = call_id
-        # The name of the invoked data API.
+        # The name of the called data API.
         self.name = name
-        # The output of the invoked data API.
+        # The output of the called data API.
         self.output = output
 
     def validate(self):
@@ -390,11 +390,11 @@ class DescribeChatMessageResponseBodyContentData(DaraModel):
         name: str = None,
         output: str = None,
     ):
-        # The ID of the invoked data API.
+        # The ID of the called data API.
         self.call_id = call_id
-        # The name of the invoked data API.
+        # The name of the called data API.
         self.name = name
-        # The output of the invoked data API.
+        # The output of the called data API.
         self.output = output
 
     def validate(self):

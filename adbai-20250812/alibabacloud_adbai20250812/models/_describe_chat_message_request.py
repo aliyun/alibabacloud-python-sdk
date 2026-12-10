@@ -23,6 +23,7 @@ class DescribeChatMessageRequest(DaraModel):
         self.region_id = region_id
         # The session ID.
         self.session_id = session_id
+        # The name of the diagnostic skill used to process the current conversation.
         self.skill = skill
         # The time zone.
         self.timezone = timezone

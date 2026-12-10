@@ -9,20 +9,26 @@ class CreateEmbodiedAIPlatformShrinkRequest(DaraModel):
         self,
         dbcluster_id: str = None,
         device_count: int = None,
+        enable_lake_cache: bool = None,
+        lake_cache_capacity_tb: int = None,
         platform_name: str = None,
         ray_config_shrink: str = None,
         ray_train_config_shrink: str = None,
         region_id: str = None,
         webserver_spec_name: str = None,
     ):
-        # The instance cluster ID.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The device count.
+        # The number of embodied devices.
         self.device_count = device_count
+        # Specifies whether to enable LakeCache acceleration.
+        self.enable_lake_cache = enable_lake_cache
+        # The cluster capacity when LakeCache acceleration is enabled.
+        self.lake_cache_capacity_tb = lake_cache_capacity_tb
         # The name of the embodied intelligence multimodal data platform.
-        # > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+        # > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
         # 
         # This parameter is required.
         self.platform_name = platform_name
@@ -31,7 +37,6 @@ class CreateEmbodiedAIPlatformShrinkRequest(DaraModel):
         # The development and training resource configuration.
         self.ray_train_config_shrink = ray_train_config_shrink
         # The region ID.
-        # 
         # > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
@@ -52,6 +57,12 @@ class CreateEmbodiedAIPlatformShrinkRequest(DaraModel):
 
         if self.device_count is not None:
             result['DeviceCount'] = self.device_count
+
+        if self.enable_lake_cache is not None:
+            result['EnableLakeCache'] = self.enable_lake_cache
+
+        if self.lake_cache_capacity_tb is not None:
+            result['LakeCacheCapacityTB'] = self.lake_cache_capacity_tb
 
         if self.platform_name is not None:
             result['PlatformName'] = self.platform_name
@@ -77,6 +88,12 @@ class CreateEmbodiedAIPlatformShrinkRequest(DaraModel):
 
         if m.get('DeviceCount') is not None:
             self.device_count = m.get('DeviceCount')
+
+        if m.get('EnableLakeCache') is not None:
+            self.enable_lake_cache = m.get('EnableLakeCache')
+
+        if m.get('LakeCacheCapacityTB') is not None:
+            self.lake_cache_capacity_tb = m.get('LakeCacheCapacityTB')
 
         if m.get('PlatformName') is not None:
             self.platform_name = m.get('PlatformName')

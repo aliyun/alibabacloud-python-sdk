@@ -7,6 +7,7 @@ import json
 from typing import Dict, Generator, AsyncGenerator
 
 from alibabacloud_adbai20250812 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -22,6 +23,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'ADBAI'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('adbai', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -149,6 +153,10 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.device_count):
             query['DeviceCount'] = request.device_count
+        if not DaraCore.is_null(request.enable_lake_cache):
+            query['EnableLakeCache'] = request.enable_lake_cache
+        if not DaraCore.is_null(request.lake_cache_capacity_tb):
+            query['LakeCacheCapacityTB'] = request.lake_cache_capacity_tb
         if not DaraCore.is_null(request.platform_name):
             query['PlatformName'] = request.platform_name
         if not DaraCore.is_null(request.ray_config_shrink):
@@ -195,6 +203,10 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.device_count):
             query['DeviceCount'] = request.device_count
+        if not DaraCore.is_null(request.enable_lake_cache):
+            query['EnableLakeCache'] = request.enable_lake_cache
+        if not DaraCore.is_null(request.lake_cache_capacity_tb):
+            query['LakeCacheCapacityTB'] = request.lake_cache_capacity_tb
         if not DaraCore.is_null(request.platform_name):
             query['PlatformName'] = request.platform_name
         if not DaraCore.is_null(request.ray_config_shrink):

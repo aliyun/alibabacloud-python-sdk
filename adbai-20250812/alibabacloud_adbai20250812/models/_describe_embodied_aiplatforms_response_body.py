@@ -18,15 +18,15 @@ class DescribeEmbodiedAIPlatformsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+        # For paging query parameters, use PageSize, PageNumber, and TotalCount.
         self.max_results = max_results
-        # Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+        # For paging query parameters, use PageSize, PageNumber, and TotalCount.
         self.next_token = next_token
         # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The list of embodied intelligence multimodal data platforms.
+        # The list of embodied AI multimodal data platforms.
         self.platforms = platforms
         # The request ID.
         self.request_id = request_id
@@ -102,6 +102,7 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatforms(DaraModel):
         self,
         create_time: int = None,
         eap_config: main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig = None,
+        lake_cache_cluster_name: str = None,
         oss_bucket_name: str = None,
         platform_name: str = None,
         ray_config: main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig = None,
@@ -110,14 +111,17 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatforms(DaraModel):
     ):
         # The creation time.
         self.create_time = create_time
-        # The webserver configuration of the platform.
+        # The web server configuration of the platform.
         self.eap_config = eap_config
-        # The lake storage name.
+        # The name of the bound LakeCache cluster.
+        self.lake_cache_cluster_name = lake_cache_cluster_name
+        # The name of the lake storage.
         self.oss_bucket_name = oss_bucket_name
-        # The platform name.
+        # The name of the platform.
         self.platform_name = platform_name
         # The Ray specification information of the platform.
         self.ray_config = ray_config
+        # The development and training resource configuration.
         self.ray_train_config = ray_train_config
         # The running status.
         self.state = state
@@ -140,6 +144,9 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatforms(DaraModel):
 
         if self.eap_config is not None:
             result['EapConfig'] = self.eap_config.to_map()
+
+        if self.lake_cache_cluster_name is not None:
+            result['LakeCacheClusterName'] = self.lake_cache_cluster_name
 
         if self.oss_bucket_name is not None:
             result['OssBucketName'] = self.oss_bucket_name
@@ -167,6 +174,9 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatforms(DaraModel):
             temp_model = main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig()
             self.eap_config = temp_model.from_map(m.get('EapConfig'))
 
+        if m.get('LakeCacheClusterName') is not None:
+            self.lake_cache_cluster_name = m.get('LakeCacheClusterName')
+
         if m.get('OssBucketName') is not None:
             self.oss_bucket_name = m.get('OssBucketName')
 
@@ -193,8 +203,11 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig(DaraModel):
         gpu_specs: List[main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs] = None,
         terminal_config: main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig = None,
     ):
+        # The number of CPU ACUs.
         self.cpu_acu = cpu_acu
+        # The list of purchased GPU types.
         self.gpu_specs = gpu_specs
+        # The development machine configuration.
         self.terminal_config = terminal_config
 
     def validate(self):
@@ -245,6 +258,7 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConf
         self,
         acr_config: main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig = None,
     ):
+        # The image repository configuration.
         self.acr_config = acr_config
 
     def validate(self):
@@ -276,8 +290,11 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConf
         namespaces: List[str] = None,
         registry: str = None,
     ):
+        # The instance ID of the image repository.
         self.instance_id = instance_id
+        # The address of the image repository instance.
         self.namespaces = namespaces
+        # The namespace.
         self.registry = registry
 
     def validate(self):
@@ -319,8 +336,11 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs(Dar
         count: int = None,
         spec_name: str = None,
     ):
+        # The allocation unit.
         self.allocate_unit = allocate_unit
+        # The number of GPUs.
         self.count = count
+        # The GPU model.
         self.spec_name = spec_name
 
     def validate(self):
@@ -367,22 +387,22 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig(DaraModel):
         ray_grafana_address: str = None,
         worker_groups: List[main_models.DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGroups] = None,
     ):
-        # The Ray cluster type. Valid values:
+        # The type of the Ray cluster. Valid values:
         # 
-        # - BASIC: basic type without high availability.
-        # - HIGH_AVAILABILITY: high-availability type.
+        # - BASIC: Basic type, not highly available.
+        # - HIGH_AVAILABILITY: High-availability type.
         self.category = category
-        # The disk size of the head node.
+        # The disk capacity of the head node.
         self.head_disk_capacity = head_disk_capacity
-        # The node specifications of the head node.
+        # The head node specifications.
         self.head_spec = head_spec
         # The resource type of the head node.
         self.head_spec_type = head_spec_type
-        # The Ray cluster address.
+        # The address of the Ray cluster.
         self.ray_cluster_address = ray_cluster_address
-        # The Ray Dashboard address.
+        # The address of the Ray dashboard.
         self.ray_dashboard_address = ray_dashboard_address
-        # The Ray Grafana address.
+        # The address of Ray Grafana.
         self.ray_grafana_address = ray_grafana_address
         # The list of Ray worker group configurations.
         self.worker_groups = worker_groups
@@ -476,11 +496,11 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGroups(Dara
         self.max_worker_quantity = max_worker_quantity
         # The minimum number of workers.
         self.min_worker_quantity = min_worker_quantity
-        # The disk size of each worker.
+        # The disk capacity per worker.
         self.worker_disk_capacity = worker_disk_capacity
-        # The worker resource model.
+        # The resource specification of the worker.
         self.worker_spec_name = worker_spec_name
-        # The Ray worker resource type.
+        # The resource type of the Ray worker.
         self.worker_spec_type = worker_spec_type
 
     def validate(self):
@@ -545,9 +565,9 @@ class DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig(DaraModel):
         webserver_address: str = None,
         webserver_spec_name: str = None,
     ):
-        # The public network access address of the platform webserver.
+        # The public network access address of the web server of the platform.
         self.webserver_address = webserver_address
-        # The webserver specification of the platform.
+        # The specification of the web server.
         self.webserver_spec_name = webserver_spec_name
 
     def validate(self):

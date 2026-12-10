@@ -13,6 +13,7 @@ class DeleteMultiModalKnowledgeBaseRequest(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
+        # The name of the AnalyticDB for MySQL multimodal knowledge base to delete.
         self.mmkb_name = mmkb_name
         # The region ID.
         # 

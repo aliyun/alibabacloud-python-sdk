@@ -12,20 +12,26 @@ class CreateEmbodiedAIPlatformRequest(DaraModel):
         self,
         dbcluster_id: str = None,
         device_count: int = None,
+        enable_lake_cache: bool = None,
+        lake_cache_capacity_tb: int = None,
         platform_name: str = None,
         ray_config: main_models.CreateEmbodiedAIPlatformRequestRayConfig = None,
         ray_train_config: main_models.CreateEmbodiedAIPlatformRequestRayTrainConfig = None,
         region_id: str = None,
         webserver_spec_name: str = None,
     ):
-        # The instance cluster ID.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The device count.
+        # The number of embodied devices.
         self.device_count = device_count
+        # Specifies whether to enable LakeCache acceleration.
+        self.enable_lake_cache = enable_lake_cache
+        # The cluster capacity when LakeCache acceleration is enabled.
+        self.lake_cache_capacity_tb = lake_cache_capacity_tb
         # The name of the embodied intelligence multimodal data platform.
-        # > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+        # > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
         # 
         # This parameter is required.
         self.platform_name = platform_name
@@ -34,7 +40,6 @@ class CreateEmbodiedAIPlatformRequest(DaraModel):
         # The development and training resource configuration.
         self.ray_train_config = ray_train_config
         # The region ID.
-        # 
         # > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
         # 
         # This parameter is required.
@@ -58,6 +63,12 @@ class CreateEmbodiedAIPlatformRequest(DaraModel):
 
         if self.device_count is not None:
             result['DeviceCount'] = self.device_count
+
+        if self.enable_lake_cache is not None:
+            result['EnableLakeCache'] = self.enable_lake_cache
+
+        if self.lake_cache_capacity_tb is not None:
+            result['LakeCacheCapacityTB'] = self.lake_cache_capacity_tb
 
         if self.platform_name is not None:
             result['PlatformName'] = self.platform_name
@@ -83,6 +94,12 @@ class CreateEmbodiedAIPlatformRequest(DaraModel):
 
         if m.get('DeviceCount') is not None:
             self.device_count = m.get('DeviceCount')
+
+        if m.get('EnableLakeCache') is not None:
+            self.enable_lake_cache = m.get('EnableLakeCache')
+
+        if m.get('LakeCacheCapacityTB') is not None:
+            self.lake_cache_capacity_tb = m.get('LakeCacheCapacityTB')
 
         if m.get('PlatformName') is not None:
             self.platform_name = m.get('PlatformName')
@@ -112,7 +129,7 @@ class CreateEmbodiedAIPlatformRequestRayTrainConfig(DaraModel):
     ):
         # The number of CPU ACUs to purchase.
         self.cpu_acu = cpu_acu
-        # The list of GPU model types to purchase.
+        # The list of GPU models to purchase.
         self.gpu_specs = gpu_specs
         # The development machine configuration.
         self.terminal_config = terminal_config
@@ -197,11 +214,11 @@ class CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig(DaraM
         namespaces: List[str] = None,
         registry: str = None,
     ):
-        # The image repository instance ID.
+        # The instance ID of the image repository.
         self.instance_id = instance_id
-        # The namespace list.
+        # The list of namespaces.
         self.namespaces = namespaces
-        # The image repository instance address.
+        # The address of the image repository instance.
         self.registry = registry
 
     def validate(self):
@@ -245,7 +262,7 @@ class CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs(DaraModel):
     ):
         # The allocation unit.
         self.allocate_unit = allocate_unit
-        # The number of GPU cards.
+        # The number of GPUs.
         self.count = count
         # The GPU model.
         self.spec_name = spec_name
@@ -289,15 +306,15 @@ class CreateEmbodiedAIPlatformRequestRayConfig(DaraModel):
         head_spec: str = None,
         worker_groups: List[main_models.CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups] = None,
     ):
-        # The Ray cluster type. Valid values:
+        # The type of the Ray cluster. Valid values:
         # 
-        # - BASIC: basic type, non-high-availability.
+        # - BASIC: Basic type, non-high-availability.
         # 
-        # - HIGH_AVAILABILITY: high-availability type.
+        # - HIGH_AVAILABILITY: High-availability type.
         self.category = category
         # The head node specifications.
         self.head_spec = head_spec
-        # The list of Ray worker group configurations.
+        # The list of Ray worker group configuration information.
         self.worker_groups = worker_groups
 
     def validate(self):
@@ -353,7 +370,7 @@ class CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups(DaraModel):
     ):
         # The allocation unit.
         self.allocate_unit = allocate_unit
-        # The worker group name.
+        # The name of the worker group.
         self.group_name = group_name
         # The maximum number of workers.
         self.max_worker_quantity = max_worker_quantity
@@ -363,7 +380,7 @@ class CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups(DaraModel):
         self.worker_disk_capacity = worker_disk_capacity
         # The worker node specifications.
         self.worker_spec_name = worker_spec_name
-        # The worker node resource type.
+        # The resource type of the worker node.
         self.worker_spec_type = worker_spec_type
 
     def validate(self):
