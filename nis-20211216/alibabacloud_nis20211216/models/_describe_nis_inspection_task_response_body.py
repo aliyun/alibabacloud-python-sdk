@@ -22,35 +22,35 @@ class DescribeNisInspectionTaskResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The configuration of the inspected resources.
+        # The resource configurations for the inspection.
         self.check_resource_list = check_resource_list
-        # The time when the task was created.
+        # The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.create_time = create_time
-        # The inspection interval. The unit is **day**.
+        # The execution interval of the inspection. Unit: **days**.
         self.inspection_interval = inspection_interval
         # The name of the inspection task.
         self.inspection_name = inspection_name
-        # The type of inspection plan for the task. Valid values: basic and customized.
+        # The category of the inspection plan used by the inspection task. Valid values: basic and customized.
         self.inspection_project = inspection_project
         # The ID of the inspection task.
         self.inspection_task_id = inspection_task_id
-        # The time when the inspection task was triggered.
+        # The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.inspection_trigger_time = inspection_trigger_time
         # The ID of the latest report.
         self.last_update_report_id = last_update_report_id
-        # The time when the task was last updated.
+        # The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.last_update_time = last_update_time
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The running status of the task.
+        # The running status of the task. Valid values:
         # 
-        # Creating
+        # - Creating: The task is being created.
         # 
-        # Active
+        # - Active: The task is enabled.
         # 
-        # Running
+        # - Running: The task is running.
         # 
-        # Inactive
+        # - Inactive: The task is disabled.
         self.status = status
 
     def validate(self):
@@ -147,9 +147,9 @@ class DescribeNisInspectionTaskResponseBodyCheckResourceList(DaraModel):
         check_scope: str = None,
         resource_type: str = None,
     ):
-        # The inspection rule.
+        # The inspection rules.
         self.check_scope = check_scope
-        # The resource type.
+        # The type of the resource.
         self.resource_type = resource_type
 
     def validate(self):

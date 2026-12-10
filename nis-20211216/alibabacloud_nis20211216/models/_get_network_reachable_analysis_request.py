@@ -10,11 +10,11 @@ class GetNetworkReachableAnalysisRequest(DaraModel):
         network_reachable_analysis_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the task for analyzing network reachability. You can call the **CreateNetworkRearchableAnalysis** operation to obtain the ID of the task for analyzing network reachability.
+        # The ID of the network reachability analysis task. You can obtain the network reachability analysis ID by calling the **CreateNetworkRearchableAnalysis** operation.
         # 
         # This parameter is required.
         self.network_reachable_analysis_id = network_reachable_analysis_id
-        # The ID of the region for which you want to obtain the result of network reachability analysis.
+        # The region ID of the network reachability analysis task.
         self.region_id = region_id
 
     def validate(self):

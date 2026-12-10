@@ -10,7 +10,7 @@ class CreateNetworkReachableAnalysisResponseBody(DaraModel):
         network_reachable_analysis_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the task for analyzing network reachability.
+        # The ID of the network reachability analysis task.
         self.network_reachable_analysis_id = network_reachable_analysis_id
         # The request ID.
         self.request_id = request_id

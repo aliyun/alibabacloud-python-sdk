@@ -17,17 +17,17 @@ class DescribeNisInspectionReportCheckItemsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of check items.
+        # The list of check items in the inspection report.
         self.check_item_list = check_item_list
         # The ID of the inspection report.
         self.inspection_report_id = inspection_report_id
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # The page size. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+        # The token for the next query. If NextToken is empty, no subsequent queries are available. If NextToken is returned, the value is the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -106,12 +106,13 @@ class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList(DaraModel):
         self.check_item_code = check_item_code
         # The name of the check item.
         self.check_item_name = check_item_name
-        # The list of check results that indicates the number of risks at each risk level.
+        # The list of check results grouped by risk level.
         self.check_result_list = check_result_list
         # The description of the check item.
         self.description = description
+        # The description code of the check item.
         self.description_code = description_code
-        # The list of results for abnormal check items.
+        # The list of recommendations for abnormal items.
         self.recommendation_list = recommendation_list
         # The resource type associated with the check item.
         self.resource_type = resource_type
@@ -209,25 +210,23 @@ class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendati
     ):
         # The description of the abnormal item.
         self.abnormality = abnormality
-        # The metadata of the resource that corresponds to the abnormal item.
+        # The metadata of the resources corresponding to the abnormal item.
         self.metadata = metadata
         # The cause of the abnormality.
         self.reason = reason
+        # The code of the cause.
         self.reason_code = reason_code
-        # The inspection item is abnormal.
+        # The code of the recommendation.
         self.recommendation_code = recommendation_code
         # The risk level. Valid values:
-        # 
-        # - **HighRisk**
-        # 
-        # - **MediumRisk**
-        # 
-        # - **LowRisk**
-        # 
-        # - **NoRisk**
+        # - **HighRisk**: High risk.
+        # - **MediumRisk**: Medium risk.
+        # - **LowRisk**: Low risk.
+        # - **NoRisk**: No risk.
         self.risk_level = risk_level
         # The optimization suggestions.
         self.suggestion = suggestion
+        # The code of the suggestion.
         self.suggestion_code = suggestion_code
 
     def validate(self):
@@ -298,17 +297,13 @@ class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultL
         count: int = None,
         risk_level: str = None,
     ):
-        # The number of risks at the specified risk level in the inspection report.
+        # The number of risks at the corresponding level in the inspection report.
         self.count = count
         # The risk level. Valid values:
-        # 
-        # - **HighRisk**
-        # 
-        # - **MediumRisk**
-        # 
-        # - **LowRisk**
-        # 
-        # - **NoRisk**
+        # - **HighRisk**: High risk.
+        # - **MediumRisk**: Medium risk.
+        # - **LowRisk**: Low risk.
+        # - **NoRisk**: No risk.
         self.risk_level = risk_level
 
     def validate(self):

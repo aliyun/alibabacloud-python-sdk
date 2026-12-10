@@ -15,9 +15,9 @@ class ListNisInspectionTaskReportsRequest(DaraModel):
         # 
         # This parameter is required.
         self.inspection_task_id = inspection_task_id
-        # The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first query.
+        # The pagination token returned from the previous request. Do not specify this parameter for the first request.
         self.next_token = next_token
 
     def validate(self):

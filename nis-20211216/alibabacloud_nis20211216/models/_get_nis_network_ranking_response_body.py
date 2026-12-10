@@ -95,9 +95,9 @@ class GetNisNetworkRankingResponseBodyData(DaraModel):
         self.active_session_count = active_session_count
         # The autonomous system number (ASN) of the client ISP.
         self.asn = asn
-        # The transit router attachment ID.
+        # The ID of the transit router attachment.
         self.attachment_id = attachment_id
-        # The bandwidth package instance ID.
+        # The bandwidth plan instance ID.
         self.bandwidth_package_id = bandwidth_package_id
         # The traffic volume in bytes.
         self.byte_count = byte_count
@@ -115,32 +115,35 @@ class GetNisNetworkRankingResponseBodyData(DaraModel):
         self.destination_region_no = destination_region_no
         # The destination zone for probing.
         self.destination_zone = destination_zone
+        # The global country code.
         self.global_country_code = global_country_code
+        # The global province code.
         self.global_province_code = global_province_code
         # The IP address.
         self.ip = ip
-        # The inbound bandwidth. Unit: bit/s.
+        # The inbound bandwidth, in bit/s.
         self.in_bps = in_bps
-        # The inbound packet rate. Unit: packets per second.
+        # The inbound packet rate, in packets per second.
         self.in_pps = in_pps
-        # The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.
+        # The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.
         self.instance_id = instance_id
         # The ISP of the client.
         self.isp = isp
+        # The line type.
         self.line_type = line_type
         # The number of new connections per second.
         self.new_session_per_second = new_session_per_second
-        # The outbound bandwidth. Unit: bit/s.
+        # The outbound bandwidth, in bit/s.
         self.out_bps = out_bps
-        # The outbound packet rate. Unit: packets per second.
+        # The outbound packet rate, in packets per second.
         self.out_pps = out_pps
-        # The number of traffic packets.
+        # The number of packets.
         self.packet_count = packet_count
         # The network protocol.
         self.protocol = protocol
         # The province or state where the client is located.
         self.province = province
-        # The latency. Unit: ms.
+        # The latency, in **ms**.
         self.rtt = rtt
         # The Alibaba Cloud region ID.
         self.region_no = region_no
@@ -148,14 +151,15 @@ class GetNisNetworkRankingResponseBodyData(DaraModel):
         self.retransmit_rate = retransmit_rate
         # The source IP address.
         self.source_ip = source_ip
-        # The source Internet Service Provider (ISP).
+        # The source ISP.
         self.source_isp = source_isp
         # The source port.
         self.source_port = source_port
+        # The source region.
         self.source_region = source_region
         # The source zone for probing.
         self.source_zone = source_zone
-        # The instance ID of the virtual border router (VBR).
+        # The virtual border routing device (VBR) instance ID.
         self.vbr_id = vbr_id
 
     def validate(self):

@@ -17,33 +17,27 @@ class GetNetworkReachableAnalysisResponseBody(DaraModel):
         reachable: bool = None,
         request_id: str = None,
     ):
-        # The unique ID (UID) of the Alibaba Cloud account.
+        # The user UID.
         self.ali_uid = ali_uid
-        # The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time in ISO 8601 format (UTC).
         self.create_time = create_time
-        # The network path ID.
+        # The path ID of the created network instance.
         self.network_path_id = network_path_id
-        # The parameters of the network path.
+        # The detailed parameters of the network path.
         self.network_path_parameter = network_path_parameter
-        # The ID of the task for analyzing network reachability.
+        # The ID of the network reachability analysis task.
         self.network_reachable_analysis_id = network_reachable_analysis_id
-        # The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.
+        # The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.
         self.network_reachable_analysis_result = network_reachable_analysis_result
-        # The state of the task for analyzing network reachability. Valid values:
-        # 
-        # - **init**: The task is in progress.
-        # 
-        # - **finish**: The task is complete.
-        # 
-        # - **error**: An analysis error occurred.
-        # 
-        # - **timeout**: The task timed out.
+        # The status of the network reachability analysis task. Valid values:
+        # - **init**: initializing.
+        # - **finish**: complete.
+        # - **error**: analysis error.
+        # - **timeout**: timed out.
         self.network_reachable_analysis_status = network_reachable_analysis_status
         # Indicates whether the network path is reachable. Valid values:
-        # 
-        # - **true**: The network path is reachable.
-        # 
-        # - **false**: The network path is unreachable.
+        # - **true**: reachable.
+        # - **false**: not reachable.
         self.reachable = reachable
         # The request ID.
         self.request_id = request_id

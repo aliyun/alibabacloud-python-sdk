@@ -15,7 +15,7 @@ class GetTransitRouterFlowTopNResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ranking result of inter-region traffic data.
+        # The ranking list of cross-region traffic details.
         self.transit_router_flow_top_n = transit_router_flow_top_n
 
     def validate(self):
@@ -74,29 +74,29 @@ class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN(DaraModel):
         self.account_id = account_id
         # The ID of the CEN bandwidth plan.
         self.bandwith_package_id = bandwith_package_id
-        # The total volume of traffic in the specified time range.
+        # The total traffic volume within the specified time period.
         self.bytes = bytes
         # The CEN instance ID.
         self.cen_id = cen_id
-        # The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time.
         self.end_time = end_time
-        # The remote IP address.
+        # The peer IP address.
         self.other_ip = other_ip
-        # The remote port.
+        # The peer port number.
         self.other_port = other_port
-        # The remote region where the **remote IP address** resides.
+        # The destination region, which is the region where **OtherIp** is located.
         self.other_region = other_region
-        # The total number of packets in the specified time range.
+        # The total number of packets within the specified time period.
         self.packets = packets
         # The protocol number.
         self.protocol = protocol
-        # The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time.
         self.start_time = start_time
         # The local IP address.
         self.this_ip = this_ip
-        # The local port.
+        # The local port number.
         self.this_port = this_port
-        # The local region where the **local IP address** resides.
+        # The local region, which is the region where **ThisIp** is located.
         self.this_region = this_region
 
     def validate(self):

@@ -16,9 +16,9 @@ class DescribeNisInspectionReportStatusResponseBody(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The end time.
+        # The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
         self.end_time = end_time
-        # The type of inspection plan used for the task.
+        # The category of the inspection plan used by the inspection task.
         self.inspection_project = inspection_project
         # The ID of the inspection report.
         self.inspection_report_id = inspection_report_id
@@ -26,9 +26,9 @@ class DescribeNisInspectionReportStatusResponseBody(DaraModel):
         self.inspection_task_id = inspection_task_id
         # The name of the inspection task.
         self.inspection_task_name = inspection_task_name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The start time.
+        # The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
         self.start_time = start_time
         # The status of the inspection report.
         self.status = status

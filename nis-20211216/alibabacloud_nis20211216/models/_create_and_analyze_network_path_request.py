@@ -19,14 +19,13 @@ class CreateAndAnalyzeNetworkPathRequest(DaraModel):
         target_type: str = None,
     ):
         # The protocol type. Valid values:
+        # - **tcp**: Transmission Control Protocol (TCP).
+        # - **udp**: User Datagram Protocol (UDP).
+        # - **icmp**: Internet Control Message Protocol (ICMP).
         # 
-        # - **tcp**: Transmission Control Protocol (TCP)
-        # 
-        # - **udp**: User Datagram Protocol (UDP)
-        # 
-        # - **icmp**: Internet Control Message Protocol (ICMP)
+        # > The Protocol parameter is required when you call this operation.
         self.protocol = protocol
-        # The ID of the region for which you want to initiate a task for analyzing network reachability.
+        # The ID of the region where you want to initiate the network reachability analysis task.
         self.region_id = region_id
         # The ID of the source resource.
         # 
@@ -36,39 +35,32 @@ class CreateAndAnalyzeNetworkPathRequest(DaraModel):
         self.source_ip_address = source_ip_address
         # The source port.
         self.source_port = source_port
-        # The type of the source resource. Valid values:
-        # 
-        # - **ecs**: the Elastic Compute Service (ECS) instance
-        # 
-        # - **internetIp**: the public IP address
-        # 
-        # - **vsw**: the vSwitch
-        # 
-        # - **vpn**: the VPN gateway
-        # 
-        # - **vbr**: the virtual border router (VBR)
+        # The source resource type. Valid values:
+        # - **ecs**: Elastic Compute Service (ECS) instance.
+        # - **internetIp**: public IP address.
+        # - **vsw**: vSwitch.
+        # - **vpn**: VPN gateway.
+        # - **vbr**: virtual border router (VBR).
         # 
         # This parameter is required.
         self.source_type = source_type
         # The ID of the destination resource.
+        # 
+        # > The TargetId parameter is required when you call this operation.
         self.target_id = target_id
         # The destination IP address.
         self.target_ip_address = target_ip_address
         # The destination port.
         self.target_port = target_port
-        # The type of the destination resource. Valid values:
+        # The destination resource type. Valid values:
+        # - **ecs**: Elastic Compute Service (ECS) instance. 
+        # - **internetIp**: public IP address.
+        # - **vsw**: vSwitch.
+        # - **vpn**: VPN gateway.
+        # - **vbr**: virtual border router (VBR).
+        # - **clb**: Classic Load Balancer (CLB).
         # 
-        # - **ecs**: the ECS instance
-        # 
-        # - **internetIp**: the public IP address
-        # 
-        # - **vsw**: the vSwitch
-        # 
-        # - **vpn**: the VPN gateway
-        # 
-        # - **vbr**: the VBR
-        # 
-        # - **clb**: the Classic Load Balancer (CLB) instance
+        # > The TargetType parameter is required when you call this operation.
         self.target_type = target_type
 
     def validate(self):

@@ -32,94 +32,76 @@ class GetInternetTupleShrinkRequest(DaraModel):
         tuple_type: int = None,
         use_multi_account: bool = None,
     ):
-        # The IDs of member accounts.
+        # The list of IDs of the member accounts.
         self.account_ids = account_ids
-        # The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.begin_time = begin_time
-        # The local IP address.
+        # The IP address on the Alibaba Cloud side.
         self.cloud_ip = cloud_ip
-        # The local IP addresses for filtering.
+        # The list of cloud IP addresses for batch filtering.
         self.cloud_ip_list_shrink = cloud_ip_list_shrink
-        # The local Internet service provider (ISP).
-        # 
-        # >  In most cases, the value is Alibaba or Alibaba Cloud.
+        # The ISP on the Alibaba Cloud side.
+        # > Typically, the value is Alibaba or Alibaba Cloud.
         self.cloud_isp = cloud_isp
-        # The local port.
-        # 
-        # >  This parameter is required only if you set GroupBy to CloudPort.
+        # The port on the Alibaba Cloud side. 
+        # > This parameter is required only when **TupleType** is set to **5**.
         self.cloud_port = cloud_port
-        # The direction of the Internet traffic that you want to query. Valid values:
+        # The traffic direction to query. Valid values:
         # 
-        # *   **in**: inbound
-        # *   **out**: outbound
+        # - **in**: inbound traffic to Alibaba Cloud.
+        # - **out**: outbound traffic from Alibaba Cloud.
         # 
         # This parameter is required.
         self.direction = direction
-        # The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The ID of the Alibaba Cloud instance.
+        # The instance ID on the Alibaba Cloud side.
         self.instance_id = instance_id
-        # The instance IDs for filtering.
+        # The list of instance IDs for batch filtering.
         self.instance_list_shrink = instance_list_shrink
-        # The metric for data ranking. Default value: **ByteCount**. This value indicates that Internet traffic data is ranked by traffic volume.
-        # 
-        # Valid values:
-        # 
-        # *   Rtt
-        # *   ByteCount
-        # *   PacketCount
-        # *   RetransmitRate
+        # The metric by which to sort the data. Default value: **ByteCount**, which indicates sorting by traffic volume.
         self.order_by = order_by
-        # The remote city.
-        # 
-        # >  This parameter is required only if you set **TupleType** to **2** or **5**.
+        # The city of the peer.
+        # > This parameter is required only when **TupleType** is set to **2** or **5**.
         self.other_city = other_city
-        # The remote country.
-        # 
-        # >  This parameter is required only if you set **TupleType** to **2** or **5**.
+        # The country of the peer.
+        # > This parameter is required only when **TupleType** is set to **2** or **5**.
         self.other_country = other_country
-        # The remote IP address.
-        # 
-        # > This parameter is required only when you set **TupleType** to **2** or **5**.
+        # The IP address of the peer.
+        #  > This parameter is required only when **TupleType** is set to **2** or **5**.
         self.other_ip = other_ip
-        # The remote ISP.
-        # 
-        # > This parameter is required if you want to view the information about the remote ISP.
+        # The ISP of the peer. 
+        # > Specify this parameter when you want to view ISP information.
         self.other_isp = other_isp
-        # The remote port.
-        # 
-        # > This parameter is required only when you set **TupleType** to **5**.
+        # The port of the peer.
+        #  > This parameter is required only when **TupleType** is set to **5**.
         self.other_port = other_port
-        # The protocol number.
-        # 
-        # > All protocols are supported. This parameter is required only when you set **TupleType** to **5**.
+        # The protocol number. All protocols are supported. 
+        # > This parameter is required only when **TupleType** is set to **5**.
         self.protocol = protocol
-        # The ID of the region for which you want to query the Internet traffic.
+        # The region ID of the public network traffic to query.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The order in which instances are ranked by Internet traffic. Valid values:
-        # 
-        # *   **desc**: the descending order
-        # *   **asc**: the ascending order
+        # The sort order of the traffic data. Valid values: 
+        # - **desc**: descending order. 
+        # - **asc**: ascending order.
         self.sort = sort
-        # Specifies top-N traffic data to display. Default value: **10**. This value specifies to display top-10 traffic data by default. Max value: **100**.
+        # The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
         self.top_n = top_n
-        # The type of the tuple. Valid values:
-        # 
-        # *   **1**: 1-tuple
-        # *   **2**: 2-tuple
-        # *   **5**: 5-tuple
+        # The tuple type to query. Valid values: 
+        # - **1**: 1-tuple. 
+        # - **2**: 2-tuple. 
+        # - **5**: 5-tuple.
         # 
         # This parameter is required.
         self.tuple_type = tuple_type
-        # Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
-        # 
-        # >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+        # Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used. 
+        # > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
         self.use_multi_account = use_multi_account
 
     def validate(self):

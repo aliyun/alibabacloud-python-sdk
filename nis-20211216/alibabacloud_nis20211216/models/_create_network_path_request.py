@@ -15,34 +15,38 @@ class CreateNetworkPathRequest(DaraModel):
         protocol: str = None,
         region_id: str = None,
         resource_group_id: str = None,
+        source_ali_uid: int = None,
         source_id: str = None,
         source_ip_address: str = None,
         source_port: int = None,
         source_type: str = None,
         tag: List[main_models.CreateNetworkPathRequestTag] = None,
+        target_ali_uid: int = None,
         target_id: str = None,
         target_ip_address: str = None,
         target_port: int = None,
         target_type: str = None,
+        use_multi_account: bool = None,
     ):
         # The description of the network path.
         self.network_path_description = network_path_description
-        # The name of the network path.
+        # The name of the path.
         # 
         # This parameter is required.
         self.network_path_name = network_path_name
         # The protocol type. Valid values:
+        # - **tcp**: Transmission Control Protocol (TCP).
+        # - **udp**: User Datagram Protocol (UDP).
+        # - **icmp**: Internet Control Message Protocol (ICMP).
         # 
-        # - **tcp**: Transmission Control Protocol (TCP)
-        # 
-        # - **udp**: User Datagram Protocol (UDP)
-        # 
-        # - **icmp**: Internet Control Message Protocol (ICMP)
+        # > You must specify the Protocol parameter when you call this operation.
         self.protocol = protocol
-        # The region ID of the network path that you want to create.
+        # The ID of the region where the network analysis path is created.
         self.region_id = region_id
-        # The resource group ID.
+        # The resource group to which the path belongs.
         self.resource_group_id = resource_group_id
+        # The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+        self.source_ali_uid = source_ali_uid
         # The ID of the source resource.
         # 
         # This parameter is required.
@@ -52,41 +56,37 @@ class CreateNetworkPathRequest(DaraModel):
         # The source port.
         self.source_port = source_port
         # The type of the source resource. Valid values:
-        # 
-        # - **ecs**: the Elastic Compute Service (ECS) instance
-        # 
-        # - **internetIp**: the public IP address
-        # 
-        # - **vsw**: the vSwitch
-        # 
-        # - **vpn**: the VPN gateway
-        # 
-        # - **vbr**: the virtual border router (VBR)
+        # - **ecs**: Elastic Compute Service (ECS) instance.
+        # - **internetIp**: public IP address.
+        # - **vsw**: vSwitch.
+        # - **vpn**: VPN gateway.
+        # - **vbr**: Virtual Border Router (VBR).
         # 
         # This parameter is required.
         self.source_type = source_type
-        # The tags to add to the resource.
+        # The list of tags.
         self.tag = tag
+        # The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+        self.target_ali_uid = target_ali_uid
         # The ID of the destination resource.
+        # > You must specify the TargetId parameter when you call this operation.
         self.target_id = target_id
         # The destination IP address.
         self.target_ip_address = target_ip_address
         # The destination port.
         self.target_port = target_port
         # The type of the destination resource. Valid values:
+        # - **ecs**: Elastic Compute Service (ECS) instance. 
+        # - **internetIp**: public IP address.
+        # - **vsw**: vSwitch.
+        # - **vpn**: VPN gateway.
+        # - **vbr**: Virtual Border Router (VBR).
+        # - **clb**: Classic Load Balancer (CLB) instance.
         # 
-        # - **ecs**: the ECS instance
-        # 
-        # - **internetIp**: the public IP address
-        # 
-        # - **vsw**: the vSwitch
-        # 
-        # - **vpn**: the VPN gateway
-        # 
-        # - **vbr**: the VBR
-        # 
-        # - **clb**: the Classic Load Balancer (CLB) instance
+        # > You must specify the TargetType parameter when you call this operation.
         self.target_type = target_type
+        # Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.
+        self.use_multi_account = use_multi_account
 
     def validate(self):
         if self.tag:
@@ -114,6 +114,9 @@ class CreateNetworkPathRequest(DaraModel):
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
 
+        if self.source_ali_uid is not None:
+            result['SourceAliUid'] = self.source_ali_uid
+
         if self.source_id is not None:
             result['SourceId'] = self.source_id
 
@@ -131,6 +134,9 @@ class CreateNetworkPathRequest(DaraModel):
             for k1 in self.tag:
                 result['Tag'].append(k1.to_map() if k1 else None)
 
+        if self.target_ali_uid is not None:
+            result['TargetAliUid'] = self.target_ali_uid
+
         if self.target_id is not None:
             result['TargetId'] = self.target_id
 
@@ -142,6 +148,9 @@ class CreateNetworkPathRequest(DaraModel):
 
         if self.target_type is not None:
             result['TargetType'] = self.target_type
+
+        if self.use_multi_account is not None:
+            result['UseMultiAccount'] = self.use_multi_account
 
         return result
 
@@ -162,6 +171,9 @@ class CreateNetworkPathRequest(DaraModel):
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')
 
+        if m.get('SourceAliUid') is not None:
+            self.source_ali_uid = m.get('SourceAliUid')
+
         if m.get('SourceId') is not None:
             self.source_id = m.get('SourceId')
 
@@ -180,6 +192,9 @@ class CreateNetworkPathRequest(DaraModel):
                 temp_model = main_models.CreateNetworkPathRequestTag()
                 self.tag.append(temp_model.from_map(k1))
 
+        if m.get('TargetAliUid') is not None:
+            self.target_ali_uid = m.get('TargetAliUid')
+
         if m.get('TargetId') is not None:
             self.target_id = m.get('TargetId')
 
@@ -192,6 +207,9 @@ class CreateNetworkPathRequest(DaraModel):
         if m.get('TargetType') is not None:
             self.target_type = m.get('TargetType')
 
+        if m.get('UseMultiAccount') is not None:
+            self.use_multi_account = m.get('UseMultiAccount')
+
         return self
 
 
@@ -202,13 +220,13 @@ class CreateNetworkPathRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+        # The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         # 
-        # You can add up to 20 tags in each call.
+        # You can add up to 20 tags in a single call.
         self.key = key
-        # The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value. You can specify up to 20 tag values. The value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `aliyun` or `acs:`.
+        # The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

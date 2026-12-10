@@ -9,7 +9,7 @@ class StartNisInspectionTaskRequest(DaraModel):
         self,
         inspection_task_id: str = None,
     ):
-        # The inspection task ID.
+        # The ID of the inspection task.
         # 
         # This parameter is required.
         self.inspection_task_id = inspection_task_id

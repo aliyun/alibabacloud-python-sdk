@@ -14,14 +14,13 @@ class GetNatTopNResponseBody(DaraModel):
         nat_gateway_top_n: List[main_models.GetNatTopNResponseBodyNatGatewayTopN] = None,
         request_id: str = None,
     ):
-        # Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.
-        # 
-        # *   **true**: activated
-        # *   **false**: not activated
+        # Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.
+        # - **true**: Enabled.
+        # - **false**: Not enabled.
         self.is_top_nopen = is_top_nopen
-        # An array of statistics about real-time SNAT performance ranking.
+        # The array of real-time SNAT forwarding data rankings for the NAT gateway.
         self.nat_gateway_top_n = nat_gateway_top_n
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -77,23 +76,23 @@ class GetNatTopNResponseBodyNatGatewayTopN(DaraModel):
         out_flow_per_minute: float = None,
         out_pps: float = None,
     ):
-        # The number of concurrent connections. Unit: connections.
+        # The number of Concurrent Connections.
         self.active_session_count = active_session_count
-        # The inbound data transfer. Unit: bit/s.
+        # The inbound traffic. Unit: bit/s.
         self.in_bps = in_bps
-        # This field is reserved and not in use.
+        # A reserved field. Not currently in use.
         self.in_flow_per_minute = in_flow_per_minute
-        # The inbound packet forwarding rate. Unit: packets per second.
+        # The inbound packet rate. Unit: packets per second.
         self.in_pps = in_pps
         # The IP address.
         self.ip = ip
-        # The new connection creation rate. Unit: connections per second.
+        # The number of New Connections. Unit: connections per second.
         self.new_session_per_second = new_session_per_second
-        # The outbound data transfer. Unit: bit/s.
+        # The outbound traffic. Unit: bit/s.
         self.out_bps = out_bps
-        # This field is reserved and not in use.
+        # A reserved field. Not currently in use.
         self.out_flow_per_minute = out_flow_per_minute
-        # The outbound packet forwarding rate. Unit: packets per second.
+        # The outbound packet rate. Unit: packets per second.
         self.out_pps = out_pps
 
     def validate(self):

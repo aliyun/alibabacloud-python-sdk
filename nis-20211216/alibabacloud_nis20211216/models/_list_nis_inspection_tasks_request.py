@@ -14,25 +14,25 @@ class ListNisInspectionTasksRequest(DaraModel):
         next_token: str = None,
         status: str = None,
     ):
-        # The name of the network inspection task.
+        # The name of the inspection task.
         self.inspection_name = inspection_name
-        # The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+        # The category of the inspection plan used by the inspection task. Valid values: basic and customized.
         self.inspection_project = inspection_project
-        # The ID of the network inspection task.
+        # The ID of the inspection task.
         self.inspection_task_id = inspection_task_id
         # The number of entries per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The token that is used to retrieve the next page of results. Set this parameter to the NextToken value returned from a previous call.
+        # The query token. The value is the NextToken value returned by the previous API call.
         self.next_token = next_token
         # The running status of the task. Valid values:
         # 
-        # - Creating
+        # - Creating: The task is being created.
         # 
-        # - Active
+        # - Active: The task is enabled.
         # 
-        # - Running
+        # - Running: The task is running.
         # 
-        # - Inactive
+        # - Inactive: The task is disabled.
         self.status = status
 
     def validate(self):

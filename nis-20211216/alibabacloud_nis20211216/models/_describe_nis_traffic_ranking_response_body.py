@@ -28,9 +28,9 @@ class DescribeNisTrafficRankingResponseBody(DaraModel):
         self.nis_traffic_ranking_id = nis_traffic_ranking_id
         # The request ID.
         self.request_id = request_id
-        # The task running status.
+        # The status of the task.
         self.status = status
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -151,150 +151,153 @@ class DescribeNisTrafficRankingResponseBodyFlowRankingList(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The instance resource to which the EIP is bound.
-        #    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+        # The instance resource attached to the EIP.
+        #    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
         self.binding_resource_id = binding_resource_id
-        # The type of the instance resource to which the EIP is attached.
-        #    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+        # The type of the instance resource attached to the EIP.
+        #    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
         #    - Valid values:
-        #       - EIP_ECS: Elastic Compute Service (ECS) instance type.
-        #       - EIP_ENI: Server Load Balancer (SLB) instance type.
-        #       - EIP_NAT: NAT gateway instance type.
-        #       - EIP_SLB: elastic network interface (ENI) instance type.
-        #       - HAVIP_ECS: high availability (HA) virtual IP address type.
-        #       - TARGET_IP: IP address type.
+        #       - EIP_ECS: ECS instance
+        #       - EIP_ENI: Server Load Balancer (SLB) instance
+        #       - EIP_NAT: NAT gateway
+        #       - EIP_SLB: elastic network interface controller (NIC) instance
+        #       - HAVIP_ECS: high-availability (active) virtual IP
+        #       - TARGET_IP: IP address
         self.binding_resource_type = binding_resource_type
         # The bandwidth.
-        #    - This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.
+        #    - This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.
         self.bytes = bytes
-        # The bandwidth increase.
-        #    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+        # The bandwidth increment.
+        #    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
         self.bytes_increase = bytes_increase
-        # The bandwidth increase ratio.
-        #    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+        # The bandwidth growth rate.
+        #    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
         self.bytes_increase_ratio = bytes_increase_ratio
         # The traffic proportion.
-        #    - This field is returned only when TR or VPC flow log analysis is performed.
+        #    - This field is returned only for TR and VPC flow log analysis.
         self.bytes_rate = bytes_rate
-        # The CEN instance ID.
+        # The Cloud Enterprise Network (CEN) instance ID.
         self.cen_id = cen_id
-        # The autonomous system number.
-        #   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+        # The autonomous system number (ASN).
+        #   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
         self.client_asn = client_asn
-        # The city where the client is located.
-        #   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+        # The city of the client.
+        #   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
         self.client_city = client_city
-        # The country where the client is located.
-        #   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+        # The country or region of the client.
+        #   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
         self.client_country = client_country
-        # The network service provider.
-        #   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+        # The Internet service provider (ISP).
+        #   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
         self.client_isp = client_isp
-        # The province where the client is located.
-        #   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+        # The province of the client.
+        #   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
         self.client_province = client_province
         # The destination IP address.
-        #    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+        #    - This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.
         self.destination_ip = destination_ip
         # The destination port.
-        #    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+        #    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
         self.destination_port = destination_port
         # The destination region ID.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.destination_region_no = destination_region_no
         # The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
-        # - **in**: inbound traffic.
-        # - **out**: outbound traffic.
+        # - **in**: Inbound traffic.
+        # - **out**: Outbound traffic.
         self.direction = direction
-        # The Differentiated Services Code Point (DSCP) value.
-        #    - This field is returned only when TR flow log analysis is performed.
+        # The differentiated services code point (DSCP).
+        #    - This field is returned only for TR flow log analysis.
         self.dscp = dscp
-        # The ECS instance ID of the management node.
+        # The management node ECS instance ID.
         #    - This field is returned only when VPC flow log analysis is performed.
         self.ecs_id = ecs_id
-        # The EIP ID associated with the Internet Shared Bandwidth instance.
-        #    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+        # The EIP ID attached to the Internet Shared Bandwidth.
+        #    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
         self.instance_id = instance_id
-        # The elastic network interface (ENI) ID.
+        # The elastic network interface controller (NIC) ID.
         #    - This field is returned only when VPC flow log analysis is performed.
         self.network_interface_id = network_interface_id
         # The number of packets.
-        #    - This field is returned for VPC, TR, or CBWP flow log analysis.
+        #    - This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.
         self.packets = packets
+        # The packet count increment.
         self.packets_increase = packets_increase
+        # The packet count growth rate.
         self.packets_increase_ratio = packets_increase_ratio
-        # The number of packets dropped due to blackhole routing.
-        #    - This field is returned only when TR flow log analysis is performed.
+        # The packet loss count due to blackhole routing.
+        #    - This field is returned only for TR flow log analysis.
         self.packets_lost_blackhole = packets_lost_blackhole
         # The number of packets dropped due to no route.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.packets_lost_no_route = packets_lost_no_route
         # The number of packets dropped due to TTL expiration.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.packets_lost_ttlexpired = packets_lost_ttlexpired
         # The network protocol.
-        #    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+        #    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
         self.protocol = protocol
-        # The public IP address of the associated EIP.
-        #    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+        # The public IP address of the attached EIP.
+        #    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
         self.public_ip_address = public_ip_address
-        # The region where the flow log resides.
+        # The region of the flow log.
         #   - This field is returned only when VPC flow log analysis is performed.
         self.region_id = region_id
-        # The TCP RTT.
-        #    - This field is returned only when VPC flow log analysis is performed.
+        # The TCP round-trip time (RTT).
+        #    - This field is returned only for VPC flow log analysis.
         self.round_trip_time = round_trip_time
+        # The round-trip time (RTT) increment.
         self.round_trip_time_increase = round_trip_time_increase
         # The source IP address.
-        #    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+        #    - This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.
         self.source_ip = source_ip
         # The source port.
-        #    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+        #    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
         self.source_port = source_port
         # The source region ID.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.source_region_no = source_region_no
         # The traffic path.
-        #    - This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.
+        #    - This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.
         self.traffic_path = traffic_path
         # The network instance connection ID.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_attachment_id = transit_router_attachment_id
         # The account ID of the destination cloud resource instance connected to the transit router.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_destination_account_id = transit_router_destination_account_id
-        # The zone of the destination resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        # The zone ID of the destination resource connected to the transit router.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_destination_available_zone = transit_router_destination_available_zone
-        # The ENI ID of the destination resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        # The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_destination_network_interface = transit_router_destination_network_interface
         # The ID of the destination cloud resource instance connected to the transit router.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_destination_resource_id = transit_router_destination_resource_id
         # The vSwitch ID of the destination resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_destination_vswitch_id = transit_router_destination_vswitch_id
-        # The transit router instance ID.
-        #    - This field is returned only when TR flow log analysis is performed.
+        # The ID of the transit router instance used for forward routing.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_id = transit_router_id
-        # The transit router peering connection instance ID.
-        #    - This field is returned only when TR flow log analysis is performed.
+        # The ID of the transit router peering connection.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_pair_attachment_id = transit_router_pair_attachment_id
         # The account ID of the source cloud resource instance connected to the transit router.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_source_account_id = transit_router_source_account_id
-        # The zone of the source resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        # The zone ID of the source resource connected to the transit router.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_source_available_zone = transit_router_source_available_zone
-        # The ENI ID of the source resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        # The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_source_network_interface = transit_router_source_network_interface
         # The ID of the source cloud resource instance connected to the transit router.
-        #    - This field is returned only when TR flow log analysis is performed.
+        #    - This field is returned only for TR flow log analysis.
         self.transit_router_source_resource_id = transit_router_source_resource_id
         # The vSwitch ID of the source resource connected to the transit router.
-        #    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+        #    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
         self.transit_router_source_vswitch_id = transit_router_source_vswitch_id
         # The vSwitch ID.
         #    - This field is returned only when VPC flow log analysis is performed.

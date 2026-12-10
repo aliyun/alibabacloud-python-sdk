@@ -21,28 +21,28 @@ class GetNisNetworkMetricsRequest(DaraModel):
         step_minutes: int = None,
         use_cross_account: bool = None,
     ):
-        # Explicitly passes sub-account IDs.
+        # Explicitly passes the member account IDs.
         self.account_ids = account_ids
-        # The start time, in **ms**, in **UNIX** timestamp format. If not specified, the most recent 1 hour is queried by default. The earliest start time is 7 days ago.
+        # The start time in **ms**, in the **UNIX** timestamp format. If not specified, the last 1 hour is queried by default. The earliest start time can be 7 days ago.
         self.begin_time = begin_time
-        # The collection of metric query parameters for specific business scenarios. For metric description of each scenario, see [GetNisNetworkMetrics](https://help.aliyun.com/document_detail/2833348.html).
+        # The metric query parameter set for specific services. For metric descriptions in each scenario, see [GetNisNetworkMetrics](https://help.aliyun.com/document_detail/2833348.html).
         # 
         # This parameter is required.
         self.dimensions = dimensions
-        # The end time, in **ms**, in **UNIX** timestamp format. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The maximum time span between the end time and start time is 24 hours.
+        # The end time in **ms**, in the **UNIX** timestamp format. If not specified, the last 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The end time can be at most 24 hours after the start time.
         self.end_time = end_time
         # The metric name. Valid values:
         # 
         # -   bps: bits per second.
         # -   pps: packets per second.
-        # -   rtt: round-trip time when establishing a TCP connection.
-        # -   RetransmitRate: retransmission rate.
-        # -   RatelimitDropPps: rate of packets dropped due to throttling.
-        # -   ActiveSessionCount: concurrent sessions.
-        # -   NewSessionPerSecond: new sessions per second.
-        # -   BandwidthUtilization: bandwidth utilization.
-        # -   passRate: inspection pass rate.
-        # > If no RTT data is available within the selected time range, the connection is a persistent connection and no initial connection was established during that period.
+        # -   rtt: the round-trip time (RTT) when a TCP connection is established.
+        # -   RetransmitRate: the retransmission rate.
+        # -   RatelimitDropPps: the rate of packets dropped due to throttling.
+        # -   ActiveSessionCount: the number of concurrent sessions.
+        # -   NewSessionPerSecond: the number of new sessions per second.
+        # -   BandwidthUtilization: the bandwidth utilization.
+        # -   passRate: the inspection pass rate.
+        # > If no RTT data is available within the selected time range, it is because the connection is a persistent connection and the initial connection establishment was not triggered during this period.
         # 
         # This parameter is required.
         self.metric_name = metric_name
@@ -50,31 +50,31 @@ class GetNisNetworkMetricsRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_no = region_no
-        # Analyzes traffic by the Alibaba Cloud network resource type used for traffic forwarding. Valid values:
+        # The type of Alibaba Cloud network resource used for traffic forwarding. Valid values:
         # 
         # - AccessInternetIpV4: all Alibaba Cloud public IPv4 addresses.
-        # - AccessInternetIpV4Limited: all region-throttled Alibaba Cloud public IPv4 addresses.
-        # - ElasticIP: Elastic IP Address (EIP) (IPv4).
-        # - PublicIpEcs: static public IP address bound to an ECS instance (IPv4).
-        # - PublicIpClb: static public IP address bound to a CLB instance (IPv4).
-        # - NAT: public traffic through SNAT.
-        # - TR: traffic through Cloud Enterprise Network (CEN) transit routers.
-        # - TRAttachment: traffic through CEN connection instances, including intra-region and inter-region connections. Intra-region connections have inbound and outbound directions. Inter-region connections have only the outbound direction.
-        # - VBR: traffic through virtual border routers.
-        # - GA: traffic through Global Accelerator.
-        # - InternetProbing: Internet quality probing data.
+        # - AccessInternetIpV4Limited: all Alibaba Cloud public IPv4 addresses subject to region-based throttling.
+        # - ElasticIP: Elastic IP addresses (EIPs) (IPv4).
+        # - PublicIpEcs: static public IP addresses assigned to ECS instances (IPv4).
+        # - PublicIpClb: static public IP addresses assigned to CLB instances (IPv4).
+        # - NAT: Internet access traffic through SNAT.
+        # - TR: traffic flowing through Cloud Enterprise Network (CEN) transit routers.
+        # - TRAttachment: traffic flowing through CEN network instances, including intra-region and inter-region connections. Intra-region connections have both inbound and outbound directions, while inter-region connections have only the outbound direction.
+        # - VBR: traffic flowing through virtual border routers (VBRs).
+        # - GA: traffic flowing through Global Accelerator (GA).
         # - IntranetProbing: internal network quality probing data.
         # - NisInspectionHistoryReportScore: inspection history scores.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The sort order. Default value: TimestampAscending. Valid values:
+        # The sorting method. Default value: TimestampAscending. Valid values:
         # 
-        # - TimestampAscending: sorts by time in ascending order.
-        # - TimestampDescending: sorts by time in descending order.
+        # - TimestampAscending: sorts in ascending order of time.
+        # - TimestampDescending: sorts in descending order of time.
         self.scan_by = scan_by
+        # The data aggregation granularity in minutes. If not specified, it is automatically selected based on the query time span: 5 minutes for a query time span of less than 1 hour, 1 hour for a query time span of 1 hour to 5 days, and 1 day for a query time span of more than 5 days.
         self.step_minutes = step_minutes
-        # Specifies whether to use cross-account access mode. This is a reserved parameter and is not currently supported.
+        # Specifies whether to use the multi-account access mode. This parameter is reserved and not supported.
         self.use_cross_account = use_cross_account
 
     def validate(self):

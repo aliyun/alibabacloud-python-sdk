@@ -10,11 +10,7 @@ class DeleteNetworkPathResponseBody(DaraModel):
         data: bool = None,
         request_id: str = None,
     ):
-        # Result of operation.
-        # 
-        # - **true**: Delete Success.
-        # 
-        # - **false**: Delete Fail.
+        # The deletion result. A value of true indicates that the deletion was successful. A value of false indicates that the deletion failed.
         self.data = data
         # The request ID.
         self.request_id = request_id

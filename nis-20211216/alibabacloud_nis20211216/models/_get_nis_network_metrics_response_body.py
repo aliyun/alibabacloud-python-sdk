@@ -52,7 +52,7 @@ class GetNisNetworkMetricsResponseBodyData(DaraModel):
         metrics: List[main_models.GetNisNetworkMetricsResponseBodyDataMetrics] = None,
         unit: str = None,
     ):
-        # The collection of metric trends data.
+        # The metric trends collection.
         self.metrics = metrics
         # The unit.
         self.unit = unit

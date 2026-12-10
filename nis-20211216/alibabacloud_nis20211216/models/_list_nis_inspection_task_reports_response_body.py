@@ -18,13 +18,13 @@ class ListNisInspectionTaskReportsResponseBody(DaraModel):
     ):
         # The list of inspection reports.
         self.inspection_report_list = inspection_report_list
-        # The number of entries returned per page. Valid values: 1 to 100. Default value: 20.
+        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that no more results are available.
+        # The pagination token for the next query. This field is empty if it is the first query or no more results are available. If more results are available, this field contains the NextToken value returned from the previous API call.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):

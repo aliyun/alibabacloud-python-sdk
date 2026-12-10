@@ -21,15 +21,15 @@ class DescribeNisInspectionReportCheckItemsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.inspection_report_id = inspection_report_id
-        # The language of the content. Valid values: zh-CN and en-US.
+        # The language. Valid values: zh-CN and en-US.
         self.language = language
-        # The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+        # The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Set this parameter to the NextToken value returned from the previous call.
+        # The query token. The value is the NextToken parameter value returned by the previous API call.
         self.next_token = next_token
         # The resource type.
         self.resource_type_shrink = resource_type_shrink
-        # A collection of risk levels.
+        # The risk levels.
         self.risk_level_shrink = risk_level_shrink
 
     def validate(self):

@@ -12,11 +12,11 @@ class DeleteNetworkReachableAnalysisRequest(DaraModel):
         network_reachable_analysis_ids: List[str] = None,
         region_id: str = None,
     ):
-        # The IDs of the tasks for analyzing network reachability.
+        # The IDs of the network reachability analysis tasks.
         # 
         # This parameter is required.
         self.network_reachable_analysis_ids = network_reachable_analysis_ids
-        # The ID of the region for which you want to delete a task for analyzing network reachability.
+        # The region ID of the network reachability analysis task.
         self.region_id = region_id
 
     def validate(self):

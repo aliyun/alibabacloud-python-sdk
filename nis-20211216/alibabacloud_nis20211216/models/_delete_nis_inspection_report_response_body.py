@@ -10,7 +10,7 @@ class DeleteNisInspectionReportResponseBody(DaraModel):
         data: bool = None,
         request_id: str = None,
     ):
-        # The result of the deletion.
+        # The deletion result.
         self.data = data
         # The request ID.
         self.request_id = request_id

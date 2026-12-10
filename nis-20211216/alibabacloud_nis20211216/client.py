@@ -2,8 +2,11 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import Dict
+import json
 
+from typing import Dict, Generator, AsyncGenerator
+
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_nis20211216 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +23,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'nis'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-shanghai': 'nis.aliyuncs.com',
@@ -127,6 +133,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.source_ali_uid):
+            query['SourceAliUid'] = request.source_ali_uid
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.source_ip_address):
@@ -137,6 +145,8 @@ class Client(OpenApiClient):
             query['SourceType'] = request.source_type
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.target_ali_uid):
+            query['TargetAliUid'] = request.target_ali_uid
         if not DaraCore.is_null(request.target_id):
             query['TargetId'] = request.target_id
         if not DaraCore.is_null(request.target_ip_address):
@@ -145,6 +155,8 @@ class Client(OpenApiClient):
             query['TargetPort'] = request.target_port
         if not DaraCore.is_null(request.target_type):
             query['TargetType'] = request.target_type
+        if not DaraCore.is_null(request.use_multi_account):
+            query['UseMultiAccount'] = request.use_multi_account
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -181,6 +193,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.source_ali_uid):
+            query['SourceAliUid'] = request.source_ali_uid
         if not DaraCore.is_null(request.source_id):
             query['SourceId'] = request.source_id
         if not DaraCore.is_null(request.source_ip_address):
@@ -191,6 +205,8 @@ class Client(OpenApiClient):
             query['SourceType'] = request.source_type
         if not DaraCore.is_null(request.tag):
             query['Tag'] = request.tag
+        if not DaraCore.is_null(request.target_ali_uid):
+            query['TargetAliUid'] = request.target_ali_uid
         if not DaraCore.is_null(request.target_id):
             query['TargetId'] = request.target_id
         if not DaraCore.is_null(request.target_ip_address):
@@ -199,6 +215,8 @@ class Client(OpenApiClient):
             query['TargetPort'] = request.target_port
         if not DaraCore.is_null(request.target_type):
             query['TargetType'] = request.target_type
+        if not DaraCore.is_null(request.use_multi_account):
+            query['UseMultiAccount'] = request.use_multi_account
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2303,6 +2321,198 @@ class Client(OpenApiClient):
     ) -> main_models.ListNisInspectionTasksResponse:
         runtime = RuntimeOptions()
         return await self.list_nis_inspection_tasks_with_options_async(request, runtime)
+
+    def send_napal_stream_message_with_sse(
+        self,
+        tmp_req: main_models.SendNapalStreamMessageRequest,
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.SendNapalStreamMessageResponse, None, None]:
+        tmp_req.validate()
+        request = main_models.SendNapalStreamMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.configuration):
+            request.configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.configuration, 'Configuration', 'json')
+        if not DaraCore.is_null(tmp_req.message):
+            request.message_shrink = Utils.array_to_string_with_specified_style(tmp_req.message, 'Message', 'json')
+        if not DaraCore.is_null(tmp_req.metadata):
+            request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
+        body = {}
+        if not DaraCore.is_null(request.configuration_shrink):
+            body['Configuration'] = request.configuration_shrink
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
+        if not DaraCore.is_null(request.metadata_shrink):
+            body['Metadata'] = request.metadata_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendNapalStreamMessage',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.SendNapalStreamMessageResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def send_napal_stream_message_with_sse_async(
+        self,
+        tmp_req: main_models.SendNapalStreamMessageRequest,
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.SendNapalStreamMessageResponse, None, None]:
+        tmp_req.validate()
+        request = main_models.SendNapalStreamMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.configuration):
+            request.configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.configuration, 'Configuration', 'json')
+        if not DaraCore.is_null(tmp_req.message):
+            request.message_shrink = Utils.array_to_string_with_specified_style(tmp_req.message, 'Message', 'json')
+        if not DaraCore.is_null(tmp_req.metadata):
+            request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
+        body = {}
+        if not DaraCore.is_null(request.configuration_shrink):
+            body['Configuration'] = request.configuration_shrink
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
+        if not DaraCore.is_null(request.metadata_shrink):
+            body['Metadata'] = request.metadata_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendNapalStreamMessage',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.SendNapalStreamMessageResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def send_napal_stream_message_with_options(
+        self,
+        tmp_req: main_models.SendNapalStreamMessageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SendNapalStreamMessageResponse:
+        tmp_req.validate()
+        request = main_models.SendNapalStreamMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.configuration):
+            request.configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.configuration, 'Configuration', 'json')
+        if not DaraCore.is_null(tmp_req.message):
+            request.message_shrink = Utils.array_to_string_with_specified_style(tmp_req.message, 'Message', 'json')
+        if not DaraCore.is_null(tmp_req.metadata):
+            request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
+        body = {}
+        if not DaraCore.is_null(request.configuration_shrink):
+            body['Configuration'] = request.configuration_shrink
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
+        if not DaraCore.is_null(request.metadata_shrink):
+            body['Metadata'] = request.metadata_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendNapalStreamMessage',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendNapalStreamMessageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def send_napal_stream_message_with_options_async(
+        self,
+        tmp_req: main_models.SendNapalStreamMessageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SendNapalStreamMessageResponse:
+        tmp_req.validate()
+        request = main_models.SendNapalStreamMessageShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.configuration):
+            request.configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.configuration, 'Configuration', 'json')
+        if not DaraCore.is_null(tmp_req.message):
+            request.message_shrink = Utils.array_to_string_with_specified_style(tmp_req.message, 'Message', 'json')
+        if not DaraCore.is_null(tmp_req.metadata):
+            request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
+        body = {}
+        if not DaraCore.is_null(request.configuration_shrink):
+            body['Configuration'] = request.configuration_shrink
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
+        if not DaraCore.is_null(request.metadata_shrink):
+            body['Metadata'] = request.metadata_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SendNapalStreamMessage',
+            version = '2021-12-16',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SendNapalStreamMessageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def send_napal_stream_message(
+        self,
+        request: main_models.SendNapalStreamMessageRequest,
+    ) -> main_models.SendNapalStreamMessageResponse:
+        runtime = RuntimeOptions()
+        return self.send_napal_stream_message_with_options(request, runtime)
+
+    async def send_napal_stream_message_async(
+        self,
+        request: main_models.SendNapalStreamMessageRequest,
+    ) -> main_models.SendNapalStreamMessageResponse:
+        runtime = RuntimeOptions()
+        return await self.send_napal_stream_message_with_options_async(request, runtime)
 
     def start_nis_inspection_task_with_options(
         self,

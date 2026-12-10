@@ -13,7 +13,7 @@ class GetInternetTupleResponseBody(DaraModel):
         data: List[main_models.GetInternetTupleResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The ranking result of Internet traffic data.
+        # The ranked list of Internet traffic details.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -88,74 +88,72 @@ class GetInternetTupleResponseBodyData(DaraModel):
         retransmit_rate: float = None,
         rtt: float = None,
     ):
-        # The access point of Alibaba Cloud.
-        # 
-        # >  This parameter is valid only if you set **InstanceId** to the instance ID of an Anycast elastic IP address (EIP).
+        # The access point where traffic enters Alibaba Cloud. 
+        # > This parameter is valid only when **InstanceId** is an Anycast elastic IP address.
         self.access_region = access_region
-        # The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The data timestamp in milliseconds.
         self.begin_time = begin_time
-        # The traffic volume. Unit: bytes.
+        # The traffic volume in bytes.
         self.byte_count = byte_count
-        # The local city.
+        # The city on the Alibaba Cloud side.
         self.cloud_city = cloud_city
-        # The local country or region.
+        # The country or region on the Alibaba Cloud side.
         self.cloud_country = cloud_country
-        # The local IP address.
+        # The IP address on the Alibaba Cloud side.
         self.cloud_ip = cloud_ip
-        # The local ISP.
+        # The Internet service provider (ISP) on the Alibaba Cloud side.
         self.cloud_isp = cloud_isp
-        # The local port.
+        # The port on the Alibaba Cloud side.
         self.cloud_port = cloud_port
-        # The service code of the instance to which the local IP address belongs.
+        # The product code of the instance associated with the Alibaba Cloud IP address.
         self.cloud_product = cloud_product
-        # The local province.
+        # The province on the Alibaba Cloud side.
         self.cloud_province = cloud_province
-        # The direction of Internet traffic. Valid values:
-        # 
-        # *   **in**: inbound
-        # *   **out**: outbound
+        # The traffic direction. Valid values:
+        # - **in**: Inbound traffic to Alibaba Cloud. 
+        # - **out**: Outbound traffic from Alibaba Cloud.
         self.direction = direction
-        # The inbound traffic volume. Unit: bytes.
+        # The inbound traffic volume to Alibaba Cloud. Unit: bytes.
         self.in_byte_count = in_byte_count
-        # The number of inbound disordered packets.
+        # The number of inbound out-of-order packets to Alibaba Cloud.
         self.in_out_order_count = in_out_order_count
-        # The number of inbound packets.
+        # The number of inbound traffic packets to Alibaba Cloud.
         self.in_packet_count = in_packet_count
-        # The number of inbound repeated packets.
+        # The number of inbound retransmitted packets to Alibaba Cloud.
         self.in_retran_count = in_retran_count
-        # The ID of the instance to which the local IP address belongs.
+        # The instance ID associated with the Alibaba Cloud IP address.
         self.instance_id = instance_id
-        # The remote city. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+        # The peer city. This value is mostly empty when **OtherCountry** is outside China.
         self.other_city = other_city
-        # The remote country or region.
+        # The peer country or region.
         self.other_country = other_country
-        # The remote IP address.
+        # The peer IP address.
         self.other_ip = other_ip
-        # The remote ISP.
+        # The peer ISP.
         self.other_isp = other_isp
-        # The remote port.
+        # The peer port.
         self.other_port = other_port
-        # The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.
+        # The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.
         self.other_product = other_product
-        # The remote province. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+        # The peer province. This value is mostly empty when **OtherCountry** is outside China.
         self.other_province = other_province
-        # The outbound traffic volume. Unit: bytes.
+        # The outbound traffic volume from Alibaba Cloud. Unit: bytes.
         self.out_byte_count = out_byte_count
-        # The number of disordered packets.
+        # The number of out-of-order packets.
         self.out_order_count = out_order_count
-        # The number of outbound disordered packets.
+        # The number of outbound out-of-order packets from Alibaba Cloud.
         self.out_out_order_count = out_out_order_count
-        # The number of outbound packets.
+        # The number of outbound traffic packets from Alibaba Cloud.
         self.out_packet_count = out_packet_count
-        # The number of outbound repeated packets.
+        # The number of outbound retransmitted packets from Alibaba Cloud.
         self.out_retran_count = out_retran_count
-        # The number of packets.
+        # The number of traffic packets.
         self.packet_count = packet_count
         # The protocol number.
         self.protocol = protocol
         # The retransmission rate of TCP packets.
         self.retransmit_rate = retransmit_rate
-        # The round-trip time (RTT). Unit: milliseconds.
+        # The round-trip time (RTT). Unit: us.
         self.rtt = rtt
 
     def validate(self):

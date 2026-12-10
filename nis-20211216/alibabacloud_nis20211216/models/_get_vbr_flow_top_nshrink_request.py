@@ -26,72 +26,65 @@ class GetVbrFlowTopNShrinkRequest(DaraModel):
         use_multi_account: bool = None,
         virtual_border_router_id: str = None,
     ):
-        # The IDs of member accounts.
+        # The IDs of the member accounts.
         self.account_ids_shrink = account_ids_shrink
-        # The CEN connection ID.
+        # The ID of the CEN connection.
         self.attachment_id = attachment_id
-        # The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds. You can query data within a maximum time span of 24 hours.
         # 
         # This parameter is required.
         self.begin_time = begin_time
         # The CEN instance ID.
         self.cen_id = cen_id
-        # The local IP address.
+        # The cloud IP address.
         self.cloud_ip = cloud_ip
-        # The local port.
-        # 
-        # >  This parameter is required only if you set **GroupBy** to **CloudPort**.
+        # The cloud port number.
+        # > You only need to configure this parameter when **GroupBy** is set to **CloudPort**.
         self.cloud_port = cloud_port
-        # The direction of the hybrid cloud traffic in the local regions or for the local IP addresses. Valid values:
-        # 
-        # *   **in**: traffic from a data center to Alibaba Cloud
-        # *   **out**: traffic from Alibaba Cloud to a data center
+        # The traffic direction for the current region or IP address. Valid values:
+        # - **in**: Traffic from the data center to Alibaba Cloud.
+        # - **out**: Traffic from Alibaba Cloud to the data center.
         # 
         # This parameter is required.
         self.direction = direction
-        # The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds. You can query data within a maximum time span of 24 hours.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The dimension for ranking hybrid cloud traffic data. The value of this parameter is case-sensitive. Valid values:
-        # 
-        # *   **1Tuple**: queries the rankings of hybrid cloud traffic data for the Cloud Enterprise Network (CEN) instances, CEN connections, virtual border routers (VBRs), and IP addresses.
-        # *   **2Tuple**: queries the rankings of hybrid cloud traffic data for the local and remote IP addresses.
-        # *   **5Tuple**: queries the rankings of hybrid cloud traffic data for the local and remote IP addresses, local and remote ports, and protocols.
-        # *   **CloudPort**: queries the rankings of hybrid cloud traffic data for the local ports.
-        # *   **OtherPort**: queries the rankings of hybrid cloud traffic data for the remote ports.
-        # *   **Protocol**: queries the rankings of hybrid cloud traffic data for the protocols.
+        # The dimension for ranking hybrid cloud traffic. This parameter is case-sensitive. Valid values:
+        # - **1Tuple**: Queries the ranking by Cloud Enterprise Network (CEN), connection, Virtual Border Router (VBR), and IP address dimensions in hybrid cloud traffic.
+        # - **2Tuple**: Queries the ranking by the source and destination IP address dimensions in hybrid cloud traffic.
+        # - **5Tuple**: Queries the ranking by the source and destination IP addresses, source and destination ports, and protocol dimensions in hybrid cloud traffic.
+        # - **CloudPort**: Queries the ranking by the cloud port dimension in hybrid cloud traffic.
+        # - **OtherPort**: Queries the ranking by the data center port dimension in hybrid cloud traffic.
+        # - **Protocol**: Queries the ranking by the protocol dimension in hybrid cloud traffic.
         # 
         # This parameter is required.
         self.group_by = group_by
-        # The metric for ranking hybrid cloud traffic data. Default value: Bytes. This value specifies that hybrid cloud traffic data is ranked by traffic volumes.
+        # The metric used to sort the data. Default value: **Bytes**, which indicates that the data is sorted by traffic volume.
         self.order_by = order_by
-        # The remote IP address.
+        # The data center IP address.
         self.other_ip = other_ip
-        # The remote port.
-        # 
-        # >  This parameter is required only if you set **GroupBy** to **OtherPort**.
+        # The data center port number.
+        # > You only need to configure this parameter when **GroupBy** is set to **OtherPort**.
         self.other_port = other_port
-        # The protocol number.
-        # 
-        # >  All protocols are supported. This parameter is required only if you set **GroupBy** to **5Tuple** or **Protocol**.
+        # The protocol number. Common protocol numbers include: 1 (ICMP), 4 (IP), 6 (TCP), 17 (UDP), and 41 (IPv6).
+        # > All protocols are supported. You only need to configure this parameter when **GroupBy** is set to **5Tuple** or **Protocol**.
         self.protocol = protocol
-        # The local region.
+        # The cloud region.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The order for ranking hybrid cloud traffic data. Valid values:
-        # 
-        # *   **desc**: descending order
-        # *   **asc**: ascending order
+        # The sort order. Valid values:
+        # - **desc**: Descending order.
+        # - **asc**: Ascending order.
         self.sort = sort
-        # Specifies top-N traffic data to display. Default value: **10**. This value specifies that top-10 traffic data is displayed by default. Maximum value: **100**.
+        # The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
         self.top_n = top_n
-        # Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
-        # 
-        # >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+        # Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used. 
+        # > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
         self.use_multi_account = use_multi_account
-        # The ID of the VBR that is associated with the Express Connect circuit.
+        # The VBR instance ID.
         self.virtual_border_router_id = virtual_border_router_id
 
     def validate(self):

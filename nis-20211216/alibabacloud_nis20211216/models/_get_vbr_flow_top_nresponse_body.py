@@ -15,7 +15,7 @@ class GetVbrFlowTopNResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The ranking result of hybrid cloud traffic data.
+        # The list of hybrid cloud traffic detail rankings.
         self.virtual_border_router_flowlog_top_n = virtual_border_router_flowlog_top_n
 
     def validate(self):
@@ -69,25 +69,25 @@ class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN(DaraModel):
     ):
         # The account ID.
         self.account_id = account_id
-        # The CEN connection ID.
+        # The ID of the CEN connection.
         self.attachment_id = attachment_id
-        # The total volume of traffic in the specified time range.
+        # The total traffic volume within the specified time period.
         self.bytes = bytes
-        # The local IP address.
+        # The cloud IP address.
         self.cloud_ip = cloud_ip
-        # The local port.
+        # The cloud port.
         self.cloud_port = cloud_port
-        # The local region where the local IP address resides.
+        # The cloud region corresponding to the cloud IP address.
         self.cloud_region = cloud_region
-        # The remote IP address.
+        # The data center IP address.
         self.other_ip = other_ip
-        # The remote port.
+        # The data center port.
         self.other_port = other_port
-        # The total number of packets in the specified time range.
+        # The total number of packets sent within the specified time period.
         self.packets = packets
         # The protocol number.
         self.protocol = protocol
-        # The ID of the VBR that is associated with the Express Connect circuit.
+        # The ID of the Virtual Border Router (VBR).
         self.virtual_border_router_id = virtual_border_router_id
 
     def validate(self):

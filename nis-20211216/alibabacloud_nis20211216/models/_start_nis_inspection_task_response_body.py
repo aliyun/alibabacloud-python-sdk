@@ -10,7 +10,7 @@ class StartNisInspectionTaskResponseBody(DaraModel):
         inspection_report_id: str = None,
         request_id: str = None,
     ):
-        # The inspection report ID.
+        # The ID of the inspection report.
         self.inspection_report_id = inspection_report_id
         # The request ID.
         self.request_id = request_id

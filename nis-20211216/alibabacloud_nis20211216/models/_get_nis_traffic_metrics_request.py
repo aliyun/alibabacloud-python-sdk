@@ -25,70 +25,70 @@ class GetNisTrafficMetricsRequest(DaraModel):
         traffic_scenario: str = None,
         tuple_dimension: str = None,
     ):
-        # The start timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default.
+        # The start timestamp in milliseconds. If not specified, the default query range is the last 1 hour.
         # 
         # This parameter is required.
         self.begin_time = begin_time
-        # The network traffic direction based on Alibaba Cloud resources.
+        # The direction of network traffic based on Alibaba Cloud resources. Valid values:
         # 
-        # In: traffic flowing into the target resource.
-        # Out: traffic flowing out of the target resource.
+        # - In: The inbound traffic direction to the target resource.
+        # - Out: The outbound traffic direction from the target resource.
         # 
         # This parameter is required.
         self.direction = direction
-        # The end timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried.
+        # The end timestamp in milliseconds. If not specified, the default query range is the last 1 hour. If only BeginTime is specified, the query range is 1 hour after BeginTime.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # Specifies additional filter conditions for the traffic to perform focused network traffic analysis.
+        # Specifies the filter conditions for traffic to perform focused network traffic analysis.
         self.filter = filter
-        # In VPC scenarios, this parameter specifies the paging size. In TR and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend defaults to 1440.
+        # The maximum number of results to return. In VPC scenarios, this parameter specifies the paging size. In transit router and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend Settings default to 1440.
         self.max_results = max_results
         # The metric name.
         # Common parameters supported in network traffic analysis scenarios:
-        #   bps: bits per second.
-        #   pps: packets per second.
+        # - bps: Bits per second.
+        # - pps: Packets per second.
         # Parameters specific to the Internet scenario:
-        #   rtt: round-trip time when establishing a TCP protocol connection.
-        #   RetransmitRate: retransmission rate.
+        # - rtt: The round-trip time when a TCP protocol connection is established.
+        # - RetransmitRate: The retransmission rate.
         # Parameters specific to the area-level bandwidth scenario:
-        #   RatelimitDropPps: rate of packet loss due to rate limiting.
-        #   BandwidthUtilization: bandwidth utilization.
+        # - RatelimitDropPps: The packet loss rate due to throttling.
+        # - BandwidthUtilization: The bandwidth utilization.
         # Parameters specific to the NAT scenario:
-        #   ActiveSessionCount: number of concurrent sessions.
-        #   NewSessionPerSecond: number of new sessions per second.
+        # - ActiveSessionCount: The number of concurrent sessions.
+        # - NewSessionPerSecond: The number of new sessions per second.
         # 
         # This parameter is required.
         self.metric_name = metric_name
-        # The token for the next query. You do not need to specify this parameter for the first query or when no more results exist. If a next page exists, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios. TR and Internet Shared Bandwidth scenarios do not use this parameter.
+        # The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios and is not used in transit router and Internet Shared Bandwidth scenarios.
         self.next_token = next_token
         # The region ID.
         # 
         # This parameter is required.
         self.region_no = region_no
         # The sort order. Valid values:
-        # TimestampAscending: sorts by time in ascending order.
-        # TimestampDescending: sorts by time in descending order.
+        # - TimestampAscending: Sorts in ascending order of time.
+        # - TimestampDescending: Sorts in descending order of time.
         self.scan_by = scan_by
-        # The aggregation step for time series data, in minutes. The final query granularity is the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated by (EndTime-BeginTime)/StepMinutes cannot exceed 1440.
+        # The time series data aggregation step, in minutes. The final query granularity takes the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated as (EndTime-BeginTime)/StepMinutes cannot exceed 1440.
         self.step_minutes = step_minutes
         # The storage bucket precision property.
         # 
-        # The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis analyzer.
+        # The storage bucket precision is used to query a specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day) precision. The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.
         # 
-        # - The storage precisions active for the corresponding tuples of the network traffic analysis analyzer are:
-        #   - `1`: in minutes (1 minute)
-        #   - `10`: in minutes (10 minutes)
-        #   - `60`: in minutes (60 minutes, i.e., 1 hour)
-        #   - `1440`: in minutes (1440 minutes, i.e., 1 day)
+        # - The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:
+        #   - `1`: In minutes (1 minute).
+        #   - `10`: In minutes (10 minutes).
+        #   - `60`: In minutes (60 minutes, or 1 hour).
+        #   - `1440`: In minutes (1440 minutes, or 1 day).
         # 
-        # - The storage bucket precision can be used for two typical purposes:
-        #   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation
-        #   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation
+        # - The storage bucket precision can be active for two typical purposes:
+        #   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+        #   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
         # 
-        # - Specify a value for this field during the query to select the storage aggregation epoch. For example:
-        #   - Pass `10`: queries short-epoch data with a 10-minute aggregation granularity
-        #   - Pass `1440`: queries long-epoch data with a 1-day aggregation granularity
+        # - Pass a value for this field during a query to specify the storage aggregation epoch to query. For example:
+        #   - Pass `10`: Queries short-epoch data with a 10-minute aggregation granularity.
+        #   - Pass `1440`: Queries long-epoch data with a 1-day aggregation granularity.
         self.storage_interval = storage_interval
         # The ID of the network traffic analysis analyzer.
         # 
@@ -98,7 +98,7 @@ class GetNisTrafficMetricsRequest(DaraModel):
         # 
         # - All VPC flow log analysis
         # - Internet VPC flow log analysis
-        # - All TR flow log analysis
+        # - All transit router flow log analysis
         # - Internet Shared Bandwidth metric analysis
         # 
         # This parameter is required.
@@ -107,9 +107,9 @@ class GetNisTrafficMetricsRequest(DaraModel):
         # 
         # Based on the TrafficScenario:
         # 
-        # - VpcFlowLogAll/VpcFlowLog: required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
+        # - VpcFlowLogAll/VpcFlowLog: Required. Used to specify a specific storage aggregation view for querying, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
         # 
-        # - TRFlowLog/CbwpMetric: optional. Automatically adapts based on the storage aggregation property of the network traffic analysis analyzer.
+        # - TRFlowLog/CbwpMetric: Optional. Adapts automatically based on the storage aggregation property of the network traffic analysis analyzer.
         self.tuple_dimension = tuple_dimension
 
     def validate(self):
@@ -225,130 +225,133 @@ class GetNisTrafficMetricsRequestFilter(DaraModel):
         operator: str = None,
         value: List[str] = None,
     ):
-        # Based on the TupleDimension field and TrafficScenario field, the supported filter condition label keys are as follows:
+        # Based on the TupleDimension and TrafficScenario fields, the supported filter condition label keys are as follows:
         # 
-        # - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
+        # - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenarios):
         # 
-        #   - When `TupleDimension` is a 1-tuple, the following keys are supported:
-        #     - `FlowAction`: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-        #     - `VpcId`: VPC ID (the corresponding value supports multiple selections)
-        #     - `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-        #     - `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-        #     - `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-        #     - `CloudIp`: cloud IP address (the corresponding value supports multiple selections)
+        #   - When `TupleDimension` is 1-tuple, the following keys are supported:
+        #     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.
+        #     - `VpcId`: The VPC ID. Multiple values allowed.
+        #     - `VSwitchId`: The vSwitch ID. Multiple values allowed.
+        #     - `NetworkInterfaceId`: The network interface controller (NIC) ID. Multiple values allowed.
+        #     - `EcsId`: The ECS instance ID. Multiple values allowed.
+        #     - `CloudIp`: The cloud IP address. Multiple values allowed.
         # 
-        #   - When `TupleDimension` is a 2-tuple, the following keys are supported:
-        #     - `FlowAction`: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-        #     - `VpcId`: VPC ID (the corresponding value supports multiple selections)
-        #     - `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-        #     - `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-        #     - `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-        #     - `SourceIp`: source IP address (the corresponding value supports multiple selections)
-        #     - `DestinationIp`: destination IP address (the corresponding value supports multiple selections)
-        #     - `TrafficPath`: traffic path (the corresponding value supports multiple selections)
+        #   - When `TupleDimension` is 2-tuple, the following keys are supported:
+        #     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.
+        #     - `VpcId`: The VPC ID. Multiple values allowed.
+        #     - `VSwitchId`: The vSwitch ID. Multiple values allowed.
+        #     - `NetworkInterfaceId`: The network interface controller (NIC) ID. Multiple values allowed.
+        #     - `EcsId`: The ECS instance ID. Multiple values allowed.
+        #     - `SourceIp`: The source IP address. Multiple values allowed.
+        #     - `DestinationIp`: The destination IP address. Multiple values allowed.
+        #     - `TrafficPath`: The traffic path. Multiple values allowed.
         # 
-        #   - When `TupleDimension` is a 5-tuple, the following keys are supported:
-        #     - `FlowAction`: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-        #     - `VpcId`: VPC ID (the corresponding value supports multiple selections)
-        #     - `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-        #     - `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-        #     - `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-        #     - `SourceIp`: source IP address
-        #     - `DestinationIp`: destination IP address
-        #     - `TrafficPath`: traffic path (the corresponding value supports multiple selections)
-        #     - `SourcePort`: source port (the corresponding value supports multiple selections)
-        #     - `DestinationPort`: destination port (the corresponding value supports multiple selections)
-        #     - `Protocol`: network protocol (the corresponding value supports multiple selections)
+        #   - When `TupleDimension` is 5-tuple, the following keys are supported:
+        #     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.
+        #     - `VpcId`: The VPC ID. Multiple values allowed.
+        #     - `VSwitchId`: The vSwitch ID. Multiple values allowed.
+        #     - `NetworkInterfaceId`: The network interface controller (NIC) ID. Multiple values allowed.
+        #     - `EcsId`: The ECS instance ID. Multiple values allowed.
+        #     - `SourceIp`: The source IP address.
+        #     - `DestinationIp`: The destination IP address.
+        #     - `TrafficPath`: The traffic path. Multiple values allowed.
+        #     - `SourcePort`: The source port. Multiple values allowed.
+        #     - `DestinationPort`: The destination port. Multiple values allowed.
+        #     - `Protocol`: The network protocol. Multiple values allowed.
         # 
-        #   - In the VPC Internet scenario (`TrafficScenario = VpcFlowLogInternet`), the following additional keys are supported for filtering by Internet location:
-        #     - `ClientCountry`: filters network traffic analysis scope by country (the corresponding value supports multiple selections)
-        #     - `ClientCity`: filters network traffic analysis scope by city (the corresponding value supports multiple selections)
-        #     - `ClientAsn`: filters network traffic analysis scope by ASN (the corresponding value supports multiple selections)
-        #     - `ClientIsp`: filters network traffic analysis scope by client ISP (the corresponding value supports multiple selections)
+        #   - In the VPC Internet scenario (`TrafficScenario = VpcFlowLogInternet`), when filtering by the Internet location, the following additional keys are supported:
+        #     - `ClientCountry`: Filters the network traffic analysis scope by country. Multiple values allowed.
+        #     - `ClientCity`: Filters the network traffic analysis scope by city. Multiple values allowed.
+        #     - `ClientAsn`: Filters the network traffic analysis scope by ASN. Multiple values allowed.
+        #     - `ClientIsp`: Filters the network traffic analysis scope by client ISP. Multiple values allowed.
         # 
-        #   - In VPC scenarios, the following traffic metrics filters are supported:
-        #     - `MinBytes`: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MaxBytes`: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MinRoundTripTime`: specifies the minimum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-        #     - `MaxRoundTripTime`: specifies the maximum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-        #     - `MinPackages`: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)
-        #     - `MaxPackages`: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)
+        #   - In VPC scenarios, filtering by traffic metrics is supported:
+        #     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Single value only.
+        #     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Single value only.
+        #     - `MinRoundTripTime`: The minimum RTT for sorting, in milliseconds. Single value only.
+        #     - `MaxRoundTripTime`: The maximum RTT for sorting, in milliseconds. Single value only.
+        #     - `MinPackages`: The minimum number of packets for sorting. Single value only.
+        #     - `MaxPackages`: The maximum number of packets for sorting. Single value only.
         # 
         # ---
         # 
-        # - `TrafficScenario = TRFlowlog` (TR flow log scenario):
+        # - `TrafficScenario = TRFlowlog` (Transit router flow log scenario):
         # 
-        #   - When querying 2-tuples or adaptively using 2-tuples, the following keys are supported:
-        #     - `TransitRouterAttachmentId`: network instance connection ID (required, the corresponding value does not support multiple selections)
-        #     - `TransitRouterPairAttachmentId`: peer TR connection ID (the corresponding value supports multiple selections)
-        #     - `TransitRouterId`: transit router instance ID (the corresponding value supports multiple selections)
-        #     - `SourceIp`: source IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)
-        #     - `DestinationIp`: destination IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)
-        #     - `Dscp`: Differentiated Services Code Point (the corresponding value supports multiple selections)
+        #   - When querying 2-tuple or adaptively using 2-tuple, the following keys are supported:
+        #     - `TransitRouterAttachmentId`: The network instance connection ID. Required. Single value only.
+        #     - `TransitRouterPairAttachmentId`: The peer transit router connection ID. Multiple values allowed.
+        #     - `TransitRouterId`: The transit router instance ID. Multiple values allowed.
+        #     - `SourceIp`: The source IP address. Single value only when Operator is like. Multiple values allowed otherwise.
+        #     - `DestinationIp`: The destination IP address. Single value only when Operator is like. Multiple values allowed otherwise.
+        #     - `Dscp`: The differentiated services code point. Multiple values allowed.
         # 
-        #   - When querying 5-tuples or adaptively using 5-tuples, the following additional keys are supported in addition to the 2-tuple keys:
-        #     - `Protocol`: network protocol (the corresponding value supports multiple selections)
-        #     - `SourcePort`: source port (the corresponding value supports multiple selections)
-        #     - `DestinationPort`: destination port (the corresponding value supports multiple selections)
-        #   - In `non-TR cross-region scenarios`, the following additional keys are supported:
-        #     - `TransitRouterSourceResourceId`: source network instance ID (the corresponding value supports multiple selections)
-        #     - `TransitRouterDestinationResourceId`: destination network instance ID (the corresponding value supports multiple selections)
+        #   - When querying 5-tuple or adaptively using 5-tuple, the following additional keys are supported on top of the 2-tuple keys:
+        #     - `Protocol`: The network protocol. Multiple values allowed.
+        #     - `SourcePort`: The source port. Multiple values allowed.
+        #     - `DestinationPort`: The destination port. Multiple values allowed.
+        # 
+        #   - In `non-transit router cross-region scenarios`, the following additional keys are supported:
+        #     - `TransitRouterSourceResourceId`: The source network instance ID. Multiple values allowed.
+        #     - `TransitRouterDestinationResourceId`: The destination network instance ID. Multiple values allowed.
+        # 
         #   - In `VPC connection traffic scenarios`, the following additional keys are supported:
-        #     - `TransitRouterSourceNetworkInterface`: source TR network interface controller (NIC) (the corresponding value supports multiple selections)
-        #     - `TransitRouterDestinationNetworkInterface`: destination TR network interface controller (NIC) (the corresponding value supports multiple selections)
+        #     - `TransitRouterSourceNetworkInterface`: The source transit routing network interface controller (NIC). Multiple values allowed.
+        #     - `TransitRouterDestinationNetworkInterface`: The destination transit routing network interface controller (NIC). Multiple values allowed.
         # 
-        #   - In TR scenarios, the following traffic metrics filters are supported:
-        #     - `MinBytes`: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MaxBytes`: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MinPackages`: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)
-        #     - `MaxPackages`: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)
-        #     - `MinPacketsLostNoRoute`: minimum number of packets dropped due to no route (the corresponding value does not support multiple selections)
-        #     - `MinPacketsLostBlackhole`: minimum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)
-        #     - `MinPacketsLostTTLExpired`: minimum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)
-        #     - `MaxPacketsLostNoRoute`: maximum number of packets dropped due to no route (the corresponding value does not support multiple selections)
-        #     - `MaxPacketsLostBlackhole`: maximum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)
-        #     - `MaxPacketsLostTTLExpired`: maximum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)
+        #   - In transit router scenarios, filtering by traffic metrics is supported:
+        #     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Single value only.
+        #     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Single value only.
+        #     - `MinPackages`: The minimum number of packets for sorting. Single value only.
+        #     - `MaxPackages`: The maximum number of packets for sorting. Single value only.
+        #     - `MinPacketsLostNoRoute`: The minimum no-route packet loss count. Single value only.
+        #     - `MinPacketsLostBlackhole`: The minimum blackhole route packet loss count. Single value only.
+        #     - `MinPacketsLostTTLExpired`: The minimum TTL timeout packet loss count. Single value only.
+        #     - `MaxPacketsLostNoRoute`: The maximum no-route packet loss count. Single value only.
+        #     - `MaxPacketsLostBlackhole`: The maximum blackhole route packet loss count. Single value only.
+        #     - `MaxPacketsLostTTLExpired`: The maximum TTL timeout packet loss count. Single value only.
         # 
         # ---
         # 
         # - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
         # 
-        #   - The following filter condition keys are supported:
-        #     - `PublicIpAddress`: the public IP address of the associated EIP (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)
-        #     - `BindingResourceType`: the type of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)
-        #     - `BindingResourceId`: the ID of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)
-        #     - `CbwpId`: the Internet Shared Bandwidth instance ID (required, the corresponding value does not support multiple selections)
-        #     - `InstanceId`: the EIP ID bound to the Internet Shared Bandwidth instance (the corresponding value supports multiple selections)
+        #   - Filtering by conditions supports the following keys:
+        #     - `PublicIpAddress`: The public IP address of the bound EIP. Single value only when Operator is like. Multiple values allowed otherwise.
+        #     - `BindingResourceType`: The resource type of the instance bound to the EIP. Multiple values allowed.
+        #     - `BindingResourceId`: The resource ID of the instance bound to the EIP. Multiple values allowed.
+        #     - `CbwpId`: The Internet Shared Bandwidth plan ID. Required. Single value only.
+        #     - `InstanceId`: The EIP ID bound to the Internet Shared Bandwidth plan. Multiple values allowed.
         # 
-        #   - In CBWP scenarios, the following traffic metrics filters are supported:
-        #     - `MinBytes`: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MaxBytes`: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-        #     - `MinPackages`: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)
-        #     - `MaxPackages`: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)
+        #   - In Internet Shared Bandwidth scenarios, filtering by traffic metrics is supported:
+        #     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Single value only.
+        #     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Single value only.
+        #     - `MinPackages`: The minimum number of packets for sorting. Single value only.
+        #     - `MaxPackages`: The maximum number of packets for sorting. Single value only.
         self.key = key
         # The filter operator.
-        # - TR and Internet Shared Bandwidth scenarios:
+        # - Transit router and Internet Shared Bandwidth scenarios:
         #   - Defaults to in if not specified.
-        #   - like performs prefix matching and only one Value can be specified.
-        # - VPC scenarios currently ignore this parameter and uniformly process it as IN.
+        #   - like indicates prefix matching and only one Value can be passed.
+        # - VPC scenarios:
+        #   - This parameter is currently ignored and uniformly processed as IN.
         self.operator = operator
-        # The filter value corresponding to the specified key type.
+        # The filter value corresponding to the filter key type.
         # 
-        # Based on the `TupleDimension` field and `TrafficScenario` field, the supported values are as follows:
+        # Based on the `TupleDimension` and `TrafficScenario` fields, the supported values are as follows:
         # 
-        # - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario)
+        # - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenarios)
         # 
-        #   - When the key is `FlowAction`, the valid values are:
-        #     - `ACCEPT` (pass `Accept` by default): traffic allowed by security groups and network ACLs
-        #     - `REJECT`: traffic denied by security groups and network ACLs
+        #   - When the key is `FlowAction`, the value enumerations are:
+        #     - `ACCEPT` (default is `Accept`): Traffic allowed by security groups and network ACLs.
+        #     - `REJECT`: Traffic denied by security groups and network ACLs.
         # 
-        # - `TrafficScenario = TRFlowlog` (TR flow log scenario)
+        # - `TrafficScenario = TRFlowlog` (Transit router flow log scenario)
         # 
-        #   - When the key is `TransitRouterAttachmentId`, this is a required field, and the corresponding value is also required (specify the specific VPC connection / VPN connection / VBR connection / ECR connection / inter-region connection or network instance connection ID).
+        #   - When the key is `TransitRouterAttachmentId`, it is required, and the corresponding value is also required (specify a specific VPC connection, VPN connection, VBR connection, ECR connection, cross-region connection, or network instance connection ID).
         # 
-        # - `TrafficScenario = CbwpMetric` (shared bandwidth metric analysis scenario)
+        # - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario)
         # 
-        #   - When the key is `CbwpId`, this is a required field, and the corresponding value is also required (specify the specific Internet Shared Bandwidth instance ID).
+        #   - When the key is `CbwpId`, it is required, and the corresponding value is also required (specify a specific Internet Shared Bandwidth plan ID).
         self.value = value
 
     def validate(self):

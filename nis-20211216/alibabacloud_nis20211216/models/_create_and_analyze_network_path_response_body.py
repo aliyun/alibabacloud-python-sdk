@@ -19,7 +19,7 @@ class CreateAndAnalyzeNetworkPathResponseBody(DaraModel):
         target_port: str = None,
         target_type: str = None,
     ):
-        # The ID of the task for analyzing network reachability that you initiated.
+        # The ID of the initiated network reachability analysis task.
         self.network_reachable_analysis_id = network_reachable_analysis_id
         # The protocol type.
         self.protocol = protocol
@@ -31,7 +31,7 @@ class CreateAndAnalyzeNetworkPathResponseBody(DaraModel):
         self.source_ip_address = source_ip_address
         # The source port.
         self.source_port = source_port
-        # The type of the source resource.
+        # The source resource type.
         self.source_type = source_type
         # The ID of the destination resource.
         self.target_id = target_id
@@ -39,7 +39,7 @@ class CreateAndAnalyzeNetworkPathResponseBody(DaraModel):
         self.target_ip_address = target_ip_address
         # The destination port.
         self.target_port = target_port
-        # The type of the destination resource.
+        # The destination resource type.
         self.target_type = target_type
 
     def validate(self):

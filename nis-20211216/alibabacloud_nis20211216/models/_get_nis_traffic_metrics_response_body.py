@@ -17,25 +17,25 @@ class GetNisTrafficMetricsResponseBody(DaraModel):
         total_count: int = None,
         unit: str = None,
     ):
-        # The maximum number of entries returned per page or per query. In VPC scenarios, this represents the paging size. In TR and Internet Shared Bandwidth scenarios, this represents the SQL query limit.
+        # The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.
         self.max_results = max_results
         # The list of time series metric data points. Each element represents an aggregated time point and its corresponding metric value.
         self.metric_statics = metric_statics
-        # The paging token for the next page. Paging is supported only in VPC scenarios. An empty value indicates that no more pages exist. This field is typically not returned in TR and Internet Shared Bandwidth scenarios.
+        # The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
         # The number of data points in the query result.
         self.total_count = total_count
-        # **Unit and MetricName mapping**
+        # **Mapping between Unit and MetricName**
         # 
         # - Bandwidth  
         #   - Unit: Bits/Second  
-        #   - Description: bits per second.
+        #   - Description: Bits per second.
         # 
         # - PacketsRate  
         #   - Unit: Packets/Second  
-        #   - Description: packets per second.
+        #   - Description: Packets per second.
         # 
         # - RoundTripTime  
         #   - Unit: MicroSecond  
@@ -43,19 +43,19 @@ class GetNisTrafficMetricsResponseBody(DaraModel):
         # 
         # - BandwidthUtilization  
         #   - Unit: Percent  
-        #   - Description: bandwidth utilization.
+        #   - Description: Bandwidth utilization.
         # 
         # - PacketsLostNoRouteRate  
         #   - Unit: PacketsLostNoRouteRate  
-        #   - Description: rate of packets dropped due to no route.
+        #   - Description: Rate of packets dropped due to no route.
         # 
         # - PacketsLostBlackholeRate  
         #   - Unit: PacketsLostBlackholeRate  
-        #   - Description: rate of packets dropped due to blackhole routing.
+        #   - Description: Rate of packets dropped due to blackhole routing.
         # 
         # - PacketsLostTTLExpiredRate  
         #   - Unit: PacketsLostTTLExpiredRate  
-        #   - Description: rate of packets dropped due to TTL expiration.
+        #   - Description: Rate of packets dropped due to TTL expiration.
         self.unit = unit
 
     def validate(self):
@@ -122,7 +122,7 @@ class GetNisTrafficMetricsResponseBodyMetricStatics(DaraModel):
         time_stamp: int = None,
         value: float = None,
     ):
-        # The timestamp of the data point, in milliseconds.
+        # The millisecond timestamp of the data.
         self.time_stamp = time_stamp
         # The metric value at the current time point. The specific meaning and unit are determined by the MetricName in the request.
         self.value = value

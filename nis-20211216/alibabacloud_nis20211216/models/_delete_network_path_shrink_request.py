@@ -10,11 +10,11 @@ class DeleteNetworkPathShrinkRequest(DaraModel):
         network_path_ids_shrink: str = None,
         region_id: str = None,
     ):
-        # The IDs of network paths.
+        # The collection of network analysis paths.
         # 
         # This parameter is required.
         self.network_path_ids_shrink = network_path_ids_shrink
-        # The region ID of the network path that you want to delete.
+        # The region ID of the network analysis path to delete.
         self.region_id = region_id
 
     def validate(self):

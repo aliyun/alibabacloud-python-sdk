@@ -14,13 +14,13 @@ class CreateNetworkReachableAnalysisRequest(DaraModel):
         region_id: str = None,
         tag: List[main_models.CreateNetworkReachableAnalysisRequestTag] = None,
     ):
-        # The ID of the network path. You can call the [CreateNetworkPath](https://help.aliyun.com/document_detail/2366522.html) operation to obtain the ID of the network path.
+        # The network path ID. You can call the [CreateNetworkPath](https://help.aliyun.com/document_detail/2366522.html) operation to obtain the network path ID.
         # 
         # This parameter is required.
         self.network_path_id = network_path_id
-        # The ID of the region for which you want to create a task for analyzing network reachability.
+        # The region ID.
         self.region_id = region_id
-        # The tags to add to the resource.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -69,13 +69,13 @@ class CreateNetworkReachableAnalysisRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag to add to the resource. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+        # The tag key. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         # 
-        # You can add up to 20 tags in each call.
+        # You can add up to 20 tags in a single call.
         self.key = key
-        # The value of the tag to add to the resource. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`. The tag value can be an empty string.
+        # The tag value. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. The value can be an empty string.
         # 
-        # You can add up to 20 tag values in each call.
+        # You can add up to 20 tag values in a single call.
         self.value = value
 
     def validate(self):

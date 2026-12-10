@@ -10,9 +10,9 @@ class DeleteNisInspectionTaskResponseBody(DaraModel):
         data: bool = None,
         request_id: str = None,
     ):
-        # The result of the deletion.
+        # The deletion result.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

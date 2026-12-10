@@ -15,30 +15,29 @@ class GetNatTopNRequest(DaraModel):
         region_id: str = None,
         top_n: int = None,
     ):
-        # The beginning of the time range to query in milliseconds. If you do not specify **EndTime**, the point in time specified by **BeginTime** is queried.
+        # The start timestamp in milliseconds for the metric query. If **EndTime** is not specified, the query returns data at the point in time specified by **BeginTime**.
         # 
         # This parameter is required.
         self.begin_time = begin_time
-        # The end of the time range to query in milliseconds. The time range specified by **BeginTime** and **EndTime** cannot exceed **86400000** milliseconds (24 hours).
+        # The end timestamp in milliseconds for the metric query. The maximum difference between **BeginTime** and **EndTime** cannot exceed 24 hours, which is **86400000** milliseconds.
         self.end_time = end_time
-        # Query ranking statistics for a specific IP address. If you specify this parameter, you do not need to specify **TopN** or **OrderBy**.
+        # The IP address for which to query monitoring metrics. If the Ip parameter is specified, you do not need to specify **TopN** or **OrderBy**.
         self.ip = ip
-        # The ID of the NAT gateway.
+        # The instance ID of the NAT gateway.
         # 
         # This parameter is required.
         self.nat_gateway_id = nat_gateway_id
-        # The metric that is used for real-time SNAT performance ranking. Valid values:
-        # 
-        # *   **InBps**: inbound data transfer. Unit: bit/s.
-        # *   **OutBps**: outbound data transfer. Unit: bit/s.
-        # *   **InPps**: inbound packet forwarding rate. Unit: packets per second.
-        # *   **OutPps**: outbound packet forwarding rate. Unit: packets per second.
-        # *   **NewSessionPerSecond**: new connection creation rate. Unit: connections per second.
-        # *   **ActiveSessionCount**: number of concurrent connections. Unit: connections.
+        # The metric used to rank the real-time SNAT forwarding data of the NAT gateway. Valid values:
+        # -  **InBps**: inbound traffic. Unit: bit/s.
+        # -  **OutBps**: outbound traffic. Unit: bit/s.
+        # -  **InPps**: inbound packet rate. Unit: packets per second.
+        # -  **OutPps**: outbound packet rate. Unit: packets per second.
+        # -  **NewSessionPerSecond**: New Connections. Unit: connections per second.
+        # -  **ActiveSessionCount**: Concurrent Connections. Unit: connections.
         self.order_by = order_by
-        # The ID of the region in which the NAT gateway is deployed.
+        # The region ID of the NAT gateway instance.
         self.region_id = region_id
-        # The number of entries to return for real-time SNAT performance ranking. Valid values: **1 to 100**. Default value: **10**.
+        # The number of entries to return for the real-time SNAT forwarding data rankings of the NAT gateway. Valid values: **1 to 100**. Default value: **10**.
         self.top_n = top_n
 
     def validate(self):

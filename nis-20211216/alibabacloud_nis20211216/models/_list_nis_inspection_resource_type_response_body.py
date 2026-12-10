@@ -13,9 +13,9 @@ class ListNisInspectionResourceTypeResponseBody(DaraModel):
         request_id: str = None,
         resource_type_list: List[main_models.ListNisInspectionResourceTypeResponseBodyResourceTypeList] = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The resource types for inspection.
+        # The inspection resource types.
         self.resource_type_list = resource_type_list
 
     def validate(self):
