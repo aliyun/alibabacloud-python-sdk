@@ -297,6 +297,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.model_tier):
+            query['ModelTier'] = request.model_tier
+        if not DaraCore.is_null(request.thinking_option):
+            query['ThinkingOption'] = request.thinking_option
         if not DaraCore.is_null(request.title):
             query['Title'] = request.title
         if not DaraCore.is_null(request.workspace_id):
@@ -329,6 +333,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.model_tier):
+            query['ModelTier'] = request.model_tier
+        if not DaraCore.is_null(request.thinking_option):
+            query['ThinkingOption'] = request.thinking_option
         if not DaraCore.is_null(request.title):
             query['Title'] = request.title
         if not DaraCore.is_null(request.workspace_id):
@@ -1089,6 +1097,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.test_object_ref):
             request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
         query = {}
+        if not DaraCore.is_null(request.include_overview_metrics):
+            query['IncludeOverviewMetrics'] = request.include_overview_metrics
         if not DaraCore.is_null(request.test_object_ref_shrink):
             query['TestObjectRef'] = request.test_object_ref_shrink
         if not DaraCore.is_null(request.workspace_id):
@@ -1123,6 +1133,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.test_object_ref):
             request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
         query = {}
+        if not DaraCore.is_null(request.include_overview_metrics):
+            query['IncludeOverviewMetrics'] = request.include_overview_metrics
         if not DaraCore.is_null(request.test_object_ref_shrink):
             query['TestObjectRef'] = request.test_object_ref_shrink
         if not DaraCore.is_null(request.workspace_id):
@@ -1159,6 +1171,100 @@ class Client(OpenApiClient):
     ) -> main_models.GetTestObjectResponse:
         runtime = RuntimeOptions()
         return await self.get_test_object_with_options_async(request, runtime)
+
+    def get_test_object_case_with_options(
+        self,
+        tmp_req: main_models.GetTestObjectCaseRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTestObjectCaseResponse:
+        tmp_req.validate()
+        request = main_models.GetTestObjectCaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.case_id):
+            query['CaseId'] = request.case_id
+        if not DaraCore.is_null(request.case_version):
+            query['CaseVersion'] = request.case_version
+        if not DaraCore.is_null(request.content_digest):
+            query['ContentDigest'] = request.content_digest
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTestObjectCase',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTestObjectCaseResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_test_object_case_with_options_async(
+        self,
+        tmp_req: main_models.GetTestObjectCaseRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetTestObjectCaseResponse:
+        tmp_req.validate()
+        request = main_models.GetTestObjectCaseShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.case_id):
+            query['CaseId'] = request.case_id
+        if not DaraCore.is_null(request.case_version):
+            query['CaseVersion'] = request.case_version
+        if not DaraCore.is_null(request.content_digest):
+            query['ContentDigest'] = request.content_digest
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetTestObjectCase',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetTestObjectCaseResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_test_object_case(
+        self,
+        request: main_models.GetTestObjectCaseRequest,
+    ) -> main_models.GetTestObjectCaseResponse:
+        runtime = RuntimeOptions()
+        return self.get_test_object_case_with_options(request, runtime)
+
+    async def get_test_object_case_async(
+        self,
+        request: main_models.GetTestObjectCaseRequest,
+    ) -> main_models.GetTestObjectCaseResponse:
+        runtime = RuntimeOptions()
+        return await self.get_test_object_case_with_options_async(request, runtime)
 
     def get_testing_task_with_options(
         self,
@@ -1241,6 +1347,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetWorkspaceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.refresh_runtime):
+            query['RefreshRuntime'] = request.refresh_runtime
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -1269,6 +1377,8 @@ class Client(OpenApiClient):
     ) -> main_models.GetWorkspaceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.refresh_runtime):
+            query['RefreshRuntime'] = request.refresh_runtime
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
         req = open_api_util_models.OpenApiRequest(
@@ -1303,6 +1413,198 @@ class Client(OpenApiClient):
     ) -> main_models.GetWorkspaceResponse:
         runtime = RuntimeOptions()
         return await self.get_workspace_with_options_async(request, runtime)
+
+    def list_feature_design_cases_with_options(
+        self,
+        tmp_req: main_models.ListFeatureDesignCasesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFeatureDesignCasesResponse:
+        tmp_req.validate()
+        request = main_models.ListFeatureDesignCasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.feature_id):
+            query['FeatureId'] = request.feature_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFeatureDesignCases',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFeatureDesignCasesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_feature_design_cases_with_options_async(
+        self,
+        tmp_req: main_models.ListFeatureDesignCasesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFeatureDesignCasesResponse:
+        tmp_req.validate()
+        request = main_models.ListFeatureDesignCasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.feature_id):
+            query['FeatureId'] = request.feature_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFeatureDesignCases',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFeatureDesignCasesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_feature_design_cases(
+        self,
+        request: main_models.ListFeatureDesignCasesRequest,
+    ) -> main_models.ListFeatureDesignCasesResponse:
+        runtime = RuntimeOptions()
+        return self.list_feature_design_cases_with_options(request, runtime)
+
+    async def list_feature_design_cases_async(
+        self,
+        request: main_models.ListFeatureDesignCasesRequest,
+    ) -> main_models.ListFeatureDesignCasesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_feature_design_cases_with_options_async(request, runtime)
+
+    def list_feature_testing_references_with_options(
+        self,
+        tmp_req: main_models.ListFeatureTestingReferencesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFeatureTestingReferencesResponse:
+        tmp_req.validate()
+        request = main_models.ListFeatureTestingReferencesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.feature_id):
+            query['FeatureId'] = request.feature_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.reference_type):
+            query['ReferenceType'] = request.reference_type
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFeatureTestingReferences',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFeatureTestingReferencesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_feature_testing_references_with_options_async(
+        self,
+        tmp_req: main_models.ListFeatureTestingReferencesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFeatureTestingReferencesResponse:
+        tmp_req.validate()
+        request = main_models.ListFeatureTestingReferencesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.feature_id):
+            query['FeatureId'] = request.feature_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.reference_type):
+            query['ReferenceType'] = request.reference_type
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFeatureTestingReferences',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFeatureTestingReferencesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_feature_testing_references(
+        self,
+        request: main_models.ListFeatureTestingReferencesRequest,
+    ) -> main_models.ListFeatureTestingReferencesResponse:
+        runtime = RuntimeOptions()
+        return self.list_feature_testing_references_with_options(request, runtime)
+
+    async def list_feature_testing_references_async(
+        self,
+        request: main_models.ListFeatureTestingReferencesRequest,
+    ) -> main_models.ListFeatureTestingReferencesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_feature_testing_references_with_options_async(request, runtime)
 
     def list_knowledge_bases_with_options(
         self,
@@ -1644,6 +1946,288 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_sessions_with_options_async(request, runtime)
 
+    def list_test_object_case_sets_with_options(
+        self,
+        tmp_req: main_models.ListTestObjectCaseSetsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectCaseSetsResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectCaseSetsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectCaseSets',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectCaseSetsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_test_object_case_sets_with_options_async(
+        self,
+        tmp_req: main_models.ListTestObjectCaseSetsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectCaseSetsResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectCaseSetsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectCaseSets',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectCaseSetsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_test_object_case_sets(
+        self,
+        request: main_models.ListTestObjectCaseSetsRequest,
+    ) -> main_models.ListTestObjectCaseSetsResponse:
+        runtime = RuntimeOptions()
+        return self.list_test_object_case_sets_with_options(request, runtime)
+
+    async def list_test_object_case_sets_async(
+        self,
+        request: main_models.ListTestObjectCaseSetsRequest,
+    ) -> main_models.ListTestObjectCaseSetsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_test_object_case_sets_with_options_async(request, runtime)
+
+    def list_test_object_cases_with_options(
+        self,
+        tmp_req: main_models.ListTestObjectCasesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectCasesResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectCasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.case_set_id):
+            query['CaseSetId'] = request.case_set_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectCases',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectCasesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_test_object_cases_with_options_async(
+        self,
+        tmp_req: main_models.ListTestObjectCasesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectCasesResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectCasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.case_set_id):
+            query['CaseSetId'] = request.case_set_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectCases',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectCasesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_test_object_cases(
+        self,
+        request: main_models.ListTestObjectCasesRequest,
+    ) -> main_models.ListTestObjectCasesResponse:
+        runtime = RuntimeOptions()
+        return self.list_test_object_cases_with_options(request, runtime)
+
+    async def list_test_object_cases_async(
+        self,
+        request: main_models.ListTestObjectCasesRequest,
+    ) -> main_models.ListTestObjectCasesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_test_object_cases_with_options_async(request, runtime)
+
+    def list_test_object_features_with_options(
+        self,
+        tmp_req: main_models.ListTestObjectFeaturesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectFeaturesResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectFeaturesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.module_id):
+            query['ModuleId'] = request.module_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.target_id):
+            query['TargetId'] = request.target_id
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectFeatures',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectFeaturesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_test_object_features_with_options_async(
+        self,
+        tmp_req: main_models.ListTestObjectFeaturesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTestObjectFeaturesResponse:
+        tmp_req.validate()
+        request = main_models.ListTestObjectFeaturesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.test_object_ref):
+            request.test_object_ref_shrink = Utils.array_to_string_with_specified_style(tmp_req.test_object_ref, 'TestObjectRef', 'json')
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.module_id):
+            query['ModuleId'] = request.module_id
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.target_id):
+            query['TargetId'] = request.target_id
+        if not DaraCore.is_null(request.test_object_ref_shrink):
+            query['TestObjectRef'] = request.test_object_ref_shrink
+        if not DaraCore.is_null(request.workspace_id):
+            query['WorkspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTestObjectFeatures',
+            version = '2026-11-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTestObjectFeaturesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_test_object_features(
+        self,
+        request: main_models.ListTestObjectFeaturesRequest,
+    ) -> main_models.ListTestObjectFeaturesResponse:
+        runtime = RuntimeOptions()
+        return self.list_test_object_features_with_options(request, runtime)
+
+    async def list_test_object_features_async(
+        self,
+        request: main_models.ListTestObjectFeaturesRequest,
+    ) -> main_models.ListTestObjectFeaturesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_test_object_features_with_options_async(request, runtime)
+
     def list_test_objects_with_options(
         self,
         request: main_models.ListTestObjectsRequest,
@@ -1823,8 +2407,6 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.resume):
             request.resume_shrink = Utils.array_to_string_with_specified_style(tmp_req.resume, 'Resume', 'json')
         query = {}
-        if not DaraCore.is_null(request.message_shrink):
-            query['Message'] = request.message_shrink
         if not DaraCore.is_null(request.resources_shrink):
             query['Resources'] = request.resources_shrink
         if not DaraCore.is_null(request.resume_shrink):
@@ -1835,8 +2417,12 @@ class Client(OpenApiClient):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
+        body = {}
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'StartSessionRun',
@@ -1878,8 +2464,6 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.resume):
             request.resume_shrink = Utils.array_to_string_with_specified_style(tmp_req.resume, 'Resume', 'json')
         query = {}
-        if not DaraCore.is_null(request.message_shrink):
-            query['Message'] = request.message_shrink
         if not DaraCore.is_null(request.resources_shrink):
             query['Resources'] = request.resources_shrink
         if not DaraCore.is_null(request.resume_shrink):
@@ -1890,8 +2474,12 @@ class Client(OpenApiClient):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
+        body = {}
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'StartSessionRun',
@@ -1933,8 +2521,6 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.resume):
             request.resume_shrink = Utils.array_to_string_with_specified_style(tmp_req.resume, 'Resume', 'json')
         query = {}
-        if not DaraCore.is_null(request.message_shrink):
-            query['Message'] = request.message_shrink
         if not DaraCore.is_null(request.resources_shrink):
             query['Resources'] = request.resources_shrink
         if not DaraCore.is_null(request.resume_shrink):
@@ -1945,8 +2531,12 @@ class Client(OpenApiClient):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
+        body = {}
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'StartSessionRun',
@@ -1979,8 +2569,6 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.resume):
             request.resume_shrink = Utils.array_to_string_with_specified_style(tmp_req.resume, 'Resume', 'json')
         query = {}
-        if not DaraCore.is_null(request.message_shrink):
-            query['Message'] = request.message_shrink
         if not DaraCore.is_null(request.resources_shrink):
             query['Resources'] = request.resources_shrink
         if not DaraCore.is_null(request.resume_shrink):
@@ -1991,8 +2579,12 @@ class Client(OpenApiClient):
             query['SessionId'] = request.session_id
         if not DaraCore.is_null(request.workspace_id):
             query['WorkspaceId'] = request.workspace_id
+        body = {}
+        if not DaraCore.is_null(request.message_shrink):
+            body['Message'] = request.message_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'StartSessionRun',

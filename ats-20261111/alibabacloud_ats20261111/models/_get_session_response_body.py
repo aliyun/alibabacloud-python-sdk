@@ -63,6 +63,7 @@ class GetSessionResponseBodyData(DaraModel):
         latest_run_id: str = None,
         lifecycle_etag: str = None,
         messages: List[main_models.GetSessionResponseBodyDataMessages] = None,
+        model_tier: str = None,
         next_token: str = None,
         pending_interrupt: main_models.GetSessionResponseBodyDataPendingInterrupt = None,
         requested_run: main_models.GetSessionResponseBodyDataRequestedRun = None,
@@ -70,6 +71,7 @@ class GetSessionResponseBodyData(DaraModel):
         revision: int = None,
         session_id: str = None,
         tasks: List[main_models.GetSessionResponseBodyDataTasks] = None,
+        thinking_option: str = None,
         title: str = None,
         updated_at: str = None,
     ):
@@ -107,6 +109,8 @@ class GetSessionResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.messages = messages
+        # 会话的新任务使用的模型档位。无法确定时省略。
+        self.model_tier = model_tier
         # HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。
         self.next_token = next_token
         # 待处理中断。
@@ -129,6 +133,8 @@ class GetSessionResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.tasks = tasks
+        # 会话的新任务使用的思考选项。无法确定时省略。
+        self.thinking_option = thinking_option
         # 标题。
         # 
         # This parameter is required.
@@ -193,6 +199,9 @@ class GetSessionResponseBodyData(DaraModel):
             for k1 in self.messages:
                 result['Messages'].append(k1.to_map() if k1 else None)
 
+        if self.model_tier is not None:
+            result['ModelTier'] = self.model_tier
+
         if self.next_token is not None:
             result['NextToken'] = self.next_token
 
@@ -215,6 +224,9 @@ class GetSessionResponseBodyData(DaraModel):
         if self.tasks is not None:
             for k1 in self.tasks:
                 result['Tasks'].append(k1.to_map() if k1 else None)
+
+        if self.thinking_option is not None:
+            result['ThinkingOption'] = self.thinking_option
 
         if self.title is not None:
             result['Title'] = self.title
@@ -260,6 +272,9 @@ class GetSessionResponseBodyData(DaraModel):
                 temp_model = main_models.GetSessionResponseBodyDataMessages()
                 self.messages.append(temp_model.from_map(k1))
 
+        if m.get('ModelTier') is not None:
+            self.model_tier = m.get('ModelTier')
+
         if m.get('NextToken') is not None:
             self.next_token = m.get('NextToken')
 
@@ -286,6 +301,9 @@ class GetSessionResponseBodyData(DaraModel):
             for k1 in m.get('Tasks'):
                 temp_model = main_models.GetSessionResponseBodyDataTasks()
                 self.tasks.append(temp_model.from_map(k1))
+
+        if m.get('ThinkingOption') is not None:
+            self.thinking_option = m.get('ThinkingOption')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')
@@ -727,6 +745,7 @@ class GetSessionResponseBodyDataRequestedRun(DaraModel):
         business_task_refs: List[main_models.GetSessionResponseBodyDataRequestedRunBusinessTaskRefs] = None,
         last_sequence: str = None,
         outcome: str = None,
+        resolved_scopes: List[main_models.GetSessionResponseBodyDataRequestedRunResolvedScopes] = None,
         run_id: str = None,
         status: str = None,
         task_refs: List[main_models.GetSessionResponseBodyDataRequestedRunTaskRefs] = None,
@@ -741,6 +760,8 @@ class GetSessionResponseBodyDataRequestedRun(DaraModel):
         self.last_sequence = last_sequence
         # 终态时提供。
         self.outcome = outcome
+        # 此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。
+        self.resolved_scopes = resolved_scopes
         # 运行 ID。
         # 
         # This parameter is required.
@@ -755,6 +776,10 @@ class GetSessionResponseBodyDataRequestedRun(DaraModel):
     def validate(self):
         if self.business_task_refs:
             for v1 in self.business_task_refs:
+                 if v1:
+                    v1.validate()
+        if self.resolved_scopes:
+            for v1 in self.resolved_scopes:
                  if v1:
                     v1.validate()
         if self.task_refs:
@@ -777,6 +802,11 @@ class GetSessionResponseBodyDataRequestedRun(DaraModel):
 
         if self.outcome is not None:
             result['Outcome'] = self.outcome
+
+        result['ResolvedScopes'] = []
+        if self.resolved_scopes is not None:
+            for k1 in self.resolved_scopes:
+                result['ResolvedScopes'].append(k1.to_map() if k1 else None)
 
         if self.run_id is not None:
             result['RunId'] = self.run_id
@@ -804,6 +834,12 @@ class GetSessionResponseBodyDataRequestedRun(DaraModel):
 
         if m.get('Outcome') is not None:
             self.outcome = m.get('Outcome')
+
+        self.resolved_scopes = []
+        if m.get('ResolvedScopes') is not None:
+            for k1 in m.get('ResolvedScopes'):
+                temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopes()
+                self.resolved_scopes.append(temp_model.from_map(k1))
 
         if m.get('RunId') is not None:
             self.run_id = m.get('RunId')
@@ -875,6 +911,506 @@ class GetSessionResponseBodyDataRequestedRunTaskRefs(DaraModel):
 
         if m.get('Type') is not None:
             self.type = m.get('Type')
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopes(DaraModel):
+    def __init__(
+        self,
+        catalog_revision: int = None,
+        features: List[main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures] = None,
+        mode: str = None,
+        module_ids: List[str] = None,
+        object_id: str = None,
+        object_type: str = None,
+    ):
+        # 本轮受理时的对象功能目录修订号。
+        # 
+        # This parameter is required.
+        self.catalog_revision = catalog_revision
+        # This parameter is required.
+        self.features = features
+        # 提交轮次时选用的范围模式，取值为 modules 或 features。
+        # 
+        # This parameter is required.
+        self.mode = mode
+        # 固定范围包含的模块 ID 列表。
+        # 
+        # This parameter is required.
+        self.module_ids = module_ids
+        # 本轮固定范围所关联的测试对象 ID。
+        # 
+        # This parameter is required.
+        self.object_id = object_id
+        # 本轮固定范围所关联的对象类型。
+        # 
+        # This parameter is required.
+        self.object_type = object_type
+
+    def validate(self):
+        if self.features:
+            for v1 in self.features:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.catalog_revision is not None:
+            result['CatalogRevision'] = self.catalog_revision
+
+        result['Features'] = []
+        if self.features is not None:
+            for k1 in self.features:
+                result['Features'].append(k1.to_map() if k1 else None)
+
+        if self.mode is not None:
+            result['Mode'] = self.mode
+
+        if self.module_ids is not None:
+            result['ModuleIds'] = self.module_ids
+
+        if self.object_id is not None:
+            result['ObjectId'] = self.object_id
+
+        if self.object_type is not None:
+            result['ObjectType'] = self.object_type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CatalogRevision') is not None:
+            self.catalog_revision = m.get('CatalogRevision')
+
+        self.features = []
+        if m.get('Features') is not None:
+            for k1 in m.get('Features'):
+                temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures()
+                self.features.append(temp_model.from_map(k1))
+
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
+
+        if m.get('ModuleIds') is not None:
+            self.module_ids = m.get('ModuleIds')
+
+        if m.get('ObjectId') is not None:
+            self.object_id = m.get('ObjectId')
+
+        if m.get('ObjectType') is not None:
+            self.object_type = m.get('ObjectType')
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures(DaraModel):
+    def __init__(
+        self,
+        feature_id: str = None,
+        module_id: str = None,
+        module_name: str = None,
+        name: str = None,
+        revision: int = None,
+        target_scope: main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope = None,
+    ):
+        # 本轮固定的功能点 ID。
+        # 
+        # This parameter is required.
+        self.feature_id = feature_id
+        # 该功能点所属的模块 ID。
+        # 
+        # This parameter is required.
+        self.module_id = module_id
+        # 本轮受理时记录的模块名称。
+        # 
+        # This parameter is required.
+        self.module_name = module_name
+        # 本轮受理时记录的功能点名称。
+        # 
+        # This parameter is required.
+        self.name = name
+        # 本轮受理时固定的功能点修订号。
+        # 
+        # This parameter is required.
+        self.revision = revision
+        # This parameter is required.
+        self.target_scope = target_scope
+
+    def validate(self):
+        if self.target_scope:
+            self.target_scope.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.feature_id is not None:
+            result['FeatureId'] = self.feature_id
+
+        if self.module_id is not None:
+            result['ModuleId'] = self.module_id
+
+        if self.module_name is not None:
+            result['ModuleName'] = self.module_name
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.revision is not None:
+            result['Revision'] = self.revision
+
+        if self.target_scope is not None:
+            result['TargetScope'] = self.target_scope.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FeatureId') is not None:
+            self.feature_id = m.get('FeatureId')
+
+        if m.get('ModuleId') is not None:
+            self.module_id = m.get('ModuleId')
+
+        if m.get('ModuleName') is not None:
+            self.module_name = m.get('ModuleName')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('Revision') is not None:
+            self.revision = m.get('Revision')
+
+        if m.get('TargetScope') is not None:
+            temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope()
+            self.target_scope = temp_model.from_map(m.get('TargetScope'))
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope(DaraModel):
+    def __init__(
+        self,
+        apis: List[main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis] = None,
+        config_ids: List[str] = None,
+        scenarios: List[main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios] = None,
+        target_ids: List[str] = None,
+    ):
+        self.apis = apis
+        # 固定范围引用的接入配置 ID 列表。
+        self.config_ids = config_ids
+        self.scenarios = scenarios
+        # 固定范围引用的目标 ID 列表。
+        self.target_ids = target_ids
+
+    def validate(self):
+        if self.apis:
+            for v1 in self.apis:
+                 if v1:
+                    v1.validate()
+        if self.scenarios:
+            for v1 in self.scenarios:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['Apis'] = []
+        if self.apis is not None:
+            for k1 in self.apis:
+                result['Apis'].append(k1.to_map() if k1 else None)
+
+        if self.config_ids is not None:
+            result['ConfigIds'] = self.config_ids
+
+        result['Scenarios'] = []
+        if self.scenarios is not None:
+            for k1 in self.scenarios:
+                result['Scenarios'].append(k1.to_map() if k1 else None)
+
+        if self.target_ids is not None:
+            result['TargetIds'] = self.target_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.apis = []
+        if m.get('Apis') is not None:
+            for k1 in m.get('Apis'):
+                temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis()
+                self.apis.append(temp_model.from_map(k1))
+
+        if m.get('ConfigIds') is not None:
+            self.config_ids = m.get('ConfigIds')
+
+        self.scenarios = []
+        if m.get('Scenarios') is not None:
+            for k1 in m.get('Scenarios'):
+                temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios()
+                self.scenarios.append(temp_model.from_map(k1))
+
+        if m.get('TargetIds') is not None:
+            self.target_ids = m.get('TargetIds')
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios(DaraModel):
+    def __init__(
+        self,
+        constraints: List[str] = None,
+        expected: str = None,
+        id: str = None,
+        name: str = None,
+        operations: List[main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations] = None,
+        required_assertions: List[str] = None,
+    ):
+        # 该业务场景的执行约束列表。
+        self.constraints = constraints
+        # 业务场景的预期结果，有值时返回。
+        self.expected = expected
+        # 本轮固定的业务场景 ID。
+        # 
+        # This parameter is required.
+        self.id = id
+        # 本轮固定的业务场景名称。
+        # 
+        # This parameter is required.
+        self.name = name
+        self.operations = operations
+        # 该业务场景必须验证的断言列表。
+        self.required_assertions = required_assertions
+
+    def validate(self):
+        if self.operations:
+            for v1 in self.operations:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.constraints is not None:
+            result['Constraints'] = self.constraints
+
+        if self.expected is not None:
+            result['Expected'] = self.expected
+
+        if self.id is not None:
+            result['Id'] = self.id
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        result['Operations'] = []
+        if self.operations is not None:
+            for k1 in self.operations:
+                result['Operations'].append(k1.to_map() if k1 else None)
+
+        if self.required_assertions is not None:
+            result['RequiredAssertions'] = self.required_assertions
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Constraints') is not None:
+            self.constraints = m.get('Constraints')
+
+        if m.get('Expected') is not None:
+            self.expected = m.get('Expected')
+
+        if m.get('Id') is not None:
+            self.id = m.get('Id')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        self.operations = []
+        if m.get('Operations') is not None:
+            for k1 in m.get('Operations'):
+                temp_model = main_models.GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations()
+                self.operations.append(temp_model.from_map(k1))
+
+        if m.get('RequiredAssertions') is not None:
+            self.required_assertions = m.get('RequiredAssertions')
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations(DaraModel):
+    def __init__(
+        self,
+        access_config_key: str = None,
+        config_id: str = None,
+        documented_only: bool = None,
+        method: str = None,
+        operation_id: str = None,
+        path: str = None,
+        target_id: str = None,
+    ):
+        # 该接口操作绑定的接入配置键，有值时返回。
+        self.access_config_key = access_config_key
+        # 该接口操作绑定的接入配置 ID，有值时返回。
+        self.config_id = config_id
+        self.documented_only = documented_only
+        # 该接口操作的 HTTP 方法。
+        # 
+        # This parameter is required.
+        self.method = method
+        # 关联接口操作的标识，有值时返回。
+        self.operation_id = operation_id
+        # 该接口操作的相对路径，可以包含路径参数。
+        # 
+        # This parameter is required.
+        self.path = path
+        # 该接口操作绑定的目标 ID，有值时返回。
+        self.target_id = target_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.access_config_key is not None:
+            result['AccessConfigKey'] = self.access_config_key
+
+        if self.config_id is not None:
+            result['ConfigId'] = self.config_id
+
+        if self.documented_only is not None:
+            result['DocumentedOnly'] = self.documented_only
+
+        if self.method is not None:
+            result['Method'] = self.method
+
+        if self.operation_id is not None:
+            result['OperationId'] = self.operation_id
+
+        if self.path is not None:
+            result['Path'] = self.path
+
+        if self.target_id is not None:
+            result['TargetId'] = self.target_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AccessConfigKey') is not None:
+            self.access_config_key = m.get('AccessConfigKey')
+
+        if m.get('ConfigId') is not None:
+            self.config_id = m.get('ConfigId')
+
+        if m.get('DocumentedOnly') is not None:
+            self.documented_only = m.get('DocumentedOnly')
+
+        if m.get('Method') is not None:
+            self.method = m.get('Method')
+
+        if m.get('OperationId') is not None:
+            self.operation_id = m.get('OperationId')
+
+        if m.get('Path') is not None:
+            self.path = m.get('Path')
+
+        if m.get('TargetId') is not None:
+            self.target_id = m.get('TargetId')
+
+        return self
+
+class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis(DaraModel):
+    def __init__(
+        self,
+        access_config_key: str = None,
+        config_id: str = None,
+        documented_only: bool = None,
+        method: str = None,
+        operation_id: str = None,
+        path: str = None,
+        target_id: str = None,
+    ):
+        # 该接口操作绑定的接入配置键，有值时返回。
+        self.access_config_key = access_config_key
+        # 该接口操作绑定的接入配置 ID，有值时返回。
+        self.config_id = config_id
+        self.documented_only = documented_only
+        # 该接口操作的 HTTP 方法。
+        # 
+        # This parameter is required.
+        self.method = method
+        # 关联接口操作的标识，有值时返回。
+        self.operation_id = operation_id
+        # 该接口操作的相对路径，可以包含路径参数。
+        # 
+        # This parameter is required.
+        self.path = path
+        # 该接口操作绑定的目标 ID，有值时返回。
+        self.target_id = target_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.access_config_key is not None:
+            result['AccessConfigKey'] = self.access_config_key
+
+        if self.config_id is not None:
+            result['ConfigId'] = self.config_id
+
+        if self.documented_only is not None:
+            result['DocumentedOnly'] = self.documented_only
+
+        if self.method is not None:
+            result['Method'] = self.method
+
+        if self.operation_id is not None:
+            result['OperationId'] = self.operation_id
+
+        if self.path is not None:
+            result['Path'] = self.path
+
+        if self.target_id is not None:
+            result['TargetId'] = self.target_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AccessConfigKey') is not None:
+            self.access_config_key = m.get('AccessConfigKey')
+
+        if m.get('ConfigId') is not None:
+            self.config_id = m.get('ConfigId')
+
+        if m.get('DocumentedOnly') is not None:
+            self.documented_only = m.get('DocumentedOnly')
+
+        if m.get('Method') is not None:
+            self.method = m.get('Method')
+
+        if m.get('OperationId') is not None:
+            self.operation_id = m.get('OperationId')
+
+        if m.get('Path') is not None:
+            self.path = m.get('Path')
+
+        if m.get('TargetId') is not None:
+            self.target_id = m.get('TargetId')
 
         return self
 

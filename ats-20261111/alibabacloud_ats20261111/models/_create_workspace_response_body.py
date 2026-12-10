@@ -58,6 +58,7 @@ class CreateWorkspaceResponseBodyData(DaraModel):
         description: str = None,
         name: str = None,
         region_id: str = None,
+        runtime_status: str = None,
         test_network: main_models.CreateWorkspaceResponseBodyDataTestNetwork = None,
         workspace_id: str = None,
     ):
@@ -75,6 +76,8 @@ class CreateWorkspaceResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
+        # 工作空间运行环境的汇总状态。
+        self.runtime_status = runtime_status
         # 测试网络。
         self.test_network = test_network
         # 工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。
@@ -106,6 +109,9 @@ class CreateWorkspaceResponseBodyData(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.runtime_status is not None:
+            result['RuntimeStatus'] = self.runtime_status
+
         if self.test_network is not None:
             result['TestNetwork'] = self.test_network.to_map()
 
@@ -130,6 +136,9 @@ class CreateWorkspaceResponseBodyData(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('RuntimeStatus') is not None:
+            self.runtime_status = m.get('RuntimeStatus')
 
         if m.get('TestNetwork') is not None:
             temp_model = main_models.CreateWorkspaceResponseBodyDataTestNetwork()

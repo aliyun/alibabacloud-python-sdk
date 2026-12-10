@@ -60,8 +60,10 @@ class GetWorkspaceResponseBodyData(DaraModel):
         limits: main_models.GetWorkspaceResponseBodyDataLimits = None,
         name: str = None,
         private_network_setup: main_models.GetWorkspaceResponseBodyDataPrivateNetworkSetup = None,
+        provisioning: main_models.GetWorkspaceResponseBodyDataProvisioning = None,
         region_id: str = None,
         revision: str = None,
+        runtime_status: str = None,
         test_network: main_models.GetWorkspaceResponseBodyDataTestNetwork = None,
         workspace_id: str = None,
     ):
@@ -85,6 +87,8 @@ class GetWorkspaceResponseBodyData(DaraModel):
         self.name = name
         # 工作空间私网接入准备状态。
         self.private_network_setup = private_network_setup
+        # 当前运行环境的准备进度和云端状态。
+        self.provisioning = provisioning
         # 地域 ID。
         # 
         # This parameter is required.
@@ -93,6 +97,8 @@ class GetWorkspaceResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.revision = revision
+        # 工作空间运行环境的汇总状态。
+        self.runtime_status = runtime_status
         # 测试网络。
         self.test_network = test_network
         # 工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。
@@ -107,6 +113,8 @@ class GetWorkspaceResponseBodyData(DaraModel):
             self.limits.validate()
         if self.private_network_setup:
             self.private_network_setup.validate()
+        if self.provisioning:
+            self.provisioning.validate()
         if self.test_network:
             self.test_network.validate()
 
@@ -136,11 +144,17 @@ class GetWorkspaceResponseBodyData(DaraModel):
         if self.private_network_setup is not None:
             result['PrivateNetworkSetup'] = self.private_network_setup.to_map()
 
+        if self.provisioning is not None:
+            result['Provisioning'] = self.provisioning.to_map()
+
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
         if self.revision is not None:
             result['Revision'] = self.revision
+
+        if self.runtime_status is not None:
+            result['RuntimeStatus'] = self.runtime_status
 
         if self.test_network is not None:
             result['TestNetwork'] = self.test_network.to_map()
@@ -176,11 +190,18 @@ class GetWorkspaceResponseBodyData(DaraModel):
             temp_model = main_models.GetWorkspaceResponseBodyDataPrivateNetworkSetup()
             self.private_network_setup = temp_model.from_map(m.get('PrivateNetworkSetup'))
 
+        if m.get('Provisioning') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioning()
+            self.provisioning = temp_model.from_map(m.get('Provisioning'))
+
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
 
         if m.get('Revision') is not None:
             self.revision = m.get('Revision')
+
+        if m.get('RuntimeStatus') is not None:
+            self.runtime_status = m.get('RuntimeStatus')
 
         if m.get('TestNetwork') is not None:
             temp_model = main_models.GetWorkspaceResponseBodyDataTestNetwork()
@@ -574,6 +595,1064 @@ class GetWorkspaceResponseBodyDataTestNetworkAffectedTasks(DaraModel):
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioning(DaraModel):
+    def __init__(
+        self,
+        active: bool = None,
+        archived: bool = None,
+        peering: main_models.GetWorkspaceResponseBodyDataProvisioningPeering = None,
+        runtime: main_models.GetWorkspaceResponseBodyDataProvisioningRuntime = None,
+        steps: List[main_models.GetWorkspaceResponseBodyDataProvisioningSteps] = None,
+    ):
+        # 是否仍有准备步骤在执行或等待执行。
+        # 
+        # This parameter is required.
+        self.active = active
+        # 这条准备记录是否已归档。
+        self.archived = archived
+        # VPC 对等连接的准备进度。
+        self.peering = peering
+        # 运行环境最近一次核验的结果。
+        self.runtime = runtime
+        # 本次创建过程的主要步骤。
+        # 
+        # This parameter is required.
+        self.steps = steps
+
+    def validate(self):
+        if self.peering:
+            self.peering.validate()
+        if self.runtime:
+            self.runtime.validate()
+        if self.steps:
+            for v1 in self.steps:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.active is not None:
+            result['Active'] = self.active
+
+        if self.archived is not None:
+            result['Archived'] = self.archived
+
+        if self.peering is not None:
+            result['Peering'] = self.peering.to_map()
+
+        if self.runtime is not None:
+            result['Runtime'] = self.runtime.to_map()
+
+        result['Steps'] = []
+        if self.steps is not None:
+            for k1 in self.steps:
+                result['Steps'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Active') is not None:
+            self.active = m.get('Active')
+
+        if m.get('Archived') is not None:
+            self.archived = m.get('Archived')
+
+        if m.get('Peering') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeering()
+            self.peering = temp_model.from_map(m.get('Peering'))
+
+        if m.get('Runtime') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningRuntime()
+            self.runtime = temp_model.from_map(m.get('Runtime'))
+
+        self.steps = []
+        if m.get('Steps') is not None:
+            for k1 in m.get('Steps'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningSteps()
+                self.steps.append(temp_model.from_map(k1))
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningSteps(DaraModel):
+    def __init__(
+        self,
+        blocked_by: str = None,
+        detail: str = None,
+        issue: main_models.GetWorkspaceResponseBodyDataProvisioningStepsIssue = None,
+        items: List[main_models.GetWorkspaceResponseBodyDataProvisioningStepsItems] = None,
+        kind: str = None,
+        state: str = None,
+        verifying: bool = None,
+    ):
+        # 阻塞当前步骤的前置步骤标识。
+        self.blocked_by = blocked_by
+        # 补充说明当前进度的状态码。
+        self.detail = detail
+        # 步骤或子项失败时的诊断信息。
+        self.issue = issue
+        # 该步骤下各个子项的执行进度。
+        self.items = items
+        # 准备步骤的标识。
+        # 
+        # This parameter is required.
+        self.kind = kind
+        # 当前步骤或子项的状态。
+        # 
+        # This parameter is required.
+        self.state = state
+        # ATS 是否正在核验该步骤的云端状态。
+        self.verifying = verifying
+
+    def validate(self):
+        if self.issue:
+            self.issue.validate()
+        if self.items:
+            for v1 in self.items:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.blocked_by is not None:
+            result['BlockedBy'] = self.blocked_by
+
+        if self.detail is not None:
+            result['Detail'] = self.detail
+
+        if self.issue is not None:
+            result['Issue'] = self.issue.to_map()
+
+        result['Items'] = []
+        if self.items is not None:
+            for k1 in self.items:
+                result['Items'].append(k1.to_map() if k1 else None)
+
+        if self.kind is not None:
+            result['Kind'] = self.kind
+
+        if self.state is not None:
+            result['State'] = self.state
+
+        if self.verifying is not None:
+            result['Verifying'] = self.verifying
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('BlockedBy') is not None:
+            self.blocked_by = m.get('BlockedBy')
+
+        if m.get('Detail') is not None:
+            self.detail = m.get('Detail')
+
+        if m.get('Issue') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningStepsIssue()
+            self.issue = temp_model.from_map(m.get('Issue'))
+
+        self.items = []
+        if m.get('Items') is not None:
+            for k1 in m.get('Items'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningStepsItems()
+                self.items.append(temp_model.from_map(k1))
+
+        if m.get('Kind') is not None:
+            self.kind = m.get('Kind')
+
+        if m.get('State') is not None:
+            self.state = m.get('State')
+
+        if m.get('Verifying') is not None:
+            self.verifying = m.get('Verifying')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningStepsItems(DaraModel):
+    def __init__(
+        self,
+        issue: main_models.GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue = None,
+        name: str = None,
+        state: str = None,
+    ):
+        # 步骤或子项失败时的诊断信息。
+        self.issue = issue
+        # 执行子项的名称。
+        # 
+        # This parameter is required.
+        self.name = name
+        # 当前步骤或子项的状态。
+        # 
+        # This parameter is required.
+        self.state = state
+
+    def validate(self):
+        if self.issue:
+            self.issue.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.issue is not None:
+            result['Issue'] = self.issue.to_map()
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.state is not None:
+            result['State'] = self.state
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Issue') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue()
+            self.issue = temp_model.from_map(m.get('Issue'))
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('State') is not None:
+            self.state = m.get('State')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue(DaraModel):
+    def __init__(
+        self,
+        action: str = None,
+        code: str = None,
+        conflicts: List[main_models.GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts] = None,
+        diagnostic_id: str = None,
+        failed_at: str = None,
+        item: str = None,
+        required_prefix: int = None,
+    ):
+        # 发生错误时执行的操作。
+        self.action = action
+        # 本次操作的诊断错误码。
+        # 
+        # This parameter is required.
+        self.code = code
+        # 与候选网段重叠的地址段及其来源。
+        self.conflicts = conflicts
+        # 用于查询本次故障的诊断编号。
+        # 
+        # This parameter is required.
+        self.diagnostic_id = diagnostic_id
+        # 操作失败的时间。
+        self.failed_at = failed_at
+        # 发生错误的操作子项标识。
+        self.item = item
+        # 分配中转网段所需的 IPv4 CIDR 前缀长度。
+        self.required_prefix = required_prefix
+
+    def validate(self):
+        if self.conflicts:
+            for v1 in self.conflicts:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.action is not None:
+            result['Action'] = self.action
+
+        if self.code is not None:
+            result['Code'] = self.code
+
+        result['Conflicts'] = []
+        if self.conflicts is not None:
+            for k1 in self.conflicts:
+                result['Conflicts'].append(k1.to_map() if k1 else None)
+
+        if self.diagnostic_id is not None:
+            result['DiagnosticId'] = self.diagnostic_id
+
+        if self.failed_at is not None:
+            result['FailedAt'] = self.failed_at
+
+        if self.item is not None:
+            result['Item'] = self.item
+
+        if self.required_prefix is not None:
+            result['RequiredPrefix'] = self.required_prefix
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Action') is not None:
+            self.action = m.get('Action')
+
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        self.conflicts = []
+        if m.get('Conflicts') is not None:
+            for k1 in m.get('Conflicts'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts()
+                self.conflicts.append(temp_model.from_map(k1))
+
+        if m.get('DiagnosticId') is not None:
+            self.diagnostic_id = m.get('DiagnosticId')
+
+        if m.get('FailedAt') is not None:
+            self.failed_at = m.get('FailedAt')
+
+        if m.get('Item') is not None:
+            self.item = m.get('Item')
+
+        if m.get('RequiredPrefix') is not None:
+            self.required_prefix = m.get('RequiredPrefix')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts(DaraModel):
+    def __init__(
+        self,
+        cidr: str = None,
+        source: str = None,
+        table_id: str = None,
+    ):
+        # 发生重叠的 IPv4 网段。
+        # 
+        # This parameter is required.
+        self.cidr = cidr
+        # 冲突网段的来源：VPC、路由或已占用的地址段。
+        # 
+        # This parameter is required.
+        self.source = source
+        # 产生该路由的路由表 ID。
+        self.table_id = table_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cidr is not None:
+            result['Cidr'] = self.cidr
+
+        if self.source is not None:
+            result['Source'] = self.source
+
+        if self.table_id is not None:
+            result['TableId'] = self.table_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Cidr') is not None:
+            self.cidr = m.get('Cidr')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
+        if m.get('TableId') is not None:
+            self.table_id = m.get('TableId')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningStepsIssue(DaraModel):
+    def __init__(
+        self,
+        action: str = None,
+        code: str = None,
+        conflicts: List[main_models.GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts] = None,
+        diagnostic_id: str = None,
+        failed_at: str = None,
+        item: str = None,
+        required_prefix: int = None,
+    ):
+        # 发生错误时执行的操作。
+        self.action = action
+        # 本次操作的诊断错误码。
+        # 
+        # This parameter is required.
+        self.code = code
+        # 与候选网段重叠的地址段及其来源。
+        self.conflicts = conflicts
+        # 用于查询本次故障的诊断编号。
+        # 
+        # This parameter is required.
+        self.diagnostic_id = diagnostic_id
+        # 操作失败的时间。
+        self.failed_at = failed_at
+        # 发生错误的操作子项标识。
+        self.item = item
+        # 分配中转网段所需的 IPv4 CIDR 前缀长度。
+        self.required_prefix = required_prefix
+
+    def validate(self):
+        if self.conflicts:
+            for v1 in self.conflicts:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.action is not None:
+            result['Action'] = self.action
+
+        if self.code is not None:
+            result['Code'] = self.code
+
+        result['Conflicts'] = []
+        if self.conflicts is not None:
+            for k1 in self.conflicts:
+                result['Conflicts'].append(k1.to_map() if k1 else None)
+
+        if self.diagnostic_id is not None:
+            result['DiagnosticId'] = self.diagnostic_id
+
+        if self.failed_at is not None:
+            result['FailedAt'] = self.failed_at
+
+        if self.item is not None:
+            result['Item'] = self.item
+
+        if self.required_prefix is not None:
+            result['RequiredPrefix'] = self.required_prefix
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Action') is not None:
+            self.action = m.get('Action')
+
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        self.conflicts = []
+        if m.get('Conflicts') is not None:
+            for k1 in m.get('Conflicts'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts()
+                self.conflicts.append(temp_model.from_map(k1))
+
+        if m.get('DiagnosticId') is not None:
+            self.diagnostic_id = m.get('DiagnosticId')
+
+        if m.get('FailedAt') is not None:
+            self.failed_at = m.get('FailedAt')
+
+        if m.get('Item') is not None:
+            self.item = m.get('Item')
+
+        if m.get('RequiredPrefix') is not None:
+            self.required_prefix = m.get('RequiredPrefix')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts(DaraModel):
+    def __init__(
+        self,
+        cidr: str = None,
+        source: str = None,
+        table_id: str = None,
+    ):
+        # 发生重叠的 IPv4 网段。
+        # 
+        # This parameter is required.
+        self.cidr = cidr
+        # 冲突网段的来源：VPC、路由或已占用的地址段。
+        # 
+        # This parameter is required.
+        self.source = source
+        # 产生该路由的路由表 ID。
+        self.table_id = table_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cidr is not None:
+            result['Cidr'] = self.cidr
+
+        if self.source is not None:
+            result['Source'] = self.source
+
+        if self.table_id is not None:
+            result['TableId'] = self.table_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Cidr') is not None:
+            self.cidr = m.get('Cidr')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
+        if m.get('TableId') is not None:
+            self.table_id = m.get('TableId')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningRuntime(DaraModel):
+    def __init__(
+        self,
+        can_prepare: bool = None,
+        confirmed_at: str = None,
+        diagnostic_id: str = None,
+        error_code: str = None,
+        failed_operation_id: str = None,
+        generation: int = None,
+        last_status: str = None,
+        public_egress_ip: str = None,
+        state: str = None,
+    ):
+        # 当前是否允许重新准备运行环境。
+        self.can_prepare = can_prepare
+        # 最后一次确认云端运行环境状态的时间。
+        self.confirmed_at = confirmed_at
+        # 用于查询本次故障的诊断编号。
+        self.diagnostic_id = diagnostic_id
+        # 运行环境操作的错误码。
+        self.error_code = error_code
+        # 失败的运行环境操作 ID。
+        self.failed_operation_id = failed_operation_id
+        # 运行环境的代次。
+        self.generation = generation
+        # 最近一次记录的云端状态。
+        self.last_status = last_status
+        # 当前公网工作空间的沙箱公网出口 IPv4，可用于配置被测服务的访问白名单。仅在当前运行环境的地址可核验时返回，重建后需核对地址。
+        self.public_egress_ip = public_egress_ip
+        # 当前步骤或子项的状态。
+        # 
+        # This parameter is required.
+        self.state = state
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.can_prepare is not None:
+            result['CanPrepare'] = self.can_prepare
+
+        if self.confirmed_at is not None:
+            result['ConfirmedAt'] = self.confirmed_at
+
+        if self.diagnostic_id is not None:
+            result['DiagnosticId'] = self.diagnostic_id
+
+        if self.error_code is not None:
+            result['ErrorCode'] = self.error_code
+
+        if self.failed_operation_id is not None:
+            result['FailedOperationId'] = self.failed_operation_id
+
+        if self.generation is not None:
+            result['Generation'] = self.generation
+
+        if self.last_status is not None:
+            result['LastStatus'] = self.last_status
+
+        if self.public_egress_ip is not None:
+            result['PublicEgressIp'] = self.public_egress_ip
+
+        if self.state is not None:
+            result['State'] = self.state
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CanPrepare') is not None:
+            self.can_prepare = m.get('CanPrepare')
+
+        if m.get('ConfirmedAt') is not None:
+            self.confirmed_at = m.get('ConfirmedAt')
+
+        if m.get('DiagnosticId') is not None:
+            self.diagnostic_id = m.get('DiagnosticId')
+
+        if m.get('ErrorCode') is not None:
+            self.error_code = m.get('ErrorCode')
+
+        if m.get('FailedOperationId') is not None:
+            self.failed_operation_id = m.get('FailedOperationId')
+
+        if m.get('Generation') is not None:
+            self.generation = m.get('Generation')
+
+        if m.get('LastStatus') is not None:
+            self.last_status = m.get('LastStatus')
+
+        if m.get('PublicEgressIp') is not None:
+            self.public_egress_ip = m.get('PublicEgressIp')
+
+        if m.get('State') is not None:
+            self.state = m.get('State')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeering(DaraModel):
+    def __init__(
+        self,
+        blocked_by: str = None,
+        detail: str = None,
+        issue: main_models.GetWorkspaceResponseBodyDataProvisioningPeeringIssue = None,
+        items: List[main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItems] = None,
+        kind: str = None,
+        state: str = None,
+        verifying: bool = None,
+    ):
+        # 阻塞当前步骤的前置步骤标识。
+        self.blocked_by = blocked_by
+        # 补充说明当前进度的状态码。
+        self.detail = detail
+        # 步骤或子项失败时的诊断信息。
+        self.issue = issue
+        # 该步骤下各个子项的执行进度。
+        self.items = items
+        # 准备步骤的标识。
+        # 
+        # This parameter is required.
+        self.kind = kind
+        # 当前步骤或子项的状态。
+        # 
+        # This parameter is required.
+        self.state = state
+        # ATS 是否正在核验该步骤的云端状态。
+        self.verifying = verifying
+
+    def validate(self):
+        if self.issue:
+            self.issue.validate()
+        if self.items:
+            for v1 in self.items:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.blocked_by is not None:
+            result['BlockedBy'] = self.blocked_by
+
+        if self.detail is not None:
+            result['Detail'] = self.detail
+
+        if self.issue is not None:
+            result['Issue'] = self.issue.to_map()
+
+        result['Items'] = []
+        if self.items is not None:
+            for k1 in self.items:
+                result['Items'].append(k1.to_map() if k1 else None)
+
+        if self.kind is not None:
+            result['Kind'] = self.kind
+
+        if self.state is not None:
+            result['State'] = self.state
+
+        if self.verifying is not None:
+            result['Verifying'] = self.verifying
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('BlockedBy') is not None:
+            self.blocked_by = m.get('BlockedBy')
+
+        if m.get('Detail') is not None:
+            self.detail = m.get('Detail')
+
+        if m.get('Issue') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeeringIssue()
+            self.issue = temp_model.from_map(m.get('Issue'))
+
+        self.items = []
+        if m.get('Items') is not None:
+            for k1 in m.get('Items'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItems()
+                self.items.append(temp_model.from_map(k1))
+
+        if m.get('Kind') is not None:
+            self.kind = m.get('Kind')
+
+        if m.get('State') is not None:
+            self.state = m.get('State')
+
+        if m.get('Verifying') is not None:
+            self.verifying = m.get('Verifying')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeeringItems(DaraModel):
+    def __init__(
+        self,
+        issue: main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue = None,
+        name: str = None,
+        state: str = None,
+    ):
+        # 步骤或子项失败时的诊断信息。
+        self.issue = issue
+        # 执行子项的名称。
+        # 
+        # This parameter is required.
+        self.name = name
+        # 当前步骤或子项的状态。
+        # 
+        # This parameter is required.
+        self.state = state
+
+    def validate(self):
+        if self.issue:
+            self.issue.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.issue is not None:
+            result['Issue'] = self.issue.to_map()
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.state is not None:
+            result['State'] = self.state
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Issue') is not None:
+            temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue()
+            self.issue = temp_model.from_map(m.get('Issue'))
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('State') is not None:
+            self.state = m.get('State')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue(DaraModel):
+    def __init__(
+        self,
+        action: str = None,
+        code: str = None,
+        conflicts: List[main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts] = None,
+        diagnostic_id: str = None,
+        failed_at: str = None,
+        item: str = None,
+        required_prefix: int = None,
+    ):
+        # 发生错误时执行的操作。
+        self.action = action
+        # 本次操作的诊断错误码。
+        # 
+        # This parameter is required.
+        self.code = code
+        # 与候选网段重叠的地址段及其来源。
+        self.conflicts = conflicts
+        # 用于查询本次故障的诊断编号。
+        # 
+        # This parameter is required.
+        self.diagnostic_id = diagnostic_id
+        # 操作失败的时间。
+        self.failed_at = failed_at
+        # 发生错误的操作子项标识。
+        self.item = item
+        # 分配中转网段所需的 IPv4 CIDR 前缀长度。
+        self.required_prefix = required_prefix
+
+    def validate(self):
+        if self.conflicts:
+            for v1 in self.conflicts:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.action is not None:
+            result['Action'] = self.action
+
+        if self.code is not None:
+            result['Code'] = self.code
+
+        result['Conflicts'] = []
+        if self.conflicts is not None:
+            for k1 in self.conflicts:
+                result['Conflicts'].append(k1.to_map() if k1 else None)
+
+        if self.diagnostic_id is not None:
+            result['DiagnosticId'] = self.diagnostic_id
+
+        if self.failed_at is not None:
+            result['FailedAt'] = self.failed_at
+
+        if self.item is not None:
+            result['Item'] = self.item
+
+        if self.required_prefix is not None:
+            result['RequiredPrefix'] = self.required_prefix
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Action') is not None:
+            self.action = m.get('Action')
+
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        self.conflicts = []
+        if m.get('Conflicts') is not None:
+            for k1 in m.get('Conflicts'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts()
+                self.conflicts.append(temp_model.from_map(k1))
+
+        if m.get('DiagnosticId') is not None:
+            self.diagnostic_id = m.get('DiagnosticId')
+
+        if m.get('FailedAt') is not None:
+            self.failed_at = m.get('FailedAt')
+
+        if m.get('Item') is not None:
+            self.item = m.get('Item')
+
+        if m.get('RequiredPrefix') is not None:
+            self.required_prefix = m.get('RequiredPrefix')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts(DaraModel):
+    def __init__(
+        self,
+        cidr: str = None,
+        source: str = None,
+        table_id: str = None,
+    ):
+        # 发生重叠的 IPv4 网段。
+        # 
+        # This parameter is required.
+        self.cidr = cidr
+        # 冲突网段的来源：VPC、路由或已占用的地址段。
+        # 
+        # This parameter is required.
+        self.source = source
+        # 产生该路由的路由表 ID。
+        self.table_id = table_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cidr is not None:
+            result['Cidr'] = self.cidr
+
+        if self.source is not None:
+            result['Source'] = self.source
+
+        if self.table_id is not None:
+            result['TableId'] = self.table_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Cidr') is not None:
+            self.cidr = m.get('Cidr')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
+        if m.get('TableId') is not None:
+            self.table_id = m.get('TableId')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeeringIssue(DaraModel):
+    def __init__(
+        self,
+        action: str = None,
+        code: str = None,
+        conflicts: List[main_models.GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts] = None,
+        diagnostic_id: str = None,
+        failed_at: str = None,
+        item: str = None,
+        required_prefix: int = None,
+    ):
+        # 发生错误时执行的操作。
+        self.action = action
+        # 本次操作的诊断错误码。
+        # 
+        # This parameter is required.
+        self.code = code
+        # 与候选网段重叠的地址段及其来源。
+        self.conflicts = conflicts
+        # 用于查询本次故障的诊断编号。
+        # 
+        # This parameter is required.
+        self.diagnostic_id = diagnostic_id
+        # 操作失败的时间。
+        self.failed_at = failed_at
+        # 发生错误的操作子项标识。
+        self.item = item
+        # 分配中转网段所需的 IPv4 CIDR 前缀长度。
+        self.required_prefix = required_prefix
+
+    def validate(self):
+        if self.conflicts:
+            for v1 in self.conflicts:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.action is not None:
+            result['Action'] = self.action
+
+        if self.code is not None:
+            result['Code'] = self.code
+
+        result['Conflicts'] = []
+        if self.conflicts is not None:
+            for k1 in self.conflicts:
+                result['Conflicts'].append(k1.to_map() if k1 else None)
+
+        if self.diagnostic_id is not None:
+            result['DiagnosticId'] = self.diagnostic_id
+
+        if self.failed_at is not None:
+            result['FailedAt'] = self.failed_at
+
+        if self.item is not None:
+            result['Item'] = self.item
+
+        if self.required_prefix is not None:
+            result['RequiredPrefix'] = self.required_prefix
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Action') is not None:
+            self.action = m.get('Action')
+
+        if m.get('Code') is not None:
+            self.code = m.get('Code')
+
+        self.conflicts = []
+        if m.get('Conflicts') is not None:
+            for k1 in m.get('Conflicts'):
+                temp_model = main_models.GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts()
+                self.conflicts.append(temp_model.from_map(k1))
+
+        if m.get('DiagnosticId') is not None:
+            self.diagnostic_id = m.get('DiagnosticId')
+
+        if m.get('FailedAt') is not None:
+            self.failed_at = m.get('FailedAt')
+
+        if m.get('Item') is not None:
+            self.item = m.get('Item')
+
+        if m.get('RequiredPrefix') is not None:
+            self.required_prefix = m.get('RequiredPrefix')
+
+        return self
+
+class GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts(DaraModel):
+    def __init__(
+        self,
+        cidr: str = None,
+        source: str = None,
+        table_id: str = None,
+    ):
+        # 发生重叠的 IPv4 网段。
+        # 
+        # This parameter is required.
+        self.cidr = cidr
+        # 冲突网段的来源：VPC、路由或已占用的地址段。
+        # 
+        # This parameter is required.
+        self.source = source
+        # 产生该路由的路由表 ID。
+        self.table_id = table_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cidr is not None:
+            result['Cidr'] = self.cidr
+
+        if self.source is not None:
+            result['Source'] = self.source
+
+        if self.table_id is not None:
+            result['TableId'] = self.table_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Cidr') is not None:
+            self.cidr = m.get('Cidr')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
+
+        if m.get('TableId') is not None:
+            self.table_id = m.get('TableId')
 
         return self
 

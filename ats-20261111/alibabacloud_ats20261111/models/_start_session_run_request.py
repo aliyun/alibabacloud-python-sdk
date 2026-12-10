@@ -296,6 +296,7 @@ class StartSessionRunRequestResourcesTestObjectRefs(DaraModel):
         object_type: str = None,
         ref_type: str = None,
         revision: int = None,
+        selection: main_models.StartSessionRunRequestResourcesTestObjectRefsSelection = None,
     ):
         # 引用内容的摘要，用于核对所引用的版本。
         self.digest = digest
@@ -313,9 +314,12 @@ class StartSessionRunRequestResourcesTestObjectRefs(DaraModel):
         self.ref_type = ref_type
         # 修订版本。
         self.revision = revision
+        # 为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。
+        self.selection = selection
 
     def validate(self):
-        pass
+        if self.selection:
+            self.selection.validate()
 
     def to_map(self):
         result = dict()
@@ -337,6 +341,9 @@ class StartSessionRunRequestResourcesTestObjectRefs(DaraModel):
         if self.revision is not None:
             result['Revision'] = self.revision
 
+        if self.selection is not None:
+            result['Selection'] = self.selection.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -352,6 +359,109 @@ class StartSessionRunRequestResourcesTestObjectRefs(DaraModel):
 
         if m.get('RefType') is not None:
             self.ref_type = m.get('RefType')
+
+        if m.get('Revision') is not None:
+            self.revision = m.get('Revision')
+
+        if m.get('Selection') is not None:
+            temp_model = main_models.StartSessionRunRequestResourcesTestObjectRefsSelection()
+            self.selection = temp_model.from_map(m.get('Selection'))
+
+        return self
+
+class StartSessionRunRequestResourcesTestObjectRefsSelection(DaraModel):
+    def __init__(
+        self,
+        feature_ids: List[str] = None,
+        feature_revisions: List[main_models.StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions] = None,
+        mode: str = None,
+        module_ids: List[str] = None,
+    ):
+        # Mode 为 features 时使用。传入所选功能点的 ID 列表。
+        self.feature_ids = feature_ids
+        self.feature_revisions = feature_revisions
+        # 提交 Selection 时必填。modules 按模块选择，features 按功能点选择。
+        self.mode = mode
+        # Mode 为 modules 时使用。传入所选模块的 ID 列表。
+        self.module_ids = module_ids
+
+    def validate(self):
+        if self.feature_revisions:
+            for v1 in self.feature_revisions:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.feature_ids is not None:
+            result['FeatureIds'] = self.feature_ids
+
+        result['FeatureRevisions'] = []
+        if self.feature_revisions is not None:
+            for k1 in self.feature_revisions:
+                result['FeatureRevisions'].append(k1.to_map() if k1 else None)
+
+        if self.mode is not None:
+            result['Mode'] = self.mode
+
+        if self.module_ids is not None:
+            result['ModuleIds'] = self.module_ids
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FeatureIds') is not None:
+            self.feature_ids = m.get('FeatureIds')
+
+        self.feature_revisions = []
+        if m.get('FeatureRevisions') is not None:
+            for k1 in m.get('FeatureRevisions'):
+                temp_model = main_models.StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions()
+                self.feature_revisions.append(temp_model.from_map(k1))
+
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
+
+        if m.get('ModuleIds') is not None:
+            self.module_ids = m.get('ModuleIds')
+
+        return self
+
+class StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions(DaraModel):
+    def __init__(
+        self,
+        feature_id: str = None,
+        revision: int = None,
+    ):
+        # 每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。
+        self.feature_id = feature_id
+        # 每个 FeatureRevisions 条目必填。填写预期的功能点修订号。
+        self.revision = revision
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.feature_id is not None:
+            result['FeatureId'] = self.feature_id
+
+        if self.revision is not None:
+            result['Revision'] = self.revision
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('FeatureId') is not None:
+            self.feature_id = m.get('FeatureId')
 
         if m.get('Revision') is not None:
             self.revision = m.get('Revision')
@@ -455,7 +565,7 @@ class StartSessionRunRequestMessage(DaraModel):
     ):
         # 可选用户消息 UUID。省略时根据 SessionId 和 RunId 稳定派生。原样重试时保留原选择。
         self.message_id = message_id
-        # 用户的非空白问题，1–200000 个字符。
+        # 用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。
         # 
         # This parameter is required.
         self.text = text

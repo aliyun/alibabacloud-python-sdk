@@ -42,12 +42,24 @@ from ._get_test_object_request import GetTestObjectRequest
 from ._get_test_object_shrink_request import GetTestObjectShrinkRequest
 from ._get_test_object_response_body import GetTestObjectResponseBody
 from ._get_test_object_response import GetTestObjectResponse
+from ._get_test_object_case_request import GetTestObjectCaseRequest
+from ._get_test_object_case_shrink_request import GetTestObjectCaseShrinkRequest
+from ._get_test_object_case_response_body import GetTestObjectCaseResponseBody
+from ._get_test_object_case_response import GetTestObjectCaseResponse
 from ._get_testing_task_request import GetTestingTaskRequest
 from ._get_testing_task_response_body import GetTestingTaskResponseBody
 from ._get_testing_task_response import GetTestingTaskResponse
 from ._get_workspace_request import GetWorkspaceRequest
 from ._get_workspace_response_body import GetWorkspaceResponseBody
 from ._get_workspace_response import GetWorkspaceResponse
+from ._list_feature_design_cases_request import ListFeatureDesignCasesRequest
+from ._list_feature_design_cases_shrink_request import ListFeatureDesignCasesShrinkRequest
+from ._list_feature_design_cases_response_body import ListFeatureDesignCasesResponseBody
+from ._list_feature_design_cases_response import ListFeatureDesignCasesResponse
+from ._list_feature_testing_references_request import ListFeatureTestingReferencesRequest
+from ._list_feature_testing_references_shrink_request import ListFeatureTestingReferencesShrinkRequest
+from ._list_feature_testing_references_response_body import ListFeatureTestingReferencesResponseBody
+from ._list_feature_testing_references_response import ListFeatureTestingReferencesResponse
 from ._list_knowledge_bases_request import ListKnowledgeBasesRequest
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBody
 from ._list_knowledge_bases_response import ListKnowledgeBasesResponse
@@ -60,6 +72,18 @@ from ._list_session_messages_response import ListSessionMessagesResponse
 from ._list_sessions_request import ListSessionsRequest
 from ._list_sessions_response_body import ListSessionsResponseBody
 from ._list_sessions_response import ListSessionsResponse
+from ._list_test_object_case_sets_request import ListTestObjectCaseSetsRequest
+from ._list_test_object_case_sets_shrink_request import ListTestObjectCaseSetsShrinkRequest
+from ._list_test_object_case_sets_response_body import ListTestObjectCaseSetsResponseBody
+from ._list_test_object_case_sets_response import ListTestObjectCaseSetsResponse
+from ._list_test_object_cases_request import ListTestObjectCasesRequest
+from ._list_test_object_cases_shrink_request import ListTestObjectCasesShrinkRequest
+from ._list_test_object_cases_response_body import ListTestObjectCasesResponseBody
+from ._list_test_object_cases_response import ListTestObjectCasesResponse
+from ._list_test_object_features_request import ListTestObjectFeaturesRequest
+from ._list_test_object_features_shrink_request import ListTestObjectFeaturesShrinkRequest
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBody
+from ._list_test_object_features_response import ListTestObjectFeaturesResponse
 from ._list_test_objects_request import ListTestObjectsRequest
 from ._list_test_objects_response_body import ListTestObjectsResponseBody
 from ._list_test_objects_response import ListTestObjectsResponse
@@ -107,6 +131,12 @@ from ._get_session_response_body import GetSessionResponseBodyDataPendingInterru
 from ._get_session_response_body import GetSessionResponseBodyDataPendingInterruptTargetTaskRef
 from ._get_session_response_body import GetSessionResponseBodyDataPendingInterrupt
 from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunBusinessTaskRefs
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures
+from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunResolvedScopes
 from ._get_session_response_body import GetSessionResponseBodyDataRequestedRunTaskRefs
 from ._get_session_response_body import GetSessionResponseBodyDataRequestedRun
 from ._get_session_response_body import GetSessionResponseBodyDataResourceRefsAttachments
@@ -132,10 +162,17 @@ from ._get_session_run_event_stream_response_body import GetSessionRunEventStrea
 from ._get_test_object_request import GetTestObjectRequestTestObjectRef
 from ._get_test_object_response_body import GetTestObjectResponseBodyDataAccessConfigs
 from ._get_test_object_response_body import GetTestObjectResponseBodyDataCapabilities
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataCoverage
 from ._get_test_object_response_body import GetTestObjectResponseBodyDataExecutionTargetRef
 from ._get_test_object_response_body import GetTestObjectResponseBodyDataKnowledgeRefs
+from ._get_test_object_response_body import GetTestObjectResponseBodyDataLatestTest
 from ._get_test_object_response_body import GetTestObjectResponseBodyDataTestObjectRef
 from ._get_test_object_response_body import GetTestObjectResponseBodyData
+from ._get_test_object_case_request import GetTestObjectCaseRequestTestObjectRef
+from ._get_test_object_case_response_body import GetTestObjectCaseResponseBodyDataCaseRef
+from ._get_test_object_case_response_body import GetTestObjectCaseResponseBodyDataContent
+from ._get_test_object_case_response_body import GetTestObjectCaseResponseBodyDataDesignFeatures
+from ._get_test_object_case_response_body import GetTestObjectCaseResponseBodyData
 from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReadyScope
 from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReportRefsTaskRef
 from ._get_testing_task_response_body import GetTestingTaskResponseBodyDataReportRefs
@@ -144,12 +181,33 @@ from ._get_workspace_response_body import GetWorkspaceResponseBodyDataCapabiliti
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataCapabilities
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataLimits
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataPrivateNetworkSetup
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeeringIssue
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeeringItems
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningPeering
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningRuntime
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningStepsIssue
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningStepsItems
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioningSteps
+from ._get_workspace_response_body import GetWorkspaceResponseBodyDataProvisioning
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkAffectedTasks
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkProbeTargets
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetworkSwitches
 from ._get_workspace_response_body import GetWorkspaceResponseBodyDataTestNetwork
 from ._get_workspace_response_body import GetWorkspaceResponseBodyData
+from ._list_feature_design_cases_request import ListFeatureDesignCasesRequestTestObjectRef
+from ._list_feature_design_cases_response_body import ListFeatureDesignCasesResponseBodyDataItemsCaseRef
+from ._list_feature_design_cases_response_body import ListFeatureDesignCasesResponseBodyDataItems
+from ._list_feature_design_cases_response_body import ListFeatureDesignCasesResponseBodyData
+from ._list_feature_testing_references_request import ListFeatureTestingReferencesRequestTestObjectRef
+from ._list_feature_testing_references_response_body import ListFeatureTestingReferencesResponseBodyDataItems
+from ._list_feature_testing_references_response_body import ListFeatureTestingReferencesResponseBodyData
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyDataItems
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyData
 from ._list_knowledge_files_response_body import ListKnowledgeFilesResponseBodyDataItems
@@ -159,15 +217,37 @@ from ._list_session_messages_response_body import ListSessionMessagesResponseBod
 from ._list_session_messages_response_body import ListSessionMessagesResponseBodyData
 from ._list_sessions_response_body import ListSessionsResponseBodyDataItems
 from ._list_sessions_response_body import ListSessionsResponseBodyData
+from ._list_test_object_case_sets_request import ListTestObjectCaseSetsRequestTestObjectRef
+from ._list_test_object_case_sets_response_body import ListTestObjectCaseSetsResponseBodyDataItems
+from ._list_test_object_case_sets_response_body import ListTestObjectCaseSetsResponseBodyData
+from ._list_test_object_cases_request import ListTestObjectCasesRequestTestObjectRef
+from ._list_test_object_cases_response_body import ListTestObjectCasesResponseBodyDataItemsCaseRef
+from ._list_test_object_cases_response_body import ListTestObjectCasesResponseBodyDataItems
+from ._list_test_object_cases_response_body import ListTestObjectCasesResponseBodyData
+from ._list_test_object_features_request import ListTestObjectFeaturesRequestTestObjectRef
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataItemsTargetScopeApis
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataItemsTargetScopeScenariosOperations
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataItemsTargetScopeScenarios
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataItemsTargetScope
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataItems
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyDataModules
+from ._list_test_object_features_response_body import ListTestObjectFeaturesResponseBodyData
 from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItemsCapabilities
 from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItemsTestObjectRef
 from ._list_test_objects_response_body import ListTestObjectsResponseBodyDataItems
 from ._list_test_objects_response_body import ListTestObjectsResponseBodyData
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItemsTestNetworkSwitches
+from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItemsTestNetwork
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyDataItems
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyData
 from ._start_session_run_request import StartSessionRunRequestMessage
 from ._start_session_run_request import StartSessionRunRequestResourcesAttachments
 from ._start_session_run_request import StartSessionRunRequestResourcesKnowledgeRefs
+from ._start_session_run_request import StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions
+from ._start_session_run_request import StartSessionRunRequestResourcesTestObjectRefsSelection
 from ._start_session_run_request import StartSessionRunRequestResourcesTestObjectRefs
 from ._start_session_run_request import StartSessionRunRequestResources
 from ._start_session_run_request import StartSessionRunRequestResumeTargetTaskRef
@@ -230,12 +310,24 @@ __all__ = [
     GetTestObjectShrinkRequest,
     GetTestObjectResponseBody,
     GetTestObjectResponse,
+    GetTestObjectCaseRequest,
+    GetTestObjectCaseShrinkRequest,
+    GetTestObjectCaseResponseBody,
+    GetTestObjectCaseResponse,
     GetTestingTaskRequest,
     GetTestingTaskResponseBody,
     GetTestingTaskResponse,
     GetWorkspaceRequest,
     GetWorkspaceResponseBody,
     GetWorkspaceResponse,
+    ListFeatureDesignCasesRequest,
+    ListFeatureDesignCasesShrinkRequest,
+    ListFeatureDesignCasesResponseBody,
+    ListFeatureDesignCasesResponse,
+    ListFeatureTestingReferencesRequest,
+    ListFeatureTestingReferencesShrinkRequest,
+    ListFeatureTestingReferencesResponseBody,
+    ListFeatureTestingReferencesResponse,
     ListKnowledgeBasesRequest,
     ListKnowledgeBasesResponseBody,
     ListKnowledgeBasesResponse,
@@ -248,6 +340,18 @@ __all__ = [
     ListSessionsRequest,
     ListSessionsResponseBody,
     ListSessionsResponse,
+    ListTestObjectCaseSetsRequest,
+    ListTestObjectCaseSetsShrinkRequest,
+    ListTestObjectCaseSetsResponseBody,
+    ListTestObjectCaseSetsResponse,
+    ListTestObjectCasesRequest,
+    ListTestObjectCasesShrinkRequest,
+    ListTestObjectCasesResponseBody,
+    ListTestObjectCasesResponse,
+    ListTestObjectFeaturesRequest,
+    ListTestObjectFeaturesShrinkRequest,
+    ListTestObjectFeaturesResponseBody,
+    ListTestObjectFeaturesResponse,
     ListTestObjectsRequest,
     ListTestObjectsResponseBody,
     ListTestObjectsResponse,
@@ -295,6 +399,12 @@ __all__ = [
     GetSessionResponseBodyDataPendingInterruptTargetTaskRef,
     GetSessionResponseBodyDataPendingInterrupt,
     GetSessionResponseBodyDataRequestedRunBusinessTaskRefs,
+    GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis,
+    GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations,
+    GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios,
+    GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope,
+    GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures,
+    GetSessionResponseBodyDataRequestedRunResolvedScopes,
     GetSessionResponseBodyDataRequestedRunTaskRefs,
     GetSessionResponseBodyDataRequestedRun,
     GetSessionResponseBodyDataResourceRefsAttachments,
@@ -320,10 +430,17 @@ __all__ = [
     GetTestObjectRequestTestObjectRef,
     GetTestObjectResponseBodyDataAccessConfigs,
     GetTestObjectResponseBodyDataCapabilities,
+    GetTestObjectResponseBodyDataCoverage,
     GetTestObjectResponseBodyDataExecutionTargetRef,
     GetTestObjectResponseBodyDataKnowledgeRefs,
+    GetTestObjectResponseBodyDataLatestTest,
     GetTestObjectResponseBodyDataTestObjectRef,
     GetTestObjectResponseBodyData,
+    GetTestObjectCaseRequestTestObjectRef,
+    GetTestObjectCaseResponseBodyDataCaseRef,
+    GetTestObjectCaseResponseBodyDataContent,
+    GetTestObjectCaseResponseBodyDataDesignFeatures,
+    GetTestObjectCaseResponseBodyData,
     GetTestingTaskResponseBodyDataReadyScope,
     GetTestingTaskResponseBodyDataReportRefsTaskRef,
     GetTestingTaskResponseBodyDataReportRefs,
@@ -332,12 +449,33 @@ __all__ = [
     GetWorkspaceResponseBodyDataCapabilities,
     GetWorkspaceResponseBodyDataLimits,
     GetWorkspaceResponseBodyDataPrivateNetworkSetup,
+    GetWorkspaceResponseBodyDataProvisioningPeeringIssueConflicts,
+    GetWorkspaceResponseBodyDataProvisioningPeeringIssue,
+    GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssueConflicts,
+    GetWorkspaceResponseBodyDataProvisioningPeeringItemsIssue,
+    GetWorkspaceResponseBodyDataProvisioningPeeringItems,
+    GetWorkspaceResponseBodyDataProvisioningPeering,
+    GetWorkspaceResponseBodyDataProvisioningRuntime,
+    GetWorkspaceResponseBodyDataProvisioningStepsIssueConflicts,
+    GetWorkspaceResponseBodyDataProvisioningStepsIssue,
+    GetWorkspaceResponseBodyDataProvisioningStepsItemsIssueConflicts,
+    GetWorkspaceResponseBodyDataProvisioningStepsItemsIssue,
+    GetWorkspaceResponseBodyDataProvisioningStepsItems,
+    GetWorkspaceResponseBodyDataProvisioningSteps,
+    GetWorkspaceResponseBodyDataProvisioning,
     GetWorkspaceResponseBodyDataTestNetworkAffectedTasks,
     GetWorkspaceResponseBodyDataTestNetworkProbeTargetsLatestAttempt,
     GetWorkspaceResponseBodyDataTestNetworkProbeTargets,
     GetWorkspaceResponseBodyDataTestNetworkSwitches,
     GetWorkspaceResponseBodyDataTestNetwork,
     GetWorkspaceResponseBodyData,
+    ListFeatureDesignCasesRequestTestObjectRef,
+    ListFeatureDesignCasesResponseBodyDataItemsCaseRef,
+    ListFeatureDesignCasesResponseBodyDataItems,
+    ListFeatureDesignCasesResponseBodyData,
+    ListFeatureTestingReferencesRequestTestObjectRef,
+    ListFeatureTestingReferencesResponseBodyDataItems,
+    ListFeatureTestingReferencesResponseBodyData,
     ListKnowledgeBasesResponseBodyDataItems,
     ListKnowledgeBasesResponseBodyData,
     ListKnowledgeFilesResponseBodyDataItems,
@@ -347,15 +485,37 @@ __all__ = [
     ListSessionMessagesResponseBodyData,
     ListSessionsResponseBodyDataItems,
     ListSessionsResponseBodyData,
+    ListTestObjectCaseSetsRequestTestObjectRef,
+    ListTestObjectCaseSetsResponseBodyDataItems,
+    ListTestObjectCaseSetsResponseBodyData,
+    ListTestObjectCasesRequestTestObjectRef,
+    ListTestObjectCasesResponseBodyDataItemsCaseRef,
+    ListTestObjectCasesResponseBodyDataItems,
+    ListTestObjectCasesResponseBodyData,
+    ListTestObjectFeaturesRequestTestObjectRef,
+    ListTestObjectFeaturesResponseBodyDataItemsTargetScopeApis,
+    ListTestObjectFeaturesResponseBodyDataItemsTargetScopeScenariosOperations,
+    ListTestObjectFeaturesResponseBodyDataItemsTargetScopeScenarios,
+    ListTestObjectFeaturesResponseBodyDataItemsTargetScope,
+    ListTestObjectFeaturesResponseBodyDataItems,
+    ListTestObjectFeaturesResponseBodyDataModules,
+    ListTestObjectFeaturesResponseBodyData,
     ListTestObjectsResponseBodyDataItemsCapabilities,
     ListTestObjectsResponseBodyDataItemsTestObjectRef,
     ListTestObjectsResponseBodyDataItems,
     ListTestObjectsResponseBodyData,
+    ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks,
+    ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt,
+    ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets,
+    ListWorkspacesResponseBodyDataItemsTestNetworkSwitches,
+    ListWorkspacesResponseBodyDataItemsTestNetwork,
     ListWorkspacesResponseBodyDataItems,
     ListWorkspacesResponseBodyData,
     StartSessionRunRequestMessage,
     StartSessionRunRequestResourcesAttachments,
     StartSessionRunRequestResourcesKnowledgeRefs,
+    StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions,
+    StartSessionRunRequestResourcesTestObjectRefsSelection,
     StartSessionRunRequestResourcesTestObjectRefs,
     StartSessionRunRequestResources,
     StartSessionRunRequestResumeTargetTaskRef,

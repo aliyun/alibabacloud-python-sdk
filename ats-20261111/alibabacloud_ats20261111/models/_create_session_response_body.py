@@ -55,8 +55,10 @@ class CreateSessionResponseBodyData(DaraModel):
         archived_at: str = None,
         created_at: str = None,
         lifecycle_etag: str = None,
+        model_tier: str = None,
         revision: int = None,
         session_id: str = None,
+        thinking_option: str = None,
         title: str = None,
         updated_at: str = None,
     ):
@@ -74,6 +76,8 @@ class CreateSessionResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.lifecycle_etag = lifecycle_etag
+        # 会话的新任务使用的模型档位。无法确定时省略。
+        self.model_tier = model_tier
         # 修订版本。
         # 
         # This parameter is required.
@@ -82,6 +86,8 @@ class CreateSessionResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.session_id = session_id
+        # 会话的新任务使用的思考选项。无法确定时省略。
+        self.thinking_option = thinking_option
         # 标题。
         # 
         # This parameter is required.
@@ -111,11 +117,17 @@ class CreateSessionResponseBodyData(DaraModel):
         if self.lifecycle_etag is not None:
             result['LifecycleETag'] = self.lifecycle_etag
 
+        if self.model_tier is not None:
+            result['ModelTier'] = self.model_tier
+
         if self.revision is not None:
             result['Revision'] = self.revision
 
         if self.session_id is not None:
             result['SessionId'] = self.session_id
+
+        if self.thinking_option is not None:
+            result['ThinkingOption'] = self.thinking_option
 
         if self.title is not None:
             result['Title'] = self.title
@@ -139,11 +151,17 @@ class CreateSessionResponseBodyData(DaraModel):
         if m.get('LifecycleETag') is not None:
             self.lifecycle_etag = m.get('LifecycleETag')
 
+        if m.get('ModelTier') is not None:
+            self.model_tier = m.get('ModelTier')
+
         if m.get('Revision') is not None:
             self.revision = m.get('Revision')
 
         if m.get('SessionId') is not None:
             self.session_id = m.get('SessionId')
+
+        if m.get('ThinkingOption') is not None:
+            self.thinking_option = m.get('ThinkingOption')
 
         if m.get('Title') is not None:
             self.title = m.get('Title')
