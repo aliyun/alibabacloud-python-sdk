@@ -14,11 +14,11 @@ class DescribePropertySoftwareItemResponseBody(DaraModel):
         property_items: List[main_models.DescribePropertySoftwareItemResponseBodyPropertyItems] = None,
         request_id: str = None,
     ):
-        # The pagination information.
+        # The pagination information of the returned results.
         self.page_info = page_info
-        # An array that consists of the software assets returned.
+        # The returned list of software.
         self.property_items = property_items
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -70,9 +70,9 @@ class DescribePropertySoftwareItemResponseBodyPropertyItems(DaraModel):
         count: int = None,
         name: str = None,
     ):
-        # The number of servers on which the software is installed.
+        # The number of servers that correspond to the software asset in the returned results.
         self.count = count
-        # The name of the software.
+        # The name of the software asset.
         self.name = name
 
     def validate(self):
@@ -111,11 +111,11 @@ class DescribePropertySoftwareItemResponseBodyPageInfo(DaraModel):
     ):
         # The number of entries returned on the current page.
         self.count = count
-        # The page number of the returned page.
+        # The current page number of the returned results.
         self.current_page = current_page
         # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):

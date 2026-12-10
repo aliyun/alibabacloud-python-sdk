@@ -1,3 +1,10 @@
+2026-12-10 Version: 12.1.3
+- Update API DescribePropertySoftwareDetail: add request parameters ResourceDirectoryAccountId.
+- Update API DescribePropertySoftwareItem: add request parameters ResourceDirectoryAccountId.
+- Update API GetAssetsPropertyDetail: add request parameters ResourceDirectoryAccountId.
+- Update API GetAssetsPropertyItem: add request parameters ResourceDirectoryAccountId.
+
+
 2026-12-09 Version: 12.1.2
 - Update API CreateOpaStrategyNew: add request parameters RegistryScope.
 - Update API GetOpaStrategyDetailNew: add response parameters Body.Data.RegistryScope.

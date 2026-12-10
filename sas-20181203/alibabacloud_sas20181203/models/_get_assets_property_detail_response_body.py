@@ -14,7 +14,7 @@ class GetAssetsPropertyDetailResponseBody(DaraModel):
         propertys: List[main_models.GetAssetsPropertyDetailResponseBodyPropertys] = None,
         request_id: str = None,
     ):
-        # The paging information displayed during a paging query.
+        # The information displayed on the page during a paging query.
         self.page_info = page_info
         # The collection of Asset Fingerprints details.
         self.propertys = propertys
@@ -111,16 +111,16 @@ class GetAssetsPropertyDetailResponseBodyPropertys(DaraModel):
         self.agent = agent
         # The name of the container.
         self.container_name = container_name
-        # The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
+        # The UNIX timestamp of the latest scan for Asset Fingerprints. Unit: milliseconds.
         self.create_timestamp = create_timestamp
         # The description of the asset.
         self.description = description
         # The domain name of the web site.
         # > This parameter is returned only when **Biz** is set to **web_server**.
         self.domain = domain
-        # The endpoint URL of the large language model service.
+        # The endpoint URL for the large language model service request.
         self.end_point = end_point
-        # The file path used to request the large language model service.
+        # The file path for requesting the large language model service.
         self.file = file
         # The file path of the kernel module.
         # > This parameter is returned only when **Biz** is set to **lkm**.
@@ -144,7 +144,7 @@ class GetAssetsPropertyDetailResponseBodyPropertys(DaraModel):
         # The listening protocol of the web site process.
         # > This parameter is returned only when **Biz** is set to **web_server**.
         self.listen_protocol = listen_protocol
-        # The name of the MCP.
+        # The MCP name.
         self.mcp_name = mcp_name
         # The name of the AI tool.
         self.middleware_name = middleware_name
@@ -189,7 +189,7 @@ class GetAssetsPropertyDetailResponseBodyPropertys(DaraModel):
         self.tag = tag
         # The name of the transport.
         self.transport_name = transport_name
-        # The number of dependencies for the kernel module.
+        # The number of dependencies of the kernel module.
         # > This parameter is returned only when **Biz** is set to **lkm**.
         self.used_by_count = used_by_count
         # The user of the web site.
@@ -460,11 +460,11 @@ class GetAssetsPropertyDetailResponseBodyPageInfo(DaraModel):
     ):
         # The number of Asset Fingerprints details displayed on the current page.
         self.count = count
-        # The page number of the current page during a paging query.
+        # The current page number during a paging query.
         self.current_page = current_page
         # The NextToken value returned when the NextToken pagination method is used.
         self.next_token = next_token
-        # The number of Asset Fingerprints details displayed per page during a paging query.
+        # The number of Asset Fingerprints details displayed on each page during a paging query.
         self.page_size = page_size
         # The total number of Asset Fingerprints details returned.
         self.total_count = total_count

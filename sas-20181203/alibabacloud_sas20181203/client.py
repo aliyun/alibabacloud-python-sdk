@@ -30838,6 +30838,8 @@ class Client(OpenApiClient):
             query['Path'] = request.path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.software_version):
             query['SoftwareVersion'] = request.software_version
         if not DaraCore.is_null(request.use_next_token):
@@ -30888,6 +30890,8 @@ class Client(OpenApiClient):
             query['Path'] = request.path
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.software_version):
             query['SoftwareVersion'] = request.software_version
         if not DaraCore.is_null(request.use_next_token):
@@ -30942,6 +30946,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -30976,6 +30982,8 @@ class Client(OpenApiClient):
             query['Name'] = request.name
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -42880,6 +42888,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_criteria_list):
             query['SearchCriteriaList'] = request.search_criteria_list
         if not DaraCore.is_null(request.use_next_token):
@@ -42926,6 +42936,8 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.remark):
             query['Remark'] = request.remark
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_criteria_list):
             query['SearchCriteriaList'] = request.search_criteria_list
         if not DaraCore.is_null(request.use_next_token):
@@ -42982,6 +42994,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_info):
             query['SearchInfo'] = request.search_info
         if not DaraCore.is_null(request.search_item):
@@ -43022,6 +43036,8 @@ class Client(OpenApiClient):
             query['Lang'] = request.lang
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         if not DaraCore.is_null(request.search_info):
             query['SearchInfo'] = request.search_info
         if not DaraCore.is_null(request.search_item):

@@ -16,36 +16,40 @@ class DescribePropertySoftwareDetailRequest(DaraModel):
         page_size: int = None,
         path: str = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         software_version: str = None,
         use_next_token: bool = None,
         uuid: str = None,
     ):
-        # Set which page of the returned results to start displaying the query results. The default value is **1**, indicating that the display starts from the first page.
+        # The page number of the returned results. Default value: **1**.
         self.current_page = current_page
-        # Whether the software name supports fuzzy search. To enable fuzzy search, set the value of this parameter to 1; other values or an empty value indicate that fuzzy search is not supported.
+        # Specifies whether fuzzy match is supported for the software name. Set the value to 1 to enable fuzzy match. Any other value or an empty value disables fuzzy match.
         self.extend = extend
-        # The timestamp when the software update ended. Unit: milliseconds.
+        # The end timestamp of the software update. Unit: milliseconds.
         self.install_time_end = install_time_end
-        # The timestamp when the software update started. Unit: milliseconds.
+        # The start timestamp of the software update. Unit: milliseconds.
         self.install_time_start = install_time_start
-        # The name of the software to be queried.
+        # The name of the software to query.
         self.name = name
-        # Used to mark the starting position for reading. Leave it blank to start from the beginning.
+        # The token that marks the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
         # 
-        # > For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\"s response will contain the NextToken for the next call.
+        # > You do not need to specify this parameter for the first call. The response will include a NextToken for the second call. Subsequent calls will also return a NextToken for the next call.
         self.next_token = next_token
-        # Set the number of software asset fingerprint information items displayed per page during pagination. The default value is **10**, indicating that 10 items of software asset fingerprint information are displayed per page.
+        # The Settings for paging in a paged query. The number of Asset Fingerprints entries for software assets to return on each page. Default value: **10**, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.
         self.page_size = page_size
         # The installation path of the software.
         self.path = path
-        # The name or IP address of the server to be queried.
+        # The name or IP address of the server to query.
         self.remark = remark
+        # The ID of the member accounts in the Resource folder (Alibaba Cloud account).
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
         # The version information of the software.
         self.software_version = software_version
-        # Whether to use the NextToken method to pull asset list data. If this parameter is used, TotalCount will no longer be returned. Values:
+        # Specifies whether to use the NextToken method to retrieve the asset list. If this parameter is used, TotalCount is not returned. Valid values:
         # 
-        # - **true**: Use the NextToken method.
-        # - **false**: Do not use the NextToken method.
+        # - **true**: uses the NextToken method.
+        # - **false**: does not use the NextToken method.
         self.use_next_token = use_next_token
         # The UUID of the server.
         self.uuid = uuid
@@ -84,6 +88,9 @@ class DescribePropertySoftwareDetailRequest(DaraModel):
 
         if self.remark is not None:
             result['Remark'] = self.remark
+
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
 
         if self.software_version is not None:
             result['SoftwareVersion'] = self.software_version
@@ -124,6 +131,9 @@ class DescribePropertySoftwareDetailRequest(DaraModel):
 
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
+
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
 
         if m.get('SoftwareVersion') is not None:
             self.software_version = m.get('SoftwareVersion')

@@ -17,6 +17,7 @@ class GetAssetsPropertyDetailRequest(DaraModel):
         next_token: str = None,
         page_size: int = None,
         remark: str = None,
+        resource_directory_account_id: int = None,
         search_criteria_list: List[main_models.GetAssetsPropertyDetailRequestSearchCriteriaList] = None,
         use_next_token: bool = None,
         uuid: str = None,
@@ -25,7 +26,7 @@ class GetAssetsPropertyDetailRequest(DaraModel):
         # 
         # - **lkm**: kernel module
         # - **autorun**: startup item
-        # - **web_server**: web site
+        # - **web_server**: website
         # 
         # This parameter is required.
         self.biz = biz
@@ -38,18 +39,21 @@ class GetAssetsPropertyDetailRequest(DaraModel):
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+        # The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
         # 
-        # > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.
+        # > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call. The response to each subsequent call contains the NextToken value for the next call.
         self.next_token = next_token
-        # The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.
-        # > Do not leave this parameter empty.
+        # Specifies the maximum number of entries to return on each page for a paged query. The default number of entries returned per page for paging is 20. If this parameter is left empty, 20 entries are returned.
+        # > Specify a value for this parameter.
         self.page_size = page_size
-        # The name or IP address of the server.
+        # The server name or IP address.
         self.remark = remark
-        # The collection of search criteria for querying Asset Fingerprints details.
+        # The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        self.resource_directory_account_id = resource_directory_account_id
+        # The collection of conditions for querying Asset Fingerprints details.
         self.search_criteria_list = search_criteria_list
-        # Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:
+        # Specifies whether to use the NextToken method to retrieve the vulnerability list. If you use this method, TotalCount is not returned. Valid values:
         # 
         # - **true**: uses the NextToken method.
         # - **false**: does not use the NextToken method.
@@ -90,6 +94,9 @@ class GetAssetsPropertyDetailRequest(DaraModel):
         if self.remark is not None:
             result['Remark'] = self.remark
 
+        if self.resource_directory_account_id is not None:
+            result['ResourceDirectoryAccountId'] = self.resource_directory_account_id
+
         result['SearchCriteriaList'] = []
         if self.search_criteria_list is not None:
             for k1 in self.search_criteria_list:
@@ -126,6 +133,9 @@ class GetAssetsPropertyDetailRequest(DaraModel):
         if m.get('Remark') is not None:
             self.remark = m.get('Remark')
 
+        if m.get('ResourceDirectoryAccountId') is not None:
+            self.resource_directory_account_id = m.get('ResourceDirectoryAccountId')
+
         self.search_criteria_list = []
         if m.get('SearchCriteriaList') is not None:
             for k1 in m.get('SearchCriteriaList'):
@@ -146,15 +156,15 @@ class GetAssetsPropertyDetailRequestSearchCriteriaList(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The name of the search criterion. Valid values:
+        # The name of the condition to query. Valid values:
         # - **remarkItemName**: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.
         # 
         # 
-        # > - If **Biz** is set to **web_server**, **remarkItemName** specifies the domain name.
-        # > - If **Biz** is set to **lkm**, **remarkItemName** specifies the module name.
-        # > - If **Biz** is set to **autorun**, **remarkItemName** specifies the path of the startup item.
+        # > - If **Biz** is set to **web_server**, **remarkItemName** specifies that the search condition is the domain name.
+        # > - If **Biz** is set to **lkm**, **remarkItemName** specifies that the search condition is the module name.
+        # > - If **Biz** is set to **autorun**, **remarkItemName** specifies that the search condition is the path of the startup item.
         self.name = name
-        # The value of the search criterion.
+        # The value of the condition.
         self.value = value
 
     def validate(self):
