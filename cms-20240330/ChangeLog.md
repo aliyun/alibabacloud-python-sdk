@@ -1,3 +1,24 @@
+2026-12-10 Version: 10.12.0
+- Support API CreateChat.
+- Support API CreateManagedCollector.
+- Support API DeleteAlertEventIntegrationPolicy.
+- Support API DeleteManagedCollector.
+- Support API GetDigitalEmployeeSkill.
+- Support API GetIncident.
+- Support API GetManagedCollector.
+- Support API GetThreadData.
+- Support API ListAlertEventIntegrationPolicies.
+- Support API ListDigitalEmployeeSkills.
+- Support API ListEventLabelCacheKeys.
+- Support API ListEventLabelCacheValues.
+- Support API ListIncidents.
+- Support API ListManagedCollectorRuntimeVersions.
+- Support API ListManagedCollectors.
+- Support API ListTransformers.
+- Support API RenderAlertMetric.
+- Support API UpdateManagedCollector.
+
+
 2026-12-04 Version: 10.11.2
 - Update API CreateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.licenseKey.
 - Update API CreateDataPipeline: add request parameters body.outputs.$.processors.$.config.target.regionId.

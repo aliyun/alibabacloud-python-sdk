@@ -46,47 +46,47 @@ class ManageAlertRulesUnifiedActionInput(DaraModel):
         self.annotations = annotations
         # The ARMS integration configuration.
         self.arms_integration_config = arms_integration_config
-        # The business source (optional). Examples include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Pass as needed for CREATE, UPDATE, and PATCH.
+        # The business source. This parameter is optional. Valid values include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
         self.biz_source = biz_source
-        # The condition aggregation configuration.
+        # The aggregated condition configuration.
         self.condition_config = condition_config
         # The content template.
         self.content_template = content_template
-        # The data source aggregation configuration.
+        # The aggregated data source configuration.
         self.datasource_config = datasource_config
         # The display name.
         self.display_name = display_name
-        # The alert drill time, in Unix milliseconds. Required by the backend when drillMode is ONE_SHOT. It cannot be later than the current time or earlier than 90 days ago.
+        # The alert drill time, specified as a UNIX timestamp in milliseconds. This parameter is required by the backend when drillMode is set to ONE_SHOT. The time cannot be later than the current time and cannot be more than 90 days before the current time.
         self.drill_eval_time = drill_eval_time
-        # The alert drill mode. Required by the backend when action is DRILL_ALERT. ONE_SHOT specifies a single time point to simulate a complete lifecycle (three events: OCCURRED, PERSISTENT, and RECOVERED). TIME_TRAVEL specifies a time period to simulate round by round according to the rule scheduling interval (OCCURRED, PERSISTENT, ..., RECOVERED).
+        # The alert drill mode. This parameter is required by the backend when action is set to DRILL_ALERT. Valid values: ONE_SHOT: specifies a single point in time to simulate a complete lifecycle, generating three events: OCCURRED, PERSISTENT, and RECOVERED. TIME_TRAVEL: specifies a time range to simulate the lifecycle in multiple rounds based on the rule scheduling interval, generating events from OCCURRED to PERSISTENT and finally RECOVERED.
         self.drill_mode = drill_mode
-        # The alert drill time range, in Unix milliseconds. Required by the backend when drillMode is TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The span between endTime and startTime cannot exceed 1 hour (the backend returns 400 if exceeded). Simulates round by round according to the rule scheduling interval, with a maximum of 500 rounds (the backend returns 400 if exceeded).
+        # The time range for the alert drill, specified as UNIX timestamps in milliseconds. This parameter is required by the backend when drillMode is set to TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The duration between endTime and startTime cannot exceed 1 hour. Otherwise, the backend returns a 400 error. The drill is simulated in multiple rounds based on the rule scheduling interval, with a maximum of 500 rounds. If the number of rounds exceeds 500, the backend returns a 400 error.
         self.drill_time_range = drill_time_range
         # Specifies whether the rule is enabled.
         self.enabled = enabled
         # The labels.
         self.labels = labels
-        # The notification aggregation configuration.
+        # The aggregated notification configuration.
         self.notify_config = notify_config
-        # The observable resource configuration.
+        # The observability resource configuration.
         self.observe_resource_config = observe_resource_config
-        # **[Deprecated]** The monitored object instance ID. Use observeResourceConfig.resources for new integrations. Retained only for compatibility with legacy SDKs.
+        # **[Deprecated]** The ID of the monitored object instance. For new integrations, use observeResourceConfig.resources instead. This parameter is retained only for compatibility with legacy SDKs.
         self.observe_resource_instance_id = observe_resource_instance_id
-        # **[Deprecated]** The monitored object resource type. Use observeResourceConfig.entityType for new integrations. Retained only for compatibility with legacy SDKs.
+        # **[Deprecated]** The resource type of the monitored object. For new integrations, use observeResourceConfig.entityType instead. This parameter is retained only for compatibility with legacy SDKs.
         self.observe_resource_type = observe_resource_type
-        # The query aggregation configuration.
+        # The aggregated query configuration.
         self.query_config = query_config
-        # The root cause analysis (RCA) configuration (optional). Pass as needed for CREATE, UPDATE, and PATCH.
+        # The root cause analysis (RCA) configuration. This parameter is optional. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
         self.rca_config = rca_config
-        # The region ID. Aligned with V1 AlertRule.regionId. The gateway callerRegionId is used if not provided.
+        # The region ID. This parameter aligns with V1 AlertRule.regionId. If this parameter is not provided, the callerRegionId of the gateway is used.
         self.region_id = region_id
-        # The scheduling aggregation configuration.
+        # The aggregated schedule configuration.
         self.schedule_config = schedule_config
-        # The rule UUID. Required for UPDATE and PATCH.
+        # The UUID of the rule. This parameter is required for UPDATE and PATCH operations.
         self.uuid = uuid
-        # The list of rule UUIDs to be deleted (BATCH_DELETE).
+        # The list of UUIDs of the rules to be deleted. This parameter is used for the BATCH_DELETE operation.
         self.uuid_list = uuid_list
-        # The workspace (for CREATE, UPDATE, and other actions).
+        # The workspace. This parameter is used for operations such as CREATE and UPDATE.
         self.workspace = workspace
 
     def validate(self):
@@ -288,9 +288,9 @@ class ManageAlertRulesUnifiedActionInputDrillTimeRange(DaraModel):
         end_time: int = None,
         start_time: int = None,
     ):
-        # The drill end time, in Unix milliseconds. Must be later than the start time, and the span from the start time cannot exceed 1 hour.
+        # The end time of the drill, specified as a UNIX timestamp in milliseconds. The end time must be later than the start time, and the duration between the start time and the end time cannot exceed 1 hour.
         self.end_time = end_time
-        # The drill start time, in Unix milliseconds.
+        # The start time of the drill, specified as a UNIX timestamp in milliseconds.
         self.start_time = start_time
 
     def validate(self):

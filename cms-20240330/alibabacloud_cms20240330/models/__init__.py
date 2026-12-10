@@ -26,6 +26,21 @@ from ._alert_rule_template_apply_record import AlertRuleTemplateApplyRecord
 from ._alert_rule_template_body import AlertRuleTemplateBody
 from ._alert_rule_time_span import AlertRuleTimeSpan
 from ._alert_rule_v2 import AlertRuleV2
+from ._alert_target_conflict_candidate import AlertTargetConflictCandidate
+from ._alert_target_conflict_counts_by_type import AlertTargetConflictCountsByType
+from ._alert_target_conflict_current_result import AlertTargetConflictCurrentResult
+from ._alert_target_conflict_detail import AlertTargetConflictDetail
+from ._alert_target_conflict_detection import AlertTargetConflictDetection
+from ._alert_target_conflict_failure import AlertTargetConflictFailure
+from ._alert_target_conflict_field_row import AlertTargetConflictFieldRow
+from ._alert_target_conflict_field_value import AlertTargetConflictFieldValue
+from ._alert_target_conflict_origin import AlertTargetConflictOrigin
+from ._alert_target_conflict_pair import AlertTargetConflictPair
+from ._alert_target_conflict_policy_preview import AlertTargetConflictPolicyPreview
+from ._alert_target_conflict_prediction import AlertTargetConflictPrediction
+from ._alert_target_conflict_quality_issue import AlertTargetConflictQualityIssue
+from ._alert_target_conflict_scope import AlertTargetConflictScope
+from ._alert_target_conflict_summary import AlertTargetConflictSummary
 from ._apm_composite_compare_config import ApmCompositeCompareConfig
 from ._apm_filter_config import ApmFilterConfig
 from ._apm_measure_config import ApmMeasureConfig
@@ -246,6 +261,9 @@ from ._create_alert_webhook_response import CreateAlertWebhookResponse
 from ._create_biz_trace_request import CreateBizTraceRequest
 from ._create_biz_trace_response_body import CreateBizTraceResponseBody
 from ._create_biz_trace_response import CreateBizTraceResponse
+from ._create_chat_request import CreateChatRequest
+from ._create_chat_response_body import CreateChatResponseBody
+from ._create_chat_response import CreateChatResponse
 from ._create_cloud_resource_response_body import CreateCloudResourceResponseBody
 from ._create_cloud_resource_response import CreateCloudResourceResponse
 from ._create_contact_request import CreateContactRequest
@@ -278,6 +296,9 @@ from ._create_integration_policy_response import CreateIntegrationPolicyResponse
 from ._create_maintain_window_request import CreateMaintainWindowRequest
 from ._create_maintain_window_response_body import CreateMaintainWindowResponseBody
 from ._create_maintain_window_response import CreateMaintainWindowResponse
+from ._create_managed_collector_request import CreateManagedCollectorRequest
+from ._create_managed_collector_response_body import CreateManagedCollectorResponseBody
+from ._create_managed_collector_response import CreateManagedCollectorResponse
 from ._create_memory_store_request import CreateMemoryStoreRequest
 from ._create_memory_store_response_body import CreateMemoryStoreResponseBody
 from ._create_memory_store_response import CreateMemoryStoreResponse
@@ -330,6 +351,9 @@ from ._delete_alert_actions_request import DeleteAlertActionsRequest
 from ._delete_alert_actions_shrink_request import DeleteAlertActionsShrinkRequest
 from ._delete_alert_actions_response_body import DeleteAlertActionsResponseBody
 from ._delete_alert_actions_response import DeleteAlertActionsResponse
+from ._delete_alert_event_integration_policy_request import DeleteAlertEventIntegrationPolicyRequest
+from ._delete_alert_event_integration_policy_response_body import DeleteAlertEventIntegrationPolicyResponseBody
+from ._delete_alert_event_integration_policy_response import DeleteAlertEventIntegrationPolicyResponse
 from ._delete_alert_notify_templates_request import DeleteAlertNotifyTemplatesRequest
 from ._delete_alert_notify_templates_shrink_request import DeleteAlertNotifyTemplatesShrinkRequest
 from ._delete_alert_notify_templates_response_body import DeleteAlertNotifyTemplatesResponseBody
@@ -388,6 +412,9 @@ from ._delete_integration_policy_response import DeleteIntegrationPolicyResponse
 from ._delete_maintain_window_request import DeleteMaintainWindowRequest
 from ._delete_maintain_window_response_body import DeleteMaintainWindowResponseBody
 from ._delete_maintain_window_response import DeleteMaintainWindowResponse
+from ._delete_managed_collector_request import DeleteManagedCollectorRequest
+from ._delete_managed_collector_response_body import DeleteManagedCollectorResponseBody
+from ._delete_managed_collector_response import DeleteManagedCollectorResponse
 from ._delete_memories_request import DeleteMemoriesRequest
 from ._delete_memories_response_body import DeleteMemoriesResponseBody
 from ._delete_memories_response import DeleteMemoriesResponse
@@ -517,6 +544,9 @@ from ._get_dataset_response import GetDatasetResponse
 from ._get_delivery_task_request import GetDeliveryTaskRequest
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBody
 from ._get_delivery_task_response import GetDeliveryTaskResponse
+from ._get_digital_employee_skill_request import GetDigitalEmployeeSkillRequest
+from ._get_digital_employee_skill_response_body import GetDigitalEmployeeSkillResponseBody
+from ._get_digital_employee_skill_response import GetDigitalEmployeeSkillResponse
 from ._get_entity_portrait_request import GetEntityPortraitRequest
 from ._get_entity_portrait_response_body import GetEntityPortraitResponseBody
 from ._get_entity_portrait_response import GetEntityPortraitResponse
@@ -533,6 +563,9 @@ from ._get_entity_store_data_headers import GetEntityStoreDataHeaders
 from ._get_entity_store_data_request import GetEntityStoreDataRequest
 from ._get_entity_store_data_response_body import GetEntityStoreDataResponseBody
 from ._get_entity_store_data_response import GetEntityStoreDataResponse
+from ._get_incident_request import GetIncidentRequest
+from ._get_incident_response_body import GetIncidentResponseBody
+from ._get_incident_response import GetIncidentResponse
 from ._get_integration_policy_request import GetIntegrationPolicyRequest
 from ._get_integration_policy_response_body import GetIntegrationPolicyResponseBody
 from ._get_integration_policy_response import GetIntegrationPolicyResponse
@@ -542,6 +575,9 @@ from ._get_integration_version_for_csresponse import GetIntegrationVersionForCSR
 from ._get_maintain_window_request import GetMaintainWindowRequest
 from ._get_maintain_window_response_body import GetMaintainWindowResponseBody
 from ._get_maintain_window_response import GetMaintainWindowResponse
+from ._get_managed_collector_request import GetManagedCollectorRequest
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBody
+from ._get_managed_collector_response import GetManagedCollectorResponse
 from ._get_memories_request import GetMemoriesRequest
 from ._get_memories_response_body import GetMemoriesResponseBody
 from ._get_memories_response import GetMemoriesResponse
@@ -596,6 +632,9 @@ from ._get_service_task_response import GetServiceTaskResponse
 from ._get_subscription_request import GetSubscriptionRequest
 from ._get_subscription_response_body import GetSubscriptionResponseBody
 from ._get_subscription_response import GetSubscriptionResponse
+from ._get_thread_data_request import GetThreadDataRequest
+from ._get_thread_data_response_body import GetThreadDataResponseBody
+from ._get_thread_data_response import GetThreadDataResponse
 from ._get_umodel_request import GetUmodelRequest
 from ._get_umodel_response_body import GetUmodelResponseBody
 from ._get_umodel_response import GetUmodelResponse
@@ -622,6 +661,9 @@ from ._list_alert_actions_request import ListAlertActionsRequest
 from ._list_alert_actions_shrink_request import ListAlertActionsShrinkRequest
 from ._list_alert_actions_response_body import ListAlertActionsResponseBody
 from ._list_alert_actions_response import ListAlertActionsResponse
+from ._list_alert_event_integration_policies_request import ListAlertEventIntegrationPoliciesRequest
+from ._list_alert_event_integration_policies_response_body import ListAlertEventIntegrationPoliciesResponseBody
+from ._list_alert_event_integration_policies_response import ListAlertEventIntegrationPoliciesResponse
 from ._list_alert_histories_request import ListAlertHistoriesRequest
 from ._list_alert_histories_shrink_request import ListAlertHistoriesShrinkRequest
 from ._list_alert_histories_response_body import ListAlertHistoriesResponseBody
@@ -665,6 +707,18 @@ from ._list_delivery_tasks_request import ListDeliveryTasksRequest
 from ._list_delivery_tasks_shrink_request import ListDeliveryTasksShrinkRequest
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBody
 from ._list_delivery_tasks_response import ListDeliveryTasksResponse
+from ._list_digital_employee_skills_request import ListDigitalEmployeeSkillsRequest
+from ._list_digital_employee_skills_response_body import ListDigitalEmployeeSkillsResponseBody
+from ._list_digital_employee_skills_response import ListDigitalEmployeeSkillsResponse
+from ._list_event_label_cache_keys_request import ListEventLabelCacheKeysRequest
+from ._list_event_label_cache_keys_response_body import ListEventLabelCacheKeysResponseBody
+from ._list_event_label_cache_keys_response import ListEventLabelCacheKeysResponse
+from ._list_event_label_cache_values_request import ListEventLabelCacheValuesRequest
+from ._list_event_label_cache_values_response_body import ListEventLabelCacheValuesResponseBody
+from ._list_event_label_cache_values_response import ListEventLabelCacheValuesResponse
+from ._list_incidents_request import ListIncidentsRequest
+from ._list_incidents_response_body import ListIncidentsResponseBody
+from ._list_incidents_response import ListIncidentsResponse
 from ._list_integration_policies_request import ListIntegrationPoliciesRequest
 from ._list_integration_policies_shrink_request import ListIntegrationPoliciesShrinkRequest
 from ._list_integration_policies_response_body import ListIntegrationPoliciesResponseBody
@@ -693,6 +747,12 @@ from ._list_integration_policy_storage_requirements_response import ListIntegrat
 from ._list_maintain_windows_request import ListMaintainWindowsRequest
 from ._list_maintain_windows_response_body import ListMaintainWindowsResponseBody
 from ._list_maintain_windows_response import ListMaintainWindowsResponse
+from ._list_managed_collector_runtime_versions_request import ListManagedCollectorRuntimeVersionsRequest
+from ._list_managed_collector_runtime_versions_response_body import ListManagedCollectorRuntimeVersionsResponseBody
+from ._list_managed_collector_runtime_versions_response import ListManagedCollectorRuntimeVersionsResponse
+from ._list_managed_collectors_request import ListManagedCollectorsRequest
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBody
+from ._list_managed_collectors_response import ListManagedCollectorsResponse
 from ._list_memory_stores_request import ListMemoryStoresRequest
 from ._list_memory_stores_response_body import ListMemoryStoresResponseBody
 from ._list_memory_stores_response import ListMemoryStoresResponse
@@ -740,6 +800,9 @@ from ._list_tag_resources_request import ListTagResourcesRequest
 from ._list_tag_resources_shrink_request import ListTagResourcesShrinkRequest
 from ._list_tag_resources_response_body import ListTagResourcesResponseBody
 from ._list_tag_resources_response import ListTagResourcesResponse
+from ._list_transformers_request import ListTransformersRequest
+from ._list_transformers_response_body import ListTransformersResponseBody
+from ._list_transformers_response import ListTransformersResponse
 from ._list_user_notify_histories_request import ListUserNotifyHistoriesRequest
 from ._list_user_notify_histories_response_body import ListUserNotifyHistoriesResponseBody
 from ._list_user_notify_histories_response import ListUserNotifyHistoriesResponse
@@ -771,6 +834,10 @@ from ._query_entity_portrait_response import QueryEntityPortraitResponse
 from ._reflect_entity_portrait_request import ReflectEntityPortraitRequest
 from ._reflect_entity_portrait_response_body import ReflectEntityPortraitResponseBody
 from ._reflect_entity_portrait_response import ReflectEntityPortraitResponse
+from ._render_alert_metric_request import RenderAlertMetricRequest
+from ._render_alert_metric_shrink_request import RenderAlertMetricShrinkRequest
+from ._render_alert_metric_response_body import RenderAlertMetricResponseBody
+from ._render_alert_metric_response import RenderAlertMetricResponse
 from ._resend_verify_activate_request import ResendVerifyActivateRequest
 from ._resend_verify_activate_response_body import ResendVerifyActivateResponseBody
 from ._resend_verify_activate_response import ResendVerifyActivateResponse
@@ -837,6 +904,9 @@ from ._update_integration_policy_response import UpdateIntegrationPolicyResponse
 from ._update_maintain_window_request import UpdateMaintainWindowRequest
 from ._update_maintain_window_response_body import UpdateMaintainWindowResponseBody
 from ._update_maintain_window_response import UpdateMaintainWindowResponse
+from ._update_managed_collector_request import UpdateManagedCollectorRequest
+from ._update_managed_collector_response_body import UpdateManagedCollectorResponseBody
+from ._update_managed_collector_response import UpdateManagedCollectorResponse
 from ._update_memory_request import UpdateMemoryRequest
 from ._update_memory_response_body import UpdateMemoryResponseBody
 from ._update_memory_response import UpdateMemoryResponse
@@ -1010,6 +1080,9 @@ from ._create_alert_action_request import CreateAlertActionRequestMnsParam
 from ._create_alert_action_request import CreateAlertActionRequestPagerDutyParam
 from ._create_alert_action_request import CreateAlertActionRequestSlsParam
 from ._create_alert_action_request import CreateAlertActionRequestWebhookParam
+from ._create_chat_request import CreateChatRequestMessagesContents
+from ._create_chat_request import CreateChatRequestMessages
+from ._create_chat_response_body import CreateChatResponseBodyMessages
 from ._create_context_store_request import CreateContextStoreRequestConfigSource
 from ._create_context_store_request import CreateContextStoreRequestConfig
 from ._create_context_store_request import CreateContextStoreRequestDataset
@@ -1077,6 +1150,10 @@ from ._create_delivery_task_request import CreateDeliveryTaskRequestTags
 from ._create_integration_policy_request import CreateIntegrationPolicyRequestEntityGroup
 from ._create_integration_policy_request import CreateIntegrationPolicyRequestTags
 from ._create_integration_policy_response_body import CreateIntegrationPolicyResponseBodyPolicy
+from ._create_managed_collector_request import CreateManagedCollectorRequestSpecNetwork
+from ._create_managed_collector_request import CreateManagedCollectorRequestSpec
+from ._create_managed_collector_request import CreateManagedCollectorRequestTelemetry
+from ._create_managed_collector_response_body import CreateManagedCollectorResponseBodyValidation
 from ._create_memory_store_request import CreateMemoryStoreRequestTraceSourceConfig
 from ._create_oncall_schedule_request import CreateOncallScheduleRequestRotations
 from ._create_oncall_schedule_request import CreateOncallScheduleRequestSubstitudes
@@ -1168,6 +1245,7 @@ from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliver
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTaskSinkList
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTaskTags
 from ._get_delivery_task_response_body import GetDeliveryTaskResponseBodyDeliveryTask
+from ._get_digital_employee_skill_response_body import GetDigitalEmployeeSkillResponseBodyFiles
 from ._get_entity_portrait_response_body import GetEntityPortraitResponseBodySectionsSourceDocuments
 from ._get_entity_portrait_response_body import GetEntityPortraitResponseBodySections
 from ._get_entity_portrait_graph_response_body import GetEntityPortraitGraphResponseBodyEdges
@@ -1186,6 +1264,13 @@ from ._get_integration_policy_response_body import GetIntegrationPolicyResponseB
 from ._get_integration_policy_response_body import GetIntegrationPolicyResponseBodyPolicyManagedInfo
 from ._get_integration_policy_response_body import GetIntegrationPolicyResponseBodyPolicyTags
 from ._get_integration_policy_response_body import GetIntegrationPolicyResponseBodyPolicy
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorEndpoint
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorLastChange
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorNetwork
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorTelemetryLogs
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorTelemetryMetrics
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollectorTelemetry
+from ._get_managed_collector_response_body import GetManagedCollectorResponseBodyCollector
 from ._get_memories_response_body import GetMemoriesResponseBodyRelations
 from ._get_memories_response_body import GetMemoriesResponseBodyResults
 from ._get_memory_history_response_body import GetMemoryHistoryResponseBodyResultsInput
@@ -1213,6 +1298,8 @@ from ._get_service_response_body import GetServiceResponseBodyServiceTags
 from ._get_service_response_body import GetServiceResponseBodyService
 from ._get_service_observability_response_body import GetServiceObservabilityResponseBodyEntryPointInfo
 from ._get_service_record_response_body import GetServiceRecordResponseBodyRecord
+from ._get_thread_data_response_body import GetThreadDataResponseBodyDataMessages
+from ._get_thread_data_response_body import GetThreadDataResponseBodyData
 from ._get_umodel_response_body import GetUmodelResponseBodyCommonSchemaRef
 from ._get_umodel_common_schema_ref_response_body import GetUmodelCommonSchemaRefResponseBodyCommonSchemaRef
 from ._get_umodel_data_response_body import GetUmodelDataResponseBodyErrors
@@ -1283,6 +1370,7 @@ from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDel
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasksSinkList
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasksTags
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasks
+from ._list_digital_employee_skills_response_body import ListDigitalEmployeeSkillsResponseBodySkills
 from ._list_integration_policies_request import ListIntegrationPoliciesRequestTag
 from ._list_integration_policies_response_body import ListIntegrationPoliciesResponseBodyPoliciesBindResource
 from ._list_integration_policies_response_body import ListIntegrationPoliciesResponseBodyPoliciesEntityGroupEntityRulesAnnotations
@@ -1317,6 +1405,14 @@ from ._list_integration_policy_storage_requirements_response_body import ListInt
 from ._list_integration_policy_storage_requirements_response_body import ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirementsSpec
 from ._list_integration_policy_storage_requirements_response_body import ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirementsStatus
 from ._list_integration_policy_storage_requirements_response_body import ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirements
+from ._list_managed_collector_runtime_versions_response_body import ListManagedCollectorRuntimeVersionsResponseBodyItems
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsEndpoint
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsLastChange
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsNetwork
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsTelemetryLogs
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsTelemetryMetrics
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItemsTelemetry
+from ._list_managed_collectors_response_body import ListManagedCollectorsResponseBodyItems
 from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyMemoryStores
 from ._list_oncall_schedules_response_body import ListOncallSchedulesResponseBodyOncallSchedulesRotations
 from ._list_oncall_schedules_response_body import ListOncallSchedulesResponseBodyOncallSchedulesSubstitudes
@@ -1447,6 +1543,8 @@ from ._update_data_pipeline_response_body import UpdateDataPipelineResponseBodyP
 from ._update_data_pipeline_response_body import UpdateDataPipelineResponseBodyPipeline
 from ._update_delivery_task_request import UpdateDeliveryTaskRequestSinkList
 from ._update_integration_policy_request import UpdateIntegrationPolicyRequestTags
+from ._update_managed_collector_request import UpdateManagedCollectorRequestTelemetry
+from ._update_managed_collector_response_body import UpdateManagedCollectorResponseBodyValidation
 from ._update_oncall_schedule_request import UpdateOncallScheduleRequestRotations
 from ._update_oncall_schedule_request import UpdateOncallScheduleRequestSubstitudes
 from ._update_pipeline_request import UpdatePipelineRequestExecutePolicyRunOnce
@@ -1485,6 +1583,21 @@ __all__ = [
     AlertRuleTemplateBody,
     AlertRuleTimeSpan,
     AlertRuleV2,
+    AlertTargetConflictCandidate,
+    AlertTargetConflictCountsByType,
+    AlertTargetConflictCurrentResult,
+    AlertTargetConflictDetail,
+    AlertTargetConflictDetection,
+    AlertTargetConflictFailure,
+    AlertTargetConflictFieldRow,
+    AlertTargetConflictFieldValue,
+    AlertTargetConflictOrigin,
+    AlertTargetConflictPair,
+    AlertTargetConflictPolicyPreview,
+    AlertTargetConflictPrediction,
+    AlertTargetConflictQualityIssue,
+    AlertTargetConflictScope,
+    AlertTargetConflictSummary,
     ApmCompositeCompareConfig,
     ApmFilterConfig,
     ApmMeasureConfig,
@@ -1705,6 +1818,9 @@ __all__ = [
     CreateBizTraceRequest,
     CreateBizTraceResponseBody,
     CreateBizTraceResponse,
+    CreateChatRequest,
+    CreateChatResponseBody,
+    CreateChatResponse,
     CreateCloudResourceResponseBody,
     CreateCloudResourceResponse,
     CreateContactRequest,
@@ -1737,6 +1853,9 @@ __all__ = [
     CreateMaintainWindowRequest,
     CreateMaintainWindowResponseBody,
     CreateMaintainWindowResponse,
+    CreateManagedCollectorRequest,
+    CreateManagedCollectorResponseBody,
+    CreateManagedCollectorResponse,
     CreateMemoryStoreRequest,
     CreateMemoryStoreResponseBody,
     CreateMemoryStoreResponse,
@@ -1789,6 +1908,9 @@ __all__ = [
     DeleteAlertActionsShrinkRequest,
     DeleteAlertActionsResponseBody,
     DeleteAlertActionsResponse,
+    DeleteAlertEventIntegrationPolicyRequest,
+    DeleteAlertEventIntegrationPolicyResponseBody,
+    DeleteAlertEventIntegrationPolicyResponse,
     DeleteAlertNotifyTemplatesRequest,
     DeleteAlertNotifyTemplatesShrinkRequest,
     DeleteAlertNotifyTemplatesResponseBody,
@@ -1847,6 +1969,9 @@ __all__ = [
     DeleteMaintainWindowRequest,
     DeleteMaintainWindowResponseBody,
     DeleteMaintainWindowResponse,
+    DeleteManagedCollectorRequest,
+    DeleteManagedCollectorResponseBody,
+    DeleteManagedCollectorResponse,
     DeleteMemoriesRequest,
     DeleteMemoriesResponseBody,
     DeleteMemoriesResponse,
@@ -1976,6 +2101,9 @@ __all__ = [
     GetDeliveryTaskRequest,
     GetDeliveryTaskResponseBody,
     GetDeliveryTaskResponse,
+    GetDigitalEmployeeSkillRequest,
+    GetDigitalEmployeeSkillResponseBody,
+    GetDigitalEmployeeSkillResponse,
     GetEntityPortraitRequest,
     GetEntityPortraitResponseBody,
     GetEntityPortraitResponse,
@@ -1992,6 +2120,9 @@ __all__ = [
     GetEntityStoreDataRequest,
     GetEntityStoreDataResponseBody,
     GetEntityStoreDataResponse,
+    GetIncidentRequest,
+    GetIncidentResponseBody,
+    GetIncidentResponse,
     GetIntegrationPolicyRequest,
     GetIntegrationPolicyResponseBody,
     GetIntegrationPolicyResponse,
@@ -2001,6 +2132,9 @@ __all__ = [
     GetMaintainWindowRequest,
     GetMaintainWindowResponseBody,
     GetMaintainWindowResponse,
+    GetManagedCollectorRequest,
+    GetManagedCollectorResponseBody,
+    GetManagedCollectorResponse,
     GetMemoriesRequest,
     GetMemoriesResponseBody,
     GetMemoriesResponse,
@@ -2055,6 +2189,9 @@ __all__ = [
     GetSubscriptionRequest,
     GetSubscriptionResponseBody,
     GetSubscriptionResponse,
+    GetThreadDataRequest,
+    GetThreadDataResponseBody,
+    GetThreadDataResponse,
     GetUmodelRequest,
     GetUmodelResponseBody,
     GetUmodelResponse,
@@ -2081,6 +2218,9 @@ __all__ = [
     ListAlertActionsShrinkRequest,
     ListAlertActionsResponseBody,
     ListAlertActionsResponse,
+    ListAlertEventIntegrationPoliciesRequest,
+    ListAlertEventIntegrationPoliciesResponseBody,
+    ListAlertEventIntegrationPoliciesResponse,
     ListAlertHistoriesRequest,
     ListAlertHistoriesShrinkRequest,
     ListAlertHistoriesResponseBody,
@@ -2124,6 +2264,18 @@ __all__ = [
     ListDeliveryTasksShrinkRequest,
     ListDeliveryTasksResponseBody,
     ListDeliveryTasksResponse,
+    ListDigitalEmployeeSkillsRequest,
+    ListDigitalEmployeeSkillsResponseBody,
+    ListDigitalEmployeeSkillsResponse,
+    ListEventLabelCacheKeysRequest,
+    ListEventLabelCacheKeysResponseBody,
+    ListEventLabelCacheKeysResponse,
+    ListEventLabelCacheValuesRequest,
+    ListEventLabelCacheValuesResponseBody,
+    ListEventLabelCacheValuesResponse,
+    ListIncidentsRequest,
+    ListIncidentsResponseBody,
+    ListIncidentsResponse,
     ListIntegrationPoliciesRequest,
     ListIntegrationPoliciesShrinkRequest,
     ListIntegrationPoliciesResponseBody,
@@ -2152,6 +2304,12 @@ __all__ = [
     ListMaintainWindowsRequest,
     ListMaintainWindowsResponseBody,
     ListMaintainWindowsResponse,
+    ListManagedCollectorRuntimeVersionsRequest,
+    ListManagedCollectorRuntimeVersionsResponseBody,
+    ListManagedCollectorRuntimeVersionsResponse,
+    ListManagedCollectorsRequest,
+    ListManagedCollectorsResponseBody,
+    ListManagedCollectorsResponse,
     ListMemoryStoresRequest,
     ListMemoryStoresResponseBody,
     ListMemoryStoresResponse,
@@ -2199,6 +2357,9 @@ __all__ = [
     ListTagResourcesShrinkRequest,
     ListTagResourcesResponseBody,
     ListTagResourcesResponse,
+    ListTransformersRequest,
+    ListTransformersResponseBody,
+    ListTransformersResponse,
     ListUserNotifyHistoriesRequest,
     ListUserNotifyHistoriesResponseBody,
     ListUserNotifyHistoriesResponse,
@@ -2230,6 +2391,10 @@ __all__ = [
     ReflectEntityPortraitRequest,
     ReflectEntityPortraitResponseBody,
     ReflectEntityPortraitResponse,
+    RenderAlertMetricRequest,
+    RenderAlertMetricShrinkRequest,
+    RenderAlertMetricResponseBody,
+    RenderAlertMetricResponse,
     ResendVerifyActivateRequest,
     ResendVerifyActivateResponseBody,
     ResendVerifyActivateResponse,
@@ -2296,6 +2461,9 @@ __all__ = [
     UpdateMaintainWindowRequest,
     UpdateMaintainWindowResponseBody,
     UpdateMaintainWindowResponse,
+    UpdateManagedCollectorRequest,
+    UpdateManagedCollectorResponseBody,
+    UpdateManagedCollectorResponse,
     UpdateMemoryRequest,
     UpdateMemoryResponseBody,
     UpdateMemoryResponse,
@@ -2469,6 +2637,9 @@ __all__ = [
     CreateAlertActionRequestPagerDutyParam,
     CreateAlertActionRequestSlsParam,
     CreateAlertActionRequestWebhookParam,
+    CreateChatRequestMessagesContents,
+    CreateChatRequestMessages,
+    CreateChatResponseBodyMessages,
     CreateContextStoreRequestConfigSource,
     CreateContextStoreRequestConfig,
     CreateContextStoreRequestDataset,
@@ -2536,6 +2707,10 @@ __all__ = [
     CreateIntegrationPolicyRequestEntityGroup,
     CreateIntegrationPolicyRequestTags,
     CreateIntegrationPolicyResponseBodyPolicy,
+    CreateManagedCollectorRequestSpecNetwork,
+    CreateManagedCollectorRequestSpec,
+    CreateManagedCollectorRequestTelemetry,
+    CreateManagedCollectorResponseBodyValidation,
     CreateMemoryStoreRequestTraceSourceConfig,
     CreateOncallScheduleRequestRotations,
     CreateOncallScheduleRequestSubstitudes,
@@ -2627,6 +2802,7 @@ __all__ = [
     GetDeliveryTaskResponseBodyDeliveryTaskSinkList,
     GetDeliveryTaskResponseBodyDeliveryTaskTags,
     GetDeliveryTaskResponseBodyDeliveryTask,
+    GetDigitalEmployeeSkillResponseBodyFiles,
     GetEntityPortraitResponseBodySectionsSourceDocuments,
     GetEntityPortraitResponseBodySections,
     GetEntityPortraitGraphResponseBodyEdges,
@@ -2645,6 +2821,13 @@ __all__ = [
     GetIntegrationPolicyResponseBodyPolicyManagedInfo,
     GetIntegrationPolicyResponseBodyPolicyTags,
     GetIntegrationPolicyResponseBodyPolicy,
+    GetManagedCollectorResponseBodyCollectorEndpoint,
+    GetManagedCollectorResponseBodyCollectorLastChange,
+    GetManagedCollectorResponseBodyCollectorNetwork,
+    GetManagedCollectorResponseBodyCollectorTelemetryLogs,
+    GetManagedCollectorResponseBodyCollectorTelemetryMetrics,
+    GetManagedCollectorResponseBodyCollectorTelemetry,
+    GetManagedCollectorResponseBodyCollector,
     GetMemoriesResponseBodyRelations,
     GetMemoriesResponseBodyResults,
     GetMemoryHistoryResponseBodyResultsInput,
@@ -2672,6 +2855,8 @@ __all__ = [
     GetServiceResponseBodyService,
     GetServiceObservabilityResponseBodyEntryPointInfo,
     GetServiceRecordResponseBodyRecord,
+    GetThreadDataResponseBodyDataMessages,
+    GetThreadDataResponseBodyData,
     GetUmodelResponseBodyCommonSchemaRef,
     GetUmodelCommonSchemaRefResponseBodyCommonSchemaRef,
     GetUmodelDataResponseBodyErrors,
@@ -2742,6 +2927,7 @@ __all__ = [
     ListDeliveryTasksResponseBodyDeliveryTasksSinkList,
     ListDeliveryTasksResponseBodyDeliveryTasksTags,
     ListDeliveryTasksResponseBodyDeliveryTasks,
+    ListDigitalEmployeeSkillsResponseBodySkills,
     ListIntegrationPoliciesRequestTag,
     ListIntegrationPoliciesResponseBodyPoliciesBindResource,
     ListIntegrationPoliciesResponseBodyPoliciesEntityGroupEntityRulesAnnotations,
@@ -2776,6 +2962,14 @@ __all__ = [
     ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirementsSpec,
     ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirementsStatus,
     ListIntegrationPolicyStorageRequirementsResponseBodyStorageRequirements,
+    ListManagedCollectorRuntimeVersionsResponseBodyItems,
+    ListManagedCollectorsResponseBodyItemsEndpoint,
+    ListManagedCollectorsResponseBodyItemsLastChange,
+    ListManagedCollectorsResponseBodyItemsNetwork,
+    ListManagedCollectorsResponseBodyItemsTelemetryLogs,
+    ListManagedCollectorsResponseBodyItemsTelemetryMetrics,
+    ListManagedCollectorsResponseBodyItemsTelemetry,
+    ListManagedCollectorsResponseBodyItems,
     ListMemoryStoresResponseBodyMemoryStores,
     ListOncallSchedulesResponseBodyOncallSchedulesRotations,
     ListOncallSchedulesResponseBodyOncallSchedulesSubstitudes,
@@ -2906,6 +3100,8 @@ __all__ = [
     UpdateDataPipelineResponseBodyPipeline,
     UpdateDeliveryTaskRequestSinkList,
     UpdateIntegrationPolicyRequestTags,
+    UpdateManagedCollectorRequestTelemetry,
+    UpdateManagedCollectorResponseBodyValidation,
     UpdateOncallScheduleRequestRotations,
     UpdateOncallScheduleRequestSubstitudes,
     UpdatePipelineRequestExecutePolicyRunOnce,
