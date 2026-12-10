@@ -14,7 +14,7 @@ class GetAutoClusterEstimatedUtilityResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The result of the query for the estimated benefits of automatic clustering for the tenant.
+        # The result of the query on the estimated benefits of auto-clustering for the tenant.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -22,7 +22,7 @@ class GetAutoClusterEstimatedUtilityResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -85,11 +85,11 @@ class GetAutoClusterEstimatedUtilityResponseBodyData(DaraModel):
         self.benefit_job_count = benefit_job_count
         # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.cu_usage = cu_usage
-        # The actual date of the analysis batch used to summarize the estimated benefits, in the yyyyMMdd format.
+        # The actual date of the analysis batch used to aggregate the estimated benefits, in the yyyyMMdd format.
         self.date = date
         # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.saved_cu = saved_cu
-        # The total estimated amount of Shuffle data that can be saved by the eligible job instances, in GB.
+        # The total estimated volume of shuffle data that can be saved by the eligible job instances, in GB.
         self.saved_shuffle = saved_shuffle
         # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.saved_time = saved_time

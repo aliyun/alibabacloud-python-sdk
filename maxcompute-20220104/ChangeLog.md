@@ -1,3 +1,10 @@
+2026-12-10 Version: 8.2.1
+- Update API GetConversationMessages: add response parameters Body.data.executionError.
+- Update API ListArtifacts: add request parameters reportPath.
+- Update API ListArtifacts: add response parameters Body.data.reportContent.
+- Update API ListArtifacts: add response parameters Body.data.sharedSystemTask.
+
+
 2026-12-07 Version: 8.2.0
 - Support API GetDiagnosisCount.
 - Support API GetDisasterRecovery.

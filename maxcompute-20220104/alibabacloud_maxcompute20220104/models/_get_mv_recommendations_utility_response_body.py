@@ -14,7 +14,7 @@ class GetMvRecommendationsUtilityResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The statistics on jobs and compute volume for materialized view recommendations.
+        # The job and compute volume statistics for materialized view recommendations.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -22,7 +22,7 @@ class GetMvRecommendationsUtilityResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting issues.
         self.request_id = request_id
 
     def validate(self):
@@ -89,29 +89,29 @@ class GetMvRecommendationsUtilityResponseBodyData(DaraModel):
         total_cost_cu: float = None,
         total_instance_count: int = None,
     ):
-        # The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.
+        # The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.
         self.calculation_rate = calculation_rate
-        # The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.
+        # The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.
         self.cost_cu_rate = cost_cu_rate
         # The estimated compute volume required to create all recommended materialized views. For the unit, see cseTotalCalculationUnit.
         self.cse_total_calculation = cse_total_calculation
-        # The conversion unit for the estimated compute volume required to create all recommended views.
+        # The unit of the estimated compute volume for creating all recommended views.
         self.cse_total_calculation_unit = cse_total_calculation_unit
         # The date of the recommendation statistics, in the yyyyMMdd format.
         self.ds = ds
-        # The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.
+        # The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.
         self.effected_calculation = effected_calculation
-        # The conversion unit for the compute volume of jobs that may benefit.
+        # The unit of the compute volume for potentially benefiting jobs.
         self.effected_calculation_unit = effected_calculation_unit
-        # The compute resource usage consumed by jobs that may benefit, in CU hours.
+        # The compute resource usage consumed by potentially benefiting jobs, in CU hours.
         self.effected_cost_cu = effected_cost_cu
         # The number of job instances that may benefit from materialized view recommendations.
         self.effected_instance_count = effected_instance_count
-        # **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level aggregation.
+        # **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level summaries.
         self.project_name = project_name
         # The compute volume of jobs within the statistical scope. For the unit, see totalCalculationUnit.
         self.total_calculation = total_calculation
-        # The conversion unit for the total compute volume.
+        # The unit of the total compute volume.
         self.total_calculation_unit = total_calculation_unit
         # The compute resource usage consumed by jobs, in CU hours.
         self.total_cost_cu = total_cost_cu

@@ -9,7 +9,7 @@ class ListDisasterRecoveryAzRequest(DaraModel):
         self,
         region: str = None,
     ):
-        # The region ID used when querying the compute quota of the project. If omitted, the region of the current request is used.
+        # The region ID used when querying the compute quotas of the project. If omitted, the region of the current request is used.
         self.region = region
 
     def validate(self):

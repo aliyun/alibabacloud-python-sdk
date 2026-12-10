@@ -13,9 +13,12 @@ class ListAutoClusterSuggestionRequest(DaraModel):
         page_size: int = None,
         sort_field: str = None,
     ):
-        # The date of the analysis batch in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
+        # The date of the analysis batch, in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
         self.date = date
-        # The sort order. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.
+        # The sort order. Valid values:
+        # - true: Ascending order.
+        # - false: Descending order.
+        # Default value: false.
         self.order = order
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number

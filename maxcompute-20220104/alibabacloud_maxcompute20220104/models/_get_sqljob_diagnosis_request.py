@@ -13,13 +13,13 @@ class GetSQLJobDiagnosisRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The SQL job instance ID.
+        # The ID of the SQL job instance.
         self.instance_id = instance_id
-        # The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.
+        # The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.
         self.job_insight_id = job_insight_id
         # The name of the MaxCompute project to which the job instance belongs.
         self.project_name = project_name
-        # The region ID. If omitted, the region where the current request is initiated is used.
+        # The region ID. If omitted, the region where the current request is made is used.
         self.region = region
         # The tenant ID. If omitted, the tenant to which the current request belongs is used.
         self.tenant_id = tenant_id

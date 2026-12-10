@@ -15,7 +15,7 @@ class ListAllTenantRolesResponseBody(DaraModel):
     ):
         # The list of tenant roles.
         self.data = data
-        # The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
+        # The unique ID of the API request. You can provide this ID to troubleshoot API call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -92,7 +92,7 @@ class ListAllTenantRolesResponseBodyDataRoles(DaraModel):
     ):
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.acl = acl
-        # The name of the tenant role. You can query role names by calling ListAllTenantRoles.
+        # The name of the tenant role. You can query the name by calling ListAllTenantRoles.
         self.name = name
         # **[Deprecated]** Do not rely on this field. Query policies by calling GetTenantRolePolicy.
         self.policy = policy

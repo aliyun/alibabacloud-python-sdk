@@ -21,9 +21,9 @@ class GetErrorMsgResponseBody(DaraModel):
         self.error_code = error_code
         # The error message. This field is empty if the operation is successful.
         self.error_msg = error_msg
-        # The HTTP status code in the response body. This field is empty if the query is successful.
+        # The status code in the response body. This field is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID for troubleshooting.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

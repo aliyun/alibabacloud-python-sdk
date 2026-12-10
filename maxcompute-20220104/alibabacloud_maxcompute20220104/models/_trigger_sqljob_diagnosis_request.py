@@ -22,7 +22,7 @@ class TriggerSQLJobDiagnosisRequest(DaraModel):
         self.project_name = project_name
         # The region ID. If omitted, the region of the current request is used.
         self.region = region
-        # The tenant ID. If omitted, the tenant of the current request is used.
+        # The tenant ID. If omitted, the tenant to which the current request belongs is used.
         self.tenant_id = tenant_id
 
     def validate(self):

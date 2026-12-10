@@ -15,7 +15,7 @@ class SaveLogviewResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The file stream in the HTTP response. Read this stream upon a successful download.
+        # The file stream read from the HTTP response upon a successful download.
         self.data = data
         # The error code. This field is empty upon success.
         self.error_code = error_code
@@ -23,7 +23,7 @@ class SaveLogviewResponseBody(DaraModel):
         self.error_msg = error_msg
         # The status code in the response body. This field is empty upon a successful query.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

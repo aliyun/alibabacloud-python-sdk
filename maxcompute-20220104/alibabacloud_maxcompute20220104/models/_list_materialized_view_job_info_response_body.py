@@ -16,7 +16,7 @@ class ListMaterializedViewJobInfoResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The details of materialized view jobs and pagination information.
+        # The details and pagination information of materialized view jobs.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -87,7 +87,7 @@ class ListMaterializedViewJobInfoResponseBodyData(DaraModel):
         self.page_number = page_number
         # The current number of entries per page.
         self.page_size = page_size
-        # The total number of records that meet the conditions.
+        # The total number of records that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -161,11 +161,11 @@ class ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoList(Dar
         self.cost_cu = cost_cu
         # The running duration of the job, in seconds.
         self.cost_time = cost_time
-        # The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.
+        # The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.
         self.ext_node_id = ext_node_id
-        # The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.
+        # The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.
         self.ext_project_id = ext_project_id
-        # The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.
+        # The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.
         self.ext_task_id = ext_task_id
         # The ID of the job instance that uses the materialized view.
         self.inst_id = inst_id

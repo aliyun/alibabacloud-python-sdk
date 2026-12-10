@@ -23,7 +23,7 @@ class GetOperationHistoryResponseBody(DaraModel):
         self.error_msg = error_msg
         # The status code in the response body. This field is empty when the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use it to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

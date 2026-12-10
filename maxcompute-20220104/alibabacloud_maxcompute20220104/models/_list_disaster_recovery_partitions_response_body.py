@@ -16,7 +16,7 @@ class ListDisasterRecoveryPartitionsResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The zone-disaster recovery partition query results for the project and table.
+        # The query results of zone-disaster recovery partitions for the project and table.
         self.data = data
         # The error code. This parameter is empty if the query is successful.
         self.error_code = error_code
@@ -149,19 +149,19 @@ class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions
         schema_name: str = None,
         table_name: str = None,
     ):
-        # The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.
+        # The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.
         self.az_status = az_status
         # The logical data size of the partition, in bytes.
         self.data_size = data_size
-        # Not returned by the current API operation.
+        # This parameter is not returned by the current API operation.
         self.id = id
-        # The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.
+        # The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.
         self.last_modified_time = last_modified_time
         # The name of the partition.
         self.partition_name = partition_name
         # The name of the project to which the partition belongs.
         self.project_name = project_name
-        # Not returned by the current API operation.
+        # This parameter is not returned by the current API operation.
         self.region = region
         # The name of the schema to which the partition belongs.
         self.schema_name = schema_name

@@ -152,7 +152,7 @@ class GetSQLJobDiagnosisResponseBodyDataSceneResults(DaraModel):
         self.params = params
         # The display name of the diagnostic scenario.
         self.scene = scene
-        # The tag of the job diagnostic scenario.
+        # The identifier of the job diagnostic scenario.
         self.scene_tag = scene_tag
         # The summary of the diagnostic results for the current scenario.
         self.summary = summary

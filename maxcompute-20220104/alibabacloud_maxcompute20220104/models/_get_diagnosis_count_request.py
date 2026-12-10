@@ -10,11 +10,11 @@ class GetDiagnosisCountRequest(DaraModel):
         from_: int = None,
         to: int = None,
     ):
-        # The start time of the query, specified as a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
+        # The start time of the query. Specify a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The end time of the query, specified as a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values must not exceed 604,800 seconds.
+        # The end time of the query. Specify a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values cannot exceed 604,800 seconds.
         # 
         # This parameter is required.
         self.to = to

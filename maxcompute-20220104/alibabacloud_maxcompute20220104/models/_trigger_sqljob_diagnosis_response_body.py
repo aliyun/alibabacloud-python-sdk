@@ -14,15 +14,15 @@ class TriggerSQLJobDiagnosisResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The information about the real-time diagnostic task.
+        # The real-time diagnostic task information.
         self.data = data
         # The error code. This parameter is empty if the request is successful.
         self.error_code = error_code
         # The error message. This parameter is empty if the request is successful.
         self.error_msg = error_msg
-        # The status code in the response body. This parameter is empty if the request is successful.
+        # The status code in the response body. This parameter is empty if the query is successful.
         self.http_code = http_code
-        # The unique ID of the request, which can be used for troubleshooting.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

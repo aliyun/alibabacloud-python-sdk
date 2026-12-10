@@ -22,7 +22,7 @@ class GetAutoMvUtilityByProjectResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -101,7 +101,7 @@ class GetAutoMvUtilityByProjectResponseBodyData(DaraModel):
         self.saved_cu = saved_cu
         # The job compute time saved, in seconds.
         self.saved_time = saved_time
-        # The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
+        # The average storage occupied during the statistical period. The unit is specified by usedStorageUnit.
         self.used_storage = used_storage
         # The unit of the average storage usage.
         self.used_storage_unit = used_storage_unit

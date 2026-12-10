@@ -190,25 +190,25 @@ class ListMaterializedViewsResponseBodyDataMaterializedViewList(DaraModel):
         self.refresh_history = refresh_history
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.refresh_interval_minutes = refresh_interval_minutes
-        # The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.
+        # The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.
         self.saved_calculation = saved_calculation
-        # The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.
+        # The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.
         self.saved_calculation_last_day = saved_calculation_last_day
         # The cumulative saved compute resource usage. Unit: CU hours.
         self.saved_cu = saved_cu
         # The saved compute resource usage on the previous statistical day. Unit: CU hours.
         self.saved_cu_last_day = saved_cu_last_day
-        # The cumulative saved job computing duration. Unit: seconds.
+        # The cumulative saved computing duration of jobs. Unit: seconds.
         self.saved_time = saved_time
-        # The saved job computing duration on the previous statistical day. Unit: seconds.
+        # The saved computing duration of jobs on the previous statistical day. Unit: seconds.
         self.saved_time_last_day = saved_time_last_day
         # The name of the schema to which the materialized view belongs.
         self.schema = schema
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.size = size
-        # The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).
+        # The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).
         self.status = status
-        # The cumulative number of times the materialized view is used by jobs.
+        # The cumulative number of times the materialized view has been used by jobs.
         self.used_count = used_count
         # The number of times the materialized view was used by jobs on the previous statistical day.
         self.used_count_last_day = used_count_last_day

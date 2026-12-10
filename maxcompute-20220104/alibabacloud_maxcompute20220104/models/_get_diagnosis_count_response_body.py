@@ -15,13 +15,13 @@ class GetDiagnosisCountResponseBody(DaraModel):
     ):
         # The number of diagnostic scenario records that match the query conditions.
         self.data = data
-        # The error code. This field is empty if the request is successful.
+        # The error code. This parameter is empty if the request is successful.
         self.error_code = error_code
-        # The error message. This field is empty if the request is successful.
+        # The error message. This parameter is empty if the request is successful.
         self.error_msg = error_msg
-        # The HTTP status code in the response body. This field is empty if the query is successful.
+        # The HTTP status code in the response body. This parameter is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID for troubleshooting.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

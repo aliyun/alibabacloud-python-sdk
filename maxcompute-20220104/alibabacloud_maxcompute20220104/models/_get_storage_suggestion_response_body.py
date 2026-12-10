@@ -24,7 +24,7 @@ class GetStorageSuggestionResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting API calls.
         self.request_id = request_id
 
     def validate(self):
@@ -82,11 +82,11 @@ class GetStorageSuggestionResponseBodyData(DaraModel):
         storage_suggestion_info_list: List[main_models.GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList] = None,
         total_count: int = None,
     ):
-        # The date corresponding to the statistical data, in the format of yyyyMMdd.
+        # The date corresponding to the statistical data, in the yyyyMMdd format.
         self.date = date
-        # The actual page number of the query. Pages start from 1.
+        # The actual page number of the current query. Pages start from 1.
         self.page_number = page_number
-        # The page size used for the query.
+        # The page size used for the current query.
         self.page_size = page_size
         # The list of suggestions aggregated by project. Each record corresponds to a project.
         self.storage_suggestion_info_list = storage_suggestion_info_list
@@ -169,19 +169,19 @@ class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList(DaraModel):
         self.last_access_time = last_access_time
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.partition = partition
-        # The current storage cost. For the currency, see priceUnit.
+        # The current storage cost. The currency is specified by priceUnit.
         self.price = price
         # The currency of the cost. RMB indicates Chinese yuan, and DOLLAR indicates US dollars.
         self.price_unit = price_unit
         # The name of the MaxCompute project to which the table belongs.
         self.project = project
-        # The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.
+        # The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.
         self.saved_price = saved_price
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.schema = schema
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.size = size
-        # The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.
+        # The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.
         self.suggested_price = suggested_price
         # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
         self.suggested_type = suggested_type

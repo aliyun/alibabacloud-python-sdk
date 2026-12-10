@@ -11,11 +11,11 @@ class ListAutoMvProjectsRequest(DaraModel):
         max_item: int = None,
         prefix: str = None,
     ):
-        # The pagination cursor. Use the marker returned from the previous page. You can omit this parameter for the first query.
+        # The pagination cursor. Use the marker returned from the previous page. Omit this parameter for the first query.
         self.marker = marker
-        # The maximum number of projects to return on a single page. The value must be a positive integer. Default value: 10.
+        # The maximum number of projects to return per page. The value must be a positive integer. Default value: 10.
         self.max_item = max_item
-        # The project name prefix.
+        # The prefix of the project name.
         self.prefix = prefix
 
     def validate(self):

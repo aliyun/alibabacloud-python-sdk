@@ -22,19 +22,19 @@ class GetSubStatusHistoryRequest(DaraModel):
     ):
         # The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
         self.access_id = access_id
-        # The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
+        # The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
         self.access_key = access_key
-        # The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
+        # The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
         self.auth_type = auth_type
-        # The extended query parameters. Use a JSON object in which both keys and values are strings. If you omit this parameter, an empty object is used.
+        # The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
         self.extend_params = extend_params
         # The MaxCompute service registration endpoint.
         self.h = h
-        # The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
+        # The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.
         self.instance_id = instance_id
-        # The project name, which is obtained from the project path parameter. You can omit this query parameter.
+        # The project name. This query parameter is optional because the value is obtained from the project path parameter.
         self.project_name = project_name
-        # The list of subkeys used by the selected LogView data items. If you omit this parameter, an empty list is used.
+        # The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
         self.subkeys = subkeys
         # The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
         self.token = token

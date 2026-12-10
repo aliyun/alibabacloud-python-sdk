@@ -17,13 +17,13 @@ class GetFuxiSensorResponseBody(DaraModel):
     ):
         # The queried Sensor data, represented in JSON text format.
         self.data = data
-        # The error code. This parameter is empty when the request is successful.
+        # The error code. This parameter is empty if the request is successful.
         self.error_code = error_code
-        # The error message. This parameter is empty when the request is successful.
+        # The error message. This parameter is empty if the request is successful.
         self.error_msg = error_msg
-        # The status code in the response body. This parameter is empty when the query is successful.
+        # The status code in the response body. This parameter is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

@@ -15,13 +15,13 @@ class GetSubStatusHistoryResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The list of sub-status history records of the instance.
+        # The list of sub-status history records for the instance.
         self.data = data
-        # The error code. This parameter is empty if the request succeeds.
+        # The error code. This field is empty if the request is successful.
         self.error_code = error_code
-        # The error message. This parameter is empty if the request succeeds.
+        # The error message. This field is empty if the request is successful.
         self.error_msg = error_msg
-        # The HTTP status code in the response body. This parameter is empty if the query succeeds.
+        # The status code in the response body. This field is empty if the query is successful.
         self.http_code = http_code
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id

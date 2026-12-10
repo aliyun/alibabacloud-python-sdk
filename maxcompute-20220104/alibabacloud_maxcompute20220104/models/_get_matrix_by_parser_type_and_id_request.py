@@ -20,9 +20,9 @@ class GetMatrixByParserTypeAndIdRequest(DaraModel):
         token: str = None,
         yun_kp: str = None,
     ):
-        # The legacy authentication parameter. You do not need to specify an AccessKey ID in this field for the current operation.
+        # The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
         self.access_id = access_id
-        # The legacy authentication parameter. You do not need to specify an AccessKey secret in this field for the current operation.
+        # The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
         self.access_key = access_key
         # The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
         self.auth_type = auth_type
@@ -30,13 +30,13 @@ class GetMatrixByParserTypeAndIdRequest(DaraModel):
         self.extend_params = extend_params
         # The MaxCompute service registration endpoint.
         self.h = h
-        # The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.
+        # The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
         self.instance_id = instance_id
-        # The project name. This query parameter is optional because the value is obtained from the project path parameter.
+        # The project name, which is obtained from the project path parameter. You can omit this query parameter.
         self.project_name = project_name
         # The list of subkeys used by the selected LogView data item. If omitted, an empty list is used.
         self.subkeys = subkeys
-        # The legacy authentication parameter. You do not need to specify a token in this field for the current operation.
+        # The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
         self.token = token
         # The legacy account identifier. This parameter is optional because the current operation uses the request identity.
         self.yun_kp = yun_kp

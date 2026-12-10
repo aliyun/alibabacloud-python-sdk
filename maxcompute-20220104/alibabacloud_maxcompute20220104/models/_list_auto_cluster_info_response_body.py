@@ -165,7 +165,7 @@ class ListAutoClusterInfoResponseBodyDataAutoClusterList(DaraModel):
         self.date = date
         # The name of the MaxCompute project.
         self.project = project
-        # The compute units saved by automatic clustering, in CU hours.
+        # The compute resources saved by automatic clustering, in CU hours.
         self.saved_cu = saved_cu
         # The shuffle data volume saved by automatic clustering, in GB.
         self.saved_shuffle = saved_shuffle

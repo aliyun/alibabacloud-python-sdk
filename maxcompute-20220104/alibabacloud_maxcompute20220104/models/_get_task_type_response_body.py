@@ -15,13 +15,13 @@ class GetTaskTypeResponseBody(DaraModel):
     ):
         # The task type of the job.
         self.data = data
-        # The error code. This field is empty when the request is successful.
+        # The error code. This field is empty if the request is successful.
         self.error_code = error_code
-        # The error message. This field is empty when the request is successful.
+        # The error message. This field is empty if the request is successful.
         self.error_msg = error_msg
-        # The status code in the response body. This field is empty when the query is successful.
+        # The status code in the response body. This field is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

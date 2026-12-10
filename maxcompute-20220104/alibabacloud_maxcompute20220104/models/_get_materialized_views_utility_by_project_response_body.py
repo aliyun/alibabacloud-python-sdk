@@ -14,7 +14,7 @@ class GetMaterializedViewsUtilityByProjectResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The summary of actual usage benefits of materialized views.
+        # The summary of the actual usage benefits of materialized views.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -22,7 +22,7 @@ class GetMaterializedViewsUtilityByProjectResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+        # The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -87,17 +87,17 @@ class GetMaterializedViewsUtilityByProjectResponseBodyData(DaraModel):
         saved_time_unit: str = None,
         usage_num: int = None,
     ):
-        # The date for benefit statistics, in the yyyyMMdd format.
+        # The date when the benefits are calculated, in the yyyyMMdd format.
         self.ds = ds
         # The name of the MaxCompute project.
         self.project_name = project_name
-        # The saved computing amount. For the unit, see savedCalculationUnit.
+        # The saved computing volume. For the unit, see savedCalculationUnit.
         self.saved_calculation = saved_calculation
-        # The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.
+        # The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
         self.saved_calculation_price = saved_calculation_price
         # The currency of the saved computing cost. The server returns RMB or DOLLAR.
         self.saved_calculation_price_unit = saved_calculation_price_unit
-        # The unit of the saved computing amount.
+        # The unit of the saved computing volume.
         self.saved_calculation_unit = saved_calculation_unit
         # The saved compute resource usage, in CU hours.
         self.saved_cu = saved_cu

@@ -22,7 +22,7 @@ class GetAutoMvUtilityResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -89,19 +89,19 @@ class GetAutoMvUtilityResponseBodyData(DaraModel):
         self.count = count
         # **[Deprecated]** Do not rely on this field. This field is not populated for range summaries.
         self.date = date
-        # The amount of compute data saved. For the unit, see savedCalculationUnit.
+        # The volume of compute data saved. The unit is specified by savedCalculationUnit.
         self.saved_calculation = saved_calculation
-        # The compute costs saved. For the currency, see savedCalculationPriceUnit.
+        # The compute costs saved. The currency is specified by savedCalculationPriceUnit.
         self.saved_calculation_price = saved_calculation_price
         # The currency of the saved compute costs.
         self.saved_calculation_price_unit = saved_calculation_price_unit
-        # The unit of the saved compute data.
+        # The unit of the saved compute data volume.
         self.saved_calculation_unit = saved_calculation_unit
         # The amount of compute resources saved by automatic materialized views, in CU hours.
         self.saved_cu = saved_cu
         # The job compute time saved, in seconds.
         self.saved_time = saved_time
-        # The average storage usage during the statistical period. For the unit, see usedStorageUnit.
+        # The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
         self.used_storage = used_storage
         # The unit of the average storage usage.
         self.used_storage_unit = used_storage_unit

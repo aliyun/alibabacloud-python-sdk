@@ -15,7 +15,7 @@ class GetStorageSuggestionRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.
+        # Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.
         self.asc_order = asc_order
         # The sort field. Valid values: price, suggestedPrice, and savedPrice. Default value: savedPrice.
         self.order_column = order_column

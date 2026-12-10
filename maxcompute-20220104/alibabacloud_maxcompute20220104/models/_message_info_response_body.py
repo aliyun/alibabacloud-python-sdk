@@ -15,13 +15,13 @@ class MessageInfoResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.
+        # The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.
         self.data = data
-        # The error code. This field is empty if the request is successful.
+        # The error code. This field is empty when the request is successful.
         self.error_code = error_code
-        # The error message. This field is empty if the request is successful.
+        # The error message. This field is empty when the request is successful.
         self.error_msg = error_msg
-        # The status code in the response body. This field is empty if the query is successful.
+        # The status code in the response body. This field is empty when the query is successful.
         self.http_code = http_code
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id

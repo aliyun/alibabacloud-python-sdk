@@ -30,9 +30,9 @@ class GetOperationHistoryRequest(DaraModel):
         self.extend_params = extend_params
         # The MaxCompute service registration endpoint.
         self.h = h
-        # The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+        # The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
         self.instance_id = instance_id
-        # The project name is obtained from the path parameter project. You can omit this query parameter.
+        # The project name, which is obtained from the project path parameter. You can omit this query parameter.
         self.project_name = project_name
         # The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
         self.subkeys = subkeys

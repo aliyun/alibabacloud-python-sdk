@@ -14,7 +14,7 @@ class GetAutoClusterUtilityResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The result of querying the actual benefits of automatic clustering for the tenant.
+        # The results of querying the actual benefits of automatic clustering for the tenant.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -87,7 +87,7 @@ class GetAutoClusterUtilityResponseBodyData(DaraModel):
         self.cu_usage = cu_usage
         # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
         self.date = date
-        # The amount of computing resources saved by automatic clustering, in CU hours.
+        # The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.
         self.saved_cu = saved_cu
         # The volume of shuffle data saved by automatic clustering, in GB.
         self.saved_shuffle = saved_shuffle

@@ -16,15 +16,15 @@ class GetDisasterRecoveryResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.
+        # The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.
         self.data = data
-        # The error code. This field is empty if the query is successful.
+        # The error code. This parameter is empty if the query is successful.
         self.error_code = error_code
-        # The error message. This field is empty if the query is successful.
+        # The error message. This parameter is empty if the query is successful.
         self.error_msg = error_msg
-        # The HTTP status code in the response body. This field is empty if the query is successful.
+        # The HTTP status code in the response body. This parameter is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -93,34 +93,34 @@ class GetDisasterRecoveryResponseBodyData(DaraModel):
     ):
         # The disaster recovery status of each zone. The key is the zone identifier, and the value is the status object of the zone.
         self.az_status_detail = az_status_detail
-        # The creation time of the disaster recovery. This field is not returned by the current operation.
+        # The time when disaster recovery was created. This field is not returned by the current API operation.
         self.create_time = create_time
         # The volume of data stored in the project.
         self.data_size = data_size
-        # The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.
+        # The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.
         self.dr_create_time = dr_create_time
         # The storage disaster recovery status of the project. Valid values:
-        # - preparing: Enabling.
-        # - inuse: Enabled.
-        # - shrinking: Disabling.
-        # - normal: Restored to normal storage.
-        # - failed: The status transition failed.
+        # - preparing: Disaster recovery is being enabled.
+        # - inuse: Disaster recovery is enabled.
+        # - shrinking: Disaster recovery is being disabled.
+        # - normal: Storage is restored to normal.
+        # - failed: Status transition failed.
         self.dr_status = dr_status
-        # This field is not returned by the current operation.
+        # This field is not returned by the current API operation.
         self.id = id
-        # Specifies whether disaster recovery is enabled for compute resources.
+        # Indicates whether disaster recovery is enabled for compute.
         self.is_compute_dr = is_compute_dr
-        # Specifies whether disaster recovery is enabled for resources.
+        # Indicates whether disaster recovery is enabled for resources.
         self.is_resource_dr = is_resource_dr
-        # The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.
+        # The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.
         self.last_switch_time = last_switch_time
         # The name of the project.
         self.project_name = project_name
-        # The quota name. This field is not returned by the current operation.
+        # The quota name. This field is not returned by the current API operation.
         self.quota_nickname = quota_nickname
-        # The region. This field is not returned by the current operation.
+        # The region. This field is not returned by the current API operation.
         self.region = region
-        # The running status. This field is not returned by the current operation.
+        # The running status. This field is not returned by the current API operation.
         self.status = status
         # The number of tables recorded in the disaster recovery metadata.
         self.table_cnt = table_cnt

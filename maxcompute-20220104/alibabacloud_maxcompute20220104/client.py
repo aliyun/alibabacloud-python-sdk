@@ -12097,6 +12097,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.report_path):
+            query['reportPath'] = request.report_path
         if not DaraCore.is_null(request.search):
             query['search'] = request.search
         if not DaraCore.is_null(request.type):
@@ -12139,6 +12141,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.report_path):
+            query['reportPath'] = request.report_path
         if not DaraCore.is_null(request.search):
             query['search'] = request.search
         if not DaraCore.is_null(request.type):

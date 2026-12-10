@@ -24,7 +24,7 @@ class ListMaterializedViewsRequest(DaraModel):
         self.id = id
         # The name prefix of the materialized view.
         self.mv_filter = mv_filter
-        # The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.
+        # The sort order. Valid values: asc (ascending order) and desc (descending order). Default value: desc.
         self.order = order
         # The owner of the materialized view.
         self.owner = owner
@@ -32,9 +32,9 @@ class ListMaterializedViewsRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page. The value must be a positive integer. Default value: 10.
         self.page_size = page_size
-        # The sort field. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
+        # The field used for sorting. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
         self.sort_field = sort_field
-        # The filter condition for the view creation status. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
+        # The creation status used to filter materialized views. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
         self.status = status
         # The end date of the query. The format is yyyyMMdd.
         self.to = to

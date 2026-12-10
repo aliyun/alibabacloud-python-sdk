@@ -16,7 +16,7 @@ class ListCrossRegionRepTablesResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The query result, which includes the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
+        # The query results, which include the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
         self.data = data
         # The error code returned when the request fails. For example, if the page number is less than 1, ILLEGAL_ARGUMENT is returned.
         self.error_code = error_code
@@ -87,7 +87,7 @@ class ListCrossRegionRepTablesResponseBodyData(DaraModel):
         self.page_number = page_number
         # The actual maximum number of entries per page used for the current query.
         self.page_size = page_size
-        # The total number of internal tables that match the query conditions. Only tables that have a cluster storage path are counted.
+        # The total number of internal tables that match the query conditions. Only tables with existing cluster storage paths are counted.
         self.total_count = total_count
 
     def validate(self):
@@ -151,13 +151,13 @@ class ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables(DaraModel):
         table_id: str = None,
         table_name: str = None,
     ):
-        # The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partition mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
+        # The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partitions mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
         self.backup_data_version_time = backup_data_version_time
         # The number of partitions with identical primary and secondary data versions among the partitions involved in the statistics. This field applies to partitioned tables.
         self.consistent_partition_cnt = consistent_partition_cnt
         # The difference between the data version time in the primary region and the corresponding backup version time, in milliseconds.
         self.delay = delay
-        # Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned only when partition statistics are obtained and all partitions involved in the statistics are consistent.
+        # Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned if partition statistics are obtained and all partitions involved in the statistics are consistent.
         self.is_consistent = is_consistent
         # Indicates whether the table is a partitioned table. Valid values:
         # - true: The table is a partitioned table.
@@ -171,7 +171,7 @@ class ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables(DaraModel):
         self.project_name = project_name
         # The name of the schema to which the table belongs.
         self.schema_name = schema_name
-        # The table ID. This field is not returned in the current API implementation.
+        # The table ID. The current API implementation does not return this field.
         self.table_id = table_id
         # The name of the table.
         self.table_name = table_name

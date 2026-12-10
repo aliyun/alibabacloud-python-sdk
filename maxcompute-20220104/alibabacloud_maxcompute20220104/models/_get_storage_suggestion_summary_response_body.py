@@ -148,7 +148,7 @@ class GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList(DaraModel):
         self.suggested_size = suggested_size
         # The unit of the estimated storage volume after the plan is implemented.
         self.suggested_unit = suggested_unit
-        # The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.
+        # The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.
         self.type = type
         # The unit of the current storage volume.
         self.unit = unit

@@ -22,23 +22,23 @@ class GetFuxiSensorRequest(DaraModel):
     ):
         # The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
         self.access_id = access_id
-        # The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
+        # The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
         self.access_key = access_key
-        # The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
+        # The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
         self.auth_type = auth_type
-        # The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.
+        # The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.
         self.extend_params = extend_params
         # The MaxCompute service registration endpoint.
         self.h = h
-        # The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+        # The instance ID is obtained from the path parameter instance. This query parameter can be omitted.
         self.instance_id = instance_id
-        # The project name is obtained from the path parameter project. You can omit this query parameter.
+        # The project name is obtained from the path parameter project. This query parameter can be omitted.
         self.project_name = project_name
-        # The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+        # The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
         self.subkeys = subkeys
         # The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
         self.token = token
-        # The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+        # The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
         self.yun_kp = yun_kp
 
     def validate(self):

@@ -16,13 +16,13 @@ class ListDisasterRecoveryAzResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The query result of the zone-disaster recovery zones for the project.
+        # The query results for the zone-disaster recovery zones of the project.
         self.data = data
-        # The error code. This parameter is empty if the query is successful.
+        # The error code. Empty if the query is successful.
         self.error_code = error_code
-        # The error message. This parameter is empty if the query is successful.
+        # The error message. Empty if the query is successful.
         self.error_msg = error_msg
-        # The HTTP status code in the response body. This parameter is empty if the query is successful.
+        # The HTTP status code in the response body. Empty if the query is successful.
         self.http_code = http_code
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
@@ -125,13 +125,13 @@ class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones(Dar
         status_modified_time: int = None,
         table_cnt: int = None,
     ):
-        # The ID of the zone corresponding to this entry.
+        # The zone ID corresponding to this entry.
         self.available_zone = available_zone
         # The amount of data stored in the project. Entries for different zones of the same project return the same project statistics.
         self.data_size = data_size
-        # This field is not returned by the current API operation.
+        # Not returned by the current API operation.
         self.id = id
-        # The name of the project.
+        # The project name.
         self.project_name = project_name
         # The minimum number of compute units (CUs) for this compute quota.
         self.quota = quota
@@ -139,7 +139,7 @@ class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones(Dar
         self.quota_name = quota_name
         # The alias of the default compute quota for the project.
         self.quota_nickname = quota_nickname
-        # The region. This field is not returned by the current API operation.
+        # The region. Not returned by the current API operation.
         self.region = region
         # The name of the source compute cluster.
         self.src_cluster = src_cluster
@@ -244,7 +244,7 @@ class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStat
         compute_az_status: str = None,
         storage_az_status: str = None,
     ):
-        # The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.
+        # The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.
         self.compute_az_status = compute_az_status
         # The storage disaster recovery status. preparing indicates that preparation is in progress, and ready indicates that the zone is ready.
         self.storage_az_status = storage_az_status

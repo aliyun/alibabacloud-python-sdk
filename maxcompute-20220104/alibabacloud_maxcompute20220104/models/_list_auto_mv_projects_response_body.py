@@ -16,7 +16,7 @@ class ListAutoMvProjectsResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The list of project configurations and cursor pagination information.
+        # The list of project configurations and the cursor pagination information.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -24,7 +24,7 @@ class ListAutoMvProjectsResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+        # The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -80,7 +80,7 @@ class ListAutoMvProjectsResponseBodyData(DaraModel):
         marker: str = None,
         max_item: int = None,
     ):
-        # The list of automatic materialized view configurations for projects.
+        # The list of automatic materialized view configurations for the projects.
         self.data_list = data_list
         # The pagination cursor for the next page.
         self.marker = marker
@@ -137,11 +137,11 @@ class ListAutoMvProjectsResponseBodyDataDataList(DaraModel):
     ):
         # Indicates whether automatic materialized views are enabled.
         self.enable = enable
-        # The MaxCompute project name.
+        # The name of the MaxCompute project.
         self.project = project
         # The storage quota for automatic materialized views, in GB. A value of -1 indicates that no quota is configured.
         self.storage_size = storage_size
-        # **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+        # **[Deprecated]** Do not rely on this field. This operation does not populate this field.
         self.system_grayscale = system_grayscale
 
     def validate(self):

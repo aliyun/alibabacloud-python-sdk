@@ -16,7 +16,7 @@ class ListAutoClusterSuggestionResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The result of listing automatic clustering suggestions for the tenant.
+        # The automatic clustering suggestions for the tenant.
         self.data = data
         # The error code returned when the request fails.
         self.error_code = error_code
@@ -24,7 +24,7 @@ class ListAutoClusterSuggestionResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -153,29 +153,29 @@ class ListAutoClusterSuggestionResponseBodyDataAutoClusterList(DaraModel):
         sort_key: List[str] = None,
         table: str = None,
     ):
-        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.benefit_job_count = benefit_job_count
-        # The number of buckets in the cluster.
+        # The number of buckets for the cluster.
         self.bucket_num = bucket_num
         # The list of cluster key column names.
         self.cluster_key = cluster_key
-        # The recommended cluster type. A value of hash indicates hash clustering.
+        # The recommended clustering type. A value of hash indicates hash clustering.
         self.cluster_type = cluster_type
         # The observation interval used to generate the suggestion. The returned value starts with the number of observation days.
         self.date = date
         # The name of the MaxCompute project.
         self.project = project
-        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.saved_cu = saved_cu
-        # The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.
+        # The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.
         self.saved_shuffle = saved_shuffle
-        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+        # **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
         self.saved_time = saved_time
         # The name of the schema to which the table belongs.
         self.schema = schema
-        # The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.
+        # The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.
         self.score = score
-        # The list of sort column names in the cluster.
+        # The list of sort key column names within the cluster.
         self.sort_key = sort_key
         # The name of the MaxCompute table.
         self.table = table

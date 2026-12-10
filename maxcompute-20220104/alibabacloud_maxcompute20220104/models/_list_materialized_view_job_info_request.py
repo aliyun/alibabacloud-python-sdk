@@ -11,7 +11,7 @@ class ListMaterializedViewJobInfoRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The start date for job statistics, inclusive. If omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
+        # The start date for job statistics, including the current day. If this parameter is omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
         self.from_ = from_
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number

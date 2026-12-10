@@ -10,9 +10,9 @@ class ListAllTenantRolesRequest(DaraModel):
         region: str = None,
         tenant_id: str = None,
     ):
-        # The region ID. If you do not specify this parameter, the region of the current request is used.
+        # The region ID. If this parameter is not specified, the region of the current request is used.
         self.region = region
-        # The MaxCompute tenant ID. If you do not specify this parameter, the tenant to which the current caller belongs is used.
+        # The MaxCompute tenant ID. If this parameter is not specified, the tenant to which the current caller belongs is used.
         self.tenant_id = tenant_id
 
     def validate(self):

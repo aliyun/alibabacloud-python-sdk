@@ -22,7 +22,7 @@ class GetMaterializedViewsUtilityResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code of the request.
         self.http_code = http_code
-        # The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+        # The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -87,33 +87,27 @@ class GetMaterializedViewsUtilityResponseBodyData(DaraModel):
         saved_time_unit: str = None,
         usage_num: int = None,
     ):
-        # The date of benefit statistics, in the yyyyMMdd format.
+        # The benefit statistics date in the yyyyMMdd format.
         self.ds = ds
         # **[Deprecated]** A single project name is not populated during summarization.
         self.project_name = project_name
-        # The saved computing volume. For the unit, see savedCalculationUnit.
+        # The saved computing volume. The unit is specified by savedCalculationUnit.
         self.saved_calculation = saved_calculation
-        # The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
+        # The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.
         self.saved_calculation_price = saved_calculation_price
-        # The currency of the estimated saved computing costs. Valid values:
-        # - RMB: Chinese yuan.
-        # - DOLLAR: US dollar.
+        # The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).
         self.saved_calculation_price_unit = saved_calculation_price_unit
-        # The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.
+        # The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.
         self.saved_calculation_unit = saved_calculation_unit
-        # The saved usage of compute resources, in CU hours.
+        # The saved compute resource usage in CU hours.
         self.saved_cu = saved_cu
-        # **[Deprecated]** The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.
+        # **[Deprecated]** The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.
         self.saved_price = saved_price
         # **[Deprecated]** The backend does not populate this field. For the currency, see savedCalculationPriceUnit.
         self.saved_price_unit = saved_price_unit
-        # The saved computing duration of jobs. For the unit, see savedTimeUnit.
+        # The saved computing duration for jobs. The unit is specified by savedTimeUnit.
         self.saved_time = saved_time
-        # The duration unit. Valid values:
-        # - s: seconds.
-        # - m: minutes.
-        # - h: hours.
-        # - d: days.
+        # The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).
         self.saved_time_unit = saved_time_unit
         # The number of times the materialized view is used by jobs.
         self.usage_num = usage_num

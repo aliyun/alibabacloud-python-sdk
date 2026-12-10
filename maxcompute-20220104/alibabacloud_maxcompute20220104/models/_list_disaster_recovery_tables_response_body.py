@@ -16,7 +16,7 @@ class ListDisasterRecoveryTablesResponseBody(DaraModel):
         http_code: int = None,
         request_id: str = None,
     ):
-        # The query results of zone-disaster recovery tables in the project.
+        # The query results for zone-disaster recovery tables in the project.
         self.data = data
         # The error code. This parameter is empty if the query is successful.
         self.error_code = error_code
@@ -24,7 +24,7 @@ class ListDisasterRecoveryTablesResponseBody(DaraModel):
         self.error_msg = error_msg
         # The HTTP status code in the response body. This parameter is empty if the query is successful.
         self.http_code = http_code
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -81,11 +81,11 @@ class ListDisasterRecoveryTablesResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of tables on the current page. If no records exist on the current page, the list is [] and the pagination fields are omitted in the response.
+        # The list of tables on the current page. If no records exist on the current page, the list is [] and pagination fields are omitted from the response.
         self.disaster_recoveries_tables = disaster_recoveries_tables
         # The current page number.
         self.page_number = page_number
-        # The actual page size.
+        # The actual number of entries per page.
         self.page_size = page_size
         # The total number of tables that meet the filtering conditions.
         self.total_count = total_count
@@ -149,15 +149,15 @@ class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables(DaraMod
         schema_name: str = None,
         table_name: str = None,
     ):
-        # The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this value is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same percentage is returned for the same table across all configured zones.
+        # The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this percentage is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same table returns the same percentage across all configured zones.
         self.az_status = az_status
-        # The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the data sizes of the partitions included in the statistics.
+        # The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the sizes of the partitions included in the statistics.
         self.data_size = data_size
         # This field is not returned by the current API operation.
         self.id = id
-        # Specifies whether the table is a partitioned table.
+        # Indicates whether the table is a partitioned table.
         self.is_partitioned = is_partitioned
-        # The last modification time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this value is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
+        # The last modified time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
         self.last_modified_time = last_modified_time
         # The name of the project to which the table belongs.
         self.project_name = project_name

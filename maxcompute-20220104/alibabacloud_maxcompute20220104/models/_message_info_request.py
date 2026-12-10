@@ -20,11 +20,11 @@ class MessageInfoRequest(DaraModel):
         token: str = None,
         yun_kp: str = None,
     ):
-        # The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current API operation.
+        # The legacy authentication parameter. The current operation does not require an AccessKey ID in this field.
         self.access_id = access_id
-        # The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current API operation.
+        # The legacy authentication parameter. The current operation does not require an AccessKey Secret in this field.
         self.access_key = access_key
-        # The legacy authentication parameter. This parameter is optional because the current API operation uses the request identity to access the job instance.
+        # The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
         self.auth_type = auth_type
         # The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
         self.extend_params = extend_params
@@ -36,9 +36,9 @@ class MessageInfoRequest(DaraModel):
         self.project_name = project_name
         # The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
         self.subkeys = subkeys
-        # The legacy authentication parameter. You do not need to provide a token in this field for the current API operation.
+        # The legacy authentication parameter. The current operation does not require a token in this field.
         self.token = token
-        # The legacy account identifier. This parameter is optional because the current API operation uses the request identity.
+        # The legacy account identifier. This parameter is optional because the current operation uses the request identity.
         self.yun_kp = yun_kp
 
     def validate(self):

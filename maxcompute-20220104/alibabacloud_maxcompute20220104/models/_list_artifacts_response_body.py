@@ -18,13 +18,13 @@ class ListArtifactsResponseBody(DaraModel):
     ):
         # The artifact list and pagination information.
         self.data = data
-        # The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.
+        # The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
         self.error_code = error_code
         # The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
         self.error_msg = error_msg
         # The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
         self.http_code = http_code
-        # The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.
+        # The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.
         self.request_id = request_id
 
     def validate(self):
@@ -79,13 +79,19 @@ class ListArtifactsResponseBodyData(DaraModel):
         artifacts: List[main_models.ListArtifactsResponseBodyDataArtifacts] = None,
         max_results: int = None,
         next_token: str = None,
+        report_content: str = None,
+        shared_system_task: bool = None,
     ):
         # The list of artifacts.
         self.artifacts = artifacts
-        # The maximum number of entries returned in the current request.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
         # The pagination token for the next page. An empty string indicates that no more data is available.
         self.next_token = next_token
+        # The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.
+        self.report_content = report_content
+        # Indicates whether the shared read permissions of the main account system task are used.
+        self.shared_system_task = shared_system_task
 
     def validate(self):
         if self.artifacts:
@@ -109,6 +115,12 @@ class ListArtifactsResponseBodyData(DaraModel):
         if self.next_token is not None:
             result['nextToken'] = self.next_token
 
+        if self.report_content is not None:
+            result['reportContent'] = self.report_content
+
+        if self.shared_system_task is not None:
+            result['sharedSystemTask'] = self.shared_system_task
+
         return result
 
     def from_map(self, m: dict = None):
@@ -124,6 +136,12 @@ class ListArtifactsResponseBodyData(DaraModel):
 
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
+
+        if m.get('reportContent') is not None:
+            self.report_content = m.get('reportContent')
+
+        if m.get('sharedSystemTask') is not None:
+            self.shared_system_task = m.get('sharedSystemTask')
 
         return self
 
@@ -141,7 +159,7 @@ class ListArtifactsResponseBodyDataArtifacts(DaraModel):
         type: str = None,
         updated_at: str = None,
     ):
-        # The artifact ID. This ID uniquely identifies an analysis artifact.
+        # The artifact ID, which uniquely identifies an analysis artifact.
         self.artifact_id = artifact_id
         # The MIME type of the artifact content, such as text/markdown, text/csv, or application/json.
         self.content_type = content_type

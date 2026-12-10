@@ -10,7 +10,7 @@ class GetLogviewTableDownloadUrlRequest(DaraModel):
         extend_params: str = None,
         use_vpc_endpoint: bool = None,
     ):
-        # The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the LogView table data version.
+        # The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the version of the LogView table data.
         self.extend_params = extend_params
         # Specifies whether to generate a VPC download URL. A value of true indicates that a VPC endpoint is used. Default value: false.
         self.use_vpc_endpoint = use_vpc_endpoint

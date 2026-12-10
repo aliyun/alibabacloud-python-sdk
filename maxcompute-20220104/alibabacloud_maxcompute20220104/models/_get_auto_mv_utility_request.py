@@ -14,7 +14,7 @@ class GetAutoMvUtilityRequest(DaraModel):
         # 
         # This parameter is required.
         self.from_ = from_
-        # The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than from.
+        # The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than the value of from.
         # 
         # This parameter is required.
         self.to = to

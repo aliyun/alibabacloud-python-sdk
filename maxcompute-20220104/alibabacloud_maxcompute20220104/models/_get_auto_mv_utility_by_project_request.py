@@ -10,11 +10,11 @@ class GetAutoMvUtilityByProjectRequest(DaraModel):
         from_: str = None,
         to: str = None,
     ):
-        # The start date of the statistical period in the yyyyMMdd format, inclusive.
+        # The start date of the statistical period in the yyyyMMdd format. This date is inclusive.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The end date of the statistical period in the yyyyMMdd format, inclusive. This date must not be earlier than the start date.
+        # The end date of the statistical period in the yyyyMMdd format. This date is inclusive and must not be earlier than from.
         # 
         # This parameter is required.
         self.to = to

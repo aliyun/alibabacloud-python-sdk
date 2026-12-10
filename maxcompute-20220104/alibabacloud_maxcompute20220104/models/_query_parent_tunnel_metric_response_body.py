@@ -142,7 +142,7 @@ class QueryParentTunnelMetricResponseBodyDataMetrics(DaraModel):
         metric: Dict[str, str] = None,
         values: List[List[float]] = None,
     ):
-        # The dimension label of the time series. The actual key name varies based on the grouping method.
+        # The dimension label of the time series. The actual key name varies depending on the grouping method.
         self.metric = metric
         # The list of time series data points. Each point contains a timestamp and a slot metric value in sequence.
         self.values = values
