@@ -35,29 +35,29 @@ class CreateMobileAgentPackageRequest(DaraModel):
         self.amount = amount
         # Specifies whether to enable automatic payment. Valid values:
         # 
-        # - **true**: enables automatic payment. Make sure that your account balance is sufficient.
-        # - **false** (default): generates an order without deducting the fee.
+        # - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
+        # - **false** (default): Only an order is generated and no payment is deducted.
         # 
-        # > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
+        # > If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
         # >
         self.auto_pay = auto_pay
         # Specifies whether to enable auto-renewal for the instance. Valid values:
         # 
-        # - **true**: yes.
-        # - **false** (default): no.
+        # - **true**: Yes.
+        # - **false** (default): No.
         self.auto_renew = auto_renew
         # The bandwidth plan ID.
         self.bandwidth_package_id = bandwidth_package_id
-        # The region where the instance is deployed. Only cn-hangzhou is supported.
+        # The region where the instance resides. Only cn-hangzhou is supported.
         self.biz_region_id = biz_region_id
         self.channel_cookie = channel_cookie
-        # The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.
+        # The order channel type.
         self.cloud_phone_type = cloud_phone_type
-        # The credit amount.
+        # The credit quota.
         self.credit_amount = credit_amount
         # The credit limit configuration.
         self.credit_config = credit_config
-        # The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.
+        # The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.
         self.display_config = display_config
         # The image ID.
         self.image_id = image_id
@@ -70,11 +70,11 @@ class CreateMobileAgentPackageRequest(DaraModel):
         self.paid_callback_url = paid_callback_url
         # The subscription duration of the resource. The unit is specified by PeriodUnit.
         self.period = period
-        # The unit of the subscription duration. Valid values:
-        # - **Month**: month.
-        # - **Year**: year.
+        # The unit of the subscription duration of the resource. Valid values:
+        # - **Month**: Month.
+        # - **Year**: Year.
         self.period_unit = period_unit
-        # The ID of the promotion.
+        # The promotion ID.
         self.promotion_id = promotion_id
         # The tag.
         self.tag = tag
@@ -270,11 +270,11 @@ class CreateMobileAgentPackageRequestDisplayConfig(DaraModel):
         resolution_height: int = None,
         resolution_width: int = None,
     ):
-        # The display density, in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.
+        # The display density. Unit: DPI. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. For the VM form, the display density is derived from the resolution.
         self.dpi = dpi
-        # The resolution height, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There are no restrictions on the aspect ratio or the size relationship between width and height.
+        # The resolution height. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There is no limit on the aspect ratio or the size relationship between width and height.
         self.resolution_height = resolution_height
-        # The resolution width, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.
+        # The resolution width. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is returned and no order is generated.
         self.resolution_width = resolution_width
 
     def validate(self):

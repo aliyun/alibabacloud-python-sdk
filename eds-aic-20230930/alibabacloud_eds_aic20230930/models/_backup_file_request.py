@@ -14,6 +14,7 @@ class BackupFileRequest(DaraModel):
         backup_all: bool = None,
         backup_file_name: str = None,
         backup_file_path: str = None,
+        backup_type: str = None,
         custom_scripts: List[main_models.BackupFileRequestCustomScripts] = None,
         description: str = None,
         exclude_app_list: List[str] = None,
@@ -27,28 +28,31 @@ class BackupFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.android_instance_id_list = android_instance_id_list
-        # Specifies whether to back up the entire instance.
+        # Specifies whether to perform a full-device backup.
         self.backup_all = backup_all
         # The name of the backup file.
         self.backup_file_name = backup_file_name
-        # The upload path for the backup file.
+        # The upload address of the backup file.
         # > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
         # 
         # This parameter is required.
         self.backup_file_path = backup_file_path
-        # The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
+        # The full-device backup link mode (optional). Specifies the backup method used for full-device backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects based on the existing policy. FULL_FILE: full-device backup, which requires image version > 26.04 and Android system version 12, 14, or 17. FILE_SYSTEM: block-level file system image backup (fully retains file system data to resolve some app compatibility issues), which requires image version >= 26.09 and Android system version 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full-device backup of VM instances.
+        self.backup_type = backup_type
+        # The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script: if TestInstanceIds is specified, only the instances in the list use this script (which must be a subset of AndroidInstanceIdList); if not specified, the script serves as the full fallback script for this task (a task can have at most one item without TestInstanceIds). The array limit is 11. Contact Wuying technical support to use this field.
         self.custom_scripts = custom_scripts
         # The description of the backup file.
         self.description = description
-        # The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+        # The list of application package names excluded from full-device backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
         self.exclude_app_list = exclude_app_list
-        # The list of file paths in the Android container to exclude from the backup.
+        # The list of file paths in the Android container to exclude during backup.
         self.exclude_source_file_path_list = exclude_source_file_path_list
         # The list of application package names to back up.
         self.source_app_list = source_app_list
         # The list of file paths to back up.
         self.source_file_path_list = source_file_path_list
-        # The domain name of the backup endpoint.
+        # The domain name of the backup address.
+        # 
         # > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
         self.upload_endpoint = upload_endpoint
         # The backup type.
@@ -76,6 +80,9 @@ class BackupFileRequest(DaraModel):
 
         if self.backup_file_path is not None:
             result['BackupFilePath'] = self.backup_file_path
+
+        if self.backup_type is not None:
+            result['BackupType'] = self.backup_type
 
         result['CustomScripts'] = []
         if self.custom_scripts is not None:
@@ -119,6 +126,9 @@ class BackupFileRequest(DaraModel):
         if m.get('BackupFilePath') is not None:
             self.backup_file_path = m.get('BackupFilePath')
 
+        if m.get('BackupType') is not None:
+            self.backup_type = m.get('BackupType')
+
         self.custom_scripts = []
         if m.get('CustomScripts') is not None:
             for k1 in m.get('CustomScripts'):
@@ -159,13 +169,13 @@ class BackupFileRequestCustomScripts(DaraModel):
     ):
         # The name of the user OSS bucket.
         self.oss_bucket = oss_bucket
-        # The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
+        # The internal endpoint of the user OSS (must end with -internal.aliyuncs.com).
         self.oss_endpoint = oss_endpoint
-        # The objectKey of the user OSS, which is the path of the script in the bucket.
+        # The objectKey of the user OSS (the path of the script in the bucket).
         self.oss_object_key = oss_object_key
-        # The region of the user OSS bucket, which must be the same as the instance region.
+        # The region of the user OSS bucket (must be the same as the instance region).
         self.oss_region = oss_region
-        # Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
+        # Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for this task. Maximum 100.
         self.test_instance_ids = test_instance_ids
 
     def validate(self):

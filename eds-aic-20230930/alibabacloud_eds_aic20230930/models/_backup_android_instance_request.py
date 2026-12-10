@@ -12,6 +12,7 @@ class BackupAndroidInstanceRequest(DaraModel):
         android_instance_id_list: List[str] = None,
         backup_file_name: str = None,
         backup_file_path: str = None,
+        backup_type: str = None,
         description: str = None,
         exclude_app_list: List[str] = None,
         upload_endpoint: str = None,
@@ -26,9 +27,11 @@ class BackupAndroidInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.backup_file_path = backup_file_path
-        # The description of the full backup.
+        # The full instance backup mode. This parameter is optional and specifies the backup method used for the full instance backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects the method based on existing policies. FULL_FILE: full instance backup, which requires an image version later than 26.04 and Android 12, 14, or 17. FILE_SYSTEM: block-level file system image backup, which fully retains file system data to resolve application compatibility issues and requires an image version of 26.09 or later and Android 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full instance backups of VM instances.
+        self.backup_type = backup_type
+        # The description of the full instance backup.
         self.description = description
-        # The list of application package names to exclude from the full backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+        # The list of excluded application package names for full instance backup. Matched applications skip APK collection while user data is backed up as usual. If this parameter is not specified, no applications are excluded.
         self.exclude_app_list = exclude_app_list
         # The backup region.
         # 
@@ -52,6 +55,9 @@ class BackupAndroidInstanceRequest(DaraModel):
         if self.backup_file_path is not None:
             result['BackupFilePath'] = self.backup_file_path
 
+        if self.backup_type is not None:
+            result['BackupType'] = self.backup_type
+
         if self.description is not None:
             result['Description'] = self.description
 
@@ -73,6 +79,9 @@ class BackupAndroidInstanceRequest(DaraModel):
 
         if m.get('BackupFilePath') is not None:
             self.backup_file_path = m.get('BackupFilePath')
+
+        if m.get('BackupType') is not None:
+            self.backup_type = m.get('BackupType')
 
         if m.get('Description') is not None:
             self.description = m.get('Description')

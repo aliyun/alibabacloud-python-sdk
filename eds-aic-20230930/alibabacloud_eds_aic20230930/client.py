@@ -291,6 +291,8 @@ class Client(OpenApiClient):
             query['BackupFileName'] = request.backup_file_name
         if not DaraCore.is_null(request.backup_file_path):
             query['BackupFilePath'] = request.backup_file_path
+        if not DaraCore.is_null(request.backup_type):
+            query['BackupType'] = request.backup_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.exclude_app_list):
@@ -329,6 +331,8 @@ class Client(OpenApiClient):
             query['BackupFileName'] = request.backup_file_name
         if not DaraCore.is_null(request.backup_file_path):
             query['BackupFilePath'] = request.backup_file_path
+        if not DaraCore.is_null(request.backup_type):
+            query['BackupType'] = request.backup_type
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.exclude_app_list):
@@ -473,6 +477,8 @@ class Client(OpenApiClient):
             query['BackupFileName'] = request.backup_file_name
         if not DaraCore.is_null(request.backup_file_path):
             query['BackupFilePath'] = request.backup_file_path
+        if not DaraCore.is_null(request.backup_type):
+            query['BackupType'] = request.backup_type
         if not DaraCore.is_null(request.custom_scripts):
             query['CustomScripts'] = request.custom_scripts
         if not DaraCore.is_null(request.description):
@@ -523,6 +529,8 @@ class Client(OpenApiClient):
             query['BackupFileName'] = request.backup_file_name
         if not DaraCore.is_null(request.backup_file_path):
             query['BackupFilePath'] = request.backup_file_path
+        if not DaraCore.is_null(request.backup_type):
+            query['BackupType'] = request.backup_type
         if not DaraCore.is_null(request.custom_scripts):
             query['CustomScripts'] = request.custom_scripts
         if not DaraCore.is_null(request.description):

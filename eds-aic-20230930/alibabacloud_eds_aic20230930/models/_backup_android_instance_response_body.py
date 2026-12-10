@@ -17,11 +17,11 @@ class BackupAndroidInstanceResponseBody(DaraModel):
     ):
         # The number of backed-up instances.
         self.count = count
-        # The returned result object.
+        # The result object.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
 
     def validate(self):
@@ -78,13 +78,13 @@ class BackupAndroidInstanceResponseBodyData(DaraModel):
         backup_file_name: str = None,
         task_id: str = None,
     ):
-        # The cloud phone instance ID.
+        # The instance ID of the cloud phone.
         self.android_instance_id = android_instance_id
-        # The backup file ID.
+        # The ID of the backup file.
         self.backup_file_id = backup_file_id
         # The name of the backup file.
         self.backup_file_name = backup_file_name
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
 
     def validate(self):
