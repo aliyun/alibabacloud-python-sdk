@@ -18,17 +18,17 @@ class DescribeDynamicTagRuleListRequest(DaraModel):
         self.dynamic_tag_rule_id = dynamic_tag_rule_id
         # The page number.
         # 
-        # Start value: 1. Default value: 1.
+        # Starting value: 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The number of entries per page.
         # 
-        # Start value: 1. Default value: 30.
+        # Starting value: 1. Default value: 30.
         self.page_size = page_size
         # The tag key.
         # 
         # For more information about how to obtain a tag key, see [DescribeTagKeyList](https://help.aliyun.com/document_detail/145558.html).
         self.tag_key = tag_key
-        # The region ID of the tag.
+        # The region ID to which the tag belongs.
         self.tag_region_id = tag_region_id
         # The tag value.
         # 

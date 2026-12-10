@@ -14,7 +14,7 @@ class CreateHybridMonitorSLSGroupResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > 200 indicates success.
+        # > A value of 200 indicates success.
         self.code = code
         # The error message.
         self.message = message
@@ -22,8 +22,8 @@ class CreateHybridMonitorSLSGroupResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The operation is successful.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

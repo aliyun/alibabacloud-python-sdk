@@ -21,14 +21,14 @@ class PutEventRuleRequest(DaraModel):
     ):
         # The description of the event-triggered alert rule.
         self.description = description
-        # The pattern of the event-triggered alert rule.
+        # The event pattern of the event-triggered alert rule.
         # 
         # This parameter is required.
         self.event_pattern = event_pattern
         # The type of the event-triggered alert rule. Valid values:
         # 
-        # - SYSTEM: system event.
-        # - CUSTOM: custom event.
+        # - SYSTEM: system event
+        # - CUSTOM: custom event
         self.event_type = event_type
         # The ID of the application group to which the event-triggered alert rule belongs.
         self.group_id = group_id
@@ -41,8 +41,8 @@ class PutEventRuleRequest(DaraModel):
         self.silence_time = silence_time
         # The status of the event-triggered alert rule. Valid values:
         # 
-        # - ENABLED: Enabled.
-        # - DISABLED: Disabled.
+        # - ENABLED: enabled
+        # - DISABLED: disabled
         self.state = state
 
     def validate(self):
@@ -126,40 +126,40 @@ class PutEventRuleRequestEventPattern(DaraModel):
         sqlfilter: str = None,
         status_list: List[str] = None,
     ):
-        # The keyword for event filtering. When the event content contains this keyword, an alert is automatically triggered.
+        # The event filter keywords. If the event content contains the keyword, an alert is automatically triggered.
         self.custom_filters = custom_filters
-        # The type of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+        # The event types of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
         # 
-        # - StatusNotification: fault notification.
+        # - StatusNotification: fault notification
         # 
-        # - Exception: exception.
+        # - Exception: exception
         # 
-        # - Maintenance: O&M.
+        # - Maintenance: O&M
         # 
-        # - \*: unlimited.
+        # - *: unlimited
         self.event_type_list = event_type_list
-        # The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+        # The levels of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
         # 
-        # - CRITICAL: critical.
+        # - CRITICAL: critical
         # 
-        # - WARN: warning.
+        # - WARN: warning
         # 
-        # - INFO: information.
+        # - INFO: information
         # 
-        # - \*: all levels.
+        # - *: all levels
         self.level_list = level_list
-        # The name of the event-triggered alert rule. Valid values of N: 1 to 50.
+        # The names of the event-triggered alert rules. Valid values of N: 1 to 50.
         self.name_list = name_list
-        # The Alibaba Cloud service type. Valid values of N: 1 to 50.
+        # The types of Alibaba Cloud services. Valid values of N: 1 to 50.
         # 
-        # >For information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+        # > For more information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         # 
         # This parameter is required.
         self.product = product
-        # The SQL filter for events. When the event content meets the SQL condition, an alert is automatically triggered.
-        # > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service (SLS).
+        # The SQL event filter. If the event content meets the SQL conditions, an alert is automatically triggered.
+        # > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service.
         self.sqlfilter = sqlfilter
-        # The status of the event-triggered alert rule. Valid values of N: 1 to 50.
+        # The statuses of the event-triggered alert rule. Valid values of N: 1 to 50.
         self.status_list = status_list
 
     def validate(self):

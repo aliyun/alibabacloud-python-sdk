@@ -19,20 +19,20 @@ class DescribeContactListResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > 200 indicates success.
+        # > A value of 200 indicates success.
         self.code = code
         self.contacts = contacts
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
         # - true: Successful.
         # 
         # - false: Failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):

@@ -21,14 +21,11 @@ class ModifySiteMonitorRequest(DaraModel):
     ):
         # The URL or IP address of the monitoring task.
         self.address = address
-        # The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+        # The ID of the alert rule. This is the ID of an existing alert rule in CloudMonitor. You can call the DescribeMetricRuleList operation to query the ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         self.alert_ids = alert_ids
-        # The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+        # The custom probing cycle. You can only select a specific time period from Monday to Sunday for probing.
         self.custom_schedule = custom_schedule
-        # Specifies whether to perform only a dry run. Valid values:
-        # - true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.
-        # - false: Performs the actual operation.
-        # Default value: false.
+        # Specifies whether to perform a dry run. Valid values: true: The system validates parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the validation passes, HTTP 400 and DryRunOperation are returned. If the validation fails, an actual business error is returned. false: The system performs the actual operation. Default value: false.
         self.dry_run = dry_run
         # The monitoring frequency. Valid values: 1, 5, and 15. Unit: minutes. Default value: 1.
         self.interval = interval

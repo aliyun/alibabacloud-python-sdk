@@ -15,7 +15,7 @@ class DescribeMonitorResourceQuotaAttributeResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > 200 indicates success.
+        # > A value of 200 indicates success.
         self.code = code
         # The error message.
         self.message = message
@@ -85,35 +85,35 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuota(DaraModel):
     ):
         # The API quota.
         self.api = api
-        # The quota of custom monitoring.
+        # The quota for custom monitoring.
         self.custom_monitor = custom_monitor
         # The quota details of Hybrid Cloud Monitoring.
         self.enterprise_quota = enterprise_quota
-        # The quota of event monitoring.
+        # The quota for event monitoring.
         self.event_monitor = event_monitor
-        # The expiration time of the plan. The time follows the ISO 8601 standard in the YYYY-MM-DD format. The default time zone is UTC+8.
+        # The expiration time of the plan. The time is in the ISO 8601 standard YYYY-MM-DD format. The default time zone is UTC+8 (Beijing time).
         self.expire_time = expire_time
-        # The subscription plan ID.
+        # The ID of the subscription plan.
         self.instance_id = instance_id
-        # The quota of Log Monitoring.
+        # The quota for log monitoring.
         self.log_monitor = log_monitor
-        # The quota of alert phone call packages.
+        # The quota for alert phone call packages.
         self.phone = phone
-        # The quota of alert text message packages.
+        # The quota for alert text message packages.
         self.sms = sms
-        # The quota of browser-based monitoring tasks.
+        # The quota for browser probing tasks.
         self.site_monitor_browser = site_monitor_browser
-        # The quota of ECS detection points for site monitoring.
+        # The quota for ECS detection points in site monitoring.
         self.site_monitor_ecs_probe = site_monitor_ecs_probe
-        # The quota of mobile monitoring tasks.
+        # The quota for mobile probing tasks.
         self.site_monitor_mobile = site_monitor_mobile
-        # The quota of carrier detection points for site monitoring.
+        # The quota for carrier detection points in site monitoring.
         self.site_monitor_operator_probe = site_monitor_operator_probe
-        # The quota of site monitoring tasks.
+        # The quota for site monitoring tasks.
         self.site_monitor_task = site_monitor_task
         # The current edition of CloudMonitor. Valid values:
         # - free: Free Edition.
-        # - pro: Pro Edition.
+        # - pro: Professional Edition.
         # - cms_post: Pay-as-you-go.
         self.suit_info = suit_info
 
@@ -263,11 +263,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorT
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of site monitoring tasks. Unit: tasks.
+        # The total quota for site monitoring tasks. Unit: tasks.
         self.quota_limit = quota_limit
-        # The quota of site monitoring tasks included in the plan. Unit: tasks.
+        # The quota for site monitoring tasks within the plan. Unit: tasks.
         self.quota_package = quota_package
-        # The used quota of site monitoring tasks in the plan. Unit: tasks.
+        # The used quota for site monitoring tasks within the plan. Unit: tasks.
         self.quota_used = quota_used
 
     def validate(self):
@@ -309,11 +309,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorO
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of carrier detection points for site monitoring.
+        # The total quota for carrier detection points in site monitoring.
         self.quota_limit = quota_limit
-        # The quota of carrier detection points for site monitoring included in the plan.
+        # The quota for carrier detection points in site monitoring within the plan.
         self.quota_package = quota_package
-        # The used quota of carrier detection points for site monitoring in the plan.
+        # The used quota for carrier detection points in site monitoring within the plan.
         self.quota_used = quota_used
 
     def validate(self):
@@ -355,11 +355,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorM
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of mobile monitoring tasks. Unit: tasks.
+        # The total quota for mobile probing tasks. Unit: tasks.
         self.quota_limit = quota_limit
-        # The quota of mobile monitoring tasks included in the plan. Unit: tasks.
+        # The quota for mobile probing tasks within the plan. Unit: tasks.
         self.quota_package = quota_package
-        # The used quota of mobile monitoring tasks in the plan. Unit: tasks.
+        # The used quota for mobile probing tasks within the plan. Unit: tasks.
         self.quota_used = quota_used
 
     def validate(self):
@@ -401,15 +401,15 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorE
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of ECS detection points for site monitoring.
+        # The total quota for ECS detection points in site monitoring.
         # 
         # > The maximum number of ECS detection points that can be selected for a single site monitoring task.
         self.quota_limit = quota_limit
-        # The quota of ECS detection points for site monitoring included in the plan.
+        # The quota for ECS detection points in site monitoring within the plan.
         self.quota_package = quota_package
-        # The used quota of ECS detection points for site monitoring in the plan.
+        # The used quota for ECS detection points in site monitoring within the plan.
         # 
-        # > The total number of ECS detection points across all site monitoring tasks that have been created.
+        # > The total number of ECS detection points for all created site monitoring tasks.
         self.quota_used = quota_used
 
     def validate(self):
@@ -451,11 +451,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorB
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of browser-based monitoring tasks. Unit: tasks.
+        # The total quota for browser probing tasks. Unit: tasks.
         self.quota_limit = quota_limit
-        # The quota of browser-based monitoring tasks included in the plan. Unit: tasks.
+        # The quota for browser probing tasks within the plan. Unit: tasks.
         self.quota_package = quota_package
-        # The used quota of browser-based monitoring tasks in the plan. Unit: tasks.
+        # The used quota for browser probing tasks within the plan. Unit: tasks.
         self.quota_used = quota_used
 
     def validate(self):
@@ -497,11 +497,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS(DaraMode
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of alert text messages. Unit: messages.
+        # The total quota for alert text messages. Unit: messages.
         self.quota_limit = quota_limit
-        # The quota of alert text message packages. Unit: messages.
+        # The quota for alert text message packages. Unit: messages.
         self.quota_package = quota_package
-        # The used quota of alert text message packages. Unit: messages.
+        # The used quota for alert text message packages. Unit: messages.
         self.quota_used = quota_used
 
     def validate(self):
@@ -543,11 +543,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone(DaraMo
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of alert phone calls. Unit: calls.
+        # The total quota for alert phone calls. Unit: calls.
         self.quota_limit = quota_limit
-        # The quota of alert phone call packages. Unit: calls.
+        # The quota for alert phone call packages. Unit: calls.
         self.quota_package = quota_package
-        # The used quota of alert phone call packages. Unit: calls.
+        # The used quota for alert phone call packages. Unit: calls.
         self.quota_used = quota_used
 
     def validate(self):
@@ -589,11 +589,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMonitor(D
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of Log Monitoring. Unit: MByte/Min.
+        # The total quota for log monitoring. Unit: MByte/min.
         self.quota_limit = quota_limit
-        # The quota of Log Monitoring included in the plan. Unit: MByte/Min.
+        # The quota for log monitoring within the plan. Unit: MByte/min.
         self.quota_package = quota_package
-        # The used quota of Log Monitoring in the plan. Unit: MByte/Min.
+        # The used quota for log monitoring within the plan. Unit: MByte/min.
         self.quota_used = quota_used
 
     def validate(self):
@@ -635,11 +635,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEventMonitor
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of event monitoring. Unit: 10,000 events.
+        # The total quota for event monitoring. Unit: 10,000.
         self.quota_limit = quota_limit
-        # The quota of event monitoring included in the plan. Unit: 10,000 events.
+        # The quota for event monitoring within the plan. Unit: 10,000.
         self.quota_package = quota_package
-        # The used quota of event monitoring in the plan. Unit: 10,000 events.
+        # The used quota for event monitoring within the plan. Unit: 10,000.
         self.quota_used = quota_used
 
     def validate(self):
@@ -718,11 +718,11 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCustomMonito
         quota_package: int = None,
         quota_used: int = None,
     ):
-        # The total quota of custom monitoring time series. Unit: time series.
+        # The total quota for custom monitoring time series. Unit: time series.
         self.quota_limit = quota_limit
-        # The quota of custom monitoring time series included in the plan. Unit: time series.
+        # The quota for custom monitoring time series within the plan. Unit: time series.
         self.quota_package = quota_package
-        # The used quota of custom monitoring time series in the plan. Unit: time series.
+        # The used quota for custom monitoring time series within the plan. Unit: time series.
         self.quota_used = quota_used
 
     def validate(self):
@@ -766,9 +766,9 @@ class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi(DaraMode
     ):
         # The total API quota. Unit: 10,000 calls.
         self.quota_limit = quota_limit
-        # The API quota included in the plan. Unit: 10,000 calls.
+        # The API quota within the plan. Unit: 10,000 calls.
         self.quota_package = quota_package
-        # The used API quota in the plan. Unit: calls.
+        # The used API quota within the plan. Unit: calls.
         self.quota_used = quota_used
 
     def validate(self):

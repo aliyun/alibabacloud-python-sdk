@@ -13,21 +13,21 @@ class CursorResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The HTTP status code.
         # 
         # > 200 indicates success.
         self.code = code
-        # The cursor used as an input parameter in the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export data.
+        # The cursor value used as an input parameter in the [BatchExport](https://help.aliyun.com/document_detail/2329847.html) operation to export data.
         self.cursor = cursor
         # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation was successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

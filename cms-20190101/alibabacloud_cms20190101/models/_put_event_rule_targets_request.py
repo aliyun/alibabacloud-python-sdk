@@ -32,9 +32,9 @@ class PutEventRuleTargetsRequest(DaraModel):
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The Simple Log Service notification method.
+        # The Simple Log Service (SLS) notification method.
         self.sls_parameters = sls_parameters
-        # The URL callback notification method.
+        # The webhook URL notification method.
         self.webhook_parameters = webhook_parameters
 
     def validate(self):
@@ -160,19 +160,19 @@ class PutEventRuleTargetsRequestWebhookParameters(DaraModel):
         protocol: str = None,
         url: str = None,
     ):
-        # The unique identifier of the rule target. Valid values of N: 1 to 5.
+        # The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
         self.id = id
-        # The request method of the HTTP callback. Valid values of N: 1 to 5.
+        # The HTTP request method for the webhook. Valid values of N: 1 to 5.
         # 
         # Only GET and POST are supported.
         self.method = method
-        # The protocol name. Valid values of N: 1 to 5. Valid values:
+        # The name of the protocol. Valid values of N: 1 to 5. Valid values:
         # 
         # - http
         # - telnet
-        # - ping.
+        # - ping
         self.protocol = protocol
-        # The callback URL. Valid values of N: 1 to 5.
+        # The webhook URL. Valid values of N: 1 to 5.
         self.url = url
 
     def validate(self):
@@ -221,7 +221,7 @@ class PutEventRuleTargetsRequestSlsParameters(DaraModel):
         project: str = None,
         region: str = None,
     ):
-        # The unique identifier of the rule target. Valid values of N: 1 to 5.
+        # The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
         self.id = id
         # The Logstore of Simple Log Service. Valid values of N: 1 to 5.
         self.log_store = log_store
@@ -280,9 +280,9 @@ class PutEventRuleTargetsRequestOpenApiParameters(DaraModel):
         role: str = None,
         version: str = None,
     ):
-        # The API name.
+        # The name of the API operation.
         self.action = action
-        # The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+        # The ARN of the resource. Valid values of N: 1 to 5.
         # Format: `arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}`. The fields are described as follows:
         #   - Service: the Alibaba Cloud service.
         #   - Region: the region ID.
@@ -292,15 +292,15 @@ class PutEventRuleTargetsRequestOpenApiParameters(DaraModel):
         self.arn = arn
         # The unique identifier of the API callback notification method.
         self.id = id
-        # The JSON-formatted parameters of the alert callback.
+        # The JSON-formatted parameters for the alert callback.
         self.json_params = json_params
-        # The ID of the Alibaba Cloud service to which the API belongs.
+        # The ID of the Alibaba Cloud service corresponding to the API operation.
         self.product = product
         # The region where the resource resides.
         self.region = region
-        # The role name.
+        # The name of the role.
         self.role = role
-        # The API version.
+        # The version of the API operation.
         self.version = version
 
     def validate(self):
@@ -373,7 +373,7 @@ class PutEventRuleTargetsRequestMnsParameters(DaraModel):
         region: str = None,
         topic: str = None,
     ):
-        # The unique identifier of the rule target. Valid values of N: 1 to 5.
+        # The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
         self.id = id
         # The name of the queue. Valid values of N: 1 to 5.
         self.queue = queue
@@ -430,7 +430,7 @@ class PutEventRuleTargetsRequestFcParameters(DaraModel):
     ):
         # The name of the function. Valid values of N: 1 to 5.
         self.function_name = function_name
-        # The unique identifier of the rule target. Valid values of N: 1 to 5.
+        # The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
         self.id = id
         # The region where the Function Compute service resides. Valid values of N: 1 to 5.
         self.region = region
@@ -484,7 +484,7 @@ class PutEventRuleTargetsRequestContactParameters(DaraModel):
     ):
         # The name of the alert contact group. Valid values of N: 1 to 5.
         self.contact_group_name = contact_group_name
-        # The unique identifier of the rule target. Valid values of N: 1 to 5.
+        # The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
         self.id = id
         # The alert notification level. Valid values of N: 1 to 5. Valid values:
         # 
@@ -496,7 +496,7 @@ class PutEventRuleTargetsRequestContactParameters(DaraModel):
         # 
         # <props="intl">4: DingTalk and email
         # 
-        # <props="partner">4: DingTalk and email.
+        # <props="partner">4: DingTalk and email
         self.level = level
 
     def validate(self):

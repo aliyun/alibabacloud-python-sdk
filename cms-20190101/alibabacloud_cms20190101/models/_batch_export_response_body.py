@@ -22,19 +22,19 @@ class BatchExportResponseBody(DaraModel):
     ):
         # The timestamp when the backend requests data. A larger timestamp indicates that the exported data is closer to the current time.
         self.anchor = anchor
-        # The HTTP status code.
+        # The status code.
         # 
-        # > A status code of 200 indicates that the call was successful.
+        # > 200 indicates success.
         self.code = code
         # The cursor used for the next call to this operation.
         # 
-        # > If the value is null, the monitoring data export is complete.
+        # > If the return value is `null`, the monitoring data export is complete.
         self.cursor = cursor
-        # The data returned in the current call.
+        # The data returned by the current call.
         self.data_results = data_results
         # Indicates whether the data export is complete. Valid values:
         # 
-        # - true: The data export is not complete.
+        # - true: The data export is incomplete.
         # 
         # - false: The data export is complete.
         self.has_next = has_next
@@ -44,11 +44,11 @@ class BatchExportResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The call was successful.
+        # - true: The operation is successful.
         # 
-        # - false: The call failed.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):

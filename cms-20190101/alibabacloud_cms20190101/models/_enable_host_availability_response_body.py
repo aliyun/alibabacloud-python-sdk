@@ -20,7 +20,7 @@ class EnableHostAvailabilityResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. true indicates success, and false indicates failure.
+        # Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
         self.success = success
 
     def validate(self):

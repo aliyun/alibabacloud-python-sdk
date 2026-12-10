@@ -12,18 +12,18 @@ class AddTagsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
-        # > 200 indicates success.
+        # The status code.
+        # >A value of 200 indicates success.
         self.code = code
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The call was successful.
+        # - true: Successful.
         # 
-        # - false: The call failed.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

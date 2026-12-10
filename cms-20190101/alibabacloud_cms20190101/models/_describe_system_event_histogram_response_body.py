@@ -16,15 +16,14 @@ class DescribeSystemEventHistogramResponseBody(DaraModel):
         success: str = None,
         system_event_histograms: main_models.DescribeSystemEventHistogramResponseBodySystemEventHistograms = None,
     ):
-        # The response code.
-        # 
-        # > The status code 200 indicates that the request was successful.
+        # The status code.
+        # A value of 200 indicates success.
         self.code = code
-        # The returned message.
+        # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+        # Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
         self.success = success
         self.system_event_histograms = system_event_histograms
 

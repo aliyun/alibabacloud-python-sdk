@@ -13,27 +13,22 @@ class DescribeMetricMetaListRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The tags for filtering metrics. Specify a JSON string.
+        # Filters resources by tag. The value is a JSON string.
         # 
-        # Format: `[{"name":"tag key","value":"tag value"},{"name":"tag key","value":"tag value"}] `. The following tags are available:
+        # Format: `[{"name":"Tag key","value":"Tag value"},{"name":"Tag key","value":"Tag value"}]`. The following tags are supported: 
         # 
-        # - metricCategory: the category of the metric.
-        # 
-        # - alertEnable: specifies whether to report alerts for the metric.
-        # 
-        # - alertUnit: the unit of the metric in the alerts.
-        # 
-        # - unitFactor: the factor for metric unit conversion.
-        # 
-        # - minAlertPeriod: the minimum interval at which the alert is reported.
-        # 
+        # - metricCategory: the category of the metric.  
+        # - alertEnable: specifies whether alerts are enabled.  
+        # - alertUnit: the recommended alert unit. 
+        # - unitFactor: the unit conversion factor.  
+        # - minAlertPeriod: the minimum alert period.  
         # - productCategory: the category of the service.
         self.labels = labels
-        # The metric name. For more information, see [Appendix 1: Metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The name of the metric. For more details, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         self.metric_name = metric_name
-        # The namespace of the cloud service.
+        # The namespace of the Alibaba Cloud service.
         # 
-        # For more information about the namespaces of cloud services, see [Appendix 1: Metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about the namespaces of Alibaba Cloud services, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         self.namespace = namespace
         # The page number. Default value: 1.
         self.page_number = page_number

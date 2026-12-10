@@ -18,11 +18,11 @@ class DeleteMonitoringAgentProcessRequest(DaraModel):
         self.instance_id = instance_id
         # The process ID.
         # 
-        # > You must specify either ProcessId or ProcessName.
+        # > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessId from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
         self.process_id = process_id
         # The process name.
         # 
-        # > You must specify either ProcessId or ProcessName.
+        # > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessName from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
         self.process_name = process_name
         self.region_id = region_id
 

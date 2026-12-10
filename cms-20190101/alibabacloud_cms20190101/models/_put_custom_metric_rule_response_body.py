@@ -12,19 +12,19 @@ class PutCustomMetricRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code.
         # 
         # > A value of 200 indicates success.
         self.code = code
-        # The returned message. If the call is successful, this parameter is empty. If the call fails, the error message is returned.
+        # The returned message. If the call is successful, this parameter is left empty. If the call fails, the cause of the failure is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: successful.
+        # - true: The operation was successful.
         # 
-        # - false: failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

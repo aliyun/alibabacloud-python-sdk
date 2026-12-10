@@ -20,11 +20,11 @@ class DisableEventRulesResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: Success.
         # 
-        # - false: Failed.
+        # - false: Failure.
         self.success = success
 
     def validate(self):

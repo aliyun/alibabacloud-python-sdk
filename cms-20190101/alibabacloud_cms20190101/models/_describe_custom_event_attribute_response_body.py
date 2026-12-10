@@ -17,18 +17,18 @@ class DescribeCustomEventAttributeResponseBody(DaraModel):
         success: str = None,
     ):
         # The status code.
-        # A value of 200 indicates success.
+        # >A value of 200 indicates success.
         self.code = code
         self.custom_events = custom_events
         # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation was successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

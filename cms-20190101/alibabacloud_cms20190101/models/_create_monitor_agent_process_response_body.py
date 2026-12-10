@@ -15,7 +15,7 @@ class CreateMonitorAgentProcessResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > The status code 200 indicates that the request was successful.
+        # > 200 indicates success.
         self.code = code
         # The process ID.
         self.id = id
@@ -23,11 +23,11 @@ class CreateMonitorAgentProcessResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true
+        # - true: Successful.
         # 
-        # - false
+        # - false: Failed.
         self.success = success
 
     def validate(self):

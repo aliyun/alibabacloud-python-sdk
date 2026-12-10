@@ -26,11 +26,11 @@ class DescribeMonitorGroupsRequest(DaraModel):
         type: str = None,
         types: str = None,
     ):
-        # The ID of the intelligent tag rule.
+        # The ID of the dynamic tag rule.
         self.dynamic_tag_rule_id = dynamic_tag_rule_id
-        # The tag key used to create the application group by using intelligent tags.
+        # The tag key used to create the application group by using dynamic tags.
         self.group_founder_tag_key = group_founder_tag_key
-        # The tag value used to create the application group by using intelligent tags.
+        # The tag value used to create the application group by using dynamic tags.
         self.group_founder_tag_value = group_founder_tag_value
         # The ID of the application group. Separate multiple application group IDs with commas (,).
         self.group_id = group_id
@@ -61,22 +61,22 @@ class DescribeMonitorGroupsRequest(DaraModel):
         self.tag = tag
         # The type of the application group. Valid values:
         # - custom: custom application group
-        # - ehpc_cluster: application group from EHPC cluster synchronization
-        # - kubernetes: application group from Container Service for Kubernetes synchronization
-        # - tag: application group from automatic creation by using labels
+        # - ehpc_cluster: application group created through synchronization with an EHPC cluster
+        # - kubernetes: application group created through synchronization with Container Service for Kubernetes
+        # - tag: application group created through automatic creation by using labels
         # - resMgr: application group created by using resource groups
-        # - ess: application group from elastic scaling synchronization
-        # - aone_group: application group synchronized from or associated with an Aone application
+        # - ess: application group created through synchronization with elastic scaling (ESS)
+        # - aone_group: application group created through synchronization with or associated with an Aone application
         self.type = type
         # The types of the application groups. Valid values:
         # 
         # - custom: custom application group
-        # - ehpc_cluster: application group from EHPC cluster synchronization
-        # - kubernetes: application group from Container Service for Kubernetes synchronization
-        # - tag: application group from automatic creation by using labels
+        # - ehpc_cluster: application group created through synchronization with an EHPC cluster
+        # - kubernetes: application group created through synchronization with Container Service for Kubernetes
+        # - tag: application group created through automatic creation by using labels
         # - resMgr: application group created by using resource groups
-        # - ess: application group from elastic scaling synchronization
-        # - aone_group: application group synchronized from or associated with an Aone application
+        # - ess: application group created through synchronization with elastic scaling (ESS)
+        # - aone_group: application group created through synchronization with or associated with an Aone application
         self.types = types
 
     def validate(self):

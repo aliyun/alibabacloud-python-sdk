@@ -17,17 +17,17 @@ class DescribeSystemEventCountResponseBody(DaraModel):
         system_event_counts: main_models.DescribeSystemEventCountResponseBodySystemEventCounts = None,
     ):
         # The status code.
-        # >A value of 200 indicates success.
+        # > 200 indicates success.
         self.code = code
         # The returned message.
         # 
-        # If the request is successful, a success message is returned. If the request fails, the failure reason is returned.
+        # If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation is successful.
+        # - true: The operation was successful.
         # 
         # - false: The operation failed.
         self.success = success

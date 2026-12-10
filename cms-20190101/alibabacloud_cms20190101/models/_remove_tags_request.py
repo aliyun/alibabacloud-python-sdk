@@ -14,7 +14,7 @@ class RemoveTagsRequest(DaraModel):
         region_id: str = None,
         tag: List[main_models.RemoveTagsRequestTag] = None,
     ):
-        # The ID of the application group.
+        # The IDs of the application groups.
         # 
         # This parameter is required.
         self.group_ids = group_ids
@@ -71,13 +71,11 @@ class RemoveTagsRequestTag(DaraModel):
         value: str = None,
     ):
         # The tag key.
-        # 
         # > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
         # 
         # This parameter is required.
         self.key = key
         # The tag value.
-        # 
         # > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
         # 
         # This parameter is required.

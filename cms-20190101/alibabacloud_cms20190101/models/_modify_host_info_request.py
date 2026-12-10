@@ -11,7 +11,7 @@ class ModifyHostInfoRequest(DaraModel):
         instance_id: str = None,
         region_id: str = None,
     ):
-        # The host name.
+        # The hostname.
         self.host_name = host_name
         # The instance ID. Only non-Alibaba Cloud hosts are supported.
         # 

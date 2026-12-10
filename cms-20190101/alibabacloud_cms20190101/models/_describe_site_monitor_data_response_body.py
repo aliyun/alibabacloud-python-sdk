@@ -14,9 +14,8 @@ class DescribeSiteMonitorDataResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The responses code.
-        # 
-        # > The status code 200 indicates that the request was successful.
+        # The status code.
+        # > A value of 200 indicates success.
         self.code = code
         # The monitoring data.
         self.data = data
@@ -26,7 +25,7 @@ class DescribeSiteMonitorDataResponseBody(DaraModel):
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+        # Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
         self.success = success
 
     def validate(self):

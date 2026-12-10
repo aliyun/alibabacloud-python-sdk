@@ -16,9 +16,7 @@ class DescribeTagValueListResponseBody(DaraModel):
         success: bool = None,
         tag_values: main_models.DescribeTagValueListResponseBodyTagValues = None,
     ):
-        # The status code.
-        # 
-        # > A status code of 200 indicates a successful response.
+        # The status code. 200 indicates success.
         self.code = code
         # The error message.
         self.message = message
@@ -26,9 +24,9 @@ class DescribeTagValueListResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: Successful.
         # 
-        # - false: The operation failed.
+        # - false: Failed.
         self.success = success
         self.tag_values = tag_values
 

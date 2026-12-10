@@ -10,29 +10,19 @@ class DisableActiveMetricRuleRequest(DaraModel):
         product: str = None,
         region_id: str = None,
     ):
-        # The cloud service for which you want to disable proactive alerting. Valid values:
+        # The name of the Alibaba Cloud service that supports one-click alert rules. Valid values:
         # 
-        # - ECS: Elastic Compute Service (ECS)
-        # 
-        # - rds: ApsaraDB RDS
-        # 
-        # - slb: Server Load Balancer (SLB)
-        # 
-        # - redis_standard: Redis Open-Source Edition (standard architecture)
-        # 
-        # - redis_sharding: Redis Open-Source Edition (cluster architecture)
-        # 
-        # - redis_splitrw: Redis Open-Source Edition (read/write splitting architecture)
-        # 
-        # - mongodb: ApsaraDB for MongoDB of the replica set architecture
-        # 
-        # - mongodb_sharding: ApsaraDB for MongoDB of the sharded cluster architecture
-        # 
-        # - hbase: ApsaraDB for HBase
-        # 
-        # - elasticsearch: Elasticsearch
-        # 
-        # - opensearch: OpenSearch
+        # * ecs: cloud server.
+        # * rds: ApsaraDB RDS.
+        # * slb: load balancing.
+        # * redis_standard: open-source Redis standard architecture.
+        # * redis_sharding: open-source Redis cluster architecture.
+        # * redis_splitrw: open-source Redis read/write splitting architecture.
+        # * mongodb: ApsaraDB for MongoDB (replica set).
+        # * mongodb_sharding: ApsaraDB for MongoDB (sharded cluster).
+        # * hbase: ApsaraDB for HBase.
+        # * elasticsearch: Elasticsearch.
+        # * opensearch: OpenSearch.
         # 
         # This parameter is required.
         self.product = product

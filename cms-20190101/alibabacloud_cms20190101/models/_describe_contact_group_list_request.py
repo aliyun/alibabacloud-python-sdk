@@ -13,7 +13,7 @@ class DescribeContactGroupListRequest(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of records per page.
+        # The number of entries to return on each page.
         self.page_size = page_size
         self.region_id = region_id
 

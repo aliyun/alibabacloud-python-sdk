@@ -13,20 +13,20 @@ class DescribeSiteMonitorStatisticsResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The HTTP status code.
-        # > The value 200 indicates that the call is successful.
+        # The status code.
+        # > A value of 200 indicates success.
         self.code = code
-        # The statistical result.
+        # The statistical results.
         self.data = data
         # The returned message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The call is successful.
+        # - true: The operation was successful.
         # 
-        # - false: The call failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

@@ -19,31 +19,30 @@ class DescribeHybridMonitorTaskListResponseBody(DaraModel):
         task_list: List[main_models.DescribeHybridMonitorTaskListResponseBodyTaskList] = None,
         total: int = None,
     ):
-        # The status code.
+        # The HTTP status code.
         # 
-        # > The status code 200 indicates that the request was successful.
+        # > A status code of 200 indicates that the operation was successful.
         self.code = code
         # The returned message.
         # 
-        # - If the request was successful, the value `successful` is returned.
-        # 
-        # - If the request failed, an error message is returned.
+        # - If the operation is successful, success is returned.
+        # - If the operation fails, an error message is returned.
         self.message = message
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true
+        # - true: The operation was successful.
         # 
-        # - false
+        # - false: The operation failed.
         self.success = success
-        # The metric import tasks.
+        # The list of monitoring tasks.
         self.task_list = task_list
-        # The total number of entries returned.
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -147,99 +146,90 @@ class DescribeHybridMonitorTaskListResponseBodyTaskList(DaraModel):
         upload_region: str = None,
         yarmconfig: str = None,
     ):
-        # The tags of the metric import task.
+        # The tags of the monitoring task.
         self.attach_labels = attach_labels
         # The interval at which the CloudMonitor agent collects host monitoring data. Valid values:
         # 
         # - 15
-        # 
         # - 30
-        # 
         # - 60
         # 
         # Unit: seconds.
         self.collect_interval = collect_interval
-        # The URL of the destination from which the CloudMonitor agent collects host monitoring data.
+        # The endpoint from which the CloudMonitor agent collects host monitoring data.
         self.collect_target_endpoint = collect_target_endpoint
-        # The relative path from which the CloudMonitor agent collects monitoring data.
+        # The relative path used by the CloudMonitor agent for data collection.
         self.collect_target_path = collect_target_path
-        # The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.
+        # The type of the collection target, such as Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.
         self.collect_target_type = collect_target_type
-        # The timeout period during which the CloudMonitor agent collects host monitoring data. Valid values:
+        # The timeout period for the CloudMonitor agent to collect host monitoring data. Valid values:
         # 
         # - 0
-        # 
         # - 15
-        # 
         # - 30
-        # 
         # - 60
         # 
         # Unit: seconds.
         self.collect_timout = collect_timout
-        # The timestamp when the metric import task was created.
+        # The timestamp when the monitoring task was created.
         # 
         # Unit: milliseconds.
         self.create_time = create_time
-        # The description of the metric import task.
+        # The description of the monitoring task.
         self.description = description
         # The additional information of the instance.
         self.extra_info = extra_info
         # The ID of the application group.
         self.group_id = group_id
-        # The instances where monitoring data is collected in batches.
+        # The list of instances from which monitoring data is collected in batches.
         self.instances = instances
         self.log_file_path = log_file_path
-        # The method that is used to aggregate on-premises log data.
+        # The calculation method for local log monitoring.
         self.log_process = log_process
-        # The sample on-premises log.
+        # The sample of local log data.
         self.log_sample = log_sample
-        # The result that is returned after on-premises log data is split based on the specified matching mode.
+        # The splitting results of binary log data based on different matching modes.
         # 
-        # > The matching modes of on-premises log data include full regex mode, delimiter mode, and JSON mode.
+        # > The matching modes for binary log data include the full regex mode, delimiter mode, and JSON mode.
         self.log_split = log_split
-        # The conditions that are used to match the instances in the application group.
+        # The matching conditions for instances in the application group.
         self.match_express = match_express
-        # The relationship between the conditions that are used to filter metric import tasks. Valid values:
+        # The logical relationship between the instance filtering conditions of the monitoring task. Valid values:
         # 
-        # - or
-        # 
-        # - and
+        # - or: OR.
+        # - and: AND.
         self.match_express_relation = match_express_relation
         # The namespace to which the host belongs.
         self.namespace = namespace
         # The network type of the host. Valid values:
         # 
-        # - `vpc`
-        # 
-        # - `Internet`
+        # - vpc: Virtual Private Cloud (VPC).
+        # - Internet: Internet.
         self.network_type = network_type
-        # The configurations of the logs that are imported from Log Service.
+        # The configuration information of Simple Log Service (SLS) log data.
         self.slsprocess = slsprocess
-        # The configurations of the logs that are imported from Log Service.
+        # The SLS log configuration.
         # 
-        # > This parameter is returned only if the `TaskType` parameter is set to `aliyun_sls`.
+        # > This parameter is returned only when TaskType is aliyun_sls.
         self.slsprocess_config = slsprocess_config
-        # The ID of the member account.
+        # The ID of the member.
         # 
-        # > This parameter is displayed only when you call this operation by using a management account.
+        # > This parameter is returned only when you use a management account to call this operation.
         self.target_user_id = target_user_id
-        # The ID of the metric import task.
+        # The ID of the monitoring task.
         self.task_id = task_id
-        # The name of the metric import task.
+        # The name of the monitoring task.
         self.task_name = task_name
-        # The type of the metric import task. Valid values:
+        # The type of the monitoring task. Valid values:
         # 
-        # - aliyun_fc: metric import tasks for Alibaba Cloud services
-        # 
-        # - aliyun_sls: metrics for logs imported from Log Service
+        # - aliyun_fc: data import tasks for Alibaba Cloud services.
+        # - aliyun_sls: metrics for Simple Log Service (SLS) logs.
         self.task_type = task_type
-        # The region where the host resides.
+        # The region to which the host belongs.
         self.upload_region = upload_region
-        # The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        # The configuration file of the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.
         # 
         # - namespace: the namespace of the Alibaba Cloud service.
-        # 
         # - metric_list: the metrics of the Alibaba Cloud service.
         self.yarmconfig = yarmconfig
 
@@ -447,13 +437,13 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig(DaraMode
         group_by: List[main_models.DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy] = None,
         statistics: List[main_models.DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics] = None,
     ):
-        # The extended fields that indicate the results of basic operations that are performed on aggregation results.
+        # The arithmetic operation result of the extended fields in the SLS log statistical results.
         self.express = express
-        # The conditions that are used to filter logs imported from Log Service.
+        # The filtering conditions for parameters in SLS logs.
         self.filter = filter
-        # The dimensions based on which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL.
+        # Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL.
         self.group_by = group_by
-        # The methods that are used to aggregate logs imported from Log Service.
+        # The statistical method for SLS logs.
         self.statistics = statistics
 
     def validate(self):
@@ -532,43 +522,32 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistic
         parameter_2: str = None,
         slskey_name: str = None,
     ):
-        # The alias of the aggregation result.
+        # The alias of the SLS log statistical result.
         self.alias = alias
-        # The function that is used to aggregate log data within a statistical period. Valid values:
-        # 
-        # - count: counts the number.
-        # 
-        # - sum: calculates the total value.
-        # 
+        # The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
+        # - count: counts the occurrences.
+        # - sum: calculates the sum.
         # - avg: calculates the average value.
-        # 
         # - max: calculates the maximum value.
-        # 
         # - min: calculates the minimum value.
-        # 
-        # - value: collects samples within the statistical period.
-        # 
-        # - countps: calculates the average number of the specified field per second by using the following formula: Counted number of the specified field/Total number of seconds within the statistical period.
-        # 
-        # - sumps: calculates the average number of the specified field per second by using the following formula: Total value of the specified field/Total number of seconds within the statistical period.
-        # 
-        # - distinct: counts the number of logs where the specified field appears within the statistical period.
-        # 
-        # - distribution: counts the number of logs that meet a specified condition within the statistical period.
-        # 
-        # - percentile: sorts the values of the specified field in ascending order, and then returns the value that is at the specified percentile within the statistical period. Example: P50.
+        # - value: samples data within the period.
+        # - countps: calculates the average number of occurrences per second for a specified field within the statistical period.
+        # - sumps: calculates the average sum per second for a specified field within the statistical period.
+        # - distinct: counts the number of times a specified field appears after deduplication within the statistical period.
+        # - distribution: calculates the number of times a field value falls within a specific range.
+        # - percentile: calculates the percentile of a field value, such as P50.
         self.function = function
-        # The value of the function that is used to aggregate logs imported from Log Service.
+        # The statistical value of SLS logs.
         # 
-        # - If the `Function` parameter is set to `distribution`, this parameter indicates the lower limit of the statistical interval. For example, 200 indicates that the number of HTTP requests whose status code is 2XX is calculated.
+        # - If Function is distribution, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.
         # 
-        # - If the `Function` parameter is set to `percentile`, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.
+        # - If Function is percentile, this parameter specifies the percentile of the statistical distribution. For example, 0.5 represents P50.
         self.parameter_1 = parameter_1
-        # The value of the function that is used to aggregate logs imported from Log Service.
+        # The statistical value of SLS logs.
         # 
-        # > This parameter is returned only if the `Function` parameter is set to `distribution`. This parameter indicates the upper limit of the statistical interval. For example, 299 indicates that the number of HTTP requests whose status code is 2XX is calculated.
+        # > This parameter is required only when Function is distribution. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.
         self.parameter_2 = parameter_2
-        # The name of the key that is used to aggregate logs imported from Log Service.
+        # The name of the parameter for SLS log statistics.
         self.slskey_name = slskey_name
 
     def validate(self):
@@ -621,9 +600,9 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy(D
         alias: str = None,
         slskey_name: str = None,
     ):
-        # The alias of the aggregation result.
+        # The alias of the SLS log statistical result.
         self.alias = alias
-        # The name of the key that is used to aggregate logs imported from Log Service.
+        # The name of the parameter for SLS log statistics.
         self.slskey_name = slskey_name
 
     def validate(self):
@@ -658,13 +637,12 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilter(Da
         filters: List[main_models.DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFilters] = None,
         relation: str = None,
     ):
-        # The conditions that are used to filter logs imported from Log Service.
+        # The filtering conditions for parameters in SLS logs.
         self.filters = filters
-        # The relationship between multiple filter conditions. Valid values:
+        # The logical relationship between multiple parameter filtering conditions. Valid values:
         # 
-        # - and (default): Logs are processed only if all filter conditions are met.
-        # 
-        # - or: Logs are processed if one of the filter conditions is met.
+        # - and: Logs are processed only when all filtering conditions are met. This is the default value.
+        # - or: Logs are processed when any filtering condition is met.
         self.relation = relation
 
     def validate(self):
@@ -708,27 +686,19 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFil
         slskey_name: str = None,
         value: str = None,
     ):
-        # The method that is used to filter logs imported from Log Service. Valid values:
-        # 
-        # - `contain`: contains
-        # 
-        # - `notContain`: does not contain
-        # 
-        # - `>`: greater than
-        # 
-        # - `<`: less than
-        # 
-        # - `=`: equal to
-        # 
-        # - `! =`: not equal to
-        # 
-        # - `>=`: greater than or equal to
-        # 
-        # - `<=`: less than or equal to
+        # The filtering method for the parameter value in SLS logs. Valid values:
+        # - contain: includes.
+        # - notContain: does not include.
+        # - >: greater than.
+        # - <: less than.
+        # - =: equal to.
+        # - !=: not equal to.
+        # - >=: greater than or equal to.
+        # - <=: less than or equal to.
         self.operator = operator
-        # The name of the key that is used to filter logs imported from Log Service.
+        # The name of the parameter to be filtered in SLS logs.
         self.slskey_name = slskey_name
-        # The value of the key that is used to filter logs imported from Log Service.
+        # The filtering value of the parameter in SLS logs.
         self.value = value
 
     def validate(self):
@@ -769,9 +739,9 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigExpress(D
         alias: str = None,
         express: str = None,
     ):
-        # The alias of the extended field that indicates the result of basic operations that are performed on aggregation results.
+        # The alias of the arithmetic operation result of the extended fields in the SLS log statistical results.
         self.alias = alias
-        # The extended field that indicates the result of basic operations that are performed on aggregation results.
+        # The arithmetic operation result of the extended fields in the SLS log statistical results.
         self.express = express
 
     def validate(self):
@@ -807,23 +777,18 @@ class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The method that is used to match the instance name. Valid values:
+        # The matching method for the instance name. Valid values:
         # 
-        # - startWith: starts with a prefix
-        # 
-        # - endWith: ends with a suffix
-        # 
-        # - all: matches all
-        # 
-        # - equals: equals
-        # 
-        # - contains: contains
-        # 
-        # - notContains: does not contain
+        # - startWith: prefix match.
+        # - endWith: suffix match.
+        # - all: matches all.
+        # - equals: exact match.
+        # - contains: includes.
+        # - notContains: does not include.
         self.function = function
-        # The instance name.
+        # The name of the instance.
         self.name = name
-        # The keyword that corresponds to the instance name.
+        # The value of the instance name.
         self.value = value
 
     def validate(self):

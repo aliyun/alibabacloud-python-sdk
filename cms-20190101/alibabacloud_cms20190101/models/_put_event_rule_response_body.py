@@ -15,19 +15,19 @@ class PutEventRuleResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # >A value of 200 indicates success.
+        # > 200 indicates success.
         self.code = code
-        # The number of rows affected when the event-triggered alert rule is created or modified.
+        # The number of affected rows returned when the event-triggered alert rule is created or modified.
         self.data = data
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: successful
         # 
-        # - false: The operation failed.
+        # - false: failed
         self.success = success
 
     def validate(self):

@@ -33,7 +33,7 @@ class PutResourceMetricRuleRequest(DaraModel):
         webhook: str = None,
     ):
         self.escalations = escalations
-        # The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique across different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+        # Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
         self.client_token = client_token
         # The alert conditions for multiple metrics.
         # 
@@ -46,8 +46,8 @@ class PutResourceMetricRuleRequest(DaraModel):
         # This parameter is required.
         self.contact_groups = contact_groups
         # Specifies whether to only precheck the request. Valid values:
-        # - **true**: sends a check request and does not bind a security group to the instance. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code `DryRunOperation`.
-        # - **false**: sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
+        # - **true**: sends a check request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the error code `DryRunOperation`.
+        # - **false**: sends a normal request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
         self.dry_run = dry_run
         # The effective period of the alert rule.
         self.effective_interval = effective_interval
@@ -55,21 +55,21 @@ class PutResourceMetricRuleRequest(DaraModel):
         self.email_subject = email_subject
         # The trigger epoch of the alert rule. Unit: seconds.
         # 
-        # > For more information about how to query the statistical period of a metric, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about how to query the statistical epoch of a metric, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.interval = interval
         # The labels that are written to the metric and displayed in the alert notification when the metric meets the alert condition and an alert is triggered.
         # 
         # > This feature is the same as the Label feature in Prometheus alerts.
         self.labels = labels
-        # The metric name. For more information about how to query the metric name, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The metric name. For more information about how to query the metric name, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > When you create a Prometheus alert rule for Hybrid CloudMonitor, this parameter specifies the metric repository name. For more information about how to obtain the metric repository name, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+        # > When you create a Prometheus alert rule for Hybrid Cloud Monitoring, this parameter specifies the name of the metric repository. For more information about how to obtain the name of the metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
         # 
         # This parameter is required.
         self.metric_name = metric_name
-        # The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > When you create a Prometheus alert rule for Hybrid CloudMonitor, you must set this parameter to `acs_prometheus`.
+        # > When you create a Prometheus alert rule for Hybrid Cloud Monitoring, you must set this parameter to `acs_prometheus`.
         # 
         # This parameter is required.
         self.namespace = namespace
@@ -79,25 +79,25 @@ class PutResourceMetricRuleRequest(DaraModel):
         # - INSUFFICIENT_DATA: triggers an alert indicating that no data is available.
         # - OK: triggers an alert indicating that the status is normal.
         self.no_data_policy = no_data_policy
-        # The period during which the alert rule is inactive.
+        # The time range during which the alert rule is inactive.
         self.no_effective_interval = no_effective_interval
-        # The statistical period of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.
+        # The statistical epoch of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.
         # 
-        # > For more information about how to query the statistical period of a metric, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about how to query the statistical epoch of a metric, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.period = period
-        # The Prometheus alert.
+        # The Prometheus alert configurations.
         # 
         # > You need to configure this parameter only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
         self.prometheus = prometheus
         # The resource information. Examples: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]` and `[{"userId":"100931896542****"}]`.
         # 
-        # For more information about the dimensions supported by the resource information, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about the dimensions supported by the resource information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.resources = resources
         # The alert rule ID.
         # 
         # You can enter a new alert rule ID or use an existing alert rule ID in CloudMonitor. For more information about how to query the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         # 
-        # > Entering a new alert rule ID indicates that a threshold-based alert rule is created.
+        # > Entering a new alert rule ID indicates that a threshold alert rule is created.
         # 
         # This parameter is required.
         self.rule_id = rule_id
@@ -105,11 +105,11 @@ class PutResourceMetricRuleRequest(DaraModel):
         # 
         # You can enter a new alert rule name or use an existing alert rule name in CloudMonitor. For more information about how to query the alert rule name, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         # 
-        # > Entering a new alert rule name indicates that a threshold-based alert rule is created.
+        # > Entering a new alert rule name indicates that a threshold alert rule is created.
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # Specifies whether to send a recovery notification.
+        # Specifies whether to send recovery notifications.
         self.send_ok = send_ok
         # The mute epoch. Unit: seconds. Default value: 86400.
         # 
@@ -283,7 +283,7 @@ class PutResourceMetricRuleRequestPrometheus(DaraModel):
         prom_ql: str = None,
         times: int = None,
     ):
-        # The annotations whose keys and values are rendered during Prometheus alerts to help you understand the metrics or alert rules.
+        # The annotations that are rendered with their keys and values during Prometheus alerts to help you understand the metrics or alert rules.
         # 
         # > This feature is equivalent to the Annotation feature in Prometheus.
         self.annotations = annotations
@@ -430,9 +430,9 @@ class PutResourceMetricRuleRequestCompositeExpression(DaraModel):
         level: str = None,
         times: int = None,
     ):
-        # The list of alert conditions created by using the standard method.
+        # The list of standard alert conditions.
         self.expression_list = expression_list
-        # The relationship between the alert conditions for multiple metrics. Valid values: 
+        # The logical relationship between multi-metric alert conditions. Valid values: 
         # 
         # - `&&`: triggers an alert only when all metrics meet the alert conditions. An alert is triggered only when all expressions in ExpressionList evaluate to `true`.
         # 
@@ -440,9 +440,9 @@ class PutResourceMetricRuleRequestCompositeExpression(DaraModel):
         self.expression_list_join = expression_list_join
         # The alert conditions created by using expressions. This includes but is not limited to the following scenarios:
         # 
-        # - Set an alert blacklist for specific resources. Example: `$instanceId != \"i-io8kfvcpp7x5****\" && $Average > 50`. This indicates that no alert is triggered even if the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 50.
-        # - Set a special alert threshold for a specific instance in the rule. Example: `$Average > ($instanceId == \"i-io8kfvcpp7x5****\"? 80: 50)`. This indicates that an alert is triggered only when the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 80. For other instances, an alert is triggered when the `Average` value is greater than 50.
-        # - Limit the number of instances that exceed the threshold in the rule. Example: `count($Average > 20) > 3`. This indicates that an alert is triggered only when the number of instances whose `Average` value is greater than 20 in the alert rule is greater than 3.
+        # - Configure an alert blacklist for specific resources. Example: `$instanceId != \"i-io8kfvcpp7x5****\" ``&&`` $Average > 50`. This indicates that no alert is triggered even if the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 50.
+        # - Configure a special alert threshold for a specific instance in the rule. Example: `$Average > ($instanceId == \"i-io8kfvcpp7x5****\"? 80: 50)`. This indicates that an alert is triggered only when the `Average` value of the instance `i-io8kfvcpp7x5****` in the alert rule is greater than 80. For other instances, an alert is triggered when the `Average` value is greater than 50.
+        # - Limit the number of instances that exceed the threshold in the rule. Example: `count($Average > 20) > 3`. This indicates that an alert is triggered only when the number of instances whose `Average` value is greater than 20 exceeds 3.
         self.expression_raw = expression_raw
         # The alert level. Valid values:
         # - CRITICAL: critical.
@@ -513,14 +513,14 @@ class PutResourceMetricRuleRequestCompositeExpressionExpressionList(DaraModel):
         statistics: str = None,
         threshold: str = None,
     ):
-        # The threshold comparison operator. Valid values:
+        # The comparison operator for the threshold. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - EqualToThreshold: equal to.
+        # - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+        # - GreaterThanThreshold: greater than the threshold.
+        # - LessThanOrEqualToThreshold: less than or equal to the threshold.
+        # - LessThanThreshold: less than the threshold.
+        # - NotEqualToThreshold: not equal to the threshold.
+        # - EqualToThreshold: equal to the threshold.
         # - GreaterThanYesterday: greater than the value at the same time yesterday.
         # - LessThanYesterday: less than the value at the same time yesterday.
         # - GreaterThanLastWeek: greater than the value at the same time last week.
@@ -538,9 +538,9 @@ class PutResourceMetricRuleRequestCompositeExpressionExpressionList(DaraModel):
         # - $Maximum: the maximum value.
         # - $Minimum: the minimum value.
         # - $Average: the average value.
-        # - $Availability: the active rate. This value is typically used for site monitoring.
+        # - $Availability: the active rate. This is typically used for site monitoring.
         # 
-        # > `$` is the unified prefix for metrics. For more information about supported Alibaba Cloud services, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # > `$` is the unified prefix for metrics. For supported Alibaba Cloud services, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.statistics = statistics
         # The alert threshold.
         self.threshold = threshold
@@ -648,14 +648,14 @@ class PutResourceMetricRuleRequestEscalationsWarn(DaraModel):
         threshold: str = None,
         times: int = None,
     ):
-        # The comparison operator for the Warn-level threshold. Valid values:
+        # The comparison operator for Warn-level thresholds. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - EqualToThreshold: equal to.
+        # - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+        # - GreaterThanThreshold: greater than the threshold.
+        # - LessThanOrEqualToThreshold: less than or equal to the threshold.
+        # - LessThanThreshold: less than the threshold.
+        # - NotEqualToThreshold: not equal to the threshold.
+        # - EqualToThreshold: equal to the threshold.
         # - GreaterThanYesterday: greater than the value at the same time yesterday.
         # - LessThanYesterday: less than the value at the same time yesterday.
         # - GreaterThanLastWeek: greater than the value at the same time last week.
@@ -663,20 +663,20 @@ class PutResourceMetricRuleRequestEscalationsWarn(DaraModel):
         # - GreaterThanLastPeriod: greater than the value in the last period.
         # - LessThanLastPeriod: less than the value in the last period.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.comparison_operator = comparison_operator
-        # The statistical method for the Warn-level alert.
+        # The statistical method for Warn-level alerts.
         # 
-        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+        # > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.statistics = statistics
-        # The Warn-level alert threshold.
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # The threshold for Warn-level alerts.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.threshold = threshold
-        # The number of retries for the Warn-level alert.
+        # The number of retries for Warn-level alerts.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.times = times
 
     def validate(self):
@@ -725,14 +725,14 @@ class PutResourceMetricRuleRequestEscalationsInfo(DaraModel):
         threshold: str = None,
         times: int = None,
     ):
-        # The comparison operator for the Info-level threshold. Valid values:
+        # The comparison operator for Info-level thresholds. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - EqualToThreshold: equal to.
+        # - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+        # - GreaterThanThreshold: greater than the threshold.
+        # - LessThanOrEqualToThreshold: less than or equal to the threshold.
+        # - LessThanThreshold: less than the threshold.
+        # - NotEqualToThreshold: not equal to the threshold.
+        # - EqualToThreshold: equal to the threshold.
         # - GreaterThanYesterday: greater than the value at the same time yesterday.
         # - LessThanYesterday: less than the value at the same time yesterday.
         # - GreaterThanLastWeek: greater than the value at the same time last week.
@@ -740,21 +740,21 @@ class PutResourceMetricRuleRequestEscalationsInfo(DaraModel):
         # - GreaterThanLastPeriod: greater than the value in the last period.
         # - LessThanLastPeriod: less than the value in the last period.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.comparison_operator = comparison_operator
-        # The statistical method for the Info-level alert.
+        # The statistical method for Info-level alerts.
         # 
-        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+        # > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.statistics = statistics
-        # The Info-level alert threshold.
+        # The threshold for Info-level alerts.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.threshold = threshold
-        # The number of retries for the Info-level alert.
+        # The number of retries for Info-level alerts.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.times = times
 
     def validate(self):
@@ -803,14 +803,14 @@ class PutResourceMetricRuleRequestEscalationsCritical(DaraModel):
         threshold: str = None,
         times: int = None,
     ):
-        # The comparison operator for the Critical-level threshold. Valid values:
+        # The comparison operator for Critical-level thresholds. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - EqualToThreshold: equal to.
+        # - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+        # - GreaterThanThreshold: greater than the threshold.
+        # - LessThanOrEqualToThreshold: less than or equal to the threshold.
+        # - LessThanThreshold: less than the threshold.
+        # - NotEqualToThreshold: not equal to the threshold.
+        # - EqualToThreshold: equal to the threshold.
         # - GreaterThanYesterday: greater than the value at the same time yesterday.
         # - LessThanYesterday: less than the value at the same time yesterday.
         # - GreaterThanLastWeek: greater than the value at the same time last week.
@@ -818,21 +818,21 @@ class PutResourceMetricRuleRequestEscalationsCritical(DaraModel):
         # - GreaterThanLastPeriod: greater than the value in the last period.
         # - LessThanLastPeriod: less than the value in the last period.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.comparison_operator = comparison_operator
-        # The statistical method for the Critical-level alert.
+        # The statistical method for Critical-level alerts.
         # 
-        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+        # > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.statistics = statistics
-        # The Critical-level alert threshold.
+        # The threshold for Critical-level alerts.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.threshold = threshold
-        # The number of retries for the Critical-level alert.
+        # The number of retries for Critical-level alerts.
         # 
-        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+        # > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
         self.times = times
 
     def validate(self):

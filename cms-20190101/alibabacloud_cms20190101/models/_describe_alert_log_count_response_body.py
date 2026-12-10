@@ -16,11 +16,11 @@ class DescribeAlertLogCountResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The statistics of the alert history count.
+        # The alert history statistics.
         self.alert_log_count = alert_log_count
-        # The status code.
+        # The HTTP status code.
         # 
-        # > 200 indicates success.
+        # > A status code of 200 indicates that the request is successful.
         self.code = code
         # The error message.
         self.message = message
@@ -28,9 +28,9 @@ class DescribeAlertLogCountResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation is successful.
         # 
-        # - false: Failed.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):
@@ -91,7 +91,7 @@ class DescribeAlertLogCountResponseBodyAlertLogCount(DaraModel):
         count: int = None,
         logs: List[main_models.DescribeAlertLogCountResponseBodyAlertLogCountLogs] = None,
     ):
-        # The number of alert history records.
+        # The total number of alert history records.
         self.count = count
         # The details of the alert history statistics.
         self.logs = logs

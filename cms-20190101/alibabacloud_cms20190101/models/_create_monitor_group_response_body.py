@@ -25,9 +25,9 @@ class CreateMonitorGroupResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Success.
+        # - true: The operation is successful.
         # 
-        # - false: Failure.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):

@@ -18,7 +18,7 @@ class ModifySiteMonitorResponseBody(DaraModel):
         # 
         # > A value of 200 indicates success.
         self.code = code
-        # The details of the node modification task result.
+        # The task result details of the node modification.
         self.data = data
         # The returned message.
         self.message = message

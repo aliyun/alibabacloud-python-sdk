@@ -31,17 +31,17 @@ class ModifyHybridMonitorTaskRequest(DaraModel):
         # The description of the monitoring task.
         self.description = description
         self.region_id = region_id
-        # The SLS log configuration.
+        # The SLS log configuration. This parameter is required when you modify a task of the `aliyun_sls` type, and at least one valid statistical rule must be configured in `Statistics`. If the SLS log configuration is missing, an HTTP 400 error is returned with the error code `Invalid.SLSConfig`.
         self.slsprocess_config = slsprocess_config
         # The ID of the monitoring task.
         # 
-        # For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+        # For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
         # 
         # This parameter is required.
         self.task_id = task_id
         # The name of the monitoring task.
         # 
-        # For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+        # For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
         self.task_name = task_name
 
     def validate(self):
@@ -119,11 +119,11 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfig(DaraModel):
         group_by: List[main_models.ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy] = None,
         statistics: List[main_models.ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics] = None,
     ):
-        # The result of arithmetic operations on the extended fields of the SLS log statistics.
+        # The arithmetic operation result of the extended fields for the SLS log statistical results.
         self.express = express
         # The filter conditions for parameters in SLS logs.
         self.filter = filter
-        # The spatial dimension for data aggregation, equivalent to the GROUP BY clause in SQL.
+        # The dimensional aggregation of data, equivalent to GROUP BY in SQL.
         self.group_by = group_by
         # None.
         self.statistics = statistics
@@ -204,30 +204,30 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics(DaraModel):
         parameter_2: str = None,
         slskey_name: str = None,
     ):
-        # The alias for the SLS log statistics result.
+        # The alias of the SLS log statistical result.
         self.alias = alias
-        # The aggregation method used to process log data within the calculation period. Valid values:
-        # - count: count
-        # - sum: sum
-        # - avg: average value
-        # - max: maximum value
-        # - min: minimum value
-        # - value: sampling within the period
-        # - countps: average count per second of the specified field within the statistical period
-        # - sumps: average sum per second of the specified field within the statistical period
-        # - distinct: count of occurrences of the specified field after deduplication within the statistical period
-        # - distribution: count of occurrences of field values within a specified range
-        # - percentile: percentile of field values, such as P50
+        # The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
+        # - count: counts the occurrences
+        # - sum: calculates the sum
+        # - avg: calculates the average value
+        # - max: calculates the maximum value
+        # - min: calculates the minimum value
+        # - value: samples data within the period
+        # - countps: calculates the average count per second of the specified field within the statistical period
+        # - sumps: calculates the average sum per second of the specified field within the statistical period
+        # - distinct: counts the occurrences of the specified field within the statistical period after deduplication
+        # - distribution: calculates the number of occurrences of field values within a specific range
+        # - percentile: calculates the percentile of field values, such as P50
         self.function = function
         # The statistical value of SLS logs.
         # 
-        # - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 200.
+        # - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.
         # 
         # - If `Function` is set to `percentile`, this parameter specifies the percentile of the statistical distribution. For example, 0.5 indicates P50.
         self.parameter_1 = parameter_1
         # The statistical value of SLS logs.
         # 
-        # > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 299.
+        # > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.
         self.parameter_2 = parameter_2
         # The name of the parameter for SLS log statistics.
         self.slskey_name = slskey_name
@@ -282,7 +282,7 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy(DaraModel):
         alias: str = None,
         slskey_name: str = None,
     ):
-        # The alias for the SLS log statistics result.
+        # The alias of the SLS log statistical result.
         self.alias = alias
         # The name of the parameter for SLS log statistics.
         self.slskey_name = slskey_name
@@ -321,10 +321,10 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigFilter(DaraModel):
     ):
         # None.
         self.filters = filters
-        # The relationship between multiple filter conditions for parameters. Valid values:
+        # The relationship between multiple parameter filter conditions. Valid values:
         # 
-        # - and: logs are processed only when all filter conditions are met. This is the default value.
-        # - or: logs are processed when any filter condition is met.
+        # - and (default value): The logs are processed only when all filter conditions are met.
+        # - or: The logs are processed when any filter condition is met.
         self.relation = relation
 
     def validate(self):
@@ -369,8 +369,8 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters(DaraModel):
         value: str = None,
     ):
         # The filter method for parameter values in SLS logs. Valid values:
-        # - `contain`: includes
-        # - `notContain`: does not include
+        # - `contain`: contains
+        # - `notContain`: does not contain
         # - `>`: greater than
         # - `<`: less than
         # - `=`: equal to
@@ -378,7 +378,7 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters(DaraModel):
         # - `>=`: greater than or equal to
         # - `<=`: less than or equal to
         self.operator = operator
-        # The name of the parameter to be filtered in SLS logs.
+        # The name of the parameter to filter in SLS logs.
         self.slskey_name = slskey_name
         # The filter value of the parameter in SLS logs.
         self.value = value
@@ -421,9 +421,9 @@ class ModifyHybridMonitorTaskRequestSLSProcessConfigExpress(DaraModel):
         alias: str = None,
         express: str = None,
     ):
-        # The alias for the result of arithmetic operations on the extended fields of the SLS log statistics.
+        # The alias of the arithmetic operation result of the extended fields for the SLS log statistical results.
         self.alias = alias
-        # The result of arithmetic operations on the extended fields of the SLS log statistics.
+        # The arithmetic operation result of the extended fields for the SLS log statistical results.
         self.express = express
 
     def validate(self):
@@ -458,9 +458,9 @@ class ModifyHybridMonitorTaskRequestAttachLabels(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The key of the metric label.
+        # The key of the label for the metric.
         self.name = name
-        # The value of the metric label.
+        # The value of the label for the metric.
         self.value = value
 
     def validate(self):

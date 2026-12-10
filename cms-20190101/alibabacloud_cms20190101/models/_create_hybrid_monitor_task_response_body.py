@@ -15,7 +15,7 @@ class CreateHybridMonitorTaskResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > A status code of 200 indicates that the call was successful.
+        # > A status code of 200 indicates that the request was successful.
         self.code = code
         # The error message.
         self.message = message

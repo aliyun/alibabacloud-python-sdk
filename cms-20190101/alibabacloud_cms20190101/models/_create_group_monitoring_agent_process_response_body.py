@@ -26,9 +26,9 @@ class CreateGroupMonitoringAgentProcessResponseBody(DaraModel):
         self.resource = resource
         # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation was successful.
+        # - true: Successful.
         # 
-        # - false: The operation failed.
+        # - false: Failed.
         self.success = success
 
     def validate(self):
@@ -82,7 +82,7 @@ class CreateGroupMonitoringAgentProcessResponseBodyResource(DaraModel):
         self,
         group_process_id: str = None,
     ):
-        # The group process ID.
+        # The ID of the group process.
         self.group_process_id = group_process_id
 
     def validate(self):

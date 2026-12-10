@@ -25,56 +25,56 @@ class PutLogMonitorRequest(DaraModel):
         value_filter: List[main_models.PutLogMonitorRequestValueFilter] = None,
         value_filter_relation: str = None,
     ):
-        # The aggregate function definitions.
+        # The definition of the aggregation calculation.
         # 
         # This parameter is required.
         self.aggregates = aggregates
         # The ID of the application group.
         self.group_id = group_id
-        # The dimensions used for spatial aggregation. This is equivalent to the Group By clause in SQL, which groups monitoring data by specified dimensions. If no dimension is specified, all monitoring data is aggregated based on the aggregate function.
+        # The spatial dimension aggregation for data. This is equivalent to the GROUP BY clause in SQL, which groups monitoring data based on specified dimensions. If no dimension is selected for GROUP BY, all monitoring data is aggregated based on the aggregation method.
         self.groupbys = groupbys
-        # The ID of the log monitoring metric.
+        # The ID of the log monitoring task.
         self.log_id = log_id
-        # The extended field. The extended field provides arithmetic operations on the results of the statistical methods.
+        # The extended field. The extended field provides arithmetic operations for the results of statistical methods.
         # 
-        # For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with HTTP status codes greater than 499 (5xxNumber) in the statistical methods, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.
+        # For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with an HTTP status code greater than 499 (5xxNumber) in the statistical method, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.
         # 
-        # JSON format: {"extend":{"errorPercent":"5xxNumber/TotalNumber*100"}}. Field description:
+        # JSON format: {"extend":{"errorPercent":"5xxNumber/TotalNumber*100"}}. The fields are described as follows:
         # 
         # - extend: required.
         # 
-        # - errorPercent: the alias of the new field generated from the calculation result. You can specify a custom name. 
+        # - errorPercent: the alias of the new field generated from the calculation result. You can name it based on your actual needs. 
         # 
-        # - errorPercent: the calculation expression for existing fields.
+        # - errorPercent: the calculation expression of the existing field.
         self.metric_express = metric_express
-        # The metric name. For information about the metrics supported by CloudMonitor for Alibaba Cloud services, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # The name of the metric. For more information about the metrics supported by CloudMonitor for Alibaba Cloud services, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
         # This parameter is required.
         self.metric_name = metric_name
         self.region_id = region_id
-        # The name of the Log Service Logstore.
+        # The name of the Simple Log Service Logstore.
         # 
         # This parameter is required.
         self.sls_logstore = sls_logstore
-        # The name of the Log Service project.
+        # The name of the Simple Log Service project.
         # 
         # This parameter is required.
         self.sls_project = sls_project
-        # The region where the Log Service project resides.
+        # The region where the Simple Log Service project resides.
         # 
         # This parameter is required.
         self.sls_region_id = sls_region_id
-        # The tumbling window size for pre-aggregation. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the specified interval.
+        # The precomputation window time. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the defined precomputation time.
         self.tumblingwindows = tumblingwindows
         # The unit.
         self.unit = unit
-        # The filter rules, used together with ValueFilterRelation. This is equivalent to the Where clause in SQL. If this parameter is not specified, all data is processed. For example, if the log contains Level and Error fields and you want to count the number of Error occurrences per minute, you can define the statistical method to sum the Level field with the condition Level=Error.
+        # The filtering rule for screening, used together with ValueFilterRelation. This is equivalent to the WHERE clause in SQL. If you do not specify this parameter, all data is processed. For example, if the log contains the Level and Error fields and you want to count the number of times Error occurs per minute, you can define the statistical method as summing Level where Level=Error.
         self.value_filter = value_filter
-        # The logical operator used to combine log filter conditions. Valid values:
+        # The filter condition for log filtering. Valid values:
         # 
-        # - and
+        # - and: AND.
         # 
-        # - or
+        # - or: OR.
         # 
         # > This parameter must be used together with `ValueFilter.N.Key`.
         # 
@@ -212,7 +212,7 @@ class PutLogMonitorRequestValueFilter(DaraModel):
         operator: str = None,
         value: str = None,
     ):
-        # The name of the log field to match. Valid values of N: 1 to 10.
+        # The name of the field matched in the log. Valid values of N: 1 to 10.
         self.key = key
         # The matching method for the field value. Valid values of N: 1 to 10. Valid values:
         # - `contain`: contains.
@@ -222,7 +222,7 @@ class PutLogMonitorRequestValueFilter(DaraModel):
         # - `>=`: greater than or equal to.
         # - `<=`: less than or equal to.
         self.operator = operator
-        # The value of the log field to match. Valid values of N: 1 to 10.
+        # The value of the field matched in the log. Valid values of N: 1 to 10.
         self.value = value
 
     def validate(self):
@@ -263,9 +263,9 @@ class PutLogMonitorRequestGroupbys(DaraModel):
         alias: str = None,
         field_name: str = None,
     ):
-        # The alias of the Group By field. Valid values of N: 1 to 10.
+        # The alias for GROUP BY. Valid values of N: 1 to 10.
         self.alias = alias
-        # The name of the Group By field. Valid values of N: 1 to 10.
+        # The field name for GROUP BY. Valid values of N: 1 to 10.
         self.field_name = field_name
 
     def validate(self):
@@ -301,23 +301,23 @@ class PutLogMonitorRequestAggregates(DaraModel):
         field_name: str = None,
         function: str = None,
     ):
-        # The alias of the aggregate function. Valid values of N: 1 to 10.
+        # The alias of the aggregation calculation. Valid values of N: 1 to 10.
         # 
         # This parameter is required.
         self.alias = alias
-        # The name of the original field for aggregation. Valid values of N: 1 to 10.
+        # The original field name for the aggregation calculation. Valid values of N: 1 to 10.
         # 
         # This parameter is required.
         self.field_name = field_name
-        # The statistical method used to aggregate log data within a statistical period. Valid values of N: 1 to 10. Valid values:
-        # - count: counts the number of occurrences.
-        # - sum: calculates the sum.
-        # - avg: calculates the average.
-        # - max: returns the maximum value.
-        # - min: returns the minimum value.
-        # - countps: calculates the average count per second for the specified field within the statistical period.
-        # - sumps: calculates the average sum per second for the specified field within the statistical period.
-        # - distinct: counts the number of occurrences of the specified field after deduplication within the statistical period.
+        # The statistical method used to aggregate log data within the calculation period. Valid values of N: 1 to 10. Valid values:
+        # - count: count.
+        # - sum: sum.
+        # - avg: average value.
+        # - max: maximum value.
+        # - min: minimum value.
+        # - countps: the average count per second for the specified field within the statistical period.
+        # - sumps: the average sum per second for the specified field within the statistical period.
+        # - distinct: the number of times the specified field appears within the statistical period after deduplication.
         # 
         # This parameter is required.
         self.function = function

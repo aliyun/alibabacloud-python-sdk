@@ -15,7 +15,7 @@ class CreateMetricRuleBlackListResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > A status code of 200 indicates success.
+        # > 200 indicates success.
         self.code = code
         # The ID of the alert blacklist policy.
         self.id = id

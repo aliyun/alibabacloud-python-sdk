@@ -18,7 +18,7 @@ class DescribeSiteMonitorAttributeResponseBody(DaraModel):
         success: bool = None,
     ):
         # The status code.
-        # >A value of 200 indicates success.
+        # > A value of 200 indicates success.
         self.code = code
         # The response message.
         self.message = message
@@ -27,11 +27,11 @@ class DescribeSiteMonitorAttributeResponseBody(DaraModel):
         self.request_id = request_id
         # The details of the monitoring task.
         self.site_monitors = site_monitors
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation was successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):
@@ -107,21 +107,23 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitors(DaraModel):
         # The target address of the monitoring task.
         self.address = address
         # The type of the detection point. Default value: PC. Valid values:
-        # - PC: fixed network
-        # - MOBILE: mobile network
+        # 
+        # - PC: Fixed broadband.
+        # 
+        # - MOBILE: Mobile network.
         self.agent_group = agent_group
-        # The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+        # The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.
         self.custom_schedule = custom_schedule
         # The interval of the monitoring task. Unit: minutes. Valid values: 1, 5, 15, 30, and 60.
         self.interval = interval
         self.isp_cities = isp_cities
         # The extended options. Each detection type has different extended options. For more information, see [CreateSiteMonitor](https://help.aliyun.com/document_detail/115048.html).
         self.option_json = option_json
-        # The ID of the site monitoring task.
+        # The ID of the monitoring task.
         self.task_id = task_id
         # The name of the monitoring task.
         self.task_name = task_name
-        # The state of the monitoring task. Valid values:
+        # The status of the monitoring task. Valid values:
         # 
         # - 1: Enabled.
         # - 2: Disabled.
@@ -357,12 +359,13 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.browser_hosts = browser_hosts
         self.browser_info = browser_info
         # Specifies whether to ignore certificate errors. Valid values:
-        # - false: do not ignore certificate errors
-        # - true: ignore certificate errors
+        # 
+        # - false: Do not ignore certificate errors.
+        # - true: Ignore certificate errors.
         self.browser_insecure = browser_insecure
-        # The browser monitoring version. Valid values:
-        # - 1: Single-page monitoring.
-        # - 2: Multi-page monitoring.
+        # The browser probing version. Valid values:
+        # - 1: Single-page probing.
+        # - 2: Multi-page probing.
         self.browser_task_version = browser_task_version
         self.config_variables = config_variables
         # The cookie sent in the HTTP request.
@@ -375,7 +378,7 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         # - false: Automatic PING network latency probing is disabled.
         # - true: Automatic PING network latency probing is enabled.
         self.diagnosis_ping = diagnosis_ping
-        # The DNS hijacking whitelist.
+        # The DNS hijacking configuration list.
         self.dns_hijack_whitelist = dns_hijack_whitelist
         # The DNS matching rule. Valid values:
         # - IN_DNS: The expected aliases or IP addresses are all included in the DNS response.
@@ -385,10 +388,10 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.dns_match_rule = dns_match_rule
         # The IP address of the DNS server.
         # 
-        # > This parameter applies only to the DNS monitoring type.
+        # > This parameter applies only to the DNS probing type.
         self.dns_server = dns_server
-        # The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:
-        # - A: Specifies the IP address that corresponds to a hostname or domain name.
+        # The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:
+        # - A: Specifies the IP address corresponding to a hostname or domain name.
         # - CNAME: Maps multiple domain names to another domain name.
         # - NS: Specifies the DNS server that resolves a domain name.
         # - MX: Points a domain name to a mail server address.
@@ -404,19 +407,21 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.expect_non_exist_string = expect_non_exist_string
         # The alias or address to be resolved.
         # 
-        # > This parameter applies only to the DNS monitoring type.
+        # > This parameter applies only to the DNS probing type.
         self.expect_value = expect_value
         # The packet loss rate.
         # 
-        # > This parameter applies only to the PING monitoring type.
+        # > This parameter applies only to the PING probing type.
         self.failure_rate = failure_rate
-        # The HTTP request header.
+        # The HTTP request headers.
         self.header = header
         # The number of hops for traceroute diagnostics when a PING task fails.
         self.hops = hops
-        # The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
+        # The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
         self.host_binding = host_binding
-        # Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.
+        # The effective method of the custom host. Valid values:
+        # - 0: Random.
+        # - 1: Round-robin.
         self.host_binding_type = host_binding_type
         # The HTTP request method. Valid values:
         # - get 
@@ -425,11 +430,11 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.http_method = http_method
         # The timeout period for a single PING request in a PING task that uses the ICMP protocol. Unit: milliseconds.
         self.icmp_timeout_millis = icmp_timeout_millis
-        # The network type of the task. Valid values: v4, v6, and auto. Default value: v4.
+        # The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.
         self.ip_network = ip_network
-        # Specifies whether to store the password in Base64 encoding. Valid values:
-        # - true: The password is stored in Base64 encoding.
-        # - false: The password is not stored in Base64 encoding.
+        # Specifies whether to decode and store the password in Base64. Valid values:
+        # - true: The password is decoded and stored in Base64.
+        # - false: The password is not decoded and stored in Base64.
         self.is_base_64encode = is_base_64encode
         # Specifies whether alert rules are included. Valid values:
         # - 0: Yes.
@@ -439,9 +444,9 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.max_tls_version = max_tls_version
         # The minimum TLS version. By default, TLS 1.2 and later versions are supported. TLS 1.0 and 1.1 are disabled. You can modify the configuration to enable them if needed.
         self.min_tls_version = min_tls_version
-        # The password for the SMTP, POP3, or FTP monitoring type.
+        # The password for the SMTP, POP3, or FTP probing type.
         self.password = password
-        # The heartbeat for the PING monitoring type.
+        # The heartbeat for the PING probing type.
         self.ping_num = ping_num
         # The PING port. This parameter applies to TCP PING.
         self.ping_port = ping_port
@@ -450,37 +455,37 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         # - tcp
         # - udp
         self.ping_type = ping_type
-        # The port for the TCP, UDP, SMTP, or POP3 monitoring type.
+        # The port for the TCP, UDP, SMTP, or POP3 probing type.
         self.port = port
         # The private certificate file name.
         self.private_crt_file_name = private_crt_file_name
-        # The monitoring protocol.
+        # The probing protocol.
         self.protocol = protocol
-        # Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:
+        # Specifies whether the browser probing task uses the QUIC protocol. Valid values:
         # - true: The QUIC protocol is used.
         # - false: The QUIC protocol is not used.
         # Default value: false.
         self.quic_enabled = quic_enabled
         self.quic_target = quic_target
-        # The request content for the HTTP monitoring type.
+        # The request content for the HTTP probing type.
         self.request_content = request_content
         # The format of the HTTP request content. Valid values:
         # - hex: Hexadecimal format.
         # - txt: Text format.
         self.request_format = request_format
-        # The expected response content to match.
+        # The matched response content.
         self.response_content = response_content
         # The format of the HTTP response content. Valid values:
         # - hex: Hexadecimal format.
         # - txt: Text format.
         self.response_format = response_format
-        # The number of retries after a monitoring task fails.
+        # The number of retries after a probing failure.
         self.retry_delay = retry_delay
-        # This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.
+        # Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.
         self.safe_link = safe_link
         # Specifies whether to enable page screenshots.
         self.screen_shot = screen_shot
-        # Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.
+        # Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.
         self.scroll_end = scroll_end
         # The server name indication.
         self.server_name = server_name
@@ -492,9 +497,9 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.supported_cipher_suits = supported_cipher_suits
         # The timeout period. Unit: milliseconds.
         self.time_out = time_out
-        # The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.
+        # The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.
         self.trace_region = trace_region
-        # The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:
+        # The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:
         # - OpenTelemetry
         # - Zipkin
         # - Jaeger
@@ -509,7 +514,7 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         self.use_ssl = use_ssl
         # The username for FTP, SMTP, or POP3.
         self.username = username
-        # The additional waiting time after the page is opened in a browser monitoring task.
+        # The additional waiting time after the page is opened in a browser probing task.
         self.wait_time_after_completion = wait_time_after_completion
 
     def validate(self):
@@ -1613,13 +1618,13 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo(Dar
         username: str = None,
         with_addon_resources: bool = None,
     ):
-        # Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+        # Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
         self.access_key_id = access_key_id
-        # Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+        # Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
         self.access_key_secret = access_key_secret
-        # Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.
+        # Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.
         self.api_action = api_action
-        # Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.
+        # Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.
         self.api_version = api_version
         # The OAuth 2.0 authentication style. Valid values: ROA and RPC.
         self.auth_style = auth_style
@@ -1627,26 +1632,26 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo(Dar
         self.client_id = client_id
         # The client secret used for client authentication in OAuth 2.0.
         self.client_secret = client_secret
-        # The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
+        # The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
         self.grant_type = grant_type
         # The password used for HTTP Basic Authentication.
         self.password = password
-        # Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.
+        # Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.
         self.region_id = region_id
         self.scopes = scopes
-        # The service name when using AWS authentication.
+        # The service name requested when AWS authentication is used.
         self.service_name = service_name
         # The session token used for AWS authentication.
         self.session_token = session_token
-        # The authentication server address in OAuth 2.0.
+        # The authorization server URL in OAuth 2.0.
         self.token_url = token_url
         # The authentication type. Currently, HTTP Basic Authentication is supported. Valid value: basic.
         self.type = type
-        # In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.
+        # Specifies whether the key is stored in the client cookie during digest authentication.
         self.use_cookie_session_key = use_cookie_session_key
         # The username used for HTTP Basic Authentication.
         self.username = username
-        # Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.
+        # Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.
         self.with_addon_resources = with_addon_resources
 
     def validate(self):
@@ -1989,13 +1994,15 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule(DaraMod
         time_zone: str = None,
     ):
         self.days = days
-        # The end time of the custom detection.
+        # The end time of the custom detection schedule.
+        # 
         # Unit: hours.
         self.end_hour = end_hour
-        # The start time of the custom detection.
+        # The start time of the custom detection schedule.
+        # 
         # Unit: hours.
         self.start_hour = start_hour
-        # The time zone for the custom detection.
+        # The time zone for the custom detection schedule.
         self.time_zone = time_zone
 
     def validate(self):

@@ -26,9 +26,9 @@ class CreateInstantSiteMonitorResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
-        # * true: Successful.
-        # * false: Failed.
+        # Indicates whether the operation was successful. Valid values:
+        # * true: The operation was successful.
+        # * false: The operation failed.
         self.success = success
 
     def validate(self):

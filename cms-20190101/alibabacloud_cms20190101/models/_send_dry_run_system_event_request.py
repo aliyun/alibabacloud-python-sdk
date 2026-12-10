@@ -13,11 +13,11 @@ class SendDryRunSystemEventRequest(DaraModel):
         product: str = None,
         region_id: str = None,
     ):
-        # The content of the system event.
+        # The content of the event.
         # 
-        # > The value of this parameter is a JSON object. We recommend that you include the `product`, `resourceId`, and `regionId` fields in the JSON object.
+        # > The value of this parameter can be any valid JSON string. We recommend that the JSON string include the `product`, `resourceId`, and `regionId` keys.
         self.event_content = event_content
-        # The name of the system event.
+        # The name of the event.
         # 
         # > For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         # 
@@ -25,9 +25,9 @@ class SendDryRunSystemEventRequest(DaraModel):
         self.event_name = event_name
         # The ID of the application group.
         self.group_id = group_id
-        # The name of the cloud service.
+        # The name of the Alibaba Cloud service.
         # 
-        # > For information about the Alibaba Cloud services that are supported by CloudMonitor, see [Supported cloud services and their system events](https://help.aliyun.com/document_detail/167388.html).
+        # > For more information about the Alibaba Cloud services that support events, see [System events for Alibaba Cloud services](https://help.aliyun.com/document_detail/167388.html).
         # 
         # This parameter is required.
         self.product = product

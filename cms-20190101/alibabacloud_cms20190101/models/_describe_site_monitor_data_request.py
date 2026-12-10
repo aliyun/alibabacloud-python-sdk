@@ -17,44 +17,39 @@ class DescribeSiteMonitorDataRequest(DaraModel):
         task_id: str = None,
         type: str = None,
     ):
-        # The end of the time range to query. The following formats are supported:
+        # The end time. Supported formats:
         # 
-        # - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+        # - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
         # 
-        # - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+        # - Format: YYYY-MM-DDThh:mm:ssZ.
         self.end_time = end_time
         # The number of data points to return.
         self.length = length
-        # The metric name. Valid values:
-        # 
-        # - Availability
-        # 
-        # - ResponseTime
+        # The name of the metric. Valid values:
+        # - Availability: availability
+        # - ResponseTime: response time
         # 
         # This parameter is required.
         self.metric_name = metric_name
         # The pagination token.
         self.next_token = next_token
-        # The statistical period. The value is an integral multiple of 60. Unit: seconds.
-        # 
-        # > The default value equals the minimum interval at which detection requests are sent to the monitored address.
+        # The statistical period. Unit: seconds. The value must be 60 or an integer multiple of 60.
+        # > By default, data is returned based on the minimum period of the probing frequency.
         self.period = period
         self.region_id = region_id
-        # The start of the time range to query. The following formats are supported:
+        # The start time. Supported formats:
         # 
-        # - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+        # - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
         # 
-        # - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+        # - Format: YYYY-MM-DDThh:mm:ssZ.
         self.start_time = start_time
-        # The job ID.
+        # The task ID.
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The type of the monitored object whose monitoring data is to be queried. Valid values:
-        # 
-        # - metric
-        # 
-        # - event
+        # The type of monitoring data. Valid values:
+        # - metric: time series metric monitoring
+        # - event: event monitoring
         self.type = type
 
     def validate(self):

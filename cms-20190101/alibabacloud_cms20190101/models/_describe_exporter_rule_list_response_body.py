@@ -18,12 +18,22 @@ class DescribeExporterRuleListResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
+        # The status code.
+        # 
+        # > A status code of 200 indicates success. Other values indicate failure.
         self.code = code
         self.datapoints = datapoints
+        # The returned message.
         self.message = message
+        # The page number. Default value: 1.
         self.page_number = page_number
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the request was successful. Valid values:  
+        # - `true`: The request was successful.
+        # - `false`: The request failed.
         self.success = success
+        # The total number of entries.
         self.total = total
 
     def validate(self):

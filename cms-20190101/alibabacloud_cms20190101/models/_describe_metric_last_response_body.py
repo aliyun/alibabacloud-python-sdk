@@ -18,11 +18,11 @@ class DescribeMetricLastResponseBody(DaraModel):
         # The status code.
         # > A value of 200 indicates success.
         self.code = code
-        # The monitoring data list.
+        # The list of monitoring data.
         self.datapoints = datapoints
         # The error message.
         self.message = message
-        # The pagination cursor.
+        # The pagination token.
         self.next_token = next_token
         # The time interval.
         # 

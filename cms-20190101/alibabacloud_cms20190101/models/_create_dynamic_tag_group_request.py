@@ -22,17 +22,17 @@ class CreateDynamicTagGroupRequest(DaraModel):
         tag_region_id: str = None,
         template_id_list: List[str] = None,
     ):
-        # Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.
+        # Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
         self.client_token = client_token
-        # The alert contact groups. Valid values of N: 1 to 100. Alert notifications for the application group are sent to the alert contacts in the specified alert contact groups.
+        # The alert contact group. Valid values of N: 1 to 100. Alert notifications for the application group are sent to the alert contacts in this alert contact group.
         # 
-        # An alert contact group contains one or more alert contacts. For more information about how to create alert contacts and alert contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html). For more information about how to query alert contact groups, see [DescribeContactGroupList](https://help.aliyun.com/document_detail/114922.html).
+        # An alert contact group contains one or more alert contacts. For more information about how to create an alert contact and an alert contact group, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html). For more information about how to query alert contact groups, see [DescribeContactGroupList](https://help.aliyun.com/document_detail/114922.html).
         # 
         # This parameter is required.
         self.contact_group_list = contact_group_list
         # Specifies whether to only precheck the request. Valid values:
-        # - **true**: Sends a check request and does not create the queue. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the `DryRunOperation` error code.
-        # - **false**: Sends a normal request and creates the queue after the check succeeds. This is the default value.
+        # - **true**: sends a check request. The application group is not created. The check items include whether the required parameters are specified, the request format, and the service limits. If the check fails, an error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # - **false**: sends a normal request and directly creates the application group after the check succeeds. This is the default value.
         self.dry_run = dry_run
         # Specifies whether to enable automatic installation of the CloudMonitor agent for the application group. CloudMonitor automatically installs the CloudMonitor agent on the hosts in the application group. Valid values:
         # 
@@ -40,7 +40,7 @@ class CreateDynamicTagGroupRequest(DaraModel):
         # 
         # - false: Disabled. This is the default value.
         self.enable_install_agent = enable_install_agent
-        # Specifies whether to enable automatic subscription to event notifications for the application group. When critical or warning events occur on the resources in the application group, CloudMonitor sends alert notifications. Valid values:
+        # Specifies whether to enable automatic subscription to event notifications for the application group. When a critical or warning event occurs on a resource in the application group, CloudMonitor sends an alert notification. Valid values:
         # 
         # - true: Enabled.
         # 
@@ -64,9 +64,9 @@ class CreateDynamicTagGroupRequest(DaraModel):
         self.tag_key = tag_key
         # The region ID of the tag.
         self.tag_region_id = tag_region_id
-        # The IDs of the alert templates.
+        # The ID of the alert template.
         # 
-        # For more information about how to query the IDs of alert templates, see [DescribeMetricRuleTemplateList](https://help.aliyun.com/document_detail/114982.html).
+        # For more information about how to query the ID of an alert template, see [DescribeMetricRuleTemplateList](https://help.aliyun.com/document_detail/114982.html).
         self.template_id_list = template_id_list
 
     def validate(self):
@@ -164,21 +164,21 @@ class CreateDynamicTagGroupRequestMatchExpress(DaraModel):
         tag_value: str = None,
         tag_value_match_function: str = None,
     ):
-        # The tag key used to create the group. If multiple resources contain this key, the resources that meet the filter conditions are added to the same group based on the same key-value pair.
+        # The tag key used to create the group. If multiple resources contain this key, the resources that meet the filter conditions are added to the same group based on the identical key-value pair.
         self.tag_name = tag_name
         # The resource tag value. Valid values of N: 1.
         # 
-        # > You must specify both the `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters.
+        # > The `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters must be specified at the same time.
         self.tag_value = tag_value
         # The matching method for the resource tag value. Valid values of N: 1. Valid values:
         # - contains: Includes.
-        # - startWith: Prefix.
-        # - endWith: Suffix.
-        # - notContains: Excludes.
+        # - startWith: Starts with.
+        # - endWith: Ends with.
+        # - notContains: Does not include.
         # - equals: Equals.
         # - all: All.
         # 
-        # > You must specify both the `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters.
+        # > The `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters must be specified at the same time.
         self.tag_value_match_function = tag_value_match_function
 
     def validate(self):

@@ -16,15 +16,15 @@ class DescribeAlertingMetricRuleResourcesRequest(DaraModel):
         region_id: str = None,
         rule_id: str = None,
     ):
-        # Queries alerts that occurred before this point in time. The value is a millisecond-level timestamp.
+        # The time before which alerts are queried. Millisecond timestamps are supported.
         self.alert_before_time = alert_before_time
-        # The dimension map used to query monitoring data of a specified resource.
+        # The dimension map, which is used to query the monitoring data of a specified resource.
         self.dimensions = dimensions
-        # The ID of the application group. For more information about how to query application group IDs, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+        # The application group ID. For more information about how to query the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
         self.group_id = group_id
         # The data namespace of the Alibaba Cloud service.
         # 
-        # For more information about how to obtain the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about how to obtain the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.namespace = namespace
         # The page number. 
         # 
@@ -35,7 +35,7 @@ class DescribeAlertingMetricRuleResourcesRequest(DaraModel):
         # Default value: 10.
         self.page_size = page_size
         self.region_id = region_id
-        # The ID of the alert rule. For more information about how to query alert rule IDs, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+        # The alert rule ID. For more information about how to query the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         self.rule_id = rule_id
 
     def validate(self):

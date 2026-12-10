@@ -11,9 +11,9 @@ class DescribeMonitorResourceQuotaAttributeRequest(DaraModel):
         show_used: bool = None,
     ):
         self.region_id = region_id
-        # Specifies whether the response includes used quotas. Valid values:
-        # - true (default): Included.
-        # - false: Not included.
+        # Specifies whether the response includes the used quotas. Valid values:
+        # - true (default): The used quotas are included.
+        # - false: The used quotas are not included.
         self.show_used = show_used
 
     def validate(self):

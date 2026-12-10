@@ -14,7 +14,7 @@ class CreateDynamicTagGroupResponseBody(DaraModel):
         success: bool = None,
     ):
         # The status code.
-        # > 200 indicates success.
+        # > A status code of 200 indicates success.
         self.code = code
         # The ID of the tag matching rule.
         self.id = id
@@ -24,9 +24,9 @@ class CreateDynamicTagGroupResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation was successful.
         # 
-        # - false: Failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

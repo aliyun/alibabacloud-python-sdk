@@ -13,13 +13,13 @@ class PutLogMonitorResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code.
         # 
         # > 200 indicates success.
         self.code = code
-        # The ID of the log monitoring metric.
+        # The ID of the log monitoring task.
         self.log_id = log_id
-        # The returned message. Results:
+        # The returned message. The results are as follows:
         # 
         # - If the operation is successful, `successful` is returned.
         # 
@@ -29,9 +29,9 @@ class PutLogMonitorResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The operation is successful.
+        # - true: successful.
         # 
-        # - false: The operation failed.
+        # - false: failed.
         self.success = success
 
     def validate(self):

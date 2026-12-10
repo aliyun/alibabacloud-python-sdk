@@ -21,15 +21,15 @@ class CursorRequest(DaraModel):
         # 
         # Unit: milliseconds.
         # 
-        # > - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970. The ISO 8601 format (YYYY-MM-DDThh:mm:ssZ) is also supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).
+        # > - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970. The ISO 8601 standard format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).
         # - If you do not specify the end time, the end time is infinite. In real-time export scenarios, you can leave this parameter empty.
-        # - The TTL of monitoring data in CloudMonitor varies with the time granularity. Refer to the data TTL corresponding to the `Period` request parameter to set a reasonable time interval.
+        # - The TTL of monitoring data in CloudMonitor varies based on the time granularity. Refer to the data TTL corresponding to the `Period` request parameter to set an appropriate time interval.
         self.end_time = end_time
         # The dimension information of the metric.
         self.matchers = matchers
-        # The name of the metric for cloud service monitoring.
+        # The name of the metric for the cloud service.
         # 
-        # For more information about how to obtain the metric name for cloud service monitoring, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about how to obtain the metric name of a cloud service, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
         # This parameter is required.
         self.metric = metric
@@ -49,9 +49,9 @@ class CursorRequest(DaraModel):
         self.period = period
         # The start timestamp.
         # 
-        # The ISO 8601 format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).
+        # The ISO 8601 standard format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).
         # 
-        # > The time-to-live (TTL) of monitoring data in CloudMonitor varies with the time granularity. Refer to the data TTL corresponding to the `Period` request parameter to set a reasonable time interval.
+        # > The time-to-live (TTL) of monitoring data in CloudMonitor varies based on the time granularity. Refer to the data TTL corresponding to the `Period` request parameter to set an appropriate time interval.
         # 
         # This parameter is required.
         self.start_time = start_time

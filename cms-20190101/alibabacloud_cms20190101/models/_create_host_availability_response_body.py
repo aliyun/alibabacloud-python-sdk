@@ -13,9 +13,9 @@ class CreateHostAvailabilityResponseBody(DaraModel):
         success: bool = None,
         task_id: int = None,
     ):
-        # The HTTP status code.
+        # The status code.
         # 
-        # > A status code of 200 indicates that the request is successful.
+        # > 200 indicates success.
         self.code = code
         # The error message.
         self.message = message

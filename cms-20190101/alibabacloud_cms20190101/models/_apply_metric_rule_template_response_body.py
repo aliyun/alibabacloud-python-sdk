@@ -17,7 +17,7 @@ class ApplyMetricRuleTemplateResponseBody(DaraModel):
         success: bool = None,
     ):
         # The HTTP status code.
-        # >200 indicates success.
+        # > A status code of 200 indicates that the request was successful.
         self.code = code
         # The error message.
         self.message = message
@@ -133,7 +133,7 @@ class ApplyMetricRuleTemplateResponseBodyResourceAlertResults(DaraModel):
         success: bool = None,
     ):
         # The HTTP status code.
-        # >200 indicates success.
+        # > A status code of 200 indicates that the request was successful.
         self.code = code
         # The returned message.
         self.message = message

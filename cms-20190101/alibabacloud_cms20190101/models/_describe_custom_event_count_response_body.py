@@ -16,16 +16,16 @@ class DescribeCustomEventCountResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The HTTP status code.
         # 
-        # > The status code 200 indicates that the request was successful.
+        # >A status code of 200 indicates success.
         self.code = code
         self.custom_event_counts = custom_event_counts
-        # The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.
+        # The returned message. A success message is returned if the request is successful. The cause of the failure is returned if the request fails.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true and false.
+        # Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
         self.success = success
 
     def validate(self):

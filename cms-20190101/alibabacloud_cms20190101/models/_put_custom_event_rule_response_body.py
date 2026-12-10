@@ -14,17 +14,17 @@ class PutCustomEventRuleResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > The value 200 indicates that the call was successful.
+        # > 200 indicates that the request was successful.
         self.code = code
         # The error message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The call was successful.
+        # - true: The operation was successful.
         # 
-        # - false: The call failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

@@ -16,34 +16,30 @@ class DescribeCustomEventHistogramRequest(DaraModel):
         search_keywords: str = None,
         start_time: str = None,
     ):
-        # The end of the time range to query.
+        # The end time.
         # 
-        # This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
         self.end_time = end_time
         # The event ID.
         self.event_id = event_id
-        # The ID of the application group.
+        # The application group ID.
         self.group_id = group_id
-        # The severity level of the event. Valid values:
-        # 
-        # - CRITICAL
-        # 
-        # - WARN
-        # 
-        # - INFO
+        # The event level. Valid values:
+        # - CRITICAL: Critical.
+        # - WARN: Warning.
+        # - INFO: Information.
         self.level = level
         # The event name.
         self.name = name
         self.region_id = region_id
-        # The keywords that are used to search for the event.
+        # The keywords used to search the event content.
         # 
-        # - If you need to query the custom event whose content contains a and b, set the value to "a and b".
-        # 
-        # - If you need to query the custom event whose content contains a or b, set the value to "a or b".
+        # - If the event content you want to search contains A and B, you can search for A and B.
+        # - If the event content you want to search contains A or B, you can search for A or B.
         self.search_keywords = search_keywords
-        # The beginning of the time range to query.
+        # The start time.
         # 
-        # This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
         self.start_time = start_time
 
     def validate(self):

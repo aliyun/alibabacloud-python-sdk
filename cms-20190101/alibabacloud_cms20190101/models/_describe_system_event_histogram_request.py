@@ -20,44 +20,39 @@ class DescribeSystemEventHistogramRequest(DaraModel):
     ):
         # The end time.
         # 
-        # This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # The event type.
-        # 
-        # > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the types of system events.
+        # For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         self.event_type = event_type
         # The ID of the application group.
         self.group_id = group_id
-        # The level of the event. Valid values:
+        # The event level. Valid values:
         # 
-        # - CRITICAL
-        # 
-        # - WARN
-        # 
-        # - INFO
+        # - CRITICAL: Critical.
+        # - WARN: Warning.
+        # - INFO: Information.
         self.level = level
         # The event name.
-        # 
-        # > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the names of system events.
+        # For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         self.name = name
-        # The abbreviation of the service name.
-        # 
-        # > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the abbreviations of service names.
+        # The abbreviation of the cloud service name.
+        # For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         self.product = product
         self.region_id = region_id
-        # The keywords that are used to search for the system event. Valid values:
+        # The keywords used to search for event content. Valid values:
         # 
-        # - If you want to search for the system event whose content contains a and b, set the value to `a and b`.
+        # - To search for events whose content includes both a and b, search for `a and b`.
         # 
-        # - If you want to search for the system event whose content contains a or b, set the value to `a or b`.
+        # - To search for events whose content includes either a or b, search for `a or b`.
         self.search_keywords = search_keywords
         # The start time.
         # 
-        # This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The event status.
         # 
-        # > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the status of system events.
+        # For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
         self.status = status
 
     def validate(self):

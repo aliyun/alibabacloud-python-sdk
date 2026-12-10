@@ -20,40 +20,38 @@ class DescribeHybridMonitorTaskListRequest(DaraModel):
     ):
         # The ID of the application group.
         # 
-        # For information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+        # For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
         self.group_id = group_id
-        # Specifies whether the returned result includes metric import tasks for Alibaba Cloud services. Valid values:
+        # Specifies whether the response includes data import tasks for Alibaba Cloud services. Valid values:
         # 
-        # - true (default): The returned result includes metric import tasks for Alibaba Cloud services.
-        # 
-        # - false: The returned result excludes metric import tasks for Alibaba Cloud services.
+        # - true: The response includes data import tasks for Alibaba Cloud services. This is the default value.
+        # - false: The response does not include data import tasks for Alibaba Cloud services.
         self.include_aliyun_task = include_aliyun_task
-        # The keyword that is used for the search.
+        # The search keyword.
         self.keyword = keyword
         # The name of the namespace.
         # 
-        # For information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+        # For more information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
         self.namespace = namespace
         # The page number.
         # 
-        # Pages start from page 1. Default value: 1.
+        # Minimum value: 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries to return on each page.
         # 
-        # Pages start from page 1. Default value: 10.
+        # Minimum value: 1. Default value: 10.
         self.page_size = page_size
         self.region_id = region_id
-        # The ID of the member account.
+        # The ID of the member.
         # 
-        # > This parameter is required only if you use a management account to call this operation to delete the metric import tasks that belong to a member in a resource directory. In this case, the `TaskType` parameter is set to `aliyun_fc`.
+        # > This parameter is required only when you use a management account to call this operation to delete an Alibaba Cloud data import task (where TaskType is aliyun_fc) of a member.
         self.target_user_id = target_user_id
-        # The ID of the metric import task.
+        # The ID of the monitoring task.
         self.task_id = task_id
-        # The type of the metric import task. Valid values:
+        # The type of the monitoring task. Valid values:
         # 
-        # - aliyun_fc: metric import tasks for Alibaba Cloud services
-        # 
-        # - aliyun_sls: metrics for logs imported from Log Service
+        # - aliyun_fc: data import tasks for Alibaba Cloud services.
+        # - aliyun_sls: metrics for Simple Log Service (SLS) logs.
         self.task_type = task_type
 
     def validate(self):

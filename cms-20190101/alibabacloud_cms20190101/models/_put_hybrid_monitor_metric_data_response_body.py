@@ -14,15 +14,15 @@ class PutHybridMonitorMetricDataResponseBody(DaraModel):
         error_detail: List[main_models.PutHybridMonitorMetricDataResponseBodyErrorDetail] = None,
         request_id: str = None,
     ):
-        # The HTTP status code.
+        # The status code.
         # 
-        # > A status code of 200 indicates a successful call.
+        # > 200 indicates success.
         self.code = code
         # The details of the invalid parameters.
         # 
-        # If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.
+        # If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.
         self.error_detail = error_detail
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

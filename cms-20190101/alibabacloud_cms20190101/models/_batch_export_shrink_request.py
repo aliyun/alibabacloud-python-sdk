@@ -13,39 +13,39 @@ class BatchExportShrinkRequest(DaraModel):
         metric: str = None,
         namespace: str = None,
     ):
-        # The value of Cursor. This parameter is required when you repeatedly call this operation to export data. You can obtain the value of Cursor by using one of the following methods:
+        # When you call this operation in a loop to export data, you must specify the `Cursor` value. You can obtain the `Cursor` value by using one of the following methods:
         # 
-        # - When you call this operation for the first time, you must call the Cursor operation to obtain the value of Cursor. For more information, see [Cursor](https://help.aliyun.com/document_detail/2330730.html).
+        # - If you call this operation for the first time, you must first call the Cursor operation to obtain the `Cursor` value. For more information, see [Cursor](https://help.aliyun.com/document_detail/2330730.html).
         # 
-        # - When you call this operation again, you can obtain the value of Cursor from the response of the previous call.
+        # - If you call this operation again, you can obtain the `Cursor` value from the response of the previous call.
         # 
         # This parameter is required.
         self.cursor = cursor
         # The maximum number of data records to return each time.
         # 
-        # Valid values: 1 to 10000.
+        # Valid values: 1 to 10,000.
         # 
         # This parameter is required.
         self.length = length
         # The measurements used to customize the returned data. By default, all measurements are returned.
         # 
-        # For example, the cpu_idle monitoring metric of the acs_ecs_dashboard cloud service has three measurement columns: Average, Maximum, and Minimum. If you want to return only the Average and Maximum columns, you can apply the following Settings to this parameter: ["Average", "Maximum"].
+        # For example, the `cpu_idle` monitoring metric of the `acs_ecs_dashboard` Alibaba Cloud service has three measurement columns: `Average`, `Maximum`, and `Minimum`. If you only need to return the `Average` and `Maximum` columns, the Settings of this parameter should be the `["Average", "Maximum"]` array.
         # 
-        # For more information about how to obtain the measurements of a cloud service monitoring metric, see the statistics column in [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about how to obtain the measurements of a monitoring metric for an Alibaba Cloud service, see the `statistics` column in [cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         self.measurements_shrink = measurements_shrink
-        # The name of the cloud service monitoring metric.
+        # The name of the metric for the Alibaba Cloud service.
         # 
-        # For more information about how to obtain the name of a cloud service monitoring metric, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about how to obtain the metric name of an Alibaba Cloud service, see [cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > This parameter must be the same as the Metric request parameter in the Cursor operation.
+        # > This parameter must be the same as the `Metric` request parameter in the Cursor operation.
         # 
         # This parameter is required.
         self.metric = metric
-        # The data namespace of the cloud service.
+        # The data namespace of the Alibaba Cloud service.
         # 
-        # For more information about how to obtain the data namespace of a cloud service, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+        # For more information about how to obtain the data namespace of an Alibaba Cloud service, see [cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
         # 
-        # > This parameter must be the same as the Namespace request parameter in the Cursor operation.
+        # > This parameter must be the same as the `Namespace` request parameter in the Cursor operation.
         # 
         # This parameter is required.
         self.namespace = namespace

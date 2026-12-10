@@ -18,7 +18,7 @@ class CreateMonitoringAgentProcessRequest(DaraModel):
         self.instance_id = instance_id
         # The name of the process.
         self.process_name = process_name
-        # The user who launches the process.
+        # The user that runs the process.
         self.process_user = process_user
         self.region_id = region_id
 

@@ -19,19 +19,18 @@ class PutEventRuleTargetsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
-        # >The value 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
         self.failed_contact_parameters = failed_contact_parameters
         self.failed_fc_parameters = failed_fc_parameters
         self.failed_mns_parameters = failed_mns_parameters
-        # The number of failed parameters.
+        # The number of invalid parameters.
         self.failed_parameter_count = failed_parameter_count
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. The value true indicates success. The value false indicates failure.
+        # Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.
         self.success = success
 
     def validate(self):

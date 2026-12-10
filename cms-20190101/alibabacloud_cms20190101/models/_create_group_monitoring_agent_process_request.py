@@ -23,23 +23,23 @@ class CreateGroupMonitoringAgentProcessRequest(DaraModel):
         # 
         # This parameter is required.
         self.alert_config = alert_config
-        # The application group ID.
+        # The ID of the application group.
         # 
         # For information about how to obtain the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The list of match conditional expressions.
+        # The list of matching conditional expressions.
         # 
         # Valid values of N: 1 to 3.
         self.match_express = match_express
-        # The logical relation for matching instances. Valid values:
+        # The condition for matching instances. Valid values:
         # 
-        # - all: all.
+        # - all: All instances.
         # - and: AND.
         # - or: OR.
         self.match_express_filter_relation = match_express_filter_relation
-        # The process name.
+        # The name of the process.
         # 
         # This parameter is required.
         self.process_name = process_name
@@ -119,18 +119,18 @@ class CreateGroupMonitoringAgentProcessRequestMatchExpress(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The match condition. Valid values:
+        # The matching condition. Valid values:
         # 
-        # - all: matches all. This is the default value.
-        # - startWith: matches the prefix.
-        # - endWith: matches the suffix.
-        # - contains: contains the specified string.
-        # - notContains: does not contain the specified string.
-        # - equals: exactly matches.
+        # - all: All. This is the default value.
+        # - startWith: Prefix.
+        # - endWith: Suffix.
+        # - contains: Contains.
+        # - notContains: Does not contain.
+        # - equals: Equals.
         # 
         # Valid values of N: 1 to 3.
         self.function = function
-        # The type of the match condition.
+        # The type of the matching condition.
         # 
         # Valid values of N: 1 to 3.
         # 
@@ -187,19 +187,19 @@ class CreateGroupMonitoringAgentProcessRequestAlertConfig(DaraModel):
         times: str = None,
         webhook: str = None,
     ):
-        # The comparison operator for the threshold. Valid values:
+        # The threshold comparison operator. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - GreaterThanYesterday: greater than the value at the same time yesterday.
-        # - LessThanYesterday: less than the value at the same time yesterday.
-        # - GreaterThanLastWeek: greater than the value at the same time last week.
-        # - LessThanLastWeek: less than the value at the same time last week.
-        # - GreaterThanLastPeriod: greater than the value in the previous period.
-        # - LessThanLastPeriod: less than the value in the previous period.
+        # - GreaterThanOrEqualToThreshold: Greater than or equal to.
+        # - GreaterThanThreshold: Greater than.
+        # - LessThanOrEqualToThreshold: Less than or equal to.
+        # - LessThanThreshold: Less than.
+        # - NotEqualToThreshold: Not equal to.
+        # - GreaterThanYesterday: Greater than the value at the same time yesterday.
+        # - LessThanYesterday: Less than the value at the same time yesterday.
+        # - GreaterThanLastWeek: Greater than the value at the same time last week.
+        # - LessThanLastWeek: Less than the value at the same time last week.
+        # - GreaterThanLastPeriod: Greater than the value in the previous period.
+        # - LessThanLastPeriod: Less than the value in the previous period.
         # 
         # Valid values of N: 1 to 3.
         # 
@@ -211,23 +211,23 @@ class CreateGroupMonitoringAgentProcessRequestAlertConfig(DaraModel):
         self.effective_interval = effective_interval
         # The alert level. Valid values:
         # 
-        # - critical: critical. This is the default value.
-        # - warn: warning.
-        # - info: informational.
+        # - critical: Critical. This is the default value.
+        # - warn: Warning.
+        # - info: Info.
         # 
         # Valid values of N: 1 to 3.
         # 
         # This parameter is required.
         self.escalations_level = escalations_level
-        # **[Deprecated]** This parameter is deprecated and no longer requires attention.
+        # **[Deprecated]** This parameter is deprecated. Ignore this parameter.
         self.no_effective_interval = no_effective_interval
-        # The mute period. Unit: seconds. Minimum value: 3600, which indicates 1 hour. Default value: 86400, which indicates 1 day.
+        # The mute period. Unit: seconds. Minimum value: 3600 (1 hour). Default value: 86400 (1 day).
         # 
         # Valid values of N: 1 to 3.
         # 
-        # > If the monitoring data continuously exceeds the alert rule threshold, the system sends only one alert notification within each mute period.
+        # > If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute period.
         self.silence_time = silence_time
-        # The statistical method for alerts.
+        # The alert statistical method.
         # 
         # Valid values of N: 1 to 3.
         # 
@@ -245,11 +245,11 @@ class CreateGroupMonitoringAgentProcessRequestAlertConfig(DaraModel):
         # 
         # This parameter is required.
         self.threshold = threshold
-        # The number of consecutive times the alert level is triggered. Default value: 3.
+        # The number of consecutive times the alert condition is met before an alert is triggered. Default value: 3.
         # 
         # Valid values of N: 1 to 3.
         # 
-        # > An alert is triggered only when the alert level is reached for the specified number of consecutive times and the alert threshold is met.
+        # > An alert is triggered only when the metric reaches the threshold for the specified number of consecutive times.
         # 
         # This parameter is required.
         self.times = times
@@ -350,37 +350,37 @@ class CreateGroupMonitoringAgentProcessRequestAlertConfigTargetList(DaraModel):
     ):
         # The Alibaba Cloud Resource Name (ARN) of the resource.
         # 
-        # For information about how to obtain the ARN of a resource, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+        # For information about how to obtain the resource ARN, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
         # 
-        # The ARN is in the following format: `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameters are described as follows:
+        # The ARN format is `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameters are described as follows:
         # 
-        # - {service abbreviation}: the abbreviation of the cloud service. Only Simple Message Queue (formerly MNS) is supported.
+        # - {service abbreviation}: Only Simple Message Queue (formerly MNS) is supported.
         # 
-        # - {userId}: the Alibaba Cloud account ID.
+        # - {userId}: The Alibaba Cloud account ID.
         # 
-        # - {regionId}: the region where the Simple Message Queue (formerly MNS) queue or topic resides.
+        # - {regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.
         # 
-        # - {resource type}: the type of the resource that receives alert notifications. Valid values:
+        # - {resource type}: The type of the resource to accept alerts. Valid values:
         #   
-        #     - **queues**: queue.
-        #     - **topics**: topic.
+        #     - **queues**: Queue.
+        #     - **topics**: Topic.
         # 
-        # - {resource name}: the name of the resource.
+        # - {resource name}: The name of the resource.
         # 
         #     - If the resource type is **queues**, the resource name is the queue name.
         #     - If the resource type is **topics**, the resource name is the topic name.
         self.arn = arn
         # The ID of the alert target.
         # 
-        # For information about how to obtain the ID of an alert target, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+        # For information about how to obtain the alert target ID, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
         self.id = id
         # The JSON-formatted parameters for the alert callback.
         self.json_params = json_params
         # The alert level. Valid values:
         # 
-        # - INFO: informational.
-        # - WARN: warning.
-        # - CRITICAL: critical.
+        # - INFO: Info.
+        # - WARN: Warning.
+        # - CRITICAL: Critical.
         self.level = level
 
     def validate(self):

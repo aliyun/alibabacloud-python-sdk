@@ -34,23 +34,23 @@ class DescribeAlertLogHistogramRequest(DaraModel):
         # Unit: milliseconds.
         # 
         # > - You can only query the alert history of the last year.
-        # > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+        # > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
         self.end_time = end_time
-        # The alert type. Valid values:
+        # The Alarm Metric. Valid values:
         # 
         # - TRIGGERED: The alert is triggered.
         # - RESOLVED: The alert recovers.
         self.event_type = event_type
-        # The dimension for data aggregation, which is equivalent to the GROUP BY clause in SQL. Valid values:
-        # - `product`: Aggregates data by cloud service.
-        # - `level`: Aggregates data by alert level.
-        # - `groupId`: Aggregates data by application group.
-        # - `contactGroup`: Aggregates data by alert contact group.
-        # - `product,metricName`: Aggregates data by cloud service and metric.
+        # Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:
+        # - `product`: Statistics by cloud service.
+        # - `level`: Statistics by alert level.
+        # - `groupId`: Statistics by application group.
+        # - `contactGroup`: Statistics by alert contact group.
+        # - `product,metricName`: Statistics by cloud service and metric.
         self.group_by = group_by
         # The ID of the application group.
         self.group_id = group_id
-        # The period for retrieving logs. Unit: minutes.
+        # The time period for retrieving logs. Unit: minutes.
         self.last_min = last_min
         # The alert level and notification method. Valid values:
         # 
@@ -72,11 +72,11 @@ class DescribeAlertLogHistogramRequest(DaraModel):
         self.level = level
         # The name of the metric.
         # 
-        # > For more information about the metrics of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about the metrics of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
         self.metric_name = metric_name
         # The namespace of the cloud service.
         # 
-        # > For more information about the namespaces of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about the namespaces of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
         self.namespace = namespace
         # The page number.
         # 
@@ -103,20 +103,20 @@ class DescribeAlertLogHistogramRequest(DaraModel):
         # - 1: Outside the effective period.
         # - 2: Mute epoch.
         # - 3: The host is restarting.
-        # - 4: Does not send alert notifications.
+        # - 4: Do not send alerts.
         # 
-        # <props="china">If the alert status is 0 and the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-        # <props="intl">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-        # <props="partner">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+        # <props="china">When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+        # <props="intl">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+        # <props="partner">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
         self.send_status = send_status
-        # **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
+        # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.source_type = source_type
         # The start timestamp for querying alert history.
         # 
         # Unit: milliseconds.
         # 
         # > - You can only query the alert history of the last year.
-        # > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+        # > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
         self.start_time = start_time
 
     def validate(self):

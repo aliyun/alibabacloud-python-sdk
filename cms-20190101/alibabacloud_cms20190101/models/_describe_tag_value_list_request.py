@@ -12,16 +12,12 @@ class DescribeTagValueListRequest(DaraModel):
         region_id: str = None,
         tag_key: str = None,
     ):
-        # The page number.
-        # 
-        # Starts from 1. Default value: 1.
+        # The page number. Starting value: 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The paging Settings for the number of entries per page in a paged query.
         self.page_size = page_size
         self.region_id = region_id
-        # The tag key.
-        # 
-        # For more information about how to obtain the tag key, see [DescribeTagKeyList](https://help.aliyun.com/document_detail/145558.html).
+        # The tag key. For information about how to obtain a tag key, see [DescribeTagKeyList](https://help.aliyun.com/document_detail/145558.html).
         # 
         # This parameter is required.
         self.tag_key = tag_key

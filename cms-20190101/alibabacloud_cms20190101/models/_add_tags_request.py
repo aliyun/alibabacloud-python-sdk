@@ -76,21 +76,21 @@ class AddTagsRequestTag(DaraModel):
     ):
         # The tag key.
         # 
-        # Valid values of N: 1 to 3. The tag key must be 1 to 64 characters in length.
+        # Valid values of N: 1 to 3. The key must be 1 to 64 characters in length.
         # 
         # You can enter a new tag key or use an existing tag key in CloudMonitor. For more information about how to obtain tag keys, see [DescribeTagKeyList](https://help.aliyun.com/document_detail/2513189.html).
         # 
-        # > The tag key cannot start with `aliyun` or `acs:`. You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
+        # > The key cannot start with `aliyun` or `acs:`. You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
         # 
         # This parameter is required.
         self.key = key
         # The tag value.
         # 
-        # Valid values of N: 1 to 3. The tag value must be 1 to 64 characters in length.
+        # Valid values of N: 1 to 3. The value must be 1 to 64 characters in length.
         # 
         # You can enter a new tag value or use an existing tag value in CloudMonitor. For more information about how to obtain tag values, see [DescribeTagValueList](https://help.aliyun.com/document_detail/2513188.html).
         # 
-        # > The tag value cannot start with `aliyun` or `acs:`. You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
+        # > The value cannot start with `aliyun` or `acs:`. You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
         # 
         # This parameter is required.
         self.value = value

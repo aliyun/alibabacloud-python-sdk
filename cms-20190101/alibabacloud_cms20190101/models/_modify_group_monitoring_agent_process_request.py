@@ -16,11 +16,11 @@ class ModifyGroupMonitoringAgentProcessRequest(DaraModel):
         match_express_filter_relation: str = None,
         region_id: str = None,
     ):
-        # The alert rule configurations.
+        # The list of alert rule configurations.
         # 
         # This parameter is required.
         self.alert_config = alert_config
-        # The application group ID.
+        # The ID of the application group.
         # 
         # This parameter is required.
         self.group_id = group_id
@@ -28,7 +28,7 @@ class ModifyGroupMonitoringAgentProcessRequest(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # Not required.
+        # Ignore this parameter.
         self.match_express_filter_relation = match_express_filter_relation
         self.region_id = region_id
 
@@ -98,41 +98,41 @@ class ModifyGroupMonitoringAgentProcessRequestAlertConfig(DaraModel):
         times: str = None,
         webhook: str = None,
     ):
-        # The comparison operator for the Critical level threshold. Valid values of N: 1 to 200. Valid values:
+        # The comparison operator for the Critical-level threshold. Valid values of N: 1 to 200. Valid values:
         # 
-        # - GreaterThanOrEqualToThreshold: greater than or equal to.
-        # - GreaterThanThreshold: greater than.
-        # - LessThanOrEqualToThreshold: less than or equal to.
-        # - LessThanThreshold: less than.
-        # - NotEqualToThreshold: not equal to.
-        # - GreaterThanYesterday: greater than the value at the same time yesterday.
-        # - LessThanYesterday: less than the value at the same time yesterday.
-        # - GreaterThanLastWeek: greater than the value at the same time last week.
-        # - LessThanLastWeek: less than the value at the same time last week.
-        # - GreaterThanLastPeriod: greater than the value in the last period.
-        # - LessThanLastPeriod: less than the value in the last period.
+        # - GreaterThanOrEqualToThreshold: Greater than or equal to.
+        # - GreaterThanThreshold: Greater than.
+        # - LessThanOrEqualToThreshold: Less than or equal to.
+        # - LessThanThreshold: Less than.
+        # - NotEqualToThreshold: Not equal to.
+        # - GreaterThanYesterday: Greater than the value at the same time yesterday.
+        # - LessThanYesterday: Less than the value at the same time yesterday.
+        # - GreaterThanLastWeek: Greater than the value at the same time last week.
+        # - LessThanLastWeek: Less than the value at the same time last week.
+        # - GreaterThanLastPeriod: Greater than the value in the previous period.
+        # - LessThanLastPeriod: Less than the value in the previous period.
         # 
         # This parameter is required.
         self.comparison_operator = comparison_operator
         # The effective period of the alert rule. Valid values of N: 1 to 200.
         self.effective_interval = effective_interval
         # The alert level. Valid values of N: 1 to 200. Valid values:
-        # - critical (default): critical.
-        # - warn: warning.
-        # - info: information.
+        # - critical: Critical. Default value.
+        # - warn: Warning.
+        # - info: Information.
         # 
         # This parameter is required.
         self.escalations_level = escalations_level
-        # Not required.
+        # Ignore this parameter.
         self.no_effective_interval = no_effective_interval
         # The mute period. Valid values of N: 1 to 200.
         # 
-        # Unit: seconds. Minimum value: 3600 seconds (1 hour). Default value: 86400 seconds (1 day).
-        # >If the monitoring data continuously exceeds the alert rule threshold, only one alert notification is sent within each mute period.
+        # Unit: seconds. Minimum value: 3600 (1 hour). Default value: 86400 (1 day).
+        # >If the monitoring data continuously exceeds the threshold of the alert rule, the system sends only one alert notification within each mute period.
         self.silence_time = silence_time
-        # The statistical method for alerts. Valid values of N: 1 to 200.
+        # The statistical method for the alert. Valid values of N: 1 to 200.
         # 
-        # >Currently, only Average is supported.
+        # >Only Average is supported.
         self.statistics = statistics
         # None.
         self.target_list = target_list
@@ -140,13 +140,13 @@ class ModifyGroupMonitoringAgentProcessRequestAlertConfig(DaraModel):
         # 
         # This parameter is required.
         self.threshold = threshold
-        # The number of consecutive occurrences of the alert level. Valid values of N: 1 to 200. Default value: 3.
+        # The number of consecutive times the alert level is reached. Valid values of N: 1 to 200. Default value: 3.
         # 
-        # >An alert is triggered only when the alert level consecutively occurs the specified number of times and the alert threshold is reached.
+        # >An alert is triggered only when the alert level is reached for the specified number of consecutive times and the alert threshold is met.
         # 
         # This parameter is required.
         self.times = times
-        # The callback URL to which a POST request is sent when an alert is triggered. Valid values of N: 1 to 200.
+        # The webhook URL to which a POST request is sent when an alert is triggered. Valid values of N: 1 to 200.
         self.webhook = webhook
 
     def validate(self):
@@ -239,39 +239,39 @@ class ModifyGroupMonitoringAgentProcessRequestAlertConfigTargetList(DaraModel):
         json_params: str = None,
         level: str = None,
     ):
-        # The resource ARN.
+        # The ARN of the resource.
         # 
-        # For information about how to obtain the resource ARN, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+        # For more information about how to obtain the ARN of a resource, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
         # 
-        # The resource ARN is in the format of `acs:{cloud_service_abbreviation}:{regionId}:{userId}:/{resource_type}/{resource_name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameters are described as follows:
+        # The ARN of a resource is in the following format: `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameter descriptions are as follows:
         # 
-        # - {cloud_service_abbreviation}: Currently, only Simple Message Queue (formerly MNS) is supported.
+        # - {service abbreviation}: The abbreviation of the Alibaba Cloud service. Only Simple Message Queue (formerly MNS) is supported.
         # 
         # - {userId}: The Alibaba Cloud account ID.
         # 
-        # - {regionId}: The region where Simple Message Queue (formerly MNS) or the topic resides.
+        # - {regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.
         # 
-        # - {resource_type}: The type of the resource that accepts alerts. Valid values:
+        # - {resource type}: The type of the resource used to accept the alert. Valid values:
         # 
-        #   - **queues**: queue.
-        #   - **topics**: topic.
+        #   - **queues**: Queue.
+        #   - **topics**: Topic.
         # 
-        # - {resource_name}: The resource name.
+        # - {resource name}: The name of the resource.
         # 
         #   - If the resource type is **queues**, the resource name is the queue name.
         #   - If the resource type is **topics**, the resource name is the topic name.
         self.arn = arn
         # The ID of the alert trigger target.
         # 
-        # For information about how to obtain the alert trigger target ID, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+        # For more information about how to obtain the ID of an alert trigger target, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
         self.id = id
         # The JSON-formatted parameters for the alert callback.
         self.json_params = json_params
         # The alert level. Valid values:
         # 
-        # - INFO: information.
-        # - WARN: warning.
-        # - CRITICAL: critical.
+        # - INFO: Information.
+        # - WARN: Warning.
+        # - CRITICAL: Critical.
         self.level = level
 
     def validate(self):

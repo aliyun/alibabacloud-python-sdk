@@ -12,19 +12,19 @@ class InstallMonitoringAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The HTTP status code.
         # 
-        # > A status code of 200 indicates success.
+        # > A status code of 200 indicates that the request was successful.
         self.code = code
         # The error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: The operation is successful.
+        # - true: The operation was successful.
         # 
-        # - false: The operation fails.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

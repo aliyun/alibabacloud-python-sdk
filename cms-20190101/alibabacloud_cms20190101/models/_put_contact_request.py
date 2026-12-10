@@ -23,13 +23,13 @@ class PutContactRequest(DaraModel):
         # 
         # This parameter is required.
         self.describe = describe
-        # Specifies whether to perform only a dry run.
+        # Specifies whether to perform a dry run on the request.
         self.dry_run = dry_run
-        # The language of the alert notification. Valid values:
+        # The language of alert notifications. Valid values:
         # - zh-cn: Simplified Chinese.
         # - en: English.
         # 
-        # > If you do not specify this parameter, the system automatically determines the language based on the region of the account.
+        # > If you do not specify this parameter, the system automatically determines the language based on the region to which the account belongs.
         self.lang = lang
 
     def validate(self):
@@ -86,25 +86,25 @@ class PutContactRequestChannels(DaraModel):
         mail: str = None,
         sms: str = None,
     ):
-        # The TradeManager contact.
+        # The TradeManager account.
         # 
         # <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
         # <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         # <props="partner">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         self.ali_im = ali_im
-        # The DingTalk chatbot.
+        # The webhook URL of the DingTalk chatbot.
         # 
         # <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
         # <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         # <props="partner">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         self.ding_web_hook = ding_web_hook
-        # The email address. The email address receives an activation link. The contact is added only after the link is activated.
+        # The email address. An activation link is sent to this email address, and the contact is added only after the link is activated.
         # 
         # <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
         # <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         # <props="partner">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
         self.mail = mail
-        # The mobile phone number. The mobile phone number receives an activation link. The contact is added only after the link is activated.
+        # The mobile phone number. An activation link is sent to this number, and the contact is added only after the link is activated.
         # 
         # <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
         # <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.

@@ -15,7 +15,7 @@ class DescribeMonitoringAgentConfigResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Indicates whether the CloudMonitor agent is automatically installed on existing Elastic Compute Service (ECS) instances. Valid values:
+        # Indicates whether the CloudMonitor agent is automatically installed on existing ECS instances. Valid values:
         # 
         # - true
         # 
@@ -23,9 +23,9 @@ class DescribeMonitoringAgentConfigResponseBody(DaraModel):
         self.auto_install = auto_install
         # The status code.
         # 
-        # > The status code 200 indicates that the request was successful.
+        # > A value of 200 indicates success.
         self.code = code
-        # The cloud services for which proactive alerting is enabled.
+        # The Alibaba Cloud services for which one-click alerting is enabled.
         self.enable_active_alert = enable_active_alert
         # Indicates whether the CloudMonitor agent is automatically installed on newly purchased ECS instances. Valid values:
         # 
@@ -37,11 +37,11 @@ class DescribeMonitoringAgentConfigResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true
+        # - true: The operation is successful.
         # 
-        # - false
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

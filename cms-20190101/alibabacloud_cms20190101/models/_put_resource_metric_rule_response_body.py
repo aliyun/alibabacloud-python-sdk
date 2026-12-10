@@ -12,9 +12,9 @@ class PutResourceMetricRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code.
+        # The status code.
         # 
-        # > 200 indicates success.
+        # > A status code of 200 indicates success.
         self.code = code
         # The error message.
         self.message = message
@@ -22,9 +22,9 @@ class PutResourceMetricRuleResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: successful.
+        # - true: The operation was successful.
         # 
-        # - false: failed.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

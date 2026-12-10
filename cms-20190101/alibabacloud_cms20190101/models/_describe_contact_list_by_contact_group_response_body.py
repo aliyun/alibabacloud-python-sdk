@@ -25,11 +25,11 @@ class DescribeContactListByContactGroupResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
+        # Indicates whether the operation was successful. Valid values:
         # 
-        # - true: Success.
+        # - true: The operation was successful.
         # 
-        # - false: Failure.
+        # - false: The operation failed.
         self.success = success
 
     def validate(self):

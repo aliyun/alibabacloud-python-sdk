@@ -16,9 +16,9 @@ class DisableSiteMonitorsResponseBody(DaraModel):
     ):
         # The status code.
         # 
-        # > A value of 200 indicates success.
+        # > 200 indicates success.
         self.code = code
-        # The number of detection point records affected by the site monitoring tasks.
+        # The number of records of detection points affected by the site monitoring tasks.
         self.data = data
         # The returned message.
         self.message = message
@@ -26,9 +26,9 @@ class DisableSiteMonitorsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: Successful.
+        # - true: The operation is successful.
         # 
-        # - false: Failed.
+        # - false: The operation fails.
         self.success = success
 
     def validate(self):
@@ -82,7 +82,7 @@ class DisableSiteMonitorsResponseBodyData(DaraModel):
         self,
         count: int = None,
     ):
-        # The number of detection point records.
+        # The number of records of detection points.
         self.count = count
 
     def validate(self):

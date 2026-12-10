@@ -20,9 +20,9 @@ class PutHybridMonitorMetricDataRequest(DaraModel):
         # 
         # This parameter is required.
         self.metric_list = metric_list
-        # The name of the metric namespace.
+        # The name of the metric repository.
         # 
-        # For more information about how to obtain the name of a metric namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+        # For information about how to obtain the name of a metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
         # 
         # This parameter is required.
         self.namespace = namespace
@@ -76,13 +76,13 @@ class PutHybridMonitorMetricDataRequestMetricList(DaraModel):
         ts: int = None,
         value: str = None,
     ):
-        # The list of labels for the metric.
+        # The list of labels for the monitoring metrics.
         # 
         # Valid values of N: 1 to 100.
         # 
-        # Identifiers such as app, ip, and hostName.
+        # Identity information such as app, ip, and hostName.
         self.labels = labels
-        # The name of the metric.
+        # The name of the monitoring metrics.
         # 
         # Valid values of N: 1 to 100.
         # 
@@ -96,7 +96,7 @@ class PutHybridMonitorMetricDataRequestMetricList(DaraModel):
         # 
         # Unit: milliseconds. Default value: the current time.
         self.ts = ts
-        # The value of the metric.
+        # The value of the monitoring metrics.
         # 
         # Valid values of N: 1 to 100.
         # 
@@ -157,19 +157,19 @@ class PutHybridMonitorMetricDataRequestMetricListLabels(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The label key of the metric.
+        # The label key of the monitoring metrics.
         # 
         # Valid values of N: 1 to 100.
         # 
         # Format: The key can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase letter, a lowercase letter, or an underscore.
         # 
-        # > You must specify both Key and Value.
+        # > You must specify the Settings for both Key and Value.
         self.key = key
-        # The label value of the metric.
+        # The label value of the monitoring metrics.
         # 
         # Valid values of N: 1 to 100.
         # 
-        # > You must specify both Key and Value.
+        # > You must specify the Settings for both Key and Value.
         self.value = value
 
     def validate(self):

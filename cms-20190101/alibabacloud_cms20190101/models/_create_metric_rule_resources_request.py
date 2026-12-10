@@ -11,14 +11,14 @@ class CreateMetricRuleResourcesRequest(DaraModel):
         resources: str = None,
         rule_id: str = None,
     ):
-        # Specifies whether to overwrite. Valid values:
+        # Specifies whether to overwrite existing resources. Valid values:
         # 
-        # - true: overwrites. The resources submitted this time overwrite the previously associated resources. That is, full modification is performed.
+        # - true: Overwrites existing resources. The resources submitted in this request overwrite the previously associated resources. This performs a full update.
         # 
-        # - false: does not overwrite. The resources submitted this time do not overwrite the previously associated resources (the associated resources are the historical associated resources plus the resources submitted this time). That is, incremental modification is performed.
+        # - false: Does not overwrite existing resources. The resources submitted in this request do not overwrite the previously associated resources. The associated resources include both the previously associated resources and the newly submitted resources. This performs an incremental update.
         self.overwrite = overwrite
-        # The associated resources. The value is in the JSON array format.
-        # > A maximum of 100 resource instances can be added at a time, and an alert rule can be associated with a maximum of 3,000 instances.
+        # The associated resources. The value must be a JSON array.
+        # > You can add up to 100 resource instances at a time. An alert rule can be associated with up to 3,000 instances.
         # >
         # 
         # This parameter is required.

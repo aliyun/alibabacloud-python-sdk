@@ -24,9 +24,7 @@ class DescribeUnhealthyHostAvailabilityResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation is successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # Indicates whether the operation is successful. Valid values: - true: Successful. - false: Failed.
         self.success = success
         self.unhealthy_list = unhealthy_list
 

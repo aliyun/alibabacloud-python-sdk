@@ -19,7 +19,7 @@ class DescribeCustomEventAttributeRequest(DaraModel):
     ):
         # The end time.
         # 
-        # The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+        # The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
         self.end_time = end_time
         # The event ID.
         self.event_id = event_id
@@ -39,7 +39,7 @@ class DescribeCustomEventAttributeRequest(DaraModel):
         self.search_keywords = search_keywords
         # The start time.
         # 
-        # The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+        # The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
         self.start_time = start_time
 
     def validate(self):

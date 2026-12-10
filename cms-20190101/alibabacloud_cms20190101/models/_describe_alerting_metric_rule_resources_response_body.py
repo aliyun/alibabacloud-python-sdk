@@ -18,7 +18,7 @@ class DescribeAlertingMetricRuleResourcesResponseBody(DaraModel):
         total: int = None,
     ):
         # The status code.
-        # >A value of 200 indicates success.
+        # >200 indicates success.
         self.code = code
         # The error message.
         self.message = message
@@ -31,7 +31,7 @@ class DescribeAlertingMetricRuleResourcesResponseBody(DaraModel):
         # 
         # - false: The operation failed.
         self.success = success
-        # The total number of records.
+        # The total number of entries.
         self.total = total
 
     def validate(self):

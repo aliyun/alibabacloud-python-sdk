@@ -29,68 +29,67 @@ class DescribeAlertLogCountRequest(DaraModel):
     ):
         # The alert contact group.
         self.contact_group = contact_group
-        # The end timestamp for querying alert history.
+        # The end timestamp of the time range to query the alert history.
         # 
         # Unit: milliseconds.
         # 
         # You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the `AlertLogCount` parameter is empty.
         # 
-        # > The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.
+        # > The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.
         self.end_time = end_time
-        # The Alarm Metric. Valid values:
+        # The alert type. Valid values:
         # 
-        # - TRIGGERED: Alert triggered.
+        # - TRIGGERED: The alert is triggered.
         # 
-        # - RESOLVED: Alert recovered.
+        # - RESOLVED: The alert is resolved.
         self.event_type = event_type
-        # Aggregates data by spatial dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:
-        # - `product`: Aggregates by Alibaba Cloud service.
-        # - `level`: Aggregates by alert level.
-        # - `groupId`: Aggregates by application group.
-        # - `contactGroup`: Aggregates by alert contact group.
-        # - `product,metricName`: Aggregates by Alibaba Cloud service and metric.
+        # The dimension by which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL. Valid values:
+        # - `product`: Aggregates data by cloud service.
+        # - `level`: Aggregates data by alert level.
+        # - `groupId`: Aggregates data by application group.
+        # - `contactGroup`: Aggregates data by alert contact group.
+        # - `product,metricName`: Aggregates data by cloud service and metric.
         # 
         # This parameter is required.
         self.group_by = group_by
         # The ID of the application group.
         self.group_id = group_id
-        # The time range for retrieving logs. Unit: minutes.
+        # The time period for querying logs. Unit: minutes.
         self.last_min = last_min
         # The alert level and notification method. Valid values:
         # 
-        # <props="china">- P2: Phone call, text message, email, and DingTalk chatbot.
+        # <props="china">- P2: Phone call + text message + email + DingTalk chatbot.
         # 
-        # <props="china">- P3: Text message, email, and DingTalk chatbot.
+        # <props="china">- P3: Text message + email + DingTalk chatbot.
         # 
-        # <props="china">- P4: Email and DingTalk chatbot.
+        # <props="china">- P4: Email + DingTalk chatbot.
         # 
-        # <props="china">- OK: No alerts.
+        # <props="china">- OK: No alert.
         # 
-        # <props="intl">- P4: Email and DingTalk chatbot.
+        # <props="intl">- P4: Email + DingTalk chatbot.
         # 
-        # <props="intl">- OK: No alerts.
+        # <props="intl">- OK: No alert.
         # 
-        # <props="partner">- P4: Email and DingTalk chatbot.
+        # <props="partner">- P4: Email + DingTalk chatbot.
         # 
-        # <props="partner">- OK: No alerts.
+        # <props="partner">- OK: No alert.
         self.level = level
         # The name of the metric.
         # 
-        # > For more information about the metrics of Alibaba Cloud services, see [Metrics of Alibaba Cloud services](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about the metrics of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.metric_name = metric_name
-        # The namespace of the Alibaba Cloud service.
+        # The namespace of the cloud service.
         # 
-        # > For more information about the namespaces of Alibaba Cloud services, see [Metrics of Alibaba Cloud services](https://help.aliyun.com/document_detail/163515.html).
+        # > For more information about the namespaces of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
         self.namespace = namespace
         # The page number. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The abbreviation of the Alibaba Cloud service name.
+        # The abbreviation of the cloud service name.
         self.product = product
         self.region_id = region_id
         # The ID of the alert rule.
-        # 
         # 
         # For more information about how to obtain the ID of an alert rule, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
         self.rule_id = rule_id
@@ -99,25 +98,25 @@ class DescribeAlertLogCountRequest(DaraModel):
         # The search keyword for alert history statistics.
         self.search_key = search_key
         # The alert status. Valid values:
-        # - 0: Alert triggered or recovered to Normal.
-        # - 1: Not in the effective period.
-        # - 2: mute for epoch.
-        # - 3: Host restarting.
-        # - 4: Do not send alerts.
+        # - 0: An alert is triggered or the alert returns to Normal.
+        # - 1: Outside the effective period.
+        # - 2: Mute for.
+        # - 3: The host is restarting.
+        # - 4: Alerts are not sent.
         # 
-        # <props="china">When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-        # <props="intl">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-        # <props="partner">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
+        # <props="china">When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+        # <props="intl">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+        # <props="partner">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
         self.send_status = send_status
-        # **[Deprecated]** This parameter is deprecated. You can ignore this parameter.
+        # **[Deprecated]** This parameter is deprecated and can be ignored.
         self.source_type = source_type
-        # The start timestamp for querying alert history.
+        # The start timestamp of the time range to query the alert history.
         # 
         # Unit: milliseconds.
         # 
         # You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the `AlertLogCount` parameter is empty.
         # 
-        # > The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.
+        # > The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.
         self.start_time = start_time
 
     def validate(self):

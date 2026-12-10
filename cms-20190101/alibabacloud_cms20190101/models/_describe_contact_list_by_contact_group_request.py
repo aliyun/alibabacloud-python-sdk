@@ -10,7 +10,7 @@ class DescribeContactListByContactGroupRequest(DaraModel):
         contact_group_name: str = None,
         region_id: str = None,
     ):
-        # The name of the alert contact group.
+        # The name of the alert contact group. Specify the name of an existing alert contact group within the current account. You can call the [DescribeContactGroupList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describecontactgrouplist) operation to query alert contact groups.
         # 
         # This parameter is required.
         self.contact_group_name = contact_group_name

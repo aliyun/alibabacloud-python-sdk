@@ -17,7 +17,7 @@ class DescribeTagKeyListResponseBody(DaraModel):
         tag_keys: main_models.DescribeTagKeyListResponseBodyTagKeys = None,
     ):
         # The status code.
-        # >A value of 200 indicates success.
+        # >200 indicates success.
         self.code = code
         # The error message.
         self.message = message
