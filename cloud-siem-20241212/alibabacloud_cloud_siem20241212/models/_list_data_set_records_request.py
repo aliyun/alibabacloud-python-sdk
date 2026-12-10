@@ -8,6 +8,7 @@ class ListDataSetRecordsRequest(DaraModel):
     def __init__(
         self,
         data_set_id: str = None,
+        data_set_record_id: str = None,
         filter: str = None,
         lang: str = None,
         max_results: int = None,
@@ -23,7 +24,9 @@ class ListDataSetRecordsRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_set_id = data_set_id
-        # The JSON string for field fuzzy match. Example:
+        # The ID of the dataset record.
+        self.data_set_record_id = data_set_record_id
+        # The fuzzy match filter for fields. The value is a JSON string. Example:
         # {"field1":"value1","field2":"value2"}
         self.filter = filter
         # The language of the response message. Valid values:
@@ -35,24 +38,20 @@ class ListDataSetRecordsRequest(DaraModel):
         # The token used to start the next query.
         self.next_token = next_token
         # The sort direction. Valid values:
-        # - "desc" (default): Descending order.
-        # - "asc": Ascending order.
+        # - desc (default)
+        # - asc
         self.order = order
-        # The field by which to sort. Valid values:
-        # - "updatetime" (default): Update time.
-        # - "createtime": Creation time.
+        # The field by which to sort the results. Valid values:
+        # - updatetime (default)
+        # - createtime
         self.order_field = order_field
         # The current page number.
-        # 
-        # This parameter is required.
         self.page_number = page_number
         # The number of entries to return on each page.
-        # 
-        # This parameter is required.
         self.page_size = page_size
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
@@ -67,6 +66,9 @@ class ListDataSetRecordsRequest(DaraModel):
             result = _map
         if self.data_set_id is not None:
             result['DataSetId'] = self.data_set_id
+
+        if self.data_set_record_id is not None:
+            result['DataSetRecordId'] = self.data_set_record_id
 
         if self.filter is not None:
             result['Filter'] = self.filter
@@ -104,6 +106,9 @@ class ListDataSetRecordsRequest(DaraModel):
         m = m or dict()
         if m.get('DataSetId') is not None:
             self.data_set_id = m.get('DataSetId')
+
+        if m.get('DataSetRecordId') is not None:
+            self.data_set_record_id = m.get('DataSetRecordId')
 
         if m.get('Filter') is not None:
             self.filter = m.get('Filter')

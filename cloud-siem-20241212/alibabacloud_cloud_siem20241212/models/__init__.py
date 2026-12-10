@@ -23,6 +23,9 @@ from ._create_data_ingestion_response import CreateDataIngestionResponse
 from ._create_data_set_request import CreateDataSetRequest
 from ._create_data_set_response_body import CreateDataSetResponseBody
 from ._create_data_set_response import CreateDataSetResponse
+from ._create_data_set_record_request import CreateDataSetRecordRequest
+from ._create_data_set_record_response_body import CreateDataSetRecordResponseBody
+from ._create_data_set_record_response import CreateDataSetRecordResponse
 from ._create_data_source_request import CreateDataSourceRequest
 from ._create_data_source_shrink_request import CreateDataSourceShrinkRequest
 from ._create_data_source_response_body import CreateDataSourceResponseBody
@@ -456,6 +459,9 @@ __all__ = [
     CreateDataSetRequest,
     CreateDataSetResponseBody,
     CreateDataSetResponse,
+    CreateDataSetRecordRequest,
+    CreateDataSetRecordResponseBody,
+    CreateDataSetRecordResponse,
     CreateDataSourceRequest,
     CreateDataSourceShrinkRequest,
     CreateDataSourceResponseBody,

@@ -814,6 +814,8 @@ class Client(OpenApiClient):
             body['DataSetDescription'] = request.data_set_description
         if not DaraCore.is_null(request.data_set_field_key_name):
             body['DataSetFieldKeyName'] = request.data_set_field_key_name
+        if not DaraCore.is_null(request.data_set_field_names):
+            body['DataSetFieldNames'] = request.data_set_field_names
         if not DaraCore.is_null(request.data_set_file_name):
             body['DataSetFileName'] = request.data_set_file_name
         if not DaraCore.is_null(request.data_set_name):
@@ -862,6 +864,8 @@ class Client(OpenApiClient):
             body['DataSetDescription'] = request.data_set_description
         if not DaraCore.is_null(request.data_set_field_key_name):
             body['DataSetFieldKeyName'] = request.data_set_field_key_name
+        if not DaraCore.is_null(request.data_set_field_names):
+            body['DataSetFieldNames'] = request.data_set_field_names
         if not DaraCore.is_null(request.data_set_file_name):
             body['DataSetFileName'] = request.data_set_file_name
         if not DaraCore.is_null(request.data_set_name):
@@ -912,6 +916,88 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDataSetResponse:
         runtime = RuntimeOptions()
         return await self.create_data_set_with_options_async(request, runtime)
+
+    def create_data_set_record_with_options(
+        self,
+        request: main_models.CreateDataSetRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataSetRecordResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.data_set_id):
+            body['DataSetId'] = request.data_set_id
+        if not DaraCore.is_null(request.data_set_record_values):
+            body['DataSetRecordValues'] = request.data_set_record_values
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataSetRecord',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataSetRecordResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_data_set_record_with_options_async(
+        self,
+        request: main_models.CreateDataSetRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataSetRecordResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.data_set_id):
+            body['DataSetId'] = request.data_set_id
+        if not DaraCore.is_null(request.data_set_record_values):
+            body['DataSetRecordValues'] = request.data_set_record_values
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataSetRecord',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataSetRecordResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_data_set_record(
+        self,
+        request: main_models.CreateDataSetRecordRequest,
+    ) -> main_models.CreateDataSetRecordResponse:
+        runtime = RuntimeOptions()
+        return self.create_data_set_record_with_options(request, runtime)
+
+    async def create_data_set_record_async(
+        self,
+        request: main_models.CreateDataSetRecordRequest,
+    ) -> main_models.CreateDataSetRecordResponse:
+        runtime = RuntimeOptions()
+        return await self.create_data_set_record_with_options_async(request, runtime)
 
     def create_data_source_with_options(
         self,
@@ -5694,6 +5780,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.data_set_id):
             body['DataSetId'] = request.data_set_id
+        if not DaraCore.is_null(request.data_set_record_id):
+            body['DataSetRecordId'] = request.data_set_record_id
         if not DaraCore.is_null(request.filter):
             body['Filter'] = request.filter
         if not DaraCore.is_null(request.lang):
@@ -5742,6 +5830,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.data_set_id):
             body['DataSetId'] = request.data_set_id
+        if not DaraCore.is_null(request.data_set_record_id):
+            body['DataSetRecordId'] = request.data_set_record_id
         if not DaraCore.is_null(request.filter):
             body['Filter'] = request.filter
         if not DaraCore.is_null(request.lang):

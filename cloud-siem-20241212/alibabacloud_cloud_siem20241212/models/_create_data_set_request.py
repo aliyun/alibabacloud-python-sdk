@@ -12,6 +12,7 @@ class CreateDataSetRequest(DaraModel):
         self,
         data_set_description: str = None,
         data_set_field_key_name: str = None,
+        data_set_field_names: str = None,
         data_set_file_name: str = None,
         data_set_name: str = None,
         data_set_status: int = None,
@@ -27,9 +28,9 @@ class CreateDataSetRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_set_field_key_name = data_set_field_key_name
+        # The JSON string array used to create an empty dataset. The array can contain up to 10 unique fields and must include DataSetFieldKeyName. This parameter is required if no file is uploaded.
+        self.data_set_field_names = data_set_field_names
         # The name of the uploaded dataset file.
-        # 
-        # This parameter is required.
         self.data_set_file_name = data_set_file_name
         # The name of the dataset.
         # 
@@ -48,9 +49,9 @@ class CreateDataSetRequest(DaraModel):
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
-        # Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message "The specified Lang can not be empty."
+        # Note: This parameter is actually required. If it is omitted, the API returns a 400 error: "The specified Lang can not be empty."
         self.lang = lang
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland.
         # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
@@ -73,6 +74,9 @@ class CreateDataSetRequest(DaraModel):
 
         if self.data_set_field_key_name is not None:
             result['DataSetFieldKeyName'] = self.data_set_field_key_name
+
+        if self.data_set_field_names is not None:
+            result['DataSetFieldNames'] = self.data_set_field_names
 
         if self.data_set_file_name is not None:
             result['DataSetFileName'] = self.data_set_file_name
@@ -110,6 +114,9 @@ class CreateDataSetRequest(DaraModel):
         if m.get('DataSetFieldKeyName') is not None:
             self.data_set_field_key_name = m.get('DataSetFieldKeyName')
 
+        if m.get('DataSetFieldNames') is not None:
+            self.data_set_field_names = m.get('DataSetFieldNames')
+
         if m.get('DataSetFileName') is not None:
             self.data_set_file_name = m.get('DataSetFileName')
 
@@ -146,24 +153,24 @@ class CreateDataSetRequestIpWhitelistRecognizers(DaraModel):
         ip_whitelist_recognizer_type: str = None,
         recognize_scope: str = None,
     ):
-        # The automatic recognition status. Valid values:
+        # The status of automatic recognition. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.auto_recognize_status = auto_recognize_status
         # The type of IP address recognized by the recognizer. Valid values:
-        # - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
-        # - waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).
-        # - ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.
-        # - esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).
-        # - ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.
-        # - slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.
-        # - vpc_eip: Elastic IP addresses (EIPs).
-        # - cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).
-        # - ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).
+        # - sas_vulnerability_scanner_ip: the IP addresses of the Security Center vulnerability web scanner.
+        # - waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF).
+        # - ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS.
+        # - esa_back_source_ip: the back-to-origin IP addresses of Edge Secure Acceleration (ESA) nodes.
+        # - ecs_public_ip: the public IP addresses of Elastic Compute Service (ECS) instances.
+        # - slb_public_ip: the public IP addresses of load balancing SLB instances.
+        # - vpc_eip: the elastic IP addresses (EIPs).
+        # - cdn_back_source_ip: the back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).
+        # - ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA).
         self.ip_whitelist_recognizer_type = ip_whitelist_recognizer_type
-        # The recognition scope. Valid values:
-        # - current_account: Current account only.
-        # - rd_accounts: Multiple accounts.
+        # The scope of recognition. Valid values:
+        # - current_account: Only the current account.
+        # - rd_accounts: Accounts in the resource directory.
         self.recognize_scope = recognize_scope
 
     def validate(self):

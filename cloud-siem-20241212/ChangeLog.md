@@ -1,3 +1,9 @@
+2026-12-10 Version: 2.9.0
+- Support API CreateDataSetRecord.
+- Update API CreateDataSet: add request parameters DataSetFieldNames.
+- Update API ListDataSetRecords: add request parameters DataSetRecordId.
+
+
 2026-12-09 Version: 2.8.5
 - Update API ListIncidents: add request parameters Flow.
 - Update API ListIncidents: add request parameters SnapshotId.

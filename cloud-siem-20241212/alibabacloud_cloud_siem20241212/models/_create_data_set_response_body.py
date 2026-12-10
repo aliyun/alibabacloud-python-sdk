@@ -11,7 +11,7 @@ class CreateDataSetResponseBody(DaraModel):
         data_set_record_statistic: main_models.CreateDataSetResponseBodyDataSetRecordStatistic = None,
         request_id: str = None,
     ):
-        # The dataset creation result.
+        # The result of the dataset creation.
         self.data_set_record_statistic = data_set_record_statistic
         # The ID of the request.
         self.request_id = request_id
