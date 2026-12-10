@@ -10,7 +10,7 @@ class VerifyAddressResponseBody(DaraModel):
         self,
         verify_address_response: main_models.VerifyAddressResp = None,
     ):
-        # The details for verifying the data address.
+        # The details of the data address verification.
         self.verify_address_response = verify_address_response
 
     def validate(self):

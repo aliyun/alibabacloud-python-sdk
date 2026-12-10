@@ -10,7 +10,7 @@ class UpdateJobRequest(DaraModel):
         self,
         import_job: main_models.UpdateJobInfo = None,
     ):
-        # The details for updating the task.
+        # The details of the task to update.
         self.import_job = import_job
 
     def validate(self):

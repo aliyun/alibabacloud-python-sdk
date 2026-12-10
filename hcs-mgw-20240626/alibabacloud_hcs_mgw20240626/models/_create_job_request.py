@@ -10,7 +10,7 @@ class CreateJobRequest(DaraModel):
         self,
         import_job: main_models.CreateJobInfo = None,
     ):
-        # The details for creating the migration task.
+        # The details of the migration job to be created.
         # 
         # This parameter is required.
         self.import_job = import_job

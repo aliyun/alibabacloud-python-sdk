@@ -10,9 +10,9 @@ class ImportQos(DaraModel):
         max_band_width: int = None,
         max_import_task_qps: int = None,
     ):
-        # The maximum bandwidth. Unit: bit/s.
+        # The bandwidth in bit/s.
         self.max_band_width = max_band_width
-        # The number of files that are migrated per second.
+        # The number of migrated files per second.
         self.max_import_task_qps = max_import_task_qps
 
     def validate(self):

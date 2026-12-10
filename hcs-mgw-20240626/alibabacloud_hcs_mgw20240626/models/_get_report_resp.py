@@ -44,7 +44,7 @@ class GetReportResp(DaraModel):
         self.skipped_count = skipped_count
         # The path of files that are skipped.
         self.skipped_list_prefix = skipped_list_prefix
-        # The state of the migration report.\\
+        # The state of the migration report.\
         # Valid values: Running, NotExist, Finished, and Failed.
         self.status = status
         # The total number of files.

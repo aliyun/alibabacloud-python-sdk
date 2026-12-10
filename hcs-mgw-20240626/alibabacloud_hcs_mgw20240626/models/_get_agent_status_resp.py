@@ -11,10 +11,14 @@ class GetAgentStatusResp(DaraModel):
         agent_version: str = None,
         status: str = None,
     ):
+        # The internal IP address of the user agent.
         self.agent_ip = agent_ip
+        # The user agent version.
         self.agent_version = agent_version
-        # The agent state.\\
-        # Valid values: OK, Disconnected, and NoResponse.
+        # The agent status. Valid values:
+        # - OK: Normal.
+        # - Disconnected: The agent is disconnected.
+        # - NoResponse: The agent does not respond.
         self.status = status
 
     def validate(self):

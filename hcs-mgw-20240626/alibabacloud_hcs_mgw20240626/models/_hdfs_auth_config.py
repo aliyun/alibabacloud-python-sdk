@@ -10,9 +10,9 @@ class HdfsAuthConfig(DaraModel):
         auth_type: str = None,
         user_name: str = None,
     ):
-        # The authentication type for HDFS.
+        # The HDFS authentication type.
         self.auth_type = auth_type
-        # The username for HDFS authentication.
+        # The HDFS username.
         self.user_name = user_name
 
     def validate(self):

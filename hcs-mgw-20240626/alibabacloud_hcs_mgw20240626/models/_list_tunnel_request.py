@@ -10,12 +10,12 @@ class ListTunnelRequest(DaraModel):
         count: int = None,
         marker: str = None,
     ):
-        # Specifies the number of tunnels to be returned.\\
-        # Valid values: 0 - 1000.\\
+        # Specifies the number of tunnels to return.  
+        # Valid values: 1 to 1000.  
         # Default value: 1000.
         self.count = count
-        # The marker after which tunnels are listed.\\
-        # By default, this parameter is left empty.
+        # The marker after which tunnels are listed.  
+        # Default value: none.
         self.marker = marker
 
     def validate(self):

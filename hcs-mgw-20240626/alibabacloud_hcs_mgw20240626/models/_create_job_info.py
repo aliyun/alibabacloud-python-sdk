@@ -13,6 +13,7 @@ class CreateJobInfo(DaraModel):
         convert_symlink_target: bool = None,
         create_report: bool = None,
         dest_address: str = None,
+        enable_increment: bool = None,
         enable_multi_versioning: bool = None,
         filter_rule: main_models.FilterRule = None,
         import_qos: main_models.ImportQos = None,
@@ -31,58 +32,57 @@ class CreateJobInfo(DaraModel):
         self.appendable_to_normal = appendable_to_normal
         # The audit method.
         self.audit = audit
-        # Specifies whether to transform the target of a symbolic link. When migrating data from OSS to a local server, from a local server to OSS, or between two local servers, set this parameter to \\`true\\` to ensure that symbolic links can be accessed after migration.
+        # Specifies whether to convert the symbolic link target. When the source and destination data addresses are OSS to local, local to OSS, or local to local, you can specify this parameter to convert the symbolic link target so that the migrated symbolic links can be accessed normally.
         self.convert_symlink_target = convert_symlink_target
         # Specifies whether to create a migration report.
         self.create_report = create_report
-        # The name of the destination data address.
+        # The destination data address name.
         # 
         # This parameter is required.
         self.dest_address = dest_address
-        # Specifies whether to migrate multiple object versions. Multi-version migration is not supported.
+        # Specifies whether the task is an incremental synchronization task. Set this parameter to true for synchronization tasks. If this is an incremental task, the source data address must have QueueConfig configured. Default value: false.
+        self.enable_increment = enable_increment
+        # Specifies whether to migrate multiple versions. Multi-version migration is not supported.
         self.enable_multi_versioning = enable_multi_versioning
         # The filter rule.
         self.filter_rule = filter_rule
-        # The task throttling settings.
+        # The task throttling.
         self.import_qos = import_qos
-        # The task name.<br>
-        # The name must be 3 to 63 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_). The name is case-sensitive and must be UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (_). This parameter cannot be empty.<br>
+        # The task name. Valid values: lowercase letters, digits, and special characters such as hyphens (-) and underscores (_). The name must be 3 to 63 characters in length, case-sensitive, and UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (_), and cannot be empty.
         # 
         # This parameter is required.
         self.name = name
-        # The file overwrite mode.<br>
-        # Valid values: \\`never\\` and \\`always\\`. \\`never\\`: Does not overwrite existing files. \\`always\\`: Overwrites existing files.<br>
+        # The file overwrite mode. Valid values:
+        # - never: Do not overwrite.
+        # - always: Overwrite.
         # 
         # This parameter is required.
         self.overwrite_mode = overwrite_mode
-        # The parent task ID. Specify this ID when you create a subtask to retry failed file transfers.
+        # The parent task ID. You can specify the parent task ID when you create a subtask to retry failed files.
         self.parent_version = parent_version
         # The scheduling rule.
         self.schedule_rule = schedule_rule
-        # The name of the source data address.
+        # The source data address name.
         # 
         # This parameter is required.
         self.src_address = src_address
-        # The tags, in key-value format.<br>
-        # Allowed characters include uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The maximum length is 1024 characters.<br>
+        # The tags in key-value format. Allowed characters: uppercase and lowercase letters, digits, and special characters such as hyphens (-), underscores (_), and commas (,). Maximum length: 1,024 characters.
         self.tags = tags
-        # Specifies the StorageClass for destination files. The destination address can only be OSS. Valid values: Standard, IA, Archive, ColdArchive, DeepColdArchive.
+        # The storage class of the destination file. The destination address must be OSS. Valid values: Standard, IA, Archive, ColdArchive, and DeepColdArchive.
         self.target_storage_class = target_storage_class
-        # The file transfer mode.<br>
-        # Valid values: \\`all\\` (full transfer) and \\`lastmodified\\` (incremental transfer).<br>
-        # \\`OverwriteMode\\` and \\`TransferMode\\` are used together:<br><br>
-        # 
-        # - \\`always\\` and \\`all\\`: Forces a full overwrite.
-        # 
-        # - \\`always\\` and \\`lastmodified\\`: Overwrites files based on their last modified time.
-        # 
-        # - \\`never\\` and an empty value for \\`TransferMode\\`: Does not overwrite files with the same name.
+        # The file transfer mode. Valid values:
+        # - all: Full transfer.
+        # - lastmodified: Incremental transfer.
+        # You can combine OverwriteMode and TransferMode as follows:
+        # - always and all: Force overwrite.
+        # - always and lastmodified: Overwrite based on the last modified time of the file.
+        # - never and empty value: Do not overwrite files with the same name.
         # 
         # This parameter is required.
         self.transfer_mode = transfer_mode
-        # Specifies whether to preserve the lastModifyTime. Default value: true.
+        # Specifies whether to retain the last modified time. Default value: true.
         self.with_last_modify_time = with_last_modify_time
-        # Specifies whether to migrate the StorageClass property. This is allowed only for OSS-to-OSS migration.
+        # Specifies whether to migrate the storage class property. This is only allowed for OSS-to-OSS migration.
         self.with_storage_class = with_storage_class
 
     def validate(self):
@@ -114,6 +114,9 @@ class CreateJobInfo(DaraModel):
 
         if self.dest_address is not None:
             result['DestAddress'] = self.dest_address
+
+        if self.enable_increment is not None:
+            result['EnableIncrement'] = self.enable_increment
 
         if self.enable_multi_versioning is not None:
             result['EnableMultiVersioning'] = self.enable_multi_versioning
@@ -173,6 +176,9 @@ class CreateJobInfo(DaraModel):
 
         if m.get('DestAddress') is not None:
             self.dest_address = m.get('DestAddress')
+
+        if m.get('EnableIncrement') is not None:
+            self.enable_increment = m.get('EnableIncrement')
 
         if m.get('EnableMultiVersioning') is not None:
             self.enable_multi_versioning = m.get('EnableMultiVersioning')

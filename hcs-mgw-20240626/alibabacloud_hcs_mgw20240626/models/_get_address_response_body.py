@@ -10,11 +10,7 @@ class GetAddressResponseBody(DaraModel):
         self,
         import_address: main_models.GetAddressResp = None,
     ):
-        # The details for obtaining the data address.
-        # 
-        # Valid values:
-        # 
-        # - 1:1
+        # The details of the data address.
         self.import_address = import_address
 
     def validate(self):

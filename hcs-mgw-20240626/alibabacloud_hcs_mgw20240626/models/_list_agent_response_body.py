@@ -10,7 +10,7 @@ class ListAgentResponseBody(DaraModel):
         self,
         import_agent_list: main_models.ListAgentResp = None,
     ):
-        # The details of the agents.
+        # The details of the agent list.
         self.import_agent_list = import_agent_list
 
     def validate(self):

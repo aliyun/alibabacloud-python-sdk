@@ -10,7 +10,7 @@ class GetJobResponseBody(DaraModel):
         self,
         import_job: main_models.GetJobResp = None,
     ):
-        # The task details.
+        # The details of the migration job.
         self.import_job = import_job
 
     def validate(self):

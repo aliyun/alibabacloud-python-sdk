@@ -12,7 +12,7 @@ class LastModifyFilterItem(DaraModel):
         self,
         time_filter: List[main_models.TimeFilter] = None,
     ):
-        # The time filters.
+        # The time filter list.
         self.time_filter = time_filter
 
     def validate(self):

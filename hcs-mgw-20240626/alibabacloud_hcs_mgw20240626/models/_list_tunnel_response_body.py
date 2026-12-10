@@ -10,7 +10,7 @@ class ListTunnelResponseBody(DaraModel):
         self,
         import_tunnel_list: main_models.ListTunnelResp = None,
     ):
-        # The details of the tunnels.
+        # The details of the tunnel list.
         self.import_tunnel_list = import_tunnel_list
 
     def validate(self):

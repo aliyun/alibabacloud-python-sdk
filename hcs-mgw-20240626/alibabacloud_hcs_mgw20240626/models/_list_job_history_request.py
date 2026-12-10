@@ -11,11 +11,14 @@ class ListJobHistoryRequest(DaraModel):
         marker: str = None,
         runtime_id: int = None,
     ):
-        # The maximum number of history entries to return.<br> Valid values: 1 to 1000.<br> Default value: 1000.<br><br>
+        # The number of migration task history records to return.  
+        # Valid values: 1 to 1000.  
+        # Default value: 1000.
         self.count = count
-        # The pagination token. Set this parameter to the marker value returned in the previous response to retrieve the next page of results. If not specified, results are returned from the beginning.
+        # The marker after which the task execution history is listed.  
+        # Default value: none.
         self.marker = marker
-        # The execution ID of a specific run. Specify this parameter to retrieve the run history for only that execution.
+        # The execution ID of the task. If you specify an execution ID, only the execution history of the specified execution ID is listed.
         self.runtime_id = runtime_id
 
     def validate(self):

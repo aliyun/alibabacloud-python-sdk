@@ -11,7 +11,7 @@ class KeyFilterItem(DaraModel):
         self,
         regex: List[str] = None,
     ):
-        # The regular expressions.
+        # The list of regular expressions.
         self.regex = regex
 
     def validate(self):

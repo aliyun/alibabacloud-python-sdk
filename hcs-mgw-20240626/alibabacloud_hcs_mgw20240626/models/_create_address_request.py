@@ -10,7 +10,7 @@ class CreateAddressRequest(DaraModel):
         self,
         import_address: main_models.CreateAddressInfo = None,
     ):
-        # The details for creating the data address.
+        # The details of the data address to be created.
         self.import_address = import_address
 
     def validate(self):

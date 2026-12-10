@@ -10,7 +10,7 @@ class ListAddressResponseBody(DaraModel):
         self,
         import_address_list: main_models.ListAddressResp = None,
     ):
-        # The details of migration addresses.
+        # The details of the address list.
         self.import_address_list = import_address_list
 
     def validate(self):

@@ -9,7 +9,7 @@ class GetJobResultRequest(DaraModel):
         self,
         runtime_id: int = None,
     ):
-        # The execution ID of the task.
+        # The task execution ID.
         # 
         # This parameter is required.
         self.runtime_id = runtime_id

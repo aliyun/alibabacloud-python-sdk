@@ -39,19 +39,19 @@ class JobHistory(DaraModel):
         # The job ID.
         self.job_version = job_version
         # The data listing status.<br>
-        # Valid values: \\`Listing\\` (Listing in progress) and \\`Finished\\` (Listing complete).<br><br>
+        # Valid values: \`Listing\` (Listing in progress) and \`Finished\` (Listing complete).<br><br>
         self.list_status = list_status
         # The exception message.
         self.message = message
         # The job name.
         self.name = name
         # The operator.<br>
-        # Valid values: \\`user\\` and \\`system\\`.<br><br>
+        # Valid values: \`user\` and \`system\`.<br><br>
         self.operator = operator
         # The task execution ID.
         self.runtime_id = runtime_id
         # The running status.<br>
-        # Valid values: \\`Normal\\` (Normal) and \\`Interrupt\\` (Abnormal interruption).<br><br>
+        # Valid values: \`Normal\` (Normal) and \`Interrupt\` (Abnormal interruption).<br><br>
         self.runtime_state = runtime_state
         # The number of skipped files.
         self.skipped_count = skipped_count

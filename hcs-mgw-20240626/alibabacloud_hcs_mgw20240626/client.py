@@ -35,9 +35,15 @@ class Client(OpenApiClient):
             'cn-hongkong': 'cn-hongkong.mgw.aliyuncs.com',
             'ap-northeast-1': 'ap-northeast-1.mgw.aliyuncs.com',
             'ap-southeast-1': 'ap-southeast-1.mgw.aliyuncs.com',
+            'ap-southeast-5': 'ap-southeast-5.mgw.aliyuncs.com',
+            'cn-zhangjiakou': 'cn-zhangjiakou.mgw.aliyuncs.com',
+            'cn-guangzhou': 'cn-guangzhou.mgw.aliyuncs.com',
+            'us-southeast-1': 'us-southeast-1.mgw.aliyuncs.com',
+            'sa-east-1': 'sa-east-1.mgw.aliyuncs.com',
+            'us-west-1': 'us-west-1.mgw.aliyuncs.com',
             'eu-central-1': 'eu-central-1.mgw.aliyuncs.com',
             'us-east-1': 'us-east-1.mgw.aliyuncs.com',
-            'us-west-1': 'us-west-1.mgw.aliyuncs.com'
+            'me-east-1': 'me-east-1.mgw.aliyuncs.com'
         }
 
     def create_address_with_options(

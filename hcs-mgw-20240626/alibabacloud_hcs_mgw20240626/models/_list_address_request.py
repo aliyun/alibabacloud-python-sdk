@@ -10,12 +10,12 @@ class ListAddressRequest(DaraModel):
         count: int = None,
         marker: str = None,
     ):
-        # Specifies the number of migration addresses to be returned.<br>
-        # Valid values: 0 - 1000 (excluding 0).<br>
+        # Specifies the number of migration addresses to return.  
+        # Valid values: greater than 0 and less than or equal to 1000.  
         # Default value: 1000.
         self.count = count
-        # The marker after which the migration addresses are listed.<br>
-        # By default, this parameter is left empty.
+        # Specifies the marker after which migration addresses are listed.  
+        # Default value: none.
         self.marker = marker
 
     def validate(self):

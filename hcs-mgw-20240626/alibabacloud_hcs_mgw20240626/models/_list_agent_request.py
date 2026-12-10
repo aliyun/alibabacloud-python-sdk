@@ -10,12 +10,12 @@ class ListAgentRequest(DaraModel):
         count: int = None,
         marker: str = None,
     ):
-        # Specifies the number of agents to be returned.\\
-        # Valid values: 0 - 1000.\\
+        # Specifies the number of agents to return.  
+        # Valid values: greater than 0 and less than or equal to 1000.  
         # Default value: 1000.
         self.count = count
-        # The marker after which the agents are listed.\\
-        # By default, this parameter is left empty.
+        # Specifies the marker after which to list agents.  
+        # Default value: None.
         self.marker = marker
 
     def validate(self):

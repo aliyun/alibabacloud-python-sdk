@@ -27,67 +27,68 @@ class AddressDetail(DaraModel):
         inv_region_id: str = None,
         inv_role: str = None,
         prefix: str = None,
+        queue_config: main_models.QueueConfig = None,
         region_id: str = None,
         role: str = None,
     ):
-        # The AccessKey ID used to access the bucket.
+        # The AccessKey ID of the storage space.
         # 
         # This parameter is required.
         self.access_id = access_id
-        # The AccessKey Secret used to access the bucket.
+        # The AccessKey secret of the storage space.
         # 
         # This parameter is required.
         self.access_secret = access_secret
-        # The address type. Valid values:
-        # 
-        # Object storage: `oss`, `s3`, `qiniu`, `cos`, `bos`, `obs`, `ks3`, `ucloud`, `upyun`, `azure`, `gcp`, and `tos`.
-        # 
-        # File storage: `local`, `obsfs`, and `ftp`.
-        # 
-        # Inventory: `inv`.
+        # The data address type. Valid values:
+        # - Object storage: oss, s3, qiniu, cos, bos, obs, ks3, ucloud, upyun, azure, gcp, and tos
+        # - File storage: local, obsfs, and ftp
+        # - Inventory: inv
         # 
         # This parameter is required.
         self.address_type = address_type
-        # A list of agents required to access data over a leased line or a VPN connection.
+        # The associated agent. To access data through Express Connect circuits or VPNs, you must associate an agent.
         self.agent_list = agent_list
-        # The name of the bucket.
+        # The storage space.
         # 
         # This parameter is required.
         self.bucket = bucket
-        # Specifies the underlying storage type, such as `oss`, `s3`, or `obs`, when `AddressType` is `inv`.
+        # The data type used for general inventory. When AddressType is set to inv, DataType specifies the actual storage type. Valid values: oss, s3, and obs.
         self.data_type = data_type
-        # The domain of the bucket.
+        # The domain name of the storage space.
         # 
         # This parameter is required.
         self.domain = domain
         self.hdfs_auth_config = hdfs_auth_config
-        # The AccessKey ID used to access the inventory bucket.
+        # The AccessKey ID of the inventory storage space.
         self.inv_access_id = inv_access_id
-        # The AccessKey Secret used to access the inventory bucket.
+        # The AccessKey secret of the inventory storage space.
         self.inv_access_secret = inv_access_secret
-        # The name of the inventory bucket.
+        # The inventory storage space.
         self.inv_bucket = inv_bucket
-        # The domain of the inventory bucket.
+        # The domain name of the inventory storage space.
         self.inv_domain = inv_domain
-        # The type of the inventory bucket.<br>
-        # Valid values: `oss` and `s3`.<br>
+        # The type of the inventory storage space. Valid values: oss and s3.
         self.inv_location = inv_location
-        # The path to the manifest file, which lists the objects and their format.
+        # The inventory manifest file. Specifies the inventory list and format.
         self.inv_path = inv_path
-        # The region of the inventory bucket. This parameter is required for OSS inventory buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.
+        # The region of the inventory storage space. If the inventory storage space is OSS, you must specify the region of the inventory storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the inventory storage space.
         self.inv_region_id = inv_region_id
-        # The authorization role for the inventory bucket. If the inventory bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.
+        # The authorized role of the inventory storage space. If the inventory storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the inventory storage space.
         self.inv_role = inv_role
-        # The object prefix in the bucket.
+        # The prefix of the storage space.
         self.prefix = prefix
-        # The region of the bucket. This parameter is required for OSS buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.
+        # The MSMQ configuration. The source data address for creating a synchronization node must have this configuration.
+        self.queue_config = queue_config
+        # The region of the storage space. If the storage space is OSS, you must specify the region of the storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the storage space.
         self.region_id = region_id
-        # The authorization role. If the bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.
+        # The authorized role. If the storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the storage space.
         self.role = role
 
     def validate(self):
         if self.hdfs_auth_config:
             self.hdfs_auth_config.validate()
+        if self.queue_config:
+            self.queue_config.validate()
 
     def to_map(self):
         result = dict()
@@ -144,6 +145,9 @@ class AddressDetail(DaraModel):
 
         if self.prefix is not None:
             result['Prefix'] = self.prefix
+
+        if self.queue_config is not None:
+            result['QueueConfig'] = self.queue_config.to_map()
 
         if self.region_id is not None:
             result['RegionId'] = self.region_id
@@ -206,6 +210,10 @@ class AddressDetail(DaraModel):
 
         if m.get('Prefix') is not None:
             self.prefix = m.get('Prefix')
+
+        if m.get('QueueConfig') is not None:
+            temp_model = main_models.QueueConfig()
+            self.queue_config = temp_model.from_map(m.get('QueueConfig'))
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')

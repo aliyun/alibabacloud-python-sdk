@@ -9,7 +9,7 @@ class GetJobRequest(DaraModel):
         self,
         by_version: str = None,
     ):
-        # Specifies whether to retrieve the task by task ID.
+        # Specifies whether to retrieve the job by job ID.
         self.by_version = by_version
 
     def validate(self):
