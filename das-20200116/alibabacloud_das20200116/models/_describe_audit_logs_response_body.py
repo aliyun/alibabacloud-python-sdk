@@ -23,7 +23,7 @@ class DescribeAuditLogsResponseBody(DaraModel):
         self.current_page = current_page
         # The IP addresses of the clients in the SQL log records.
         self.items = items
-        # The number of entries per page in the paged query.
+        # The number of entries per page for paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -128,7 +128,7 @@ class DescribeAuditLogsResponseBodyItems(DaraModel):
         self.client_ip = client_ip
         # The port number of the client in the query.
         self.client_port = client_port
-        # The client type.
+        # The type of the client.
         self.client_ua = client_ua
         # The column name.
         self.column_name = column_name
@@ -138,7 +138,10 @@ class DescribeAuditLogsResponseBodyItems(DaraModel):
         self.database_name = database_name
         # The number of affected rows.
         self.effect_row = effect_row
-        # The execution status. Valid values: 0: Failed. 1: Successful.
+        # The execution status. Valid values:
+        # 
+        # - 0: Failed.
+        # - 1: Succeeded.
         self.execute_status = execute_status
         # The execution duration. Unit: milliseconds.
         self.execute_time = execute_time
@@ -146,33 +149,33 @@ class DescribeAuditLogsResponseBodyItems(DaraModel):
         self.id = id
         # Indicates whether the alert is in the whitelist.
         self.in_white_list = in_white_list
-        # The instance audit status.
+        # The audit status of the instance.
         self.instance_audit_status = instance_audit_status
         # The description of the data asset instance.
         self.instance_description = instance_description
-        # The instance alias.
+        # The alias of the instance.
         self.instance_name = instance_name
         # The network type. Valid values:
         # 
-        # **default**: Non-Alibaba Cloud services. This is the default value.
+        # - **default**: Non-Alibaba Cloud services. This is the default value.
         # 
-        # **aliyun**: Alibaba Cloud services.
+        # - **aliyun**: Alibaba Cloud services.
         self.ip_type = ip_type
         # The data source.
         self.log_source = log_source
         # The log execution time. The value is a UNIX timestamp in milliseconds.
         self.log_time = log_time
-        # The raw log content.
+        # The content of the raw log.
         self.message = message
         # The operation type.
         self.operate_type = operate_type
         # The key of the OSS object.
         self.oss_object_key = oss_object_key
-        # The MaxCompute package name.
+        # The name of the MaxCompute package.
         self.package_name = package_name
-        # The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.
+        # The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.
         self.product_code = product_code
-        # The ID of the product to which the data object belongs. Valid values:
+        # The ID of the service to which the data object belongs. Valid values:
         # 
         # - 3: ADB-MYSQL
         # - 5: RDS
@@ -184,7 +187,7 @@ class DescribeAuditLogsResponseBodyItems(DaraModel):
         self.product_id = product_id
         # The rule type.
         self.rule_category = rule_category
-        # The audit rule ID.
+        # The ID of the audit rule.
         self.rule_id = rule_id
         # The name of the audit rule.
         self.rule_name = rule_name
@@ -197,11 +200,13 @@ class DescribeAuditLogsResponseBodyItems(DaraModel):
         # The username.
         self.user_name = user_name
         # The risk level. Valid values:
+        # 
         # - **1**: Low risk.
         # - **2**: Medium risk.
         # - **3**: High risk.
         self.warn_level = warn_level
-        # The risk level name. Valid values:
+        # The name of the risk level. Valid values:
+        # 
         # - Low risk.
         # - Medium risk.
         # - High risk.

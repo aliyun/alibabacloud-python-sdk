@@ -16,7 +16,7 @@ class GetPfsSqlSampleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned status code.
+        # The status code returned.
         self.code = code
         # The returned SQL sample data.
         self.data = data
@@ -126,7 +126,7 @@ class GetPfsSqlSampleResponseBodyData(DaraModel):
         self.create_tmp_tables = create_tmp_tables
         # The database name.
         self.db = db
-        # The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.
+        # The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.
         self.end_event_id = end_event_id
         # The number of errors in the SQL statement.
         self.errors = errors
@@ -163,20 +163,20 @@ class GetPfsSqlSampleResponseBodyData(DaraModel):
         # The number of rows returned by the SQL statement.
         self.rows_sent = rows_sent
         # The number of joins that perform table scans without using indexes.
-        # >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+        # >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
         self.select_full_join = select_full_join
         # The number of joins that use a range search on a reference table.
         self.select_full_range_join = select_full_range_join
         # The number of joins that use a range on the first table.
         self.select_range = select_range
         # The number of joins without keys that check for key usage after each row.
-        # >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+        # >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
         self.select_range_check = select_range_check
         # The number of scans.
         self.select_scan = select_scan
         # The number of merge passes that the sort algorithm must perform.
         self.sort_merge_passes = sort_merge_passes
-        # The number of sorts that use a range.
+        # The number of sorts performed using a range.
         self.sort_range = sort_range
         # The number of sorted rows.
         self.sort_rows = sort_rows
@@ -184,7 +184,7 @@ class GetPfsSqlSampleResponseBodyData(DaraModel):
         self.sort_scan = sort_scan
         # The SQL sample.
         self.sql = sql
-        # The SQL ID.
+        # The SQL statement ID.
         self.sql_id = sql_id
         # The thread ID.
         self.thread_id = thread_id

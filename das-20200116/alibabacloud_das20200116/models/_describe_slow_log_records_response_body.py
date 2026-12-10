@@ -16,16 +16,16 @@ class DescribeSlowLogRecordsResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code returned.
+        # The status code.
         self.code = code
         # DBLogRecords<SlowLogItem>
         self.data = data
         # The message returned for the request.
-        # >  This parameter returns **Successful** when the request succeeds. If the request fails, an exception message is returned, such as an error code.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request was successful. Valid values:
         # 
         # - **true**: The request was successful.
         # 
@@ -96,19 +96,19 @@ class DescribeSlowLogRecordsResponseBodyData(DaraModel):
         self.db_instance_id = db_instance_id
         # The instance ID.
         self.db_instance_name = db_instance_name
-        # The end time.
+        # The end time of the query results. The time is in the YYYY-MM-DDTHH:mm:ssZ format.
         self.end_time = end_time
         # The number of items in the log list on the current page.
         self.items_numbers = items_numbers
         # The returned data.
         self.logs = logs
-        # The maximum number of records per page for the paged query. Valid values: 5 to 100.
+        # The maximum number of records per page for paging. Valid values: 5 to 100.
         self.max_records_per_page = max_records_per_page
         # The node ID.
         self.node_id = node_id
-        # The page number for the paged query. The value starts from 1. Default value: 1.
+        # The page number for paging. Pages start from 1. Default value: 1.
         self.page_numbers = page_numbers
-        # The start time.
+        # The start time of the query results. The time is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The total number of records.
         self.total_records = total_records
@@ -257,129 +257,129 @@ class DescribeSlowLogRecordsResponseBodyDataLogs(DaraModel):
     ):
         # The username.
         self.account_name = account_name
-        # The application name.
+        # The name of the application.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.application_name = application_name
         # The CPU query time.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.cputime = cputime
-        # The CPU query time, in seconds.
+        # The CPU query time in seconds.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.cputime_seconds = cputime_seconds
-        # The client IP address connected to the Redis proxy.
+        # The IP address of the client that connects to the Redis proxy.
         self.client_ip = client_ip
         # The command executed at the Redis proxy layer.
         self.cmd = cmd
         # The slow query statement.
-        # > Only ApsaraDB Tair (Redis® OSS-Compatible) database instances are supported.
+        # > This parameter is supported only by Tair (Redis OSS-compatible) instances.
         self.command = command
-        # The database name.
+        # The name of the database.
         self.dbname = dbname
         # Redis Proxy DbId
         self.db_id = db_id
         # The instance ID.
         self.db_instance_name = db_instance_name
-        # The number of documents scanned during the MongoDB operation.
+        # The number of documents scanned when the MongoDB operation is executed.
         self.docs_examined = docs_examined
-        # The extension field that contains additional information about the SQL execution.
-        # > Only PolarDB for MySQL instances are supported.
+        # The extended field, which contains additional information about the SQL execution.
+        # > This parameter is supported only by PolarDB for MySQL instances.
         self.ext_text = ext_text
-        # Indicates whether the SQL execution was successful. 0 indicates success. A non-zero value indicates failure.
-        # > Only ApsaraDB for Lindorm instances are supported.
+        # Indicates whether the SQL statement was executed successfully. A value of 0 indicates success, and a non-zero value indicates a failed execution.
+        # > This parameter is supported only by ApsaraDB for Lindorm instances.
         self.fail = fail
-        # The number of rows fetched by the compute node (CN) of the PolarDB-X 2.0 database.
+        # The number of pulled rows on the compute node (CN) of a PolarDB-X 2.0 instance.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > This parameter is supported only by PolarDB-X 2.0 instances.
         self.frows = frows
-        # The source address.
+        # The source.
         self.host_address = host_address
         # The number of I/O writes.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.iowrites = iowrites
-        # The instance name.
+        # The name of the instance.
         self.ins_name = ins_name
-        # The number of index rows scanned in MongoDB.
+        # The number of index entries scanned in MongoDB.
         self.keys_examined = keys_examined
         # The number of rows affected by the last statement.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.last_rows_count_affected = last_rows_count_affected
         # The lock wait time.
         self.lock_time = lock_time
-        # The lock wait time, in seconds.
+        # The lock wait time in seconds.
         self.lock_time_seconds = lock_time_seconds
         # The number of logical reads.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.logical_ioreads = logical_ioreads
         # The namespace.
-        # > Only ApsaraDB for MongoDB instances are supported.
+        # > This parameter is supported only by ApsaraDB for MongoDB instances.
         self.namespace = namespace
         # The node ID.
         self.node_id = node_id
         # The operation type.
-        # > Only ApsaraDB for MongoDB instances are supported.
+        # > This parameter is supported only by ApsaraDB for MongoDB instances.
         self.op_type = op_type
-        # The execution time at the Redis proxy.
+        # The execution time at the Redis proxy layer.
         self.origin_time = origin_time
-        # The parameter values attached to the SQL statement in parameter query scenarios. Multiple parameters are separated by commas (,).
-        # > Only ApsaraDB for Lindorm database instances are supported.
+        # The parameter values passed to the SQL statement in parameterized query scenarios. Multiple parameters are separated by commas.
+        # > This parameter is supported only by ApsaraDB for Lindorm instances.
         self.params = params
         # The number of physical reads.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.physical_ioreads = physical_ioreads
         # The SQL template.
         self.psql = psql
         # The query ID.
-        # > Only ApsaraDB for MongoDB instances are supported.
+        # > This parameter is supported only by ApsaraDB for MongoDB instances.
         self.query_id = query_id
-        # The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).
+        # The start time of the query. The time is in the yyyy-MM-dd hh:mm:ss format (UTC).
         self.query_start_time = query_start_time
         # The query duration.
         self.query_time = query_time
-        # The query duration, in seconds.
+        # The query duration in seconds.
         self.query_time_seconds = query_time_seconds
-        # The error message when the slow query execution fails.
-        # > Only ApsaraDB for Lindorm instances are supported.
+        # The information returned when a slow query execution error occurs.
+        # > This parameter is supported only by ApsaraDB for Lindorm instances.
         self.reason = reason
         # The unique identifier of the slow query log record.
-        # > Only ApsaraDB for Lindorm instances are supported.
+        # > This parameter is supported only by ApsaraDB for Lindorm instances.
         self.req_id = req_id
-        # The request packet size at the Redis proxy layer, in bytes.
+        # The size of the request packet at the Redis proxy layer in bytes.
         self.request_size = request_size
-        # The response packet size at the Redis proxy layer, in bytes.
+        # The size of the response packet at the Redis proxy layer in bytes.
         self.response_size = response_size
         # The number of returned items.
         self.return_item_numbers = return_item_numbers
-        # The number of rows returned.
-        # > Only ApsaraDB for MongoDB instances are supported.
+        # The number of returned rows.
+        # > This parameter is supported only by ApsaraDB for MongoDB instances.
         self.return_num = return_num
-        # The total number of rows updated or returned by the compute nodes of the PolarDB-X 2.0 database instance.
+        # The total number of updated or returned rows on the compute node of a PolarDB-X 2.0 database instance.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > This parameter is supported only by PolarDB-X 2.0 instances.
         self.rows = rows
-        # The number of rows affected.
+        # The number of affected rows.
         # 
-        # > Only ApsaraDB RDS for SQL Server instances are supported.
+        # > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
         self.rows_count_affected = rows_count_affected
-        # The number of rows scanned.
+        # The number of scanned rows.
         self.rows_examined = rows_examined
-        # The number of rows returned.
+        # The number of returned rows.
         self.rows_sent = rows_sent
-        # The total response time at the Redis proxy layer, in microseconds.
+        # The total response time at the Redis proxy layer in microseconds.
         self.rt = rt
         # The SQL text.
         self.sqltext = sqltext
         # The data schema.
         self.scheme = scheme
-        # The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
+        # The number of requests to the data node (DN) from the compute node (CN) of a PolarDB-X 2.0 instance.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > This parameter is supported only by PolarDB-X 2.0 instances.
         self.scnt = scnt
         # The SQL template ID.
         self.sql_id = sql_id
@@ -390,21 +390,21 @@ class DescribeSlowLogRecordsResponseBodyDataLogs(DaraModel):
         # - **UPDATE**
         # - **DELETE**
         self.sql_type = sql_type
-        # The sub-instance ID.
+        # The child instance ID.
         self.sub_instance_id = sub_instance_id
-        # The table name.
+        # The name of the table.
         self.table_name = table_name
-        # The template ID of the PolarDB-X 2.0 database.
+        # The template ID of a PolarDB-X 2.0 instance.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > This parameter is supported only by PolarDB-X 2.0 instances.
         self.template_id = template_id
         # The thread ID.
         self.thread_id = thread_id
-        # The timestamp.
+        # The log time. The time is a UNIX timestamp in seconds.
         self.timestamp = timestamp
-        # The trace ID of PolarDB-X 2.0, which is the execute ID of the SQL statement on the database data node.
+        # The trace ID of a PolarDB-X 2.0 instance, which is the execution ID of the SQL statement on the data node.
         # 
-        # > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+        # > This parameter is supported only by PolarDB-X 2.0 instances.
         self.trace_id = trace_id
 
     def validate(self):
@@ -766,9 +766,9 @@ class DescribeSlowLogRecordsResponseBodyDataLogsSqlTag(DaraModel):
         sql_id: str = None,
         tags: str = None,
     ):
-        # The remarks.
+        # The comment.
         self.comments = comments
-        # sqlid。
+        # The SQL ID.
         self.sql_id = sql_id
         # Multiple tags separated by commas.
         self.tags = tags

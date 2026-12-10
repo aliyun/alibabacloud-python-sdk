@@ -14,14 +14,14 @@ class DescribeCloudBenchTasksRequest(DaraModel):
         status: str = None,
         task_type: str = None,
     ):
-        # The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.
-        # >The end time of the query task must be later than the start time.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds.
+        # >The end time of the query must be later than the start time.
         self.end_time = end_time
-        # The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 1.
+        # The page number. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 1.
         self.page_no = page_no
-        # The maximum number of records per page. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 10.
+        # The maximum number of entries per page. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 10.
         self.page_size = page_size
-        # The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The running status of the task. Valid values:
         # 
@@ -31,8 +31,8 @@ class DescribeCloudBenchTasksRequest(DaraModel):
         # - **EXCEPTION**: Exception.
         self.status = status
         # The type of the stress testing task. Valid values:
-        # - **pressure test** (default): intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
-        # - **smart pressure test**: generated stress testing. By analyzing and learning from traffic captured from the target instance within a short period, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
+        # - **pressure test** (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
+        # - **smart pressure test**: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that is basically consistent with the business model and traffic distribution of the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
         self.task_type = task_type
 
     def validate(self):

@@ -16,10 +16,15 @@ class DescribeTopKeysResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
+        # The response code.
         self.code = code
+        # The TopKey detail query result, which includes the total number of entries, pagination information, and the detail list.
         self.data = data
+        # The response message.
         self.message = message
+        # The request ID, which is used to troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the request is successful. The value is true if the request is successful.
         self.success = success
 
     def validate(self):
@@ -76,9 +81,13 @@ class DescribeTopKeysResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
+        # The detail list, sorted in descending order of the time when the events occurred.
         self.list = list
+        # The current page number.
         self.page_no = page_no
+        # The number of entries returned on each page.
         self.page_size = page_size
+        # The total number of details that meet the filter conditions.
         self.total = total
 
     def validate(self):
@@ -145,19 +154,33 @@ class DescribeTopKeysResponseBodyDataList(DaraModel):
         table_name: str = None,
         throughput: float = None,
     ):
+        # The number of data blocks read by the big call detail.
         self.blocks_read = blocks_read
+        # The client address of the big call detail.
         self.client_address = client_address
+        # The client version of the big call detail.
         self.client_version = client_version
+        # The UTC time string of the time when the event occurred. The format follows RFC 3339, such as 2026-12-06T10:13:20Z.
         self.execute_time = execute_time
+        # The request method of the big call detail.
         self.method = method
+        # The operation type of the hotkey detail.
         self.operation = operation
+        # The time when the event occurred. It is a UNIX timestamp in milliseconds.
         self.origin_time = origin_time
+        # The primary key-value information of the hotkey detail.
         self.primary_keys = primary_keys
+        # The number of accesses per second for the hotkey detail.
         self.qps = qps
+        # The request content of the big call detail.
         self.request = request
+        # The row primary key value of the hotkey detail. This field is not returned for big call details.
         self.row_key = row_key
+        # The response time of the hotkey detail, in milliseconds.
         self.rt = rt
+        # The name of the data table, in the format of namespace.table.
         self.table_name = table_name
+        # The throughput of the hotkey detail, in KB/s.
         self.throughput = throughput
 
     def validate(self):

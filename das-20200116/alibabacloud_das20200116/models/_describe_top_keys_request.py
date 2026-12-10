@@ -18,15 +18,28 @@ class DescribeTopKeysRequest(DaraModel):
         start_time: int = None,
         type: str = None,
     ):
+        # The end time of the query. It is a UNIX timestamp in milliseconds. It must be at least 1 second later than StartTime, and the interval between it and StartTime cannot exceed 7 days.
+        # 
         # This parameter is required.
         self.end_time = end_time
+        # The list of optional filter conditions. The key must be the same as the returned field name, and the value is the filter value. Keys irrelevant to the current type are ignored.
         self.filters = filters
+        # The ID of the Lindorm instance.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The page number. Pages start from 1. Default value: 1.
         self.page_no = page_no
+        # The number of entries to return on each page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
+        # The start time of the query. It is a UNIX timestamp in milliseconds. The earliest time can be traced back to 30 days before the current time.
+        # 
         # This parameter is required.
         self.start_time = start_time
+        # The detail type. Valid values:
+        # * hotkey: hotkey details
+        # * bigcall: big call details
+        # 
         # This parameter is required.
         self.type = type
 
@@ -100,7 +113,11 @@ class DescribeTopKeysRequestFilters(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The filter key, which must be the same as the returned field name.
+        # * For hotkey, exact match filtering is supported for tableName, rowKey, and operation, and integer range filtering is supported for qpsMin, qpsMax, throughputMin, throughputMax, rtMin, and rtMax.
+        # * For bigcall, exact match filtering is supported for tableName and method, and integer range filtering is supported for blocksReadMin and blocksReadMax.
         self.key = key
+        # The filter value. Exact match filtering performs exact string matching. Range filtering requires integers, and the lower limit cannot be greater than the upper limit.
         self.value = value
 
     def validate(self):

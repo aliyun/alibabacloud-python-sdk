@@ -18,17 +18,17 @@ class DescribeCloudBenchTasksResponseBody(DaraModel):
     ):
         # The returned status code.
         self.code = code
-        # The detailed information list, including the total number of entries and error codes.
+        # The list of detailed information, including the total number of entries and error codes.
         self.data = data
         # The returned message.
         # >If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -91,7 +91,7 @@ class DescribeCloudBenchTasksResponseBodyData(DaraModel):
         self.list = list
         # The page number.
         self.page_no = page_no
-        # The maximum number of records per page.
+        # The maximum number of entries per page.
         self.page_size = page_size
         # The total number of results.
         self.total = total

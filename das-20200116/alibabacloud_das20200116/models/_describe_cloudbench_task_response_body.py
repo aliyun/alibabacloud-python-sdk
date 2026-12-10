@@ -14,19 +14,19 @@ class DescribeCloudbenchTaskResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The returned status code.
+        # The status code.
         self.code = code
-        # The detailed information, including the total number of entries and error codes.
+        # The list of detailed information, including the total number of entries and error codes.
         self.data = data
-        # The returned message.
-        # >If the request is successful, **Successful** is returned. If the request fails, an error message is returned, such as an error code.
+        # The message returned for the request.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):
@@ -120,120 +120,108 @@ class DescribeCloudbenchTaskResponseBodyData(DaraModel):
         version: str = None,
         work_dir: str = None,
     ):
-        # The archiving task ID.
+        # The ID of the archiving task.
         self.archive_job_id = archive_job_id
-        # The name of the archived OSS table.
+        # The name of the archived Object Storage Service (OSS) table.
         self.archive_oss_table_name = archive_oss_table_name
         # The SQL archiving state. Valid values:
         # 
-        # - **0**: not started.
-        # - **1**: completed.
-        # - **2**: error.
-        # - **3**: running.
-        # - **4**: no download required.
+        # - **0**: Not started.
+        # - **1**: Completed.
+        # - **2**: Error.
+        # - **3**: Running.
+        # - **4**: No download required.
         self.archive_state = archive_state
-        # The backup set ID. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation to obtain the backup set ID.
+        # The ID of the backup set. You can obtain the ID by calling the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation.
         self.backup_id = backup_id
         # The backup type. Valid values:
         # 
-        # - **TIMESTAMP**: by backup time.
-        # - **BACKUPID**: by backup set ID.
+        # - **TIMESTAMP**: By backup time.
+        # - **BACKUPID**: By backup set ID.
         self.backup_type = backup_type
         # The substep of the stress testing task. Valid values:
         # 
-        # - **NEW**: task initialization.
-        # - **WAIT_BUY_ECS**: purchasing an ECS instance.
-        # - **WAIT_START_ECS**: starting the ECS instance.
-        # - **WAIT_INSTALL_JDK**: installing JDK.
-        # - **WAIT_INSTALL_DBGATEWAY**: installing DBGateway.
-        # - **ADD_SECURITY_IPS_STEP**: configuring the security group whitelist.
-        # - **ARCHIVE**: archiving full SQL.
-        # - **DOWNLOAD**: downloading the full SQL file.
-        # - **PROCEED**: preprocessing the full SQL file.
-        # - **PRE_LOAD**: preloading the full SQL file.
-        # - **VALIDATE**: functional verification.
-        # - **PRESSURE**: performance stress testing.
+        # - **NEW**: Task initialization.
+        # - **WAIT_BUY_ECS**: Purchase an ECS instance.
+        # - **WAIT_START_ECS**: Start the ECS instance.
+        # - **WAIT_INSTALL_JDK**: Install JDK.
+        # - **WAIT_INSTALL_DBGATEWAY**: Install DBGateway.
+        # - **ADD_SECURITY_IPS_STEP**: Configure the security group whitelist.
+        # - **ARCHIVE**: Archive full SQL statements.
+        # - **DOWNLOAD**: Download the full SQL file.
+        # - **PROCEED**: Preprocess the full SQL file.
+        # - **PRE_LOAD**: Preload the full SQL file.
+        # - **VALIDATE**: Feature verification.
+        # - **PRESSURE**: Performance stress testing.
         self.bench_step = bench_step
-        # The status of the stress testing substep. Valid values:
+        # The state of the stress testing substep. Valid values:
         # 
-        # - **NEW**: task initialization.
-        # - **RUNNING**: running.
-        # - **FAILED**: failed.
-        # - **FINISHED**: completed.
-        # - **Terminated**: terminated.
-        # - **Deleted**: deleted.
+        # - **NEW**: Task initialization.
+        # - **RUNNING**: Running.
+        # - **FAILED**: Failed.
+        # - **FINISHED**: Completed.
+        # - **Terminated**: Terminated.
+        # - **Deleted**: Deleted.
         self.bench_step_status = bench_step_status
-        # The database gateway ID of the stress testing machine.
+        # The ID of the database gateway for the stress testing machine.
         self.client_gateway_id = client_gateway_id
         # The type of the stress testing machine. Valid values:
         # 
-        # - **ECS**: You need to prepare the [Database Gateway](https://help.aliyun.com/document_detail/64905.html) on your own.
-        # - **DAS_ECS**: an ECS instance automatically purchased and deployed by DAS.
+        # - **ECS**: You must prepare your own [database gateway](https://help.aliyun.com/document_detail/64905.html).
+        # - **DAS_ECS**: The ECS instance automatically purchased and deployed by DAS.
         self.client_type = client_type
         # The description of the stress testing task.
         self.description = description
         # The unique identity of the target instance.
         self.dst_instance_uuid = dst_instance_uuid
-        # The reserved parameter.
+        # A reserved parameter.
         self.dst_ip = dst_ip
         # The port of the target instance.
         self.dst_port = dst_port
-        # The type of the target instance. Valid values:
-        # - **Instance** (default): instance ID.
-        # - **ConnectionString**: endpoint of the instance.
+        # The type of the destination instance. Valid values:
+        # - **Instance** (default): Target instance ID.
+        # - **ConnectionString**: The endpoint of target instance.
         self.dst_type = dst_type
-        # The DTS task specification.
+        # The specifications of the DTS task.
         self.dts_job_class = dts_job_class
         # The ID of the DTS migration task.
         self.dts_job_id = dts_job_id
         # The name of the Data Transmission Service (DTS) task.
         self.dts_job_name = dts_job_name
-        # The DTS task state. Valid values:
+        # The state of the DTS task. Valid values:
         # 
-        # - **NOT_STARTED**: not started.
-        # - **PRE_CHECKING**: precheck in progress.
-        # - **PRE_CHECK_FAILED**: precheck failed.
-        # - **CHECKING**: checking.
-        # - **MIGRATING**: migrating.
-        # - **CATCHED**: caught up.
-        # - **SUSPENDING**: suspending.
-        # - **MIGRATION_FAILED**: migration failed.
-        # - **FINISHED**: completed.
-        # - **INITIALIZING**: synchronization initializing.
-        # - **INITIALIZE_FAILED**: synchronization initialization failed.
-        # - **SYNCHRONIZING**: synchronizing.
-        # - **MODIFYING**: modifying synchronization objects.
-        # - **SWITCHING**: switching.
-        # - **FAILED**: failed.
+        # - **0**: No DTS migration task.
+        # - **1**: In progress.
+        # - **2**: Completed.
         self.dts_job_state = dts_job_state
-        # The DTS task state. Valid values:
+        # The state of the DTS task. Valid values:
         # 
-        # - **NOT_STARTED**: not started.
-        # - **PRE_CHECKING**: precheck in progress.
-        # - **PRE_CHECK_FAILED**: precheck failed.
-        # - **CHECKING**: checking.
-        # - **MIGRATING**: migrating.
-        # - **CATCHED**: caught up.
-        # - **SUSPENDING**: suspending.
-        # - **MIGRATION_FAILED**: migration failed.
-        # - **FINISHED**: completed.
-        # - **INITIALIZING**: synchronization initializing.
-        # - **INITIALIZE_FAILED**: synchronization initialization failed.
-        # - **SYNCHRONIZING**: synchronizing.
-        # - **MODIFYING**: modifying synchronization objects.
-        # - **SWITCHING**: switching.
-        # - **FAILED**: failed.
+        # - **NOT_STARTED**: Not started.
+        # - **PRE_CHECKING**: Prechecking.
+        # - **PRE_CHECK_FAILED**: Precheck failed.
+        # - **CHECKING**: Checking.
+        # - **MIGRATING**: Migrating.
+        # - **CATCHED**: Caught up.
+        # - **SUSPENDING**: Suspending.
+        # - **MIGRATION_FAILED**: Migration failed.
+        # - **FINISHED**: Completed.
+        # - **INITIALIZING**: Initializing synchronization.
+        # - **INITIALIZE_FAILED**: Synchronization initialization failed.
+        # - **SYNCHRONIZING**: Synchronizing.
+        # - **MODIFYING**: Modifying synchronization objects.
+        # - **SWITCHING**: Switching.
+        # - **FAILED**: Failed.
         self.dts_job_status = dts_job_status
         # The ECS instance ID.
         self.ecs_instance_id = ecs_instance_id
-        # The state after the stress testing task ends. Valid values:
+        # The state of the stress testing task after it ends. Valid values:
         # 
-        # - **WAIT_TARGET**: preparing the target instance for stress testing.
-        # - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
-        # - **WAIT_SQL**: preparing full SQL.
-        # - **WAIT_LOGIC**: preparing to start traffic replay.
+        # - **WAIT_TARGET**: Prepare the target instance for stress testing.
+        # - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
+        # - **WAIT_SQL**: Prepare full SQL statements.
+        # - **WAIT_LOGIC**: Prepare to start traffic replay.
         # 
-        # >After the stress testing task executes the state specified by EndState, the task directly reaches the completed state.
+        # > After the stress testing task reaches the state specified in EndState, the task directly reaches the completed state.
         self.end_state = end_state
         # The error code returned by the internal stress testing task.
         self.error_code = error_code
@@ -241,48 +229,48 @@ class DescribeCloudbenchTaskResponseBodyData(DaraModel):
         self.error_message = error_message
         # The additional information.
         self.external = external
-        # The stress testing rate multiplier. The replay rate must be a positive integer. Valid values: **0** to **30**. Default value: **1**.
+        # The stress testing multiplier. The replay multiplier must be a positive integer. Valid values: **0** to **30**. Default value: **1**.
         self.rate = rate
         # The duration of the stress testing task.
         self.request_duration = request_duration
-        # The generated stress testing duration. Unit: milliseconds.
+        # The time taken to generate the stress test, in milliseconds.
         self.smart_pressure_time = smart_pressure_time
-        # The task source. Valid values:
+        # The source of the task. Valid values:
         # 
-        # - **DAS**.
-        # - **OPEN_API**.
+        # - **DAS**
+        # - **OPEN_API**
         self.source = source
-        # The reuse information of the full SQL.
+        # The reuse information of full SQL statements.
         self.sql_complete_reuse = sql_complete_reuse
         # The database type of the source instance.
         self.src_instance_area = src_instance_area
         # The UUID of the source instance.
         self.src_instance_uuid = src_instance_uuid
-        # The reserved parameter.
+        # A reserved parameter.
         self.src_public_ip = src_public_ip
         # The current state of the stress testing task. Valid values:
         # 
-        # - **WAIT_TARGET**: preparing the target instance for stress testing.
-        # - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
-        # - **WAIT_SQL**: preparing full SQL.
-        # - **WAIT_LOGIC**: preparing to start traffic replay.
+        # - **WAIT_TARGET**: Prepare the target instance for stress testing.
+        # - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
+        # - **WAIT_SQL**: Prepare full SQL statements.
+        # - **WAIT_LOGIC**: Prepare to start traffic replay.
         self.state = state
-        # The running status of the stress testing task. Valid values:
+        # The running state of the stress testing task. Valid values:
         # 
-        # - **SUCCESS**: successful.
-        # - **IGNORED**: ignored.
-        # - **RUNNING**: running.
-        # - **EXCEPTION**: abnormal.
+        # - **SUCCESS**: Successful.
+        # - **IGNORED**: Ignored.
+        # - **RUNNING**: Running.
+        # - **EXCEPTION**: Exception.
         self.status = status
-        # The table names involved in the stress testing task.
+        # The names of the tables involved in the stress test.
         self.table_schema = table_schema
         # The task ID.
         self.task_id = task_id
         # The type of the stress testing task. Valid values:
-        # - **pressure test** (default): intelligent stress testing. The traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
-        # - **smart pressure test**: generated stress testing. By analyzing and learning the traffic captured from the target instance within a short period of time, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
+        # - **pressure test** (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
+        # - **smart pressure test**: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that has basically the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
         self.task_type = task_type
-        # The Kafka consumption topic.
+        # The consumption topic of Kafka.
         self.topic = topic
         # The Alibaba Cloud account ID.
         self.user_id = user_id
@@ -291,7 +279,7 @@ class DescribeCloudbenchTaskResponseBodyData(DaraModel):
         # - **V2.0**
         # - **V3.0**
         self.version = version
-        # The temporary directory generated by the stress testing task.
+        # The temporary directory generated for stress testing.
         self.work_dir = work_dir
 
     def validate(self):

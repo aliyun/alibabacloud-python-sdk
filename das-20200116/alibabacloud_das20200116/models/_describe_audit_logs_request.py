@@ -38,7 +38,7 @@ class DescribeAuditLogsRequest(DaraModel):
         self.async_request_id = async_request_id
         # The IP address of the client that sends the request.
         self.client_ip = client_ip
-        # The client type.
+        # The type of the client.
         self.client_ua = client_ua
         # The current page number.
         self.current_page = current_page
@@ -58,13 +58,14 @@ class DescribeAuditLogsRequest(DaraModel):
         # 
         # - **aliyun**: Alibaba Cloud services.
         self.ip_type = ip_type
-        # The language type of the request and response messages. Default value: zh_cn. Valid values:
+        # The language of the request and response. Default value: zh_cn. Valid values:
         # 
         # - zh_cn: Chinese.
         # - en_us: English.
         self.lang = lang
         # Specifies whether to load the whitelist status.
         self.load_white_list = load_white_list
+        # The search conditions.
         self.log_query_op_json = log_query_op_json
         # The data source.
         self.log_source = log_source
@@ -74,9 +75,9 @@ class DescribeAuditLogsRequest(DaraModel):
         self.oss_object_key = oss_object_key
         # The maximum number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The name of the product to which the data asset belongs. Valid values include **RDS**, **PolarDB**, and **PolarDB-X 2.0**.
+        # The name of the service to which the data asset belongs, such as **RDS**, **PolarDB**, or **PolarDB-X 2.0**.
         self.product_code = product_code
-        # The ID of the product to which the data object belongs. Valid values:
+        # The ID of the service to which the data object belongs. Valid values:
         # 
         # - 3: ADB-MYSQL
         # - 5: RDS
@@ -86,7 +87,7 @@ class DescribeAuditLogsRequest(DaraModel):
         # - 11: MongoDB
         # - 25: Redis
         self.product_id = product_id
-        # Specifies whether to perform an aggregate query.
+        # Specifies whether it is an aggregate query for aggregation.
         self.rule_agg_query = rule_agg_query
         # The rule type.
         self.rule_category = rule_category

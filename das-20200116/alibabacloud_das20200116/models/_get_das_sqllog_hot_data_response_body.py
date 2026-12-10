@@ -16,14 +16,14 @@ class GetDasSQLLogHotDataResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The returned status code.
+        # The returned HTTP status code.
         self.code = code
         # The returned data.
         self.data = data
         # The returned message.
-        # > If the request is successful, **Successful** is returned. If the request fails, an error message, such as an error code, is returned.
+        # > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # 
@@ -177,21 +177,21 @@ class GetDasSQLLogHotDataResponseBodyDataList(DaraModel):
         self.account_name = account_name
         # The name of the database.
         self.dbname = dbname
-        # The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ssZ`.
+        # The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ssZ`.
         self.execute_time = execute_time
         # The extended information field. This is a reserved parameter.
         self.ext = ext
         # The IP address of the client.
         self.host_address = host_address
-        # The execution duration, in microseconds.
+        # The execution duration. Unit: microseconds.
         self.latancy = latancy
-        # The lock wait time, in microseconds.
+        # The lock wait time. Unit: microseconds.
         self.lock_time = lock_time
         # The number of logical reads.
         self.logic_read = logic_read
         # The node ID.
         self.node_id = node_id
-        # The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
+        # The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
         self.origin_time = origin_time
         # The number of physical asynchronous reads.
         self.physic_async_read = physic_async_read

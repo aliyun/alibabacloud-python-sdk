@@ -1,3 +1,7 @@
+2026-12-10 Version: 5.0.1
+- Update API GetDasSQLLogHotData: add request parameters Filters.
+
+
 2026-12-07 Version: 5.0.0
 - Support API DescribeTopKeys.
 - Update API GetFullRequestStatResultByInstanceId: delete request parameters UserId.

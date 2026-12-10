@@ -2,6 +2,9 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
+from alibabacloud_das20200116 import models as main_models
 from darabonba.model import DaraModel
 
 class GetDasSQLLogHotDataRequest(DaraModel):
@@ -12,6 +15,7 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         dbname: str = None,
         end: int = None,
         fail: str = None,
+        filters: List[main_models.GetDasSQLLogHotDataRequestFilters] = None,
         host_address: str = None,
         instance_id: str = None,
         logical_operator: str = None,
@@ -42,20 +46,22 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         self.account_name = account_name
         # The node ID.
         # 
-        # > For PolarDB for MySQL instances, you must specify the node ID.
+        # > For a PolarDB for MySQL instance, you must specify the node ID.
         self.child_dbinstance_ids = child_dbinstance_ids
         # The database name.
         # 
         # > You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: `DB1 DB2 DB3`.
         self.dbname = dbname
-        # The end time of the query. The time is a UNIX timestamp in milliseconds.
+        # The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
         # 
         # > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
         # 
         # This parameter is required.
         self.end = end
-        # The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+        # The error code of the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
         self.fail = fail
+        # The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.
+        self.filters = filters
         # The IP address of the client.
         # 
         # > You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: `IP1 IP2 IP3`.
@@ -69,9 +75,9 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         # - **or**: OR.
         # - **and**: AND.
         self.logical_operator = logical_operator
-        # The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+        # The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
         self.max_latancy = max_latancy
-        # The maximum number of records per page for the paging query. Valid values: 5 to 100.
+        # The maximum number of records per page for the paged query. Valid values: 5 to 100.
         self.max_records_per_page = max_records_per_page
         # The reserved parameter. This parameter is not supported.
         self.max_rows = max_rows
@@ -79,7 +85,7 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         self.max_scan_rows = max_scan_rows
         # The reserved parameter. This parameter is not supported.
         self.max_spill_cnt = max_spill_cnt
-        # The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+        # The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
         self.min_latancy = min_latancy
         # The reserved parameter. This parameter is not supported.
         self.min_rows = min_rows
@@ -87,11 +93,11 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         self.min_scan_rows = min_scan_rows
         # The reserved parameter. This parameter is not supported.
         self.min_spill_cnt = min_spill_cnt
-        # The page number for the paging query. Pages start from 1. Default value: 1.
+        # The page number for the paged query. Pages start from 1. Default value: 1.
         self.page_numbers = page_numbers
         # The keyword.
         # 
-        # > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+        # > Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
         self.query_keyword = query_keyword
         # The reserved parameter. This parameter is not supported.
         self.role = role
@@ -112,13 +118,13 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         # - **update**
         # - **delete**
         self.sql_type = sql_type
-        # The start time of the query. The time is a UNIX timestamp in milliseconds.
+        # The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
         # 
         # > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
         # 
         # This parameter is required.
         self.start = start
-        # The execution result. Enter **0** to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+        # The execution result. Enter **0** to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.
         self.state = state
         # The thread ID.
         # 
@@ -130,7 +136,10 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         self.transaction_id = transaction_id
 
     def validate(self):
-        pass
+        if self.filters:
+            for v1 in self.filters:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -151,6 +160,11 @@ class GetDasSQLLogHotDataRequest(DaraModel):
 
         if self.fail is not None:
             result['Fail'] = self.fail
+
+        result['Filters'] = []
+        if self.filters is not None:
+            for k1 in self.filters:
+                result['Filters'].append(k1.to_map() if k1 else None)
 
         if self.host_address is not None:
             result['HostAddress'] = self.host_address
@@ -240,6 +254,12 @@ class GetDasSQLLogHotDataRequest(DaraModel):
         if m.get('Fail') is not None:
             self.fail = m.get('Fail')
 
+        self.filters = []
+        if m.get('Filters') is not None:
+            for k1 in m.get('Filters'):
+                temp_model = main_models.GetDasSQLLogHotDataRequestFilters()
+                self.filters.append(temp_model.from_map(k1))
+
         if m.get('HostAddress') is not None:
             self.host_address = m.get('HostAddress')
 
@@ -308,6 +328,43 @@ class GetDasSQLLogHotDataRequest(DaraModel):
 
         if m.get('TransactionId') is not None:
             self.transaction_id = m.get('TransactionId')
+
+        return self
+
+class GetDasSQLLogHotDataRequestFilters(DaraModel):
+    def __init__(
+        self,
+        key: str = None,
+        value: str = None,
+    ):
+        # The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.
+        self.key = key
+        # The value of the filter condition. The value must match the corresponding key.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.key is not None:
+            result['Key'] = self.key
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Key') is not None:
+            self.key = m.get('Key')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
 
         return self
 

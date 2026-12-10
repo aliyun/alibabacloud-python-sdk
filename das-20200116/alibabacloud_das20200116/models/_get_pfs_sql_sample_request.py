@@ -26,9 +26,9 @@ class GetPfsSqlSampleRequest(DaraModel):
         self.instance_id = instance_id
         # The node ID.
         # 
-        # > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.
+        # > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.
         self.node_id = node_id
-        # The SQL ID.
+        # The SQL statement ID.
         self.sql_id = sql_id
         # The start time of the query. The time is a UNIX timestamp in milliseconds.
         # 

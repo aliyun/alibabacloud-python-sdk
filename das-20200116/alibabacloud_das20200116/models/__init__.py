@@ -494,6 +494,7 @@ from ._get_blocking_detail_list_response_body import GetBlockingDetailListRespon
 from ._get_dbinstance_connectivity_diagnosis_response_body import GetDBInstanceConnectivityDiagnosisResponseBodyData
 from ._get_das_agent_sseresponse_body import GetDasAgentSSEResponseBodyMetadata
 from ._get_das_pro_service_usage_response_body import GetDasProServiceUsageResponseBodyData
+from ._get_das_sqllog_hot_data_request import GetDasSQLLogHotDataRequestFilters
 from ._get_das_sqllog_hot_data_response_body import GetDasSQLLogHotDataResponseBodyDataList
 from ._get_das_sqllog_hot_data_response_body import GetDasSQLLogHotDataResponseBodyData
 from ._get_dead_lock_detail_list_response_body import GetDeadLockDetailListResponseBodyDataListBlockProcessList
@@ -1089,6 +1090,7 @@ __all__ = [
     GetDBInstanceConnectivityDiagnosisResponseBodyData,
     GetDasAgentSSEResponseBodyMetadata,
     GetDasProServiceUsageResponseBodyData,
+    GetDasSQLLogHotDataRequestFilters,
     GetDasSQLLogHotDataResponseBodyDataList,
     GetDasSQLLogHotDataResponseBodyData,
     GetDeadLockDetailListResponseBodyDataListBlockProcessList,
