@@ -2933,10 +2933,14 @@ class Client(OpenApiClient):
 
     def create_aidbcluster_with_options(
         self,
-        request: main_models.CreateAIDBClusterRequest,
+        tmp_req: main_models.CreateAIDBClusterRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateAIDBClusterResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateAIDBClusterShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.container_env):
+            request.container_env_shrink = Utils.array_to_string_with_specified_style(tmp_req.container_env, 'ContainerEnv', 'json')
         query = {}
         if not DaraCore.is_null(request.ack_admin):
             query['AckAdmin'] = request.ack_admin
@@ -2948,6 +2952,8 @@ class Client(OpenApiClient):
             query['Capacity'] = request.capacity
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.container_env_shrink):
+            query['ContainerEnv'] = request.container_env_shrink
         if not DaraCore.is_null(request.create_public_endpoint):
             query['CreatePublicEndpoint'] = request.create_public_endpoint
         if not DaraCore.is_null(request.dbcluster_description):
@@ -2956,6 +2962,12 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbnode_class):
             query['DBNodeClass'] = request.dbnode_class
+        if not DaraCore.is_null(request.deploy_form):
+            query['DeployForm'] = request.deploy_form
+        if not DaraCore.is_null(request.direct_command):
+            query['DirectCommand'] = request.direct_command
+        if not DaraCore.is_null(request.display_model_name):
+            query['DisplayModelName'] = request.display_model_name
         if not DaraCore.is_null(request.extension):
             query['Extension'] = request.extension
         if not DaraCore.is_null(request.inference_engine):
@@ -3031,10 +3043,14 @@ class Client(OpenApiClient):
 
     async def create_aidbcluster_with_options_async(
         self,
-        request: main_models.CreateAIDBClusterRequest,
+        tmp_req: main_models.CreateAIDBClusterRequest,
         runtime: RuntimeOptions,
     ) -> main_models.CreateAIDBClusterResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.CreateAIDBClusterShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.container_env):
+            request.container_env_shrink = Utils.array_to_string_with_specified_style(tmp_req.container_env, 'ContainerEnv', 'json')
         query = {}
         if not DaraCore.is_null(request.ack_admin):
             query['AckAdmin'] = request.ack_admin
@@ -3046,6 +3062,8 @@ class Client(OpenApiClient):
             query['Capacity'] = request.capacity
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.container_env_shrink):
+            query['ContainerEnv'] = request.container_env_shrink
         if not DaraCore.is_null(request.create_public_endpoint):
             query['CreatePublicEndpoint'] = request.create_public_endpoint
         if not DaraCore.is_null(request.dbcluster_description):
@@ -3054,6 +3072,12 @@ class Client(OpenApiClient):
             query['DBClusterId'] = request.dbcluster_id
         if not DaraCore.is_null(request.dbnode_class):
             query['DBNodeClass'] = request.dbnode_class
+        if not DaraCore.is_null(request.deploy_form):
+            query['DeployForm'] = request.deploy_form
+        if not DaraCore.is_null(request.direct_command):
+            query['DirectCommand'] = request.direct_command
+        if not DaraCore.is_null(request.display_model_name):
+            query['DisplayModelName'] = request.display_model_name
         if not DaraCore.is_null(request.extension):
             query['Extension'] = request.extension
         if not DaraCore.is_null(request.inference_engine):
@@ -4368,6 +4392,8 @@ class Client(OpenApiClient):
             query['SecurityIPList'] = request.security_iplist
         if not DaraCore.is_null(request.security_iptype):
             query['SecurityIPType'] = request.security_iptype
+        if not DaraCore.is_null(request.should_use_model_space):
+            query['ShouldUseModelSpace'] = request.should_use_model_space
         if not DaraCore.is_null(request.skill_template_id):
             query['SkillTemplateId'] = request.skill_template_id
         if not DaraCore.is_null(request.storages_shrink):
@@ -4502,6 +4528,8 @@ class Client(OpenApiClient):
             query['SecurityIPList'] = request.security_iplist
         if not DaraCore.is_null(request.security_iptype):
             query['SecurityIPType'] = request.security_iptype
+        if not DaraCore.is_null(request.should_use_model_space):
+            query['ShouldUseModelSpace'] = request.should_use_model_space
         if not DaraCore.is_null(request.skill_template_id):
             query['SkillTemplateId'] = request.skill_template_id
         if not DaraCore.is_null(request.storages_shrink):
@@ -15320,10 +15348,16 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.model_space_name):
+            query['ModelSpaceName'] = request.model_space_name
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.resource_owner_account):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
@@ -15356,10 +15390,16 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.model_space_name):
+            query['ModelSpaceName'] = request.model_space_name
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.resource_owner_account):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
@@ -19810,12 +19850,20 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeAvailableModelsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.deploy_form):
+            query['DeployForm'] = request.deploy_form
         if not DaraCore.is_null(request.kube_type):
             query['KubeType'] = request.kube_type
+        if not DaraCore.is_null(request.model_name):
+            query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.model_type):
             query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.pricing_only):
+            query['PricingOnly'] = request.pricing_only
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.tune_arch):
+            query['TuneArch'] = request.tune_arch
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -19842,12 +19890,20 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeAvailableModelsResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.deploy_form):
+            query['DeployForm'] = request.deploy_form
         if not DaraCore.is_null(request.kube_type):
             query['KubeType'] = request.kube_type
+        if not DaraCore.is_null(request.model_name):
+            query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.model_type):
             query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.pricing_only):
+            query['PricingOnly'] = request.pricing_only
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.tune_arch):
+            query['TuneArch'] = request.tune_arch
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -29723,6 +29779,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_model_apis_with_options_async(request, runtime)
 
+    def describe_model_class_list_with_options(
+        self,
+        request: main_models.DescribeModelClassListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeModelClassListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.class_code):
+            query['ClassCode'] = request.class_code
+        if not DaraCore.is_null(request.model_name):
+            query['ModelName'] = request.model_name
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.related_dbtype):
+            query['RelatedDBType'] = request.related_dbtype
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeModelClassList',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeModelClassListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_model_class_list_with_options_async(
+        self,
+        request: main_models.DescribeModelClassListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeModelClassListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.class_code):
+            query['ClassCode'] = request.class_code
+        if not DaraCore.is_null(request.model_name):
+            query['ModelName'] = request.model_name
+        if not DaraCore.is_null(request.model_type):
+            query['ModelType'] = request.model_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.related_dbtype):
+            query['RelatedDBType'] = request.related_dbtype
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeModelClassList',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeModelClassListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_model_class_list(
+        self,
+        request: main_models.DescribeModelClassListRequest,
+    ) -> main_models.DescribeModelClassListResponse:
+        runtime = RuntimeOptions()
+        return self.describe_model_class_list_with_options(request, runtime)
+
+    async def describe_model_class_list_async(
+        self,
+        request: main_models.DescribeModelClassListRequest,
+    ) -> main_models.DescribeModelClassListResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_model_class_list_with_options_async(request, runtime)
+
     def describe_model_services_with_options(
         self,
         request: main_models.DescribeModelServicesRequest,
@@ -38691,23 +38833,51 @@ class Client(OpenApiClient):
 
     def modify_aidbcluster_model_with_options(
         self,
-        request: main_models.ModifyAIDBClusterModelRequest,
+        tmp_req: main_models.ModifyAIDBClusterModelRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ModifyAIDBClusterModelResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ModifyAIDBClusterModelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.environment_variables):
+            request.environment_variables_shrink = Utils.array_to_string_with_specified_style(tmp_req.environment_variables, 'EnvironmentVariables', 'json')
+        if not DaraCore.is_null(tmp_req.remove_environment_variables):
+            request.remove_environment_variables_shrink = Utils.array_to_string_with_specified_style(tmp_req.remove_environment_variables, 'RemoveEnvironmentVariables', 'json')
         query = {}
+        if not DaraCore.is_null(request.custom_oss_bucket_name):
+            query['CustomOssBucketName'] = request.custom_oss_bucket_name
+        if not DaraCore.is_null(request.custom_oss_bucket_path):
+            query['CustomOssBucketPath'] = request.custom_oss_bucket_path
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.direct_command):
+            query['DirectCommand'] = request.direct_command
         if not DaraCore.is_null(request.display_model_name):
             query['DisplayModelName'] = request.display_model_name
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.environment_variables_shrink):
+            query['EnvironmentVariables'] = request.environment_variables_shrink
+        if not DaraCore.is_null(request.expected_registration_version):
+            query['ExpectedRegistrationVersion'] = request.expected_registration_version
         if not DaraCore.is_null(request.model_name):
             query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.registry_password):
+            query['RegistryPassword'] = request.registry_password
+        if not DaraCore.is_null(request.registry_username):
+            query['RegistryUsername'] = request.registry_username
+        if not DaraCore.is_null(request.remove_environment_variables_shrink):
+            query['RemoveEnvironmentVariables'] = request.remove_environment_variables_shrink
+        if not DaraCore.is_null(request.reset_instance_override):
+            query['ResetInstanceOverride'] = request.reset_instance_override
         if not DaraCore.is_null(request.restart_mode):
             query['RestartMode'] = request.restart_mode
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.user_image):
+            query['UserImage'] = request.user_image
         if not DaraCore.is_null(request.worker_batch_size):
             query['WorkerBatchSize'] = request.worker_batch_size
         req = open_api_util_models.OpenApiRequest(
@@ -38731,23 +38901,51 @@ class Client(OpenApiClient):
 
     async def modify_aidbcluster_model_with_options_async(
         self,
-        request: main_models.ModifyAIDBClusterModelRequest,
+        tmp_req: main_models.ModifyAIDBClusterModelRequest,
         runtime: RuntimeOptions,
     ) -> main_models.ModifyAIDBClusterModelResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ModifyAIDBClusterModelShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.environment_variables):
+            request.environment_variables_shrink = Utils.array_to_string_with_specified_style(tmp_req.environment_variables, 'EnvironmentVariables', 'json')
+        if not DaraCore.is_null(tmp_req.remove_environment_variables):
+            request.remove_environment_variables_shrink = Utils.array_to_string_with_specified_style(tmp_req.remove_environment_variables, 'RemoveEnvironmentVariables', 'json')
         query = {}
+        if not DaraCore.is_null(request.custom_oss_bucket_name):
+            query['CustomOssBucketName'] = request.custom_oss_bucket_name
+        if not DaraCore.is_null(request.custom_oss_bucket_path):
+            query['CustomOssBucketPath'] = request.custom_oss_bucket_path
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.direct_command):
+            query['DirectCommand'] = request.direct_command
         if not DaraCore.is_null(request.display_model_name):
             query['DisplayModelName'] = request.display_model_name
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
+        if not DaraCore.is_null(request.environment_variables_shrink):
+            query['EnvironmentVariables'] = request.environment_variables_shrink
+        if not DaraCore.is_null(request.expected_registration_version):
+            query['ExpectedRegistrationVersion'] = request.expected_registration_version
         if not DaraCore.is_null(request.model_name):
             query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.registry_password):
+            query['RegistryPassword'] = request.registry_password
+        if not DaraCore.is_null(request.registry_username):
+            query['RegistryUsername'] = request.registry_username
+        if not DaraCore.is_null(request.remove_environment_variables_shrink):
+            query['RemoveEnvironmentVariables'] = request.remove_environment_variables_shrink
+        if not DaraCore.is_null(request.reset_instance_override):
+            query['ResetInstanceOverride'] = request.reset_instance_override
         if not DaraCore.is_null(request.restart_mode):
             query['RestartMode'] = request.restart_mode
+        if not DaraCore.is_null(request.scope):
+            query['Scope'] = request.scope
+        if not DaraCore.is_null(request.user_image):
+            query['UserImage'] = request.user_image
         if not DaraCore.is_null(request.worker_batch_size):
             query['WorkerBatchSize'] = request.worker_batch_size
         req = open_api_util_models.OpenApiRequest(
@@ -48062,6 +48260,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.model_params):
             request.model_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_params, 'ModelParams', 'json')
         query = {}
+        if not DaraCore.is_null(request.base_model):
+            query['BaseModel'] = request.base_model
         if not DaraCore.is_null(request.container_env_shrink):
             query['ContainerEnv'] = request.container_env_shrink
         if not DaraCore.is_null(request.custom_oss_bucket_name):
@@ -48082,12 +48282,20 @@ class Client(OpenApiClient):
             query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.model_params_shrink):
             query['ModelParams'] = request.model_params_shrink
+        if not DaraCore.is_null(request.pfs_instance_id):
+            query['PfsInstanceId'] = request.pfs_instance_id
+        if not DaraCore.is_null(request.pfs_path):
+            query['PfsPath'] = request.pfs_path
+        if not DaraCore.is_null(request.public_weight_id):
+            query['PublicWeightId'] = request.public_weight_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.registry_password):
             query['RegistryPassword'] = request.registry_password
         if not DaraCore.is_null(request.registry_username):
             query['RegistryUsername'] = request.registry_username
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -48120,6 +48328,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.model_params):
             request.model_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.model_params, 'ModelParams', 'json')
         query = {}
+        if not DaraCore.is_null(request.base_model):
+            query['BaseModel'] = request.base_model
         if not DaraCore.is_null(request.container_env_shrink):
             query['ContainerEnv'] = request.container_env_shrink
         if not DaraCore.is_null(request.custom_oss_bucket_name):
@@ -48140,12 +48350,20 @@ class Client(OpenApiClient):
             query['ModelName'] = request.model_name
         if not DaraCore.is_null(request.model_params_shrink):
             query['ModelParams'] = request.model_params_shrink
+        if not DaraCore.is_null(request.pfs_instance_id):
+            query['PfsInstanceId'] = request.pfs_instance_id
+        if not DaraCore.is_null(request.pfs_path):
+            query['PfsPath'] = request.pfs_path
+        if not DaraCore.is_null(request.public_weight_id):
+            query['PublicWeightId'] = request.public_weight_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.registry_password):
             query['RegistryPassword'] = request.registry_password
         if not DaraCore.is_null(request.registry_username):
             query['RegistryUsername'] = request.registry_username
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

@@ -2,6 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._items_engine_configs_value import ItemsEngineConfigsValue
 from ._abort_dbcluster_migration_request import AbortDBClusterMigrationRequest
 from ._abort_dbcluster_migration_response_body import AbortDBClusterMigrationResponseBody
 from ._abort_dbcluster_migration_response import AbortDBClusterMigrationResponse
@@ -101,6 +102,7 @@ from ._continue_dbcluster_migration_request import ContinueDBClusterMigrationReq
 from ._continue_dbcluster_migration_response_body import ContinueDBClusterMigrationResponseBody
 from ._continue_dbcluster_migration_response import ContinueDBClusterMigrationResponse
 from ._create_aidbcluster_request import CreateAIDBClusterRequest
+from ._create_aidbcluster_shrink_request import CreateAIDBClusterShrinkRequest
 from ._create_aidbcluster_response_body import CreateAIDBClusterResponseBody
 from ._create_aidbcluster_response import CreateAIDBClusterResponse
 from ._create_aidbcluster_api_key_request import CreateAIDBClusterApiKeyRequest
@@ -950,6 +952,9 @@ from ._describe_meta_list_response import DescribeMetaListResponse
 from ._describe_model_apis_request import DescribeModelApisRequest
 from ._describe_model_apis_response_body import DescribeModelApisResponseBody
 from ._describe_model_apis_response import DescribeModelApisResponse
+from ._describe_model_class_list_request import DescribeModelClassListRequest
+from ._describe_model_class_list_response_body import DescribeModelClassListResponseBody
+from ._describe_model_class_list_response import DescribeModelClassListResponse
 from ._describe_model_services_request import DescribeModelServicesRequest
 from ._describe_model_services_response_body import DescribeModelServicesResponseBody
 from ._describe_model_services_response import DescribeModelServicesResponse
@@ -1254,6 +1259,7 @@ from ._modify_aidbcluster_description_request import ModifyAIDBClusterDescriptio
 from ._modify_aidbcluster_description_response_body import ModifyAIDBClusterDescriptionResponseBody
 from ._modify_aidbcluster_description_response import ModifyAIDBClusterDescriptionResponse
 from ._modify_aidbcluster_model_request import ModifyAIDBClusterModelRequest
+from ._modify_aidbcluster_model_shrink_request import ModifyAIDBClusterModelShrinkRequest
 from ._modify_aidbcluster_model_response_body import ModifyAIDBClusterModelResponseBody
 from ._modify_aidbcluster_model_response import ModifyAIDBClusterModelResponse
 from ._modify_aidbcluster_task_request import ModifyAIDBClusterTaskRequest
@@ -1734,6 +1740,7 @@ from ._approve_polar_claw_device_pair_response_body import ApprovePolarClawDevic
 from ._bind_polar_claw_agent_response_body import BindPolarClawAgentResponseBodyBinding
 from ._check_polar_fs_quota_consistency_response_body import CheckPolarFsQuotaConsistencyResponseBodyQuotaItem
 from ._create_aidbcluster_request import CreateAIDBClusterRequestTimeSlices
+from ._create_aidbcluster_shrink_request import CreateAIDBClusterShrinkRequestTimeSlices
 from ._create_aidbcluster_api_key_response_body import CreateAIDBClusterApiKeyResponseBodyApiKey
 from ._create_ainodes_request import CreateAINodesRequestDBNodes
 from ._create_application_request import CreateApplicationRequestAgenticDBBranchSpec
@@ -1778,6 +1785,11 @@ from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAt
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyDBNodes
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyEndpointList
+from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes
+from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis
+from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyItems
+from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodySecurityIPGroups
+from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodySupportedApis
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo
 from ._describe_aidbcluster_attribute_response_body import DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigLabels
@@ -2096,6 +2108,7 @@ from ._describe_log_backup_policy_response_body import DescribeLogBackupPolicyRe
 from ._describe_masking_rules_response_body import DescribeMaskingRulesResponseBodyData
 from ._describe_meta_list_response_body import DescribeMetaListResponseBodyItems
 from ._describe_model_apis_response_body import DescribeModelApisResponseBodyItems
+from ._describe_model_class_list_response_body import DescribeModelClassListResponseBodyItems
 from ._describe_model_services_response_body import DescribeModelServicesResponseBodyItems
 from ._describe_modify_parameter_log_response_body import DescribeModifyParameterLogResponseBodyItems
 from ._describe_network_channel_response_body import DescribeNetworkChannelResponseBodyChannelInfos
@@ -2206,6 +2219,8 @@ from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagRe
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
 from ._list_tag_resources_for_region_response_body import ListTagResourcesForRegionResponseBodyTagResourcesTagResource
 from ._list_tag_resources_for_region_response_body import ListTagResourcesForRegionResponseBodyTagResources
+from ._modify_aidbcluster_model_response_body import ModifyAIDBClusterModelResponseBodyHeadDiffs
+from ._modify_aidbcluster_model_response_body import ModifyAIDBClusterModelResponseBodyWorkerDiffs
 from ._modify_application_endpoint_address_request import ModifyApplicationEndpointAddressRequestNewPorts
 from ._modify_application_parameter_request import ModifyApplicationParameterRequestParameters
 from ._modify_application_serverless_conf_request import ModifyApplicationServerlessConfRequestServerlessConfList
@@ -2217,6 +2232,7 @@ from ._modify_global_security_ipgroup_name_response_body import ModifyGlobalSecu
 from ._modify_global_security_ipgroup_relation_response_body import ModifyGlobalSecurityIPGroupRelationResponseBodyGlobalSecurityIPGroupRel
 from ._modify_log_backup_policy_request import ModifyLogBackupPolicyRequestAdvancedLogPolicies
 from ._move_polar_fs_objects_request import MovePolarFsObjectsRequestObjectsToMove
+from ._resize_aidbcluster_model_response_body import ResizeAIDBClusterModelResponseBodyPricingPreview
 from ._retrieval_knowledge_base_response_body import RetrievalKnowledgeBaseResponseBodyResultsImageResources
 from ._retrieval_knowledge_base_response_body import RetrievalKnowledgeBaseResponseBodyResults
 from ._retry_knowledge_base_files_response_body import RetryKnowledgeBaseFilesResponseBodyItems
@@ -2257,6 +2273,7 @@ from ._update_polar_claw_cron_job_response_body import UpdatePolarClawCronJobRes
 from ._update_polar_claw_skill_response_body import UpdatePolarClawSkillResponseBodyConfig
 
 __all__ = [
+    ItemsEngineConfigsValue,
     AbortDBClusterMigrationRequest,
     AbortDBClusterMigrationResponseBody,
     AbortDBClusterMigrationResponse,
@@ -2356,6 +2373,7 @@ __all__ = [
     ContinueDBClusterMigrationResponseBody,
     ContinueDBClusterMigrationResponse,
     CreateAIDBClusterRequest,
+    CreateAIDBClusterShrinkRequest,
     CreateAIDBClusterResponseBody,
     CreateAIDBClusterResponse,
     CreateAIDBClusterApiKeyRequest,
@@ -3205,6 +3223,9 @@ __all__ = [
     DescribeModelApisRequest,
     DescribeModelApisResponseBody,
     DescribeModelApisResponse,
+    DescribeModelClassListRequest,
+    DescribeModelClassListResponseBody,
+    DescribeModelClassListResponse,
     DescribeModelServicesRequest,
     DescribeModelServicesResponseBody,
     DescribeModelServicesResponse,
@@ -3509,6 +3530,7 @@ __all__ = [
     ModifyAIDBClusterDescriptionResponseBody,
     ModifyAIDBClusterDescriptionResponse,
     ModifyAIDBClusterModelRequest,
+    ModifyAIDBClusterModelShrinkRequest,
     ModifyAIDBClusterModelResponseBody,
     ModifyAIDBClusterModelResponse,
     ModifyAIDBClusterTaskRequest,
@@ -3989,6 +4011,7 @@ __all__ = [
     BindPolarClawAgentResponseBodyBinding,
     CheckPolarFsQuotaConsistencyResponseBodyQuotaItem,
     CreateAIDBClusterRequestTimeSlices,
+    CreateAIDBClusterShrinkRequestTimeSlices,
     CreateAIDBClusterApiKeyResponseBodyApiKey,
     CreateAINodesRequestDBNodes,
     CreateApplicationRequestAgenticDBBranchSpec,
@@ -4033,6 +4056,11 @@ __all__ = [
     DescribeAIDBClusterAttributeResponseBodyDBNodes,
     DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems,
     DescribeAIDBClusterAttributeResponseBodyEndpointList,
+    DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes,
+    DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis,
+    DescribeAIDBClusterAttributeResponseBodyItems,
+    DescribeAIDBClusterAttributeResponseBodySecurityIPGroups,
+    DescribeAIDBClusterAttributeResponseBodySupportedApis,
     DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices,
     DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo,
     DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigLabels,
@@ -4351,6 +4379,7 @@ __all__ = [
     DescribeMaskingRulesResponseBodyData,
     DescribeMetaListResponseBodyItems,
     DescribeModelApisResponseBodyItems,
+    DescribeModelClassListResponseBodyItems,
     DescribeModelServicesResponseBodyItems,
     DescribeModifyParameterLogResponseBodyItems,
     DescribeNetworkChannelResponseBodyChannelInfos,
@@ -4461,6 +4490,8 @@ __all__ = [
     ListTagResourcesResponseBodyTagResources,
     ListTagResourcesForRegionResponseBodyTagResourcesTagResource,
     ListTagResourcesForRegionResponseBodyTagResources,
+    ModifyAIDBClusterModelResponseBodyHeadDiffs,
+    ModifyAIDBClusterModelResponseBodyWorkerDiffs,
     ModifyApplicationEndpointAddressRequestNewPorts,
     ModifyApplicationParameterRequestParameters,
     ModifyApplicationServerlessConfRequestServerlessConfList,
@@ -4472,6 +4503,7 @@ __all__ = [
     ModifyGlobalSecurityIPGroupRelationResponseBodyGlobalSecurityIPGroupRel,
     ModifyLogBackupPolicyRequestAdvancedLogPolicies,
     MovePolarFsObjectsRequestObjectsToMove,
+    ResizeAIDBClusterModelResponseBodyPricingPreview,
     RetrievalKnowledgeBaseResponseBodyResultsImageResources,
     RetrievalKnowledgeBaseResponseBodyResults,
     RetryKnowledgeBaseFilesResponseBodyItems,

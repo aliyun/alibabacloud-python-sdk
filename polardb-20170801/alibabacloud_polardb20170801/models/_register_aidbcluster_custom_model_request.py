@@ -9,6 +9,7 @@ from darabonba.model import DaraModel
 class RegisterAIDBClusterCustomModelRequest(DaraModel):
     def __init__(
         self,
+        base_model: str = None,
         container_env: Dict[str, str] = None,
         custom_oss_bucket_name: str = None,
         custom_oss_bucket_path: str = None,
@@ -19,44 +20,54 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
         inference_engine: str = None,
         model_name: str = None,
         model_params: Dict[str, str] = None,
+        pfs_instance_id: str = None,
+        pfs_path: str = None,
+        public_weight_id: str = None,
         region_id: str = None,
         registry_password: str = None,
         registry_username: str = None,
+        source: str = None,
     ):
-        # The startup environment variables of the container. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
+        # The foundation model. Required for new registrations. If omitted during an update, the original value is retained.
+        self.base_model = base_model
+        # The container startup environment variables. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
         self.container_env = container_env
-        # The name of the OSS bucket.
-        # 
-        # This parameter is required.
+        # The name of the OSS bucket. Required only when Source is set to oss.
         self.custom_oss_bucket_name = custom_oss_bucket_name
-        # The path of the model in the OSS bucket.
-        # 
-        # This parameter is required.
+        # The model path in the OSS bucket. Required only when Source is set to oss. The path must start with a forward slash (/).
         self.custom_oss_bucket_path = custom_oss_bucket_path
-        # The GPU instance type used for model deployment. This parameter is required when configuring deployment parameters.
+        # The GPU instance type used for model deployment. Required when configuring deployment parameters.
         self.dbinstance_class = dbinstance_class
         # The direct startup command for the model container.
         self.direct_command = direct_command
-        # The display name in the candidate list and the initial client invocation name.
+        # The display name in the candidate list and the initial name for client invocation.
         self.display_model_name = display_model_name
-        # The full reference of the custom inference image, in the format of registry/repository:tag.
+        # The full reference of the customer-owned inference image, in the format of registry/repository:tag.
         self.image_name = image_name
-        # The inference engine. This parameter is required when configuring deployment parameters. Valid values: vllm and sglang.
+        # The inference engine. Required when configuring deployment parameters. Valid values: vllm and sglang.
         self.inference_engine = inference_engine
-        # The registration key and directory name of the custom model.
+        # The custom model registration key and model directory name.
         # 
         # This parameter is required.
         self.model_name = model_name
-        # The startup parameters of the model. Parameter keys must start with --.
+        # The model startup parameters. Parameter keys must start with --.
         self.model_params = model_params
+        # The ID of the AI cache instance for the PFS source.
+        self.pfs_instance_id = pfs_instance_id
+        # The absolute weight directory for the PFS source.
+        self.pfs_path = pfs_path
+        # The exact model name in the public weight directory.
+        self.public_weight_id = public_weight_id
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The password or temporary token for the image repository. This parameter is required when ImageName is specified.
+        # The password or temporary token for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the username.
         self.registry_password = registry_password
-        # The username for the image repository. This parameter is required when ImageName is specified.
+        # The username for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the password.
         self.registry_username = registry_username
+        # The source of the model weights. Valid values: oss, pfs, and public. If omitted, the default value is oss.
+        self.source = source
 
     def validate(self):
         pass
@@ -66,6 +77,9 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.base_model is not None:
+            result['BaseModel'] = self.base_model
+
         if self.container_env is not None:
             result['ContainerEnv'] = self.container_env
 
@@ -96,6 +110,15 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
         if self.model_params is not None:
             result['ModelParams'] = self.model_params
 
+        if self.pfs_instance_id is not None:
+            result['PfsInstanceId'] = self.pfs_instance_id
+
+        if self.pfs_path is not None:
+            result['PfsPath'] = self.pfs_path
+
+        if self.public_weight_id is not None:
+            result['PublicWeightId'] = self.public_weight_id
+
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
@@ -105,10 +128,16 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
         if self.registry_username is not None:
             result['RegistryUsername'] = self.registry_username
 
+        if self.source is not None:
+            result['Source'] = self.source
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('BaseModel') is not None:
+            self.base_model = m.get('BaseModel')
+
         if m.get('ContainerEnv') is not None:
             self.container_env = m.get('ContainerEnv')
 
@@ -139,6 +168,15 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
         if m.get('ModelParams') is not None:
             self.model_params = m.get('ModelParams')
 
+        if m.get('PfsInstanceId') is not None:
+            self.pfs_instance_id = m.get('PfsInstanceId')
+
+        if m.get('PfsPath') is not None:
+            self.pfs_path = m.get('PfsPath')
+
+        if m.get('PublicWeightId') is not None:
+            self.public_weight_id = m.get('PublicWeightId')
+
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
 
@@ -147,6 +185,9 @@ class RegisterAIDBClusterCustomModelRequest(DaraModel):
 
         if m.get('RegistryUsername') is not None:
             self.registry_username = m.get('RegistryUsername')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
 
         return self
 

@@ -12,13 +12,13 @@ class ModifyTaskInfoResponseBody(DaraModel):
         request_id: str = None,
         success_count: str = None,
     ):
-        # The error code returned when the task modification fails.
+        # The error code returned when the task update fails.
         self.error_code = error_code
-        # The ID of the task that failed to be modified.
+        # The ID of the task that failed to be updated.
         self.error_task_id = error_task_id
         # The request ID.
         self.request_id = request_id
-        # The number of successfully modified tasks.
+        # The number of tasks that were successfully updated.
         self.success_count = success_count
 
     def validate(self):

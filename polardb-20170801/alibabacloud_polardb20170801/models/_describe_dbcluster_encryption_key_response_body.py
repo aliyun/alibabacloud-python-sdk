@@ -13,7 +13,7 @@ class DescribeDBClusterEncryptionKeyResponseBody(DaraModel):
         encryption_key_list: List[main_models.DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList] = None,
         request_id: str = None,
     ):
-        # The list of keys.
+        # The list of encryption keys.
         self.encryption_key_list = encryption_key_list
         # The request ID.
         self.request_id = request_id
@@ -71,37 +71,31 @@ class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList(DaraModel):
         self.alias_name = alias_name
         # The UID of the Alibaba Cloud account that created the key.
         self.creator = creator
-        # The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+        # The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         # 
-        # - This field is empty if the key is not scheduled for deletion.
+        # - If you have not scheduled the key for deletion, this field is empty.
         self.delete_date = delete_date
         # The description of the key.
         self.description = description
         # The key ID.
         self.encryption_key = encryption_key
         # The status of the key. Valid values:
-        # 
         # - Enabled: The key is enabled.
-        # 
-        # - Disabled: The key is not enabled.
+        # - Disabled: The key is disabled.
         self.encryption_key_status = encryption_key_status
         # The type of the key. Valid values:
-        # 
-        # - CMK: customer master key
-        # 
-        # - ServiceKey: service key
+        # - CMK: Customer master key.
+        # - ServiceKey: Service key.
         self.key_type = key_type
-        # The purpose of the key.
+        # The usage of the key.
         self.key_usage = key_usage
-        # The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+        # The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
         self.material_expire_time = material_expire_time
-        # The source of the key.
+        # The origin of the key.
         self.origin = origin
-        # The service that uses the key. Valid values:
-        # 
-        # - TDE: transparent data encryption (TDE).
-        # 
-        # - DiskEncryption: disk encryption.
+        # The usage scenario of the key. Valid values:
+        # - TDE: Transparent data encryption.
+        # - DiskEncryption: Cloud disk encryption.
         self.used_by = used_by
 
     def validate(self):

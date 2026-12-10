@@ -22,11 +22,11 @@ class DescribePolarFsQuotaRequest(DaraModel):
         # 
         # This parameter is required.
         self.polar_fs_instance_id = polar_fs_instance_id
-        # The type of the quota to query.
+        # The type of quota to query.
         self.quota_type = quota_type
         # The region ID.
         # 
-        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including the region IDs.
+        # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including region IDs.
         self.region_id = region_id
 
     def validate(self):

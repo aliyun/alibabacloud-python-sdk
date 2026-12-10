@@ -30,31 +30,31 @@ class ModifyDBClusterRequest(DaraModel):
         # The connection resource quota of the AgenticDB cluster.
         self.connection_resource_quota = connection_resource_quota
         # The cluster ID.
-        # >You can call the DescribeDBClusters operation to query all clusters in the specified region, including their cluster IDs.
+        # > You can call the DescribeDBClusters operation to query all clusters in the specified region, including their cluster IDs.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The list of instance names of the nodes to be drilled.
-        # > A node-level drill supports only a single node. For a zone-level drill, you can leave this parameter empty or pass all nodes.
+        # The list of drill node instance names.
+        # > Node dimension drills support only a single node. For zone dimension drills, you can omit this parameter or pass all nodes.
         self.dbnode_crash_list = dbnode_crash_list
         # The cross-zone data replication mode of the cluster. Valid values:
         # 
-        # - **AsyncSync**: Asynchronous replication.
-        # - **SemiSync**: Semi-synchronous replication.
+        # - **AsyncSync**: asynchronous replication.
+        # - **SemiSync**: semi-synchronous replication.
         self.data_sync_mode = data_sync_mode
         # The fault injection method. Valid values:
         # 
-        # - 0: instance fault injection based on `Crash SQL`.
+        # - 0: instance fault injection based on Crash SQL.
         self.fault_injection_type = fault_injection_type
         # The fault drill dimension of the cluster. Valid values:
-        # - `0` or `FaultInjection`: fault drill at the primary zone level.
-        # - `1`: fault drill at the node level.
-        # > - In the **fault drill at the primary zone level** scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.
-        # > - In the **fault drill at the node level** scenario, only a single compute node can be drilled. You can pass the desired compute node name through `DBNodeCrashList`.
+        # - 0 or FaultInjection: primary zone dimension fault drill.
+        # - 1: node dimension fault drill.
+        # > - In the **primary zone dimension fault drill** scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.
+        # > - In the **node dimension fault drill** scenario, only a single compute node can be drilled. Pass the desired compute node name through DBNodeCrashList.
         self.fault_simulate_mode = fault_simulate_mode
         # The automatic IMCI-based query acceleration feature. Valid values:
-        # - `ON`: Enables the feature.
-        # - `OFF`: Disables the feature.
+        # - `ON`: enables the feature.
+        # - `OFF`: disables the feature.
         # 
         # > - This feature is supported only by PolarDB for MySQL clusters.
         # > - For cluster version limits, refer to [Automatic seamless acceleration (AutoIndex)](https://help.aliyun.com/document_detail/2854119.html).
@@ -67,20 +67,20 @@ class ModifyDBClusterRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The cross-zone automatic switchover mode of the cluster. Valid values:
         # 
-        # - **ON**: Enables cross-zone automatic switchover.
-        # - **OFF**: Disables cross-zone automatic switchover.
+        # - **ON**: enables cross-zone automatic switchover.
+        # - **OFF**: disables cross-zone automatic switchover.
         self.standby_hamode = standby_hamode
-        # Specifies whether to enable automatic storage scaling for a Standard Edition cluster. Valid values:
+        # Specifies whether to enable automatic storage scaling for Standard Edition clusters. Valid values:
         # 
-        # - Enable: Enables automatic storage scaling.
-        # - Disable: Disables automatic storage scaling.
+        # - Enable: enables automatic storage scaling.
+        # - Disable: disables automatic storage scaling.
         self.storage_auto_scale = storage_auto_scale
-        # The upper limit for automatic storage scaling of a Standard Edition cluster. Unit: GB.
+        # The upper limit for automatic storage scaling of Standard Edition clusters. Unit: GB.
         # 
-        # > The maximum value is 32,000.
+        # > The maximum value is 32000.
         self.storage_upper_bound = storage_upper_bound
         # The JSON string of the target database and table information to be restored. The values of the database and table information are all of the string type.
-        # Example: `[
+        # For example, `[
         #    {
         #        "tables":[
         #            {
@@ -94,7 +94,7 @@ class ModifyDBClusterRequest(DaraModel):
         #        "newname":"testdb_restore"
         #    }
         # ]`.
-        # > You can call the [DescribeMetaList](https://help.aliyun.com/document_detail/194770.html) operation to query the details of the database and table names that support restoration, and fill the supported database and table information into the corresponding positions in the preceding example.
+        # > You can call the [DescribeMetaList](https://help.aliyun.com/document_detail/194770.html) operation to query the details of the databases and tables that support restoration, and fill in the supported database and table information in the corresponding positions in the preceding example.
         self.table_meta = table_meta
 
     def validate(self):

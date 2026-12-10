@@ -20,9 +20,9 @@ class DescribeHALogsRequest(DaraModel):
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
         # The node ID.
-        # > Queries the HA failover records of the specified DBNodeId. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, including node IDs.
+        # > Queries the high-availability switchover records of DBNodeId. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, including the node IDs.
         self.dbnode_id = dbnode_id
-        # The end time of the query. The end time must be later than the start time. Specify the time in the `YYYY-MM-DDThh:mm:ssZ` format (UTC).
+        # The end time of the query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
         self.end_time = end_time
         # The log type.
         # 
@@ -32,7 +32,7 @@ class DescribeHALogsRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page. Valid values: 5 to 50. Default value: 10.
         self.page_size = page_size
-        # The start time of the query. Specify the time in the `YYYY-MM-DDThh:mm:ssZ` format (UTC).
+        # The start time of the query. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):

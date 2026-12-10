@@ -135,7 +135,7 @@ class DescribePolarFsQuotaResponseBodyQuotaItems(DaraModel):
     ):
         # The capacity. Unit: bytes.
         self.capacity = capacity
-        # The inode quota of the file system.
+        # The file system inode quota.
         self.inodes = inodes
         # The directory path.
         self.path = path
@@ -203,9 +203,9 @@ class DescribePolarFsQuotaResponseBodyPolicyItems(DaraModel):
         priority: int = None,
         size_limit: int = None,
     ):
-        # The time-to-live (TTL) for the access time. Unit: seconds.
+        # The time-to-live (TTL) corresponding to the access time. Unit: seconds.
         self.access_ttl = access_ttl
-        # The time-to-live (TTL) for the change time. Unit: seconds.
+        # The TTL corresponding to the change time. Unit: seconds.
         self.change_ttl = change_ttl
         # The rule description.
         self.description = description
@@ -213,22 +213,22 @@ class DescribePolarFsQuotaResponseBodyPolicyItems(DaraModel):
         # - **true**: New events take effect immediately on new transactions. This is the default value.
         # - **false**: New events do not take effect on new transactions.
         self.enabled = enabled
-        # The matching rule for excluding specific paths.
-        # - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+        # The matching rules for excluding specific paths.
+        # - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
         self.exclude = exclude
         # The limit on the number of files for users in the directory.
         self.file_count_limit = file_count_limit
         # The rule ID.
         self.id = id
         # The wildcard pattern for matching paths.
-        # - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+        # - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
         self.include = include
         # The rule name.
         self.name = name
         # The priority of the quota rule.
         self.priority = priority
         # The total capacity limit for files in the directory. Unit: GB.
-        # - Note: The value must be at least 1 GB.
+        # - Note: Not less than 1 GB.
         self.size_limit = size_limit
 
     def validate(self):

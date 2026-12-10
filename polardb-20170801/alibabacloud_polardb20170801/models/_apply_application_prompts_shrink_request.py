@@ -15,9 +15,9 @@ class ApplyApplicationPromptsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.application_id = application_id
-        # The list of prompt IDs to disable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
+        # The list of prompt IDs to disable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
         self.disabled_prompt_ids_shrink = disabled_prompt_ids_shrink
-        # The list of prompt IDs to enable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
+        # The list of prompt IDs to enable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
         self.enabled_prompt_ids_shrink = enabled_prompt_ids_shrink
 
     def validate(self):

@@ -20,11 +20,11 @@ class RevokeAccountPrivilegeZonalRequest(DaraModel):
         # 
         # This parameter is required.
         self.account_name = account_name
-        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token. The token must be unique across different requests and is case-sensitive. The token can be up to 64 ASCII characters in length.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
         self.client_token = client_token
         # The cluster ID.
         # 
-        # > Note: This API supports only the cluster IDs of PolarDB on ENS clusters. For common clusters, use RevokeAccountPrivilege. You can call the DescribeDBClustersZonal operation to query the list of edge clusters.
+        # > Note: This API supports only the cluster IDs of edge clusters. For common clusters, use RevokeAccountPrivilege. You can call the DescribeDBClustersZonal operation to query the list of edge clusters.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

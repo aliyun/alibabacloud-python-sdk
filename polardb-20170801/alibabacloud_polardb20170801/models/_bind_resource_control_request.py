@@ -13,23 +13,23 @@ class BindResourceControlRequest(DaraModel):
         target_type: str = None,
         target_value: str = None,
     ):
-        # The PolarDB cluster ID.
+        # The ID of the PolarDB cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The region ID of the PolarDB cluster.
+        # The ID of the region where the PolarDB cluster is deployed.
         # 
         # > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query available regions.
         self.region_id = region_id
-        # The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.
+        # The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.
         # 
         # This parameter is required.
         self.resource_control_name = resource_control_name
-        # The type of the binding target. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.
+        # The type of the binding target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.
         # 
         # This parameter is required.
         self.target_type = target_type
-        # The value of the binding target. The format depends on the value of TargetType. For more information, see the table below.
+        # The value of the binding target. The specific format is determined by TargetType. For more information, see the following table.
         # 
         # This parameter is required.
         self.target_value = target_value

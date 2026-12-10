@@ -29,7 +29,7 @@ class ModifyCronJobPolicyServerlessRequest(DaraModel):
         serverless_rule_mode: str = None,
         start_time: str = None,
     ):
-        # Specifies whether to enable No-activity Suspension. Valid values:
+        # Specifies whether to enable no-activity suspension. Valid values:
         # 
         # - **true**: Enabled.
         # 
@@ -43,13 +43,11 @@ class ModifyCronJobPolicyServerlessRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The end time.
-        # 
-        # Specify the time in the ISO 8601 standard in the YYYY-MM-DDTHH:mmZ format. The time must be in UTC.
+        # The end time of the query. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDTHH:mmZ` format. The time must be in UTC.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The scheduled task ID.
+        # The ID of the scheduled task.
         self.job_id = job_id
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -63,26 +61,26 @@ class ModifyCronJobPolicyServerlessRequest(DaraModel):
         self.scale_ap_ro_num_max = scale_ap_ro_num_max
         # The minimum number of read-only column store nodes. Valid values: 0 to 15.
         self.scale_ap_ro_num_min = scale_ap_ro_num_min
-        # The maximum value. Valid values: 1 to 32. Unit: PCU.
+        # The maximum number of PCUs. Valid values: 1 to 32.
         self.scale_max = scale_max
-        # The minimum value. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.
+        # The minimum number of PolarDB Capacity Units (PCUs). Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value.
         self.scale_min = scale_min
-        # The maximum number of read-only nodes for scaling. The value cannot be less than the minimum value. Valid values: 0 to 15.
+        # The maximum number of read-only nodes for scaling. Valid values: 0 to 15. The maximum value must be greater than or equal to the minimum value.
         self.scale_ro_num_max = scale_ro_num_max
         # The minimum number of read-only nodes for scaling. Valid values: 0 to 15.
         self.scale_ro_num_min = scale_ro_num_min
-        # The detection duration for No-activity Suspension. Valid values: 5 to 1440. Unit: minutes. The detection duration must be a multiple of 5 minutes.
+        # The detection duration for no-activity suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.
         self.seconds_until_auto_pause = seconds_until_auto_pause
         # The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.
         self.serverless_rule_cpu_enlarge_threshold = serverless_rule_cpu_enlarge_threshold
-        # The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be at least 30.
+        # The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the maximum value and the minimum value must be greater than or equal to 30.
         self.serverless_rule_cpu_shrink_threshold = serverless_rule_cpu_shrink_threshold
-        # The scaling sensitivity. Valid values:
+        # The elastic sensitivity. Valid values:
         # 
-        # - normal: standard.
-        # - flexible: sensitive.
+        # - normal: Standard.
+        # - flexible: Sensitive.
         self.serverless_rule_mode = serverless_rule_mode
-        # The start time. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC).
+        # The start time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):

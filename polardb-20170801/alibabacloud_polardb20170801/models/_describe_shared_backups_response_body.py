@@ -108,8 +108,8 @@ class DescribeSharedBackupsResponseBodyItems(DaraModel):
         # The data backup method. Only snapshot backups are supported. The value is fixed as **Snapshot**.
         self.backup_method = backup_method
         # The backup mode. Valid values: 
-        # * **Automated**: automatic backup
-        # * **Manual**: manual backup
+        # * **Automated**: automatic backup.
+        # * **Manual**: manual backup.
         self.backup_mode = backup_mode
         # The size of the backup file. Unit: bytes.
         self.backup_set_size = backup_set_size
@@ -122,8 +122,8 @@ class DescribeSharedBackupsResponseBodyItems(DaraModel):
         # The backup type. Only full backups are supported. The value is fixed as **FullBackup**.
         self.backup_type = backup_type
         # The backup set level. Valid values:
-        # * **Level-1**: level-1 backup
-        # * **Level-2**: level-2 backup
+        # * **Level-1**: level-1 backup.
+        # * **Level-2**: level-2 backup.
         self.backups_level = backups_level
         # The point in time of the consistent snapshot. The value is a UNIX timestamp. Unit: seconds.
         self.consistent_time = consistent_time
@@ -134,12 +134,12 @@ class DescribeSharedBackupsResponseBodyItems(DaraModel):
         # The database engine version.
         self.dbversion = dbversion
         # The billing method. Valid values:
-        # * **Postpaid**: pay-as-you-go
-        # * **Prepaid**: subscription
+        # * **Postpaid**: pay-as-you-go.
+        # * **Prepaid**: subscription.
         self.pay_type = pay_type
         # The region ID.
         self.region_id = region_id
-        # The Serverless type. A value of **AgileServerless** indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
+        # The serverless type. A value of **AgileServerless** indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
         self.serverless_type = serverless_type
         # The share type.
         self.share_type = share_type

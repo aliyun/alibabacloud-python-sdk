@@ -16,15 +16,15 @@ class DescribeDBClusterVersionZonalRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # > Note: This parameter accepts only the ID of a PolarDB on ENS cluster. Regular PolarDB cluster IDs are not supported. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.
+        # > Note: This parameter only accepts the ID of a PolarDB on ENS cluster. It does not apply to common PolarDB cluster IDs. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # Specifies the type of version information to return. Valid values:
+        # Specifies whether to return the latest version information or the list of upgradable versions. Valid values:
         # 
-        # - LATEST_VERSION: Queries the latest version information.
+        # - LATEST_VERSION: queries the latest version information.
         # 
-        # - AVAILABLE_VERSION: Queries the list of upgradable versions.
+        # - AVAILABLE_VERSION: queries the list of upgradable versions.
         self.describe_type = describe_type
         self.owner_account = owner_account
         self.owner_id = owner_id

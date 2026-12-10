@@ -10,8 +10,8 @@ class DisableDBClusterOrcaResponseBody(DaraModel):
         dbcluster_id: str = None,
         request_id: str = None,
     ):
-        # The cluster ID.
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, including their cluster IDs.
+        # The ID of the cluster.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to view the details of all clusters under your account, including the cluster ID.
         self.dbcluster_id = dbcluster_id
         # The request ID.
         self.request_id = request_id

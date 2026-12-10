@@ -18,15 +18,15 @@ class ModifyPolarFsMappingAuthRequest(DaraModel):
         # 
         # This parameter is required.
         self.bucket = bucket
-        # The AccessKey ID of the storage bucket.
+        # The AccessKey ID of the bucket.
         # 
         # This parameter is required.
         self.bucket_access_key_id = bucket_access_key_id
-        # The AccessKey secret of the storage bucket.
+        # The AccessKey secret of the bucket.
         # 
         # This parameter is required.
         self.bucket_access_key_secret = bucket_access_key_secret
-        # The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.
+        # The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.
         self.dbcluster_id = dbcluster_id
         # The destination path.
         # 

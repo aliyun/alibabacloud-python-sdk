@@ -22,12 +22,12 @@ class DescribeDBClusterPriceResponseBody(DaraModel):
         # * RENEW: renewal.
         # * CONVERT: billing method change.
         self.order_type = order_type
-        # The pricing details.
+        # The detailed pricing information.
         self.price_info = price_info
         # The request ID.
         self.request_id = request_id
         self.rules = rules
-        # Indicates whether discounts are allowed.
+        # Specifies whether discounts are allowed.
         self.show_discount = show_discount
 
     def validate(self):
@@ -162,7 +162,7 @@ class DescribeDBClusterPriceResponseBodyPriceInfo(DaraModel):
         self.coupons = coupons
         # The currency unit.
         self.currency = currency
-        # The discount amount.
+        # The discount.
         self.discount_price = discount_price
         # The original price.
         self.original_price = original_price

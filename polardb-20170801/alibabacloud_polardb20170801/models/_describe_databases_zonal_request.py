@@ -24,13 +24,13 @@ class DescribeDatabasesZonalRequest(DaraModel):
         self.dbcluster_id = dbcluster_id
         # The name of the database.
         self.dbname = dbname
-        # The maximum number of entries to return in this call.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
         # The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+        # The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values:
         # 

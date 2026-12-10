@@ -9,7 +9,7 @@ class EnableDBClusterCTableRequest(DaraModel):
         self,
         dbcluster_id: str = None,
     ):
-        # The ID of the cluster.
+        # The ID of the database cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id

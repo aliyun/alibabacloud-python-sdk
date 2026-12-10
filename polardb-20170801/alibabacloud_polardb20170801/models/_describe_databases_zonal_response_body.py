@@ -19,7 +19,7 @@ class DescribeDatabasesZonalResponseBody(DaraModel):
     ):
         # The details of the databases.
         self.databases = databases
-        # The maximum number of entries to return in this call.
+        # The maximum number of entries to return for the current request.
         self.max_results = max_results
         # The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
         self.next_token = next_token
@@ -120,7 +120,7 @@ class DescribeDatabasesZonalResponseBodyDatabases(DaraModel):
         # * **Oracle**
         # * **PostgreSQL**
         self.engine = engine
-        # The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.
+        # The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.
         self.master_id = master_id
 
     def validate(self):
@@ -201,11 +201,11 @@ class DescribeDatabasesZonalResponseBodyDatabasesAccounts(DaraModel):
         self.account_name = account_name
         # The permissions of the account. Valid values:
         # 
-        # * **ReadWrite**: read and write
-        # * **ReadOnly**: read-only 
-        # * **DMLOnly**: DML only
-        # * **DDLOnly**: DDL only
-        # * **ReadIndex**: read and index
+        # * **ReadWrite**: read and write permissions
+        # * **ReadOnly**: read-only permissions 
+        # * **DMLOnly**: DML-only permissions
+        # * **DDLOnly**: DDL-only permissions
+        # * **ReadIndex**: read-only and index permissions
         self.account_privilege = account_privilege
         # The status of the account. Valid values: 
         # 
@@ -215,8 +215,8 @@ class DescribeDatabasesZonalResponseBodyDatabasesAccounts(DaraModel):
         self.account_status = account_status
         # The authorization status. Valid values: 
         # 
-        # - **Empowering**: The account is being authorized.
-        # - **Empowered**: The account is authorized.
+        # - **Empowering**: The authorization is in progress.
+        # - **Empowered**: The authorization is complete.
         # - **Removing**: The permissions are being revoked.
         self.privilege_status = privilege_status
 

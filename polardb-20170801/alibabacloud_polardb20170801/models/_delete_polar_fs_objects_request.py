@@ -15,11 +15,11 @@ class DeletePolarFsObjectsRequest(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The list of files to delete. Parameter value examples:
-        # - **Cold Storage Edition** Example directory path to delete: test001/
-        # - **Cold Storage Edition** Example file path to delete: test001/file.txt
-        # - **Basic Edition** Example directory path to delete: /dir
-        # - **Basic Edition** Example file path to delete: /dir/file.txt
+        # The list of files to be deleted. Parameter value examples:
+        # - **Cold Storage Edition** Example directory path to be deleted: test001/
+        # - **Cold Storage Edition** Example file path to be deleted: test001/file.txt
+        # - **Basic Edition** Example directory path to be deleted: /dir
+        # - **Basic Edition** Example file path to be deleted: /dir/file.txt
         # 
         # This parameter is required.
         self.objects_to_delete = objects_to_delete

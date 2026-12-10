@@ -91,10 +91,15 @@ class DescribeAvailableModelsResponseBody(DaraModel):
 class DescribeAvailableModelsResponseBodyItems(DaraModel):
     def __init__(
         self,
+        base_model_name: str = None,
+        command_preview: str = None,
         container_env: Dict[str, str] = None,
         custom_image_source: str = None,
         custom_model_name: str = None,
+        custom_oss_bucket_name: str = None,
+        custom_oss_bucket_path: str = None,
         dbinstance_class: str = None,
+        default_model_input_range: str = None,
         direct_command: str = None,
         display_model_name: str = None,
         gmt_modified: str = None,
@@ -104,50 +109,87 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         inference_engine: str = None,
         minimum_cpu: int = None,
         minimum_memory: int = None,
+        model_id: int = None,
+        model_input_ranges: List[str] = None,
         model_name: str = None,
         model_params: Dict[str, str] = None,
         model_series: str = None,
+        model_spec: str = None,
         model_type: str = None,
         oss_path: str = None,
+        pfs_instance_id: str = None,
+        pfs_path: str = None,
+        public_weight_id: str = None,
+        region_id: str = None,
+        registration_version: str = None,
+        source: str = None,
         supported_gpu_models: List[str] = None,
         tune_arch: str = None,
     ):
-        # The container startup environment variables registered for the custom model.
+        # The registered foundation model.
+        self.base_model_name = base_model_name
+        # The preview of the full startup command for the default deployment configuration of the model. After selecting the specification and engine, use the corresponding CommandPreview in DescribeModelClassList.
+        self.command_preview = command_preview
+        # The container startup environment variables of the custom model registration.
         self.container_env = container_env
         # The source image address registered by the customer.
         self.custom_image_source = custom_image_source
         # The registration key of the custom model.
         self.custom_model_name = custom_model_name
-        # The deployment specifications registered for the custom model.
+        # The name of the source OSS bucket.
+        self.custom_oss_bucket_name = custom_oss_bucket_name
+        # The path in the source OSS bucket.
+        self.custom_oss_bucket_path = custom_oss_bucket_path
+        # The deployment specification of the custom model registration.
         self.dbinstance_class = dbinstance_class
-        # The direct startup command registered for the custom model.
+        # The default input range code returned by the model catalog. Do not infer this value.
+        self.default_model_input_range = default_model_input_range
+        # The direct startup command of the custom model registration.
         self.direct_command = direct_command
         # The display name of the model.
         self.display_model_name = display_model_name
         # The last modification time of the registration.
         self.gmt_modified = gmt_modified
-        # The supported GPU models.
+        # The supported GPU card types.
         self.gpu_required = gpu_required
         # The image import status. Valid values: Importing, Available, and Failed.
         self.image_import_status = image_import_status
-        # The model service image address registered by the customer.
+        # The image address of the model service registered by the customer.
         self.image_name = image_name
-        # The inference engine registered for the custom model.
+        # The inference engine of the custom model registration.
         self.inference_engine = inference_engine
-        # The minimum CPU requirement.
+        # The minimum CPU.
         self.minimum_cpu = minimum_cpu
-        # The minimum memory requirement.
+        # The minimum memory.
         self.minimum_memory = minimum_memory
+        # The registration ID of the custom model.
+        self.model_id = model_id
+        # The full list of input range codes returned by the model catalog.
+        self.model_input_ranges = model_input_ranges
         # The model name.
         self.model_name = model_name
-        # The startup parameters registered for the custom model.
+        # The startup parameters of the custom model registration.
         self.model_params = model_params
         # The model series.
         self.model_series = model_series
+        # The model billing specification, which may differ from the deployed model name.
+        self.model_spec = model_spec
         # The model type.
         self.model_type = model_type
         # The OSS path of the custom model.
         self.oss_path = oss_path
+        # The ID of the AI cache instance for the PFS source.
+        self.pfs_instance_id = pfs_instance_id
+        # The absolute weight directory for the PFS source.
+        self.pfs_path = pfs_path
+        # The model name in the public weight directory.
+        self.public_weight_id = public_weight_id
+        # The registered storage region.
+        self.region_id = region_id
+        # The registration version fingerprint of the model-level configuration. Pass this value as is to ExpectedRegistrationVersion when modifying the model-level configuration.
+        self.registration_version = registration_version
+        # The weight source. Valid values: oss, pfs, and public.
+        self.source = source
         # The supported GPU models.
         self.supported_gpu_models = supported_gpu_models
         # The model fine-tuning architecture.
@@ -164,6 +206,12 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.base_model_name is not None:
+            result['BaseModelName'] = self.base_model_name
+
+        if self.command_preview is not None:
+            result['CommandPreview'] = self.command_preview
+
         if self.container_env is not None:
             result['ContainerEnv'] = self.container_env
 
@@ -173,8 +221,17 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if self.custom_model_name is not None:
             result['CustomModelName'] = self.custom_model_name
 
+        if self.custom_oss_bucket_name is not None:
+            result['CustomOssBucketName'] = self.custom_oss_bucket_name
+
+        if self.custom_oss_bucket_path is not None:
+            result['CustomOssBucketPath'] = self.custom_oss_bucket_path
+
         if self.dbinstance_class is not None:
             result['DBInstanceClass'] = self.dbinstance_class
+
+        if self.default_model_input_range is not None:
+            result['DefaultModelInputRange'] = self.default_model_input_range
 
         if self.direct_command is not None:
             result['DirectCommand'] = self.direct_command
@@ -205,6 +262,12 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if self.minimum_memory is not None:
             result['MinimumMemory'] = self.minimum_memory
 
+        if self.model_id is not None:
+            result['ModelId'] = self.model_id
+
+        if self.model_input_ranges is not None:
+            result['ModelInputRanges'] = self.model_input_ranges
+
         if self.model_name is not None:
             result['ModelName'] = self.model_name
 
@@ -214,11 +277,32 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if self.model_series is not None:
             result['ModelSeries'] = self.model_series
 
+        if self.model_spec is not None:
+            result['ModelSpec'] = self.model_spec
+
         if self.model_type is not None:
             result['ModelType'] = self.model_type
 
         if self.oss_path is not None:
             result['OssPath'] = self.oss_path
+
+        if self.pfs_instance_id is not None:
+            result['PfsInstanceId'] = self.pfs_instance_id
+
+        if self.pfs_path is not None:
+            result['PfsPath'] = self.pfs_path
+
+        if self.public_weight_id is not None:
+            result['PublicWeightId'] = self.public_weight_id
+
+        if self.region_id is not None:
+            result['RegionId'] = self.region_id
+
+        if self.registration_version is not None:
+            result['RegistrationVersion'] = self.registration_version
+
+        if self.source is not None:
+            result['Source'] = self.source
 
         if self.supported_gpu_models is not None:
             result['SupportedGpuModels'] = self.supported_gpu_models
@@ -230,6 +314,12 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('BaseModelName') is not None:
+            self.base_model_name = m.get('BaseModelName')
+
+        if m.get('CommandPreview') is not None:
+            self.command_preview = m.get('CommandPreview')
+
         if m.get('ContainerEnv') is not None:
             self.container_env = m.get('ContainerEnv')
 
@@ -239,8 +329,17 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if m.get('CustomModelName') is not None:
             self.custom_model_name = m.get('CustomModelName')
 
+        if m.get('CustomOssBucketName') is not None:
+            self.custom_oss_bucket_name = m.get('CustomOssBucketName')
+
+        if m.get('CustomOssBucketPath') is not None:
+            self.custom_oss_bucket_path = m.get('CustomOssBucketPath')
+
         if m.get('DBInstanceClass') is not None:
             self.dbinstance_class = m.get('DBInstanceClass')
+
+        if m.get('DefaultModelInputRange') is not None:
+            self.default_model_input_range = m.get('DefaultModelInputRange')
 
         if m.get('DirectCommand') is not None:
             self.direct_command = m.get('DirectCommand')
@@ -272,6 +371,12 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if m.get('MinimumMemory') is not None:
             self.minimum_memory = m.get('MinimumMemory')
 
+        if m.get('ModelId') is not None:
+            self.model_id = m.get('ModelId')
+
+        if m.get('ModelInputRanges') is not None:
+            self.model_input_ranges = m.get('ModelInputRanges')
+
         if m.get('ModelName') is not None:
             self.model_name = m.get('ModelName')
 
@@ -281,11 +386,32 @@ class DescribeAvailableModelsResponseBodyItems(DaraModel):
         if m.get('ModelSeries') is not None:
             self.model_series = m.get('ModelSeries')
 
+        if m.get('ModelSpec') is not None:
+            self.model_spec = m.get('ModelSpec')
+
         if m.get('ModelType') is not None:
             self.model_type = m.get('ModelType')
 
         if m.get('OssPath') is not None:
             self.oss_path = m.get('OssPath')
+
+        if m.get('PfsInstanceId') is not None:
+            self.pfs_instance_id = m.get('PfsInstanceId')
+
+        if m.get('PfsPath') is not None:
+            self.pfs_path = m.get('PfsPath')
+
+        if m.get('PublicWeightId') is not None:
+            self.public_weight_id = m.get('PublicWeightId')
+
+        if m.get('RegionId') is not None:
+            self.region_id = m.get('RegionId')
+
+        if m.get('RegistrationVersion') is not None:
+            self.registration_version = m.get('RegistrationVersion')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
 
         if m.get('SupportedGpuModels') is not None:
             self.supported_gpu_models = m.get('SupportedGpuModels')
@@ -301,9 +427,9 @@ class DescribeAvailableModelsResponseBodyItemsGpuRequired(DaraModel):
         gpu_min_count: str = None,
         gpu_model: str = None,
     ):
-        # The minimum number of GPUs.
+        # The minimum number of GPU cards.
         self.gpu_min_count = gpu_min_count
-        # The GPU model.
+        # The GPU card type.
         self.gpu_model = gpu_model
 
     def validate(self):

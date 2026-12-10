@@ -14,13 +14,13 @@ class ModifyPolarFsInstanceDescriptionRequest(DaraModel):
     ):
         # The cluster ID.
         # 
-        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the specified region, including cluster IDs.
+        # > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the target region, including cluster IDs.
         self.dbcluster_id = dbcluster_id
         # The description of the PolarFS instance.
         # 
         # This parameter is required.
         self.polar_fs_instance_description = polar_fs_instance_description
-        # The PolarFS instance ID.
+        # The ID of the PolarFS instance.
         # 
         # This parameter is required.
         self.polar_fs_instance_id = polar_fs_instance_id

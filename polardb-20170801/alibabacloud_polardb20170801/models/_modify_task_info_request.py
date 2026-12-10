@@ -16,7 +16,7 @@ class ModifyTaskInfoRequest(DaraModel):
         task_action: str = None,
         task_id: str = None,
     ):
-        # The operation parameters for the task.
+        # The operation parameters of the task.
         self.action_params = action_params
         # The ID of the region where the task is located.
         # 
@@ -25,11 +25,11 @@ class ModifyTaskInfoRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         self.security_token = security_token
-        # The name of the task step to modify. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned.
+        # The name of the task step to be updated. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400).
         self.step_name = step_name
-        # The name of the API operation associated with the task. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned. Usage note: Provide a complete list of valid values or instructions on how to obtain them (such as by calling an associated query API), and correct the current invalid example value CreateDBInstance to an actual valid TaskAction value.
+        # The name of the API operation associated with the task, which is defined by the task center. Currently, only modifySwitchTime is verified and supported. For other values, confirm with the task center or the R&D team before use. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400). The task action names returned by operations such as DescribeTasks cannot be directly used as the TaskAction input parameter for this operation.
         self.task_action = task_action
-        # The ID of the task to modify.
+        # The ID of the task to be updated. The ID is provided by the task center. You can obtain the task ID by calling task query operations such as DescribeTasks, DescribeHistoryTasks, and DescribeScheduleTasks.
         # 
         # This parameter is required.
         self.task_id = task_id

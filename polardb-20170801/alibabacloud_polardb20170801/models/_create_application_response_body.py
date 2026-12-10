@@ -17,6 +17,7 @@ class CreateApplicationResponseBody(DaraModel):
         request_id: str = None,
         resource_available: bool = None,
         resource_group_id: str = None,
+        use_model_space: bool = None,
     ):
         # The application ID.
         self.application_id = application_id
@@ -24,14 +25,16 @@ class CreateApplicationResponseBody(DaraModel):
         self.components = components
         # The application description.
         self.description = description
-        # The ID of the generated order.
+        # The generated order ID.
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id
         # Indicates whether the resources are sufficient. This parameter is returned only when `DryRun` is set to `true`.
         self.resource_available = resource_available
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
+        # Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+        self.use_model_space = use_model_space
 
     def validate(self):
         if self.components:
@@ -67,6 +70,9 @@ class CreateApplicationResponseBody(DaraModel):
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
 
+        if self.use_model_space is not None:
+            result['UseModelSpace'] = self.use_model_space
+
         return result
 
     def from_map(self, m: dict = None):
@@ -94,6 +100,9 @@ class CreateApplicationResponseBody(DaraModel):
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')
+
+        if m.get('UseModelSpace') is not None:
+            self.use_model_space = m.get('UseModelSpace')
 
         return self
 

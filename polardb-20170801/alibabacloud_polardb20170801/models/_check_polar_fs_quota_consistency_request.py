@@ -22,7 +22,7 @@ class CheckPolarFsQuotaConsistencyRequest(DaraModel):
         # * false
         # * true
         self.enable_strict_calculate = enable_strict_calculate
-        # The directory.
+        # The directory path.
         self.path = path
         # The PolarFS instance ID.
         # 

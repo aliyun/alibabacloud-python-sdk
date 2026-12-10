@@ -10,7 +10,7 @@ class EnableAIDBClusterDatasetServiceResponseBody(DaraModel):
         dbcluster_id: str = None,
         request_id: str = None,
     ):
-        # The instance ID of the dataset management service.
+        # The dataset management service instance ID.
         self.dbcluster_id = dbcluster_id
         # The request ID.
         self.request_id = request_id

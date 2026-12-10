@@ -27,27 +27,27 @@ class DescribeDBClusterVersionZonalResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.dbcluster_id = dbcluster_id
-        # The latest version of the database kernel engine.
+        # The latest database engine version.
         self.dblatest_version = dblatest_version
-        # The minor version number of the database engine.
-        # * If `DBVersion` is **8.0**, valid values are:
+        # The minor version of the database engine.
+        # * When `DBVersion` is **8.0**, valid values are:
         #     * **8.0.2**
         #     * **8.0.1**
-        # * If `DBVersion` is **5.7**, the value is **5.7.28**.
+        # * When `DBVersion` is **5.7**, the value is **5.7.28**.
         # 
-        # * If `DBVersion` is **5.6**, the value is **5.6.16**.
+        # * When `DBVersion` is **5.6**, the value is **5.6.16**.
         self.dbminor_version = dbminor_version
-        # The revision version number of the database engine.
+        # The revision version of the database engine.
         self.dbrevision_version = dbrevision_version
         # The list of upgradable versions.
         self.dbrevision_version_list = dbrevision_version_list
-        # The major version number of the database engine. Valid values:
+        # The major version of the database engine. Valid values:
         # 
-        # - 8.0
+        # - 8.0.
         # 
-        # - 5.7
+        # - 5.7.
         # 
-        # - 5.6
+        # - 5.6.
         self.dbversion = dbversion
         # The status of the current database minor version. Valid values:
         # 
@@ -59,21 +59,21 @@ class DescribeDBClusterVersionZonalResponseBody(DaraModel):
         # 
         # - Beta: The current version is a beta release.
         self.dbversion_status = dbversion_status
-        # Indicates whether the current database kernel engine version is the latest version. Valid values:
+        # Indicates whether the current database engine version is the latest version. Valid values:
         # 
-        # - true
+        # - true.
         # 
-        # - false
+        # - false.
         self.is_latest_version = is_latest_version
-        # Indicates whether the current database kernel engine version is the latest version. Valid values:
+        # Indicates whether the current database engine version is the latest version. Valid values:
         # 
-        # - true
+        # - true.
         # 
-        # - false
+        # - false.
         self.is_proxy_latest_version = is_proxy_latest_version
-        # The latest version of PolarProxy.
+        # The latest PolarProxy version.
         self.proxy_latest_version = proxy_latest_version
-        # The version of PolarProxy.
+        # The PolarProxy version.
         self.proxy_revision_version = proxy_revision_version
         # The release status of the PolarProxy version. Valid values:
         # 
@@ -221,7 +221,7 @@ class DescribeDBClusterVersionZonalResponseBodyProxyRevisionVersionList(DaraMode
         # The release notes.
         self.release_note = release_note
         # The release type. Valid values:
-        # * **LTS**: Long-term support version.
+        # * **LTS**: Long-Term Support (LTS) version.
         # * **BETA**: Preview version.
         self.release_type = release_type
         # The revision version code of the PolarProxy engine, which is used to specify the target version for the upgrade.
@@ -285,7 +285,7 @@ class DescribeDBClusterVersionZonalResponseBodyDBRevisionVersionList(DaraModel):
         self.release_type = release_type
         # The revision version code of the database engine, which is used to specify the target version for the upgrade.
         self.revision_version_code = revision_version_code
-        # The revision version number of the database engine.
+        # The revision version of the database engine.
         self.revision_version_name = revision_version_name
 
     def validate(self):

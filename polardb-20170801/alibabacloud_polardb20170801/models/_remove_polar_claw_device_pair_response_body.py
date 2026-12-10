@@ -17,7 +17,7 @@ class RemovePolarClawDevicePairResponseBody(DaraModel):
         self.application_id = application_id
         # The response status code.
         self.code = code
-        # The unique identifier of the device.
+        # The unique device ID.
         self.device_id = device_id
         # The response message.
         self.message = message

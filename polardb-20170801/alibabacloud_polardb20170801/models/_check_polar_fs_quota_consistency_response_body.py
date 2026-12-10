@@ -14,7 +14,7 @@ class CheckPolarFsQuotaConsistencyResponseBody(DaraModel):
     ):
         # The PolarFS instance ID.
         self.polar_fs_instance_id = polar_fs_instance_id
-        # The quota consistency check.
+        # The quota item.
         self.quota_item = quota_item
         # The request ID.
         self.request_id = request_id

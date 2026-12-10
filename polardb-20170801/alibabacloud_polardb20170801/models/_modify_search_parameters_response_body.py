@@ -9,7 +9,7 @@ class ModifySearchParametersResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID. A successful response indicates that the parameter modification task has been accepted, but does not indicate that the parameters have taken effect.
+        # The request ID. A success response indicates that the parameter modification task has been accepted, not that the parameters have taken effect.
         self.request_id = request_id
 
     def validate(self):

@@ -9,7 +9,7 @@ class EnableSearchServerlessResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The unique identifier of the request. This identifier is used to locate the request and is not a background task ID.
+        # The unique identifier of the request. This ID is used to locate the request and is not a background task ID.
         self.request_id = request_id
 
     def validate(self):

@@ -14,24 +14,36 @@ class RegisterAIDBClusterCustomModelResponseBody(DaraModel):
         model_name: str = None,
         model_type: str = None,
         oss_path: str = None,
+        pfs_instance_id: str = None,
+        pfs_path: str = None,
+        public_weight_id: str = None,
         request_id: str = None,
+        source: str = None,
     ):
         # Indicates whether a new registration is created. A value of false indicates that an existing registration is updated.
         self.created = created
-        # The display name and the initial client invocation name.
+        # The display name and the initial name for client invocation.
         self.display_model_name = display_model_name
-        # The import status of the image. The initial value is Importing after the image is registered.
+        # The image import status. The initial value is Importing after registration with an image.
         self.image_import_status = image_import_status
-        # The ID of the model registration.
+        # The model registration ID.
         self.model_id = model_id
-        # The registration key of the custom model.
+        # The custom model registration key.
         self.model_name = model_name
-        # The type of the model.
+        # The model type.
         self.model_type = model_type
         # The normalized OSS path.
         self.oss_path = oss_path
-        # The ID of the request.
+        # The ID of the AI cache instance for the PFS source.
+        self.pfs_instance_id = pfs_instance_id
+        # The absolute weight directory for the PFS source.
+        self.pfs_path = pfs_path
+        # The model name in the public weight directory.
+        self.public_weight_id = public_weight_id
+        # The request ID.
         self.request_id = request_id
+        # The effective weight source.
+        self.source = source
 
     def validate(self):
         pass
@@ -62,8 +74,20 @@ class RegisterAIDBClusterCustomModelResponseBody(DaraModel):
         if self.oss_path is not None:
             result['OssPath'] = self.oss_path
 
+        if self.pfs_instance_id is not None:
+            result['PfsInstanceId'] = self.pfs_instance_id
+
+        if self.pfs_path is not None:
+            result['PfsPath'] = self.pfs_path
+
+        if self.public_weight_id is not None:
+            result['PublicWeightId'] = self.public_weight_id
+
         if self.request_id is not None:
             result['RequestId'] = self.request_id
+
+        if self.source is not None:
+            result['Source'] = self.source
 
         return result
 
@@ -90,8 +114,20 @@ class RegisterAIDBClusterCustomModelResponseBody(DaraModel):
         if m.get('OssPath') is not None:
             self.oss_path = m.get('OssPath')
 
+        if m.get('PfsInstanceId') is not None:
+            self.pfs_instance_id = m.get('PfsInstanceId')
+
+        if m.get('PfsPath') is not None:
+            self.pfs_path = m.get('PfsPath')
+
+        if m.get('PublicWeightId') is not None:
+            self.public_weight_id = m.get('PublicWeightId')
+
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
+
+        if m.get('Source') is not None:
+            self.source = m.get('Source')
 
         return self
 

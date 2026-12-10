@@ -13,22 +13,22 @@ class UnbindResourceControlRequest(DaraModel):
         target_type: str = None,
         target_value: str = None,
     ):
-        # The PolarDB cluster ID.
+        # The ID of the PolarDB cluster.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The region ID of the PolarDB cluster.
-        # >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query region IDs.
+        # The ID of the region where the PolarDB cluster is deployed.
+        # >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view region details.
         self.region_id = region_id
-        # The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.
+        # The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.
         # 
         # This parameter is required.
         self.resource_control_name = resource_control_name
-        # The type of the target to unbind. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.
+        # The type of the disassociation target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.
         # 
         # This parameter is required.
         self.target_type = target_type
-        # The value of the target to unbind. The format is the same as the TargetValue for the corresponding target type in the BindResourceControl operation.
+        # The value of the disassociation target. The format is the same as the TargetValue for the corresponding target type in BindResourceControl.
         # 
         # This parameter is required.
         self.target_value = target_value
