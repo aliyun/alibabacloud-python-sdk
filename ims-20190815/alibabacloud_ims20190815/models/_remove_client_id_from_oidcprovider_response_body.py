@@ -50,6 +50,7 @@ class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider(DaraModel):
         arn: str = None,
         client_ids: str = None,
         create_date: str = None,
+        custom_condition_claims: str = None,
         description: str = None,
         fingerprints: str = None,
         gmt_create: str = None,
@@ -65,15 +66,21 @@ class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider(DaraModel):
         self.client_ids = client_ids
         # The creation time in UTC.
         self.create_date = create_date
+        # The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+        # 
+        # Claim name: The name can contain letters, digits, and the following special characters: `._-`. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+        # 
+        # Claim format: The format can be a string (string) or a string array (array).
+        self.custom_condition_claims = custom_condition_claims
         # The description of the OIDC IdP.
         self.description = description
         # The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
         self.fingerprints = fingerprints
-        # The creation time as a UNIX timestamp.
+        # The creation timestamp.
         self.gmt_create = gmt_create
-        # The update time as a UNIX timestamp.
+        # The update timestamp.
         self.gmt_modified = gmt_modified
-        # The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+        # The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
         # Unit: hours. Valid values: 1 to 168.
         self.issuance_limit_time = issuance_limit_time
         # The issuer URL.
@@ -99,6 +106,9 @@ class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider(DaraModel):
 
         if self.create_date is not None:
             result['CreateDate'] = self.create_date
+
+        if self.custom_condition_claims is not None:
+            result['CustomConditionClaims'] = self.custom_condition_claims
 
         if self.description is not None:
             result['Description'] = self.description
@@ -136,6 +146,9 @@ class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider(DaraModel):
 
         if m.get('CreateDate') is not None:
             self.create_date = m.get('CreateDate')
+
+        if m.get('CustomConditionClaims') is not None:
+            self.custom_condition_claims = m.get('CustomConditionClaims')
 
         if m.get('Description') is not None:
             self.description = m.get('Description')

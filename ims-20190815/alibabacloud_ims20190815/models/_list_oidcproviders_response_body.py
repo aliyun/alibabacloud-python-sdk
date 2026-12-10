@@ -15,16 +15,16 @@ class ListOIDCProvidersResponseBody(DaraModel):
         oidcproviders: main_models.ListOIDCProvidersResponseBodyOIDCProviders = None,
         request_id: str = None,
     ):
-        # Indicates whether the response is truncated. Valid values:
+        # Specifies whether the response is truncated.
         # 
-        # - true
-        # 
-        # - false
+        # Valid values:
+        # - true: The response is truncated.
+        # - false: The response is not truncated.
         self.is_truncated = is_truncated
-        # The `marker`. This parameter is returned only if the value of `IsTruncated` is `true`. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\\`\\`
+        # The marker for the next page of results. This parameter is returned only when `IsTruncated` is set to `true`. If this parameter is returned, you must call this operation again and use the `Marker` value to retrieve the remaining results.
         self.marker = marker
         self.oidcproviders = oidcproviders
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -108,6 +108,7 @@ class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider(DaraModel):
         arn: str = None,
         client_ids: str = None,
         create_date: str = None,
+        custom_condition_claims: str = None,
         description: str = None,
         fingerprints: str = None,
         gmt_create: str = None,
@@ -120,6 +121,7 @@ class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider(DaraModel):
         self.arn = arn
         self.client_ids = client_ids
         self.create_date = create_date
+        self.custom_condition_claims = custom_condition_claims
         self.description = description
         self.fingerprints = fingerprints
         self.gmt_create = gmt_create
@@ -145,6 +147,9 @@ class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider(DaraModel):
 
         if self.create_date is not None:
             result['CreateDate'] = self.create_date
+
+        if self.custom_condition_claims is not None:
+            result['CustomConditionClaims'] = self.custom_condition_claims
 
         if self.description is not None:
             result['Description'] = self.description
@@ -182,6 +187,9 @@ class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider(DaraModel):
 
         if m.get('CreateDate') is not None:
             self.create_date = m.get('CreateDate')
+
+        if m.get('CustomConditionClaims') is not None:
+            self.custom_condition_claims = m.get('CustomConditionClaims')
 
         if m.get('Description') is not None:
             self.description = m.get('Description')

@@ -15,7 +15,7 @@ class SetAccessKeyPolicyResponseBody(DaraModel):
         self.access_key_id = access_key_id
         # The network access restriction policy.
         # 
-        # A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.
+        # The value is a JSON string. For more information, see the AccessKeyPolicy structure description.
         self.access_key_policy = access_key_policy
         # The request ID.
         self.request_id = request_id

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Dict
 
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_ims20190815 import models as main_models
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Ims'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'central'
         self.check_config(config)
         self._endpoint = self.get_endpoint('ims', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -927,6 +931,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_ids):
             query['ClientIds'] = request.client_ids
+        if not DaraCore.is_null(request.custom_condition_claims):
+            query['CustomConditionClaims'] = request.custom_condition_claims
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.fingerprints):
@@ -965,6 +971,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_ids):
             query['ClientIds'] = request.client_ids
+        if not DaraCore.is_null(request.custom_condition_claims):
+            query['CustomConditionClaims'] = request.custom_condition_claims
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
         if not DaraCore.is_null(request.fingerprints):
@@ -7839,6 +7847,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_ids):
             query['ClientIds'] = request.client_ids
+        if not DaraCore.is_null(request.custom_condition_claims):
+            query['CustomConditionClaims'] = request.custom_condition_claims
         if not DaraCore.is_null(request.issuance_limit_time):
             query['IssuanceLimitTime'] = request.issuance_limit_time
         if not DaraCore.is_null(request.new_description):
@@ -7873,6 +7883,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_ids):
             query['ClientIds'] = request.client_ids
+        if not DaraCore.is_null(request.custom_condition_claims):
+            query['CustomConditionClaims'] = request.custom_condition_claims
         if not DaraCore.is_null(request.issuance_limit_time):
             query['IssuanceLimitTime'] = request.issuance_limit_time
         if not DaraCore.is_null(request.new_description):

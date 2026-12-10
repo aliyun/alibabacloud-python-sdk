@@ -10,12 +10,11 @@ class GetServiceCredentialRequest(DaraModel):
         service_credential_id: str = None,
         user_principal_name: str = None,
     ):
-        # The service credential ID.
+        # The ID of the service credential.
         # 
         # This parameter is required.
         self.service_credential_id = service_credential_id
-        # The logon name of the Resource Access Management (RAM) user.
-        # If not specified, the service credential of the current identity that invokes this operation is retrieved.
+        # The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential for the identity that invokes the API is retrieved.
         self.user_principal_name = user_principal_name
 
     def validate(self):

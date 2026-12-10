@@ -9,7 +9,7 @@ class ListPasskeysRequest(DaraModel):
         self,
         user_principal_name: str = None,
     ):
-        # The logon name of the RAM user.
+        # The logon name of the RAM user. A user identifier is required when you call this operation. Specify this parameter when you use the parameters in this document. If this parameter is not provided, the operation returns `MissingUserIdOrUserPrincipalName`.
         self.user_principal_name = user_principal_name
 
     def validate(self):

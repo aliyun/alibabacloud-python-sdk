@@ -12,10 +12,14 @@ class UpdatePasskeyRequest(DaraModel):
         user_principal_name: str = None,
     ):
         # The ID of the passkey.
+        # 
+        # This parameter is required. If you do not specify this parameter, the call fails and returns the error code `MissingPasskeyId`.
         self.passkey_id = passkey_id
         # The name of the passkey.
         self.passkey_name = passkey_name
         # The logon name of the Resource Access Management (RAM) user.
+        # 
+        # This parameter is required. If you do not specify this parameter, the invoke operation failed and a 400 fault is returned.
         self.user_principal_name = user_principal_name
 
     def validate(self):

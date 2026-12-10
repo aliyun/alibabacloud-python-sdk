@@ -15,16 +15,17 @@ class DeleteApplicationAssignmentRequest(DaraModel):
         # 
         # This parameter is required.
         self.app_id = app_id
-        # The user principal name or role name.
+        # The RAM user principal name or role name.
         # 
-        # + User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can query it by calling the `GetUser` or `ListUsers` API operation.
-        # + Role name: You can query it by calling the `ListRoles` API operation of RAM.
+        # + User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can query it by calling the `GetUser` or `ListUsers` API.
+        # + Role name: You can query it by calling the RAM `ListRoles` API.
         # 
         # This parameter is required.
         self.principal_name = principal_name
         # The type of the target principal for the application assignment. Valid values:
-        # - user: The principal is a RAM user. In this case, PrincipalName must be a user principal name.
-        # - role: The principal is a RAM role. In this case, PrincipalName must be a role name.
+        # 
+        # - user: The principal type is RAM user. In this case, PrincipalName must be the user principal name.
+        # - role: The principal type is RAM role. In this case, PrincipalName must be the role name.
         # 
         # This parameter is required.
         self.principal_type = principal_type

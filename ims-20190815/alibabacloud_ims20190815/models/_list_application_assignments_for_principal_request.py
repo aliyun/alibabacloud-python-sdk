@@ -12,19 +12,21 @@ class ListApplicationAssignmentsForPrincipalRequest(DaraModel):
         principal_name: str = None,
         principal_type: str = None,
     ):
-        # The maximum number of entries per page.
+        # The maximum number of results per page.
         self.max_results = max_results
-        # The token used to retrieve the next page of query results. This parameter is not required for the first API call.
+        # The token used to retrieve the next page of results. This parameter is not required for the first call.
         self.next_token = next_token
-        # The principal name of the RAM user or the role name.
+        # The principal name of the RAM user or the name of the RAM role.
         # 
-        # + User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can query it by calling the GetUser or ListUsers API operation.
-        # + Role name: You can query it by calling the RAM ListRoles API operation.
+        # - User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can obtain it by calling the GetUser or ListUsers API operation.
+        # - Role name: You can obtain it by calling the RAM ListRoles API operation.
+        # 
+        # This parameter is required. If you do not specify this parameter, the call fails and the error code `MissingPrincipalName` (400) is returned.
         self.principal_name = principal_name
-        # The type of the target principal for the application assignment. Valid values:
+        # The type of the target principal for the application assignment.
         # 
-        # + user: The principal type is RAM user. In this case, PrincipalName must be the user principal name.
-        # + role: The principal type is RAM role. In this case, PrincipalName must be the role name.
+        # - user: The principal type is RAM user. In this case, PrincipalName must be a user principal name.
+        # - role: The principal type is RAM role. In this case, PrincipalName must be a role name.
         self.principal_type = principal_type
 
     def validate(self):

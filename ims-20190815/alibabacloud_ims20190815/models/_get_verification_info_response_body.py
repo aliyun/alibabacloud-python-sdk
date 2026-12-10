@@ -15,8 +15,12 @@ class GetVerificationInfoResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The security email address information.
+        # 
+        # This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.
         self.security_email_device = security_email_device
         # The secure phone information.
+        # 
+        # This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.
         self.security_phone_device = security_phone_device
 
     def validate(self):

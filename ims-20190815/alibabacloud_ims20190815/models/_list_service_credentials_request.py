@@ -13,19 +13,15 @@ class ListServiceCredentialsRequest(DaraModel):
         service_name: str = None,
         user_principal_name: str = None,
     ):
-        # Specifies whether to query service credentials for all Resource Access Management (RAM) users under the Alibaba Cloud account.
-        # 
-        # When the value is true, you cannot specify UserPrincipalName at the same time.
+        # Specifies whether to query the service credentials of all Resource Access Management (RAM) users under the Alibaba Cloud account. If you set this parameter to true, you cannot specify UserPrincipalName.
         self.all_users = all_users
         # The maximum number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.max_results = max_results
-        # The token used to retrieve the next page of results. This parameter is not required for the first API call.
+        # The token used to retrieve the next page of results. You do not need to specify this parameter for the first API call.
         self.next_token = next_token
         # The Alibaba Cloud service name.
         self.service_name = service_name
-        # The logon name of the Resource Access Management (RAM) user.
-        # 
-        # Queries the service credentials of the specified RAM user.
+        # The logon name of the Resource Access Management (RAM) user. Specify this parameter to query the service credentials of a specific Resource Access Management (RAM) user.
         self.user_principal_name = user_principal_name
 
     def validate(self):

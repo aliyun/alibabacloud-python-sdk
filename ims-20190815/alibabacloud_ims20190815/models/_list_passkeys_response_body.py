@@ -13,7 +13,7 @@ class ListPasskeysResponseBody(DaraModel):
         passkeys: List[main_models.ListPasskeysResponseBodyPasskeys] = None,
         request_id: str = None,
     ):
-        # The information about the passkeys.
+        # The list of passkeys.
         self.passkeys = passkeys
         # The request ID.
         self.request_id = request_id
@@ -60,9 +60,9 @@ class ListPasskeysResponseBodyPasskeys(DaraModel):
         passkey_id: str = None,
         passkey_name: str = None,
     ):
-        # The time when the passkey was created. The value is a timestamp.
+        # The creation timestamp of the passkey.
         self.create_date = create_date
-        # The time when the passkey was last used. The value is a timestamp.
+        # The timestamp when the passkey was last used.
         self.last_use_date = last_use_date
         # The ID of the passkey.
         self.passkey_id = passkey_id

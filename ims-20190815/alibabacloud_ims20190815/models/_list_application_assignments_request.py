@@ -15,9 +15,9 @@ class ListApplicationAssignmentsRequest(DaraModel):
         # 
         # This parameter is required.
         self.app_id = app_id
-        # The maximum number of items per page.
+        # The maximum number of entries per page.
         self.max_results = max_results
-        # The token used to retrieve the next page of results. This field is not required for the first API call.
+        # The token used to retrieve the next page of results. You do not need to specify this parameter for the first call.
         self.next_token = next_token
 
     def validate(self):

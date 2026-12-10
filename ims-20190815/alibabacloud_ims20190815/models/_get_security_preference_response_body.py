@@ -202,7 +202,7 @@ class GetSecurityPreferenceResponseBodySecurityPreferenceMaxIdleDays(DaraModel):
         max_idle_days_for_access_keys: int = None,
         max_idle_days_for_users: int = None,
     ):
-        # The maximum idle period, in days, for a RAM user\\"s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.
+        # The maximum idle period, in days, for a RAM user\"s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.
         self.max_idle_days_for_access_keys = max_idle_days_for_access_keys
         # The maximum idle period (in days) for RAM users. If a RAM user with console login enabled remains inactive (does not log in, excluding SSO logins) for this period, their console login access is automatically disabled on the following day. The default value is 730.
         self.max_idle_days_for_users = max_idle_days_for_users

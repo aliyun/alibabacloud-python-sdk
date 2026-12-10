@@ -13,19 +13,26 @@ class CreateApplicationAssignmentRequest(DaraModel):
     ):
         # The application ID.
         # 
+        # Before calling this operation, the assignment type (`AssignmentType`) of the target application must be set to `OnDemand` (on-demand assignment). Valid values of the assignment type:
+        # 
+        # - `AllowAll`: No assignment is required. All RAM users and roles are allowed to access the application.
+        # - `OnDemand`: On-demand assignment. RAM users and roles can access the application only after it is assigned to them.
+        # 
+        # If the current assignment type of the target application is `AllowAll`, you must first call `SetApplicationAssignmentType` to switch it to `OnDemand`, and then call this operation to assign the application to the specified principal. You can call `GetApplicationProvisionInfo` or `ListApplicationProvisionInfos` to query the current assignment type of the target application.
+        # 
         # This parameter is required.
         self.app_id = app_id
         # The principal name of the RAM user or the role name.
         # 
-        # + User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can query it by calling the `GetUser` or `ListUsers` API.
-        # + Role name: You can query it by calling the RAM `ListRoles` API.
+        # - User principal name: The format is `<username>@<account-id>.onaliyun.com`. You can obtain it by calling the `GetUser` or `ListUsers` operation.
+        # - Role name: You can obtain it by calling the RAM `ListRoles` operation.
         # 
         # This parameter is required.
         self.principal_name = principal_name
-        # The type of the target principal for the application assignment. Valid values:
+        # The type of the principal to which the application is assigned.
         # 
-        # + user: The principal is a RAM user. In this case, PrincipalName must be the user principal name.
-        # + role: The principal is a RAM role. In this case, PrincipalName must be the role name.
+        # - user: The principal is a RAM user. In this case, PrincipalName must be the user principal name.
+        # - role: The principal is a RAM role. In this case, PrincipalName must be the role name.
         # 
         # This parameter is required.
         self.principal_type = principal_type

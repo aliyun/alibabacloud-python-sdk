@@ -57,20 +57,19 @@ class GetServiceCredentialResponseBodyServiceCredential(DaraModel):
     ):
         # The creation time.
         # 
-        # Format: RFC 3339 (UTC), for example, 2026-03-15T09:20:58Z.
+        # Format: RFC 3339 (UTC). Example: 2026-03-15T09:20:58Z.
         self.create_time = create_time
-        # The expiration time.
-        # This field is not returned for permanent service credentials.
+        # The expiration time. This field is not returned for permanently valid service credentials.
         # 
-        # Format: RFC 3339 (UTC), for example, 2026-04-15T09:20:58Z.
+        # Format: RFC 3339 (UTC). Example: 2026-04-15T09:20:58Z.
         self.expiration_time = expiration_time
-        # The service credential ID.
+        # The ID of the service credential.
         self.service_credential_id = service_credential_id
-        # The service credential name.
+        # The name of the service credential.
         self.service_credential_name = service_credential_name
         # The Alibaba Cloud service name.
         self.service_name = service_name
-        # The service credential status.
+        # The status of the service credential.
         self.status = status
         # The logon name of the Resource Access Management (RAM) user.
         self.user_principal_name = user_principal_name

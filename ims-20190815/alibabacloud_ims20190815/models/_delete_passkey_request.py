@@ -12,9 +12,11 @@ class DeletePasskeyRequest(DaraModel):
     ):
         # The ID of the passkey.
         # 
-        # This parameter is actually required. If you do not specify this parameter, the call fails and the error code `MissingPasskeyId` is returned.
+        # This parameter is required. If you do not specify this parameter, the call fails and the `MissingPasskeyId` error code is returned.
         self.passkey_id = passkey_id
         # The logon name of the Resource Access Management (RAM) user.
+        # 
+        # This parameter is required. If you do not specify this parameter, the call fails and the `MissingUserIdOrUserPrincipalName` error code is returned.
         self.user_principal_name = user_principal_name
 
     def validate(self):

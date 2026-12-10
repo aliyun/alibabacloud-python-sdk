@@ -16,9 +16,9 @@ class ListApplicationAssignmentsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.application_assignment = application_assignment
-        # The maximum number of items per page.
+        # The maximum number of entries per page.
         self.max_results = max_results
-        # This parameter is returned only when the response is truncated. To retrieve the remaining content in subsequent API calls, use the NextToken value.
+        # This parameter is returned only when the results are truncated. To retrieve the remaining results, use the NextToken value in the next call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

@@ -16,7 +16,7 @@ class ListServiceCredentialsResponseBody(DaraModel):
         request_id: str = None,
         service_credentials: List[main_models.ListServiceCredentialsResponseBodyServiceCredentials] = None,
     ):
-        # Indicates whether there is a next page.
+        # Indicates whether more results are available.
         self.is_truncated = is_truncated
         # The maximum number of entries per page.
         self.max_results = max_results
@@ -90,13 +90,9 @@ class ListServiceCredentialsResponseBodyServiceCredentials(DaraModel):
         status: str = None,
         user_principal_name: str = None,
     ):
-        # The time when the service credential was created.
-        # 
-        # Format: RFC 3339 (UTC). Example: 2026-05-07T05:49:57Z.
+        # The creation time. The time follows the RFC 3339 standard in UTC, for example, 2026-05-07T05:49:57Z.
         self.create_time = create_time
-        # The expiration time. This field is not returned for permanent service credentials.
-        # 
-        # Format: RFC 3339 (UTC). Example: 2026-06-07T05:49:57Z.
+        # The expiration time. This field is not returned for service credentials that never expire. The time follows the RFC 3339 standard in UTC, for example, 2026-06-07T05:49:57Z.
         self.expiration_time = expiration_time
         # The ID of the service credential.
         self.service_credential_id = service_credential_id

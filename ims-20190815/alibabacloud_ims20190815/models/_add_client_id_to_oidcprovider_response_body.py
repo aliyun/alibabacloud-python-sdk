@@ -11,7 +11,7 @@ class AddClientIdToOIDCProviderResponseBody(DaraModel):
         oidcprovider: main_models.AddClientIdToOIDCProviderResponseBodyOIDCProvider = None,
         request_id: str = None,
     ):
-        # The information about the OIDC IdP.
+        # The OIDC IdP information.
         self.oidcprovider = oidcprovider
         # The request ID.
         self.request_id = request_id
@@ -52,6 +52,7 @@ class AddClientIdToOIDCProviderResponseBodyOIDCProvider(DaraModel):
         arn: str = None,
         client_ids: str = None,
         create_date: str = None,
+        custom_condition_claims: str = None,
         description: str = None,
         fingerprints: str = None,
         gmt_create: str = None,
@@ -61,27 +62,34 @@ class AddClientIdToOIDCProviderResponseBodyOIDCProvider(DaraModel):
         oidcprovider_name: str = None,
         update_date: str = None,
     ):
-        # The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+        # The ARN of the OIDC IdP.
         self.arn = arn
         # The client IDs. Multiple client IDs are separated by commas (,).
         self.client_ids = client_ids
-        # The time when the OIDC IdP was created. The time is displayed in UTC.
+        # The creation time in UTC.
         self.create_date = create_date
+        # The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.
+        # 
+        # Claim name: The value can contain letters, digits, and the following special characters: `._-`. The value can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+        # 
+        # Claim format: Valid values: string and array.
+        self.custom_condition_claims = custom_condition_claims
         # The description of the OIDC IdP.
         self.description = description
         # The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
         self.fingerprints = fingerprints
-        # The time when the OIDC IdP was created. The value is a UNIX timestamp.
+        # The creation timestamp.
         self.gmt_create = gmt_create
-        # The time when the OIDC IdP was modified. The value is a UNIX timestamp.
+        # The update timestamp.
         self.gmt_modified = gmt_modified
-        # The earliest time when an external IdP is allowed to issue an ID token. If the value of the iat field in the ID token is greater than the current time by more than this value, the request is rejected. Unit: hours. Valid values: 1 to 168.
+        # The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+        # Unit: hours. Valid values: 1 to 168.
         self.issuance_limit_time = issuance_limit_time
         # The issuer URL.
         self.issuer_url = issuer_url
         # The name of the OIDC IdP.
         self.oidcprovider_name = oidcprovider_name
-        # The time when the OIDC IdP was modified. The time is displayed in UTC.
+        # The update time in UTC.
         self.update_date = update_date
 
     def validate(self):
@@ -100,6 +108,9 @@ class AddClientIdToOIDCProviderResponseBodyOIDCProvider(DaraModel):
 
         if self.create_date is not None:
             result['CreateDate'] = self.create_date
+
+        if self.custom_condition_claims is not None:
+            result['CustomConditionClaims'] = self.custom_condition_claims
 
         if self.description is not None:
             result['Description'] = self.description
@@ -137,6 +148,9 @@ class AddClientIdToOIDCProviderResponseBodyOIDCProvider(DaraModel):
 
         if m.get('CreateDate') is not None:
             self.create_date = m.get('CreateDate')
+
+        if m.get('CustomConditionClaims') is not None:
+            self.custom_condition_claims = m.get('CustomConditionClaims')
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
