@@ -15,21 +15,19 @@ class LlmSmartCallEncryptResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the access denied error.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
-        # The request status code. A value of \\"ok\\" indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # The response data.
+        # The returned result.
         self.data = data
-        # A description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
-        # 
-        # - **true**: The API call was successful.
-        # 
-        # - **false**: The API call failed.
+        # Indicates whether the API operation was called successfully. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

@@ -13,15 +13,15 @@ class EncryptPhoneNumResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A return value of 200 indicates that the Request Succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # The ciphertext after encryption.
+        # The ciphertext.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API Call Succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):

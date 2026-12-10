@@ -16,15 +16,17 @@ class GetHotlineMessageLogResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request succeeded.
         self.code = code
-        # Voice messages.
+        # The voice message information.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call succeeded. Valid values:
+        # - **true**: The call succeeded.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -97,9 +99,9 @@ class GetHotlineMessageLogResponseBodyData(DaraModel):
         self.end_time = end_time
         # The record ID.
         self.mid = mid
-        # The sender type. Valid values:  
-        # - **1**: Membership  
-        # - **2**: Agent
+        # The sender type. Valid values:
+        # - **1**: member
+        # - **2**: agent
         self.sender_type = sender_type
         # The start time.
         self.start_time = start_time

@@ -16,17 +16,17 @@ class ListDialogResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Request status code. A return value of OK indicates that the request succeeded.
+        # The request status code. A value of OK indicates that the request is successful.
         self.code = code
-        # Call interaction content.
+        # The call interaction content.
         self.data = data
-        # Status code description.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the operation was called successfully. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -90,19 +90,19 @@ class ListDialogResponseBodyData(DaraModel):
         tag: str = None,
         time: str = None,
     ):
-        # Dialogue content.
+        # The script content.
         self.content = content
-        # File Type.
+        # The node type.
         self.node_type = node_type
-        # Speaking role. Valid values:
+        # The role of the speaker. Valid values:
         # 
-        # - robot: Bot.
+        # - robot: The speaker is a robot.
         # 
-        # - user: User.
+        # - user: The speaker is a user.
         self.role = role
-        # Intent label.
+        # The intent tag.
         self.tag = tag
-        # Start Time. UNIX timestamp format, in milliseconds.
+        # The start time. The value is a timestamp in milliseconds.
         self.time = time
 
     def validate(self):

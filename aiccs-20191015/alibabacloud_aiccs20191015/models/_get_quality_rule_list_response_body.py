@@ -16,10 +16,15 @@ class GetQualityRuleListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The quality check rule information.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -76,9 +81,13 @@ class GetQualityRuleListResponseBodyData(DaraModel):
         quality_rule_list: List[main_models.GetQualityRuleListResponseBodyDataQualityRuleList] = None,
         total: int = None,
     ):
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The list of rule details.
         self.quality_rule_list = quality_rule_list
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -137,11 +146,21 @@ class GetQualityRuleListResponseBodyDataQualityRuleList(DaraModel):
         rule_id: int = None,
         rule_tag: int = None,
     ):
+        # The keywords.
         self.key_words = key_words
+        # The keyword match type. Valid values:	
+        # 
+        # - **1**: Any keyword appears.
+        # - **2**: All keywords appear.
+        # - **3**: No keywords appear.
         self.match_type = match_type
+        # The name of the rule.
         self.name = name
+        # The time when the rule was created.
         self.rule_create_time = rule_create_time
+        # The ID of the rule.
         self.rule_id = rule_id
+        # The tag of the rule.
         self.rule_tag = rule_tag
 
     def validate(self):

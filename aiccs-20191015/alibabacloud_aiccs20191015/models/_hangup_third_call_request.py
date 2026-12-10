@@ -14,21 +14,21 @@ class HangupThirdCallRequest(DaraModel):
         instance_id: str = None,
         job_id: str = None,
     ):
-        # Agent account name (agent logon name)
+        # The name of the agent account, which is the logon name of the agent.
         # 
         # This parameter is required.
         self.account_name = account_name
-        # The acid from the WebSocket after an incoming call
+        # The acid value in the WebSocket after an inbound call.
         self.call_id = call_id
-        # Unique ID of the customer request, used for idempotency validation; can be generated using UUID
+        # The unique ID of the client request, which is used to ensure idempotence. You can use a UUID to generate the ID.
         self.client_token = client_token
-        # The connId from the WebSocket after an incoming call
+        # The connId value in the WebSocket after an inbound call.
         self.connection_id = connection_id
-        # Artificial Intelligence Cloud Call Service (AICCS) instance ID, visible in the Artificial Intelligence Cloud Call Service console
+        # The ID of the AICCS instance. You can view the instance ID in the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The jobId from the WebSocket after an incoming call
+        # The jobId value in the WebSocket after an inbound call.
         self.job_id = job_id
 
     def validate(self):

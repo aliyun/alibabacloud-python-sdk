@@ -32,7 +32,7 @@ class CreateAiCallTaskShrinkRequest(DaraModel):
         task_start_time: int = None,
         virtual_number: str = None,
     ):
-        # The code of the agent that has been published.
+        # The code of the online agent.
         self.agent_id = agent_id
         # The application code. This parameter is used when the creation source is engine.
         self.application_code = application_code
@@ -40,19 +40,19 @@ class CreateAiCallTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.call_day_shrink = call_day_shrink
-        # The expiration date of outbound call details (specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+        # The expiration date for outbound call details, which is the specific cutoff time. Format: YYYY-MM-DD HH:mm:ss.
         self.call_expire_date = call_expire_date
-        # The expiration duration of outbound call details. Unit: minutes.
+        # The expiration duration for outbound call details. Unit: minutes.
         self.call_expire_minutes = call_expire_minutes
-        # The outbound call validity type. Valid values:
+        # The validity period type for outbound calls. Valid values:
         # 
-        # 0: Permanently valid.
-        # 1: Valid for a specified duration after import.
-        # 2: Valid until a specified date.
+        # 0: Long-term valid.
+        # 1: Valid for a period of time after import.
+        # 2: Valid until a specified time.
         self.call_expire_type = call_expire_type
-        # The retry interval. Unit: minutes. The maximum value is 720 minutes.
+        # The retry interval. Unit: minutes. The maximum value is 720.
         self.call_retry_interval = call_retry_interval
-        # The list of retry reasons for failed calls.
+        # The list of reasons for retrying failed calls.
         self.call_retry_reason_shrink = call_retry_reason_shrink
         # The number of retries. The maximum value is 3.
         self.call_retry_times = call_retry_times
@@ -60,6 +60,7 @@ class CreateAiCallTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.call_time_shrink = call_time_shrink
+        # The list of callable time periods. Each element is represented as a JSON string that contains startTime and endTime.
         self.callable_time_shrink = callable_time_shrink
         # The line encoding.
         self.line_encoding = line_encoding
@@ -67,9 +68,9 @@ class CreateAiCallTaskShrinkRequest(DaraModel):
         self.line_phone_num = line_phone_num
         # Specifies whether to enable retry. Valid values:
         # 
-        # - true: Enabled.
+        # - true: Yes.
         # 
-        # - false (default): Disabled.
+        # - false: No. Default value.
         self.miss_call_retry = miss_call_retry
         self.owner_id = owner_id
         # The number type. This parameter is used when the creation source is engine. Valid values:
@@ -86,21 +87,21 @@ class CreateAiCallTaskShrinkRequest(DaraModel):
         # 
         # - 1: Created by an engine.
         self.source = source
-        # The start type. Valid values:
+        # The start mode. Valid values:
         # 
-        # - IMMEDIATE: Start immediately.
+        # - IMMEDIATE: Starts immediately.
         # 
-        # - SCHEDULE: Start at a scheduled time.
+        # - SCHEDULE: Starts at a scheduled time.
         # 
         # This parameter is required.
         self.start_type = start_type
         # The task concurrency. The maximum value is 500.
         self.task_cps = task_cps
-        # The task name. The name must be unique within the same account.
+        # The name of the task. The name must be unique within the same account.
         # 
         # This parameter is required.
         self.task_name = task_name
-        # The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+        # The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
         self.task_start_time = task_start_time
         # The service instance used for outbound calls.
         self.virtual_number = virtual_number

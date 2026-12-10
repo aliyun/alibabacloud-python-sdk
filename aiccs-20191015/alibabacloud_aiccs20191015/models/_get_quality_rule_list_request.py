@@ -11,9 +11,13 @@ class GetQualityRuleListRequest(DaraModel):
         page_no: int = None,
         page_size: int = None,
     ):
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The current page number. Default value: **1**.
         self.page_no = page_no
+        # The number of entries per page. Default value: **10**.
         self.page_size = page_size
 
     def validate(self):

@@ -9,6 +9,8 @@ class GetQualityRuleTagListRequest(DaraModel):
         self,
         instance_id: str = None,
     ):
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
 

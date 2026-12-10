@@ -14,10 +14,15 @@ class CreateQualityProjectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The quality check task information.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -73,8 +78,11 @@ class CreateQualityProjectResponseBodyData(DaraModel):
         project_id: int = None,
         version: int = None,
     ):
+        # The instance ID.
         self.instance_id = instance_id
+        # The ID of the quality check task.
         self.project_id = project_id
+        # The version number of the quality check task.
         self.version = version
 
     def validate(self):

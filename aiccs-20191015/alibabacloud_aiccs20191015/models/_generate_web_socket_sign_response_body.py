@@ -14,19 +14,19 @@ class GenerateWebSocketSignResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # MessageBox message channel signature code.
+        # The MessageBox message channel signature code.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API operation is called successfully. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

@@ -16,10 +16,15 @@ class GetQualityRuleTagListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The list of rule tags.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):
@@ -80,7 +85,9 @@ class GetQualityRuleTagListResponseBodyData(DaraModel):
         rule_tag_id: int = None,
         rule_tag_name: str = None,
     ):
+        # The ID of the rule tag.
         self.rule_tag_id = rule_tag_id
+        # The name of the rule tag.
         self.rule_tag_name = rule_tag_name
 
     def validate(self):

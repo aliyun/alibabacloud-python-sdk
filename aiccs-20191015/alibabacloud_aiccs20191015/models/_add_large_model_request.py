@@ -22,7 +22,7 @@ class AddLargeModelRequest(DaraModel):
     ):
         # The authorization code.
         self.auth_code = auth_code
-        # The base model.
+        # The foundation model.
         self.base_model = base_model
         # The model name.
         self.model_name = model_name
@@ -33,9 +33,9 @@ class AddLargeModelRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The temperature.
         self.temperature = temperature
-        # The `top-k` value.
+        # topK
         self.top_k = top_k
-        # The `top-p` value.
+        # topP
         self.top_p = top_p
 
     def validate(self):

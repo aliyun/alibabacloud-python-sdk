@@ -23,26 +23,53 @@ class EditQualityProjectRequest(DaraModel):
         time_range_end: str = None,
         time_range_start: str = None,
     ):
+        # The list of quality inspection rules.
+        # 
         # This parameter is required.
         self.analysis_ids = analysis_ids
+        # The list of session channels.
+        # 
         # This parameter is required.
         self.channel_touch_type = channel_touch_type
+        # The check frequency type. Valid values:
+        # - **1**: Periodic quality inspection.
+        # - **4**: Temporary quality inspection.
+        # 
         # This parameter is required.
         self.check_freq_type = check_freq_type
+        # The list of departments.
         self.dep_list = dep_list
+        # The list of skill groups.
         self.group_list = group_list
+        # The instance ID.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.project_id = project_id
+        # The name of the quality inspection task.
+        # 
         # This parameter is required.
         self.project_name = project_name
+        # The version of the quality inspection task.
+        # 
         # This parameter is required.
         self.project_version = project_version
+        # The quality inspection scope. Valid values:
+        # 
+        # - **1**: Instance (all skill groups).
+        # - **2**: Department or skill group list.
+        # - **3**: Customer service representative list.
+        # 
         # This parameter is required.
         self.scope_type = scope_type
+        # The list of customer service representatives.
         self.servicer_list = servicer_list
+        # The end time of the temporary quality inspection session. The value is a timestamp in milliseconds.
         self.time_range_end = time_range_end
+        # The start time of the temporary quality inspection session. The value is a timestamp in milliseconds.
         self.time_range_start = time_range_start
 
     def validate(self):

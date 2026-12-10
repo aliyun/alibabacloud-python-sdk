@@ -11,10 +11,16 @@ class InsertTaskDetailRequest(DaraModel):
         instance_id: str = None,
         outbound_task_id: int = None,
     ):
+        # The outbound call information.
+        # 
         # This parameter is required.
         self.call_infos = call_infos
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the outbound task.
+        # 
         # This parameter is required.
         self.outbound_task_id = outbound_task_id
 

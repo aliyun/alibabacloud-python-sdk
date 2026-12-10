@@ -12,15 +12,15 @@ class TransferCallToSkillGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Error encoding.
+        # The error code.
         self.code = code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

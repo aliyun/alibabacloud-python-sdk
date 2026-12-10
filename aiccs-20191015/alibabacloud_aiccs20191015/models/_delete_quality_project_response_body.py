@@ -13,10 +13,15 @@ class DeleteQualityProjectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The returned data.
         self.data = data
+        # The status code description.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

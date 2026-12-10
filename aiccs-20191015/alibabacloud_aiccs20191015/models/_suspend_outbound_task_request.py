@@ -10,8 +10,12 @@ class SuspendOutboundTaskRequest(DaraModel):
         instance_id: str = None,
         outbound_task_id: int = None,
     ):
+        # Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from the AICCS console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the outbound call task.
+        # 
         # This parameter is required.
         self.outbound_task_id = outbound_task_id
 

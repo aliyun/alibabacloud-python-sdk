@@ -13,15 +13,15 @@ class AddHotlineNumberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):

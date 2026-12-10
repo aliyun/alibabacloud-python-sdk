@@ -16,17 +16,17 @@ class GetDepGroupTreeDataResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code. A value of Success indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Department information.
+        # The department information.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -92,7 +92,7 @@ class GetDepGroupTreeDataResponseBodyData(DaraModel):
         self.dep_group_id = dep_group_id
         # The department name.
         self.dep_group_name = dep_group_name
-        # Skill group data.
+        # The skill group data.
         self.group_dtos = group_dtos
 
     def validate(self):
@@ -141,7 +141,7 @@ class GetDepGroupTreeDataResponseBodyDataGroupDTOS(DaraModel):
         name: str = None,
         skill_group_id: int = None,
     ):
-        # The name of the skill group.
+        # The skill group name.
         self.name = name
         # The skill group ID.
         self.skill_group_id = skill_group_id

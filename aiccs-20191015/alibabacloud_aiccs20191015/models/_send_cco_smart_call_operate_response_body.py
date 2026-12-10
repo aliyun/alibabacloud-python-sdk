@@ -12,15 +12,15 @@ class SendCcoSmartCallOperateResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # Request status code. A return value of OK indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # Result of the command execution.  
-        # - **true**: The command executed successfully.  
-        # - **false**: The command execution failed.
+        # The result of the command execution.
+        # - **true**: The command is executed successfully.
+        # - **false**: The command execution fails.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

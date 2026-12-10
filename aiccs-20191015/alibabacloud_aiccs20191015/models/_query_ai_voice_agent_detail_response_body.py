@@ -17,19 +17,19 @@ class QueryAiVoiceAgentDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
-        # The agent details.
+        # The agent details data.
         self.data = data
         # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call is successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # Indicates whether the API call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -97,7 +97,7 @@ class QueryAiVoiceAgentDetailResponseBodyData(DaraModel):
         status: int = None,
         voice_style_name: str = None,
     ):
-        # The agent ID.
+        # The ID of the agent.
         self.agent_id = agent_id
         # The agent name.
         self.agent_name = agent_name
@@ -113,7 +113,7 @@ class QueryAiVoiceAgentDetailResponseBodyData(DaraModel):
         self.knowledge_name = knowledge_name
         # The agent status.
         self.status = status
-        # The language style name.
+        # The voice style name.
         self.voice_style_name = voice_style_name
 
     def validate(self):
@@ -221,19 +221,19 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig(DaraModel):
         self.basic_task_description = basic_task_description
         # The business scenario.
         self.business_type = business_type
-        # The list of subtask configurations.
+        # The list of child task configurations.
         self.child_task_list = child_task_list
-        # Indicates whether custom exception handling is enabled.
+        # Specifies whether to enable custom exception handling.
         self.custom_exception_enable = custom_exception_enable
         # The custom exception file ID.
         self.custom_exception_file_id = custom_exception_file_id
-        # The name of the custom exception file.
+        # The custom exception file name.
         self.custom_exception_file_name = custom_exception_file_name
         # **[Deprecated]** This field is deprecated and will be removed in the future.
         self.custom_exception_list = custom_exception_list
         # **[Deprecated]** This field is deprecated and will be removed in the future.
         self.custom_exception_url_path = custom_exception_url_path
-        # The language style.
+        # The voice style.
         self.custom_exception_voice_style = custom_exception_voice_style
         # The description of the advanced task flow.
         self.flow_desc = flow_desc
@@ -241,23 +241,23 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig(DaraModel):
         self.knowledge_doc_id_list = knowledge_doc_id_list
         # The list of knowledge document names.
         self.knowledge_doc_name_list = knowledge_doc_name_list
-        # The list of original file names of knowledge base documents.
+        # The list of original file names for knowledge base documents.
         self.knowledge_doc_original_name_list = knowledge_doc_original_name_list
-        # Indicates whether a knowledge base is associated.
+        # Specifies whether to associate a knowledge base.
         self.knowledge_enable = knowledge_enable
         # The knowledge base ID.
         self.knowledge_id = knowledge_id
         # The main intent configuration.
         self.main_purpose = main_purpose
-        # The output tag configurations.
+        # The output tag configuration.
         self.output_tag_config = output_tag_config
         # The call variable configuration.
         self.phone_tag_config = phone_tag_config
-        # The opening statement.
+        # The opening remark.
         self.prologue = prologue
-        # The URL of the opening greeting recording audio file. This field has a value only when StartWordType is set to 1.
+        # The URL of the opening remark audio file. This field has a value only when StartWordType is set to 1.
         self.recording_file = recording_file
-        # The opening statement type. Valid values: 0: text. 1: recording.
+        # The opening remark type. Valid values: 0: Text. 1: Recording.
         self.start_word_type = start_word_type
         # The system role.
         self.sys_role = sys_role
@@ -478,13 +478,13 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConf
         self.id = id
         # The variable description.
         self.phone_tag_description = phone_tag_description
-        # The list of enumeration values for the variable. This field is present only when the variable value type is ENUM.
+        # The list of enumerated values for the variable. This field is available only when the variable value type is ENUM.
         self.phone_tag_enum = phone_tag_enum
         # The variable key name.
         self.phone_tag_key = phone_tag_key
         # The Chinese name of the variable.
         self.phone_tag_name = phone_tag_name
-        # Indicates whether the variable is required.
+        # Specifies whether the variable is required.
         self.phone_tag_required = phone_tag_required
         # The source of the call variable.
         self.phone_tag_source = phone_tag_source
@@ -568,11 +568,11 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConf
         id: str = None,
         value: str = None,
     ):
-        # The description of the enumeration value.
+        # The description of the enumerated value.
         self.description = description
         # The unique ID of the enum value.
         self.id = id
-        # The enumeration value.
+        # The enumerated value.
         self.value = value
 
     def validate(self):
@@ -736,7 +736,7 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurpose(
     ):
         # The main intent ID.
         self.id = id
-        # The description of the main intent.
+        # The main intent description.
         self.main_purpose_description = main_purpose_description
         # The list of valid values for the main intent.
         self.main_purpose_enum = main_purpose_enum
@@ -905,11 +905,11 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChildTaskLis
         child_task_name: str = None,
         id: str = None,
     ):
-        # The subtask description.
+        # The child task description.
         self.child_task_description = child_task_description
-        # The subtask name.
+        # The child task name.
         self.child_task_name = child_task_name
-        # The unique ID of the subtask.
+        # The unique ID of the child task.
         self.id = id
 
     def validate(self):
@@ -948,11 +948,14 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig(DaraModel):
     def __init__(
         self,
         event_config: main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig = None,
+        hangup_config: main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig = None,
         tts_config: main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig = None,
         vocab_id: str = None,
     ):
         # The call event configuration.
         self.event_config = event_config
+        # The hang-up configuration.
+        self.hangup_config = hangup_config
         # The TTS configuration.
         self.tts_config = tts_config
         # The hot word ID.
@@ -961,6 +964,8 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig(DaraModel):
     def validate(self):
         if self.event_config:
             self.event_config.validate()
+        if self.hangup_config:
+            self.hangup_config.validate()
         if self.tts_config:
             self.tts_config.validate()
 
@@ -971,6 +976,9 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig(DaraModel):
             result = _map
         if self.event_config is not None:
             result['EventConfig'] = self.event_config.to_map()
+
+        if self.hangup_config is not None:
+            result['HangupConfig'] = self.hangup_config.to_map()
 
         if self.tts_config is not None:
             result['TtsConfig'] = self.tts_config.to_map()
@@ -985,6 +993,10 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig(DaraModel):
         if m.get('EventConfig') is not None:
             temp_model = main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig()
             self.event_config = temp_model.from_map(m.get('EventConfig'))
+
+        if m.get('HangupConfig') is not None:
+            temp_model = main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig()
+            self.hangup_config = temp_model.from_map(m.get('HangupConfig'))
 
         if m.get('TtsConfig') is not None:
             temp_model = main_models.QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig()
@@ -1009,32 +1021,32 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig(Dar
         voice_code: str = None,
         voice_type: str = None,
     ):
-        # Indicates whether background sound is enabled.
+        # Specifies whether to enable background sound.
         self.background_enabled = background_enabled
         # The background sound ID.
         self.background_sound = background_sound
-        # The background sound volume. Valid values: 0: low. 1: medium. 2: high.
+        # The background sound volume. Valid values: 0 (low), 1 (medium), and 2 (high).
         self.background_volume = background_volume
-        # Indicates whether audio mixing is enabled.
+        # Specifies whether to enable audio mixing.
         self.mixing_enabled = mixing_enabled
         # The mixing template ID.
         self.mixing_template = mixing_template
-        # The voice speed during TTS playback.
+        # The TTS playback speed.
         # 
         # > 
         # > - Valid values: -200 to 200. Default value: 0.
-        # > - If no value is specified, the voice speed configured in the large model application is used by default.
+        # > - If you do not specify a value, the voice speed configured for the large language model application is used by default.
         self.tts_speed = tts_speed
         # The voice style.
         self.tts_style = tts_style
         # The TTS playback volume.
         # > 
         # > - Valid values: 0 to 100. Default value: 0.
-        # > - If no value is specified, the volume configured in the large model application is used by default.
+        # > - If you do not specify a value, the volume configured for the large language model application is used by default.
         self.tts_volume = tts_volume
         # The voice code.
         self.voice_code = voice_code
-        # The voice type. Valid values: SYSTEM: system voice. COSYCLONE: cloned voice. BL-CUSTOM: custom premium cloned voice.
+        # The voice type. Valid values: SYSTEM (system voice), COSYCLONE (cloned voice), and BL-CUSTOM (custom premium cloned voice).
         self.voice_type = voice_type
 
     def validate(self):
@@ -1111,6 +1123,70 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig(Dar
 
         return self
 
+class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig(DaraModel):
+    def __init__(
+        self,
+        allow_interrupt: bool = None,
+        custom_judge_prompt: str = None,
+        judge_mode: str = None,
+        keywords: List[str] = None,
+        model_judge_timing: str = None,
+    ):
+        # Specifies whether the hang-up can be interrupted and canceled by the user.
+        self.allow_interrupt = allow_interrupt
+        # The editable business judgment rule snippet.
+        self.custom_judge_prompt = custom_judge_prompt
+        # The hang-up judgment mode.
+        self.judge_mode = judge_mode
+        # The hang-up keywords.
+        self.keywords = keywords
+        # The evaluation timing of the hang-up model.
+        self.model_judge_timing = model_judge_timing
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.allow_interrupt is not None:
+            result['AllowInterrupt'] = self.allow_interrupt
+
+        if self.custom_judge_prompt is not None:
+            result['CustomJudgePrompt'] = self.custom_judge_prompt
+
+        if self.judge_mode is not None:
+            result['JudgeMode'] = self.judge_mode
+
+        if self.keywords is not None:
+            result['Keywords'] = self.keywords
+
+        if self.model_judge_timing is not None:
+            result['ModelJudgeTiming'] = self.model_judge_timing
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AllowInterrupt') is not None:
+            self.allow_interrupt = m.get('AllowInterrupt')
+
+        if m.get('CustomJudgePrompt') is not None:
+            self.custom_judge_prompt = m.get('CustomJudgePrompt')
+
+        if m.get('JudgeMode') is not None:
+            self.judge_mode = m.get('JudgeMode')
+
+        if m.get('Keywords') is not None:
+            self.keywords = m.get('Keywords')
+
+        if m.get('ModelJudgeTiming') is not None:
+            self.model_judge_timing = m.get('ModelJudgeTiming')
+
+        return self
+
 class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig(DaraModel):
     def __init__(
         self,
@@ -1121,26 +1197,26 @@ class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig(D
         mute_hangup_num: int = None,
         session_timeout: int = None,
     ):
-        # Specifies whether to hang up when an intelligent answering service is detected.
+        # Specifies whether to hang up when an AI call assistant is detected.
         self.call_assistant_hangup = call_assistant_hangup
-        # Specifies whether intelligent answering service detection is enabled.
+        # Specifies whether to enable AI call assistant detection.
         self.call_assistant_recognize = call_assistant_recognize
         # Specifies whether the first silence triggers the model.
         self.mute_active = mute_active
         # The silence duration.
         # >
-        # >- Maximum value: 15s.
-        # >- Minimum value: 3s.
+        # > - Maximum value: 15.
+        # > - Minimum value: 3.
         self.mute_duration = mute_duration
-        # The number of consecutive silence events before the system proactively hangs up.
+        # The number of consecutive silence events that trigger an automatic hang-up.
         # >
-        # >- Maximum value: 5.
-        # >- Minimum value: 1.
+        # > - Maximum value: 5.
+        # > - Minimum value: 1.
         self.mute_hangup_num = mute_hangup_num
         # The maximum call duration. The call is automatically hung up after the timeout. Unit: seconds.
         # >
-        # >- Maximum value: 3600.
-        # >- Minimum value: 600.
+        # > - Maximum value: 3600.
+        # > - Minimum value: 600.
         self.session_timeout = session_timeout
 
     def validate(self):

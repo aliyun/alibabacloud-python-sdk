@@ -15,19 +15,19 @@ class ImportOneTaskPhoneNumberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
         # The returned result.
         self.data = data
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the API call was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

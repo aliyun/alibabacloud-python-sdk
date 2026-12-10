@@ -17,17 +17,17 @@ class ListChatRecordDetailResponseBody(DaraModel):
         result_data: main_models.ListChatRecordDetailResponseBodyResultData = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Returned data.
+        # The returned data.
         self.result_data = result_data
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -91,15 +91,15 @@ class ListChatRecordDetailResponseBodyResultData(DaraModel):
         total_page: int = None,
         total_results: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.current_page = current_page
-        # Query result data.
+        # The query result.
         self.data = data
-        # Page size
+        # The number of entries per page.
         self.one_page_size = one_page_size
-        # Total number of pages.
+        # The total number of pages.
         self.total_page = total_page
-        # Total number of records.
+        # The total number of records.
         self.total_results = total_results
 
     def validate(self):
@@ -162,11 +162,11 @@ class ListChatRecordDetailResponseBodyResultDataData(DaraModel):
         servicer_name: str = None,
         start_time: int = None,
     ):
-        # Online End Time.
+        # The end time of the online session.
         self.end_time = end_time
-        # A list of detailed online session information.
+        # The list of online session details.
         self.message_list = message_list
-        # Servicer Account
+        # The account of the customer service representative.
         self.servicer_name = servicer_name
         # The start time of the online session.
         self.start_time = start_time
@@ -230,13 +230,13 @@ class ListChatRecordDetailResponseBodyResultDataDataMessageList(DaraModel):
         self.content = content
         # The time when the message was sent.
         self.create_time = create_time
-        # Message type.
+        # The message type.
         self.msg_type = msg_type
         # The account that sent the message.
         self.sender_name = sender_name
-        # The type of sender. Valid values:
-        # - **1**: Membership
-        # - **2**: Customer service
+        # The type of the sender. Valid values:
+        # - **1**: customer.
+        # - **2**: customer service representative.
         self.sender_type = sender_type
 
     def validate(self):

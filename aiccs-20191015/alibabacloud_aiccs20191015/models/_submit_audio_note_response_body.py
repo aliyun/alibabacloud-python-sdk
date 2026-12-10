@@ -14,17 +14,17 @@ class SubmitAudioNoteResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The request status code.
+        # The status code of the request.
         self.code = code
-        # The recording notes task ID returned after successful submission. This value corresponds to the CallId in the subsequent asynchronous notes result callback.
+        # The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.
         self.data = data
         # The description of the status code.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call is successful.
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

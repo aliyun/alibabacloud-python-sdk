@@ -12,17 +12,17 @@ class HangupOperateResponseBody(DaraModel):
         request_id: str = None,
         result: bool = None,
     ):
-        # The status code. A value of \\"OK\\" indicates that the request was successful.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # The status message.
+        # The description of the status code.
         self.mesage = mesage
         # The request ID.
         self.request_id = request_id
-        # The result of the operation. Valid values:
+        # The return result. Valid values:
         # 
-        # - **true**: The hang-up was successful.
+        # - **true**: The call is hung up successfully.
         # 
-        # - **false**: The hang-up operation failed.
+        # - **false**: The call fails to be hung up.
         self.result = result
 
     def validate(self):

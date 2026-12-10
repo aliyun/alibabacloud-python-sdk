@@ -39,7 +39,7 @@ class AddModelApplicationShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.application_name = application_name
-        # Specifies whether to enable call-connected event push. Disabled by default.
+        # Specifies whether to enable push notifications for call connected events. Default value: false.
         self.call_connected_trigger_model = call_connected_trigger_model
         # The scenario name.
         self.dyvms_scene_name = dyvms_scene_name
@@ -49,11 +49,11 @@ class AddModelApplicationShrinkRequest(DaraModel):
         self.model_code = model_code
         # The model version.
         self.model_version = model_version
-        # Specifies whether the first mute event triggers the model.
+        # Specifies whether to invoke the model upon the first mute event.
         self.mute_active = mute_active
         # The mute duration.
         self.mute_duration = mute_duration
-        # The number of consecutive mute events before the system proactively hangs up the call.
+        # The number of consecutive mute events required to trigger an automatic hang-up.
         self.mute_hangup_num = mute_hangup_num
         self.owner_id = owner_id
         # The prompt.
@@ -62,27 +62,27 @@ class AddModelApplicationShrinkRequest(DaraModel):
         self.qualification_id = qualification_id
         # The qualification name.
         self.qualification_name = qualification_name
-        # The URL of the recorded audio file for the opening statement. This parameter is required when the opening statement type is set to 1.
+        # The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
         self.recording_file = recording_file
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The source. Fixed value: USER.
+        # The source. Set the value to USER.
         self.source = source
-        # The speech script content.
+        # The speech content.
         self.speech_content = speech_content
-        # The speech script ID.
+        # The speech ID.
         self.speech_id = speech_id
-        # The opening statement.
+        # The opening remark.
         # 
         # This parameter is required.
         self.start_word = start_word
-        # The type of the opening statement.
+        # The type of the opening remark.
         self.start_word_type = start_word_type
-        # The text-to-speech (TTS) configuration, including voice, volume, and speed.
+        # The text-to-speech (TTS) configuration, including the voice, volume, and speed.
         # 
         # This parameter is required.
         self.tts_config_shrink = tts_config_shrink
-        # The usage description.
+        # The usage.
         self.usage_desc = usage_desc
 
     def validate(self):

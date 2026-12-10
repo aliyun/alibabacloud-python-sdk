@@ -10,12 +10,12 @@ class CreateDepartmentRequest(DaraModel):
         department_name: str = None,
         instance_id: str = None,
     ):
-        # Department name.
+        # The department name.
         # 
         # This parameter is required.
         self.department_name = department_name
-        # Artificial Intelligence Cloud Call Service (AICCS) instance ID.  
-        # You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the instance ID in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing <b>Instance Management</b>.
         # 
         # This parameter is required.
         self.instance_id = instance_id

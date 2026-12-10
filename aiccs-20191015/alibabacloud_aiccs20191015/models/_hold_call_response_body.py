@@ -12,13 +12,13 @@ class HoldCallResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Fault encoding
+        # The error code.
         self.code = code
-        # Fault description
+        # The error message.
         self.message = message
-        # Request ID, used to trail the cause of a fault
+        # The request ID used to trace the error cause.
         self.request_id = request_id
-        # Indicates whether the API call succeeded
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

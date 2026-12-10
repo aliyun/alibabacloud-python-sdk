@@ -23,13 +23,13 @@ class QueryAiCallTaskPageResponseBody(DaraModel):
         self.code = code
         # The task details.
         self.data = data
-        # The error message. This parameter is not returned if the call is successful.
+        # The error message. This parameter is not returned when the call is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: successful.
-        # - **false**: failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):
@@ -180,46 +180,51 @@ class QueryAiCallTaskPageResponseBodyDataList(DaraModel):
         self.agent_id = agent_id
         # The agent name.
         self.agent_name = agent_name
+        # The application code.
         self.application_code = application_code
+        # The application name.
         self.application_name = application_name
+        # The call expiration date.
         self.call_expire_date = call_expire_date
+        # The call expiration duration in minutes.
         self.call_expire_minutes = call_expire_minutes
+        # The call expiration type.
         self.call_expire_type = call_expire_type
         # The number of ongoing calls.
         self.calling_count = calling_count
         # The task completion rate.
         self.complete_rate = complete_rate
-        # The task concurrency.
+        # The concurrency of the task.
         self.concurrent_count = concurrent_count
-        # The creation time. This value is a UNIX timestamp in milliseconds.
+        # The creation time. The value is a timestamp in milliseconds.
         self.create_time = create_time
-        # The number of calls made on the current day.
+        # The number of voice calls on the current day.
         self.day_call_count = day_call_count
-        # The daily connection rate. Daily connection rate = number of connections on the current day ÷ number of calls on the current day (DayCallCount).
+        # The connection rate on the current day. The daily connection rate is calculated by dividing the number of connected calls on the current day by the number of voice calls on the current day (DayCallCount).
         self.day_connect_rate = day_connect_rate
         # The amount of data imported on the current day.
         self.day_import_count = day_import_count
-        # The total number of failed task executions.
+        # The total number of failures for the task.
         self.failed_count = failed_count
-        # The historical connection rate. Historical connection rate = historical number of connections ÷ total number of calls (TotalCallCount).
+        # The historical connection rate. The historical connection rate is calculated by dividing the historical number of connected calls by the total number of voice calls (TotalCallCount).
         self.history_connect_rate = history_connect_rate
-        # The actual start time of the task. This value is a UNIX timestamp in milliseconds.
+        # The actual start time of the task. The value is a timestamp in milliseconds.
         self.real_start_time = real_start_time
-        # The reason for startup failure.
+        # The reason for the start failure.
         self.start_failed_reason = start_failed_reason
-        # The scheduled start time of the task. This value is a UNIX timestamp in milliseconds.
+        # The scheduled start time of the task. The value is a timestamp in milliseconds.
         self.start_time = start_time
         # The task status.
         self.status = status
-        # The total number of successful task executions.
+        # The total number of successes for the task.
         self.succeed_count = succeed_count
         # The task ID.
         self.task_id = task_id
         # The task name.
         self.task_name = task_name
-        # The total number of calls made by the task.
+        # The total number of voice calls for the task.
         self.total_call_count = total_call_count
-        # The total number of task items.
+        # The total count of the task.
         self.total_count = total_count
 
     def validate(self):

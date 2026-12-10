@@ -10,8 +10,11 @@ class GetQualityProjectLogRequest(DaraModel):
         instance_id: str = None,
         project_id: int = None,
     ):
+        # Instance ID of the AICCS instance. You can obtain instance ID in the Instances section of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the quality inspection task.
         self.project_id = project_id
 
     def validate(self):

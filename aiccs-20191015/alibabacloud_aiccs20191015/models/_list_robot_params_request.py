@@ -15,7 +15,7 @@ class ListRobotParamsRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Robot ID, which is also the script ID. You can view it on the [Script Management](https://aiccs.console.aliyun.com/patter/list) interface or obtain it by using the [ListAiccsRobot](https://help.aliyun.com/document_detail/2717998.html) API.
+        # The chatbot ID, which is the dialog flow ID. You can view the ID on the [Dialog Flow Management](https://aiccs.console.aliyun.com/patter/list) page or obtain it by calling the [ListAiccsRobot](https://help.aliyun.com/document_detail/2717998.html) operation.
         # 
         # This parameter is required.
         self.robot_id = robot_id

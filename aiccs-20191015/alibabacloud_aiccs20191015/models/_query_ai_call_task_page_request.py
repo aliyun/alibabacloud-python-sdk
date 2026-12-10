@@ -19,32 +19,30 @@ class QueryAiCallTaskPageRequest(DaraModel):
         task_id: str = None,
         task_name: str = None,
     ):
-        # The agent name. The system performs a fuzzy match based on the agent name.
+        # The agent name. The system performs a fuzzy search based on the agent name.
         self.agent_name = agent_name
         # The application code.
         self.application_code = application_code
         self.owner_id = owner_id
         # The current page number. The value must be greater than **0**. Default value: **1**.
         self.page_no = page_no
-        # The number of entries per page in paging. Settings for the number of rows per page.
+        # The paging Settings for the number of entries per page in a paged query.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The creation source. Valid values:
-        # 
-        # 0: created by agent.
-        # 
-        # 1: created by engine.
+        # - 0: Created by an agent.
+        # - 1: Created by the engine.
         self.source = source
         # The task status. Valid values:
-        # - INIT: init (not started).
-        # - FAILED: startup failed.
-        # - RUNNING: running.
-        # - STOPPED: stopped.
+        # - INIT: Initialized (not started).
+        # - FAILED: Failed to start.
+        # - RUNNING: Running.
+        # - STOPPED: Stopped.
         self.status = status
         # The task ID.
         self.task_id = task_id
-        # The task name. The system performs a fuzzy match based on the task name.
+        # The task name. The system performs a fuzzy search based on the task name.
         self.task_name = task_name
 
     def validate(self):

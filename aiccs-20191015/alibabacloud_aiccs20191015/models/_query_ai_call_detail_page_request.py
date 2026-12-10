@@ -30,20 +30,20 @@ class QueryAiCallDetailPageRequest(DaraModel):
         status: int = None,
         task_id: str = None,
     ):
-        # The batch ID. On the **Call Task Management** page, click Details to view the batch ID.
+        # The batch ID. You can view the batch ID by clicking Details on the **Call Task Management** page.
         self.batch_id = batch_id
         # The call result. Valid values:
-        # - CALL_FORWARDING: Call forwarding.
+        # - CALL_FORWARDING: Call forwarded.
         # - INCOMING_CALL_BARRED: Incoming call barred.
         # - CALL_REJECTED: Call rejected.
         # - ANSWERED: Answered.
         # - USER_BUSY: User busy.
         # - POWERED_OFF: Powered off.
         # - NO_USER_RESPONSE: Out of service area.
-        # - OPERATOR_BLOCK: Blocked by carrier.
-        # - OTHERS: Other status.
+        # - OPERATOR_BLOCK: Blocked by operator.
+        # - OTHERS: Other statuses.
         # - SUSPEND: Service suspended.
-        # - CANCEL: Caller canceled.
+        # - CANCEL: Canceled by caller.
         # - INVALID_NUMBER: Invalid number.
         # - UNAVAILABLE: Temporarily unavailable.
         # - NETWORK_BUSY: Network busy.
@@ -51,15 +51,19 @@ class QueryAiCallDetailPageRequest(DaraModel):
         self.call_result = call_result
         # The called number.
         self.called_number = called_number
-        # The list of task detail IDs. A maximum of 100 IDs can be specified.
+        # The list of task detail IDs. You can specify up to 100 IDs.
         self.detail_ids = detail_ids
-        # The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+        # The encryption method. Valid values:
+        # - 0: No encryption.
+        # - 1: MD5.
+        # - 2: SHA256.
+        # - 3: SM3.
         self.encryption_type = encryption_type
-        # The end calling time. This value is a UNIX timestamp. Unit: ms.
+        # The end time of the call. The value is a timestamp in milliseconds.
         self.end_calling_time = end_calling_time
-        # The end import time. This value is a UNIX timestamp. Unit: ms.
+        # The end time of the import. The value is a timestamp in milliseconds.
         self.end_imported_time = end_imported_time
-        # The major intent. On the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page, click the agent details to view the major intent.
+        # The primary intent. You can view the primary intent by clicking Agent Details on the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page.
         self.major_intent = major_intent
         # The maximum call duration. Unit: minutes.
         self.max_conversation_duration = max_conversation_duration
@@ -68,15 +72,15 @@ class QueryAiCallDetailPageRequest(DaraModel):
         # The ID reserved for the caller. This ID is returned to the caller in the receipt message.
         self.out_id = out_id
         self.owner_id = owner_id
-        # The current page number. The value must be greater than **0**. Default value: **1**.
+        # The page number. Valid values: greater than **0**. Default value: **1**.
         self.page_no = page_no
         # The number of entries per page. Default value: **10**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The start calling time. This value is a UNIX timestamp. Unit: ms.
+        # The start time of the call. The value is a timestamp in milliseconds.
         self.start_calling_time = start_calling_time
-        # The start import time. This value is a UNIX timestamp. Unit: ms.
+        # The start time of the import. The value is a timestamp in milliseconds.
         self.start_imported_time = start_imported_time
         # The task status. Valid values:
         # 

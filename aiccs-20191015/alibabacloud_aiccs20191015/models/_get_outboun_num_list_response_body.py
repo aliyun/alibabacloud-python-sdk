@@ -17,17 +17,17 @@ class GetOutbounNumListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Information about the number list.
+        # The information about the number list.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):
@@ -88,9 +88,9 @@ class GetOutbounNumListResponseBodyData(DaraModel):
         num: List[main_models.GetOutbounNumListResponseBodyDataNum] = None,
         num_group: List[main_models.GetOutbounNumListResponseBodyDataNumGroup] = None,
     ):
-        # Caller number information.
+        # The information about the caller numbers.
         self.num = num
-        # Number group information.
+        # The information about the number groups.
         self.num_group = num_group
 
     def validate(self):
@@ -143,14 +143,14 @@ class GetOutbounNumListResponseBodyDataNumGroup(DaraModel):
         type: int = None,
         value: str = None,
     ):
-        # Number group description (number group name).
+        # The description of the number group, which indicates the name of the number group.
         self.description = description
-        # Number group type. Valid values:  
+        # The type of the number group. Valid values:
         # 
-        # - **1**: Number.  
-        # - **2**: Number group.
+        # - **1**: number.
+        # - **2**: number group.
         self.type = type
-        # Number group ID.
+        # The ID of the number group.
         self.value = value
 
     def validate(self):
@@ -192,14 +192,14 @@ class GetOutbounNumListResponseBodyDataNum(DaraModel):
         type: int = None,
         value: str = None,
     ):
-        # Description of the caller number (geographic location information).
+        # The description of the caller number, which indicates the location information.
         self.description = description
-        # Caller number type. Valid values:  
+        # The type of the caller number. Valid values:
         # 
-        # - **1**: Number.  
-        # - **2**: Number group.
+        # - **1**: number.
+        # - **2**: number group.
         self.type = type
-        # Caller number.
+        # The caller number.
         self.value = value
 
     def validate(self):

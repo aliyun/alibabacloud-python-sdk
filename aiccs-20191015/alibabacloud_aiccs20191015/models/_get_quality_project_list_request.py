@@ -15,27 +15,27 @@ class GetQualityProjectListRequest(DaraModel):
         status: int = None,
         check_freq_type: int = None,
     ):
-        # Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The current page. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_no = page_no
-        # Page size. Default value: **10**.
+        # The number of entries per page. Default value: **10**.
         self.page_size = page_size
-        # Quality inspection job ID (supports fuzzy search).
+        # The ID of the quality check task. Fuzzy search is supported.
         self.project_id = project_id
-        # Quality inspection job name (supports fuzzy search).
+        # The name of the quality check task. Fuzzy search is supported.
         self.project_name = project_name
-        # Quality inspection job status. Valid values:  
+        # The status of the quality check task. Valid values:
         # 
-        # - **0**: Start  
-        # - **1**: Shutdown
+        # - **0**: Started.
+        # - **1**: Stopped.
         self.status = status
-        # The check frequency type. Valid values:
+        # The type of the check frequency. Valid values:
         # 
-        # - **1**: Periodic quality inspection
-        # - **4**: Temporary quality inspection
+        # - **1**: Periodic quality check.
+        # - **4**: Temporary quality check.
         self.check_freq_type = check_freq_type
 
     def validate(self):

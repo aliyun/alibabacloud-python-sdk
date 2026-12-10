@@ -16,15 +16,15 @@ class GetQualityProjectListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Quality inspection job information.
+        # The quality check task information.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -81,13 +81,13 @@ class GetQualityProjectListResponseBodyData(DaraModel):
         quality_project_list: List[main_models.GetQualityProjectListResponseBodyDataQualityProjectList] = None,
         total: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.page_no = page_no
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # List of quality inspection jobs.
+        # The list of quality check tasks.
         self.quality_project_list = quality_project_list
-        # Total number of records.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -152,29 +152,29 @@ class GetQualityProjectListResponseBodyDataQualityProjectList(DaraModel):
         status: int = None,
         version: int = None,
     ):
-        # Quality inspection job frequency.
+        # The frequency of the quality check task.
         self.check_freq_type = check_freq_type
-        # Creation Time.
+        # The creation time.
         self.create_time = create_time
-        # Quality inspection sampling scope.
+        # The sampling scope of the quality check.
         self.dep_list = dep_list
-        # Quality inspection sampling scope.
+        # The sampling scope of the quality check.
         self.group_list = group_list
-        # Quality inspection job ID.
+        # The ID of the quality check task.
         self.id = id
-        # Updated At.
+        # The update time.
         self.modify_time = modify_time
-        # Quality inspection job name.
+        # The name of the quality check task.
         self.project_name = project_name
-        # Quality inspection rule IDs.
+        # The IDs of the quality check rules.
         self.quality_rule_ids = quality_rule_ids
-        # Quality inspection type. Fixed value is **1** (Consultation).
+        # The quality check type. Fixed value: **1** (Consulting).
         self.quality_type = quality_type
-        # Scope of quality inspection sampling.
+        # The sampling scope of the quality check.
         self.servicer_list = servicer_list
-        # Status of the quality inspection job.
+        # The status of the quality check task.
         self.status = status
-        # Quality inspection job version number.
+        # The version number of the quality check task.
         self.version = version
 
     def validate(self):

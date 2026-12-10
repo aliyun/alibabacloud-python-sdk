@@ -16,16 +16,16 @@ class ListSkillGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the call is successful.
         self.code = code
-        # Skill group information.
+        # The skill group information.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -90,15 +90,15 @@ class ListSkillGroupResponseBodyData(DaraModel):
         name: str = None,
         skill_group_id: int = None,
     ):
-        # Channel type of the skill group.
+        # The channel type of the skill group.
         self.channel_type = channel_type
-        # Skill group description.
+        # The description of the skill group.
         self.description = description
-        # Display name of the skill group.
+        # The display name of the skill group.
         self.display_name = display_name
-        # Name of the skill group.
+        # The name of the skill group.
         self.name = name
-        # Skill group ID.
+        # The ID of the skill group.
         self.skill_group_id = skill_group_id
 
     def validate(self):

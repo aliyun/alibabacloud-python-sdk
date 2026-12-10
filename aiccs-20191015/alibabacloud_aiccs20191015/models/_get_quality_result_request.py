@@ -20,17 +20,36 @@ class GetQualityResultRequest(DaraModel):
         touch_end_time: str = None,
         touch_start_time: str = None,
     ):
+        # The channel type. Valid values:
+        # 
+        # - **online**: Online.
+        # - **hotline**: Hotline.
         self.channel_type = channel_type
+        # The IDs of the skill groups.
         self.group_ids = group_ids
+        # The hit status. Valid values:
+        # 
+        # - **0**: Not hit.
+        # - **1**: Hit.
         self.hit_status = hit_status
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The current page number. Default value: **1**.
         self.page_no = page_no
+        # The number of entries per page. Default value: 20.
         self.page_size = page_size
+        # The IDs of the quality inspection tasks.
         self.project_ids = project_ids
+        # The IDs of the quality inspection rules.
         self.quality_rule_ids = quality_rule_ids
+        # The end time of the session.
+        # 
         # This parameter is required.
         self.touch_end_time = touch_end_time
+        # The start time of the session.
+        # 
         # This parameter is required.
         self.touch_start_time = touch_start_time
 

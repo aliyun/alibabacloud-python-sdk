@@ -14,16 +14,16 @@ class GetSeatInformationResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Data list.
+        # The data list.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -81,13 +81,13 @@ class GetSeatInformationResponseBodyData(DaraModel):
         rowr: str = None,
         total_num: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.page_num = page_num
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The information is a JSON string of the List<Map> type.
+        # The row data as a JSON string of the List<Map> type.
         self.rowr = rowr
-        # Total number of records.
+        # The total number of records.
         self.total_num = total_num
 
     def validate(self):

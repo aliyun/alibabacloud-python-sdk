@@ -12,14 +12,14 @@ class TerminateAiOutboundTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
-        # - **true**: Succeeded.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

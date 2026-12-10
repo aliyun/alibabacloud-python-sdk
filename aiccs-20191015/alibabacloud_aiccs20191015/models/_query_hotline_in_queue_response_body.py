@@ -13,15 +13,15 @@ class QueryHotlineInQueueResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request was successful.
         self.code = code
-        # Hotline agent data.
+        # The hotline agent data.
         self.data = data
-        # Status code description.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Whether the API call succeeded.
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

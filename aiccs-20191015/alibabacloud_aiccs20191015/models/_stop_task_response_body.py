@@ -13,18 +13,18 @@ class StopTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request status code. A value of OK indicates that the request succeeded.
+        # The request status code. A value of OK indicates that the request is successful.
         self.code = code
-        # Indicates whether the operation succeeded. Valid values:  
-        # - **true**: Succeeded.  
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:  
-        # - **true**: Succeeded.  
+        # Indicates whether the operation is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

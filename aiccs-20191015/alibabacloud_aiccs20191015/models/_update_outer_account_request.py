@@ -18,29 +18,29 @@ class UpdateOuterAccountRequest(DaraModel):
         outer_group_type: str = None,
         real_name: str = None,
     ):
-        # Profile picture.
+        # The profile picture.
         self.avatar = avatar
-        # Extension field. A JSON string.
+        # The extension field. A JSON string.
         self.ext = ext
-        # External account ID.
+        # The external account ID.
         # 
         # This parameter is required.
         self.outer_account_id = outer_account_id
-        # External account name.
+        # The external account name.
         self.outer_account_name = outer_account_name
-        # External account type.
+        # The external account type.
         # 
         # This parameter is required.
         self.outer_account_type = outer_account_type
-        # External department ID.
+        # The external department ID.
         self.outer_department_id = outer_department_id
-        # External department type: invalid department type.
+        # The external department type: invalid department type.
         self.outer_department_type = outer_department_type
-        # List of external skill group IDs. Separate multiple IDs with commas (,).
+        # The list of external skill group IDs. Separate multiple IDs with commas (,).
         self.outer_group_ids = outer_group_ids
-        # Skill group type.
+        # The skill group type.
         self.outer_group_type = outer_group_type
-        # Real name of the account.
+        # The real name of the account.
         self.real_name = real_name
 
     def validate(self):

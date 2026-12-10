@@ -12,13 +12,13 @@ class FetchCallResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Fault encoding
+        # The error code.
         self.code = code
-        # Fault description
+        # The error message.
         self.message = message
-        # Request ID, used to trail the cause of a fault
+        # The ID of the request. You can use the request ID to troubleshoot errors.
         self.request_id = request_id
-        # Indicates whether the API call succeeded
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

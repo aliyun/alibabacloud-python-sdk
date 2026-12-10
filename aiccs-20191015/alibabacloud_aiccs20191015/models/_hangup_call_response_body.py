@@ -12,13 +12,15 @@ class HangupCallResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of Success indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Status code description.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API operation is successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

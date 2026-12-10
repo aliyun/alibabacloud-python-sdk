@@ -17,11 +17,17 @@ class QueryOutboundTaskResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The outbound call task information.
         self.data = data
+        # The HTTP status code.
         self.http_status_code = http_status_code
+        # The status code description.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -84,9 +90,13 @@ class QueryOutboundTaskResponseBodyData(DaraModel):
         page_size: str = None,
         total_results: str = None,
     ):
+        # The current page number.
         self.current_page = current_page
+        # The list of outbound call records.
         self.list = list
+        # The number of entries per page.
         self.page_size = page_size
+        # The total number of records.
         self.total_results = total_results
 
     def validate(self):
@@ -161,27 +171,49 @@ class QueryOutboundTaskResponseBodyDataList(DaraModel):
         status: int = None,
         type: int = None,
     ):
+        # The tenant ID.
         self.bu_id = bu_id
+        # The caller number.
         self.caller_num = caller_num
+        # The creator.
         self.creator = creator
+        # The department ID.
         self.department_id = department_id
+        # The task description.
         self.description = description
+        # The end date of task execution. The maximum time span between the start time and the end time is 7 days.
         self.end_date = end_date
+        # The end time of task execution.
         self.end_time = end_time
+        # The extended attributes.
         self.ext_attrs = ext_attrs
+        # The task creation time. The value is a timestamp in milliseconds.
         self.gmt_create = gmt_create
+        # The task update time. The value is a timestamp in milliseconds.
         self.gmt_modified = gmt_modified
+        # The skill group name.
         self.group_name = group_name
+        # The task ID.
         self.id = id
+        # The model.
         self.model = model
+        # The modifier.
         self.modifier = modifier
+        # The task name.
         self.name = name
+        # The retry interval. Unit: minutes.
         self.retry_interval = retry_interval
+        # The next retry time.
         self.retry_time = retry_time
+        # The skill group ID.
         self.skill_group = skill_group
+        # The start date of task execution. The maximum time span between the start time and the end time is 7 days.
         self.start_date = start_date
+        # The start time of task execution.
         self.start_time = start_time
+        # The task status.
         self.status = status
+        # The task type.
         self.type = type
 
     def validate(self):

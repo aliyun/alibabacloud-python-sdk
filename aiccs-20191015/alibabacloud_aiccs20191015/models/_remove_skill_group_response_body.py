@@ -12,15 +12,15 @@ class RemoveSkillGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the API operation is successful. Valid values:
+        # - **true**: successful.
+        # - **false**: failed.
         self.success = success
 
     def validate(self):

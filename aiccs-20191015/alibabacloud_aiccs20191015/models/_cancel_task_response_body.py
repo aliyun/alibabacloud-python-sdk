@@ -13,18 +13,18 @@ class CancelTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Request status code. A value of OK indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # Indicates whether the operation succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the operation is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the API operation is called successfully. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

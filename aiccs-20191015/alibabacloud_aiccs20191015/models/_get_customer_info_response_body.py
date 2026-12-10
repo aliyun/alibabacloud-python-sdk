@@ -16,15 +16,15 @@ class GetCustomerInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Membership information.
+        # The member information.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -83,17 +83,17 @@ class GetCustomerInfoResponseBodyData(DaraModel):
         real_name: str = None,
         user_id: int = None,
     ):
-        # Custom fields.
+        # The custom fields.
         self.customize_fields = customize_fields
-        # Nickname.
+        # The nickname.
         self.nick = nick
-        # External ID.
+        # The external ID.
         self.outer_id = outer_id
-        # Profile picture.
+        # The profile picture.
         self.photo = photo
-        # Real name.
+        # The real name.
         self.real_name = real_name
-        # Membership ID.
+        # The member ID.
         self.user_id = user_id
 
     def validate(self):

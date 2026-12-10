@@ -17,7 +17,7 @@ class LlmSmartCallEncryptShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         start_word_param_shrink: str = None,
     ):
-        # The application code for the large language model.
+        # The code of the large language model application.
         # 
         # This parameter is required.
         self.application_code = application_code
@@ -29,14 +29,14 @@ class LlmSmartCallEncryptShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.encrypt_called_number = encrypt_called_number
-        # A user-defined ID for the outbound call.
+        # The custom outId specified by the customer.
         self.out_id = out_id
         self.owner_id = owner_id
-        # Parameters for the large language model\\"s prompt.
+        # The prompt parameters for the large language model application.
         self.prompt_param_shrink = prompt_param_shrink
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Parameters for the large language model\\"s opening statement.
+        # The greeting parameters for the large language model application.
         self.start_word_param_shrink = start_word_param_shrink
 
     def validate(self):

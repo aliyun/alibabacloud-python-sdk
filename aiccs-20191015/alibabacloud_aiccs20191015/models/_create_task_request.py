@@ -24,65 +24,67 @@ class CreateTaskRequest(DaraModel):
         work_day: str = None,
         work_time_list: str = None,
     ):
-        # Call string (callee information and parameter list). Valid values:
+        # The call string, which includes the callee information and parameter list. Valid values:
         # 
         # - **LIST**: `05715678****,05715679****`
-        # - **JSON**: `{"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["Zhang San","20"]},{"Callee":"1810001****","Params":["Li Si","21"]}]}`. In this example, ParamNames represents the List of Parameter Names; Params represents the List of parameter values.
+        # - **JSON**: `{"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["Zhang San","20"]},{"Callee":"1810001****","Params":["Li Si","21"]}]}`. ParamNames represents the list of parameter names, and Params represents the list of parameter values.
         # 
-        # > - The order of the Parameter Name List and the parameter value List must correspond.  
-        # - A maximum of 1 000 callee numbers is allowed.
+        # > - The order of the parameter name list and the parameter value list must match.  
+        # - A maximum of 1,000 callee numbers are supported.
         self.call_string = call_string
-        # Call string type. Valid values:  
-        # - **LIST**  
+        # The type of the call string. Valid values:
+        # 
+        # - **LIST**
         # - **JSON**
         # 
         # This parameter is required.
         self.call_string_type = call_string_type
-        # Outbound caller number.
+        # The caller ID for outbound calls.
         # 
-        # > The number must be a purchased number. Separate multiple numbers with commas (,).
+        # > The number must be purchased. Separate multiple numbers with commas (,).
         # 
         # This parameter is required.
         self.caller = caller
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Retry Count.
+        # The number of redial attempts.
         self.retry_count = retry_count
-        # Whether to enable automatic retry. Valid values:
+        # Specifies whether to automatically redial. Valid values:
         # 
-        # - **1**: Retry.
-        # - **0**: No retry.
+        # - **1**: Redial.
+        # - **0**: Do not redial.
         self.retry_flag = retry_flag
-        # Retry interval. Unit: minute. Must be greater than 1.
+        # The redial interval. Unit: minutes. The value must be greater than 1.
         self.retry_interval = retry_interval
-        # Call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:  
-        # - **200010**: Power off  
-        # - **200011**: Service suspended  
-        # - **200002**: Busy  
-        # - **200012**: Call failed  
-        # - **200005**: Unable to connect  
-        # - **200003**: No acknowledgement
+        # The call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:
+        # 
+        # - **200010**: Power off.
+        # - **200011**: Service suspended.
+        # - **200002**: Busy.
+        # - **200012**: Call failure.
+        # - **200005**: Unreachable.
+        # - **200003**: No answer.
         self.retry_status_code = retry_status_code
-        # ID of the specified robot (script ID), indicating which robot script to use for initiating calls.  
+        # The ID of the chatbot (script ID). This parameter specifies the chatbot script used to initiate the call.
         # 
         # You can obtain the script ID on the [Script Management](https://aiccs.console.aliyun.com/patter/list) page in the console.
         # 
         # This parameter is required.
         self.robot_id = robot_id
-        # Concurrency (number of agents).
+        # The number of concurrent calls (number of agents).
         # 
         # This parameter is required.
         self.seat_count = seat_count
-        # Indicates whether to start immediately.  
-        # - **true**: Yes.  
+        # Specifies whether to start the task immediately. Valid values:
+        # - **true**: Yes.
         # - **false**: No.
         self.start_now = start_now
-        # Task Name. Supports Chinese and English characters. Length: 0 to 30 characters.
+        # The task name. The name supports Chinese and English characters and must be 0 to 30 characters in length.
         # 
         # This parameter is required.
         self.task_name = task_name
-        # Work day. Valid values:
+        # The working days. Valid values:
         # 
         # - **1**: Monday.
         # - **2**: Tuesday.
@@ -94,7 +96,7 @@ class CreateTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.work_day = work_day
-        # List of working hours (accurate to the minute).
+        # The list of working hours, accurate to the minute.
         # 
         # This parameter is required.
         self.work_time_list = work_time_list

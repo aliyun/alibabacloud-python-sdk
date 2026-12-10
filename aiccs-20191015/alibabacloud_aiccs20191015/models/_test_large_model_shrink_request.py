@@ -21,7 +21,7 @@ class TestLargeModelShrinkRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The user dialog content.
+        # The user conversation content.
         self.user_dialog_content = user_dialog_content
 
     def validate(self):

@@ -22,11 +22,11 @@ class QueryTouchListResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The data result.
+        # The result data.
         self.result_data = result_data
         # Indicates whether the API call was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -210,7 +210,7 @@ class QueryTouchListResponseBodyResultDataData(DaraModel):
         self.bu_id = bu_id
         # The session ID.
         self.channel_id = channel_id
-        # The touch channel.
+        # The contact channel.
         self.channel_type = channel_type
         # The session end time. The value is a timestamp in milliseconds.
         self.close_time = close_time
@@ -218,13 +218,13 @@ class QueryTouchListResponseBodyResultDataData(DaraModel):
         self.common_queue_name = common_queue_name
         # The department ID.
         self.dep_id = dep_id
-        # The extended fields.
+        # The extended attributes.
         self.ext_attrs = ext_attrs
         # The large field.
         self.ext_attrs_string = ext_attrs_string
         # The feedback.
         self.feedback = feedback
-        # The session pickup time. The value is a timestamp in milliseconds.
+        # The session answer time. The value is a timestamp in milliseconds.
         self.first_time = first_time
         # The session initiator.
         self.from_id = from_id
@@ -240,38 +240,38 @@ class QueryTouchListResponseBodyResultDataData(DaraModel):
         self.parent_touch_id = parent_touch_id
         # The skill group ID.
         self.queue_id = queue_id
-        # The agent ID.
+        # The customer service representative ID.
         self.servicer_id = servicer_id
-        # The agent name.
+        # The customer service representative name.
         self.servicer_name = servicer_name
         # The touch status. Valid values:
-        # - **1**: Queued.
+        # - **1**: Entered the queue.
         # - **2**: Agent connected.
-        # - **3**: In call.
+        # - **3**: In progress.
         # - **4**: Ended.
         self.status = status
         # The transfer list.
         self.switch_user = switch_user
-        # The session receiver.
+        # The session recipient.
         self.to_id = to_id
         # The session end reason. Valid values:
         # - **0**: Unknown.
-        # - **1**: Touch unsuccessful.
-        # - **2**: Customer terminated.
-        # - **3**: Agent terminated.
+        # - **1**: Touch failed.
+        # - **2**: Terminated by customer.
+        # - **3**: Terminated by agent.
         # - **4**: Call abnormally interrupted.
-        # - **5**: Transfer terminated.
-        # - **6**: System terminated.
+        # - **5**: Terminated during transfer.
+        # - **6**: Terminated by system.
         self.touch_content = touch_content
         # The end reason.
         self.touch_end_reason = touch_end_reason
-        # The contact ID.
+        # The touch ID.
         self.touch_id = touch_id
-        # The session duration, in seconds.
+        # The session duration in seconds.
         self.touch_time = touch_time
         # The touch type. Valid values:
-        # - **1**: Active touch.
-        # - **2**: Passive touch.
+        # - **1**: Outbound touch.
+        # - **2**: Inbound touch.
         self.touch_type = touch_type
         # The user touch ID.
         self.user_touch_id = user_touch_id
@@ -475,13 +475,13 @@ class QueryTouchListResponseBodyResultDataDataExtAttrs(DaraModel):
     ):
         # The calling number for inbound calls.
         self.ani = ani
-        # The called number for both outbound and inbound calls.
+        # The called number for outbound and inbound calls.
         self.dnis = dnis
         # The satisfaction level. Valid values:
-        # - **2**: 2-level satisfaction.
-        # - **3**: 3-level satisfaction.
-        # - **4**: 4-level satisfaction.
-        # - **5**: 5-level satisfaction.
+        # - **2**: Level 2 satisfaction.
+        # - **3**: Level 3 satisfaction.
+        # - **4**: Level 4 satisfaction.
+        # - **5**: Level 5 satisfaction.
         self.evaluation_level = evaluation_level
         # The satisfaction score. Valid values:
         # - **1**: Very dissatisfied.
@@ -490,14 +490,14 @@ class QueryTouchListResponseBodyResultDataDataExtAttrs(DaraModel):
         # - **4**: Satisfied.
         # - **5**: Very satisfied.
         self.evaluation_score = evaluation_score
-        # The evaluation Solutions.
+        # The evaluation solutions.
         self.evaluation_solution = evaluation_solution
         # The evaluation status. Valid values:
         # - **-1**: Evaluation not initiated.
         # - **0**: Not evaluated.
         # - **1**: Evaluated.
         self.evaluation_status = evaluation_status
-        # The first response duration, in seconds.
+        # The first response duration in seconds.
         self.online_join_resp_interval = online_join_resp_interval
         # The online session source.
         self.online_session_source = online_session_source

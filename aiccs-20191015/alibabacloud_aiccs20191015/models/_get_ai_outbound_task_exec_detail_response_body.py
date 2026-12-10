@@ -18,14 +18,14 @@ class GetAiOutboundTaskExecDetailResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # List of task executions.
+        # The task execution list.
         self.data = data
-        # Status code description.
+        # The status message.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully.
-        # - **true**: Succeeded.
+        # Indicates whether the API operation was called successfully. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -84,15 +84,15 @@ class GetAiOutboundTaskExecDetailResponseBodyData(DaraModel):
         page_size: int = None,
         total_results: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.current_page = current_page
         # Indicates whether a next page exists.
         self.has_next_page = has_next_page
-        # List of outbound call executions.
+        # The execution list of outbound call numbers.
         self.list = list
-        # Page size.
+        # The page size.
         self.page_size = page_size
-        # Total number of jobs.
+        # The total number of tasks.
         self.total_results = total_results
 
     def validate(self):
@@ -160,29 +160,29 @@ class GetAiOutboundTaskExecDetailResponseBodyDataList(DaraModel):
         status: int = None,
         status_desc: int = None,
     ):
-        # Job batch.
+        # The task batch.
         self.batch_version = batch_version
-        # Custom business information
+        # The custom business information.
         self.biz_data = biz_data
         # The number of outbound calls.
         self.call_count = call_count
-        # The activity ID associated with this outbound call.
+        # The ID of the campaign associated with the outbound call.
         self.case_id = case_id
-        # Number import time. UNIX timestamp format, unit: milliseconds.
+        # The number import time. The value is a timestamp in milliseconds.
         self.create_time = create_time
-        # Result of the last outbound call.
+        # The result of the last outbound call.
         self.last_call_result = last_call_result
-        # Outbound phone number.
+        # The outbound call number.
         self.phone_num = phone_num
-        # Execution status. Valid values:
+        # The execution status. Valid values:
         # 
-        # - **1**: Pending call.
+        # - **1**: Pending.
         # - **2**: Calling.
         # - **3**: Completed.
-        # - **4**: Stopped.
-        # - **5**: Pending retry.
+        # - **4**: Terminated.
+        # - **5**: Pending recall.
         self.status = status
-        # Execution status description.
+        # The execution status description.
         self.status_desc = status_desc
 
     def validate(self):

@@ -14,25 +14,21 @@ class StartAiCallTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The status code. OK indicates that the request was successful.
+        # The request status code. A value of OK indicates that the request succeeded.
         self.code = code
-        # Indicates whether the task was successfully started. Valid values:
-        # 
-        # - **true**: Success.
-        # 
-        # - **false**: Failure.
+        # The start result. Valid values:
+        # - **true**: Succeeded.
+        # - **false**: Failed.
         self.data = data
-        # The status message.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the API call was successful. Valid values:
-        # 
-        # - **true**: Success.
-        # 
-        # - **false**: Failure.
+        # - **true**: Succeeded.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

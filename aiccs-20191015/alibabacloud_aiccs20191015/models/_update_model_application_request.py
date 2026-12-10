@@ -51,7 +51,7 @@ class UpdateModelApplicationRequest(DaraModel):
         tts_config: main_models.UpdateModelApplicationRequestTtsConfig = None,
         usage_desc: str = None,
     ):
-        # The code of the application.
+        # The application code.
         # 
         # This parameter is required.
         self.application_code = application_code
@@ -59,82 +59,80 @@ class UpdateModelApplicationRequest(DaraModel):
         self.application_cps = application_cps
         # The name of the model application.
         self.application_name = application_name
-        # Specifies whether to hang up when an intelligent answering service is detected.
+        # Specifies whether to hang up when an intelligent answering machine is detected.
         self.call_assistant_hangup = call_assistant_hangup
-        # Specifies whether to enable call assistant recognition.
+        # The call assistant recognition.
         self.call_assistant_recognize = call_assistant_recognize
-        # Specifies whether to enable call-connected event push. This feature is disabled by default.
+        # Specifies whether call connected event push is enabled. Default value: disabled.
         self.call_connected_trigger_model = call_connected_trigger_model
-        # The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.
+        # The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.
         self.dtmf_allowed_digits = dtmf_allowed_digits
-        # Specifies whether to enable automatic key value validation.
+        # Specifies whether automatic validation of DTMF digits is enabled.
         self.dtmf_auto_validate_enable = dtmf_auto_validate_enable
-        # The number of DTMF key digits. Valid values: 1 to 12.
+        # The number of DTMF digits. Valid values: 1 to 12.
         self.dtmf_digit_count = dtmf_digit_count
         # The DTMF input timeout period in seconds. Valid values: 1 to 10.
         self.dtmf_input_timeout = dtmf_input_timeout
-        # The action to take when the input is out of range. Valid values:
-        # - RETURN_MODEL
-        # - AUTO_RETRY
+        # The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.
         self.dtmf_out_of_range_action = dtmf_out_of_range_action
-        # The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
+        # The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
         self.dtmf_retry_play_times = dtmf_retry_play_times
-        # The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt "Invalid input. Enter again." is used.
+        # The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt "Invalid input. Please try again." is used.
         self.dtmf_retry_prompt_text = dtmf_retry_prompt_text
-        # The maximum number of DTMF key sending attempts.
+        # The maximum number of times DTMF keys can be sent.
         self.dtmf_send_max_count = dtmf_send_max_count
-        # The timeout period for waiting for DTMF key sending.
+        # The timeout period for waiting to send DTMF keys.
         self.dtmf_send_wait_timeout = dtmf_send_wait_timeout
-        # The name of the scenario.
+        # The scenario name.
         self.dyvms_scene_name = dyvms_scene_name
-        # Specifies whether to enable DTMF key collection. Default value: false.
+        # Specifies whether DTMF key collection is enabled. Default value: false.
         self.enable_dtmf_receive = enable_dtmf_receive
-        # Specifies whether to enable DTMF key sending.
+        # Specifies whether DTMF key sending is enabled.
         self.enable_dtmf_send = enable_dtmf_send
-        # Specifies whether to enable Morse code configuration. This feature is disabled by default.
+        # Specifies whether to enable Morse code configuration. Default value: false.
         self.enable_morse = enable_morse
         # The interruption configuration.
         self.interrupt_config = interrupt_config
-        # The code of the model.
+        # The model code.
         self.model_code = model_code
-        # The version of the model.
+        # The model version.
         self.model_version = model_version
-        # Specifies whether the first mute event triggers the model.
+        # Specifies whether the first mute event invokes the model.
         self.mute_active = mute_active
         # The mute duration.
         self.mute_duration = mute_duration
-        # The number of consecutive mute events before the system proactively hangs up.
+        # The number of consecutive mute events that trigger an active hang-up.
         self.mute_hangup_num = mute_hangup_num
         # The push mode for mute events.
         self.mute_push_mode = mute_push_mode
         self.owner_id = owner_id
-        # The ASR recognition pause duration.
+        # The pause duration for automatic speech recognition (ASR).
         self.pause_time = pause_time
         # The prompt.
         self.prompt = prompt
-        # The ID of the qualification.
+        # The qualification ID.
         self.qualification_id = qualification_id
-        # The name of the qualification.
+        # The qualification name.
         self.qualification_name = qualification_name
-        # The URL of the recording audio file.
+        # The URL of the recorded audio file.
         self.recording_file = recording_file
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The maximum call duration.
         self.session_timeout = session_timeout
-        # The source. Fixed value: USER.
+        # The source. Set the value to USER.
         self.source = source
-        # The content of the speech script.
+        # The speech content.
         self.speech_content = speech_content
-        # The ID of the speech script.
+        # The speech ID.
         self.speech_id = speech_id
-        # The opening statement.
+        # The greeting.
         self.start_word = start_word
-        # The type of the opening statement.
+        # The greeting type.
         self.start_word_type = start_word_type
         # The text-to-speech (TTS) configuration, including voice, volume, and speed.
         self.tts_config = tts_config
-        # The usage description.
+        # The purpose.
         self.usage_desc = usage_desc
 
     def validate(self):
@@ -424,36 +422,32 @@ class UpdateModelApplicationRequestTtsConfig(DaraModel):
         voice_code: str = None,
         voice_type: str = None,
     ):
-        # Specifies whether to enable background sound.
+        # Specifies whether to enable background audio.
         self.background_enabled = background_enabled
-        # The ID of the background sound.
+        # The background audio ID.
         self.background_sound = background_sound
-        # The background sound volume (ID). Valid values:
-        # - 0: low.
-        # - 1: medium.
-        # - 2: high.
+        # The background audio volume. Valid values: 0 (low), 1 (medium), and 2 (high).
         self.background_volume = background_volume
         # The account ID.
         self.customer_account_id = customer_account_id
         # Specifies whether to enable audio mixing.
         self.mixing_enabled = mixing_enabled
-        # The ID of the mixing template.
+        # The audio mixing template ID.
         self.mixing_template = mixing_template
         # The resource ID.
         self.resource_id = resource_id
-        # The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+        # The voice speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
         self.tts_speed = tts_speed
         # The voice style.
         self.tts_style = tts_style
         # The volume for TTS variable playback. Valid values: 0 to 100. Default value: 0.
         self.tts_volume = tts_volume
-        # The code of the voice.
+        # The voice code.
         self.voice_code = voice_code
         # The voice type. Valid values:
-        # 
-        # - SYSTEM: system voice.
-        # - COSYCLONE: cloned voice.
-        # - BL-CUSTOM: custom premium cloned voice.
+        # - SYSTEM: System voice.
+        # - COSYCLONE: Cloned voice.
+        # - BL-CUSTOM: Custom premium cloned voice.
         self.voice_type = voice_type
 
     def validate(self):
@@ -552,17 +546,17 @@ class UpdateModelApplicationRequestInterruptConfig(DaraModel):
         enable_startword_not_interrupt: bool = None,
         startword_protect_duration: float = None,
     ):
-        # The continuous interruption prevention configuration.
+        # The configuration for the continuous barge-in prevention feature.
         self.avoid_interrupt_dto = avoid_interrupt_dto
-        # Specifies whether to enable the continuous interruption prevention feature.
+        # Specifies whether the continuous barge-in prevention feature is enabled.
         self.enable_avoid_interrupt = enable_avoid_interrupt
-        # Specifies whether to enable the interrupt filler word configuration.
+        # Specifies whether the configuration for interruption filler words is enabled.
         self.enable_interrupt_backchannel = enable_interrupt_backchannel
-        # Specifies whether to disable interruption during the entire opening statement.
+        # Specifies whether to disable interruptions during the entire greeting.
         self.enable_startword_entire_not_interrupt = enable_startword_entire_not_interrupt
-        # Specifies whether to enable the opening line no-interrupt configuration.
+        # Specifies whether the non-interruption configuration for the greeting is enabled.
         self.enable_startword_not_interrupt = enable_startword_not_interrupt
-        # The opening line protection duration.
+        # The protection duration for the greeting.
         self.startword_protect_duration = startword_protect_duration
 
     def validate(self):
@@ -625,7 +619,7 @@ class UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO(DaraModel):
     ):
         # The number of consecutive interruptions.
         self.interrupt_num = interrupt_num
-        # The interrupt protection duration.
+        # The interruption protection duration.
         self.interrupt_protect_duration = interrupt_protect_duration
 
     def validate(self):

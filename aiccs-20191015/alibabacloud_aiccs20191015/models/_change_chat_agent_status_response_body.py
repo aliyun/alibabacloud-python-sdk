@@ -14,19 +14,19 @@ class ChangeChatAgentStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Current agent status. Valid values:
-        # - **0**: Offline
-        # - **3**: On break
+        # The current agent status. Valid values:
+        # - **0**: Offline.
+        # - **3**: Break.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Whether the API call succeeded.
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

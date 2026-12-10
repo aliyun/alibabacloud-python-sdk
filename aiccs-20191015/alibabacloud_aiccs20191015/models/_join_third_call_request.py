@@ -15,23 +15,23 @@ class JoinThirdCallRequest(DaraModel):
         instance_id: str = None,
         job_id: str = None,
     ):
-        # Agent account name (agent logon name)
+        # The name of the agent account, which is the logon name of the agent.
         # 
         # This parameter is required.
         self.account_name = account_name
-        # acid from WebSocket after an inbound call
+        # The acid in the WebSocket after an inbound call.
         self.call_id = call_id
-        # Unique customer request ID used for idempotency validation; can be generated using UUID
+        # The unique client request ID used for idempotency checks. You can generate it by using a UUID.
         self.client_token = client_token
-        # connId from WebSocket after an inbound call
+        # The connId in the WebSocket after an inbound call.
         self.connection_id = connection_id
-        # holdConnId from WebSocket after an inbound call (only provided during two-step transfer)
+        # The holdConnId in the WebSocket after an inbound call. This parameter is required only for two-step transfers.
         self.hold_connection_id = hold_connection_id
-        # AICCS instance ID, visible in the Artificial Intelligence Cloud Call Service console
+        # The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can view the instance ID in the AICCS console.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # jobId from WebSocket after an inbound call
+        # The jobId in the WebSocket after an inbound call.
         self.job_id = job_id
 
     def validate(self):

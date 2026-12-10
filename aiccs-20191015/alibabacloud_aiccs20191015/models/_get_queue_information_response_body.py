@@ -14,17 +14,17 @@ class GetQueueInformationResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The request status code. A return value of 200 indicates that the request succeeded.
+        # The request status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Data list.
+        # The data list.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the operation was called successfully. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):
@@ -81,13 +81,13 @@ class GetQueueInformationResponseBodyData(DaraModel):
         rows: str = None,
         total_num: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.page_num = page_num
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The information is a JSON string of the List<Map> type.
+        # The JSON string of the List<Map> type.
         self.rows = rows
-        # Total number of records.
+        # The total number of records.
         self.total_num = total_num
 
     def validate(self):

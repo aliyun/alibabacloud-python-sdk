@@ -17,17 +17,17 @@ class ListHotlineRecordDetailResponseBody(DaraModel):
         result_data: main_models.ListHotlineRecordDetailResponseBodyResultData = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The status message.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Returned data.
+        # The returned data.
         self.result_data = result_data
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -91,15 +91,15 @@ class ListHotlineRecordDetailResponseBodyResultData(DaraModel):
         total_page: int = None,
         total_results: int = None,
     ):
-        # Current page.
+        # The current page number.
         self.current_page = current_page
-        # Query result data.
+        # The query result data.
         self.data = data
-        # Page size.
+        # The number of entries per page.
         self.one_page_size = one_page_size
-        # Total number of pages.
+        # The total number of pages.
         self.total_page = total_page
-        # Total number of records.
+        # The total number of records.
         self.total_results = total_results
 
     def validate(self):
@@ -162,13 +162,13 @@ class ListHotlineRecordDetailResponseBodyResultDataData(DaraModel):
         servicer_name: str = None,
         start_time: int = None,
     ):
-        # Hotline End Time.
+        # The end time of the hotline call.
         self.end_time = end_time
-        # OSS URL of the hotline call recording.
+        # The URL of the hotline call recording.
         self.oss_url = oss_url
-        # Servicer Account.
+        # The customer service representative account.
         self.servicer_name = servicer_name
-        # Start Time of the hotline call.
+        # The start time of the hotline call.
         self.start_time = start_time
 
     def validate(self):

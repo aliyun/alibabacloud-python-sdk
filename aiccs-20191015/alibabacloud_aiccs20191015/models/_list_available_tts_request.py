@@ -16,15 +16,15 @@ class ListAvailableTtsRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The voice code for a custom voice. You can find it on the [Custom Voice](https://aiccs.console.aliyun.com/engine/voiceprint) page.
+        # The personalized voice code. You can view the voice code on the [Personalized Voices](https://aiccs.console.aliyun.com/engine/voiceprint) page.
         self.tts_voice_code = tts_voice_code
-        # The type of the TTS voice. Valid values:
+        # The TTS voice type. Valid values:
         # 
-        # `SYSTEM`: system voice.
+        # - `SYSTEM`: System voice.
         # 
-        # `COSYCLONE`: cloned voice.
+        # - `COSYCLONE`: Cloned voice.
         # 
-        # `BL-CUSTOM`: premium custom voice.
+        # - `BL-CUSTOM`: Custom premium cloned voice.
         self.voice_type = voice_type
 
     def validate(self):

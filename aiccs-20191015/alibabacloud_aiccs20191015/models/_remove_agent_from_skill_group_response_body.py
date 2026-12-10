@@ -14,16 +14,16 @@ class RemoveAgentFromSkillGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Returned data.
+        # The returned data.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -78,7 +78,7 @@ class RemoveAgentFromSkillGroupResponseBodyData(DaraModel):
         self,
         success_count: int = None,
     ):
-        # The number of agents successfully removed.
+        # The number of agents that are successfully removed.
         self.success_count = success_count
 
     def validate(self):

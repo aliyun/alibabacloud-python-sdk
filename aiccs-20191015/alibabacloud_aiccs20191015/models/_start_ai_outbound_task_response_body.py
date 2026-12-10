@@ -14,13 +14,13 @@ class StartAiOutboundTaskResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the API call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

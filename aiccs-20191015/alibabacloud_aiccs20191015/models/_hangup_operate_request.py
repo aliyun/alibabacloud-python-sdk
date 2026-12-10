@@ -10,7 +10,7 @@ class HangupOperateRequest(DaraModel):
         call_id: str = None,
         immediate_hangup: bool = None,
     ):
-        # The call ID. Obtain this ID from the response of the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation.
+        # The call receipt ID. You can obtain the call receipt ID by calling the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation.
         # 
         # This parameter is required.
         self.call_id = call_id
@@ -18,7 +18,7 @@ class HangupOperateRequest(DaraModel):
         # 
         # - true (default): Hangs up the call immediately.
         # 
-        # - false: Hangs up the call after the current playback finishes.
+        # - false: Hangs up the call after the current content finishes playing.
         self.immediate_hangup = immediate_hangup
 
     def validate(self):

@@ -29,15 +29,15 @@ class QueryTouchListRequest(DaraModel):
         touch_id: List[int] = None,
         touch_type: List[int] = None,
     ):
-        # The list of session IDs to query exactly.
+        # The list of session IDs for exact match.
         self.channel_id = channel_id
         # The channel type.
         self.channel_type = channel_type
-        # The end of the time range for session end time. The value is a timestamp in milliseconds.
+        # The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
         self.close_time_end = close_time_end
-        # The start of the time range for session end time. The value is a timestamp in milliseconds.
+        # The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
         self.close_time_start = close_time_start
-        # The current page number. The value must be greater than **0**. Default value: **1**.
+        # The current page number. Valid values: any integer greater than **0**. Default value: **1**.
         self.current_page = current_page
         # The satisfaction level.
         self.evaluation_level = evaluation_level
@@ -45,12 +45,11 @@ class QueryTouchListRequest(DaraModel):
         self.evaluation_score = evaluation_score
         # The evaluation status.
         self.evaluation_status = evaluation_status
-        # The end of the time range for session start time. The value is a timestamp in milliseconds.
+        # The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
         self.first_time_end = first_time_end
-        # The start of the time range for session start time. The value is a timestamp in milliseconds.
+        # The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
         self.first_time_start = first_time_start
-        # The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-        # You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID. You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -58,17 +57,17 @@ class QueryTouchListRequest(DaraModel):
         self.member_id = member_id
         # The list of member names to query.
         self.member_name = member_name
-        # The number of entries per page. The value must be greater than **0**. Default value: **20**.
+        # The number of entries per page. Valid values: any integer greater than **0**. Default value: **20**.
         self.page_size = page_size
-        # The list of inbound skill group IDs.
+        # The list of routing queue IDs.
         self.queue_id = queue_id
-        # The list of agent IDs to query.
+        # The list of customer service representative IDs to query.
         self.servicer_id = servicer_id
-        # The list of agent names to query.
+        # The list of customer service representative names to query.
         self.servicer_name = servicer_name
-        # The list of contact IDs to query exactly.
+        # The list of touch IDs for exact match.
         self.touch_id = touch_id
-        # The contact type.
+        # The touch type.
         self.touch_type = touch_type
 
     def validate(self):

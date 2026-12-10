@@ -15,11 +15,11 @@ class LlmFullDuplexCallOperateRequest(DaraModel):
         # 
         # This parameter is required.
         self.call_id = call_id
-        # The action command: play / flush / hangup / sendDtmf.
+        # The action command. Valid values: play, flush, hangup, and sendDtmf.
         # 
         # This parameter is required.
         self.command = command
-        # The extension parameter, a JSON character string. The metric description for each command:
+        # The extension parameters in JSON character string format. Metric description for each command:
         self.param = param
 
     def validate(self):

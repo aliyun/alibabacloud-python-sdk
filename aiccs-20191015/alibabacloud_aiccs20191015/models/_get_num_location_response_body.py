@@ -13,17 +13,17 @@ class GetNumLocationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Number归属地.
+        # The location of the phone number.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call is successful.
+        # - **true**: The call is successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

@@ -16,15 +16,17 @@ class ListHotlineRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of Success indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Hotline session information.
+        # The hotline session information.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Whether the API call succeeded.
+        # Indicates whether the API call was successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):
@@ -88,15 +90,15 @@ class ListHotlineRecordResponseBodyData(DaraModel):
         start_time: int = None,
         url: str = None,
     ):
-        # Session ID. This corresponds to the acid in WebSocket after an inbound call.
+        # The session ID. This is the acid value in the WebSocket after an inbound call.
         self.call_id = call_id
-        # Connection ID.
+        # The connection ID.
         self.connection_id = connection_id
-        # Recording end UNIX timestamp. Unit: milliseconds.
+        # The timestamp when the recording ended. Unit: milliseconds.
         self.end_time = end_time
-        # Recording start UNIX timestamp. Unit: milliseconds.
+        # The timestamp when the recording started. Unit: milliseconds.
         self.start_time = start_time
-        # Recording file URL.
+        # The URL of the recording file.
         self.url = url
 
     def validate(self):

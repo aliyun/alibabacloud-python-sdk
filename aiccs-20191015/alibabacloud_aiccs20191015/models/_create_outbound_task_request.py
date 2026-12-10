@@ -25,30 +25,61 @@ class CreateOutboundTaskRequest(DaraModel):
         task_name: str = None,
         task_type: int = None,
     ):
+        # The calling number.
+        # 
         # This parameter is required.
         self.ani = ani
+        # The call information.
         self.call_infos = call_infos
+        # The department ID.
         self.department_id = department_id
+        # The task description.
         self.description = description
+        # The end date of the task execution. The maximum time span between the start time and the end time is 7 days.
+        # 
         # This parameter is required.
         self.end_date = end_date
+        # The end time of the task execution.
+        # 
         # This parameter is required.
         self.end_time = end_time
+        # The extended attributes.
         self.ext_attrs = ext_attrs
+        # The name of the skill group.
         self.group_name = group_name
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The model.
         self.model = model
+        # The retry interval for unanswered calls. Unit: minutes.
+        # 
+        # > The default value is empty. If the number of retries is greater than 0, this parameter is required. The minimum time granularity is minutes, and the maximum value can be set to 48 hours.
         self.retry_interval = retry_interval
+        # The number of retries for unanswered calls. Default value: **0**. Maximum value: **3**.
         self.retry_time = retry_time
+        # The ID of the skill group.
+        # 
         # This parameter is required.
         self.skill_group = skill_group
+        # The start date of the task execution. The maximum time span between the start time and the end time is 7 days.
+        # 
         # This parameter is required.
         self.start_date = start_date
+        # The start time of the task execution.
+        # 
         # This parameter is required.
         self.start_time = start_time
+        # The task name.
+        # 
         # This parameter is required.
         self.task_name = task_name
+        # The task type. Valid values:
+        # - **1**: PREVIEW (preview)
+        # - **2**: FORECAST (forecast)
+        # - **3**: ROBOT (robot)
+        # 
         # This parameter is required.
         self.task_type = task_type
 

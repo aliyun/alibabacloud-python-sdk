@@ -17,11 +17,17 @@ class GetQualityResultResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The name of the channel type.
         self.channel_type_name = channel_type_name
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The quality inspection task data.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -84,9 +90,13 @@ class GetQualityResultResponseBodyData(DaraModel):
         quality_result_response_list: List[main_models.GetQualityResultResponseBodyDataQualityResultResponseList] = None,
         total_num: int = None,
     ):
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The list of data details.
         self.quality_result_response_list = quality_result_response_list
+        # The total number of records.
         self.total_num = total_num
 
     def validate(self):
@@ -155,21 +165,40 @@ class GetQualityResultResponseBodyDataQualityResultResponseList(DaraModel):
         touch_id: str = None,
         touch_start_time: str = None,
     ):
+        # The channel type. Valid values:
+        # 
+        # - **1**: Hotline.
+        # - **2**: Online.
         self.channel_type = channel_type
+        # The name of the channel type.
         self.channel_type_name = channel_type_name
+        # The ID of the skill group.
         self.group_id = group_id
+        # The name of the skill group.
         self.group_name = group_name
+        # The details of the quality inspection result, including the hit keywords and context chat information.
         self.hit_detail = hit_detail
+        # Indicates whether the rule is hit.
         self.hit_status = hit_status
+        # The name of the instance.
         self.instance_name = instance_name
+        # The name of the member.
         self.member_name = member_name
+        # The ID of the quality inspection task.
         self.project_id = project_id
+        # The name of the quality inspection task.
         self.project_name = project_name
+        # The ID of the quality inspection rule.
         self.rule_id = rule_id
+        # The name of the quality inspection rule.
         self.rule_name = rule_name
+        # The ID of the customer service representative.
         self.servicer_id = servicer_id
+        # The name of the customer service representative.
         self.servicer_name = servicer_name
+        # The session ID.
         self.touch_id = touch_id
+        # The start time of the session.
         self.touch_start_time = touch_start_time
 
     def validate(self):

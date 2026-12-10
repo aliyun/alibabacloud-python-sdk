@@ -17,19 +17,19 @@ class QueryConversationDetailInfoNewResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
         # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the operation was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # Specifies whether the operation was called successfully. Valid values:
+        # - **true**: success
+        # - **false**: failure
         self.success = success
 
     def validate(self):
@@ -99,6 +99,7 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
         duration: int = None,
         encryption_type: int = None,
         failed_reason: str = None,
+        frozen_skills: List[main_models.QueryConversationDetailInfoNewResponseBodyDataFrozenSkills] = None,
         hangup_direction: str = None,
         imported_time: int = None,
         major_intent: str = None,
@@ -122,32 +123,32 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
         # The unique ID of the call.
         self.call_id = call_id
         # The call result. Valid values:
-        # - CALL_FORWARDING: Call forwarding.
-        # - INCOMING_CALL_BARRED: Incoming call barred.
-        # - CALL_REJECTED: Call rejected.
-        # - ANSWERED: Answered by the user.
-        # - USER_BUSY: Callee busy.
-        # - POWERED_OFF: Powered off.
-        # - NO_USER_RESPONSE: Out of service area.
-        # - OPERATOR_BLOCK: Blocked by the carrier.
-        # - OTHERS: Other status.
-        # - SUSPEND: Service suspended.
-        # - CANCEL: Canceled by the caller.
-        # - INVALID_NUMBER: Invalid number.
-        # - UNAVAILABLE: Temporarily unavailable.
-        # - NETWORK_BUSY: Network busy.
-        # - NO_ANSWER: No answer.
+        # - CALL_FORWARDING: call forwarding
+        # - INCOMING_CALL_BARRED: incoming call barred
+        # - CALL_REJECTED: call rejected
+        # - ANSWERED: answered
+        # - USER_BUSY: callee busy
+        # - POWERED_OFF: powered off
+        # - NO_USER_RESPONSE: out of service area
+        # - OPERATOR_BLOCK: blocked by carrier
+        # - OTHERS: other statuses
+        # - SUSPEND: suspended
+        # - CANCEL: canceled by caller
+        # - INVALID_NUMBER: invalid number
+        # - UNAVAILABLE: temporarily unavailable
+        # - NETWORK_BUSY: network busy
+        # - NO_ANSWER: no answer
         self.call_result = call_result
-        # The callee number.
+        # The called number.
         self.called_phone = called_phone
-        # The caller number.
+        # The calling number.
         self.caller_phone = caller_phone
-        # The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+        # The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
         # ```json
         # [
         #     {
         #         "content":"Chat content",
-        #         "role":"Role",//Valid values: user, assistant (robot)
+        #         "role":"Role",//Valid values: user (user), assistant (chatbot)
         #     }
         # ]
         # ```
@@ -158,37 +159,44 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
         self.detail_id = detail_id
         # The call duration. The value is 0 if the call is not connected. Unit: seconds.
         self.duration = duration
+        # The encryption method. Valid values:
+        # - 0: no encryption
+        # - 1: MD5
+        # - 2: SHA256
+        # - 3: SM3
         self.encryption_type = encryption_type
         # The failure reason.
         self.failed_reason = failed_reason
-        # The hangup direction. Valid values:
+        # The list of frozen skill snapshots at the start of the call.
+        self.frozen_skills = frozen_skills
+        # The hang-up direction. Valid values:
         # 
-        # - **0**: User.
-        # - **1**: Robot.
+        # - **0**: user
+        # - **1**: chatbot
         self.hangup_direction = hangup_direction
-        # The import time. This value is a UNIX timestamp in milliseconds.
+        # The import time. The value is a timestamp in milliseconds.
         self.imported_time = imported_time
-        # The major intent.
+        # The primary intent.
         self.major_intent = major_intent
-        # The variable information used at runtime, stored in key-value format in this field.
+        # The variable information used at runtime. The information is stored in this field as key-value pairs.
         self.options = options
-        # The external business serial number. You can use a unique ID for business association.
+        # The business transaction ID passed from external systems. You can use a unique ID to associate business data.
         self.out_id = out_id
         # The output tag information.
         self.output_tags = output_tags
-        # The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+        # The time when the call was answered. The value is a timestamp in milliseconds.
         self.pick_up_time = pick_up_time
-        # The download URL of the recording file. This field is available only after a recording file is generated.
+        # The download URL of the recording file. This field is returned only after the recording file is generated.
         self.recording_file_download_url = recording_file_download_url
-        # The time when the call ended. This value is a UNIX timestamp in milliseconds.
+        # The time when the call ended. The value is a timestamp in milliseconds.
         self.release_time = release_time
-        # The time when the call started. This value is a UNIX timestamp in milliseconds.
+        # The time when the call started. The value is a timestamp in milliseconds.
         self.start_call_time = start_call_time
         # The agent status.
         self.status = status
         # The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) in Voice Messaging.
         self.status_code = status_code
-        # The call status information returned by the carrier.
+        # The call status message returned by the carrier.
         self.status_msg = status_msg
         # The task ID.
         self.task_id = task_id
@@ -196,6 +204,10 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
         self.variables = variables
 
     def validate(self):
+        if self.frozen_skills:
+            for v1 in self.frozen_skills:
+                 if v1:
+                    v1.validate()
         if self.output_tags:
             for v1 in self.output_tags:
                  if v1:
@@ -245,6 +257,11 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
 
         if self.failed_reason is not None:
             result['FailedReason'] = self.failed_reason
+
+        result['FrozenSkills'] = []
+        if self.frozen_skills is not None:
+            for k1 in self.frozen_skills:
+                result['FrozenSkills'].append(k1.to_map() if k1 else None)
 
         if self.hangup_direction is not None:
             result['HangupDirection'] = self.hangup_direction
@@ -335,6 +352,12 @@ class QueryConversationDetailInfoNewResponseBodyData(DaraModel):
         if m.get('FailedReason') is not None:
             self.failed_reason = m.get('FailedReason')
 
+        self.frozen_skills = []
+        if m.get('FrozenSkills') is not None:
+            for k1 in m.get('FrozenSkills'):
+                temp_model = main_models.QueryConversationDetailInfoNewResponseBodyDataFrozenSkills()
+                self.frozen_skills.append(temp_model.from_map(k1))
+
         if m.get('HangupDirection') is not None:
             self.hangup_direction = m.get('HangupDirection')
 
@@ -404,7 +427,7 @@ class QueryConversationDetailInfoNewResponseBodyDataVariables(DaraModel):
         self.key = key
         # The variable name.
         self.name = name
-        # Indicates whether the variable is required.
+        # Specifies whether the variable is required.
         self.required = required
         # The source.
         self.source = source
@@ -513,6 +536,70 @@ class QueryConversationDetailInfoNewResponseBodyDataOutputTags(DaraModel):
 
         if m.get('OutputTagValue') is not None:
             self.output_tag_value = m.get('OutputTagValue')
+
+        return self
+
+class QueryConversationDetailInfoNewResponseBodyDataFrozenSkills(DaraModel):
+    def __init__(
+        self,
+        load_mode: str = None,
+        skill_id: str = None,
+        skill_name: str = None,
+        skill_version: str = None,
+        version_policy: str = None,
+    ):
+        # The load mode.
+        self.load_mode = load_mode
+        # The skill business ID.
+        self.skill_id = skill_id
+        # The skill name.
+        self.skill_name = skill_name
+        # The frozen skill version.
+        self.skill_version = skill_version
+        # The version policy.
+        self.version_policy = version_policy
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.load_mode is not None:
+            result['LoadMode'] = self.load_mode
+
+        if self.skill_id is not None:
+            result['SkillId'] = self.skill_id
+
+        if self.skill_name is not None:
+            result['SkillName'] = self.skill_name
+
+        if self.skill_version is not None:
+            result['SkillVersion'] = self.skill_version
+
+        if self.version_policy is not None:
+            result['VersionPolicy'] = self.version_policy
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('LoadMode') is not None:
+            self.load_mode = m.get('LoadMode')
+
+        if m.get('SkillId') is not None:
+            self.skill_id = m.get('SkillId')
+
+        if m.get('SkillName') is not None:
+            self.skill_name = m.get('SkillName')
+
+        if m.get('SkillVersion') is not None:
+            self.skill_version = m.get('SkillVersion')
+
+        if m.get('VersionPolicy') is not None:
+            self.version_policy = m.get('VersionPolicy')
 
         return self
 

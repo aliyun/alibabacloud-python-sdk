@@ -34,7 +34,7 @@ class UpdateLargeModelRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Controls the randomness of the model\\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
+        # Controls the randomness of the model\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
         self.temperature = temperature
         # Restricts token selection to the top k most probable tokens.
         self.top_k = top_k

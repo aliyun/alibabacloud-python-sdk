@@ -21,21 +21,43 @@ class CreateQualityProjectRequest(DaraModel):
         time_range_end: str = None,
         time_range_start: str = None,
     ):
+        # The list of quality check rules.
+        # 
         # This parameter is required.
         self.analysis_ids = analysis_ids
+        # The list of session channels.
         self.channel_touch_type = channel_touch_type
+        # The check frequency type. Valid values:
+        # - **1**: Periodic quality check.
+        # - **4**: Ad hoc quality check.
+        # 
         # This parameter is required.
         self.check_freq_type = check_freq_type
+        # The list of departments.
         self.dep_list = dep_list
+        # The list of skill groups.
         self.group_list = group_list
+        # Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from Instance Management in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The name of the quality check task.
+        # 
         # This parameter is required.
         self.project_name = project_name
+        # The quality check scope. Valid values:
+        # 
+        # - **1**: Instance (all skill groups).
+        # - **2**: Department or skill group list.
+        # - **3**: Customer service representative list.
+        # 
         # This parameter is required.
         self.scope_type = scope_type
+        # The list of customer service representatives.
         self.servicer_list = servicer_list
+        # The end time of the ad hoc quality check session. The value is a timestamp in milliseconds.
         self.time_range_end = time_range_end
+        # The start time of the ad hoc quality check session. The value is a timestamp in milliseconds.
         self.time_range_start = time_range_start
 
     def validate(self):

@@ -23,21 +23,48 @@ class QueryOutboundTaskRequest(DaraModel):
         task_name: str = None,
         task_type: int = None,
     ):
+        # The caller number.
         self.ani = ani
+        # The current page number. Default value: **1**.
         self.current_page = current_page
+        # The department ID.
         self.department_id = department_id
+        # The end date of task execution. The maximum time span between the start time and the end time is 7 days.
         self.end_date = end_date
+        # The end time of task execution.
         self.end_time = end_time
+        # The skill group name.
         self.group_name = group_name
+        # The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The number of entries per page. Default value: **20**.
         self.page_size = page_size
+        # The skill group ID.
         self.skill_group = skill_group
+        # The start date of task execution. The maximum time span between the start time and the end time is 7 days.
         self.start_date = start_date
+        # The start time of task execution.
         self.start_time = start_time
+        # The task status. Valid values:
+        # 
+        # - **1**: not started
+        # - **2**: running
+        # - **3**: paused
+        # - **4**: expired
+        # - **5**: completed
+        # - **6**: deleted
         self.status = status
+        # The task ID.
         self.task_id = task_id
+        # The task name.
         self.task_name = task_name
+        # The task type. Valid values:
+        # 
+        # - **1**: PREVIEW (preview)
+        # - **2**: FORECAST (forecast)
+        # - **3**: ROBOT (robot)
         self.task_type = task_type
 
     def validate(self):

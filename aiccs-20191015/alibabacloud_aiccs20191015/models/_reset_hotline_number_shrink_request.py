@@ -19,48 +19,48 @@ class ResetHotlineNumberShrinkRequest(DaraModel):
         outbound_all_depart: bool = None,
         outbound_range_list_shrink: str = None,
     ):
-        # Number description.
+        # The description of the hotline number.
         # 
         # This parameter is required.
         self.description = description
-        # Indicates whether the number is used for inbound calls.
+        # Specifies whether the hotline number is used for inbound calls.
         # 
         # This parameter is required.
         self.enable_inbound = enable_inbound
-        # Whether inbound call satisfaction evaluation is enabled.
+        # Specifies whether to enable the satisfaction survey for inbound calls.
         # 
         # This parameter is required.
         self.enable_inbound_evaluation = enable_inbound_evaluation
-        # Whether used for outbound calls.
+        # Specifies whether the hotline number is used for outbound calls.
         # 
         # This parameter is required.
         self.enable_outbound = enable_outbound
-        # Indicates whether outbound satisfaction evaluation is enabled.
+        # Specifies whether to enable the satisfaction survey for outbound calls.
         # 
         # This parameter is required.
         self.enable_outbound_evaluation = enable_outbound_evaluation
-        # Satisfaction level. Valid values:
+        # The satisfaction survey level. Valid values:
         # 
-        # - **2**: Two-level (Satisfied, Not Satisfied)
-        # - **3**: Three-level (Satisfied, Neutral, Not Satisfied)
-        # - **4**: Four-level (Very Satisfied, Satisfied, Neutral, Not Satisfied)
-        # - **5**: Five-level (Very Satisfied, Satisfied, Neutral, Not Satisfied, Very Poor)
+        # - **2**: level 2 (satisfied, dissatisfied)
+        # - **3**: level 3 (satisfied, neutral, dissatisfied)
+        # - **4**: level 4 (very satisfied, satisfied, neutral, dissatisfied)
+        # - **5**: level 5 (very satisfied, satisfied, neutral, dissatisfied, very poor)
         self.evaluation_level = evaluation_level
-        # Hotline number.
+        # The hotline number.
         # 
         # This parameter is required.
         self.hotline_number = hotline_number
-        # The IVR flow ID for inbound calls.
+        # The ID of the inbound Interactive Voice Response (IVR) flow.
         self.inbound_flow_id = inbound_flow_id
-        # The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the console.
+        # Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from the AICCS console.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Indicates whether outbound calls apply to all departments.
+        # Specifies whether outbound calls apply to all departments.
         # 
         # This parameter is required.
         self.outbound_all_depart = outbound_all_depart
-        # Outbound call effective scope.
+        # The effective scope of outbound calls.
         self.outbound_range_list_shrink = outbound_range_list_shrink
 
     def validate(self):

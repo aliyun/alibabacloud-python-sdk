@@ -12,17 +12,17 @@ class SubmitAudioNoteRequest(DaraModel):
         file_path: str = None,
         llm_model_id: int = None,
     ):
-        # The ID of the notes agent. Specify the ID of a published recording notes agent.
+        # The ID of the audio note agent. You must specify the ID of an online audio note agent.
         # 
         # This parameter is required.
         self.agent_id = agent_id
-        # The custom task ID defined by the business side. This ID is used to associate external business records during callbacks or troubleshooting.
+        # The custom task ID defined by the caller. This ID is used to associate external business records during callbacks or troubleshooting.
         self.biz_id = biz_id
-        # The storage path of the recording file in OSS. Use the FilePath returned by the upload address retrieval operation.
+        # The storage path of the audio file in OSS. You must use the FilePath returned by the API operation for obtaining the upload URL.
         # 
         # This parameter is required.
         self.file_path = file_path
-        # The ID of the LLM model used for notes inference. If this parameter is not specified, the default model configuration of the agent is used.
+        # The ID of the large language model (LLM) used for audio note inference. If you do not specify this parameter, the default model configuration of the agent is used.
         self.llm_model_id = llm_model_id
 
     def validate(self):

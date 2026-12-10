@@ -12,13 +12,13 @@ class LlmSmartCallResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # Unique receipt ID for this call.
+        # The unique receipt ID for the call.
         self.call_id = call_id
-        # Request status code. A return value of "OK" indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

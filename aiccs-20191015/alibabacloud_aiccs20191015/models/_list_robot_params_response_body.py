@@ -16,16 +16,16 @@ class ListRobotParamsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Parameter information.
+        # The parameter information.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the operation is called successfully. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -88,15 +88,15 @@ class ListRobotParamsResponseBodyData(DaraModel):
         param_code: str = None,
         param_name: str = None,
     ):
-        # Indicates whether the parameter is required. Valid values:
+        # Specifies whether the parameter is required. Valid values:
         # 
         # - 0: Not required.
         # 
         # - 1: Required.
         self.is_empty = is_empty
-        # Parameter ID.
+        # The parameter ID.
         self.param_code = param_code
-        # Parameter name.
+        # The parameter name.
         self.param_name = param_name
 
     def validate(self):

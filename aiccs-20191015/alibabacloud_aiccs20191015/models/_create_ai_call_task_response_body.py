@@ -14,13 +14,13 @@ class CreateAiCallTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason for the access denial.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # The request status code.
         self.code = code
         # The task ID.
         self.data = data
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

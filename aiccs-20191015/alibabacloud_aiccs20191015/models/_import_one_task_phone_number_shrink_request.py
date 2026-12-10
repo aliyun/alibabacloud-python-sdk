@@ -17,10 +17,15 @@ class ImportOneTaskPhoneNumberShrinkRequest(DaraModel):
         task_id: int = None,
         variables_shrink: str = None,
     ):
+        # The encryption method. Valid values:
+        # - 0: no encryption
+        # - 1: MD5
+        # - 2: SHA256
+        # - 3: SM3
         self.encryption_type = encryption_type
         # The extension number.
         self.extension = extension
-        # The external serial number. We recommend that you use a unique ID. The value cannot exceed 128 characters.
+        # The external serial number. Use a unique ID. The value cannot exceed 128 characters in length.
         self.out_id = out_id
         self.owner_id = owner_id
         # The called phone number.
@@ -33,9 +38,9 @@ class ImportOneTaskPhoneNumberShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The variable list in Map format.
-        # > Variable format for engine-based voice call tasks:
-        # > - {"startWordParam.VariableKey1":"VariableValue1","promptParam.VariableKey2":"VariableValue2","bizParam.VariableKey3":"VariableValue3"}
+        # The list of variables in map format.
+        # > Variable format for engine call tasks
+        # > - {"startWordParam.variableKey1":"variableValue1","promptParam.variableKey2":"variableValue2","bizParam.variableKey3":"variableValue3"}
         self.variables_shrink = variables_shrink
 
     def validate(self):

@@ -13,17 +13,17 @@ class GetCallSoundRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Request status code. A return value of OK indicates that the request succeeded.
+        # The request status code. A value of OK indicates that the request is successful.
         self.code = code
-        # URL of the call recording file.
+        # The URL of the call recording file.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

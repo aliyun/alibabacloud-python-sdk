@@ -17,7 +17,7 @@ class QueryConversationDetailInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The access denied details.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -27,9 +27,9 @@ class QueryConversationDetailInfoResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: yes
+        # - **false**: no
         self.success = success
 
     def validate(self):
@@ -110,65 +110,70 @@ class QueryConversationDetailInfoResponseBodyData(DaraModel):
         # The unique ID of the call.
         self.call_id = call_id
         # The call result. Valid values:
-        # - CALL_FORWARDING: Call forwarding.
-        # - INCOMING_CALL_BARRED: Incoming call barred.
-        # - CALL_REJECTED: Call rejected.
-        # - ANSWERED: Answered by user.
-        # - USER_BUSY: Callee busy.
-        # - POWERED_OFF: Powered off.
-        # - NO_USER_RESPONSE: Out of service area.
-        # - OPERATOR_BLOCK: Blocked by carrier.
-        # - OTHERS: Other status.
-        # - SUSPEND: Service suspended.
-        # - CANCEL: Canceled by caller.
-        # - INVALID_NUMBER: Invalid number.
-        # - UNAVAILABLE: Temporarily unavailable.
-        # - NETWORK_BUSY: Network busy.
-        # - NO_ANSWER: No answer.
+        # - CALL_FORWARDING: call forwarding
+        # - INCOMING_CALL_BARRED: incoming calls barred
+        # - CALL_REJECTED: call rejected
+        # - ANSWERED: answered
+        # - USER_BUSY: user busy
+        # - POWERED_OFF: powered off
+        # - NO_USER_RESPONSE: no user response
+        # - OPERATOR_BLOCK: blocked by the carrier
+        # - OTHERS: other statuses
+        # - SUSPEND: suspended
+        # - CANCEL: canceled by the caller
+        # - INVALID_NUMBER: invalid number
+        # - UNAVAILABLE: temporarily unavailable
+        # - NETWORK_BUSY: network busy
+        # - NO_ANSWER: no answer
         self.call_result = call_result
-        # The callee number.
+        # The called number.
         self.called_phone = called_phone
         # The caller number.
         self.caller_phone = caller_phone
-        # The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+        # The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
         # ```json
         # [
         #     {
         #         "content":"Chat content",
-        #         "role":"Role",//Valid values: user, assistant (robot)
+        #         "role":"Role",//Valid values: user (user), assistant (chatbot)
         #     }
         # ]
         # ```
         self.conversation_record = conversation_record
-        # The call duration, in seconds. The value is 0 if the call is not connected.
+        # The duration of the call. The value is 0 if the call is not connected. Unit: seconds.
         self.duration = duration
+        # The encryption method. Valid values:
+        # - 0: no encryption
+        # - 1: MD5
+        # - 2: SHA256
+        # - 3: SM3
         self.encryption_type = encryption_type
-        # The failure reason.
+        # The reason for the failure.
         self.failed_reason = failed_reason
-        # The hangup direction. Valid values:
+        # The party that hung up. Valid values:
         # 
-        # - **0**: User.
-        # - **1**: Robot.
+        # - **0**: user
+        # - **1**: chatbot
         self.hangup_direction = hangup_direction
-        # The major intent.
+        # The primary intent.
         self.major_intent = major_intent
-        # The external business serial number. You can use a unique ID for business association.
+        # The external business transaction ID. You can use a unique ID to associate business data.
         self.out_id = out_id
         # The list of output tags.
         self.output_tags = output_tags
-        # The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+        # The time when the call was answered. The value is a timestamp in milliseconds.
         self.pick_up_time = pick_up_time
-        # The download URL of the recording file. This field is available only after a recording file is generated.
+        # The download URL of the recording file. This field is returned only after the recording file is generated.
         self.recording_file_download_url = recording_file_download_url
-        # The time when the call ended. This value is a UNIX timestamp in milliseconds.
+        # The time when the call ended. The value is a timestamp in milliseconds.
         self.release_time = release_time
-        # The time when the call started. This value is a UNIX timestamp in milliseconds.
+        # The time when the call started. The value is a timestamp in milliseconds.
         self.start_call_time = start_call_time
-        # The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) in Voice Messaging.
+        # The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) of Voice Messaging.
         self.status_code = status_code
-        # The call status information returned by the carrier.
+        # The call status message returned by the carrier.
         self.status_msg = status_msg
-        # The list of call variables. These are the call variables associated with the call task you created.
+        # The list of call variables. These are the call variables associated with the call task that you created.
         self.variables = variables
 
     def validate(self):
@@ -326,21 +331,21 @@ class QueryConversationDetailInfoResponseBodyDataVariables(DaraModel):
         source: str = None,
         value: str = None,
     ):
-        # The variable ID.
+        # The ID of the variable.
         self.id = id
-        # The variable key.
+        # The key of the variable.
         self.key = key
-        # The variable name.
+        # The name of the variable.
         self.name = name
-        # Indicates whether the variable is required. Valid values:
+        # Specifies whether the variable is required. Valid values:
         # 
-        # - true: Required.
+        # - true: yes
         # 
-        # - false: Not required.
+        # - false: no
         self.required = required
-        # The variable source.
+        # The source of the variable.
         self.source = source
-        # The variable value.
+        # The value of the variable.
         self.value = value
 
     def validate(self):
@@ -401,13 +406,13 @@ class QueryConversationDetailInfoResponseBodyDataOutputTags(DaraModel):
         output_tag_name: str = None,
         output_tag_value: str = None,
     ):
-        # The tag ID.
+        # The ID of the tag.
         self.id = id
-        # The tag description.
+        # The description of the tag.
         self.output_tag_description = output_tag_description
-        # The tag name.
+        # The name of the tag.
         self.output_tag_name = output_tag_name
-        # The tag value.
+        # The value of the tag.
         self.output_tag_value = output_tag_value
 
     def validate(self):

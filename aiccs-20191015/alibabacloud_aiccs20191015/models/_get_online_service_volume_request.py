@@ -22,43 +22,43 @@ class GetOnlineServiceVolumeRequest(DaraModel):
         start_date: int = None,
         time_latitude_type: str = None,
     ):
-        # List of agent IDs.
+        # The list of agent IDs.
         self.agent_ids = agent_ids
-        # Current page number. The value must be greater than **0**. Default value: **1**.
+        # The current page number. The value must be greater than **0**. Default value: **1**.
         self.current_page = current_page
-        # List of department IDs.
+        # The list of department IDs.
         self.dep_ids = dep_ids
-        # End Datetime UNIX timestamp. Unit: milliseconds.
+        # The end date timestamp. Unit: milliseconds.
         self.end_date = end_date
-        # Whether to query by agent grouping. Default value: **false**. Valid values:  
+        # Specifies whether to group query results by agent. Default value: **false**. Valid values:
         # 
-        # - **true**: Yes.  
+        # - **true**: Yes.
         # - **false**: No.
         self.exist_agent_grouping = exist_agent_grouping
-        # Whether to group by department in the query. Default Value: **false**. Valid values:
+        # Specifies whether to group query results by department. Default value: **false**. Valid values:
         # 
         # - **true**: Yes.
         # - **false**: No.
         self.exist_department_grouping = exist_department_grouping
-        # Indicates whether to query by skill group grouping. Default value: **false**. Valid values:
+        # Specifies whether to group query results by skill group. Default value: **false**. Valid values:
         # 
         # - **true**: Yes.
         # - **false**: No.
         self.exist_skill_group_grouping = exist_skill_group_grouping
-        # List of skill group IDs.
+        # The list of skill group IDs.
         self.group_ids = group_ids
-        # AICCS instance ID.  
-        # You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Page size. The value must be greater than **0**. Default value: **20**.
+        # The number of entries per page. The value must be greater than **0**. Default value: **20**.
         self.page_size = page_size
-        # Start date UNIX timestamp. Unit: milliseconds.
+        # The start date timestamp. Unit: milliseconds.
         self.start_date = start_date
-        # Time latitude type. Valid values:  
-        # - **minute**: Minute.  
-        # - **hour**: Hour.  
+        # The time granularity type. Valid values:
+        # - **minute**: Minute.
+        # - **hour**: Hour.
         # - **day**: Day.
         self.time_latitude_type = time_latitude_type
 

@@ -17,24 +17,25 @@ class GetSeatInformationRequest(DaraModel):
         page_size: int = None,
         start_date: int = None,
     ):
-        # AICCS instance ID.  
-        # You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Current page number. The value must be greater than **0**. Default value: **1**.
+        # The page number. The value must be greater than **0**. Default value: **1**.
         self.current_page = current_page
-        # List of department IDs.
+        # The department IDs.
         self.dep_ids = dep_ids
-        # End UNIX timestamp. Unit: milliseconds.
+        # The end timestamp. Unit: milliseconds.
         self.end_date = end_date
-        # Specifies whether to query by department grouping. Default value: **false**. Valid values:
+        # Specifies whether to group query results by department. Default value: **false**. Valid values:
+        # 
         # - **true**: Yes.
         # - **false**: No.
         self.exist_department_grouping = exist_department_grouping
-        # Page size. The value must be greater than **0**. Default value: **20**.
+        # The number of entries per page. The value must be greater than **0**. Default value: **20**.
         self.page_size = page_size
-        # Start UNIX timestamp. Unit: milliseconds.
+        # The start timestamp. Unit: milliseconds.
         self.start_date = start_date
 
     def validate(self):

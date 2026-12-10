@@ -13,8 +13,12 @@ class EditQualityRuleTagRequest(DaraModel):
         analysis_types: List[main_models.EditQualityRuleTagRequestAnalysisTypes] = None,
         instance_id: str = None,
     ):
+        # The parsing types.
+        # 
         # This parameter is required.
         self.analysis_types = analysis_types
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
 
@@ -58,7 +62,9 @@ class EditQualityRuleTagRequestAnalysisTypes(DaraModel):
         id: int = None,
         name: str = None,
     ):
+        # The ID of the rule tag. Default value: null.
         self.id = id
+        # The name of the rule tag.
         self.name = name
 
     def validate(self):

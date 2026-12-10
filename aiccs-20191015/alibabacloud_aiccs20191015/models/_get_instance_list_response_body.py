@@ -20,14 +20,23 @@ class GetInstanceListResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The commodity instances.
         self.commodity_instances = commodity_instances
+        # The HTTP status code.
         self.http_status_code = http_status_code
+        # The status code description.
         self.message = message
+        # The current page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
+        # The request ID.
         self.request_id = request_id
+        # Indicates whether the API operation is successful.
         self.success = success
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -112,7 +121,9 @@ class GetInstanceListResponseBodyCommodityInstances(DaraModel):
         instance_id: str = None,
         name: str = None,
     ):
+        # The instance ID.
         self.instance_id = instance_id
+        # The instance name.
         self.name = name
 
     def validate(self):

@@ -10,8 +10,12 @@ class GetAgentByIdRequest(DaraModel):
         agent_id: int = None,
         instance_id: str = None,
     ):
+        # The ID of the agent.
+        # 
         # This parameter is required.
         self.agent_id = agent_id
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
 

@@ -21,7 +21,7 @@ class CreateAiOutboundTaskShrinkRequest(DaraModel):
     ):
         # The call concurrency for automatic outbound calls.
         self.concurrent_rate = concurrent_rate
-        # The task description. The description can be up to 100 characters in length.
+        # The task description. The description must be 0 to 100 characters in length.
         self.description = description
         # The task execution time. The value is in JSON format.
         # 
@@ -29,14 +29,14 @@ class CreateAiOutboundTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.execution_time = execution_time
-        # The fixed call ratio for predictive outbound calls. Valid values: **≥ 1**.
+        # The fixed outbound call ratio for predictive outbound calls. Valid values: **≥1**.
         self.forecast_call_rate = forecast_call_rate
-        # The skill group ID (for predictive outbound calls) or IVR ID (for automatic outbound calls). You can obtain this information from the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The ID of the corresponding skill group (for predictive outbound calls) or the IVR ID (for automatic outbound calls). You can obtain the information in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.handler_id = handler_id
-        # The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-        # You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the ID in the **Instance management** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -46,19 +46,19 @@ class CreateAiOutboundTaskShrinkRequest(DaraModel):
         self.name = name
         # The callee number deduplication policy. Valid values:
         # - **0**: deduplicate within the task.
-        # - **1**: no deduplication.
+        # - **1**: do not deduplicate.
         # 
         # This parameter is required.
         self.num_repeated = num_repeated
-        # The outbound caller numbers.
+        # The caller numbers for outbound calls.
         # 
         # > The numbers must be purchased numbers. Separate multiple numbers with commas (,).
         # 
         # This parameter is required.
         self.outbound_nums_shrink = outbound_nums_shrink
-        # The failed call retry policy.
+        # The recall policy for failed calls.
         # 
-        # > If the value is empty, no retry is performed.
+        # > If this parameter is left empty, no recall is performed.
         self.recall_rule_shrink = recall_rule_shrink
         # The task type. Valid values:
         # - **2**: predictive outbound call.

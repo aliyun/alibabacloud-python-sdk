@@ -19,31 +19,32 @@ class GetSkillGroupAgentStatusDetailsRequest(DaraModel):
         page_size: int = None,
         start_date: int = None,
     ):
-        # Current page number. The value must be greater than **0**. Default value: **1**.
+        # The current page number. The value must be greater than **0**. Default value: **1**.
         self.current_page = current_page
-        # List of department IDs.
+        # The list of department IDs.
         self.dep_ids = dep_ids
-        # End Datetime Variable as a UNIX timestamp. Unit: milliseconds.
+        # The end timestamp. Unit: milliseconds.
         self.end_date = end_date
-        # Indicates whether to query by department grouping. Default value: **false**. Valid values:  
+        # Specifies whether to group query results by department. Default value: **false**. Valid values:
         # 
-        # - **true**: Yes.  
+        # - **true**: Yes.
         # - **false**: No.
         self.exist_department_grouping = exist_department_grouping
-        # Specifies whether to query by skill group grouping. Default value: **false**. Valid values:
+        # Specifies whether to group query results by skill group. Default value: **false**. Valid values:
+        # 
         # - **true**: Yes.
         # - **false**: No.
         self.exist_skill_group_grouping = exist_skill_group_grouping
-        # A list of skill group IDs.
+        # The list of skill group IDs.
         self.group_ids = group_ids
-        # AICCS instance ID.  
-        # You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the ID from the **Instances** section in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The page size. The value must be greater than **0**. Default value: **20**.
+        # The number of entries per page. The value must be greater than **0**. Default value: **20**.
         self.page_size = page_size
-        # The start date as a UNIX timestamp. Unit: milliseconds.
+        # The start timestamp. Unit: milliseconds.
         self.start_date = start_date
 
     def validate(self):

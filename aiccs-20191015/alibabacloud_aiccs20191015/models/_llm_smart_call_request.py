@@ -23,54 +23,65 @@ class LlmSmartCallRequest(DaraModel):
         tts_voice_code: str = None,
         tts_volume: int = None,
     ):
-        # LLM application code. View it in the [Application Management](https://aiccs.console.aliyun.com/engine/llmApp) interface.
+        # The application code of the large language model. You can view the code on the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page.
         # 
         # This parameter is required.
         self.application_code = application_code
-        # Business parameters. These parameters are passed to the customer model when invoking the customer model.
+        # The custom business parameters. When you call this API, you can pass custom parameters to the large language model gateway. When the large language model gateway requests the customer model, this parameter is passed to the customer model.
+        # 
+        # - [Model Studio workflow application: Parameter passing](https://www.alibabacloud.com/help/en/model-studio/invoke-workflow-application/#6e644d5a7b3ia). Example: `biz_params = {"city": "Hangzhou"}`
+        # 
+        # - [Model Studio agent application: Pass custom parameters](https://www.alibabacloud.com/help/en/model-studio/call-single-agent-application/#b774db7cdc0aa). Example:
+        # `
+        # biz_params = {
+        #   "user_prompt_params": "{\"city\":\"Beijing\"}"
+        # }
+        # `
         self.biz_param = biz_param
-        # Called number that receives the intelligent outbound call.
+        # The called number that receives the intelligent outbound call.
         # 
         # This parameter is required.
         self.called_number = called_number
-        # Caller number. This parameter is required and supports only numbers from the Chinese mainland. View available numbers in the Voice Service [Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) interface.
+        # The caller number. This parameter is required and supports only numbers in the Chinese mainland. Go to the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Messaging to view the number.
+        # 
+        # > 
+        # > - If you use a self-owned line, you must pass the number of the self-owned line.
         self.caller_number = caller_number
-        # Customer-provided ingest endpoint encoding.
-        # 
+        # The code of the customer-owned line.
         # > 
-        # > - If you use your own line, contact Alibaba Cloud support to enable this feature.
-        # > - The line encoding is provided by Alibaba Cloud support. Do not set this parameter if you do not have one.
+        # > - If you need to use a customer-owned line, contact operations to enable this feature. After the customer-owned line is approved, a line code is returned. If no code is returned, do not specify a value.
         self.customer_line_code = customer_line_code
-        # The extension number of the X number, up to 5 digits.
+        # The extension number of the X number, which cannot exceed 5 digits.
         # 
-        # >Notice: Fill this field only in AXN extension mode. If no extension number exists, do not fill it.
+        # >Notice: This parameter is required only in AXN extension number mode. If no extension number exists, do not specify this parameter.
         self.extension = extension
-        # An ID reserved for the caller. This ID will be returned to the caller through a receipt message. Length: 1–15 bytes.
+        # The ID reserved for the caller. This ID is returned to the caller in the receipt message and passed to the customer model when the large language model gateway requests the customer model. The length ranges from 1 to 15 bytes.
         self.out_id = out_id
-        # Prompt variable. Go to the [Application Management](https://aiccs.console.aliyun.com/engine/llmApp) interface and click Details to view the prompt variables you created.
+        # The prompt variables. Go to the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the prompt variables that you created.
         self.prompt_param = prompt_param
-        # Maximum call duration. The call is automatically disconnected after timeout. Unit: seconds.
+        # The maximum call duration. The call is automatically disconnected after the timeout period. Unit: seconds.
         # >
-        # >- Maximum value: 3600 s.
-        # >- Minimum value: 600 s.
+        # >- Maximum value: 3600.
+        # >- Minimum value: 600.
         self.session_timeout = session_timeout
-        # Start-word variables. Go to the [LLM Application Management](https://aiccs.console.aliyun.com/engine/llmApp) interface and click Details to view the start-word variables of your created LLM application.
+        # The greeting variables. Go to the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the greeting variables of the large language model that you created.
         self.start_word_param = start_word_param
-        # Voice speed during TTS playback.
+        # The speech rate for TTS playback.
         # 
         # > 
-        # > - Value range: -200 to 200. Default value is 0.
-        # > - If this parameter is not set, the voice speed configured in the LLM application is used by default.
+        # > - Valid values: -200 to 200. Default value: 0.
+        # > - If you do not specify a value, the speech rate configured for the large language model application is used by default.
         self.tts_speed = tts_speed
-        # The voice code used for TTS playback.
+        # The voice code for TTS playback.
+        # 
         # > 
-        # > - If no value is set, the voice code configured in the LLM application is used by default.
-        # > - You can use the [ListAvailableTts](https://help.aliyun.com/document_detail/2926668.html) API to view all available voice codes.
+        # > - If you do not specify a value, the voice code configured for the large language model application is used by default.
+        # > - You can call the [ListAvailableTts](https://help.aliyun.com/document_detail/2926668.html) operation to query all voice codes.
         self.tts_voice_code = tts_voice_code
         # The volume for TTS playback.
         # > 
-        # > - Value range: 0–100. Default value is 0.
-        # > - If no value is set, the volume configured in the LLM application is used by default.
+        # > - Valid values: 0 to 100. Default value: 0.
+        # > - If you do not specify a value, the volume configured for the large language model application is used by default.
         self.tts_volume = tts_volume
 
     def validate(self):

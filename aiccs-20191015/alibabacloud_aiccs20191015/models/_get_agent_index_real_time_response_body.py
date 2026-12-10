@@ -16,16 +16,16 @@ class GetAgentIndexRealTimeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Data list.
+        # The data list.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:  
-        # - **true**: Succeeded.  
+        # Indicates whether the operation is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -84,15 +84,15 @@ class GetAgentIndexRealTimeResponseBodyData(DaraModel):
         rows: List[Dict[str, Any]] = None,
         total: int = None,
     ):
-        # Description of returned columns.
+        # The descriptions of the returned columns.
         self.columns = columns
-        # Current page number.
+        # The current page number.
         self.page = page
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # Returned data results.
+        # The returned data results.
         self.rows = rows
-        # Total number of records.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -153,9 +153,9 @@ class GetAgentIndexRealTimeResponseBodyDataColumns(DaraModel):
         key: str = None,
         title: str = None,
     ):
-        # Metric.
+        # The metric.
         self.key = key
-        # Metric description.
+        # The metric description.
         self.title = title
 
     def validate(self):

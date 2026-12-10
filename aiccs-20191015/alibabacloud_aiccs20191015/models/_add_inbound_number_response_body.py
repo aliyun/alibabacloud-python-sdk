@@ -17,7 +17,7 @@ class AddInboundNumberResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about why access was denied.
+        # The detailed reason for the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -27,11 +27,9 @@ class AddInboundNumberResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
-        # 
-        # - **true**: The call succeeded.
-        # 
-        # - **false**: The call failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):
@@ -99,11 +97,11 @@ class AddInboundNumberResponseBodyData(DaraModel):
         message: str = None,
         result: bool = None,
     ):
-        # The inbound number.
+        # The inbound phone number.
         self.inbound_number = inbound_number
         # The error description.
         self.message = message
-        # Indicates whether the number was added successfully. `true` indicates success, and `false` indicates failure.
+        # Indicates whether the inbound number is added successfully. Valid values: true: Added successfully. false: Failed to add.
         self.result = result
 
     def validate(self):

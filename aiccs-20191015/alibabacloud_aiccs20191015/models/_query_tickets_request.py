@@ -23,38 +23,38 @@ class QueryTicketsRequest(DaraModel):
         task_status: int = None,
         touch_id: int = None,
     ):
-        # Ticket ID.
+        # The ticket ID.
         self.case_id = case_id
-        # Ticket status code.
+        # The ticket status number.
         self.case_status = case_status
-        # Ticket type code (assigned by the system).
+        # The ticket type number, which is automatically assigned by the system.
         self.case_type = case_type
-        # Channel ID.
+        # The channel ID.
         self.channel_id = channel_id
-        # Channel Type. Valid values:
-        # - **0**: Not filled in
-        # - **1**: Hotline
-        # - **2**: Online
+        # The channel type. Valid values:
+        # - **0**: unspecified
+        # - **1**: hotline
+        # - **2**: online
         self.channel_type = channel_type
-        # Current page. Default Value: **1**.
+        # The current page number. Default value: **1**.
         self.current_page = current_page
-        # Assignee ID.
+        # The handler ID.
         self.deal_id = deal_id
-        # Additional information.
+        # The additional information.
         self.extra = extra
-        # Instance ID.
+        # The instance ID.
         # 
         # Log on to the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) and view the instance ID in **Instance Management**.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Page size. Default Value: **10**.
+        # The number of entries per page. Default value: **10**.
         self.page_size = page_size
-        # Template ID.
+        # The ticket template ID.
         self.sr_type = sr_type
-        # Job status.
+        # The task status.
         self.task_status = task_status
-        # Touch ID.
+        # The touch ID.
         self.touch_id = touch_id
 
     def validate(self):

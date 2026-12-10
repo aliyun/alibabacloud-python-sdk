@@ -17,16 +17,30 @@ class BatchCreateQualityProjectsRequest(DaraModel):
         time_range_end: str = None,
         time_range_start: str = None,
     ):
+        # The list of quality check rules.
+        # 
         # This parameter is required.
         self.analysis_ids = analysis_ids
+        # The list of session channels.
         self.channel_touch_type = channel_touch_type
+        # The check frequency type. Valid values:
+        # 
+        # - **1**: periodic quality check
+        # - **4**: ad-hoc quality check
+        # 
         # This parameter is required.
         self.check_freq_type = check_freq_type
+        # The list of instances.
+        # 
         # This parameter is required.
         self.instance_list = instance_list
+        # The name of the quality check task.
+        # 
         # This parameter is required.
         self.project_name = project_name
+        # The end time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
         self.time_range_end = time_range_end
+        # The start time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
         self.time_range_start = time_range_start
 
     def validate(self):

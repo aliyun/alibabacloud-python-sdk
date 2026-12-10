@@ -33,43 +33,46 @@ class UpdateAiCallTaskRequest(DaraModel):
         task_start_time: int = None,
         virtual_number: str = None,
     ):
-        # The callable days.
+        # The allowed calling days.
         # 
         # This parameter is required.
         self.call_day = call_day
-        # The expiration date of outbound call details (the specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+        # The expiration date for outbound call details, which specifies the exact end time. Format: YYYY-MM-DD HH:mm:ss.
         self.call_expire_date = call_expire_date
-        # The expiration duration of outbound call details. Unit: minutes.
+        # The expiration duration for outbound call details. Unit: minutes.
         self.call_expire_minutes = call_expire_minutes
-        # The outbound call validity type. Valid values:
+        # The validity period type for outbound calls. Valid values:
         # 
-        # 0: Permanently valid.
+        # 0: Long-term validity.
+        # 
         # 1: Valid for a specified period after import.
-        # 2: Valid until a specified date.
+        # 
+        # 2: Valid until a specified time.
         self.call_expire_type = call_expire_type
-        # The retry interval. Unit: minutes. The maximum value is 120.
+        # The retry interval. Unit: minutes. The value cannot exceed 120.
         self.call_retry_interval = call_retry_interval
         # The reasons for retrying failed calls.
         self.call_retry_reason = call_retry_reason
-        # The number of retries. The maximum value is 3.
+        # The maximum number of retries. The value cannot exceed 3.
         self.call_retry_times = call_retry_times
-        # The callable time periods.
+        # The allowed calling periods.
         # 
         # This parameter is required.
         self.call_time = call_time
+        # The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.
         self.callable_time = callable_time
         # The line encoding.
         self.line_encoding = line_encoding
-        # The customer-provided line number.
+        # The phone number of the customer-provided line.
         self.line_phone_num = line_phone_num
-        # Specifies whether to enable retry. Valid values:
+        # Specifies whether to enable retries. Valid values:
         # 
-        # - true: Enabled.
+        # - true: Enables retries.
         # 
-        # - false (default): Disabled.
+        # - false: Disables retries. This is the default value.
         self.miss_call_retry = miss_call_retry
         self.owner_id = owner_id
-        # The number type. This parameter is used when the creation source is engine-based.
+        # The number type. This parameter is used when the creation source is engine creation. Valid values:
         # 
         # 0: Alibaba Cloud number.
         # 
@@ -79,31 +82,33 @@ class UpdateAiCallTaskRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The creation source. Valid values:
         # 
-        # 0: Created by agent.
+        # 0: Created by an agent.
         # 
-        # 1: Created by engine.
+        # 1: Created by an engine.
+        # 
+        # This parameter cannot be modified and does not need to be specified.
         self.source = source
         # The start mode. Valid values:
         # 
-        # - IMMEDIATE: Starts immediately.
+        # - IMMEDIATE: Starts the task immediately.
         # 
-        # - SCHEDULE: Starts at a scheduled time.
+        # - SCHEDULE: Starts the task at a scheduled time.
         # 
         # This parameter is required.
         self.start_type = start_type
-        # The task concurrency. The maximum value is 500.
+        # The task concurrency. The value cannot exceed 500.
         # 
         # This parameter is required.
         self.task_cps = task_cps
-        # The ID of the task to update.
+        # The ID of the task to be updated.
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The task name. The name must be unique within the same account.
+        # The name of the task. The name must be unique within the same account.
         # 
         # This parameter is required.
         self.task_name = task_name
-        # The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+        # The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
         self.task_start_time = task_start_time
         # The service instance used for outbound calls.
         self.virtual_number = virtual_number

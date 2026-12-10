@@ -15,23 +15,23 @@ class InsertAiOutboundPhoneNumsRequest(DaraModel):
         instance_id: str = None,
         task_id: int = None,
     ):
-        # The batch version number of the job.  
+        # The task batch number.
         # 
-        # > If this parameter is not specified, numbers are imported into the default batch.
+        # > If you do not specify this parameter, the numbers are imported to the default batch.
         self.batch_version = batch_version
-        # Number details.  
-        # > A maximum of 30 entries are allowed.
+        # The number details.
+        # > A maximum of 30 entries are supported.
         # 
         # This parameter is required.
         self.details = details
-        # The Artificial Intelligence Cloud Call Service (AICCS) instance ID.  
-        # You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+        # The AICCS instance ID.
+        # You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The job ID.  
+        # The task ID.
         # 
-        # You can invoke the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) API and check the **Data** field in the response, or invoke the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) API and check the **TaskId** field in the response.
+        # You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and view the **Data** response parameter, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and view the **TaskId** response parameter.
         # 
         # This parameter is required.
         self.task_id = task_id
@@ -88,9 +88,9 @@ class InsertAiOutboundPhoneNumsRequestDetails(DaraModel):
         biz_data: str = None,
         phone_num: str = None,
     ):
-        # Custom business information.
+        # The custom business information.
         self.biz_data = biz_data
-        # The callee number for outbound calls.
+        # The outbound called number.
         self.phone_num = phone_num
 
     def validate(self):

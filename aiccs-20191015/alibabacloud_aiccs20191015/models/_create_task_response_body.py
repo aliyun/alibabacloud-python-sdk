@@ -13,16 +13,16 @@ class CreateTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Request status code. A return value of "OK" indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # Unique job ID of the robot outbound calling task.
+        # The unique task ID of the chatbot outbound call task.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.  
-        # - **true**: Succeeded.  
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

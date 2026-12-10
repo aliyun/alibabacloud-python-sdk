@@ -14,28 +14,28 @@ class GetHotlineAgentStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Agent status. Valid values:  
-        # - **Offline**  
-        # - **Idle**  
-        # - **Post-processing**  
-        # - **In Call**  
-        # - **Break - Rest**  
-        # - **Break - Meal**  
-        # - **Break - Meeting**  
-        # - **Break - Training**  
+        # The agent status. Valid values:
+        # - **Offline**
+        # - **Idle**
+        # - **Wrap-up**
+        # - **Talking**
+        # - **Break - Rest**
+        # - **Break - Meal**
+        # - **Break - Meeting**
+        # - **Break - Training**
         # - **Break - Coaching**
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

@@ -15,15 +15,15 @@ class GetIndexCurrentValueResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates that the request was successful.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
         # The data list.
         self.data = data
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the API call is successful. Valid values:
         # - **true**: Successful.
         # - **false**: Failed.
         self.success = success

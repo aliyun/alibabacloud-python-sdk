@@ -14,21 +14,19 @@ class AddLargeModelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The reason for the authentication failure.
+        # The cause of authentication failure.
         self.access_denied_detail = access_denied_detail
-        # The status code. A value of `OK` indicates that the request was successful.
+        # The status code. A value of OK indicates that the request is successful.
         self.code = code
-        # The result of the operation.
+        # The data list.
         self.data = data
-        # The response message.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - **true**: The request succeeded.
-        # 
-        # - **false**: The request failed.
+        # Indicates whether the API operation was successful. Valid values:
+        # - **true**: Successful.
+        # - **false**: Failed.
         self.success = success
 
     def validate(self):

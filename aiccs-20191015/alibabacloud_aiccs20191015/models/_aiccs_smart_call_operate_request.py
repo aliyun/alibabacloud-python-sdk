@@ -15,16 +15,16 @@ class AiccsSmartCallOperateRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Unique receipt ID of the call. You can obtain it by invoking [SendCcoSmartCall](https://help.aliyun.com/document_detail/311247.html).
+        # The unique receipt ID of the call. You can obtain this ID by calling the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
         self.call_id = call_id
-        # Specifies the action to be initiated for the called number during an Intelligent outbound call.
+        # The action initiated by the called number during an intelligent outbound call.
         # 
-        # > Currently, only the **parallelBridge** parameter is supported, which indicates bridging the called number with a call center agent.
+        # > Only the **parallelBridge** value is supported. This value indicates that the specified action is to bridge the called number and a call center agent.
         self.command = command
         self.owner_id = owner_id
-        # Extension field.
+        # The extended field.
         self.param = param
-        # Product name. Default value: **aiccs**.
+        # The product name. Default value: **aiccs**.
         self.prod_code = prod_code
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

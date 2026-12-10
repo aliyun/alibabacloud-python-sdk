@@ -17,19 +17,19 @@ class GetHotlineAgentDetailReportResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The status code. A value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Query result data.
+        # The query result data.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):
@@ -93,15 +93,15 @@ class GetHotlineAgentDetailReportResponseBodyData(DaraModel):
         rows: List[Dict[str, Any]] = None,
         total: int = None,
     ):
-        # Description of returned columns.
+        # The descriptions of the returned columns.
         self.columns = columns
-        # Current page.
+        # The current page number.
         self.page = page
-        # Number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The returned data result.
+        # The returned data results.
         self.rows = rows
-        # Total number of records.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -162,9 +162,9 @@ class GetHotlineAgentDetailReportResponseBodyDataColumns(DaraModel):
         key: str = None,
         title: str = None,
     ):
-        # Metric.
+        # The metric.
         self.key = key
-        # Metric description.
+        # The metric description.
         self.title = title
 
     def validate(self):

@@ -14,20 +14,20 @@ class DeleteDepartmentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Indicates whether the operation succeeded. Valid values:
-        # - **true**: Succeeded
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The status message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

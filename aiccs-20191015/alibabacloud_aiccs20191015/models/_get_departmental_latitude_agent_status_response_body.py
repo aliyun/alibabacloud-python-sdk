@@ -14,17 +14,17 @@ class GetDepartmentalLatitudeAgentStatusResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Data list.
+        # The data list.
         self.data = data
-        # Status code description.
+        # The error message.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the operation is successful. Valid values:
+        # - **true**: successful.
+        # - **false**: failed.
         self.success = success
 
     def validate(self):
@@ -81,13 +81,13 @@ class GetDepartmentalLatitudeAgentStatusResponseBodyData(DaraModel):
         rows: str = None,
         total_num: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.page_num = page_num
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # The information is a JSON string of type List<Map>.
+        # The data rows formatted as a JSON string of the List<Map> type.
         self.rows = rows
-        # Total number of pages.
+        # The total number of records.
         self.total_num = total_num
 
     def validate(self):

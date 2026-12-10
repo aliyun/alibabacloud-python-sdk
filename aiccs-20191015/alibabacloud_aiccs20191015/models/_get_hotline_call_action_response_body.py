@@ -14,17 +14,17 @@ class GetHotlineCallActionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Returned data.
+        # The returned data.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: The API call is successful.
+        # - **false**: The API call fails.
         self.success = success
 
     def validate(self):
@@ -94,42 +94,42 @@ class GetHotlineCallActionResponseBodyData(DaraModel):
         task_id: int = None,
         touch_id: int = None,
     ):
-        # Customer ID.
+        # The customer ID.
         self.action_id = action_id
-        # Tenant ID.
+        # The tenant ID.
         self.bu_id = bu_id
-        # Callout ID.
+        # The call ID.
         self.callout_id = callout_id
-        # Call name.
+        # The call name.
         self.callout_name = callout_name
-        # Ticket ID.
+        # The ticket ID.
         self.case_id = case_id
-        # Channel ID.
+        # The channel ID.
         self.channel_id = channel_id
-        # Channel Type. Valid values:
+        # The channel type. Valid values:
         # 
-        # - **1**: Hotline.
-        # - **2**: Online.
+        # - **1**: hotline.
+        # - **2**: online.
         self.channel_type = channel_type
-        # Department ID.
+        # The department ID.
         self.dep_id = dep_id
         # Indicates whether the call is transferred.
         self.is_transfer = is_transfer
-        # Membership ID.
+        # The member ID.
         self.member_id = member_id
-        # Membership List.
+        # The list of members.
         self.member_list = member_list
-        # Membership name.
+        # The name of the member.
         self.member_name = member_name
-        # Agent ID.
+        # The agent ID.
         self.servicer_id = servicer_id
-        # Agent name.
+        # The name of the customer service representative.
         self.servicer_name = servicer_name
-        # Sub-touch ID.
+        # The sub-touch ID.
         self.sub_touch_id = sub_touch_id
-        # Job ID.
+        # The task ID.
         self.task_id = task_id
-        # Touch ID.
+        # The touch ID.
         self.touch_id = touch_id
 
     def validate(self):

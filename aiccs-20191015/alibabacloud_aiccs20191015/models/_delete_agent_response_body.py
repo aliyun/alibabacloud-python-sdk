@@ -13,17 +13,17 @@ class DeleteAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of Success indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Specifies whether the operation was successful. Valid values:
+        # - **true**: The operation was successful.
+        # - **false**: The operation failed.
         self.success = success
 
     def validate(self):

@@ -14,7 +14,7 @@ class DeleteHotlineNumberRequest(DaraModel):
         # 
         # This parameter is required.
         self.hotline_number = hotline_number
-        # The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+        # The AICCS instance ID. You can obtain the instance ID from the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id

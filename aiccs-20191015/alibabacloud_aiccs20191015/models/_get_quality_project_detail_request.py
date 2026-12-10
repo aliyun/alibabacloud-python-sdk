@@ -10,11 +10,11 @@ class GetQualityProjectDetailRequest(DaraModel):
         instance_id: str = None,
         project_id: int = None,
     ):
-        # The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the console of Artificial Intelligence Cloud Call Service.
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The quality inspection job ID.
+        # The ID of the quality inspection task.
         # 
         # This parameter is required.
         self.project_id = project_id

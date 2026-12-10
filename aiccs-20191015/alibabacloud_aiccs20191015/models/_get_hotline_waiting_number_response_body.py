@@ -13,15 +13,15 @@ class GetHotlineWaitingNumberResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # Error encoding
+        # The error code.
         self.code = code
-        # Queue length of hotline members
+        # The number of hotline customers in the queue.
         self.data = data
-        # Fault description
+        # The error description.
         self.message = message
-        # Request ID, used to trail the cause of an error
+        # The request ID, which is used to trace the cause of the error.
         self.request_id = request_id
-        # Whether the API call succeeded
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

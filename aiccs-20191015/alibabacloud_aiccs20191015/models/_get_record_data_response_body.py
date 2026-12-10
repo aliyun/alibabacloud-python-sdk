@@ -15,17 +15,17 @@ class GetRecordDataResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Data list.
+        # The list of data.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -86,9 +86,9 @@ class GetRecordDataResponseBodyData(DaraModel):
         acid: str = None,
         oss_link: str = None,
     ):
-        # Session ID.
+        # The session ID.
         self.acid = acid
-        # Recording file URL.
+        # The URL of the recording file.
         self.oss_link = oss_link
 
     def validate(self):

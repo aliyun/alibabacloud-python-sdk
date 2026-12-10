@@ -15,13 +15,13 @@ class GetAudioNoteUploadUrlResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access is denied.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
         # The returned data.
         self.data = data
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -111,9 +111,9 @@ class GetAudioNoteUploadUrlResponseBodyData(DaraModel):
         self.method = method
         # The upload policy.
         self.policy = policy
-        # The authorization licensing key.
+        # The authorization key.
         self.security_token = security_token
-        # The signature of the temporary upload credential, used to verify legitimacy during upload.
+        # The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.
         self.signature = signature
         # The upload URL.
         self.upload_url = upload_url

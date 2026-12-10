@@ -14,7 +14,7 @@ class UpdateAiCallTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason for access denial.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -22,15 +22,15 @@ class UpdateAiCallTaskResponseBody(DaraModel):
         # 
         # - **true**: The update is successful.
         # 
-        # - **false**: The update failed.
+        # - **false**: The update fails.
         self.data = data
         # The error message. This parameter is returned only when an exception occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
         # Indicates whether the API call is successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # - **true**: The call is successful.
+        # - **false**: The call fails.
         self.success = success
 
     def validate(self):

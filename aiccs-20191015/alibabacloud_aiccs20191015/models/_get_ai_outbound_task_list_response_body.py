@@ -16,17 +16,18 @@ class GetAiOutboundTaskListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Job list.
+        # The task list.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call is successful. Valid values:
+        # 
+        # - **true**: successful.
+        # - **false**: failed.
         self.success = success
 
     def validate(self):
@@ -84,18 +85,18 @@ class GetAiOutboundTaskListResponseBodyData(DaraModel):
         page_size: int = None,
         total_results: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.current_page = current_page
-        # Indicates whether there is a next page. Valid values:
+        # Specifies whether a next page exists. Valid values:
         # 
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: yes.
+        # - **false**: no.
         self.has_next_page = has_next_page
-        # Job information.
+        # The task information.
         self.list = list
-        # Page size.
+        # The number of entries per page.
         self.page_size = page_size
-        # Total number of data entries.
+        # The total number of entries.
         self.total_results = total_results
 
     def validate(self):
@@ -166,38 +167,38 @@ class GetAiOutboundTaskListResponseBodyDataList(DaraModel):
         task_id: int = None,
         total_count: int = None,
     ):
-        # Concurrent outbound calls.
+        # The outbound call concurrency.
         # 
-        # > Parameter specific to auto dialing.
+        # > This parameter is specific to automatic outbound calls.
         self.concurrent_rate = concurrent_rate
-        # The deadline for job creation. UNIX timestamp format, in milliseconds.
+        # The end time for task creation. The value is a timestamp in milliseconds.
         self.create_time = create_time
-        # Job description.
+        # The task description.
         self.description = description
         # The number of completed tasks.
         self.finish_count = finish_count
-        # Job completion rate.
+        # The task completion rate.
         self.finish_rate = finish_rate
-        # Skill group ID (for predictive dialing) or IVR ID (for auto dialing).
+        # The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.
         self.handler_id = handler_id
-        # Skill group name or IVR name.
+        # The skill group name or IVR name.
         self.handler_name = handler_name
-        # Job name.
+        # The task name.
         self.name = name
-        # Task Status. Valid values:
+        # The task status. Valid values:
         # 
-        # - **0**: Not started.
-        # - **1**: In progress.
-        # - **2**: System paused.
-        # - **3**: Manually paused.
-        # - **4**: Completed.
-        # - **5**: Stopped.
+        # - **0**: not started.
+        # - **1**: in progress.
+        # - **2**: paused by the system.
+        # - **3**: paused manually.
+        # - **4**: completed.
+        # - **5**: terminated.
         self.status = status
-        # Task status description.
+        # The description of the task status.
         self.status_desc = status_desc
-        # Job ID.
+        # The task ID.
         self.task_id = task_id
-        # Total number of jobs.
+        # The total number of tasks.
         self.total_count = total_count
 
     def validate(self):

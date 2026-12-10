@@ -23,21 +23,44 @@ class QueryTaskDetailRequest(DaraModel):
         status_list: str = None,
         task_id: int = None,
     ):
+        # The caller number.
         self.ani = ani
+        # The current page number. Default value: **1**.
         self.current_page = current_page
+        # The list of department IDs.
         self.department_id_list = department_id_list
+        # The called number.
         self.dnis = dnis
+        # The call end reasons.
         self.end_reason_list = end_reason_list
+        # Instance ID of the AICCS instance. You can obtain instance ID in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing Instances.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the outbound task.
         self.outbound_task_id = outbound_task_id
+        # The number of entries per page. Default value: **1**.
         self.page_size = page_size
+        # The list of priorities. Valid values: **1** to **100**. A larger value indicates a higher priority.
         self.priority_list = priority_list
+        # The ID of the agent.
         self.servicer_id = servicer_id
+        # The name of the agent.
         self.servicer_name = servicer_name
+        # The ID of the session.
         self.sid = sid
+        # The ID of the skill group.
         self.skill_group = skill_group
+        # The list of task statuses. Valid values:
+        # 
+        # - **1**: Not started.
+        # - **2**: In progress.
+        # - **3**: Paused.
+        # - **4**: Expired.
+        # - **5**: Completed.
+        # - **6**: Deleted.
         self.status_list = status_list
+        # The ID of the task detail.
         self.task_id = task_id
 
     def validate(self):

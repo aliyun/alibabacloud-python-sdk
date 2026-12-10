@@ -16,7 +16,7 @@ class ListRobotCallDialogResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request status code. OK indicates that the request was successful.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
         # The conversation records.
         self.data = data
@@ -25,8 +25,8 @@ class ListRobotCallDialogResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # Indicates whether the operation was successful. Valid values:
-        # - **true**: Successful.
-        # - **false**: Failed.
+        # - **true**: The operation was successful.
+        # - **false**: The operation failed.
         self.success = success
 
     def validate(self):
@@ -96,9 +96,9 @@ class ListRobotCallDialogResponseBodyData(DaraModel):
         self.node_type = node_type
         # The role in the conversation.
         self.role = role
-        # The intent label.
+        # The intent tag.
         self.tag = tag
-        # The start time. The value is a UNIX timestamp. Unit: milliseconds.
+        # The start time. The value is a timestamp in milliseconds.
         self.time = time
 
     def validate(self):

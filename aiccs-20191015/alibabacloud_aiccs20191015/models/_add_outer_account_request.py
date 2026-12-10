@@ -18,29 +18,29 @@ class AddOuterAccountRequest(DaraModel):
         outer_group_type: str = None,
         real_name: str = None,
     ):
-        # Profile picture.
+        # The profile picture.
         self.avatar = avatar
-        # Extension field, in JSON string format.
+        # The extension field. The value is a JSON string.
         self.ext = ext
-        # External Account ID.
+        # The ID of the external account.
         # 
         # This parameter is required.
         self.outer_account_id = outer_account_id
-        # External account name.
+        # The name of the external account.
         self.outer_account_name = outer_account_name
-        # External account type.
+        # The type of the external account.
         # 
         # This parameter is required.
         self.outer_account_type = outer_account_type
-        # External department ID.
+        # The ID of the external department.
         self.outer_department_id = outer_department_id
-        # External department type: Invalid department type.
+        # The type of the external department: invalid department type.
         self.outer_department_type = outer_department_type
-        # List of external skill group IDs. Separate multiple IDs with commas (,).
+        # The IDs of the external skill groups. Separate multiple IDs with commas (,).
         self.outer_group_ids = outer_group_ids
-        # Skill group type.
+        # The type of the skill group.
         self.outer_group_type = outer_group_type
-        # Real name of the account.
+        # The real name of the account.
         self.real_name = real_name
 
     def validate(self):

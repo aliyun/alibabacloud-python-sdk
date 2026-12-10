@@ -17,17 +17,17 @@ class QueryAiCallDetailPageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Indicates whether the API call is successful. Valid values:
         # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
@@ -96,7 +96,7 @@ class QueryAiCallDetailPageResponseBodyData(DaraModel):
         self.list = list
         # The current page number.
         self.page_no = page_no
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of records.
         self.total = total
@@ -164,6 +164,8 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
         conversation_turn_count: int = None,
         detail_id: str = None,
         encryption_type: int = None,
+        experiment_group_name: str = None,
+        experiment_name: str = None,
         failed_reason: str = None,
         imported_time: int = None,
         major_intent: str = None,
@@ -183,7 +185,7 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
         self.branch_name = branch_name
         # The version ID.
         self.branch_version_id = branch_version_id
-        # The expiration time of the outbound call detail. Format: YYYY-MM-DD HH:mm:ss.
+        # The expiration time of the outbound call detail. The value is a timestamp in milliseconds.
         self.call_expire_time = call_expire_time
         # The call ID.
         self.call_id = call_id
@@ -191,16 +193,16 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
         self.call_result = call_result
         # The called number.
         self.called_number = called_number
-        # The calling time. This value is a UNIX timestamp. Unit: milliseconds.
+        # The call time. The value is a timestamp in milliseconds.
         self.calling_time = calling_time
         # The call duration. Unit: seconds.
         self.conversation_duration = conversation_duration
-        # The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The structure is as follows:
+        # The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:
         # ```json
         # [
         #     {
         #         "content":"Chat content",
-        #         "role":"Role",//Valid values: user and assistant (bot).
+        #         "role":"Role",// Valid values: user (user), assistant (bot)
         #     }
         # ]
         # ```
@@ -209,29 +211,37 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
         self.conversation_turn_count = conversation_turn_count
         # The task detail ID.
         self.detail_id = detail_id
-        # The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+        # The encryption method. Valid values:
+        # - 0: No encryption.
+        # - 1: MD5.
+        # - 2: SHA256.
+        # - 3: SM3.
         self.encryption_type = encryption_type
+        # The experiment group name.
+        self.experiment_group_name = experiment_group_name
+        # The experiment name.
+        self.experiment_name = experiment_name
         # The reason for the call failure. This field is returned only when the call fails.
         self.failed_reason = failed_reason
-        # The import time. This value is a UNIX timestamp. Unit: milliseconds.
+        # The import time. The value is a timestamp in milliseconds.
         self.imported_time = imported_time
-        # The major intent.
+        # The primary intent.
         self.major_intent = major_intent
         # The variable information used at runtime. The information is stored in this field as key-value pairs.
         self.options = options
-        # The external business serial number reserved for external input. You can use a unique ID for business association.
+        # The business transaction ID reserved for external input. You can use a unique ID for business association.
         self.out_id = out_id
         # The download path of the recording file. This field is returned only after the recording file is generated.
         self.recording_file_path = recording_file_path
         # The task detail status. Valid values:
-        # - 0: Initialization.
+        # - 0: Initialized.
         # - 1: Waiting for call.
         # - 2: Waiting for retry.
         # - 3: Calling.
         # - 4: Call ended.
         # - 5: Call failed.
         # 
-        # Only 4 and 5 are desired states.
+        # Only 4 and 5 are final states.
         self.status = status
         # The task ID.
         self.task_id = task_id
@@ -289,6 +299,12 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
 
         if self.encryption_type is not None:
             result['EncryptionType'] = self.encryption_type
+
+        if self.experiment_group_name is not None:
+            result['ExperimentGroupName'] = self.experiment_group_name
+
+        if self.experiment_name is not None:
+            result['ExperimentName'] = self.experiment_name
 
         if self.failed_reason is not None:
             result['FailedReason'] = self.failed_reason
@@ -365,6 +381,12 @@ class QueryAiCallDetailPageResponseBodyDataList(DaraModel):
 
         if m.get('EncryptionType') is not None:
             self.encryption_type = m.get('EncryptionType')
+
+        if m.get('ExperimentGroupName') is not None:
+            self.experiment_group_name = m.get('ExperimentGroupName')
+
+        if m.get('ExperimentName') is not None:
+            self.experiment_name = m.get('ExperimentName')
 
         if m.get('FailedReason') is not None:
             self.failed_reason = m.get('FailedReason')

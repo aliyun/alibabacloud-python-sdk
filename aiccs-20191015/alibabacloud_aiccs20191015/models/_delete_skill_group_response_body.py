@@ -13,15 +13,15 @@ class DeleteSkillGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Fault encoding
+        # The error code.
         self.code = code
-        # Data
+        # The data.
         self.data = data
-        # Fault description
+        # The error message.
         self.message = message
-        # Request ID, used to trail the cause of an error
+        # The request ID used to trace the cause of the error.
         self.request_id = request_id
-        # Indicates whether the API call succeeded
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):

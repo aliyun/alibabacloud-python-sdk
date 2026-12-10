@@ -13,16 +13,16 @@ class AttachTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request status code. A value of OK indicates that the request succeeded.
+        # The status code of the request. A value of OK indicates that the request is successful.
         self.code = code
-        # The quantity of successfully appended entries.
+        # The number of successfully appended records.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

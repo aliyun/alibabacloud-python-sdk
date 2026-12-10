@@ -13,17 +13,17 @@ class DeleteOuterAccountResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Indicates whether the operation succeeded. Valid values:
-        # - **true**: Succeeded
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):

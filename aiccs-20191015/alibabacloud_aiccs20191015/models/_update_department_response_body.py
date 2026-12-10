@@ -14,21 +14,21 @@ class UpdateDepartmentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates that the request succeeded.
+        # The status code. A value of 200 indicates that the request was successful.
         self.code = code
-        # Indicates whether the operation succeeded. Valid values:  
-        # - **true**: Succeeded  
-        # - **false**: Failed.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully. Valid values:  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: The operation was successful.
+        # - **false**: The operation failed.
         self.success = success
 
     def validate(self):

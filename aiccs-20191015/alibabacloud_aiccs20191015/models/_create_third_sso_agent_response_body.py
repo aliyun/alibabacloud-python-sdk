@@ -14,17 +14,17 @@ class CreateThirdSsoAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
         # The ID of the created agent.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # requestId
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API operation is called successfully.
         self.success = success
 
     def validate(self):

@@ -11,8 +11,11 @@ class GetInstanceListRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
+        # The instance name.
         self.name = name
+        # The current page number. Default value: **1**.
         self.page_number = page_number
+        # The number of entries per page. Default value: **10**.
         self.page_size = page_size
 
     def validate(self):

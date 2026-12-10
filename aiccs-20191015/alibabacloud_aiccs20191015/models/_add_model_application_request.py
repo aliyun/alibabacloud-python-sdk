@@ -40,7 +40,7 @@ class AddModelApplicationRequest(DaraModel):
         # 
         # This parameter is required.
         self.application_name = application_name
-        # Specifies whether to enable call-connected event push. Disabled by default.
+        # Specifies whether to enable push notifications for call connected events. Default value: false.
         self.call_connected_trigger_model = call_connected_trigger_model
         # The scenario name.
         self.dyvms_scene_name = dyvms_scene_name
@@ -50,11 +50,11 @@ class AddModelApplicationRequest(DaraModel):
         self.model_code = model_code
         # The model version.
         self.model_version = model_version
-        # Specifies whether the first mute event triggers the model.
+        # Specifies whether to invoke the model upon the first mute event.
         self.mute_active = mute_active
         # The mute duration.
         self.mute_duration = mute_duration
-        # The number of consecutive mute events before the system proactively hangs up the call.
+        # The number of consecutive mute events required to trigger an automatic hang-up.
         self.mute_hangup_num = mute_hangup_num
         self.owner_id = owner_id
         # The prompt.
@@ -63,27 +63,27 @@ class AddModelApplicationRequest(DaraModel):
         self.qualification_id = qualification_id
         # The qualification name.
         self.qualification_name = qualification_name
-        # The URL of the recorded audio file for the opening statement. This parameter is required when the opening statement type is set to 1.
+        # The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
         self.recording_file = recording_file
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The source. Fixed value: USER.
+        # The source. Set the value to USER.
         self.source = source
-        # The speech script content.
+        # The speech content.
         self.speech_content = speech_content
-        # The speech script ID.
+        # The speech ID.
         self.speech_id = speech_id
-        # The opening statement.
+        # The opening remark.
         # 
         # This parameter is required.
         self.start_word = start_word
-        # The type of the opening statement.
+        # The type of the opening remark.
         self.start_word_type = start_word_type
-        # The text-to-speech (TTS) configuration, including voice, volume, and speed.
+        # The text-to-speech (TTS) configuration, including the voice, volume, and speed.
         # 
         # This parameter is required.
         self.tts_config = tts_config
-        # The usage description.
+        # The usage.
         self.usage_desc = usage_desc
 
     def validate(self):
@@ -256,33 +256,35 @@ class AddModelApplicationRequestTtsConfig(DaraModel):
         voice_code: str = None,
         voice_type: str = None,
     ):
-        # Specifies whether to enable background sound.
+        # Specifies whether to enable background audio.
         self.background_enabled = background_enabled
-        # The background sound ID.
+        # The ID of the background audio.
         self.background_sound = background_sound
-        # The background sound volume.
+        # The volume of the background audio.
         self.background_volume = background_volume
         # The account ID.
         self.customer_account_id = customer_account_id
         # Specifies whether to enable audio mixing.
         self.mixing_enabled = mixing_enabled
-        # The mixing template ID.
+        # The ID of the audio mixing template.
         self.mixing_template = mixing_template
         # The resource ID.
         self.resource_id = resource_id
-        # The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+        # The speed of the TTS variable playback. Valid values: -200 to 200. Default value: 0.
         self.tts_speed = tts_speed
         # The voice style.
         self.tts_style = tts_style
-        # The volume for TTS variable playback. Valid values: 0 to 100. Default value: 0.
+        # The volume of the TTS variable playback. Valid values: 0 to 100. Default value: 0.
         self.tts_volume = tts_volume
         # The voice code.
         self.voice_code = voice_code
         # The voice type. Valid values:
         # 
-        # - SYSTEM: system voice.
-        # - COSYCLONE: cloned voice.
-        # - BL-CUSTOM: custom premium cloned voice.
+        # ```
+        # SYSTEM: System voice
+        # COSYCLONE: Cloned voice
+        # BL-CUSTOM: Custom premium cloned voice
+        # ```
         self.voice_type = voice_type
 
     def validate(self):

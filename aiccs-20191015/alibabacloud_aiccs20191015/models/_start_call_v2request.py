@@ -14,28 +14,28 @@ class StartCallV2Request(DaraModel):
         client_token: str = None,
         instance_id: str = None,
     ):
-        # Agent account name (agent logon name).
+        # The name of the agent account, which is the logon name of the agent.
         # 
         # This parameter is required.
         self.account_name = account_name
-        # Callee number for hotline outbound calls.
+        # The called number for the hotline outbound call.
         # 
         # This parameter is required.
         self.callee = callee
-        # Caller number for hotline outbound calls.
+        # The calling number for the hotline outbound call.
         # 
         # This parameter is required.
         self.caller = caller
-        # Call type. Valid values:
+        # The call type. Valid values:
         # 
-        # - **1**: Inbound
-        # - **2**: Outbound
+        # - **1**: Inbound call.
+        # - **2**: Outbound call.
         # 
         # This parameter is required.
         self.caller_type = caller_type
-        # Unique customer request ID. Used for idempotency validation. You can generate it using UUID.
+        # The unique ID of the client request. This parameter is used to ensure idempotence. You can use a UUID to generate the value.
         self.client_token = client_token
-        # AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+        # The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id

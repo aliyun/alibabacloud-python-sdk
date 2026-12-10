@@ -11,13 +11,13 @@ class ListHotlineRecordRequest(DaraModel):
         client_token: str = None,
         instance_id: str = None,
     ):
-        # Session ID. This corresponds to the acid in WebSocket after an inbound call.
+        # The session ID. This is the acid value in the WebSocket after an inbound call.
         # 
         # This parameter is required.
         self.call_id = call_id
-        # Unique customer request ID. Used for idempotency validation. You can generate it using UUID.
+        # The unique ID of the client request. It is used to ensure idempotency. You can generate the value by using a UUID.
         self.client_token = client_token
-        # AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
         # 
         # This parameter is required.
         self.instance_id = instance_id

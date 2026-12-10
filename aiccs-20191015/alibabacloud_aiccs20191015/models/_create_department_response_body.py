@@ -14,18 +14,18 @@ class CreateDepartmentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates that the request succeeded.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.code = code
-        # Department ID.
+        # The department ID.
         self.data = data
-        # HTTP status code. A return value of 200 indicates that the request succeeded.
+        # The HTTP status code. A value of 200 indicates that the request is successful.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The status code description.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API invocation succeeded. Valid values:
-        # - **true**: Succeeded.
+        # Indicates whether the operation was successful. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 

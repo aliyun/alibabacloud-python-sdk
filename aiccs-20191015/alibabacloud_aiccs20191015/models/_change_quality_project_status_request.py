@@ -11,10 +11,18 @@ class ChangeQualityProjectStatusRequest(DaraModel):
         project_id: int = None,
         status: int = None,
     ):
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the quality inspection task.
+        # 
         # This parameter is required.
         self.project_id = project_id
+        # The status of the quality inspection task. Valid values:
+        # - **0**: Start.
+        # - **1**: Stop.
+        # 
         # This parameter is required.
         self.status = status
 

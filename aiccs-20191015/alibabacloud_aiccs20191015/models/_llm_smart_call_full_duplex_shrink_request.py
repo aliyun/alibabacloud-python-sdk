@@ -23,29 +23,29 @@ class LlmSmartCallFullDuplexShrinkRequest(DaraModel):
         # This parameter is required.
         self.application_code = application_code
         # **CalledNumber**  
-        # The phone number that receives the intelligent outbound call.
+        # The called number that receives the intelligent outbound call.
         # 
         # This parameter is required.
         self.called_number = called_number
         # **CallerNumber**  
-        # The calling number.
+        # The caller number.
         # 
         # This parameter is required.
         self.caller_number = caller_number
         # **OutId**  
-        # The external ID. The value must be 1 to 15 bytes in length.
+        # The external ID. The length is 1 to 15 bytes.
         self.out_id = out_id
         # **SessionTimeout**  
-        # The maximum call duration. The call is automatically ended when the specified duration is exceeded. Unit: seconds. Maximum value: 3600.
+        # The maximum call duration. The call is automatically hung up after a timeout. Unit: seconds. The maximum call duration is 3,600 seconds.
         self.session_timeout = session_timeout
         # **StartWordParam**  
-        # The opening greeting variable. Format: JSON. Specify the variable name and parameter, for example, `{"custom":"XXX"}`.
+        # The opening remark variables. Format: JSON. The format is opening remark variable name + parameter, such as `{"custom":"XXX"}`.
         self.start_word_param_shrink = start_word_param_shrink
-        # The voice speed. Valid values: 0 to 100. If this parameter is not specified, the value configured in the application is used.
+        # The voice speed. Valid values: 0 to 100. If you do not specify this parameter, the value configured in the application is used.
         self.tts_speed = tts_speed
-        # The voice code from the personalized voice interface. If this parameter is not specified, the value configured in the application is used.
+        # The voice code for the personalized voice. If you do not specify this parameter, the value configured in the application is used.
         self.tts_voice_code = tts_voice_code
-        # The volume. Valid values: -200 to 200. If this parameter is not specified, the value configured in the application is used.
+        # The volume. Valid values: -200 to 200. If you do not specify this parameter, the value configured in the application is used.
         self.tts_volume = tts_volume
 
     def validate(self):

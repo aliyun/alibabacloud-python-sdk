@@ -16,10 +16,15 @@ class GetQualityProjectLogResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of 200 indicates that the request was successful.
         self.code = code
+        # The task logs of the quality inspection node.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call was successful.
         self.success = success
 
     def validate(self):
@@ -83,10 +88,15 @@ class GetQualityProjectLogResponseBodyData(DaraModel):
         project_create_time: str = None,
         project_id: int = None,
     ):
+        # The execution data of the task.
         self.action_data = action_data
+        # The time when the task was executed.
         self.action_time = action_time
+        # The execution type.
         self.action_type = action_type
+        # The time when the quality inspection task was created.
         self.project_create_time = project_create_time
+        # The ID of the quality inspection task.
         self.project_id = project_id
 
     def validate(self):

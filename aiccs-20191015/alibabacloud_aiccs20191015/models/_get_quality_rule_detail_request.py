@@ -10,8 +10,12 @@ class GetQualityRuleDetailRequest(DaraModel):
         instance_id: str = None,
         quality_rule_id: int = None,
     ):
+        # Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The ID of the quality check rule.
+        # 
         # This parameter is required.
         self.quality_rule_id = quality_rule_id
 

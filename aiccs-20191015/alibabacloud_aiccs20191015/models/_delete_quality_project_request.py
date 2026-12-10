@@ -10,8 +10,11 @@ class DeleteQualityProjectRequest(DaraModel):
         instance_id: str = None,
         project_id: int = None,
     ):
+        # The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The quality inspection task ID.
         self.project_id = project_id
 
     def validate(self):

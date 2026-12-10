@@ -12,7 +12,7 @@ class SendCcoSmartCallResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The request status code. OK indicates a successful request.
+        # The request status code. A value of OK indicates that the request is successful.
         self.code = code
         # The unique receipt ID for this call.
         self.data = data

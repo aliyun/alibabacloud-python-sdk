@@ -14,10 +14,15 @@ class GetAgentByIdResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
+        # The agent information.
         self.data = data
+        # The description of the status code.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -77,12 +82,19 @@ class GetAgentByIdResponseBodyData(DaraModel):
         servicer_type: int = None,
         show_name: str = None,
     ):
+        # The ID of the agent.
         self.agent_id = agent_id
+        # The name of the user who created the agent.
         self.create_user_name = create_user_name
+        # The external key.
         self.foreign_key = foreign_key
+        # The logon name of the agent.
         self.foreign_nick = foreign_nick
+        # The name of the agent.
         self.real_name = real_name
+        # The service type. Default value: 3.
         self.servicer_type = servicer_type
+        # The display name of the agent.
         self.show_name = show_name
 
     def validate(self):

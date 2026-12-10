@@ -23,7 +23,7 @@ class QuerySkillGroupsResponseBody(DaraModel):
         self.data = data
         # The number of entries per page.
         self.one_page_size = one_page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The total number of pages.
         self.total_page = total_page

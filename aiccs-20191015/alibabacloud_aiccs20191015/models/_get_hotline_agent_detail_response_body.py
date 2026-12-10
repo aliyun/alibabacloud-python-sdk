@@ -15,19 +15,19 @@ class GetHotlineAgentDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code.
+        # The status code.
         self.code = code
-        # Agent service data.
+        # The agent service data.
         self.data = data
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the API call succeeded. Valid values:
-        # - **true**: Succeeded.
-        # - **false**: Failed.
+        # Indicates whether the API call is successful. Valid values:
+        # - **true**: successful
+        # - **false**: failed
         self.success = success
 
     def validate(self):
@@ -93,31 +93,33 @@ class GetHotlineAgentDetailResponseBodyData(DaraModel):
         tenant_id: int = None,
         token: str = None,
     ):
-        # Agent ID.
+        # The agent ID.
         self.agent_id = agent_id
-        # Agent status. Valid values: **1~6**.
+        # The agent status. Valid values: **1** to **6**.
         self.agent_status = agent_status
-        # Agent status code. Valid values:  
-        # - **AgentCheckout**: Agent logged off.  
-        # - **AgentReady**: Agent idle.  
-        # - **AgentBreak**: Agent on break.  
-        # - **AgentAcw**: Post-processing after a call.  
-        # - **AgentBusyForCall**: In a call.
+        # The agent status code. Valid values:
+        # 
+        # - **AgentCheckout**: off duty
+        # - **AgentReady**: idle
+        # - **AgentBreak**: on break
+        # - **AgentAcw**: in after-call work
+        # - **AgentBusyForCall**: on a call
         self.agent_status_code = agent_status_code
-        # Indicates whether the agent is assigned. Valid values:  
-        # **false**: Not assigned (no call).  
-        # **true**: Assigned (in a call).
+        # Indicates whether the agent is assigned. Valid values:
+        # - **false**: not assigned (no active calls)
+        # - **true**: assigned (active calls)
         self.assigned = assigned
-        # Break type. Valid values:  
-        # - **1**: Short break.  
-        # - **2**: Meal break.  
-        # - **3**: Meeting.  
-        # - **4**: Coaching.  
-        # - **5**: Training.
+        # The break type. Valid values: 
+        # 
+        # - **1**: break
+        # - **2**: meal
+        # - **3**: meeting
+        # - **4**: coaching
+        # - **5**: training
         self.rest_type = rest_type
-        # Tenant ID to which the agent belongs, corresponding to the instance ID in the input parameter.
+        # The ID of the tenant to which the agent belongs. This ID corresponds to the instance ID in the request parameters.
         self.tenant_id = tenant_id
-        # Heartbeat signature.
+        # The heartbeat signature.
         self.token = token
 
     def validate(self):

@@ -17,17 +17,17 @@ class TestLargeModelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The authentication error details.
+        # The authentication error message.
         self.access_denied_detail = access_denied_detail
-        # The status code. A value of OK indicates that the call was successful.
+        # The status code. A value of OK indicates that the call is successful.
         self.code = code
-        # The data list.
+        # The list of data.
         self.data = data
         # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
+        # Indicates whether the API call is successful. Valid values:
         # - **true**: Successful.
         # - **false**: Failed.
         self.success = success

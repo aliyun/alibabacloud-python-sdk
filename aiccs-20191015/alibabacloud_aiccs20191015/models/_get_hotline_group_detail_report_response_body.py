@@ -16,16 +16,16 @@ class GetHotlineGroupDetailReportResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # Status code. A return value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request is successful.
         self.code = code
-        # Query result data.
+        # The query result data.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the API was invoked successfully. Valid values:
-        # - **true**: Succeeded.
+        # Specifies whether the operation was called successfully. Valid values:
+        # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
 
@@ -84,15 +84,15 @@ class GetHotlineGroupDetailReportResponseBodyData(DaraModel):
         rows: List[Dict[str, Any]] = None,
         total: int = None,
     ):
-        # Description of returned columns.
+        # The descriptions of the returned columns.
         self.columns = columns
-        # Current page.
+        # The current page number.
         self.page = page
-        # Number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # Returned data results.
+        # The returned data results.
         self.rows = rows
-        # Total number of records.
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -153,9 +153,9 @@ class GetHotlineGroupDetailReportResponseBodyDataColumns(DaraModel):
         key: str = None,
         title: str = None,
     ):
-        # Metric.
+        # The metric.
         self.key = key
-        # Metric description.
+        # The metric description.
         self.title = title
 
     def validate(self):

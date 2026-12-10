@@ -14,7 +14,7 @@ class AiccsSmartCallResponseBody(DaraModel):
     ):
         # The unique receipt ID for this call.
         self.code = code
-        # The request status code. OK indicates that the request was successful.
+        # The request status code. A value of OK indicates that the request is successful.
         self.data = data
         # The description of the status code.
         self.message = message

@@ -15,15 +15,17 @@ class GetConfigNumListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A return value of "Success" indicates that the request succeeded.
+        # The status code. A value of Success indicates that the request succeeded.
         self.code = code
-        # The number list.
+        # The list of phone numbers.
         self.data = data
-        # Description of the status code.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.
+        # Indicates whether the API call succeeded. Valid values:
+        # - **true**: The call succeeded.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

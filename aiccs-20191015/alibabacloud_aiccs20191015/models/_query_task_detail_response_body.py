@@ -17,11 +17,17 @@ class QueryTaskDetailResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
+        # The status code. A value of 200 indicates that the request is successful.
         self.code = code
+        # The queried data.
         self.data = data
+        # The HTTP status code.
         self.http_status_code = http_status_code
+        # The status code description.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -84,9 +90,13 @@ class QueryTaskDetailResponseBodyData(DaraModel):
         page_size: str = None,
         total_results: str = None,
     ):
+        # The current page number.
         self.current_page = current_page
+        # The outbound task information.
         self.list = list
+        # The number of entries per page.
         self.page_size = page_size
+        # The total number of entries.
         self.total_results = total_results
 
     def validate(self):
@@ -158,24 +168,50 @@ class QueryTaskDetailResponseBodyDataList(DaraModel):
         skill_group: int = None,
         status: int = None,
     ):
+        # The caller number.
         self.ani = ani
+        # The ID of the tenant.
         self.bu_id = bu_id
+        # The department ID of the skill group.
         self.department_id = department_id
+        # The called number.
         self.dnis = dnis
+        # The call end reasons.
         self.end_reason = end_reason
+        # The extended attributes.
         self.ext_attrs = ext_attrs
+        # The time when the task was created. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
+        # The time when the task was updated. The value is a UNIX timestamp in milliseconds.
         self.gmt_modified = gmt_modified
+        # The ID of the task.
         self.id = id
+        # The ID of the member. The ID of an anonymous member is -1.
         self.member_id = member_id
+        # The name of the member.
         self.member_name = member_name
+        # The outbound call number.
         self.outbound_num = outbound_num
+        # The ID of the outbound task.
         self.outbound_task_id = outbound_task_id
+        # The priority.
         self.priority = priority
+        # The next retry time.
         self.retry_time = retry_time
+        # The ID of the customer service representative.
         self.servicer_id = servicer_id
+        # The name of the customer service representative.
         self.servicer_name = servicer_name
+        # The ID of the skill group.
         self.skill_group = skill_group
+        # The outbound call status. Valid values:
+        # 
+        # - **1**: Inbound call ringing.
+        # - **2**: Inbound call answered.
+        # - **3**: Inbound call disconnected.
+        # - **4**: Outbound call ringing.
+        # - **5**: Outbound call answered.
+        # - **6**: Outbound call disconnected.
         self.status = status
 
     def validate(self):

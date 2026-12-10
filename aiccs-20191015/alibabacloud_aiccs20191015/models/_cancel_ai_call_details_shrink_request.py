@@ -16,17 +16,22 @@ class CancelAiCallDetailsShrinkRequest(DaraModel):
         resource_owner_id: int = None,
         task_id: str = None,
     ):
-        # The batch ID. This ID is returned when you import callee data. You can find the task batch ID on the **Call Task Management**>**Details**>**Execution Record** page, or use the import batch ID that is returned by the [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) API operation. If DetailIdList is specified, this parameter is invalid.
+        # The batch ID. This is the batch ID returned when callee data is imported. You can view the batch ID on the **Voice Call Task Management** > **Details** > **Execution Records** page, or obtain the import batch ID returned when you call the [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operation to import callee data. If DetailIdList is specified, this parameter is invalid.
         self.batch_id = batch_id
-        # A list of detail IDs. If you specify this parameter, `BatchId` and `PhoneNumbers` are ignored.
+        # The list of task detail IDs. If this parameter is specified, it takes precedence, and the BatchId and PhoneNumbers parameters are invalid.
         self.detail_id_list_shrink = detail_id_list_shrink
+        # The encryption method. Valid values:
+        # - 0: No encryption.
+        # - 1: MD5.
+        # - 2: SHA256.
+        # - 3: SM3.
         self.encryption_type = encryption_type
         self.owner_id = owner_id
-        # A list of phone numbers. This parameter takes effect only when `BatchId` is also specified.
+        # The list of phone numbers. To use this parameter, you must specify BatchId. Otherwise, this parameter is considered invalid.
         self.phone_numbers_shrink = phone_numbers_shrink
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The task ID. You can view the task ID on the **Call Task Management** page or obtain it by calling the [QueryAiCallTaskPage](https://help.aliyun.com/document_detail/2926799.html) operation.
+        # The task ID. You can view the task ID on the **Voice Call Task Management** page or obtain it by calling the [QueryAiCallTaskPage](https://help.aliyun.com/document_detail/2926799.html) operation.
         # 
         # This parameter is required.
         self.task_id = task_id

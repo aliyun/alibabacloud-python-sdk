@@ -17,7 +17,7 @@ class PageQueryAgentListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
@@ -27,7 +27,7 @@ class PageQueryAgentListResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Specifies whether the API call is successful. Valid values:
         # - **true**: Successful.
         # - **false**: Failed.
         self.success = success
@@ -92,11 +92,11 @@ class PageQueryAgentListResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
-        # The list of agent data.
+        # The list of agents.
         self.list = list
         # The page number.
         self.page_no = page_no
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of entries.
         self.total = total
@@ -176,18 +176,21 @@ class PageQueryAgentListResponseBodyDataList(DaraModel):
         self.build_fail_reason = build_fail_reason
         # The business scenario name.
         self.business_type_name = business_type_name
-        # The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The creation time. Format: YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The agent description.
         self.description = description
-        # The most recent online time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The last online time. Format: YYYY-MM-DD HH:mm:ss.
         self.last_online_time = last_online_time
-        # The most recent modification time, in the format of YYYY-MM-DD HH:mm:ss.
+        # The last modification time. Format: YYYY-MM-DD HH:mm:ss.
         self.modify_time = modify_time
         # The agent status.
         self.status = status
+        # Specifies whether the agent has an active prompt. Valid values:
+        # - true: Active.
+        # - false: Inactive.
         self.with_active_prompt = with_active_prompt
-        # Indicates whether the agent has been configured.
+        # Specifies whether the agent has been configured.
         self.with_config = with_config
 
     def validate(self):

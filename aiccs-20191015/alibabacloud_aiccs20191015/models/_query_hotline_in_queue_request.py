@@ -10,11 +10,11 @@ class QueryHotlineInQueueRequest(DaraModel):
         outer_group_id: str = None,
         outer_group_type: str = None,
     ):
-        # External skill group ID.
+        # The external skill group ID.
         # 
         # This parameter is required.
         self.outer_group_id = outer_group_id
-        # External skill group type.
+        # The external skill group type.
         # 
         # This parameter is required.
         self.outer_group_type = outer_group_type

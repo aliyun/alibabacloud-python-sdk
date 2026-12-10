@@ -18,15 +18,15 @@ class InsertAiOutboundPhoneNumsResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # Import result.
+        # The import result.
         self.data = data
-        # Description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call succeeded.  
-        # - **true**: Succeeded.  
-        # - **false**: Failed.
+        # Indicates whether the operation was successful.
+        # - **true**: The operation was successful.
+        # - **false**: The operation failed.
         self.success = success
 
     def validate(self):
@@ -82,11 +82,11 @@ class InsertAiOutboundPhoneNumsResponseBodyData(DaraModel):
         success_count: int = None,
         total_count: int = None,
     ):
-        # Details of failed numbers.
+        # The details of the failed numbers.
         self.fail_info = fail_info
-        # Number of successfully imported entries.
+        # The number of successfully imported numbers.
         self.success_count = success_count
-        # Total number of imported entries.
+        # The total number of imported numbers.
         self.total_count = total_count
 
     def validate(self):
@@ -136,11 +136,11 @@ class InsertAiOutboundPhoneNumsResponseBodyDataFailInfo(DaraModel):
         msg: str = None,
         phone_num: str = None,
     ):
-        # Custom business information.
+        # The custom business information.
         self.biz_data = biz_data
-        # Description of the failure reason.
+        # The description of the failure reason.
         self.msg = msg
-        # The callee number for outbound calls.
+        # The outbound called number.
         self.phone_num = phone_num
 
     def validate(self):

@@ -16,16 +16,32 @@ class EditQualityRuleRequest(DaraModel):
         quality_rule_id: int = None,
         rule_tag: int = None,
     ):
+        # The ID of the AICCS instance. You can obtain the instance ID in the Artificial Intelligence Cloud Call Service console.
+        # 
         # This parameter is required.
         self.instance_id = instance_id
+        # The list of keywords.
+        # 
         # This parameter is required.
         self.key_words = key_words
+        # The keyword match type. Valid values:
+        # 
+        # - **1**: Matches any keyword.
+        # - **2**: Matches all keywords.
+        # - **3**: Matches no keyword.
+        # 
         # This parameter is required.
         self.match_type = match_type
+        # The name of the quality check rule.
+        # 
         # This parameter is required.
         self.name = name
+        # The ID of the quality check item rule.
+        # 
         # This parameter is required.
         self.quality_rule_id = quality_rule_id
+        # The tag of the quality check rule.
+        # 
         # This parameter is required.
         self.rule_tag = rule_tag
 

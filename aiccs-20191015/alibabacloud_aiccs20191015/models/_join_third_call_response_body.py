@@ -12,13 +12,13 @@ class JoinThirdCallResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Fault encoding
+        # The error code.
         self.code = code
-        # Fault description
+        # The error description.
         self.message = message
-        # Request ID, used to trail the cause of a fault
+        # The request ID used to trace the cause of the error.
         self.request_id = request_id
-        # Whether the API call succeeded
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
