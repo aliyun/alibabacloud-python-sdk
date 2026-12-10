@@ -19,15 +19,15 @@ class GetAgentFileTaskResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of querying the agent file task.
+        # The business result of the agent file task query.
         self.data = data
         # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
         # The result message of the call.
         self.message = message
-        # The unique identifier of the request, which can be used to locate the call record.
+        # The unique identifier of the request, which is used to locate call records.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -99,19 +99,19 @@ class GetAgentFileTaskResponseBodyData(DaraModel):
         self.download = download
         # The business error code returned when the task fails.
         self.error_code = error_code
-        # The number of bytes published to the destination space. This parameter is empty when the progress is unknown.
+        # The number of bytes published to the destination space. This value is empty when the progress is unknown.
         self.published_bytes = published_bytes
         # The list of deletion results returned for the selected items.
         self.results = results
-        # The execution status of the current task.
+        # The execution state of the current task.
         self.state = state
         # The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and results.
         self.task_id = task_id
         # The task type, which is used to distinguish between file upload, archive download, and recursive deletion.
         self.task_type = task_type
-        # The total number of bytes of the files in the upload task.
+        # The total number of bytes for the file in the current upload task.
         self.total_bytes = total_bytes
-        # The upload session ID of a single file, which is used to commit and publish or stop the upload.
+        # The upload session ID of a single file, which is used to commit or stop the upload.
         self.upload_id = upload_id
 
     def validate(self):
@@ -201,7 +201,7 @@ class GetAgentFileTaskResponseBodyDataResults(DaraModel):
         path: str = None,
         status: str = None,
     ):
-        # The business error code returned when the deletion of the item fails.
+        # The business error code returned when the item fails to be deleted.
         self.code = code
         # The list of paths that failed to be deleted during recursive deletion.
         self.failed_paths = failed_paths
@@ -258,7 +258,7 @@ class GetAgentFileTaskResponseBodyDataDownload(DaraModel):
     ):
         # The expiration time of the session or temporary URL, in RFC 3339 format.
         self.expires_at = expires_at
-        # The recommended file name for downloading.
+        # The recommended file name to use when downloading.
         self.name = name
         # The size of the file, in bytes.
         self.size_bytes = size_bytes

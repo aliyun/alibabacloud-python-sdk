@@ -13,7 +13,7 @@ class CreateAgentFileDownloadRequest(DaraModel):
         body: main_models.CreateAgentFileDownloadRequestBody = None,
         service_endpoint_id: str = None,
     ):
-        # The request parameters for the agent file download request.
+        # The request parameters for requesting the download of agent files.
         # 
         # This parameter is required.
         self.body = body
@@ -96,7 +96,7 @@ class CreateAgentFileDownloadRequestBodyItems(DaraModel):
         # 
         # This parameter is required.
         self.kind = kind
-        # The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        # The path of the item in the selected file space. Directory paths must end with a forward slash (/).
         # 
         # This parameter is required.
         self.path = path

@@ -13,7 +13,7 @@ class CreateAgentFileDownloadHeaders(DaraModel):
         idempotency_key: str = None,
     ):
         self.common_headers = common_headers
-        # The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.
+        # The idempotency key for the operation. To retry a timed-out request, reuse the original key and parameters.
         # 
         # This parameter is required.
         self.idempotency_key = idempotency_key

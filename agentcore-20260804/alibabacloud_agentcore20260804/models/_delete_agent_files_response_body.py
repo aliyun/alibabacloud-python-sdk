@@ -90,9 +90,9 @@ class DeleteAgentFilesResponseBodyData(DaraModel):
         state: str = None,
         task_id: str = None,
     ):
-        # The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.
+        # The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.
         self.mode = mode
-        # The list of deletion results returned for the selected items.
+        # The list of deletion results returned for each selected item.
         self.results = results
         # The overall state of the deletion.
         self.state = state
@@ -153,7 +153,7 @@ class DeleteAgentFilesResponseBodyDataResults(DaraModel):
         path: str = None,
         status: str = None,
     ):
-        # The business error code when the item fails to be deleted.
+        # The business error code returned when the item fails to be deleted.
         self.code = code
         # The list of paths that failed to be deleted during recursive deletion.
         self.failed_paths = failed_paths

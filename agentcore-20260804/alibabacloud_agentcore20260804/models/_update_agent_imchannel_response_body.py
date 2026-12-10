@@ -23,7 +23,7 @@ class UpdateAgentIMChannelResponseBody(DaraModel):
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The message indicating the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -86,6 +86,7 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
     def __init__(
         self,
         agent_id: str = None,
+        applied_protocol_type: str = None,
         channel_config: main_models.UpdateAgentIMChannelResponseBodyDataChannelConfig = None,
         channel_type: str = None,
         create_time: str = None,
@@ -101,12 +102,11 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
     ):
         # The agent ID.
         self.agent_id = agent_id
+        # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+        self.applied_protocol_type = applied_protocol_type
         # The channel behavior configuration.
         self.channel_config = channel_config
-        # The IM channel type. Valid values:
-        # - DINGTALK: DingTalk
-        # - FEISHU: Lark
-        # - WECOM: WeCom
+        # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
@@ -114,19 +114,13 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         self.credential_summary = credential_summary
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The public network access URL of the attached ServiceEndpoint.
+        # The public network access address of the attached ServiceEndpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values:
-        # - CREATING: Creating
-        # - READY: Ready
-        # - UPDATING: Updating
-        # - FAILED: Failed
-        # - DELETING: Deleting
-        # - DELETE_FAILED: Deletion failed
+        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
@@ -148,6 +142,9 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
             result = _map
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
+
+        if self.applied_protocol_type is not None:
+            result['appliedProtocolType'] = self.applied_protocol_type
 
         if self.channel_config is not None:
             result['channelConfig'] = self.channel_config.to_map()
@@ -191,6 +188,9 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
+
+        if m.get('appliedProtocolType') is not None:
+            self.applied_protocol_type = m.get('appliedProtocolType')
 
         if m.get('channelConfig') is not None:
             temp_model = main_models.UpdateAgentIMChannelResponseBodyDataChannelConfig()
@@ -238,7 +238,7 @@ class UpdateAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
         configured_secret_fields: List[str] = None,
         non_secret_fields: Dict[str, str] = None,
     ):
-        # The list of configured secret field names. Secret values are not included.
+        # The list of configured secret field names, excluding secret values.
         self.configured_secret_fields = configured_secret_fields
         # The non-sensitive credential fields and their values.
         self.non_secret_fields = non_secret_fields

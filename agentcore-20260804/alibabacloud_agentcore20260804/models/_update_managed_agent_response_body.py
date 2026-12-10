@@ -98,6 +98,7 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
         effective_context_configuration: main_models.UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration = None,
         environment: main_models.UpdateManagedAgentResponseBodyDataEnvironment = None,
         harness: main_models.UpdateManagedAgentResponseBodyDataHarness = None,
+        hitl: main_models.UpdateManagedAgentResponseBodyDataHitl = None,
         instruction: str = None,
         latest_spec_version: int = None,
         latest_version_status: str = None,
@@ -123,11 +124,11 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
         self.access_scope = access_scope
         # The ID of the managed Harness agent.
         self.agent_id = agent_id
-        # The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. A maximum of 10 NAS mounts are allowed in total with ossMounts.
+        # The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. For NAS mounts, up to 10 items are allowed in total with ossMounts.
         self.agentic_fs_mounts = agentic_fs_mounts
         # The explicitly configured skills.
         self.configured_skills = configured_skills
-        # The target configuration accepted by the managed agent, which does not necessarily mean it has taken effect at runtime. This field is used in the detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent. In the configuration of a fixed version, it represents the configuration snapshot saved for that version. A returned object with enabled:false indicates that the configuration is disabled. The absence of the entire object indicates that the response does not provide the configuration.
+        # The accepted target configuration of the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot of that version. A returned object with enabled:false indicates that it is disabled. A missing entire object indicates that the response does not provide the configuration.
         self.context_configuration = context_configuration
         # The creation mode.
         self.create_mode = create_mode
@@ -137,13 +138,15 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
         self.deploy_type = deploy_type
         # The description of the managed Harness agent.
         self.description = description
-        # Read-only. Provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
+        # Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
         self.effective_context_configuration = effective_context_configuration
         # The environment configuration information.
         self.environment = environment
         # The agent runtime framework.
         self.harness = harness
-        # The agent instructions used to guide the behavior of the agent.
+        # The saved human-in-the-loop (HITL) configuration of the managed agent. CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+        self.hitl = hitl
+        # The agent instructions, used to guide the behavior of the agent.
         self.instruction = instruction
         # The latest specification version number.
         self.latest_spec_version = latest_spec_version
@@ -155,7 +158,7 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
         self.name = name
         # The network configuration information.
         self.network = network
-        # The list of OSS mounts. A maximum of 10 items are supported.
+        # The OSS mount list, containing up to 10 items.
         self.oss_mounts = oss_mounts
         # The prompt variable declarations.
         self.prompt_variables = prompt_variables
@@ -163,7 +166,7 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
         self.region_id = region_id
         # The runtime configuration information.
         self.runtime = runtime
-        # The number of managed Harness Agent instances by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic map and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+        # The instance counts of managed Harness agents by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
         self.sandbox_phase_counts = sandbox_phase_counts
         # The list of skill configurations.
         self.skills = skills
@@ -197,6 +200,8 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
             self.environment.validate()
         if self.harness:
             self.harness.validate()
+        if self.hitl:
+            self.hitl.validate()
         if self.model:
             self.model.validate()
         if self.network:
@@ -273,6 +278,9 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
 
         if self.harness is not None:
             result['harness'] = self.harness.to_map()
+
+        if self.hitl is not None:
+            result['hitl'] = self.hitl.to_map()
 
         if self.instruction is not None:
             result['instruction'] = self.instruction
@@ -391,6 +399,10 @@ class UpdateManagedAgentResponseBodyData(DaraModel):
             temp_model = main_models.UpdateManagedAgentResponseBodyDataHarness()
             self.harness = temp_model.from_map(m.get('harness'))
 
+        if m.get('hitl') is not None:
+            temp_model = main_models.UpdateManagedAgentResponseBodyDataHitl()
+            self.hitl = temp_model.from_map(m.get('hitl'))
+
         if m.get('instruction') is not None:
             self.instruction = m.get('instruction')
 
@@ -472,11 +484,11 @@ class UpdateManagedAgentResponseBodyDataTools(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The tool name.
+        # The name of the tool.
         # 
         # This parameter is required.
         self.name = name
-        # The tool type.
+        # The type of the tool.
         # 
         # This parameter is required.
         self.type = type
@@ -583,15 +595,15 @@ class UpdateManagedAgentResponseBodyDataSubAgents(DaraModel):
         name: str = None,
         skills: List[main_models.UpdateManagedAgentResponseBodyDataSubAgentsSkills] = None,
     ):
-        # The sub-agent instruction.
+        # The instruction for the sub-agent.
         # 
         # This parameter is required.
         self.instruction = instruction
-        # The sub-agent name.
+        # The name of the sub-agent.
         # 
         # This parameter is required.
         self.name = name
-        # The list of sub-agent skills.
+        # The list of skills for the sub-agent.
         self.skills = skills
 
     def validate(self):
@@ -640,9 +652,9 @@ class UpdateManagedAgentResponseBodyDataSubAgentsSkills(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The skill name.
+        # The name of the skill.
         self.name = name
-        # The skill version.
+        # The version of the skill.
         self.version = version
 
     def validate(self):
@@ -684,17 +696,17 @@ class UpdateManagedAgentResponseBodyDataSkills(DaraModel):
     ):
         # The effective version at runtime. This field is read-only.
         self.applied_version = applied_version
-        # Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
+        # Indicates whether the item is from a fixed template. This field is read-only. Template items cannot be removed.
         self.from_template = from_template
-        # The skill name.
+        # The name of the skill.
         self.name = name
         # The current target version. This field is read-only.
         self.resolved_version = resolved_version
-        # The skill source type.
+        # The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
         self.source_type = source_type
-        # The current target version for compatibility with legacy clients. New clients use resolvedVersion and rely on appliedVersion to determine the effective runtime version.
+        # The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
         self.version = version
-        # The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -761,9 +773,9 @@ class UpdateManagedAgentResponseBodyDataSkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The version selector type.
+        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
         self.type = type
-        # The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+        # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
         self.value = value
 
     def validate(self):
@@ -858,7 +870,7 @@ class UpdateManagedAgentResponseBodyDataRuntimeSessionPolicy(DaraModel):
     ):
         # The HTTP header name used for session affinity. This field takes effect when sessionPolicy.type is ISOLATED_HEADER_FIELD.
         self.header_name = header_name
-        # The session policy type.
+        # The type of the session policy.
         # 
         # This parameter is required.
         self.type = type
@@ -898,7 +910,7 @@ class UpdateManagedAgentResponseBodyDataRuntimeHpa(DaraModel):
         min_sandbox_count: int = None,
         session_ttl_seconds: int = None,
     ):
-        # Indicates whether elastic auto-scaling is enabled in the current configuration.
+        # Specifies whether elastic auto-scaling is enabled in the current configuration.
         self.enabled = enabled
         # The maximum number of concurrent sessions per instance in the current configuration.
         self.max_concurrent_sessions_per_sandbox = max_concurrent_sessions_per_sandbox
@@ -906,7 +918,7 @@ class UpdateManagedAgentResponseBodyDataRuntimeHpa(DaraModel):
         self.max_sandbox_count = max_sandbox_count
         # The minimum number of instances in the current configuration.
         self.min_sandbox_count = min_sandbox_count
-        # The maximum session idle time in the current configuration, in seconds.
+        # The maximum idle time for a session in the current configuration, in seconds.
         self.session_ttl_seconds = session_ttl_seconds
 
     def validate(self):
@@ -958,7 +970,7 @@ class UpdateManagedAgentResponseBodyDataRuntimeCompute(DaraModel):
         self,
         compute_class: str = None,
     ):
-        # The compute specification.
+        # The compute specifications.
         # 
         # This parameter is required.
         self.compute_class = compute_class
@@ -992,9 +1004,9 @@ class UpdateManagedAgentResponseBodyDataPromptVariables(DaraModel):
     ):
         # The default value.
         self.default_value = default_value
-        # The variable description.
+        # The description of the variable.
         self.description = description
-        # The variable name.
+        # The name of the variable.
         self.name = name
 
     def validate(self):
@@ -1037,9 +1049,9 @@ class UpdateManagedAgentResponseBodyDataOssMounts(DaraModel):
         path: str = None,
         read_only: bool = None,
     ):
-        # The name of the OSS bucket. This field is required and validated by the backend for each mount item.
+        # The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
         self.bucket_name = bucket_name
-        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
         # The non-empty relative directory prefix in the currently configured bucket.
         self.path = path
@@ -1131,7 +1143,7 @@ class UpdateManagedAgentResponseBodyDataNetworkAccessVpc(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow VPC access.
+        # Specifies whether to allow access to the VPC.
         self.enabled = enabled
 
     def validate(self):
@@ -1159,7 +1171,7 @@ class UpdateManagedAgentResponseBodyDataNetworkAccessInternet(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow Internet access.
+        # Specifies whether to allow access to the Internet.
         self.enabled = enabled
 
     def validate(self):
@@ -1194,9 +1206,9 @@ class UpdateManagedAgentResponseBodyDataModel(DaraModel):
         self.model_connection_id = model_connection_id
         # The upstream model name.
         self.model_name = model_name
-        # The model token quota configuration and the quota usage status for the current cycle. This field is empty when no quota is configured.
+        # The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
         self.quota = quota
-        # The thinking level. When not configured, the value is default. An empty string, null, or omitted value is processed according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it is restored to default. Except for off which is converted to none, the value is passed to the runtime framework as-is without verifying model support or automatically downgrading. If the model does not support the level, adjust the level.
+        # If not configured, the value defaults to default. Empty strings, null, or omitted values are handled according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off, which is converted to none, the value is passed to the runtime framework as-is without validating model support or automatically downgrading. If the model does not support the specified level, adjust the level.
         self.thinking_level = thinking_level
 
     def validate(self):
@@ -1250,19 +1262,19 @@ class UpdateManagedAgentResponseBodyDataModelQuota(DaraModel):
         usage_limit: int = None,
         used_amount: int = None,
     ):
-        # Indicates whether the quota is enabled. This field is not returned when no quota is configured.
+        # Specifies whether the quota is enabled. This field is not returned if no quota is configured.
         self.enabled = enabled
         # The quota limit type. Currently, only token is supported.
         self.limit_type = limit_type
-        # Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
+        # Specifies whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
         self.over_limit = over_limit
-        # The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.
+        # The quota statistical period. A value of day indicates daily, and month indicates monthly.
         self.period_type = period_type
         # The gateway quota rule status. This field is read-only and returned by the backend.
         self.rule_status = rule_status
-        # The maximum number of tokens allowed to be consumed in a single cycle.
+        # The maximum number of tokens allowed to be consumed in a single period.
         self.usage_limit = usage_limit
-        # The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
+        # The number of tokens consumed in the current period. This field is read-only and returned by the backend.
         self.used_amount = used_amount
 
     def validate(self):
@@ -1321,6 +1333,64 @@ class UpdateManagedAgentResponseBodyDataModelQuota(DaraModel):
 
         return self
 
+class UpdateManagedAgentResponseBodyDataHitl(DaraModel):
+    def __init__(
+        self,
+        ask_user: main_models.UpdateManagedAgentResponseBodyDataHitlAskUser = None,
+    ):
+        # The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.
+        self.ask_user = ask_user
+
+    def validate(self):
+        if self.ask_user:
+            self.ask_user.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.ask_user is not None:
+            result['askUser'] = self.ask_user.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('askUser') is not None:
+            temp_model = main_models.UpdateManagedAgentResponseBodyDataHitlAskUser()
+            self.ask_user = temp_model.from_map(m.get('askUser'))
+
+        return self
+
+class UpdateManagedAgentResponseBodyDataHitlAskUser(DaraModel):
+    def __init__(
+        self,
+        enabled: bool = None,
+    ):
+        # Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+        self.enabled = enabled
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        return self
+
 class UpdateManagedAgentResponseBodyDataHarness(DaraModel):
     def __init__(
         self,
@@ -1331,11 +1401,11 @@ class UpdateManagedAgentResponseBodyDataHarness(DaraModel):
     ):
         # The runtime framework configuration.
         self.configuration = configuration
-        # Returned only in queries. The server calculates this based on the full instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
+        # Returned only in queries. The server calculates statistics based on the complete instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
         self.outdated_instance_count = outdated_instance_count
         # The type of the runtime framework.
         self.type = type
-        # Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed, and cannot be replaced by the agent configuration version.
+        # Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed and cannot be replaced by the agent configuration version.
         self.version = version
 
     def validate(self):
@@ -1475,11 +1545,11 @@ class UpdateManagedAgentResponseBodyDataEnvironmentVariables(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The environment variable name.
+        # The name of the environment variable.
         # 
         # This parameter is required.
         self.name = name
-        # The environment variable value.
+        # The value of the environment variable.
         # 
         # This parameter is required.
         self.value = value
@@ -1515,7 +1585,7 @@ class UpdateManagedAgentResponseBodyDataEnvironmentCredentialReferences(DaraMode
         self,
         credential_id: str = None,
     ):
-        # The credential ID.
+        # The ID of the credential.
         # 
         # This parameter is required.
         self.credential_id = credential_id
@@ -1546,9 +1616,9 @@ class UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration(DaraModel)
         bindings: List[main_models.UpdateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings] = None,
         enabled: bool = None,
     ):
-        # Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+        # Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
         self.bindings = bindings
-        # Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+        # Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
         self.enabled = enabled
 
     def validate(self):
@@ -1593,7 +1663,7 @@ class UpdateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings(Da
     ):
         # The ID of the context resource in the current workspace.
         self.resource_id = resource_id
-        # Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+        # Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
         self.type = type
 
     def validate(self):
@@ -1628,9 +1698,9 @@ class UpdateManagedAgentResponseBodyDataContextConfiguration(DaraModel):
         bindings: List[main_models.UpdateManagedAgentResponseBodyDataContextConfigurationBindings] = None,
         enabled: bool = None,
     ):
-        # Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+        # Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
         self.bindings = bindings
-        # Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+        # Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
         self.enabled = enabled
 
     def validate(self):
@@ -1675,7 +1745,7 @@ class UpdateManagedAgentResponseBodyDataContextConfigurationBindings(DaraModel):
     ):
         # The ID of the context resource in the current workspace.
         self.resource_id = resource_id
-        # Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+        # Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
         self.type = type
 
     def validate(self):
@@ -1716,11 +1786,11 @@ class UpdateManagedAgentResponseBodyDataConfiguredSkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The skill source type.
+        # The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
         self.source_type = source_type
-        # The legacy compatibility field. New requests use sourceType and versionSelector.
+        # The legacy compatibility field. Use sourceType and versionSelector for new requests.
         self.version = version
-        # The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -1769,9 +1839,9 @@ class UpdateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector(DaraMode
         type: str = None,
         value: str = None,
     ):
-        # The version selector type.
+        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
         self.type = type
-        # The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+        # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
         self.value = value
 
     def validate(self):
@@ -1808,13 +1878,13 @@ class UpdateManagedAgentResponseBodyDataAgenticFsMounts(DaraModel):
         read_only: bool = None,
         server: str = None,
     ):
-        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+        # The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
         self.path = path
-        # Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+        # Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
         self.read_only = read_only
-        # The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.
+        # The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
         self.server = server
 
     def validate(self):

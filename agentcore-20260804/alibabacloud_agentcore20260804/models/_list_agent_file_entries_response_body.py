@@ -30,7 +30,7 @@ class ListAgentFileEntriesResponseBody(DaraModel):
         self.max_results = max_results
         # The result description of the call.
         self.message = message
-        # The token for the next page. This parameter is empty for the last page.
+        # The token for the next page. Empty for the last page.
         self.next_token = next_token
         # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
@@ -125,9 +125,7 @@ class ListAgentFileEntriesResponseBodyItems(DaraModel):
         previewable: bool = None,
         size_bytes: int = None,
     ):
-        # The item type. Valid values:
-        # - FILE: File.
-        # - DIRECTORY: Directory.
+        # The item type. FILE indicates a file, and DIRECTORY indicates a directory.
         self.kind = kind
         # The time when the item was last modified, in RFC 3339 format.
         self.last_modified = last_modified
@@ -137,7 +135,7 @@ class ListAgentFileEntriesResponseBodyItems(DaraModel):
         self.path = path
         # Specifies whether the file supports text preview.
         self.previewable = previewable
-        # The size of the file, in bytes.
+        # The file size in bytes.
         self.size_bytes = size_bytes
 
     def validate(self):

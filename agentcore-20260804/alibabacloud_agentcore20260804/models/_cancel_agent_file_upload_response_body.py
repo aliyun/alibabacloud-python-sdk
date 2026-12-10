@@ -17,15 +17,15 @@ class CancelAgentFileUploadResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of stopping the agent file upload.
+        # The business result of stopping the file upload for the agent.
         self.data = data
         # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
-        # The description of the call result.
+        # The result description of the call.
         self.message = message
         # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -89,9 +89,9 @@ class CancelAgentFileUploadResponseBodyData(DaraModel):
     ):
         # The state of the current file upload session.
         self.state = state
-        # The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+        # The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.
         self.task_id = task_id
-        # The ID of the upload session for a single file, used to submit and publish or stop the upload.
+        # The upload session ID of a single file, which is used to submit and publish or stop the upload.
         self.upload_id = upload_id
 
     def validate(self):

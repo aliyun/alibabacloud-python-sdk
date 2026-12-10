@@ -19,13 +19,13 @@ class GetAgentFileUsageResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of the agent file space usage query.
+        # The business result of querying the file space usage of the agent.
         self.data = data
         # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
-        # The description of the call result.
+        # The result description of the call.
         self.message = message
-        # The unique identifier of the request, used to locate the call record.
+        # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
         # Indicates whether the call was successful.
         self.success = success
@@ -98,29 +98,29 @@ class GetAgentFileUsageResponseBodyData(DaraModel):
         storage_mode: str = None,
         used_bytes: int = None,
     ):
-        # The list of operations allowed based on the current capacity and availability state.
+        # The list of operations allowed under the current capacity and availability state.
         self.allowed_actions = allowed_actions
         # The number of available bytes for the current agent after deducting the total used and reserved bytes.
         self.available_bytes = available_bytes
         # The time when the capacity was last successfully checked, in RFC 3339 format.
         self.last_checked_at = last_checked_at
-        # The shared byte limit of the current agent.
+        # The byte limit shared by the current agent.
         self.limit_bytes = limit_bytes
         # The URL of the storage management page.
         self.manage_url = manage_url
-        # The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.
+        # The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.
         self.refresh_id = refresh_id
         # The state of the latest capacity recheck.
         self.refresh_state = refresh_state
         # The total number of reserved bytes across all file spaces of the current agent.
         self.reserved_bytes = reserved_bytes
-        # The number of used bytes in the currently selected space. This value is empty if unknown.
+        # The number of bytes used in the currently selected space. This field is empty if the value is unknown.
         self.scope_used_bytes = scope_used_bytes
         # The capacity availability state of the current agent.
         self.state = state
         # The storage mode of the file space.
         self.storage_mode = storage_mode
-        # The total number of used bytes across all file spaces of the current agent.
+        # The total number of bytes used across all file spaces of the current agent.
         self.used_bytes = used_bytes
 
     def validate(self):

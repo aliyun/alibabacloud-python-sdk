@@ -66,6 +66,7 @@ class UpdateCustomAgentRequestBody(DaraModel):
         role_arn: str = None,
         runtime: main_models.UpdateCustomAgentRequestBodyRuntime = None,
         use_image_cache: bool = None,
+        workspace_storage_mount_enabled: bool = None,
     ):
         # The inbound access mode.
         self.access_mode = access_mode
@@ -101,6 +102,8 @@ class UpdateCustomAgentRequestBody(DaraModel):
         self.runtime = runtime
         # If omitted during an update, the original value is retained. Explicitly set to `true` or `false`. The system does not automatically default to `false`. New contracts reject `null` and invalid types. Existing compatibility endpoints are handled according to migration agreements.
         self.use_image_cache = use_image_cache
+        # 省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。
+        self.workspace_storage_mount_enabled = workspace_storage_mount_enabled
 
     def validate(self):
         if self.agentic_fs_mounts:
@@ -194,6 +197,9 @@ class UpdateCustomAgentRequestBody(DaraModel):
         if self.use_image_cache is not None:
             result['useImageCache'] = self.use_image_cache
 
+        if self.workspace_storage_mount_enabled is not None:
+            result['workspaceStorageMountEnabled'] = self.workspace_storage_mount_enabled
+
         return result
 
     def from_map(self, m: dict = None):
@@ -265,6 +271,9 @@ class UpdateCustomAgentRequestBody(DaraModel):
 
         if m.get('useImageCache') is not None:
             self.use_image_cache = m.get('useImageCache')
+
+        if m.get('workspaceStorageMountEnabled') is not None:
+            self.workspace_storage_mount_enabled = m.get('workspaceStorageMountEnabled')
 
         return self
 

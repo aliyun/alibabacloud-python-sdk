@@ -17,11 +17,11 @@ class DeleteModelConnectionResponseBody(DaraModel):
     ):
         # The business status code. The value is SUCCESS if the request succeeds.
         self.code = code
-        # The ID of the model connection for which the deletion request is accepted.
+        # The identifier of the model connection accepted for deletion.
         self.data = data
         # The HTTP status code. The value is 200 if the request succeeds.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The request processing result message.
         self.message = message
         # The request ID.
         self.request_id = request_id

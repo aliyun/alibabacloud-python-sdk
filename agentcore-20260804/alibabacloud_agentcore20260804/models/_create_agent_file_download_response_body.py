@@ -25,7 +25,7 @@ class CreateAgentFileDownloadResponseBody(DaraModel):
         self.message = message
         # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
-        # Indicates whether the call is successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -89,7 +89,7 @@ class CreateAgentFileDownloadResponseBodyData(DaraModel):
     ):
         # The information about the downloadable file or archive, including the temporary URL, file name, size, and expiration time.
         self.download = download
-        # The download mode. DIRECT indicates that the address is directly returned for a single file. TASK indicates a packaged download.
+        # The download mode. DIRECT indicates that the download URL is returned directly for a single file. TASK indicates that an archive task is returned for packaged downloads.
         self.mode = mode
         # The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
         self.task_id = task_id

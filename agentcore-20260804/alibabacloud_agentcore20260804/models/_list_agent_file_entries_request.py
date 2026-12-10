@@ -19,10 +19,7 @@ class ListAgentFileEntriesRequest(DaraModel):
         self.directory = directory
         # Filters the current directory by item name. If omitted, all direct children are listed.
         self.keyword = keyword
-        # The item type. Valid values:
-        # - FILE: File.
-        # - DIRECTORY: Directory.
-        # If omitted, both files and directories are listed.
+        # The item type. FILE indicates a file, and DIRECTORY indicates a directory. If omitted, both files and directories are listed.
         self.kind = kind
         # The maximum number of items to return in a single request. If omitted or set to 0, the value defaults to 20. If the value exceeds 100, it is capped at 100. Negative values are invalid.
         self.max_results = max_results

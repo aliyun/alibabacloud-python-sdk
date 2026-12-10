@@ -17,7 +17,7 @@ class GetModelConnectionResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
         # The detailed information about the model connection.
         self.data = data
@@ -27,7 +27,7 @@ class GetModelConnectionResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request succeeded.
         self.success = success
 
     def validate(self):
@@ -92,6 +92,7 @@ class GetModelConnectionResponseBodyData(DaraModel):
         credential_configured: bool = None,
         description: str = None,
         endpoint: str = None,
+        governance: main_models.GetModelConnectionResponseBodyDataGovernance = None,
         name: str = None,
         protocol: str = None,
         provider_type: str = None,
@@ -107,7 +108,7 @@ class GetModelConnectionResponseBodyData(DaraModel):
         self.api_keys = api_keys
         # The model connection ID.
         self.connection_id = connection_id
-        # The time when the resource was created. The time is in RFC 3339 UTC format.
+        # The time when the resource was created. The time follows the RFC 3339 UTC format.
         self.created_at = created_at
         # Indicates whether access credentials are configured for the model connection.
         self.credential_configured = credential_configured
@@ -115,25 +116,28 @@ class GetModelConnectionResponseBodyData(DaraModel):
         self.description = description
         # The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
         self.endpoint = endpoint
+        # The current governance configuration saved for the model connection, including rate limiting, request timeout, basic retry, and fallback model policies.
+        self.governance = governance
         # The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
         self.name = name
-        # The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when the model connection is created, this default value is used.
+        # The protocol to invoke the model. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation for the connection, this default value is used.
         self.protocol = protocol
-        # The type of the model provider.
+        # The model provider type.
         self.provider_type = provider_type
         # The region ID of the resource.
         self.region_id = region_id
-        # The status of the resource.
+        # The resource status.
         self.status = status
-        # The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. Empty for other statuses.
+        # The failure summary returned when the model connection fails to be published or when deletion fails but the connection remains in the Deleting state. This field is empty for other states.
         self.status_reason = status_reason
-        # The time when the resource was last updated. The time is in RFC 3339 UTC format.
+        # The time when the resource was last updated. The time follows the RFC 3339 UTC format.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id
 
     def validate(self):
-        pass
+        if self.governance:
+            self.governance.validate()
 
     def to_map(self):
         result = dict()
@@ -160,6 +164,9 @@ class GetModelConnectionResponseBodyData(DaraModel):
 
         if self.endpoint is not None:
             result['endpoint'] = self.endpoint
+
+        if self.governance is not None:
+            result['governance'] = self.governance.to_map()
 
         if self.name is not None:
             result['name'] = self.name
@@ -210,6 +217,10 @@ class GetModelConnectionResponseBodyData(DaraModel):
         if m.get('endpoint') is not None:
             self.endpoint = m.get('endpoint')
 
+        if m.get('governance') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernance()
+            self.governance = temp_model.from_map(m.get('governance'))
+
         if m.get('name') is not None:
             self.name = m.get('name')
 
@@ -233,6 +244,309 @@ class GetModelConnectionResponseBodyData(DaraModel):
 
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernance(DaraModel):
+    def __init__(
+        self,
+        fallback: main_models.GetModelConnectionResponseBodyDataGovernanceFallback = None,
+        retry: main_models.GetModelConnectionResponseBodyDataGovernanceRetry = None,
+        timeout: main_models.GetModelConnectionResponseBodyDataGovernanceTimeout = None,
+    ):
+        # The fallback model configuration.
+        self.fallback = fallback
+        # The basic retry configuration.
+        self.retry = retry
+        # The request timeout configuration.
+        self.timeout = timeout
+
+    def validate(self):
+        if self.fallback:
+            self.fallback.validate()
+        if self.retry:
+            self.retry.validate()
+        if self.timeout:
+            self.timeout.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.fallback is not None:
+            result['fallback'] = self.fallback.to_map()
+
+        if self.retry is not None:
+            result['retry'] = self.retry.to_map()
+
+        if self.timeout is not None:
+            result['timeout'] = self.timeout.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('fallback') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceFallback()
+            self.fallback = temp_model.from_map(m.get('fallback'))
+
+        if m.get('retry') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceRetry()
+            self.retry = temp_model.from_map(m.get('retry'))
+
+        if m.get('timeout') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceTimeout()
+            self.timeout = temp_model.from_map(m.get('timeout'))
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceTimeout(DaraModel):
+    def __init__(
+        self,
+        config: main_models.GetModelConnectionResponseBodyDataGovernanceTimeoutConfig = None,
+        enabled: bool = None,
+    ):
+        # The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+        self.config = config
+        # The switch. The original value is retained if this parameter is missing.
+        self.enabled = enabled
+
+    def validate(self):
+        if self.config:
+            self.config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.config is not None:
+            result['config'] = self.config.to_map()
+
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('config') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceTimeoutConfig()
+            self.config = temp_model.from_map(m.get('config'))
+
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceTimeoutConfig(DaraModel):
+    def __init__(
+        self,
+        seconds: int = None,
+    ):
+        # The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
+        self.seconds = seconds
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.seconds is not None:
+            result['seconds'] = self.seconds
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('seconds') is not None:
+            self.seconds = m.get('seconds')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceRetry(DaraModel):
+    def __init__(
+        self,
+        config: main_models.GetModelConnectionResponseBodyDataGovernanceRetryConfig = None,
+        enabled: bool = None,
+    ):
+        # The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+        self.config = config
+        # The switch. The original value is retained if this parameter is missing.
+        self.enabled = enabled
+
+    def validate(self):
+        if self.config:
+            self.config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.config is not None:
+            result['config'] = self.config.to_map()
+
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('config') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceRetryConfig()
+            self.config = temp_model.from_map(m.get('config'))
+
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceRetryConfig(DaraModel):
+    def __init__(
+        self,
+        max_retries: int = None,
+    ):
+        # The number of retries. Valid values: 1 to 10, excluding the initial call.
+        self.max_retries = max_retries
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.max_retries is not None:
+            result['maxRetries'] = self.max_retries
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('maxRetries') is not None:
+            self.max_retries = m.get('maxRetries')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceFallback(DaraModel):
+    def __init__(
+        self,
+        config: main_models.GetModelConnectionResponseBodyDataGovernanceFallbackConfig = None,
+        enabled: bool = None,
+    ):
+        # The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+        self.config = config
+        # The switch. Parameters are retained when the feature is disabled. Fallback is not executed when the feature is enabled and the target is empty.
+        self.enabled = enabled
+
+    def validate(self):
+        if self.config:
+            self.config.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.config is not None:
+            result['config'] = self.config.to_map()
+
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('config') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceFallbackConfig()
+            self.config = temp_model.from_map(m.get('config'))
+
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceFallbackConfig(DaraModel):
+    def __init__(
+        self,
+        target: main_models.GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget = None,
+        trigger_scope: str = None,
+    ):
+        # The fallback target. A value of null clears the target but retains the switch.
+        self.target = target
+        # The trigger scope. Valid values: UPSTREAM_ONLY for upstream errors only, and GATEWAY_AND_UPSTREAM for both gateway and upstream errors.
+        self.trigger_scope = trigger_scope
+
+    def validate(self):
+        if self.target:
+            self.target.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.target is not None:
+            result['target'] = self.target.to_map()
+
+        if self.trigger_scope is not None:
+            result['triggerScope'] = self.trigger_scope
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('target') is not None:
+            temp_model = main_models.GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget()
+            self.target = temp_model.from_map(m.get('target'))
+
+        if m.get('triggerScope') is not None:
+            self.trigger_scope = m.get('triggerScope')
+
+        return self
+
+class GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget(DaraModel):
+    def __init__(
+        self,
+        connection_id: str = None,
+        model_id: str = None,
+    ):
+        # The ID of the fallback connection in the same workspace.
+        self.connection_id = connection_id
+        # The model ID in the fallback connection.
+        self.model_id = model_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.connection_id is not None:
+            result['connectionId'] = self.connection_id
+
+        if self.model_id is not None:
+            result['modelId'] = self.model_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('connectionId') is not None:
+            self.connection_id = m.get('connectionId')
+
+        if m.get('modelId') is not None:
+            self.model_id = m.get('modelId')
 
         return self
 

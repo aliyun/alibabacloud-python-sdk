@@ -17,11 +17,11 @@ class CommitAgentFileUploadResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of submitting the agent file upload.
+        # The business result of submitting the Agent file upload.
         self.data = data
         # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
-        # The result description of the call.
+        # The result message of the call.
         self.message = message
         # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
@@ -89,9 +89,9 @@ class CommitAgentFileUploadResponseBodyData(DaraModel):
     ):
         # The state of the current file upload session.
         self.state = state
-        # The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
+        # The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
         self.task_id = task_id
-        # The upload session ID of a single file, used to submit the publish request or stop the upload.
+        # The upload session ID for a single file, used to submit the publication or stop the upload.
         self.upload_id = upload_id
 
     def validate(self):

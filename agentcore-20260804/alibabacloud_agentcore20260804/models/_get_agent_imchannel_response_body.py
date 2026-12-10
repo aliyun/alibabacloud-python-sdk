@@ -23,7 +23,7 @@ class GetAgentIMChannelResponseBody(DaraModel):
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -86,6 +86,7 @@ class GetAgentIMChannelResponseBodyData(DaraModel):
     def __init__(
         self,
         agent_id: str = None,
+        applied_protocol_type: str = None,
         channel_config: main_models.GetAgentIMChannelResponseBodyDataChannelConfig = None,
         channel_type: str = None,
         create_time: str = None,
@@ -101,23 +102,25 @@ class GetAgentIMChannelResponseBodyData(DaraModel):
     ):
         # The agent ID.
         self.agent_id = agent_id
-        # The channel behavior configuration.
+        # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+        self.applied_protocol_type = applied_protocol_type
+        # The behavior configuration of the channel.
         self.channel_config = channel_config
-        # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+        # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+        # The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
         self.credential_summary = credential_summary
-        # Indicates whether the IM channel is enabled. Default value: true.
+        # Specifies whether the IM channel is enabled. Default value: true.
         self.enabled = enabled
         # The public network access URL of the attached ServiceEndpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be ready, and have a public network address.
+        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), DELETE_FAILED (delete failed).
+        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
@@ -139,6 +142,9 @@ class GetAgentIMChannelResponseBodyData(DaraModel):
             result = _map
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
+
+        if self.applied_protocol_type is not None:
+            result['appliedProtocolType'] = self.applied_protocol_type
 
         if self.channel_config is not None:
             result['channelConfig'] = self.channel_config.to_map()
@@ -182,6 +188,9 @@ class GetAgentIMChannelResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
+
+        if m.get('appliedProtocolType') is not None:
+            self.applied_protocol_type = m.get('appliedProtocolType')
 
         if m.get('channelConfig') is not None:
             temp_model = main_models.GetAgentIMChannelResponseBodyDataChannelConfig()
@@ -229,7 +238,7 @@ class GetAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
         configured_secret_fields: List[str] = None,
         non_secret_fields: Dict[str, str] = None,
     ):
-        # The list of configured secret field names. Secret values are not included.
+        # The list of configured secret field names, excluding secret values.
         self.configured_secret_fields = configured_secret_fields
         # The non-sensitive credential fields and their values.
         self.non_secret_fields = non_secret_fields
@@ -266,9 +275,9 @@ class GetAgentIMChannelResponseBodyDataChannelConfig(DaraModel):
         show_thinking: bool = None,
         show_tool_calls: bool = None,
     ):
-        # Indicates whether to display the thinking process in IM messages. Default value: false.
+        # Specifies whether to display the thinking process in IM messages. Default value: false.
         self.show_thinking = show_thinking
-        # Indicates whether to display the tool calling process in IM messages. Default value: false.
+        # Specifies whether to display the tool calling process in IM messages. Default value: false.
         self.show_tool_calls = show_tool_calls
 
     def validate(self):

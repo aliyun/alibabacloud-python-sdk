@@ -13,7 +13,7 @@ class UpdateAgentIMChannelRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.
+        # The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.
         self.client_token = client_token
 
     def validate(self):
@@ -55,7 +55,7 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
         self.channel_config = channel_config
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
 
     def validate(self):

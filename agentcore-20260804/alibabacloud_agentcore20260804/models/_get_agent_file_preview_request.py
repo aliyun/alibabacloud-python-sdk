@@ -10,7 +10,7 @@ class GetAgentFilePreviewRequest(DaraModel):
         path: str = None,
         service_endpoint_id: str = None,
     ):
-        # The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+        # The path of the entry in the selected file space. Directory paths end with a forward slash (/).
         # 
         # This parameter is required.
         self.path = path

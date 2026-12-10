@@ -27,7 +27,7 @@ class CreateAgentFileUploadResponseBody(DaraModel):
         self.message = message
         # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -128,17 +128,17 @@ class CreateAgentFileUploadResponseBodyDataFiles(DaraModel):
         task_id: str = None,
         upload_id: str = None,
     ):
-        # The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.
+        # The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.
         self.client_file_id = client_file_id
-        # The expiration time of the session or temporary URL, in RFC 3339 format.
+        # The expiration time of the session or temporary address, in RFC 3339 format.
         self.expires_at = expires_at
-        # The temporary direct upload information for the current file, including the URL, request method, request headers, and commit credentials.
+        # The temporary direct upload information for the current file, including the address, request method, request headers, and commit credentials.
         self.staging = staging
-        # The status of the current file upload session.
+        # The state of the current file upload session.
         self.state = state
-        # The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
+        # The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
         self.task_id = task_id
-        # The upload session ID of a single file, used to commit and publish or stop the upload.
+        # The upload session ID of a single file, which is used to submit, publish, or stop the upload.
         self.upload_id = upload_id
 
     def validate(self):
@@ -206,17 +206,17 @@ class CreateAgentFileUploadResponseBodyDataFilesStaging(DaraModel):
     ):
         # The channel identifier used for staging upload.
         self.channel = channel
-        # The expiration time of the session or temporary URL, in RFC 3339 format.
+        # The expiration time of the session or temporary address, in RFC 3339 format.
         self.expires_at = expires_at
-        # The request header key-value pairs that must be included as-is during direct upload.
+        # The request header key-value pairs that must be carried as-is during direct upload.
         self.headers = headers
         # The maximum number of bytes allowed for this staging upload.
         self.max_size = max_size
-        # The staging receipt for the current upload session. Pass it back as-is when committing and publishing after the file is directly uploaded.
+        # The staging credential for the current upload session. Pass it back as-is when submitting for publication after the file is directly uploaded.
         self.receipt = receipt
-        # The HTTP method used for direct upload. Use the value returned in this session.
+        # The HTTP method used for direct upload, subject to the return value of this session.
         self.upload_method = upload_method
-        # The short-term upload URL for the current file. Use it before it expires.
+        # The short-term upload URL for the current file, which must be used before expiration.
         self.upload_url = upload_url
 
     def validate(self):

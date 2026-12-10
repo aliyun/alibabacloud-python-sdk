@@ -998,6 +998,8 @@ from ._create_managed_agent_request import CreateManagedAgentRequestBodyEnvironm
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyEnvironment
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyHarnessConfiguration
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyHarness
+from ._create_managed_agent_request import CreateManagedAgentRequestBodyHitlAskUser
+from ._create_managed_agent_request import CreateManagedAgentRequestBodyHitl
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyModelQuota
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyModel
 from ._create_managed_agent_request import CreateManagedAgentRequestBodyNetworkAccessInternet
@@ -1029,6 +1031,8 @@ from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyD
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataEnvironment
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHarnessConfiguration
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHarness
+from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHitlAskUser
+from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataHitl
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataModelQuota
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataModel
 from ._create_managed_agent_response_body import CreateManagedAgentResponseBodyDataNetworkAccessInternet
@@ -1127,6 +1131,14 @@ from ._create_model_request import CreateModelRequestBodyCapabilities
 from ._create_model_request import CreateModelRequestBody
 from ._create_model_response_body import CreateModelResponseBodyDataCapabilities
 from ._create_model_response_body import CreateModelResponseBodyData
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceFallbackConfig
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceFallback
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceRetryConfig
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceRetry
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceTimeoutConfig
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernanceTimeout
+from ._create_model_connection_request import CreateModelConnectionRequestBodyGovernance
 from ._create_model_connection_request import CreateModelConnectionRequestBody
 from ._create_model_connection_response_body import CreateModelConnectionResponseBodyData
 from ._create_permission_rules_request import CreatePermissionRulesRequestBodyRules
@@ -1320,6 +1332,8 @@ from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataEnv
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataEnvironment
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHarnessConfiguration
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHarness
+from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHitlAskUser
+from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataHitl
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataModelQuota
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataModel
 from ._get_managed_agent_response_body import GetManagedAgentResponseBodyDataNetworkAccessInternet
@@ -1406,6 +1420,14 @@ from ._get_memory_task_response_body import GetMemoryTaskResponseBodyDataStrateg
 from ._get_memory_task_response_body import GetMemoryTaskResponseBodyData
 from ._get_model_response_body import GetModelResponseBodyDataCapabilities
 from ._get_model_response_body import GetModelResponseBodyData
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceFallbackConfig
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceFallback
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceRetryConfig
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceRetry
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceTimeoutConfig
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernanceTimeout
+from ._get_model_connection_response_body import GetModelConnectionResponseBodyDataGovernance
 from ._get_model_connection_response_body import GetModelConnectionResponseBodyData
 from ._get_sandbox_rebuild_operation_response_body import GetSandboxRebuildOperationResponseBodyDataError
 from ._get_sandbox_rebuild_operation_response_body import GetSandboxRebuildOperationResponseBodyData
@@ -1827,6 +1849,8 @@ from ._update_managed_agent_request import UpdateManagedAgentRequestBodyEnvironm
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyEnvironment
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHarnessConfiguration
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHarness
+from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHitlAskUser
+from ._update_managed_agent_request import UpdateManagedAgentRequestBodyHitl
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyModelQuota
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyModel
 from ._update_managed_agent_request import UpdateManagedAgentRequestBodyNetworkAccessInternet
@@ -1858,6 +1882,8 @@ from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyD
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataEnvironment
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHarnessConfiguration
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHarness
+from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHitlAskUser
+from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataHitl
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataModelQuota
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataModel
 from ._update_managed_agent_response_body import UpdateManagedAgentResponseBodyDataNetworkAccessInternet
@@ -1970,6 +1996,14 @@ from ._update_model_request import UpdateModelRequestBodyCapabilities
 from ._update_model_request import UpdateModelRequestBody
 from ._update_model_response_body import UpdateModelResponseBodyDataCapabilities
 from ._update_model_response_body import UpdateModelResponseBodyData
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceFallbackConfigTarget
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceFallbackConfig
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceFallback
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceRetryConfig
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceRetry
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceTimeoutConfig
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernanceTimeout
+from ._update_model_connection_request import UpdateModelConnectionRequestBodyGovernance
 from ._update_model_connection_request import UpdateModelConnectionRequestBody
 from ._update_model_connection_response_body import UpdateModelConnectionResponseBodyData
 from ._update_service_endpoint_request import UpdateServiceEndpointRequestBodyAuthentication
@@ -3013,6 +3047,8 @@ __all__ = [
     CreateManagedAgentRequestBodyEnvironment,
     CreateManagedAgentRequestBodyHarnessConfiguration,
     CreateManagedAgentRequestBodyHarness,
+    CreateManagedAgentRequestBodyHitlAskUser,
+    CreateManagedAgentRequestBodyHitl,
     CreateManagedAgentRequestBodyModelQuota,
     CreateManagedAgentRequestBodyModel,
     CreateManagedAgentRequestBodyNetworkAccessInternet,
@@ -3044,6 +3080,8 @@ __all__ = [
     CreateManagedAgentResponseBodyDataEnvironment,
     CreateManagedAgentResponseBodyDataHarnessConfiguration,
     CreateManagedAgentResponseBodyDataHarness,
+    CreateManagedAgentResponseBodyDataHitlAskUser,
+    CreateManagedAgentResponseBodyDataHitl,
     CreateManagedAgentResponseBodyDataModelQuota,
     CreateManagedAgentResponseBodyDataModel,
     CreateManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -3142,6 +3180,14 @@ __all__ = [
     CreateModelRequestBody,
     CreateModelResponseBodyDataCapabilities,
     CreateModelResponseBodyData,
+    CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget,
+    CreateModelConnectionRequestBodyGovernanceFallbackConfig,
+    CreateModelConnectionRequestBodyGovernanceFallback,
+    CreateModelConnectionRequestBodyGovernanceRetryConfig,
+    CreateModelConnectionRequestBodyGovernanceRetry,
+    CreateModelConnectionRequestBodyGovernanceTimeoutConfig,
+    CreateModelConnectionRequestBodyGovernanceTimeout,
+    CreateModelConnectionRequestBodyGovernance,
     CreateModelConnectionRequestBody,
     CreateModelConnectionResponseBodyData,
     CreatePermissionRulesRequestBodyRules,
@@ -3335,6 +3381,8 @@ __all__ = [
     GetManagedAgentResponseBodyDataEnvironment,
     GetManagedAgentResponseBodyDataHarnessConfiguration,
     GetManagedAgentResponseBodyDataHarness,
+    GetManagedAgentResponseBodyDataHitlAskUser,
+    GetManagedAgentResponseBodyDataHitl,
     GetManagedAgentResponseBodyDataModelQuota,
     GetManagedAgentResponseBodyDataModel,
     GetManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -3421,6 +3469,14 @@ __all__ = [
     GetMemoryTaskResponseBodyData,
     GetModelResponseBodyDataCapabilities,
     GetModelResponseBodyData,
+    GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget,
+    GetModelConnectionResponseBodyDataGovernanceFallbackConfig,
+    GetModelConnectionResponseBodyDataGovernanceFallback,
+    GetModelConnectionResponseBodyDataGovernanceRetryConfig,
+    GetModelConnectionResponseBodyDataGovernanceRetry,
+    GetModelConnectionResponseBodyDataGovernanceTimeoutConfig,
+    GetModelConnectionResponseBodyDataGovernanceTimeout,
+    GetModelConnectionResponseBodyDataGovernance,
     GetModelConnectionResponseBodyData,
     GetSandboxRebuildOperationResponseBodyDataError,
     GetSandboxRebuildOperationResponseBodyData,
@@ -3842,6 +3898,8 @@ __all__ = [
     UpdateManagedAgentRequestBodyEnvironment,
     UpdateManagedAgentRequestBodyHarnessConfiguration,
     UpdateManagedAgentRequestBodyHarness,
+    UpdateManagedAgentRequestBodyHitlAskUser,
+    UpdateManagedAgentRequestBodyHitl,
     UpdateManagedAgentRequestBodyModelQuota,
     UpdateManagedAgentRequestBodyModel,
     UpdateManagedAgentRequestBodyNetworkAccessInternet,
@@ -3873,6 +3931,8 @@ __all__ = [
     UpdateManagedAgentResponseBodyDataEnvironment,
     UpdateManagedAgentResponseBodyDataHarnessConfiguration,
     UpdateManagedAgentResponseBodyDataHarness,
+    UpdateManagedAgentResponseBodyDataHitlAskUser,
+    UpdateManagedAgentResponseBodyDataHitl,
     UpdateManagedAgentResponseBodyDataModelQuota,
     UpdateManagedAgentResponseBodyDataModel,
     UpdateManagedAgentResponseBodyDataNetworkAccessInternet,
@@ -3985,6 +4045,14 @@ __all__ = [
     UpdateModelRequestBody,
     UpdateModelResponseBodyDataCapabilities,
     UpdateModelResponseBodyData,
+    UpdateModelConnectionRequestBodyGovernanceFallbackConfigTarget,
+    UpdateModelConnectionRequestBodyGovernanceFallbackConfig,
+    UpdateModelConnectionRequestBodyGovernanceFallback,
+    UpdateModelConnectionRequestBodyGovernanceRetryConfig,
+    UpdateModelConnectionRequestBodyGovernanceRetry,
+    UpdateModelConnectionRequestBodyGovernanceTimeoutConfig,
+    UpdateModelConnectionRequestBodyGovernanceTimeout,
+    UpdateModelConnectionRequestBodyGovernance,
     UpdateModelConnectionRequestBody,
     UpdateModelConnectionResponseBodyData,
     UpdateServiceEndpointRequestBodyAuthentication,

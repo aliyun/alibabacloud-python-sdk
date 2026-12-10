@@ -19,11 +19,11 @@ class CreateAgentIMChannelResponseBody(DaraModel):
     ):
         # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
-        # The IM channel information after creation.
+        # The information about the created IM channel.
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -86,6 +86,7 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
     def __init__(
         self,
         agent_id: str = None,
+        applied_protocol_type: str = None,
         channel_config: main_models.CreateAgentIMChannelResponseBodyDataChannelConfig = None,
         channel_type: str = None,
         create_time: str = None,
@@ -101,23 +102,25 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
     ):
         # The agent ID.
         self.agent_id = agent_id
+        # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+        self.applied_protocol_type = applied_protocol_type
         # The channel behavior configuration.
         self.channel_config = channel_config
         # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+        # The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
         self.credential_summary = credential_summary
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The public network access URL of the attached ServiceEndpoint.
+        # The public network access URL of the attached service endpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Deletion failed).
+        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
@@ -139,6 +142,9 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
             result = _map
         if self.agent_id is not None:
             result['agentId'] = self.agent_id
+
+        if self.applied_protocol_type is not None:
+            result['appliedProtocolType'] = self.applied_protocol_type
 
         if self.channel_config is not None:
             result['channelConfig'] = self.channel_config.to_map()
@@ -182,6 +188,9 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('agentId') is not None:
             self.agent_id = m.get('agentId')
+
+        if m.get('appliedProtocolType') is not None:
+            self.applied_protocol_type = m.get('appliedProtocolType')
 
         if m.get('channelConfig') is not None:
             temp_model = main_models.CreateAgentIMChannelResponseBodyDataChannelConfig()

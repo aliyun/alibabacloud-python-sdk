@@ -17,13 +17,13 @@ class RefreshAgentFileUsageResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of refreshing the agent file space usage.
+        # The business result of refreshing the file space usage of the agent.
         self.data = data
         # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
-        # The result message of the call.
+        # The description of the call result.
         self.message = message
-        # The unique identifier of the request. You can use this ID to locate the call record.
+        # The unique identifier of the request, which can be used to locate the call record.
         self.request_id = request_id
         # Indicates whether the call was successful.
         self.success = success
@@ -85,7 +85,7 @@ class RefreshAgentFileUsageResponseBodyData(DaraModel):
         self,
         refresh_id: str = None,
     ):
-        # The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.
+        # The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.
         self.refresh_id = refresh_id
 
     def validate(self):

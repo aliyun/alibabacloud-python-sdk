@@ -53,7 +53,7 @@ class BatchDeleteAgentFilesRequestBody(DaraModel):
         self,
         items: List[main_models.BatchDeleteAgentFilesRequestBodyItems] = None,
     ):
-        # The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.
+        # The selected items for this operation. At least one item is required. When a directory is selected, all its descendants are included.
         # 
         # This parameter is required.
         self.items = items
@@ -92,11 +92,11 @@ class BatchDeleteAgentFilesRequestBodyItems(DaraModel):
         kind: str = None,
         path: str = None,
     ):
-        # The type of the item. Valid values: FILE (file) and DIRECTORY (directory).
+        # The type of the item. FILE indicates a file, and DIRECTORY indicates a directory.
         # 
         # This parameter is required.
         self.kind = kind
-        # The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        # The path of the item in the selected file space. Directory paths end with a forward slash (/).
         # 
         # This parameter is required.
         self.path = path

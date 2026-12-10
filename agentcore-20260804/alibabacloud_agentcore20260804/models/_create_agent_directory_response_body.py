@@ -19,7 +19,7 @@ class CreateAgentDirectoryResponseBody(DaraModel):
         self.code = code
         # The business result of creating an agent file directory.
         self.data = data
-        # The HTTP status code returned by the operation.
+        # The HTTP status code returned for the operation.
         self.http_status_code = http_status_code
         # The result message of the call.
         self.message = message
@@ -86,7 +86,7 @@ class CreateAgentDirectoryResponseBodyData(DaraModel):
         kind: str = None,
         path: str = None,
     ):
-        # The entry type. FILE indicates a file, and DIRECTORY indicates a directory.
+        # The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.
         self.kind = kind
         # The full path of the new directory in the selected file space.
         self.path = path

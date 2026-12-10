@@ -17,9 +17,9 @@ class GetAgentFilePreviewResponseBody(DaraModel):
     ):
         # The business result code.
         self.code = code
-        # The business result of previewing the agent text file.
+        # The business result of previewing the text file of the agent.
         self.data = data
-        # The HTTP status code returned for the operation.
+        # The HTTP status code returned by the operation.
         self.http_status_code = http_status_code
         # The description of the call result.
         self.message = message
@@ -89,7 +89,7 @@ class GetAgentFilePreviewResponseBodyData(DaraModel):
     ):
         # The plain text content of the previewed file.
         self.content = content
-        # The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+        # The path of the entry in the selected file space. Directory paths end with a forward slash (/).
         self.path = path
         # Indicates whether only a portion of the file content is returned.
         self.truncated = truncated

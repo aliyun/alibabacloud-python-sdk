@@ -53,7 +53,7 @@ class DeleteAgentFilesRequestBody(DaraModel):
         self,
         items: List[main_models.DeleteAgentFilesRequestBodyItems] = None,
     ):
-        # The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.
+        # The selected items for this operation. At least one item is required. If a directory is selected, all its descendants are included.
         # 
         # This parameter is required.
         self.items = items
@@ -92,7 +92,7 @@ class DeleteAgentFilesRequestBodyItems(DaraModel):
         kind: str = None,
         path: str = None,
     ):
-        # The item type. FILE indicates a file, and DIRECTORY indicates a directory.
+        # The type of the item. Valid values: FILE: indicates a file. DIRECTORY: indicates a directory.
         # 
         # This parameter is required.
         self.kind = kind

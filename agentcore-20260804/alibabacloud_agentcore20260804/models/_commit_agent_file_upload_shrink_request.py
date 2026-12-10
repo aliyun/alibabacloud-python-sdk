@@ -10,11 +10,11 @@ class CommitAgentFileUploadShrinkRequest(DaraModel):
         body_shrink: str = None,
         service_endpoint_id: str = None,
     ):
-        # The request parameters for submitting an agent file upload.
+        # The request parameters for submitting an Agent file upload.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink
-        # The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The space used during submission is the same as the one used when the upload session was created.
+        # The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The space used when the upload session was created is retained during submission.
         self.service_endpoint_id = service_endpoint_id
 
     def validate(self):

@@ -160,8 +160,6 @@ class UpdateCustomAgentResponseBodyData(DaraModel):
         # The purpose description of the agent.
         self.description = description
         # The effective configuration version.
-        # 
-        # This parameter is required.
         self.effective_spec_version = effective_spec_version
         # The environment variable configuration of the agent process.
         self.environment = environment

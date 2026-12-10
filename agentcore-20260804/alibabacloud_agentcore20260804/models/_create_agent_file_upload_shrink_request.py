@@ -10,11 +10,11 @@ class CreateAgentFileUploadShrinkRequest(DaraModel):
         body_shrink: str = None,
         service_endpoint_id: str = None,
     ):
-        # The request parameters for initiating an agent file upload.
+        # The request parameters for the agent file upload request.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink
-        # The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.
+        # The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.
         self.service_endpoint_id = service_endpoint_id
 
     def validate(self):

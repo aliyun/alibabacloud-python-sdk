@@ -10,7 +10,7 @@ class CreateAgentFileDownloadShrinkRequest(DaraModel):
         body_shrink: str = None,
         service_endpoint_id: str = None,
     ):
-        # The request parameters for the agent file download request.
+        # The request parameters for requesting the download of agent files.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink

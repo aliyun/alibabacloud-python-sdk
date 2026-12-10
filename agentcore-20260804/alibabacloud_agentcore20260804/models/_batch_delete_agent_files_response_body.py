@@ -17,7 +17,7 @@ class BatchDeleteAgentFilesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The service result code.
+        # The business result code.
         self.code = code
         # The business result of deleting agent files or directories.
         self.data = data
@@ -90,13 +90,13 @@ class BatchDeleteAgentFilesResponseBodyData(DaraModel):
         state: str = None,
         task_id: str = None,
     ):
-        # The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).
+        # The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.
         self.mode = mode
-        # The list of deletion results returned for each selected item.
+        # The list of deletion results returned for the selected items.
         self.results = results
         # The overall status of the deletion.
         self.state = state
-        # The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+        # The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.
         self.task_id = task_id
 
     def validate(self):
@@ -153,11 +153,11 @@ class BatchDeleteAgentFilesResponseBodyDataResults(DaraModel):
         path: str = None,
         status: str = None,
     ):
-        # The service error code returned when the deletion of the item fails.
+        # The business error code returned when the deletion of the item fails.
         self.code = code
         # The list of paths that failed to be deleted during recursive deletion.
         self.failed_paths = failed_paths
-        # The path of the item in the selected file space. A directory path must end with a forward slash (/).
+        # The path of the item in the selected file space. Directory paths end with a forward slash (/).
         self.path = path
         # The deletion result status of a single item.
         self.status = status

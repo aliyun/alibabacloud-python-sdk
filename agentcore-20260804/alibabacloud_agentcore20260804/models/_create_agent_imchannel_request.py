@@ -53,6 +53,7 @@ class CreateAgentIMChannelRequestBody(DaraModel):
         channel_type: str = None,
         credential: Dict[str, str] = None,
         enabled: bool = None,
+        protocol_type: str = None,
         service_endpoint_id: str = None,
     ):
         # The channel behavior configuration.
@@ -61,13 +62,15 @@ class CreateAgentIMChannelRequestBody(DaraModel):
         # 
         # This parameter is required.
         self.channel_type = channel_type
-        # The channel credential. All fields must be provided and their values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.
+        # The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
         # 
         # This parameter is required.
         self.credential = credential
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
+        # Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
+        self.protocol_type = protocol_type
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
         # 
         # This parameter is required.
         self.service_endpoint_id = service_endpoint_id
@@ -93,6 +96,9 @@ class CreateAgentIMChannelRequestBody(DaraModel):
         if self.enabled is not None:
             result['enabled'] = self.enabled
 
+        if self.protocol_type is not None:
+            result['protocolType'] = self.protocol_type
+
         if self.service_endpoint_id is not None:
             result['serviceEndpointId'] = self.service_endpoint_id
 
@@ -112,6 +118,9 @@ class CreateAgentIMChannelRequestBody(DaraModel):
 
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('protocolType') is not None:
+            self.protocol_type = m.get('protocolType')
 
         if m.get('serviceEndpointId') is not None:
             self.service_endpoint_id = m.get('serviceEndpointId')

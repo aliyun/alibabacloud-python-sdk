@@ -1,3 +1,22 @@
+2026-12-10 Version: 3.10.2
+- Update API CreateAgentIMChannel: add request parameters body.protocolType.
+- Update API CreateAgentIMChannel: add response parameters Body.data.appliedProtocolType.
+- Update API CreateManagedAgent: add request parameters body.hitl.
+- Update API CreateManagedAgent: add response parameters Body.data.hitl.
+- Update API CreateModelConnection: add request parameters body.governance.
+- Update API GetAgentIMChannel: add response parameters Body.data.appliedProtocolType.
+- Update API GetCustomAgent: add response parameters Body.data.workspaceStorageMountEnabled.
+- Update API GetManagedAgent: add response parameters Body.data.hitl.
+- Update API GetModelConnection: add response parameters Body.data.governance.
+- Update API GetServiceEndpoint: add response parameters Body.data.supportedProtocols.
+- Update API ListAgentIMChannels: add response parameters Body.items.$.appliedProtocolType.
+- Update API UpdateAgentIMChannel: add response parameters Body.data.appliedProtocolType.
+- Update API UpdateCustomAgent: add request parameters body.workspaceStorageMountEnabled.
+- Update API UpdateManagedAgent: add request parameters body.hitl.
+- Update API UpdateManagedAgent: add response parameters Body.data.hitl.
+- Update API UpdateModelConnection: add request parameters body.governance.
+
+
 2026-12-09 Version: 3.10.1
 - Update API CreateExternalAgent: add request parameters body.adoptRuntime.
 - Update API CreateExternalAgent: add request parameters body.adoptionMode.
