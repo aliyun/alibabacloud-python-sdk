@@ -11067,6 +11067,8 @@ class Client(OpenApiClient):
             query['IkeConfig'] = request.ike_config
         if not DaraCore.is_null(request.ipsec_config):
             query['IpsecConfig'] = request.ipsec_config
+        if not DaraCore.is_null(request.local_ipv_6subnet):
+            query['LocalIpv6Subnet'] = request.local_ipv_6subnet
         if not DaraCore.is_null(request.local_subnet):
             query['LocalSubnet'] = request.local_subnet
         if not DaraCore.is_null(request.name):
@@ -11079,6 +11081,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.remote_ca_cert):
             query['RemoteCaCert'] = request.remote_ca_cert
+        if not DaraCore.is_null(request.remote_ipv_6subnet):
+            query['RemoteIpv6Subnet'] = request.remote_ipv_6subnet
         if not DaraCore.is_null(request.remote_subnet):
             query['RemoteSubnet'] = request.remote_subnet
         if not DaraCore.is_null(request.resource_group_id):
@@ -11091,6 +11095,8 @@ class Client(OpenApiClient):
             query['Tags'] = request.tags
         if not DaraCore.is_null(request.tunnel_bandwidth):
             query['TunnelBandwidth'] = request.tunnel_bandwidth
+        if not DaraCore.is_null(request.tunnel_inside_ip_version):
+            query['TunnelInsideIpVersion'] = request.tunnel_inside_ip_version
         body = {}
         body_flat = {}
         if not DaraCore.is_null(request.tunnel_options_specification):
@@ -11147,6 +11153,8 @@ class Client(OpenApiClient):
             query['IkeConfig'] = request.ike_config
         if not DaraCore.is_null(request.ipsec_config):
             query['IpsecConfig'] = request.ipsec_config
+        if not DaraCore.is_null(request.local_ipv_6subnet):
+            query['LocalIpv6Subnet'] = request.local_ipv_6subnet
         if not DaraCore.is_null(request.local_subnet):
             query['LocalSubnet'] = request.local_subnet
         if not DaraCore.is_null(request.name):
@@ -11159,6 +11167,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.remote_ca_cert):
             query['RemoteCaCert'] = request.remote_ca_cert
+        if not DaraCore.is_null(request.remote_ipv_6subnet):
+            query['RemoteIpv6Subnet'] = request.remote_ipv_6subnet
         if not DaraCore.is_null(request.remote_subnet):
             query['RemoteSubnet'] = request.remote_subnet
         if not DaraCore.is_null(request.resource_group_id):
@@ -11171,6 +11181,8 @@ class Client(OpenApiClient):
             query['Tags'] = request.tags
         if not DaraCore.is_null(request.tunnel_bandwidth):
             query['TunnelBandwidth'] = request.tunnel_bandwidth
+        if not DaraCore.is_null(request.tunnel_inside_ip_version):
+            query['TunnelInsideIpVersion'] = request.tunnel_inside_ip_version
         body = {}
         body_flat = {}
         if not DaraCore.is_null(request.tunnel_options_specification):
@@ -24845,6 +24857,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.tunnel_inside_ip_version):
+            query['TunnelInsideIpVersion'] = request.tunnel_inside_ip_version
         if not DaraCore.is_null(request.vpn_connection_id):
             query['VpnConnectionId'] = request.vpn_connection_id
         req = open_api_util_models.OpenApiRequest(
@@ -24889,6 +24903,8 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.tunnel_inside_ip_version):
+            query['TunnelInsideIpVersion'] = request.tunnel_inside_ip_version
         if not DaraCore.is_null(request.vpn_connection_id):
             query['VpnConnectionId'] = request.vpn_connection_id
         req = open_api_util_models.OpenApiRequest(
@@ -37451,6 +37467,8 @@ class Client(OpenApiClient):
             query['IkeConfig'] = request.ike_config
         if not DaraCore.is_null(request.ipsec_config):
             query['IpsecConfig'] = request.ipsec_config
+        if not DaraCore.is_null(request.local_ipv_6subnet):
+            query['LocalIpv6Subnet'] = request.local_ipv_6subnet
         if not DaraCore.is_null(request.local_subnet):
             query['LocalSubnet'] = request.local_subnet
         if not DaraCore.is_null(request.name):
@@ -37463,6 +37481,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.remote_ca_cert):
             query['RemoteCaCert'] = request.remote_ca_cert
+        if not DaraCore.is_null(request.remote_ipv_6subnet):
+            query['RemoteIpv6Subnet'] = request.remote_ipv_6subnet
         if not DaraCore.is_null(request.remote_subnet):
             query['RemoteSubnet'] = request.remote_subnet
         if not DaraCore.is_null(request.resource_owner_account):
@@ -37525,6 +37545,8 @@ class Client(OpenApiClient):
             query['IkeConfig'] = request.ike_config
         if not DaraCore.is_null(request.ipsec_config):
             query['IpsecConfig'] = request.ipsec_config
+        if not DaraCore.is_null(request.local_ipv_6subnet):
+            query['LocalIpv6Subnet'] = request.local_ipv_6subnet
         if not DaraCore.is_null(request.local_subnet):
             query['LocalSubnet'] = request.local_subnet
         if not DaraCore.is_null(request.name):
@@ -37537,6 +37559,8 @@ class Client(OpenApiClient):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.remote_ca_cert):
             query['RemoteCaCert'] = request.remote_ca_cert
+        if not DaraCore.is_null(request.remote_ipv_6subnet):
+            query['RemoteIpv6Subnet'] = request.remote_ipv_6subnet
         if not DaraCore.is_null(request.remote_subnet):
             query['RemoteSubnet'] = request.remote_subnet
         if not DaraCore.is_null(request.resource_owner_account):

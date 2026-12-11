@@ -19,7 +19,7 @@ class CreateVpnRouteEntryResponseBody(DaraModel):
     ):
         # The timestamp when the destination route was created. Unit: milliseconds.
         # 
-        # The timestamp is in the UNIX format, which represents the total duration from 00:00:00 on January 1, 1970 (UTC) to the time when the destination route was created.
+        # The timestamp follows the UNIX time format. It is the total number of milliseconds that have elapsed since 00:00:00 Thursday, 1 January 1970.
         self.create_time = create_time
         # The description of the destination route.
         self.description = description
@@ -27,11 +27,11 @@ class CreateVpnRouteEntryResponseBody(DaraModel):
         self.next_hop = next_hop
         # The tunnel protocol. Set the value to **Ipsec** (IPsec tunnel protocol).
         self.overlay_mode = overlay_mode
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The destination CIDR block of the destination route.
         self.route_dest = route_dest
-        # The publish status of the destination route. Valid values:
+        # The publish status of the destination route.
         # 
         # - **published**: The destination route is published to the route table of the VPC.
         # 
@@ -41,8 +41,8 @@ class CreateVpnRouteEntryResponseBody(DaraModel):
         self.vpn_instance_id = vpn_instance_id
         # The weight of the destination route. Valid values:
         # 
-        # - **100**: The destination route has a higher priority.
-        # - **0**: The destination route has a lower priority.
+        # - **100**: indicates that the destination route has a higher priority.
+        # - **0**: indicates that the destination route has a lower priority.
         self.weight = weight
 
     def validate(self):

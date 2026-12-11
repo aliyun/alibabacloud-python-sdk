@@ -29,28 +29,28 @@ class CreateVSwitchCidrReservationRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. Valid values:
-        # - **true**: performs a dry run. The system checks the required parameters, request format, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
-        # - **false** (default): sends a Normal request. If the check succeeds, an HTTP 2xx status code is returned and the reserved CIDR block for a vSwitch is created.
+        # Specifies whether it is a dry run for the request. Valid values:
+        # - **true**: The system performs a dry run without creating the reserved CIDR block for a vSwitch. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
+        # - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and creates the reserved CIDR block.
         self.dry_run = dry_run
-        # The expected number of IP prefixes to reserve. Valid values: 1 to 32.
+        # The expected number of reserved IP prefixes. Valid values: 1 to 32.
         self.ip_prefix_number = ip_prefix_number
         # The IP version of the reserved CIDR block for a vSwitch. Valid values:
         # 
         # - **IPv4** (default)
         # - **IPv6**
         # 
-        # > You do not need to specify this parameter when you create an IPv4 reserved CIDR block for a vSwitch. This parameter is required when you create an IPv6 reserved CIDR block for a vSwitch.
+        # > This parameter is optional when you create a reserved IPv4 CIDR block, and is required when you create a reserved IPv6 CIDR block.
         self.ip_version = ip_version
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The region ID of the vSwitch.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -63,30 +63,30 @@ class CreateVSwitchCidrReservationRequest(DaraModel):
         # - If **IpVersion** is set to **IPv4**, the reserved CIDR block for a vSwitch must be a proper subset of the IPv4 CIDR block of the vSwitch, and the mask length cannot exceed 28.
         # - If **IpVersion** is set to **IPv6**, the reserved CIDR block for a vSwitch must be a proper subset of the IPv6 CIDR block of the vSwitch, and the mask length cannot exceed 80.
         # 
-        # > - You must specify either the **VSwitchCidrReservationMask** parameter or the **VSwitchCidrReservationCidr** parameter.
+        # > - You must specify either **VSwitchCidrReservationMask** or **VSwitchCidrReservationCidr**.
         # > - The reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.
         self.v_switch_cidr_reservation_cidr = v_switch_cidr_reservation_cidr
-        # The description of the reserved CIDR block for a vSwitch. If you leave this parameter empty, the default value is empty.
+        # The description of the reserved CIDR block for a vSwitch. If you do not specify this parameter, it is left empty. Default value: empty.
         # 
-        # The description must be 1 to 256 characters in length and must start with a letter or Chinese character. It cannot start with `http://` or `https://`.
+        # The description must be 1 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`.
         self.v_switch_cidr_reservation_description = v_switch_cidr_reservation_description
         # The mask of the reserved CIDR block for a vSwitch.
         # 
-        # - If **IpVersion** is set to **IPv4**, the mask length of the reserved CIDR block for a vSwitch must be at least 2 bits longer than the mask of the IPv4 CIDR block of the vSwitch and cannot exceed 28.
-        # - If **IpVersion** is set to **IPv6**, the mask length of the reserved CIDR block for a vSwitch must be longer than the mask of the IPv6 CIDR block of the vSwitch and cannot exceed 80.
+        # - If **IpVersion** is set to **IPv4**, the mask length of the reserved CIDR block for a vSwitch must be at least 2 bits greater than the mask length of the IPv4 CIDR block of the vSwitch, and cannot exceed 28.
+        # - If **IpVersion** is set to **IPv6**, the mask length of the reserved CIDR block for a vSwitch must be greater than the mask length of the IPv6 CIDR block of the vSwitch, and cannot exceed 80.
         # 
-        # > - You must specify either the **VSwitchCidrReservationMask** parameter or the **VSwitchCidrReservationCidr** parameter.
+        # > - You must specify either **VSwitchCidrReservationMask** or **VSwitchCidrReservationCidr**.
         # > - The reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.
         self.v_switch_cidr_reservation_mask = v_switch_cidr_reservation_mask
         # The name of the reserved CIDR block for a vSwitch.
         # 
-        # The name must be 1 to 128 characters in length and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
+        # The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
         self.v_switch_cidr_reservation_name = v_switch_cidr_reservation_name
-        # The type of the reserved CIDR block for a vSwitch. Valid values: **prefix**, which indicates that IP addresses are allocated by CIDR block.
+        # The type of the reserved CIDR block for a vSwitch. Valid value: **prefix**, which indicates that addresses are allocated by prefix.
         # 
-        # > When users or cloud services automatically assign CIDR blocks to elastic network interface controllers (NICs), the CIDR blocks must be allocated from the reserved CIDR block. If the IP addresses in the reserved CIDR block are exhausted, the system returns an error.
+        # > When users and cloud services automatically allocate CIDR blocks for elastic network interfaces (ENIs), the addresses must be allocated from the reserved CIDR block. If all addresses in the reserved CIDR block are allocated, the system returns an error.
         self.v_switch_cidr_reservation_type = v_switch_cidr_reservation_type
-        # The ID of the vSwitch to which the reserved CIDR block for a vSwitch belongs.
+        # The ID of the vSwitch to which the reserved CIDR block for a vSwitch to be created belongs.
         # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
@@ -215,13 +215,13 @@ class CreateVSwitchCidrReservationRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, the value cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
         # 
-        # A tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain `http://` or `https://`.
+        # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. The value can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

@@ -21,12 +21,14 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
         health_check_config: str = None,
         ike_config: str = None,
         ipsec_config: str = None,
+        local_ipv_6subnet: str = None,
         local_subnet: str = None,
         name: str = None,
         network_type: str = None,
         owner_account: str = None,
         region_id: str = None,
         remote_ca_cert: str = None,
+        remote_ipv_6subnet: str = None,
         remote_subnet: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
@@ -41,133 +43,137 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
         self.auto_config_route = auto_config_route
         # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
-        # BGP configuration:
+        # The BGP configurations:
         # 
-        # - **BgpConfig.EnableBgp**: specifies whether to enable BGP. Valid values:
-        #     - **true**: Enable BGP.
-        #     - **false**: Disable BGP.
+        # - **BgpConfig.EnableBgp**: Specifies whether to enable the BGP feature. Valid values:
+        #     - **true**: enables the BGP feature.
+        #     - **false**: disables the BGP feature.
         # 
-        # - **BgpConfig.LocalAsn**: the autonomous system number (ASN) on the Alibaba Cloud side. Valid values: **1** to **4294967295**.
+        # - **BgpConfig.LocalAsn**: The autonomous system number (ASN) on the Alibaba Cloud side. Valid values: **1** to **4294967295**.
         # 
-        #     You can enter the ASN in the two-segment notation: the first 16 bits.the last 16 bits. Each segment is entered in decimal format.
+        #     You can enter the ASN in the asplain or asdot format. In the asdot format, the ASN is represented as two 16-bit decimal numbers separated by a period.
         # 
-        #     For example, if you enter 123.456, the ASN is 123 × 65536 + 456 = 8061384.
+        #     For example, if you enter 123.456, the ASN is calculated as follows: 123 × 65536 + 456 = 8061384.
         # 
-        # - **BgpConfig.TunnelCidr**: the CIDR block of the IPsec tunnel. The CIDR block must be a /30 CIDR block within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+        # - **BgpConfig.TunnelCidr**: The CIDR block of the IPsec tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
         # 
-        # - **LocalBgpIp**: the BGP IP address on the Alibaba Cloud side. This address must be an IP address within the CIDR block of the IPsec tunnel.
+        # - **LocalBgpIp**: The BGP IP address on the Alibaba Cloud side. This IP address must be within the CIDR block of the IPsec tunnel. 
         # 
-        # >- Before you configure BGP, we recommend that you learn about how BGP dynamic routing works and its limits. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
-        # >- We recommend that you use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.
+        # >- Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
+        # >- Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.
         self.bgp_config = bgp_config
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
+        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
-        # The customer gateway instance associated with the IPsec-VPN connection.
+        # The customer gateway associated with the IPsec-VPN connection.
+        # 
+        # > This parameter is supported only for IPsec-VPN connections in single-tunnel mode.
         self.customer_gateway_id = customer_gateway_id
-        # Specifies whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
+        # Specifies whether the configurations of the IPsec-VPN connection take effect immediately. Valid values:
         # 
-        # - **true**: The system starts IPsec negotiation immediately after the configuration is complete.
-        # - **false**: The system starts IPsec negotiation only after traffic is detected.
+        # - **true**: The system immediately initiates IPsec negotiations after the configurations are completed.
+        # - **false**: The system initiates IPsec negotiations only when traffic is detected.
         self.effect_immediately = effect_immediately
-        # This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+        # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
-        # Specifies whether to enable the Dead Peer Detection (DPD) feature. Valid values:
+        # Specifies whether to enable the dead peer detection (DPD) feature. Valid values:
         # 
-        # - **true**: Enables the DPD feature. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. The ISAKMP SA and the corresponding IPsec SA are deleted, and the security tunnel is also deleted.
+        # - **true**: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
         # 
-        # - **false**: Disables the DPD feature. The IPsec initiator does not send DPD probe packets.
+        # - **false**: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.
         self.enable_dpd = enable_dpd
         # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
-        # Specifies whether to enable NAT traversal. Valid values:
+        # Specifies whether to enable the NAT traversal feature. Valid values:
         # 
-        # - **true**: Enable NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices in the VPN tunnel.
+        # - **true**: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the VPN tunnel.
         # 
-        # - **false**: Disable NAT traversal.
+        # - **false**: disables the NAT traversal feature.
         self.enable_nat_traversal = enable_nat_traversal
         # This parameter is supported when you modify an IPsec-VPN connection in dual-tunnel mode.
         # 
-        # Specifies whether to enable BGP for the tunnel. Valid values: **true** or **false**.
+        # Specifies whether to enable the BGP feature for the tunnels. Valid values: **true** and **false**.
         # 
-        # > Before you add BGP configurations, we recommend that you understand the working mechanism and limits of BGP dynamic routing. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
+        # > Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
         self.enable_tunnels_bgp = enable_tunnels_bgp
-        # This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+        # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
         # The health check configurations:
         # 
-        # - **HealthCheckConfig.enable**: specifies whether to enable the health check feature. Valid values:
+        # - **HealthCheckConfig.enable**: Specifies whether to enable the health check feature. Valid values:
         #     - **true**: enables the health check feature.
         #     - **false**: disables the health check feature.
         # 
-        # - **HealthCheckConfig.dip**: the destination IP address for health checks. Enter the IP address of the on-premises data center that can be accessed from the VPC through the IPsec-VPN connection.
+        # - **HealthCheckConfig.dip**: The destination IP address for health checks. Enter the IP address of the data center that is accessible from the VPC side through the IPsec-VPN connection.
         # 
-        # - **HealthCheckConfig.sip**: the source IP address for health checks. Enter the IP address on the VPC side that can be accessed from the on-premises data center through the IPsec-VPN connection.
+        # - **HealthCheckConfig.sip**: The source IP address for health checks. Enter the IP address on the VPC side that is accessible from the data center through the IPsec-VPN connection.
         # 
-        # - **HealthCheckConfig.interval**: the interval at which health check retries are performed. Unit: seconds.
+        # - **HealthCheckConfig.interval**: The retry interval for health checks. Unit: seconds.
         # 
-        # - **HealthCheckConfig.retry**: the number of health check retries.
+        # - **HealthCheckConfig.retry**: The maximum number of health check retries.
         # 
-        # - **HealthCheckConfig.Policy**: specifies whether published routes are withdrawn when the health check fails. Valid values:
+        # - **HealthCheckConfig.Policy**: Specifies whether to revoke published routes when a health check fails. Valid values:
         # 
-        #     - **revoke_route**: withdraws published routes.
-        #     - **reserve_route**: does not withdraw published routes.
+        #     - **revoke_route**: revokes the published routes.
+        #     - **reserve_route**: does not revoke the published routes.
         self.health_check_config = health_check_config
-        # This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+        # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
-        # The configurations of Phase 1 negotiation:
+        # The configurations for Phase 1 negotiations:
+        #            
+        # - **IkeConfig.Psk**: The pre-shared key used for authentication between the Alibaba Cloud IPsec-VPN connection and the data center.
+        #     - The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: ```~!`@#$%^&*()_-+={}[]|;:\",.<>/?``` It cannot contain spaces.
+        #     - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/120374.html) operation to query the automatically generated pre-shared key. 
+        #     > The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the data center side. Otherwise, the connection between the data center and the VPN gateway cannot be established.
         # 
-        # - **IkeConfig.Psk**: the pre-shared key used for authentication between the Alibaba Cloud-side IPsec-VPN connection and the on-premises data center.
-        #     - The key can be up to 100 characters in length, and can contain digits, letters, and the following characters. The key cannot contain spaces. ```~!`@#$%^&*()_-+={}[]|;:\",.<>/?```
-        #     - If you do not specify a pre-shared key, the system generates a random 16-character string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/120374.html) operation to query the pre-shared key that is automatically generated by the system. 
-        #     > The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the on-premises data center side. Otherwise, a connection cannot be established between the on-premises data center and the VPN gateway.
+        # - **IkeConfig.IkeVersion**: The version of the IKE protocol. Valid values: **ikev1** and **ikev2**.
         # 
-        # - **IkeConfig.IkeVersion**: the version of the IKE protocol. Valid values: **ikev1** and **ikev2**.
+        # - **IkeConfig.IkeMode**: The negotiation mode. Valid values: **main** and **aggressive**.
         # 
-        # - **IkeConfig.IkeMode**: the negotiation mode. Valid values: **main** and **aggressive**.
+        # - **IkeConfig.IkeEncAlg**: The encryption algorithm for Phase 1 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
         # 
-        # - **IkeConfig.IkeEncAlg**: the encryption algorithm used in Phase 1 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+        # - **IkeConfig.IkeAuthAlg**: The authentication algorithm for Phase 1 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
         # 
-        # - **IkeConfig.IkeAuthAlg**: the authentication algorithm used in Phase 1 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
+        # - **IkeConfig.IkePfs**: The Diffie-Hellman key exchange algorithm for Phase 1 negotiations. Valid values: **group1**, **group2**, **group5**, and **group14**.
         # 
-        # - **IkeConfig.IkePfs**: the Diffie-Hellman key exchange algorithm used in Phase 1 negotiation. Valid values: **group1**, **group2**, **group5**, and **group14**.
+        # - **IkeConfig.IkeLifetime**: The lifetime of the SA negotiated in Phase 1. Unit: seconds. Valid values: **0** to **86400**.
         # 
-        # - **IkeConfig.IkeLifetime**: the lifetime of the SA generated by Phase 1 negotiation. Unit: seconds. Valid values: **0** to **86400**.
+        # - **IkeConfig.LocalId**: The identifier of the Alibaba Cloud side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.
         # 
-        # - **IkeConfig.LocalId**: the identifier of the Alibaba Cloud side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.
-        # 
-        # - **IkeConfig.RemoteId**: the identifier of the on-premises data center side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.
+        # - **IkeConfig.RemoteId**: The identifier of the data center side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.
         self.ike_config = ike_config
         # This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
         # 
-        # The configuration of Phase 2 negotiation:
+        # The configurations for Phase 2 negotiations: 
         # 
-        # - **IpsecConfig.IpsecEncAlg**: The encryption algorithm used in Phase 2 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, or **3des**.
+        # - **IpsecConfig.IpsecEncAlg**: The encryption algorithm for Phase 2 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
         # 
-        # - **IpsecConfig.IpsecAuthAlg**: The authentication algorithm used in Phase 2 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, or **sha512**.
+        # - **IpsecConfig.IpsecAuthAlg**: The authentication algorithm for Phase 2 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
         # 
-        # - **IpsecConfig.IpsecPfs**: The Diffie-Hellman key exchange algorithm used in Phase 2 negotiation. Valid values: **disabled**, **group1**, **group2**, **group5**, or **group14**.
+        # - **IpsecConfig.IpsecPfs**: The Diffie-Hellman key exchange algorithm for Phase 2 negotiations. Valid values: **disabled**, **group1**, **group2**, **group5**, and **group14**.
         # - **IpsecConfig.IpsecLifetime**: The lifetime of the SA negotiated in Phase 2. Unit: seconds. Valid values: **0** to **86400**.
         self.ipsec_config = ipsec_config
-        # The CIDR block on the VPC side that needs to communicate with the on-premises data center. This is used for Phase 2 negotiation.
+        # The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
+        self.local_ipv_6subnet = local_ipv_6subnet
+        # The CIDR block on the VPC side that needs to communicate with the data center. This parameter is used for Phase 2 negotiations.
         # 
         # Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.
         # 
-        # Description of the IPsec-VPN connection routing mode:
+        # Routing modes of the IPsec-VPN connection:
         # 
         # - If both **LocalSubnet** and **RemoteSubnet** are set to 0.0.0.0/0, the destination routing mode is used.
-        # - If both **LocalSubnet** and **RemoteSubnet** are set to specific CIDR blocks, the protected data flow mode is used.
+        # - If both **LocalSubnet** and **RemoteSubnet** are set to specific CIDR blocks, the interesting traffic mode is used.
         self.local_subnet = local_subnet
         # The name of the IPsec-VPN connection.
         # 
         # The name must be 1 to 100 characters in length and cannot start with `http://` or `https://`.
         self.name = name
         # The network type of the IPsec-VPN connection. Valid values:
-        # - **public**: The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
-        # - **private**: The IPsec-VPN connection establishes an encrypted communication channel over a private network.
+        # - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication tunnel over the Internet.
+        # - **private**: private network. The IPsec-VPN connection establishes an encrypted communication tunnel over a private network.
         self.network_type = network_type
         self.owner_account = owner_account
         # The region ID of the IPsec-VPN connection.
@@ -177,15 +183,19 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
         # This parameter is required.
         self.region_id = region_id
         # The CA certificate of the peer.
+        # 
+        # > This parameter does not take effect.
         self.remote_ca_cert = remote_ca_cert
-        # The CIDR block on the on-premises data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiation.
+        # The IPv6 CIDR block on the peer IDC side that needs to communicate with the local end in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
+        self.remote_ipv_6subnet = remote_ipv_6subnet
+        # The CIDR block on the data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiations.
         # 
-        # Separate multiple CIDR blocks with commas (,), for example, 192.168.3.0/24,192.168.4.0/24.
+        # Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.
         # 
-        # Notes about the routing mode of the IPsec-VPN connection:
+        # Routing modes of the IPsec-VPN connection:
         # 
-        # - If both **LocalSubnet** and **RemoteSubnet** are set to 0.0.0.0/0, destination-based routing is used.
-        # - If both **LocalSubnet** and **RemoteSubnet** are set to specific CIDR blocks, policy-based routing is used.
+        # - If both **LocalSubnet** and **RemoteSubnet** are set to 0.0.0.0/0, the destination routing mode is used.
+        # - If both **LocalSubnet** and **RemoteSubnet** are set to specific CIDR blocks, the interesting traffic mode is used.
         self.remote_subnet = remote_subnet
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -242,6 +252,9 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
         if self.ipsec_config is not None:
             result['IpsecConfig'] = self.ipsec_config
 
+        if self.local_ipv_6subnet is not None:
+            result['LocalIpv6Subnet'] = self.local_ipv_6subnet
+
         if self.local_subnet is not None:
             result['LocalSubnet'] = self.local_subnet
 
@@ -259,6 +272,9 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
 
         if self.remote_ca_cert is not None:
             result['RemoteCaCert'] = self.remote_ca_cert
+
+        if self.remote_ipv_6subnet is not None:
+            result['RemoteIpv6Subnet'] = self.remote_ipv_6subnet
 
         if self.remote_subnet is not None:
             result['RemoteSubnet'] = self.remote_subnet
@@ -314,6 +330,9 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
         if m.get('IpsecConfig') is not None:
             self.ipsec_config = m.get('IpsecConfig')
 
+        if m.get('LocalIpv6Subnet') is not None:
+            self.local_ipv_6subnet = m.get('LocalIpv6Subnet')
+
         if m.get('LocalSubnet') is not None:
             self.local_subnet = m.get('LocalSubnet')
 
@@ -331,6 +350,9 @@ class ModifyVpnAttachmentAttributeRequest(DaraModel):
 
         if m.get('RemoteCaCert') is not None:
             self.remote_ca_cert = m.get('RemoteCaCert')
+
+        if m.get('RemoteIpv6Subnet') is not None:
+            self.remote_ipv_6subnet = m.get('RemoteIpv6Subnet')
 
         if m.get('RemoteSubnet') is not None:
             self.remote_subnet = m.get('RemoteSubnet')
@@ -364,34 +386,36 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification(DaraModel):
         tunnel_index: int = None,
         tunnel_ipsec_config: main_models.ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecConfig = None,
     ):
-        # The ID of the customer gateway associated with the tunnel.> This parameter can be configured only for IPsec-VPN connections in dual-tunnel mode.
+        # The ID of the customer gateway associated with the tunnel.
+        # 
+        # > This parameter is supported only for IPsec-VPN connections in dual-tunnel mode.
         self.customer_gateway_id = customer_gateway_id
-        # Specifies whether to enable the Dead Peer Detection (DPD) feature for the tunnel. Valid values:
+        # Specifies whether to enable the dead peer detection (DPD) feature for the tunnel. Valid values:
         # 
-        # - **true**: enables DPD. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. In this case, IPsec deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+        # - **true**: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
         # 
-        # - **false**: disables DPD. The IPsec initiator does not send DPD probe packets.
+        # - **false**: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.
         self.enable_dpd = enable_dpd
-        # Specifies whether to enable NAT traversal for the tunnel. Valid values:
+        # Specifies whether to enable the NAT traversal feature for the tunnel. Valid values:
         # 
-        # - **true**: Enables NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices along the tunnel.
+        # - **true**: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the tunnel.
         # 
-        # - **false**: Disables NAT traversal.
+        # - **false**: disables the NAT traversal feature.
         self.enable_nat_traversal = enable_nat_traversal
-        # Adds BGP configurations for the tunnel.
+        # The BGP configurations for the tunnel.
         # 
-        # > Configure this parameter after you enable BGP for the IPsec-VPN connection (that is, set **EnableTunnelsBgp** to **true**).
+        # > You must configure this parameter after you enable the BGP feature for the IPsec-VPN connection (that is, after you set the **EnableTunnelsBgp** parameter to **true**).
         self.tunnel_bgp_config = tunnel_bgp_config
-        # The tunnel ID.
+        # The ID of the tunnel.
         self.tunnel_id = tunnel_id
-        # The Phase 1 negotiation configuration.
+        # The configurations for Phase 1 negotiations.
         self.tunnel_ike_config = tunnel_ike_config
-        # The creation order of the tunnel.
+        # The creation sequence of the tunnel.
         # 
         # - **1**: the first tunnel.
         # - **2**: the second tunnel.
         self.tunnel_index = tunnel_index
-        # The Phase 2 negotiation configuration.
+        # The configurations for Phase 2 negotiations.
         self.tunnel_ipsec_config = tunnel_ipsec_config
 
     def validate(self):
@@ -472,19 +496,19 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecCo
         ipsec_lifetime: int = None,
         ipsec_pfs: str = None,
     ):
-        # The authentication algorithm used in Phase 2 negotiations.
+        # The authentication algorithm for Phase 2 negotiations.
         # 
-        # Valid values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**.
+        # Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
         self.ipsec_auth_alg = ipsec_auth_alg
-        # The encryption algorithm for Phase 2 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+        # The encryption algorithm for Phase 2 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
         self.ipsec_enc_alg = ipsec_enc_alg
-        # The lifetime of the SA generated by Phase 2 negotiation. Unit: seconds.
+        # The lifetime of the SA negotiated in Phase 2. Unit: seconds.
         # 
         # Valid values: **0** to **86400**.
         self.ipsec_lifetime = ipsec_lifetime
-        # The Diffie-Hellman key exchange algorithm used in the second phase of negotiation.
+        # The Diffie-Hellman key exchange algorithm for Phase 2 negotiations.
         # 
-        # Valid values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        # Valid values: **disabled**, **group1**, **group2**, **group5**, and **group14**.
         self.ipsec_pfs = ipsec_pfs
 
     def validate(self):
@@ -538,36 +562,41 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConf
         psk: str = None,
         remote_id: str = None,
     ):
-        # The authentication algorithm for Phase 1 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
+        # The authentication algorithm for Phase 1 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
         self.ike_auth_alg = ike_auth_alg
-        # The encryption algorithm for Phase 1 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+        # The encryption algorithm for Phase 1 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
         self.ike_enc_alg = ike_enc_alg
-        # The lifetime of the SA generated by Phase 1 negotiation. Unit: seconds.
+        # The lifetime of the SA negotiated in Phase 1. Unit: seconds.
         # 
         # Valid values: **0** to **86400**.
         self.ike_lifetime = ike_lifetime
-        # The negotiation mode of the IKE version. Valid values: **main** and **aggressive**.
+        # The negotiation mode of the IKE version. Valid values: **main** and **aggressive**. 
         # 
-        # - **main**: Main mode. The negotiation process is highly secure.
-        # - **aggressive**: Aggressive mode. The negotiation is fast and has a high success rate.
+        # - **main**: main mode. This mode provides higher security during negotiations.
+        # - **aggressive**: aggressive mode. This mode features faster negotiations and a higher success rate.
         self.ike_mode = ike_mode
-        # The Diffie-Hellman key exchange algorithm used in the first-phase negotiation.
-        # 
-        # Valid values: **group1**, **group2**, **group5**, **group14**.
+        # The Diffie-Hellman key exchange algorithm for Phase 1 negotiations.
+        # Valid values: **group1**, **group2**, **group5**, and **group14**.
         self.ike_pfs = ike_pfs
         # The version of the IKE protocol. Valid values: **ikev1** and **ikev2**.
+        # 
+        # Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios with multiple CIDR blocks.
         self.ike_version = ike_version
-        # The identifier on the Alibaba Cloud side for the tunnel, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.
+        # The identifier of the local end (Alibaba Cloud side) of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.
+        # 
+        # **LocalId** supports the FQDN format. If you use the FQDN format, set the negotiation mode to **aggressive**.
         self.local_id = local_id
-        # The pre-shared key, which is used for identity authentication between the tunnel and the tunnel peer.
+        # The pre-shared key used for authentication between the tunnel and the peer.
         # 
-        # - The key must be 1 to 100 characters in length and can contain digits, uppercase letters, lowercase letters, and the following characters. It cannot contain spaces. ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?```
+        # - The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?``` It cannot contain spaces.
         # 
-        # - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnAttachments](https://help.aliyun.com/document_detail/2526939.html) operation to query the pre-shared key automatically generated by the system.
+        # - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnAttachments](https://help.aliyun.com/document_detail/2526939.html) operation to query the automatically generated pre-shared key.     
         # 
-        # > The pre-shared keys of the tunnel and the tunnel peer must be the same. Otherwise, the tunnel cannot be established.
+        # > The pre-shared key of the tunnel must be the same as that of the peer. Otherwise, the system cannot establish the tunnel.
         self.psk = psk
-        # The identifier of the tunnel peer, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.
+        # The identifier of the peer of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.
+        # 
+        # **RemoteId** supports the FQDN format. If you use the FQDN format, set the negotiation mode to **aggressive**.
         self.remote_id = remote_id
 
     def validate(self):
@@ -643,16 +672,24 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConf
         self,
         local_asn: int = None,
         local_bgp_ip: str = None,
+        local_bgp_ipv_6: str = None,
         tunnel_cidr: str = None,
+        tunnel_ipv_6cidr: str = None,
     ):
-        # The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel. Valid values: **1** to **4294967295**. Default value: **45104**.
+        # The autonomous system number (ASN) on the local end (Alibaba Cloud side) of the tunnel. Valid values: **1** to **4294967295**. Default value: **45104**.
         # 
-        # > Use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.
+        # > Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.
         self.local_asn = local_asn
-        # The BGP address on the Alibaba Cloud side. This address is an IP address within the BGP CIDR block.
+        # The BGP IP address on the local end (Alibaba Cloud side) of the tunnel. This IP address must be within the BGP CIDR block.
         self.local_bgp_ip = local_bgp_ip
-        # The BGP CIDR block of the tunnel. The CIDR block must be a CIDR block with a mask length of 30 within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+        # The local BGP IPv6 address. It must be within the TunnelIpv6Cidr block.
+        self.local_bgp_ipv_6 = local_bgp_ipv_6
+        # The BGP CIDR block of the tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+        # 
+        # > The tunnel CIDR blocks of the two tunnels under the same IPsec-VPN connection cannot be the same.
         self.tunnel_cidr = tunnel_cidr
+        # The inner IPv6 CIDR block of the BGP tunnel. It must be a /126 subnet within the fd00::/8 range.
+        self.tunnel_ipv_6cidr = tunnel_ipv_6cidr
 
     def validate(self):
         pass
@@ -668,8 +705,14 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConf
         if self.local_bgp_ip is not None:
             result['LocalBgpIp'] = self.local_bgp_ip
 
+        if self.local_bgp_ipv_6 is not None:
+            result['LocalBgpIpv6'] = self.local_bgp_ipv_6
+
         if self.tunnel_cidr is not None:
             result['TunnelCidr'] = self.tunnel_cidr
+
+        if self.tunnel_ipv_6cidr is not None:
+            result['TunnelIpv6Cidr'] = self.tunnel_ipv_6cidr
 
         return result
 
@@ -681,8 +724,14 @@ class ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConf
         if m.get('LocalBgpIp') is not None:
             self.local_bgp_ip = m.get('LocalBgpIp')
 
+        if m.get('LocalBgpIpv6') is not None:
+            self.local_bgp_ipv_6 = m.get('LocalBgpIpv6')
+
         if m.get('TunnelCidr') is not None:
             self.tunnel_cidr = m.get('TunnelCidr')
+
+        if m.get('TunnelIpv6Cidr') is not None:
+            self.tunnel_ipv_6cidr = m.get('TunnelIpv6Cidr')
 
         return self
 

@@ -117,6 +117,7 @@ class DescribeVSwitchesResponseBodyVSwitchesVSwitch(DaraModel):
         enable_dns_64: bool = None,
         enabled_ipv_6: bool = None,
         ipv_6cidr_block: str = None,
+        ipv_6only: bool = None,
         is_default: bool = None,
         network_acl_id: str = None,
         owner_id: int = None,
@@ -137,6 +138,7 @@ class DescribeVSwitchesResponseBodyVSwitchesVSwitch(DaraModel):
         self.enable_dns_64 = enable_dns_64
         self.enabled_ipv_6 = enabled_ipv_6
         self.ipv_6cidr_block = ipv_6cidr_block
+        self.ipv_6only = ipv_6only
         self.is_default = is_default
         self.network_acl_id = network_acl_id
         self.owner_id = owner_id
@@ -181,6 +183,9 @@ class DescribeVSwitchesResponseBodyVSwitchesVSwitch(DaraModel):
 
         if self.ipv_6cidr_block is not None:
             result['Ipv6CidrBlock'] = self.ipv_6cidr_block
+
+        if self.ipv_6only is not None:
+            result['Ipv6Only'] = self.ipv_6only
 
         if self.is_default is not None:
             result['IsDefault'] = self.is_default
@@ -242,6 +247,9 @@ class DescribeVSwitchesResponseBodyVSwitchesVSwitch(DaraModel):
 
         if m.get('Ipv6CidrBlock') is not None:
             self.ipv_6cidr_block = m.get('Ipv6CidrBlock')
+
+        if m.get('Ipv6Only') is not None:
+            self.ipv_6only = m.get('Ipv6Only')
 
         if m.get('IsDefault') is not None:
             self.is_default = m.get('IsDefault')

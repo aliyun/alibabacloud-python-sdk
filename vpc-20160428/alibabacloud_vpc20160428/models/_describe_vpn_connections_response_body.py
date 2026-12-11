@@ -18,11 +18,11 @@ class DescribeVpnConnectionsResponseBody(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page in a paging query.
+        # The number of entries returned per page during paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
         self.vpn_connections = vpn_connections
 
@@ -110,8 +110,10 @@ class DescribeVpnConnectionsResponseBodyVpnConnections(DaraModel):
 class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
     def __init__(
         self,
+        admin_status: str = None,
         attach_instance_id: str = None,
         attach_type: str = None,
+        auto_recover_after: int = None,
         create_time: int = None,
         cross_account_authorized: bool = None,
         customer_gateway_id: str = None,
@@ -119,13 +121,16 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         enable_dpd: bool = None,
         enable_nat_traversal: bool = None,
         enable_tunnels_bgp: bool = None,
+        feature_tag: str = None,
         ike_config: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig = None,
         internet_ip: str = None,
         ipsec_config: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig = None,
+        local_ipv_6subnet: str = None,
         local_subnet: str = None,
         name: str = None,
         network_type: str = None,
         remote_ca_certificate: str = None,
+        remote_ipv_6subnet: str = None,
         remote_subnet: str = None,
         resource_group_id: str = None,
         spec: str = None,
@@ -135,14 +140,19 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         transit_router_id: str = None,
         transit_router_name: str = None,
         tunnel_bandwidth: str = None,
+        tunnel_inside_ip_version: str = None,
         tunnel_options_specification: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification = None,
         vco_health_check: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionVcoHealthCheck = None,
         vpn_bgp_config: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionVpnBgpConfig = None,
         vpn_connection_id: str = None,
         vpn_gateway_id: str = None,
     ):
+        # 管理性启停状态。单隧道形态在连接级回吐；双隧道形态在 TunnelOptions[] 内逐隧道回吐。
+        self.admin_status = admin_status
         self.attach_instance_id = attach_instance_id
         self.attach_type = attach_type
+        # 执行 Disable 且指定 AutoRecoverAfter 后的预计自动恢复时刻（Unix 毫秒时间戳）；未设置自动恢复时不返回。
+        self.auto_recover_after = auto_recover_after
         self.create_time = create_time
         self.cross_account_authorized = cross_account_authorized
         self.customer_gateway_id = customer_gateway_id
@@ -150,13 +160,18 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         self.enable_dpd = enable_dpd
         self.enable_nat_traversal = enable_nat_traversal
         self.enable_tunnels_bgp = enable_tunnels_bgp
+        self.feature_tag = feature_tag
         self.ike_config = ike_config
         self.internet_ip = internet_ip
         self.ipsec_config = ipsec_config
+        # 内层IPv6场景下，本端VPC侧需要与对端互通的IPv6网段，多个网段用半角逗号分隔，与LocalSubnet互斥。
+        self.local_ipv_6subnet = local_ipv_6subnet
         self.local_subnet = local_subnet
         self.name = name
         self.network_type = network_type
         self.remote_ca_certificate = remote_ca_certificate
+        # 内层IPv6场景下，对端IDC侧需要与本端互通的IPv6网段，多个网段用半角逗号分隔，与RemoteSubnet互斥。
+        self.remote_ipv_6subnet = remote_ipv_6subnet
         self.remote_subnet = remote_subnet
         self.resource_group_id = resource_group_id
         self.spec = spec
@@ -166,6 +181,8 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         self.transit_router_id = transit_router_id
         self.transit_router_name = transit_router_name
         self.tunnel_bandwidth = tunnel_bandwidth
+        # 隧道内层IP协议栈版本，取值 ipv4（默认）或 ipv6。创建后不可变更。
+        self.tunnel_inside_ip_version = tunnel_inside_ip_version
         self.tunnel_options_specification = tunnel_options_specification
         self.vco_health_check = vco_health_check
         self.vpn_bgp_config = vpn_bgp_config
@@ -191,11 +208,17 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.admin_status is not None:
+            result['AdminStatus'] = self.admin_status
+
         if self.attach_instance_id is not None:
             result['AttachInstanceId'] = self.attach_instance_id
 
         if self.attach_type is not None:
             result['AttachType'] = self.attach_type
+
+        if self.auto_recover_after is not None:
+            result['AutoRecoverAfter'] = self.auto_recover_after
 
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
@@ -218,6 +241,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         if self.enable_tunnels_bgp is not None:
             result['EnableTunnelsBgp'] = self.enable_tunnels_bgp
 
+        if self.feature_tag is not None:
+            result['FeatureTag'] = self.feature_tag
+
         if self.ike_config is not None:
             result['IkeConfig'] = self.ike_config.to_map()
 
@@ -226,6 +252,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
 
         if self.ipsec_config is not None:
             result['IpsecConfig'] = self.ipsec_config.to_map()
+
+        if self.local_ipv_6subnet is not None:
+            result['LocalIpv6Subnet'] = self.local_ipv_6subnet
 
         if self.local_subnet is not None:
             result['LocalSubnet'] = self.local_subnet
@@ -238,6 +267,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
 
         if self.remote_ca_certificate is not None:
             result['RemoteCaCertificate'] = self.remote_ca_certificate
+
+        if self.remote_ipv_6subnet is not None:
+            result['RemoteIpv6Subnet'] = self.remote_ipv_6subnet
 
         if self.remote_subnet is not None:
             result['RemoteSubnet'] = self.remote_subnet
@@ -266,6 +298,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         if self.tunnel_bandwidth is not None:
             result['TunnelBandwidth'] = self.tunnel_bandwidth
 
+        if self.tunnel_inside_ip_version is not None:
+            result['TunnelInsideIpVersion'] = self.tunnel_inside_ip_version
+
         if self.tunnel_options_specification is not None:
             result['TunnelOptionsSpecification'] = self.tunnel_options_specification.to_map()
 
@@ -285,11 +320,17 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdminStatus') is not None:
+            self.admin_status = m.get('AdminStatus')
+
         if m.get('AttachInstanceId') is not None:
             self.attach_instance_id = m.get('AttachInstanceId')
 
         if m.get('AttachType') is not None:
             self.attach_type = m.get('AttachType')
+
+        if m.get('AutoRecoverAfter') is not None:
+            self.auto_recover_after = m.get('AutoRecoverAfter')
 
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
@@ -312,6 +353,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         if m.get('EnableTunnelsBgp') is not None:
             self.enable_tunnels_bgp = m.get('EnableTunnelsBgp')
 
+        if m.get('FeatureTag') is not None:
+            self.feature_tag = m.get('FeatureTag')
+
         if m.get('IkeConfig') is not None:
             temp_model = main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig()
             self.ike_config = temp_model.from_map(m.get('IkeConfig'))
@@ -322,6 +366,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
         if m.get('IpsecConfig') is not None:
             temp_model = main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig()
             self.ipsec_config = temp_model.from_map(m.get('IpsecConfig'))
+
+        if m.get('LocalIpv6Subnet') is not None:
+            self.local_ipv_6subnet = m.get('LocalIpv6Subnet')
 
         if m.get('LocalSubnet') is not None:
             self.local_subnet = m.get('LocalSubnet')
@@ -334,6 +381,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
 
         if m.get('RemoteCaCertificate') is not None:
             self.remote_ca_certificate = m.get('RemoteCaCertificate')
+
+        if m.get('RemoteIpv6Subnet') is not None:
+            self.remote_ipv_6subnet = m.get('RemoteIpv6Subnet')
 
         if m.get('RemoteSubnet') is not None:
             self.remote_subnet = m.get('RemoteSubnet')
@@ -362,6 +412,9 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection(DaraModel):
 
         if m.get('TunnelBandwidth') is not None:
             self.tunnel_bandwidth = m.get('TunnelBandwidth')
+
+        if m.get('TunnelInsideIpVersion') is not None:
+            self.tunnel_inside_ip_version = m.get('TunnelInsideIpVersion')
 
         if m.get('TunnelOptionsSpecification') is not None:
             temp_model = main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification()
@@ -571,6 +624,8 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
 class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions(DaraModel):
     def __init__(
         self,
+        admin_status: str = None,
+        auto_recover_after: int = None,
         customer_gateway_id: str = None,
         enable_dpd: str = None,
         enable_nat_traversal: str = None,
@@ -586,6 +641,8 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
         tunnel_ipsec_config: main_models.DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelIpsecConfig = None,
         zone_no: str = None,
     ):
+        self.admin_status = admin_status
+        self.auto_recover_after = auto_recover_after
         self.customer_gateway_id = customer_gateway_id
         self.enable_dpd = enable_dpd
         self.enable_nat_traversal = enable_nat_traversal
@@ -614,6 +671,12 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.admin_status is not None:
+            result['AdminStatus'] = self.admin_status
+
+        if self.auto_recover_after is not None:
+            result['AutoRecoverAfter'] = self.auto_recover_after
+
         if self.customer_gateway_id is not None:
             result['CustomerGatewayId'] = self.customer_gateway_id
 
@@ -660,6 +723,12 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdminStatus') is not None:
+            self.admin_status = m.get('AdminStatus')
+
+        if m.get('AutoRecoverAfter') is not None:
+            self.auto_recover_after = m.get('AutoRecoverAfter')
+
         if m.get('CustomerGatewayId') is not None:
             self.customer_gateway_id = m.get('CustomerGatewayId')
 
@@ -855,16 +924,22 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
         bgp_status: str = None,
         local_asn: str = None,
         local_bgp_ip: str = None,
+        local_bgp_ipv_6: str = None,
         peer_asn: str = None,
         peer_bgp_ip: str = None,
+        peer_bgp_ipv_6: str = None,
         tunnel_cidr: str = None,
+        tunnel_ipv_6cidr: str = None,
     ):
         self.bgp_status = bgp_status
         self.local_asn = local_asn
         self.local_bgp_ip = local_bgp_ip
+        self.local_bgp_ipv_6 = local_bgp_ipv_6
         self.peer_asn = peer_asn
         self.peer_bgp_ip = peer_bgp_ip
+        self.peer_bgp_ipv_6 = peer_bgp_ipv_6
         self.tunnel_cidr = tunnel_cidr
+        self.tunnel_ipv_6cidr = tunnel_ipv_6cidr
 
     def validate(self):
         pass
@@ -883,14 +958,23 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
         if self.local_bgp_ip is not None:
             result['LocalBgpIp'] = self.local_bgp_ip
 
+        if self.local_bgp_ipv_6 is not None:
+            result['LocalBgpIpv6'] = self.local_bgp_ipv_6
+
         if self.peer_asn is not None:
             result['PeerAsn'] = self.peer_asn
 
         if self.peer_bgp_ip is not None:
             result['PeerBgpIp'] = self.peer_bgp_ip
 
+        if self.peer_bgp_ipv_6 is not None:
+            result['PeerBgpIpv6'] = self.peer_bgp_ipv_6
+
         if self.tunnel_cidr is not None:
             result['TunnelCidr'] = self.tunnel_cidr
+
+        if self.tunnel_ipv_6cidr is not None:
+            result['TunnelIpv6Cidr'] = self.tunnel_ipv_6cidr
 
         return result
 
@@ -905,14 +989,23 @@ class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptions
         if m.get('LocalBgpIp') is not None:
             self.local_bgp_ip = m.get('LocalBgpIp')
 
+        if m.get('LocalBgpIpv6') is not None:
+            self.local_bgp_ipv_6 = m.get('LocalBgpIpv6')
+
         if m.get('PeerAsn') is not None:
             self.peer_asn = m.get('PeerAsn')
 
         if m.get('PeerBgpIp') is not None:
             self.peer_bgp_ip = m.get('PeerBgpIp')
 
+        if m.get('PeerBgpIpv6') is not None:
+            self.peer_bgp_ipv_6 = m.get('PeerBgpIpv6')
+
         if m.get('TunnelCidr') is not None:
             self.tunnel_cidr = m.get('TunnelCidr')
+
+        if m.get('TunnelIpv6Cidr') is not None:
+            self.tunnel_ipv_6cidr = m.get('TunnelIpv6Cidr')
 
         return self
 

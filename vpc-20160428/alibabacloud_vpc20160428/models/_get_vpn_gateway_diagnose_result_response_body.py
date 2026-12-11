@@ -23,7 +23,7 @@ class GetVpnGatewayDiagnoseResultResponseBody(DaraModel):
     ):
         # The time when the diagnosis started.
         # 
-        # The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+        # The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time is displayed in UTC.
         self.begin_time = begin_time
         # The diagnosis ID.
         self.diagnose_id = diagnose_id
@@ -31,9 +31,9 @@ class GetVpnGatewayDiagnoseResultResponseBody(DaraModel):
         self.diagnose_result = diagnose_result
         # The time when the diagnosis ended.
         # 
-        # The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+        # The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time is displayed in UTC.
         self.finish_time = finish_time
-        # The number of diagnosis items that have been completed.
+        # The number of diagnosis items that have been diagnosed.
         self.finished_count = finished_count
         # The request ID.
         self.request_id = request_id
@@ -140,10 +140,10 @@ class GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult(DaraModel):
         # The diagnosis item.
         # 
         # - **RouteEntryConflict**: route conflict.
-        # - **VpnRouteQuota**: VPN gateway destination route quota.
-        # - **VpnIPsecQuota**: VPN gateway IPsec-VPN connection quota.
-        # - **VpnPbrRouteQuota**: VPN gateway policy-based route quota.
-        # - **VcoConfigConsistency**: IPsec configuration consistency.
+        # - **VpnRouteQuota**: destination route quota of the VPN gateway.
+        # - **VpnIPsecQuota**: IPsec-VPN connection quota of the VPN gateway.
+        # - **VpnPbrRouteQuota**: policy-based route quota of the VPN gateway.
+        # - **VcoConfigConsistency**: IPsec-VPN connection configuration consistency.
         # - **VcoUserInternetIpConnectivity**: public network connectivity of the customer gateway.
         # - **VcoPrivateConnectivity**: private network connectivity.
         # 
@@ -151,26 +151,26 @@ class GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult(DaraModel):
         self.diagnose_name = diagnose_name
         # The diagnosis result of the diagnosis item.
         # 
-        # The operation returns different information for each diagnosis item:
+        # The operation returns different information for each diagnosis item. Details:
         # 
-        # - **RouteEntryConflict**: The system returns information about the route conflict.
+        # - **RouteEntryConflict**: The system returns information about the corresponding route conflict.
         # - **VpnRouteQuota**:
-        #     - **quotaName**: The destination route quota ID.
-        #     - **quantity**: The number of destination routes that the current VPN gateway instance supports.
-        #     - **used**: The number of destination routes that have been created for the current VPN gateway instance.
+        #     - **quotaName**: The ID of the destination route quota.
+        #     - **quantity**: The number of destination route entries that the current VPN gateway instance supports.
+        #     - **used**: The number of destination route entries that are created for the current VPN gateway instance.
         # - **VpnIPsecQuota**:
-        #     - **quotaName**: The IPsec-VPN connection quota ID.
+        #     - **quotaName**: The ID of the IPsec-VPN connection quota.
         #     - **quantity**: The number of IPsec-VPN connections that the current VPN gateway instance supports.
-        #     - **used**: The number of IPsec-VPN connections that have been created for the current VPN gateway instance.
+        #     - **used**: The number of IPsec-VPN connections that are created for the current VPN gateway instance.
         # - **VpnPbrRouteQuota**:
-        #     - **quotaName**: The policy-based route quota ID.
-        #     - **quantity**: The number of policy-based routes that the current VPN gateway instance supports.
-        #     - **used**: The number of policy-based routes that have been created for the current VPN gateway instance.
+        #     - **quotaName**: The ID of the policy-based route quota.
+        #     - **quantity**: The number of policy-based route entries that the current VPN gateway instance supports.
+        #     - **used**: The number of policy-based route entries that are created for the current VPN gateway instance.
         # - **VcoConfigConsistency**:
-        #     - **vcoLackConf**: The system cannot obtain the configuration of the peer end of the IPsec-VPN connection.
-        #     - **vcoRunningConf**: The configuration that has been added to the peer end of the IPsec-VPN connection.
-        #     - **vcoDiffConf**: The list of configurations that are inconsistent between the local end and the peer end of the IPsec-VPN connection.
-        #     - **vcoConf**: The configuration that has been added to the local end of the IPsec-VPN connection.
+        #     - **vcoLackConf**: The system cannot obtain the configuration of the peer of the IPsec-VPN connection.
+        #     - **vcoRunningConf**: The configuration added to the peer of the IPsec-VPN connection.
+        #     - **vcoDiffConf**: The list of inconsistent configurations between the local end and the peer end of the IPsec-VPN connection.
+        #     - **vcoConf**: The configuration added to the local end of the IPsec-VPN connection.
         # - **VcoUserInternetIpConnectivity**:
         #     - **targetIp**: The public IP address of the customer gateway.
         #     - **rtt**: The latency when the system accesses the public IP address of the customer gateway. Unit: ms.
@@ -187,7 +187,7 @@ class GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult(DaraModel):
         # - **warning**: Warning.
         # - **error**: Error.
         # 
-        # For more information about the diagnosis result levels of each diagnosis item, see [Background information about one-click diagnosis](https://help.aliyun.com/document_detail/190330.html).
+        # For more information about the diagnosis result level of each diagnosis item, see [Background information about one-click diagnosis](https://help.aliyun.com/document_detail/190330.html).
         self.diagnose_result_level = diagnose_result_level
 
     def validate(self):

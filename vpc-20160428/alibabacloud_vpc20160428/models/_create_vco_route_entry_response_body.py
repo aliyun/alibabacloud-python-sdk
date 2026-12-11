@@ -17,29 +17,29 @@ class CreateVcoRouteEntryResponseBody(DaraModel):
         vpn_connection_id: str = None,
         weight: int = None,
     ):
-        # The timestamp when the destination route entry was created. Unit: milliseconds.
+        # The timestamp when the route was created. Unit: milliseconds.
         # 
-        # The timestamp follows the UNIX timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC to the time when the destination route entry was created.
+        # The timestamp is in the UNIX format and indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
-        # The description of the destination route entry.
+        # The description of the route.
         self.description = description
-        # The next hop of the destination route entry.
+        # The next hop of the route.
         self.next_hop = next_hop
-        # The tunneling protocol.
+        # The tunnel protocol.
         # 
-        # The value is **Ipsec**, which specifies the IPsec tunneling protocol.
+        # Valid value: **Ipsec**, which specifies the IPsec tunnel protocol.
         self.overlay_mode = overlay_mode
         # The request ID.
         self.request_id = request_id
-        # The destination CIDR block of the destination route entry.
+        # The destination CIDR block of the route.
         self.route_dest = route_dest
-        # The publish status of the destination route entry.
+        # The publication status of the route.
         # 
-        # The value is **published**, which indicates that the route entry is published to the transit router instance.
+        # Valid value: **published**, which indicates that the route is published to the transit router instance.
         self.state = state
         # The ID of the IPsec-VPN connection.
         self.vpn_connection_id = vpn_connection_id
-        # The weight of the destination route entry.
+        # The weight of the route.
         # 
         # - **0**: low priority.
         # - **100**: high priority.

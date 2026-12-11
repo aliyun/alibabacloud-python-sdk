@@ -18,13 +18,13 @@ class DescribeVpnAttachmentsResponseBody(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page when using paging.
+        # The number of entries per page for paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
-        # The list of IPsec-VPN connections that are associated with transit router instances.
+        # The list of IPsec-VPN connections attached to transit router instances.
         self.vpn_attachments = vpn_attachments
 
     def validate(self):
@@ -92,13 +92,14 @@ class DescribeVpnAttachmentsResponseBodyVpnAttachments(DaraModel):
         transit_router_id: str = None,
         transit_router_name: str = None,
         tunnel_bandwidth: str = None,
+        tunnel_inside_ip_version: str = None,
     ):
-        # The type of resource to which the IPsec-VPN connection is attached. The value is **CEN**, which indicates that the IPsec-VPN connection is associated with a transit router instance.
+        # The type of resource to which the IPsec-VPN connection is attached. Valid value: **CEN**, which indicates that the IPsec-VPN connection is attached to a transit router instance.
         self.attach_type = attach_type
-        # Indicates whether the IPsec-VPN connection is associated with a transit router instance that belongs to a different Alibaba Cloud account.
+        # Specifies whether the IPsec-VPN connection is attached to a cross-account transit router instance.
         # 
-        # - **true**: The IPsec-VPN connection is associated with a cross-account transit router instance.
-        # - **false**: The IPsec-VPN connection is not associated with a cross-account transit router instance.
+        # - **true**: yes.
+        # - **false**: no.
         self.cross_account_authorized = cross_account_authorized
         # The description of the IPsec-VPN connection.
         self.description = description
@@ -108,22 +109,24 @@ class DescribeVpnAttachmentsResponseBodyVpnAttachments(DaraModel):
         self.name = name
         # The system tags of the IPsec-VPN connection.
         # 
-        # You can use the system tags to check whether the IPsec-VPN connection supports BGP. You can ignore the other properties.
+        # You can use system tags to check whether the IPsec-VPN connection supports Border Gateway Protocol (BGP). You can ignore other attributes.
         # 
-        # **BGPSupport**: indicates whether the IPsec-VPN connection supports BGP.
-        #    - **true**: Supported.
-        #    - **false**: Not supported.
+        # **BGPSupport**: specifies whether the IPsec-VPN connection supports BGP.
+        #    - **true**: supported.
+        #    - **false**: not supported.
         self.tag = tag
         # The list of tags associated with the IPsec-VPN connection.
         self.tags = tags
-        # The instance ID of the forward routing vRouter to which the IPsec-VPN connection is attached.
+        # The instance ID of the transit router (a vRouter used to forward traffic and manage routing) to which the IPsec-VPN connection is attached.
         self.transit_router_id = transit_router_id
         # The name of the transit router instance.
         self.transit_router_name = transit_router_name
         # The bandwidth specification of a single VPN tunnel. Valid values:
-        # Standard (default): Standard. The default bandwidth is 1 Gbit/s.
-        # Large: Large. The default bandwidth is 3 Gbit/s.
+        # - **Standard** (default): standard. The default bandwidth is 1 Gbps.
+        # - **Large**: large. The default bandwidth is 3 Gbps.
         self.tunnel_bandwidth = tunnel_bandwidth
+        # The inner IP protocol stack version of the tunnel. Valid values: **ipv4** (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+        self.tunnel_inside_ip_version = tunnel_inside_ip_version
 
     def validate(self):
         if self.tags:
@@ -168,6 +171,9 @@ class DescribeVpnAttachmentsResponseBodyVpnAttachments(DaraModel):
         if self.tunnel_bandwidth is not None:
             result['TunnelBandwidth'] = self.tunnel_bandwidth
 
+        if self.tunnel_inside_ip_version is not None:
+            result['TunnelInsideIpVersion'] = self.tunnel_inside_ip_version
+
         return result
 
     def from_map(self, m: dict = None):
@@ -204,6 +210,9 @@ class DescribeVpnAttachmentsResponseBodyVpnAttachments(DaraModel):
 
         if m.get('TunnelBandwidth') is not None:
             self.tunnel_bandwidth = m.get('TunnelBandwidth')
+
+        if m.get('TunnelInsideIpVersion') is not None:
+            self.tunnel_inside_ip_version = m.get('TunnelInsideIpVersion')
 
         return self
 

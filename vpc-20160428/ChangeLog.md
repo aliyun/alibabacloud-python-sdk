@@ -1,3 +1,46 @@
+2026-12-11 Version: 7.5.1
+- Update API CreateVpnAttachment: add request parameters LocalIpv6Subnet.
+- Update API CreateVpnAttachment: add request parameters RemoteIpv6Subnet.
+- Update API CreateVpnAttachment: add request parameters TunnelInsideIpVersion.
+- Update API CreateVpnAttachment: add request parameters TunnelOptionsSpecification.$.TunnelBgpConfig.LocalBgpIpv6.
+- Update API CreateVpnAttachment: add request parameters TunnelOptionsSpecification.$.TunnelBgpConfig.TunnelIpv6Cidr.
+- Update API DescribeVSwitches: add response parameters Body.VSwitches.$.Ipv6Only.
+- Update API DescribeVpnAttachments: add request parameters TunnelInsideIpVersion.
+- Update API DescribeVpnAttachments: add response parameters Body.VpnAttachments.$.TunnelInsideIpVersion.
+- Update API DescribeVpnConnection: add response parameters Body.AdminStatus.
+- Update API DescribeVpnConnection: add response parameters Body.AutoRecoverAfter.
+- Update API DescribeVpnConnection: add response parameters Body.FeatureTag.
+- Update API DescribeVpnConnection: add response parameters Body.LocalIpv6Subnet.
+- Update API DescribeVpnConnection: add response parameters Body.RemoteIpv6Subnet.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelInsideIpVersion.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelOptionsSpecification.$.AdminStatus.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelOptionsSpecification.$.AutoRecoverAfter.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.LocalBgpIpv6.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.PeerBgpIpv6.
+- Update API DescribeVpnConnection: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.TunnelIpv6Cidr.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.AdminStatus.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.AutoRecoverAfter.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.FeatureTag.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.LocalIpv6Subnet.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.RemoteIpv6Subnet.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelInsideIpVersion.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelOptionsSpecification.$.AdminStatus.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelOptionsSpecification.$.AutoRecoverAfter.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelOptionsSpecification.$.TunnelBgpConfig.LocalBgpIpv6.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelOptionsSpecification.$.TunnelBgpConfig.PeerBgpIpv6.
+- Update API DescribeVpnConnections: add response parameters Body.VpnConnections.$.TunnelOptionsSpecification.$.TunnelBgpConfig.TunnelIpv6Cidr.
+- Update API ModifyVpnAttachmentAttribute: add request parameters LocalIpv6Subnet.
+- Update API ModifyVpnAttachmentAttribute: add request parameters RemoteIpv6Subnet.
+- Update API ModifyVpnAttachmentAttribute: add request parameters TunnelOptionsSpecification.$.TunnelBgpConfig.LocalBgpIpv6.
+- Update API ModifyVpnAttachmentAttribute: add request parameters TunnelOptionsSpecification.$.TunnelBgpConfig.TunnelIpv6Cidr.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.LocalIpv6Subnet.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.RemoteIpv6Subnet.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.TunnelInsideIpVersion.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.LocalBgpIpv6.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.PeerBgpIpv6.
+- Update API ModifyVpnAttachmentAttribute: add response parameters Body.TunnelOptionsSpecification.$.TunnelBgpConfig.TunnelIpv6Cidr.
+
+
 2026-12-04 Version: 7.5.0
 - Support API GetAvailableVSwitchCidr.
 

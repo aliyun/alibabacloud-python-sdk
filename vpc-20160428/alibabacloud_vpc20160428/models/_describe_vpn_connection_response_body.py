@@ -10,8 +10,10 @@ from darabonba.model import DaraModel
 class DescribeVpnConnectionResponseBody(DaraModel):
     def __init__(
         self,
+        admin_status: str = None,
         attach_instance_id: str = None,
         attach_type: str = None,
+        auto_recover_after: int = None,
         create_time: int = None,
         cross_account_authorized: bool = None,
         customer_gateway_id: str = None,
@@ -19,13 +21,16 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         enable_dpd: bool = None,
         enable_nat_traversal: bool = None,
         enable_tunnels_bgp: bool = None,
+        feature_tag: str = None,
         ike_config: main_models.DescribeVpnConnectionResponseBodyIkeConfig = None,
         internet_ip: str = None,
         ipsec_config: main_models.DescribeVpnConnectionResponseBodyIpsecConfig = None,
+        local_ipv_6subnet: str = None,
         local_subnet: str = None,
         name: str = None,
         network_type: str = None,
         remote_ca_certificate: str = None,
+        remote_ipv_6subnet: str = None,
         remote_subnet: str = None,
         request_id: str = None,
         resource_group_id: str = None,
@@ -36,6 +41,7 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         transit_router_id: str = None,
         transit_router_name: str = None,
         tunnel_bandwidth: str = None,
+        tunnel_inside_ip_version: str = None,
         tunnel_options_specification: main_models.DescribeVpnConnectionResponseBodyTunnelOptionsSpecification = None,
         vco_health_check: main_models.DescribeVpnConnectionResponseBodyVcoHealthCheck = None,
         vpn_bgp_config: main_models.DescribeVpnConnectionResponseBodyVpnBgpConfig = None,
@@ -43,96 +49,102 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         vpn_gateway_id: str = None,
         zone_no: str = None,
     ):
+        # The administrative enable and disable status. For the single-tunnel mode, the status is returned at the connection level. For the dual-tunnel mode, the status is returned for each tunnel in TunnelOptions[].
+        self.admin_status = admin_status
         # The ID of the Cloud Enterprise Network (CEN) instance to which the transit router instance belongs.
         self.attach_instance_id = attach_instance_id
-        # The type of resource associated with the IPsec-VPN connection. Valid values:
-        # - **CEN**: The IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.
+        # The type of the resource associated with the IPsec-VPN connection. Valid values:
+        # - **CEN**: The IPsec-VPN connection is associated with a transit router instance under a CEN instance.
         # - **NO_ASSOCIATED**: The IPsec-VPN connection is not associated with any resource.
-        # - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway.
+        # - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway instance.
         self.attach_type = attach_type
-        # The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
-        # The timestamp is in UNIX timestamp format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+        # The expected automatic recovery time after the Disable operation is performed and AutoRecoverAfter is specified. The value is a UNIX timestamp in milliseconds. This parameter is not returned if automatic recovery is not configured.
+        self.auto_recover_after = auto_recover_after
+        # The timestamp when the IPsec-VPN connection was created. Unit: milliseconds. The timestamp is in the UNIX format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
-        # Indicates whether the IPsec-VPN connection is associated with a cross-account transit router. Valid values:
+        # Indicates whether the IPsec-VPN connection is associated with a cross-account transit router instance. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.cross_account_authorized = cross_account_authorized
         # The ID of the customer gateway associated with the IPsec-VPN connection.
         self.customer_gateway_id = customer_gateway_id
         # Indicates whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
-        # - **true**: Yes. A reconnection is triggered after the configuration is changed.
+        # - **true**: Yes. A reconnection is triggered after the configuration change is completed.
         # - **false**: No. A reconnection is triggered when traffic is detected.
         self.effect_immediately = effect_immediately
-        # Indicates whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:
-        # - **false**: DPD is disabled.
-        # - **true**: DPD is enabled.
-        # After DPD is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer device is considered disconnected. The IPsec-VPN connection deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+        # Indicates whether the dead peer detection (DPD) feature is enabled for the IPsec-VPN connection. Valid values:
+        # - **false**: Disabled.
+        # - **true**: Enabled.
+        # After the DPD feature is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the Internet Security Association and Key Management Protocol (ISAKMP) security association (SA) and the corresponding IPsec SA. The secure tunnel is also deleted.
         self.enable_dpd = enable_dpd
-        # Indicates whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:
-        # - **true**: NAT traversal is enabled.
-        # - **false**: NAT traversal is disabled.
-        # After NAT traversal is enabled, the verification of the UDP port number is skipped during the IKE negotiation process, and NAT gateway devices in the VPN tunnel can be discovered.
+        # Indicates whether the NAT traversal feature is enabled for the IPsec-VPN connection. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Disabled.
+        # After the NAT traversal feature is enabled, the Internet Key Exchange (IKE) negotiation process skips the verification of the UDP port number and discovers the NAT gateway device in the VPN tunnel.
         self.enable_nat_traversal = enable_nat_traversal
-        # The enabling status of BGP for the tunnel.
-        # 
+        # Indicates whether BGP is enabled for the tunnel. Valid values:
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.enable_tunnels_bgp = enable_tunnels_bgp
+        # The feature tag.
+        self.feature_tag = feature_tag
         # The configuration of Phase 1 negotiations.
         self.ike_config = ike_config
         # The gateway IP address of the IPsec-VPN connection.
         self.internet_ip = internet_ip
         # The configuration of Phase 2 negotiations.
         self.ipsec_config = ipsec_config
-        # The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection.
-        # If multiple CIDR blocks are specified, they are separated by commas (,).
+        # The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
+        self.local_ipv_6subnet = local_ipv_6subnet
+        # The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection. Separate multiple CIDR blocks with commas (,).
         self.local_subnet = local_subnet
         # The name of the IPsec-VPN connection.
         self.name = name
         # The network type of the IPsec-VPN connection. Valid values:
-        # - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
+        # - **public**: Public network. The IPsec-VPN connection establishes an encrypted communication channel over the public network.
         # - **private**: Private network. The IPsec-VPN connection establishes an encrypted communication channel over a private network.
         self.network_type = network_type
         # The CA certificate of the peer.
         self.remote_ca_certificate = remote_ca_certificate
-        # The CIDR block on the data center side of the IPsec-VPN connection.
-        # If multiple CIDR blocks are specified, they are separated by commas (,).
+        # The IPv6 CIDR block on the peer data center side that needs to communicate with the local side in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
+        self.remote_ipv_6subnet = remote_ipv_6subnet
+        # The CIDR block on the data center side. Separate multiple CIDR blocks with commas (,).
         self.remote_subnet = remote_subnet
         # The request ID.
         self.request_id = request_id
-        # The ID of the resource group to which the IPsec-VPN connection belongs.
-        # 
-        # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+        # The ID of the resource group to which the IPsec-VPN connection belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
         self.resource_group_id = resource_group_id
         # The bandwidth specification of the IPsec-VPN connection. Unit: **Mbit/s**.
         self.spec = spec
         # The association status between the IPsec-VPN connection and the transit router instance. Valid values:
         # - **active**: The IPsec-VPN connection is associated with a VPN gateway instance and is in a normal state.
-        # - **init**: The IPsec-VPN connection is not associated with any resource, and the IPsec-VPN connection is being initialized.
-        # - **attaching**: The IPsec-VPN connection is being associated with the transit router instance.
-        # - **attached**: The IPsec-VPN connection is associated with the transit router instance.
-        # - **detaching**: The IPsec-VPN connection is being disassociated from the transit router instance.
-        # - **financialLocked**: The instance is locked due to overdue payments.
+        # - **init**: The IPsec-VPN connection is not associated with any resource and is being initialized.
+        # - **attaching**: The IPsec-VPN connection is being associated with a transit router instance.
+        # - **attached**: The IPsec-VPN connection is associated with a transit router instance.
+        # - **detaching**: The IPsec-VPN connection is being disassociated from a transit router instance.
+        # - **financialLocked**: Locked due to overdue payment.
         # - **provisioning**: The resource is being prepared.
         # - **updating**: The IPsec-VPN connection is being updated.
         # - **upgrading**: The IPsec-VPN connection is being upgraded.
         # - **deleted**: The IPsec-VPN connection is deleted.
         self.state = state
         # The status of the IPsec-VPN connection. Valid values:
-        # - **ike_sa_not_established**: Phase 1 negotiation failed.
-        # - **ike_sa_established**: Phase 1 negotiation succeeded.
-        # - **ipsec_sa_not_established**: Phase 2 negotiation failed.
-        # - **ipsec_sa_established**: Phase 2 negotiation succeeded.
+        # - **ike_sa_not_established**: Phase 1 negotiations failed.
+        # - **ike_sa_established**: Phase 1 negotiations succeeded.
+        # - **ipsec_sa_not_established**: Phase 2 negotiations failed.
+        # - **ipsec_sa_established**: Phase 2 negotiations succeeded.
         self.status = status
         self.tags = tags
-        # The ID of the transit router instance associated with the IPsec-VPN connection.
+        # The instance ID of the transit router associated with the IPsec-VPN connection.
         self.transit_router_id = transit_router_id
-        # The name of the transit router.
+        # The name of the transit router instance.
         self.transit_router_name = transit_router_name
         # The bandwidth specification of a single VPN tunnel. Valid values:
-        # - Standard (default): The standard type. The default bandwidth is 1 Gbps.
-        # - Large: The large type. The default bandwidth is 3 Gbps.
+        # - **Standard**: Standard type. The default bandwidth is 1 Gbit/s. This is the default value.
+        # - **Large**: Large type. The default bandwidth is 3 Gbit/s.
         self.tunnel_bandwidth = tunnel_bandwidth
+        # The inner IP protocol stack version of the tunnel. Valid values: **ipv4** and **ipv6**. Default value: **ipv4**. The value cannot be changed after the tunnel is created.
+        self.tunnel_inside_ip_version = tunnel_inside_ip_version
         self.tunnel_options_specification = tunnel_options_specification
         # The health check information of the IPsec-VPN connection.
         self.vco_health_check = vco_health_check
@@ -140,9 +152,10 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         self.vpn_bgp_config = vpn_bgp_config
         # The ID of the IPsec-VPN connection.
         self.vpn_connection_id = vpn_connection_id
-        # The ID of the VPN gateway instance.
+        # The instance ID of the VPN gateway.
         self.vpn_gateway_id = vpn_gateway_id
         # The ID of the zone where the IPsec-VPN connection is deployed.
+        # 
         # You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the mapping between zone IDs and zones.
         self.zone_no = zone_no
 
@@ -165,11 +178,17 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.admin_status is not None:
+            result['AdminStatus'] = self.admin_status
+
         if self.attach_instance_id is not None:
             result['AttachInstanceId'] = self.attach_instance_id
 
         if self.attach_type is not None:
             result['AttachType'] = self.attach_type
+
+        if self.auto_recover_after is not None:
+            result['AutoRecoverAfter'] = self.auto_recover_after
 
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
@@ -192,6 +211,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         if self.enable_tunnels_bgp is not None:
             result['EnableTunnelsBgp'] = self.enable_tunnels_bgp
 
+        if self.feature_tag is not None:
+            result['FeatureTag'] = self.feature_tag
+
         if self.ike_config is not None:
             result['IkeConfig'] = self.ike_config.to_map()
 
@@ -200,6 +222,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
 
         if self.ipsec_config is not None:
             result['IpsecConfig'] = self.ipsec_config.to_map()
+
+        if self.local_ipv_6subnet is not None:
+            result['LocalIpv6Subnet'] = self.local_ipv_6subnet
 
         if self.local_subnet is not None:
             result['LocalSubnet'] = self.local_subnet
@@ -212,6 +237,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
 
         if self.remote_ca_certificate is not None:
             result['RemoteCaCertificate'] = self.remote_ca_certificate
+
+        if self.remote_ipv_6subnet is not None:
+            result['RemoteIpv6Subnet'] = self.remote_ipv_6subnet
 
         if self.remote_subnet is not None:
             result['RemoteSubnet'] = self.remote_subnet
@@ -243,6 +271,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         if self.tunnel_bandwidth is not None:
             result['TunnelBandwidth'] = self.tunnel_bandwidth
 
+        if self.tunnel_inside_ip_version is not None:
+            result['TunnelInsideIpVersion'] = self.tunnel_inside_ip_version
+
         if self.tunnel_options_specification is not None:
             result['TunnelOptionsSpecification'] = self.tunnel_options_specification.to_map()
 
@@ -265,11 +296,17 @@ class DescribeVpnConnectionResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdminStatus') is not None:
+            self.admin_status = m.get('AdminStatus')
+
         if m.get('AttachInstanceId') is not None:
             self.attach_instance_id = m.get('AttachInstanceId')
 
         if m.get('AttachType') is not None:
             self.attach_type = m.get('AttachType')
+
+        if m.get('AutoRecoverAfter') is not None:
+            self.auto_recover_after = m.get('AutoRecoverAfter')
 
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
@@ -292,6 +329,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         if m.get('EnableTunnelsBgp') is not None:
             self.enable_tunnels_bgp = m.get('EnableTunnelsBgp')
 
+        if m.get('FeatureTag') is not None:
+            self.feature_tag = m.get('FeatureTag')
+
         if m.get('IkeConfig') is not None:
             temp_model = main_models.DescribeVpnConnectionResponseBodyIkeConfig()
             self.ike_config = temp_model.from_map(m.get('IkeConfig'))
@@ -302,6 +342,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
         if m.get('IpsecConfig') is not None:
             temp_model = main_models.DescribeVpnConnectionResponseBodyIpsecConfig()
             self.ipsec_config = temp_model.from_map(m.get('IpsecConfig'))
+
+        if m.get('LocalIpv6Subnet') is not None:
+            self.local_ipv_6subnet = m.get('LocalIpv6Subnet')
 
         if m.get('LocalSubnet') is not None:
             self.local_subnet = m.get('LocalSubnet')
@@ -314,6 +357,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
 
         if m.get('RemoteCaCertificate') is not None:
             self.remote_ca_certificate = m.get('RemoteCaCertificate')
+
+        if m.get('RemoteIpv6Subnet') is not None:
+            self.remote_ipv_6subnet = m.get('RemoteIpv6Subnet')
 
         if m.get('RemoteSubnet') is not None:
             self.remote_subnet = m.get('RemoteSubnet')
@@ -345,6 +391,9 @@ class DescribeVpnConnectionResponseBody(DaraModel):
 
         if m.get('TunnelBandwidth') is not None:
             self.tunnel_bandwidth = m.get('TunnelBandwidth')
+
+        if m.get('TunnelInsideIpVersion') is not None:
+            self.tunnel_inside_ip_version = m.get('TunnelInsideIpVersion')
 
         if m.get('TunnelOptionsSpecification') is not None:
             temp_model = main_models.DescribeVpnConnectionResponseBodyTunnelOptionsSpecification()
@@ -383,23 +432,27 @@ class DescribeVpnConnectionResponseBodyVpnBgpConfig(DaraModel):
     ):
         # The authentication key of the BGP routing protocol.
         self.auth_key = auth_key
-        # The enabling status of the BGP routing protocol. Valid values:
+        # The enabling status of the BGP routing protocol.
+        # 
         # - **true**: Enabled.
+        # 
         # - **false**: Disabled.
         self.enable_bgp = enable_bgp
-        # The autonomous system number on the Alibaba Cloud side.
+        # The autonomous system number (ASN) on the Alibaba Cloud side.
         self.local_asn = local_asn
         # The BGP IP address on the Alibaba Cloud side.
         self.local_bgp_ip = local_bgp_ip
-        # The autonomous system number (ASN) of the peer.
+        # The autonomous system number of the peer.
         self.peer_asn = peer_asn
         # The BGP IP address of the peer.
         self.peer_bgp_ip = peer_bgp_ip
-        # The negotiation status of the BGP routing protocol. Valid values:
+        # The negotiation status of the BGP routing protocol.
+        # 
         # - **success**: Normal.
+        # 
         # - **failed**: Abnormal.
         self.status = status
-        # The BGP CIDR block of the IPsec-VPN connection. The CIDR block must be a subnet of 169.254.0.0/16 with a subnet mask length of 30 bits.
+        # The BGP CIDR block of the IPsec-VPN connection. The CIDR block is a subnet with a subnet mask length of 30 within the 169.254.0.0/16 range.
         self.tunnel_cidr = tunnel_cidr
 
     def validate(self):
@@ -477,22 +530,26 @@ class DescribeVpnConnectionResponseBodyVcoHealthCheck(DaraModel):
     ):
         # The destination IP address.
         self.dip = dip
-        # Indicates whether health checks are enabled for the IPsec-VPN connection. Valid values:
-        # - **false**: Health checks are disabled.
-        # - **true**: Health checks are enabled.
+        # Specifies whether health checks are enabled for the IPsec-VPN connection.
+        # - **false**: Disabled.
+        # 
+        # - **true**: Enabled.
         self.enable = enable
         # The retry interval for health checks. Unit: seconds.
         self.interval = interval
-        # Indicates whether to revoke published routes when a health check fails. Valid values:
-        # - **revoke_route**: Revoke routes.
-        # - **reserve_route**: Do not revoke routes.
+        # Specifies whether to revoke published routes when a health check fails.
+        # 
+        # - **revoke_route**: Revokes the routes.
+        # - **reserve_route**: Retains the routes.
         self.policy = policy
-        # The maximum number of health check retries.
+        # The number of health check retries.
         self.retry = retry
         # The source IP address.
         self.sip = sip
-        # The health check status. Valid values:
+        # The health check status.
+        # 
         # - **failed**: Abnormal.
+        # 
         # - **success**: Normal.
         self.status = status
 
@@ -590,6 +647,8 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecification(DaraModel):
 class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions(DaraModel):
     def __init__(
         self,
+        admin_status: str = None,
+        auto_recover_after: int = None,
         customer_gateway_id: str = None,
         enable_dpd: str = None,
         enable_nat_traversal: str = None,
@@ -605,6 +664,8 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions(D
         tunnel_ipsec_config: main_models.DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelIpsecConfig = None,
         zone_no: str = None,
     ):
+        self.admin_status = admin_status
+        self.auto_recover_after = auto_recover_after
         self.customer_gateway_id = customer_gateway_id
         self.enable_dpd = enable_dpd
         self.enable_nat_traversal = enable_nat_traversal
@@ -633,6 +694,12 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions(D
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.admin_status is not None:
+            result['AdminStatus'] = self.admin_status
+
+        if self.auto_recover_after is not None:
+            result['AutoRecoverAfter'] = self.auto_recover_after
+
         if self.customer_gateway_id is not None:
             result['CustomerGatewayId'] = self.customer_gateway_id
 
@@ -679,6 +746,12 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions(D
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdminStatus') is not None:
+            self.admin_status = m.get('AdminStatus')
+
+        if m.get('AutoRecoverAfter') is not None:
+            self.auto_recover_after = m.get('AutoRecoverAfter')
+
         if m.get('CustomerGatewayId') is not None:
             self.customer_gateway_id = m.get('CustomerGatewayId')
 
@@ -874,16 +947,22 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTu
         bgp_status: str = None,
         local_asn: str = None,
         local_bgp_ip: str = None,
+        local_bgp_ipv_6: str = None,
         peer_asn: str = None,
         peer_bgp_ip: str = None,
+        peer_bgp_ipv_6: str = None,
         tunnel_cidr: str = None,
+        tunnel_ipv_6cidr: str = None,
     ):
         self.bgp_status = bgp_status
         self.local_asn = local_asn
         self.local_bgp_ip = local_bgp_ip
+        self.local_bgp_ipv_6 = local_bgp_ipv_6
         self.peer_asn = peer_asn
         self.peer_bgp_ip = peer_bgp_ip
+        self.peer_bgp_ipv_6 = peer_bgp_ipv_6
         self.tunnel_cidr = tunnel_cidr
+        self.tunnel_ipv_6cidr = tunnel_ipv_6cidr
 
     def validate(self):
         pass
@@ -902,14 +981,23 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTu
         if self.local_bgp_ip is not None:
             result['LocalBgpIp'] = self.local_bgp_ip
 
+        if self.local_bgp_ipv_6 is not None:
+            result['LocalBgpIpv6'] = self.local_bgp_ipv_6
+
         if self.peer_asn is not None:
             result['PeerAsn'] = self.peer_asn
 
         if self.peer_bgp_ip is not None:
             result['PeerBgpIp'] = self.peer_bgp_ip
 
+        if self.peer_bgp_ipv_6 is not None:
+            result['PeerBgpIpv6'] = self.peer_bgp_ipv_6
+
         if self.tunnel_cidr is not None:
             result['TunnelCidr'] = self.tunnel_cidr
+
+        if self.tunnel_ipv_6cidr is not None:
+            result['TunnelIpv6Cidr'] = self.tunnel_ipv_6cidr
 
         return result
 
@@ -924,14 +1012,23 @@ class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTu
         if m.get('LocalBgpIp') is not None:
             self.local_bgp_ip = m.get('LocalBgpIp')
 
+        if m.get('LocalBgpIpv6') is not None:
+            self.local_bgp_ipv_6 = m.get('LocalBgpIpv6')
+
         if m.get('PeerAsn') is not None:
             self.peer_asn = m.get('PeerAsn')
 
         if m.get('PeerBgpIp') is not None:
             self.peer_bgp_ip = m.get('PeerBgpIp')
 
+        if m.get('PeerBgpIpv6') is not None:
+            self.peer_bgp_ipv_6 = m.get('PeerBgpIpv6')
+
         if m.get('TunnelCidr') is not None:
             self.tunnel_cidr = m.get('TunnelCidr')
+
+        if m.get('TunnelIpv6Cidr') is not None:
+            self.tunnel_ipv_6cidr = m.get('TunnelIpv6Cidr')
 
         return self
 
@@ -1013,13 +1110,13 @@ class DescribeVpnConnectionResponseBodyIpsecConfig(DaraModel):
         ipsec_lifetime: int = None,
         ipsec_pfs: str = None,
     ):
-        # The authentication algorithm at the IPsec stage.
+        # The IPsec authentication algorithm.
         self.ipsec_auth_alg = ipsec_auth_alg
-        # The encryption algorithm at the IPsec stage.
+        # The IPsec encryption algorithm.
         self.ipsec_enc_alg = ipsec_enc_alg
-        # The lifetime of the IPsec SA. Unit: seconds.
+        # The IPsec SA lifetime. Unit: seconds.
         self.ipsec_lifetime = ipsec_lifetime
-        # The DH group at the IPsec stage.
+        # The IPsec DH group.
         self.ipsec_pfs = ipsec_pfs
 
     def validate(self):
@@ -1073,28 +1170,28 @@ class DescribeVpnConnectionResponseBodyIkeConfig(DaraModel):
         psk: str = None,
         remote_id: str = None,
     ):
-        # The authentication algorithm at the IKE stage.
+        # The IKE authentication algorithm.
         self.ike_auth_alg = ike_auth_alg
-        # The encryption algorithm at the IKE stage.
+        # The IKE encryption algorithm.
         self.ike_enc_alg = ike_enc_alg
-        # The lifetime of the IKE SA. Unit: seconds.
+        # The IKE SA lifetime. Unit: seconds.
         self.ike_lifetime = ike_lifetime
         # The IKE negotiation mode. Valid values:
-        # - **main**: Main mode. The negotiation process is highly secure.
-        # - **aggressive**: Aggressive mode. The negotiation process is fast and has a high success rate.
+        # - **main**: Main mode. This mode provides high security during the negotiation process.
+        # - **aggressive**: Aggressive mode. This mode features fast negotiation and a high success rate.
         self.ike_mode = ike_mode
-        # The Diffie-Hellman (DH) group at the IKE stage.
+        # The IKE Diffie-Hellman (DH) group.
         self.ike_pfs = ike_pfs
         # The IKE version. Valid values:
         # - **ikev1**
         # - **ikev2**
-        # Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios where multiple CIDR blocks are used.
+        # Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.
         self.ike_version = ike_version
-        # The identifier on the Alibaba Cloud side of the IPsec-VPN connection.
+        # The identifier of the Alibaba Cloud side of the IPsec-VPN connection.
         self.local_id = local_id
         # The pre-shared key.
         self.psk = psk
-        # The identifier of the peer on the data center side of the IPsec-VPN connection.
+        # The identifier of the data center side of the IPsec-VPN connection.
         self.remote_id = remote_id
 
     def validate(self):

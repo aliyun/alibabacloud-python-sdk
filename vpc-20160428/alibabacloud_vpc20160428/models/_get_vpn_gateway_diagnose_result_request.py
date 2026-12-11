@@ -14,13 +14,13 @@ class GetVpnGatewayDiagnoseResultRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+        # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
         self.client_token = client_token
         # The diagnosis ID.
         # 
-        # When you call the [DiagnoseVpnGateway](https://help.aliyun.com/document_detail/469751.html) operation, the system returns the corresponding diagnosis ID.
+        # The system returns the diagnosis ID when you call the [DiagnoseVpnGateway](https://help.aliyun.com/document_detail/2526918.html) operation.
         self.diagnose_id = diagnose_id
         # The region ID of the VPN gateway instance.
         # 
