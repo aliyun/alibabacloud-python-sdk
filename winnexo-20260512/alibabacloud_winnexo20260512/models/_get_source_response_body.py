@@ -58,7 +58,7 @@ class GetSourceResponseBody(DaraModel):
         self.has_unstructured_docs = has_unstructured_docs
         # The status code description.
         self.message = message
-        # The user name.
+        # The username.
         self.name = name
         # The meeting notes content. This field is optional and is used for auxiliary analysis.
         self.notes = notes
@@ -76,13 +76,15 @@ class GetSourceResponseBody(DaraModel):
         self.scope = scope
         # The datasource config. This field is returned only when includeDetails is set to true. The specific fields vary based on the data source type.
         self.settings = settings
-        # The skill output ID, which is included when the output is saved as a resource.
+        # The ID of the skill output. This field is included when the output is saved as a resource.
         self.skill_output_id = skill_output_id
         # The data source ID.
         self.source_id = source_id
-        # The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
+        # The ownership type of the knowledge base. Valid values:
+        # - aliding_kb_doc: Alibaba DingTalk knowledge base document.
+        # - normal: Common knowledge.
         self.source_kind = source_kind
-        # The resource tags. This field is optional and is a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This field is optional and contains a list of JSON strings, such as ["tagA","tagB"].
         self.source_tags = source_tags
         # The resource type.
         self.source_type = source_type
@@ -306,9 +308,9 @@ class GetSourceResponseBodyUnstructuredDocs(DaraModel):
         # - **file**: File.
         # - **folder**: Folder.
         self.file_type = file_type
-        # The session analysis result in the form of an OSS URL. The URL expires in one hour.
+        # The session analysis result in the form of an OSS URL. The URL expires after one hour.
         self.oss_url = oss_url
-        # The DocumentAgent semantic ID.
+        # The semantic ID of DocumentAgent.
         self.semantics_id = semantics_id
 
     def validate(self):
@@ -370,7 +372,7 @@ class GetSourceResponseBodyObjectBindings(DaraModel):
     ):
         # The name of the semantic graph to which the object belongs.
         self.graph_name = graph_name
-        # The ID of the recommended item, which can be a **feedId** or a mini-app ID.
+        # The ID of the recommended item, which can be a **feedId** or a micro-application ID.
         self.object_id = object_id
         # The object type, such as customer. This field has a value only when type is set to mention.
         self.object_type = object_type

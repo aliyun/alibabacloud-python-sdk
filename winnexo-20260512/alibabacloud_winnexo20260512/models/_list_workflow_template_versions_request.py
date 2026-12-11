@@ -16,15 +16,15 @@ class ListWorkflowTemplateVersionsRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration space.
+        # The collaboration workspace ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The ID of the template.
+        # The template ID.
         # 
         # This parameter is required.
         self.template_id = template_id

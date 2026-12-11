@@ -14,21 +14,21 @@ class PreviewGroupSourceRequest(DaraModel):
         source_id: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The project group ID.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The data source ID.
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
+        # The tenant ID. This is a common parameter. Explicitly pass this parameter by using --tenant-id in winnexo-cli.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -19,7 +19,7 @@ class CreateGroupFeishuChatResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # The group chat ID.
+        # The DingTalk group chat ID.
         self.chat_id = chat_id
         # The error code.
         self.code = code
@@ -37,9 +37,9 @@ class CreateGroupFeishuChatResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The source project ID.
+        # The original project ID.
         self.source_id = source_id
-        # The signing status. Valid values:
+        # The signing status.
         # - CREATED: Created but not signed.
         # - SUCCESS: Signed successfully.
         # - STOP: Terminated.

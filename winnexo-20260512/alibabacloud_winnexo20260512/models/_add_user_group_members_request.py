@@ -16,19 +16,19 @@ class AddUserGroupMembersRequest(DaraModel):
         user_group_id: str = None,
         user_ids: List[int] = None,
     ):
-        # The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The tenant ID. This is a common parameter. You can explicitly pass this parameter by using the `--tenant-id` option in winnexo-cli.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using `--tenant-id`.
         self.tenant_id = tenant_id
         # The ID of the target user group.
         # 
         # This parameter is required.
         self.user_group_id = user_group_id
-        # The list of platform user IDs to be added. You can specify one or more user IDs. Duplicate IDs are processed in an idempotent manner.
+        # The list of platform user IDs to be added. You can specify one or more user IDs. Duplicate IDs are processed idempotently.
         # 
         # This parameter is required.
         self.user_ids = user_ids

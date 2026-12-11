@@ -32,23 +32,23 @@ class PreviewOutputFileResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The text content. This parameter is used for the CONTENT type.
+        # The text content. This parameter is used when the preview type is CONTENT.
         self.content = content
-        # Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.
+        # Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.
         self.degraded = degraded
         # The expiration time of the download ticket.
         self.download_expires_at = download_expires_at
         # The short-term signed download URL for the output. You can send a GET request to this URL before it expires.
         self.download_url = download_url
-        # The file name extension. This parameter is used for the OSS_IMM type.
+        # The file name extension. This parameter is used when the preview type is OSS_IMM.
         self.file_ext = file_ext
-        # The modification time in ISO 8601 format.
+        # The modification time in ISO8601 format.
         self.gmt_modified = gmt_modified
         # The output name.
         self.item_name = item_name
         # The output item type. Valid values: ppt, html, document, picture, slides, video, audio, email, and others.
         self.item_type = item_type
-        # The message.
+        # The prompt message.
         self.message = message
         # The output item ID.
         self.output_item_id = output_item_id
@@ -56,7 +56,7 @@ class PreviewOutputFileResponseBody(DaraModel):
         self.preview_expires_at = preview_expires_at
         # The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.
         self.preview_type = preview_type
-        # The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.
+        # The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.
         self.preview_url = preview_url
         # The read state. Valid values: AVAILABLE, PRUNED, PENDING, and UNVERSIONED.
         self.read_state = read_state
@@ -222,9 +222,9 @@ class PreviewOutputFileResponseBodyVersion(DaraModel):
         updated_at: str = None,
         version_no: int = None,
     ):
-        # The number of remaining seats.
+        # The number of available seats.
         self.availability = availability
-        # Specifies whether the model supports initiating multiple tool calls in a single response.
+        # Specifies whether the model supports multiple tool calls in a single response.
         self.capabilities = capabilities
         # The content revision number.
         self.content_revision = content_revision
@@ -329,17 +329,17 @@ class PreviewOutputFileResponseBodyVersionCapabilities(DaraModel):
         can_save_as_knowledge: bool = None,
         can_share: bool = None,
     ):
-        # Specifies whether the version can be opened in a browser.
+        # Indicates whether the version can be opened in a browser.
         self.can_browser_open = can_browser_open
-        # Specifies whether the version can be downloaded.
+        # Indicates whether the version can be downloaded.
         self.can_download = can_download
-        # Specifies whether the course can be edited or deleted.
+        # Indicates whether the course can be edited or deleted.
         self.can_edit = can_edit
-        # Specifies whether the version can be restored to the latest version.
+        # Indicates whether the version can be restored to the latest version.
         self.can_restore = can_restore
-        # Specifies whether the version can be saved as knowledge.
+        # Indicates whether the version can be saved as knowledge.
         self.can_save_as_knowledge = can_save_as_knowledge
-        # Specifies whether the version can be shared.
+        # Indicates whether the version can be shared.
         self.can_share = can_share
 
     def validate(self):
@@ -409,7 +409,7 @@ class PreviewOutputFileResponseBodySlides(DaraModel):
         self.slide_id = slide_id
         # The slide order.
         self.slide_index = slide_index
-        # The signing status. Valid values:
+        # The contract signing status. Valid values:
         # - CREATED: Created but not signed.
         # - SUCCESS: Signed.
         # - STOP: Terminated.

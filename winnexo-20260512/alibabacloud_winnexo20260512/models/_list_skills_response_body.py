@@ -22,7 +22,7 @@ class ListSkillsResponseBody(DaraModel):
         self.code = code
         # The list of skill cards.
         self.items = items
-        # The prompt message.
+        # The message.
         self.message = message
         # The page number.
         self.page = page
@@ -120,9 +120,9 @@ class ListSkillsResponseBodyItems(DaraModel):
         self.description = description
         # The execution mode, such as CODE_AGENT or SYSTEM.
         self.execute_mode = execute_mode
-        # Specifies whether global access is allowed.
+        # Specifies whether the skill is globally accessible.
         self.global_access = global_access
-        # Specifies whether unpublished draft modifications exist.
+        # Specifies whether unpublished draft changes exist.
         self.has_draft_changes = has_draft_changes
         # The file name.
         self.name = name

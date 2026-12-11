@@ -20,11 +20,11 @@ class ReplaceSourceFileResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The OSS persistence address of the file after the replacement.
+        # The OSS persistence address of the file after replacement.
         self.file_path = file_path
-        # The OSS persistence address of the file after the replacement.
+        # The OSS persistence address of the file after replacement.
         self.file_public_url = file_public_url
-        # The file record ID after the replacement.
+        # The file record ID after replacement.
         self.file_record_id = file_record_id
         # The status code description.
         self.message = message
@@ -38,7 +38,7 @@ class ReplaceSourceFileResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The data source type. The value is fixed as FILE.
+        # The data source type. The value is fixed to FILE.
         self.source_type = source_type
         # The data source status after reparsing.
         self.status = status

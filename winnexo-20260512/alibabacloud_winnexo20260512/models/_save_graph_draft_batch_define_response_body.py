@@ -111,13 +111,13 @@ class SaveGraphDraftBatchDefineResponseBodyItems(DaraModel):
         resource_type: str = None,
         source_type: str = None,
     ):
-        # The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
+        # The hash of the draft content itself. The value is a 64-character SHA-256 hexadecimal string.
         self.base_content_hash = base_content_hash
         # The version number of the active schema on which the draft is based.
         self.base_schema_version = base_schema_version
         # The unique ID of the draft change, which is referenced when revoking or publishing the draft.
         self.draft_change_id = draft_change_id
-        # The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
+        # The hash of the online content on which the draft is based when saved, which serves as the draft starting point. The value is a 64-character SHA-256 hexadecimal string.
         self.draft_content_hash = draft_content_hash
         # The element type. Only text is supported.
         # 
@@ -127,7 +127,7 @@ class SaveGraphDraftBatchDefineResponseBodyItems(DaraModel):
         self.gmt_modified = gmt_modified
         # The operation type.
         self.operation_type = operation_type
-        # The resource name during agent runtime.
+        # The resource name in the agent runtime.
         # 
         # This parameter is required.
         self.resource_name = resource_name

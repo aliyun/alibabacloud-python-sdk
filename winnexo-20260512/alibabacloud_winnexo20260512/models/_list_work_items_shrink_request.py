@@ -22,33 +22,33 @@ class ListWorkItemsShrinkRequest(DaraModel):
         scope: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The business status filter, which supports seven states.
+        # The business statuses to filter by.
         self.business_statuses_shrink = business_statuses_shrink
         # The collaboration workspace ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The work item type filter.
+        # The work item types to filter by.
         self.item_types_shrink = item_types_shrink
         # The keyword for fuzzy search in the title or description.
         self.keyword = keyword
-        # The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are specified.
+        # The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are provided.
         self.max_results = max_results
-        # The pagination token, which is obtained from the nextToken value returned in the previous response. This parameter takes precedence over page if both are specified.
+        # The pagination token returned from the previous response. This parameter takes precedence over page if both are provided.
         self.next_token = next_token
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserId. If both are provided, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The page number. This parameter is ignored if nextToken is specified.
+        # The page number. This parameter is ignored if nextToken is provided.
         self.page = page
         # The number of entries per page. Valid values: 1 to 100.
         self.page_size = page_size
-        # The priority filter.
+        # The priorities to filter by.
         self.priorities_shrink = priorities_shrink
-        # The personal scope filter.
+        # The personal scope to filter by.
         self.scope = scope
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

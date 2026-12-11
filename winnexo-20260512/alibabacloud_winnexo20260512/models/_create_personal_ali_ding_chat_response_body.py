@@ -18,7 +18,7 @@ class CreatePersonalAliDingChatResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # The ID of the DingTalk group chat session.
+        # The ID of the group chat session in DingTalk.
         self.chat_id = chat_id
         # The status code.
         self.code = code
@@ -34,13 +34,13 @@ class CreatePersonalAliDingChatResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The source project ID.
+        # The original project ID.
         self.source_id = source_id
         # The call status. Valid values:
-        # - **PENDING**: Awaiting acknowledgment.
-        # - **SUCCESS**: Success.
+        # - **PENDING**: Waiting for receipt.
+        # - **SUCCESS**: Successful.
         # - **FAILED**: Failed.
-        # - **TIMEOUT**: Timeout.
+        # - **TIMEOUT**: Timed out.
         self.status = status
 
     def validate(self):

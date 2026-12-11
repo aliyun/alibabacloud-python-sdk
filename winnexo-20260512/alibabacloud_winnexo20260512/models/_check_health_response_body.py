@@ -22,7 +22,7 @@ class CheckHealthResponseBody(DaraModel):
         self.caller_type = caller_type
         # The response status code.
         self.code = code
-        # The name of the active digital employee. This parameter is empty if not configured.
+        # The name of the current effective digital employee. This field is empty if no digital employee is configured.
         self.digital_employee_name = digital_employee_name
         # The description of the status code.
         self.message = message

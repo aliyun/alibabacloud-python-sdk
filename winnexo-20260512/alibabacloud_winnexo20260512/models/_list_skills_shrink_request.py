@@ -19,7 +19,7 @@ class ListSkillsShrinkRequest(DaraModel):
         tags_shrink: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The binding status. Valid values: BOUND (bound) and UNBOUND (unbound global skills). Must be specified together with operatingObjectName.
         self.bind_status = bind_status
@@ -29,11 +29,11 @@ class ListSkillsShrinkRequest(DaraModel):
         self.filter_type = filter_type
         # The search keyword. Supports fuzzy search by API name or exact search by API ID.
         self.keyword = keyword
-        # The name of the digital employee. Used to calculate the CodeAgent allowedSkills whitelist based on binding relationships.
+        # The name of the digital worker. Used to calculate the CodeAgent allowedSkills whitelist based on the binding relationship.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The current page number.
         self.page = page

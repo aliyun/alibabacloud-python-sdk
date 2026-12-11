@@ -12,9 +12,9 @@ class RevokeAgentUsersResponseBody(DaraModel):
         request_id: str = None,
         revoked_count: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
+        # The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
         self.code = code
-        # The error message. This parameter is empty if the request is successful.
+        # The error description. This parameter is empty if the request is successful.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id

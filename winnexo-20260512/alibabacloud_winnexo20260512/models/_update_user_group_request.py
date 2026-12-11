@@ -17,25 +17,25 @@ class UpdateUserGroupRequest(DaraModel):
         user_group_id: str = None,
         user_group_name: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The new description of the user group. If this parameter is not specified, the description is not modified.
+        # The new description of the user group. If not provided, the description is not modified.
         self.description = description
-        # Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null parentId.
+        # Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null `parentId`.
         self.move_to_root = move_to_root
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The ID of the new parent user group. If this parameter is not specified, the user group is not moved. If this parameter is explicitly set to null, the user group is moved to the root node.
+        # The ID of the new parent user group. If not provided, the user group is not moved. If explicitly set to `null`, the user group is moved to the root node.
         self.parent_id = parent_id
-        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using `--tenant-id`.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using `--tenant-id`.
         self.tenant_id = tenant_id
         # The ID of the target user group.
         # 
         # This parameter is required.
         self.user_group_id = user_group_id
-        # The new name of the user group. If this parameter is not specified, the name is not modified.
+        # The new name of the user group. If not provided, the name is not modified.
         self.user_group_name = user_group_name
 
     def validate(self):

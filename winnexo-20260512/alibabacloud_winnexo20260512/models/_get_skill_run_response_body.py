@@ -33,13 +33,13 @@ class GetSkillRunResponseBody(DaraModel):
         self.created_at = created_at
         # The error code. This parameter is returned only when the status is Failed.
         self.error_code = error_code
-        # The error description. This parameter is returned only when the status is Failed.
+        # The error message. This parameter is returned only when the status is Failed.
         self.error_message = error_message
-        # The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
+        # The time when the task finished execution. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
         self.finished_at = finished_at
         # The list of execution logs. This parameter is returned only when IncludeLogs is set to true.
         self.logs = logs
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The progress percentage. This parameter is valid only when the status is Running.
         self.progress = progress
@@ -47,7 +47,7 @@ class GetSkillRunResponseBody(DaraModel):
         self.progress_message = progress_message
         # The request ID.
         self.request_id = request_id
-        # The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.
+        # The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.
         self.result = result
         # The ID of the asynchronous task.
         self.run_id = run_id
@@ -55,11 +55,11 @@ class GetSkillRunResponseBody(DaraModel):
         self.skill_code = skill_code
         # The skill name.
         self.skill_name = skill_name
-        # The time when the task started. The time is in the ISO 8601 format.
+        # The time when the task started execution. The time is in the ISO 8601 format.
         self.started_at = started_at
         # The execution status. Valid values: Running, Succeeded, Failed, and Cancelled.
         self.status = status
-        # The LLM token usage statistics. This parameter is returned only when the status is Succeeded.
+        # The large language model (LLM) token usage statistics. This parameter is returned only when the status is Succeeded.
         self.usage = usage
 
     def validate(self):

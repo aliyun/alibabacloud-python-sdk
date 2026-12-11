@@ -18,17 +18,17 @@ class ListGroupDirectoriesRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the visible directory in the current workspace. If this parameter is omitted or set to root, the root directory of the workspace is queried. For the first query, the existing service is used to initialize the internal root directory.
+        # The ID of the visible directory in the current workspace. If this parameter is omitted or set to root, the workspace root is queried. For the initial query, the internal root directory is initialized by using the existing service.
         self.directory_id = directory_id
         # The ID of the collaboration workspace.
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The field by which to sort the results. Valid values: name, gmt_create, and gmt_modified.
+        # The field used for sorting. Valid values: name, gmt_create, and gmt_modified.
         self.sort_field = sort_field
         # The sort order. Valid values: asc and desc.
         self.sort_order = sort_order

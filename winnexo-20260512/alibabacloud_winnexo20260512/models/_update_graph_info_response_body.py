@@ -15,15 +15,15 @@ class UpdateGraphInfoResponseBody(DaraModel):
         request_id: str = None,
         updated: bool = None,
     ):
-        # The business description of the graph. If this parameter is not specified, the value is an empty string.
+        # The business description of the graph. If not configured, this parameter is an empty string.
         self.business_profile = business_profile
         # The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The display name.
         self.display_name = display_name
-        # The name of the graph.
+        # The graph name.
         self.graph_name = graph_name
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

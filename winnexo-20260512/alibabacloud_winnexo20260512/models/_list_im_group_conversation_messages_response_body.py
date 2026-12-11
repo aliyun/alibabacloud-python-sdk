@@ -18,19 +18,19 @@ class ListImGroupConversationMessagesResponseBody(DaraModel):
         next_cursor: str = None,
         request_id: str = None,
     ):
-        # 调用失败时返回的业务错误码。
+        # The business error code returned when the call fails.
         self.code = code
-        # 本次查询的 Winnexo 会话 ID。
+        # The ID of the Winnexo conversation queried in this request.
         self.conversation_id = conversation_id
-        # 分页时返回。true 表示还有更早一页，即使当前页消息数组为空也可继续翻页。
+        # Returned during pagination. A value of true indicates that an older page exists. You can continue to paginate even if the message array on the current page is empty.
         self.has_more = has_more
-        # 调用失败时返回的错误说明。
+        # The error message returned when the call fails.
         self.message = message
-        # 不传分页参数时返回完整可见历史。分页时返回当前页，页内按时间线正序排列。当页可见消息为空时仍可能有更早的数据，请以 hasMore 为准。
+        # The visible message history. If no pagination parameters are passed, the complete visible history is returned. If pagination is used, the current page is returned, with entries sorted in chronological order. Even if the visible messages on the current page are empty, older data may still exist. Refer to the hasMore field to determine whether more data exists.
         self.messages = messages
-        # 分页时返回。将该值作为下一次查询的 cursor，以读取同一会话更早一页。最后一页为空。
+        # Returned during pagination. Pass this value as the cursor in the next query to read the older page of the same conversation. This field is empty on the last page.
         self.next_cursor = next_cursor
-        # 本次 API 请求的标识，用于排查调用问题。
+        # The ID of the API request. Used to troubleshoot call issues.
         self.request_id = request_id
 
     def validate(self):
@@ -121,45 +121,45 @@ class ListImGroupConversationMessagesResponseBodyMessages(DaraModel):
         update_at: int = None,
         user_feedback: str = None,
     ):
-        # 站内原始消息正文。助手消息可能是包含问数过程、工具调用和最终回答的 JSON 字符串。
+        # The original in-site message body. For assistant messages, this may be a JSON string containing the data querying procedure, tool invocation, and final answer.
         self.content = content
-        # 是否在此消息之后清空过模型会话上下文。
+        # Specifies whether the model conversation context was cleared after this message.
         self.context_cleared = context_cleared
-        # 智能排查会话的分段标记。carried_context 表示从原会话带入的历史上下文，diagnosis 表示本次排查产生的消息。
+        # The segment marker for intelligent troubleshooting conversations. A value of carried_context indicates the historical context carried over from the original conversation, and diagnosis indicates the messages generated during this troubleshooting session.
         self.diagnosis_segment = diagnosis_segment
-        # 当前会话继承历史的直接来源。
+        # The direct source of the inherited history for the current conversation.
         self.fork_source = fork_source
-        # 是否为分享续聊时复制的历史消息。
+        # Specifies whether the message is a historical message copied when continuing a shared conversation.
         self.from_share = from_share
-        # 消息 ID。
+        # The message ID.
         self.id = id
-        # 此消息是否为继承历史中的最后一条消息。
+        # Specifies whether this message is the last message in the inherited history.
         self.is_fork_boundary = is_fork_boundary
-        # 消息扩展信息。用户消息的 segments 和 context_items 可携带用于历史回显的引用与批注。
+        # The extended information of the message. The segments and context_items fields of user messages can carry references and annotations for history display.
         self.metadata = metadata
-        # 消息对象类型。
+        # The message object type.
         self.object = object
-        # 消息在会话中的角色。
+        # The role of the message in the conversation.
         self.role = role
-        # 对应助手轮次的用量摘要。
+        # The usage summary for the corresponding assistant turn.
         self.round_usage = round_usage
-        # 消息发送者的头像地址。没有头像时为空。
+        # The avatar URL of the message sender. Empty if no avatar is available.
         self.sender_avatar = sender_avatar
-        # 消息发送者的标识。
+        # The identifier of the message sender.
         self.sender_id = sender_id
-        # 消息发送者的展示名。
+        # The display name of the message sender.
         self.sender_name = sender_name
-        # 发送者类别。user 表示用户，assistant 表示助手，system 表示系统，unknown 表示未知。
+        # The sender type. A value of user indicates a user, assistant indicates an assistant, system indicates the system, and unknown indicates an unknown sender.
         self.sender_type = sender_type
-        # 分享来源用户的展示名。
+        # The display name of the user who shared the conversation.
         self.share_user_name = share_user_name
-        # 消息处理状态。completed 表示消息已处理完成。
+        # The processing status of the message. A value of completed indicates that the message has been processed.
         self.status = status
-        # 消息处理链路的追踪 ID。未记录时为空。
+        # The trace ID of the message processing pipeline. Empty if not recorded.
         self.trace_id = trace_id
-        # 消息更新时间，使用 Unix 时间戳，单位为秒。
+        # The update time of the message. The value is a UNIX timestamp in seconds.
         self.update_at = update_at
-        # 当前用户对消息的反馈类型。LIKE 表示点赞，DISLIKE 表示点踩，CANCEL 表示取消反馈。
+        # The feedback type of the current user on the message. A value of LIKE indicates a thumbs-up, DISLIKE indicates a thumbs-down, and CANCEL indicates canceled feedback.
         self.user_feedback = user_feedback
 
     def validate(self):
@@ -308,11 +308,11 @@ class ListImGroupConversationMessagesResponseBodyMessagesRoundUsage(DaraModel):
         total_credit_cost: str = None,
         used_models: List[str] = None,
     ):
-        # 用量统计状态。pending 表示统计中，ready 表示已就绪，unavailable 表示不可用。
+        # The usage statistics status. A value of pending indicates that statistics are being calculated, ready indicates that statistics are ready, and unavailable indicates that statistics are unavailable.
         self.status = status
-        # 本轮消耗的 Credit 数量，以十进制字符串返回。
+        # The number of credits consumed in this turn, returned as a decimal string.
         self.total_credit_cost = total_credit_cost
-        # 本轮使用的模型标识列表。
+        # The list of model identifiers used in this turn.
         self.used_models = used_models
 
     def validate(self):
@@ -355,13 +355,13 @@ class ListImGroupConversationMessagesResponseBodyMessagesForkSource(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # 来源对象是否仍存在且可被当前调用方访问。
+        # Specifies whether the source object still exists and is accessible to the current caller.
         self.available = available
-        # 继承来源对象的 ID。
+        # The ID of the inheritance source object.
         self.id = id
-        # 继承来源对象的标题。未记录时为空。
+        # The title of the inheritance source object. Empty if not recorded.
         self.title = title
-        # 继承来源类型，可为会话、任务执行或技能输出。
+        # The type of the inheritance source, which can be a conversation, task execution, or skill output.
         self.type = type
 
     def validate(self):

@@ -20,7 +20,7 @@ class GetScheduledTaskPushOptionsResponseBody(DaraModel):
         self.channels = channels
         # The status code.
         self.code = code
-        # The prompt message displayed when no third-party account is bound.
+        # The prompt displayed when no third-party account is bound.
         self.empty_hint = empty_hint
         # The message.
         self.message = message
@@ -93,10 +93,10 @@ class GetScheduledTaskPushOptionsResponseBodyChannels(DaraModel):
         self.channel_name = channel_name
         # The notification method. Valid values:
         # 
-        # - **hdm_alarm_sms**: SMS
-        # - **dingtalk**: DingTalk chatbot
-        # - **hdm_alarm_sms_and_email**: SMS and email
-        # - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
+        # - **hdm_alarm_sms**: SMS.
+        # - **dingtalk**: DingTalk chatbot.
+        # - **hdm_alarm_sms_and_email**: SMS and email.
+        # - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
         # 
         # This parameter is required.
         self.channel_type = channel_type
@@ -170,7 +170,7 @@ class GetScheduledTaskPushOptionsResponseBodyChannelsMethods(DaraModel):
     ):
         # The reason why the option is disabled.
         self.disabled_reason = disabled_reason
-        # Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
+        # Indicates whether the feature is enabled. This parameter is available when type is set to web_search.
         # 
         # This parameter is required.
         self.enabled = enabled

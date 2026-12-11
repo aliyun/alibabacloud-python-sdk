@@ -23,7 +23,7 @@ class CreateGroupAliDingChatRequest(DaraModel):
         tenant_id: str = None,
         update_frequency: main_models.CreateGroupAliDingChatRequestUpdateFrequency = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed with the identity of the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The chat ID, typically used for JSSDK.
         # 
@@ -39,23 +39,23 @@ class CreateGroupAliDingChatRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The start time for collecting chat records.
+        # The start time of chat history collection.
         # 
         # This parameter is required.
         self.history_start_time = history_start_time
-        # The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
+        # The content of the meeting notes (optional), which is used for auxiliary analysis.
         self.notes = notes
-        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
+        # The name of the digital employee (the name of the operating object, optional).
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+        # The resource tags (optional). The value is a JSON array of strings, such as ["tagA","tagB"].
         self.source_tags = source_tags
-        # The effective tenant ID.
+        # The ID of the tenant.
         self.tenant_id = tenant_id
-        # The feature update frequency.
+        # The update frequency.
         self.update_frequency = update_frequency
 
     def validate(self):

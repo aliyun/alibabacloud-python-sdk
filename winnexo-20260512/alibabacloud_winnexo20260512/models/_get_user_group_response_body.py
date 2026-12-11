@@ -25,7 +25,7 @@ class GetUserGroupResponseBody(DaraModel):
         self.members = members
         # The description of the status code.
         self.message = message
-        # **The parent user group information. This field is empty for the root node.**
+        # **The parent user group information. This is empty for the root node.**
         self.parent_group = parent_group
         # The request ID.
         self.request_id = request_id

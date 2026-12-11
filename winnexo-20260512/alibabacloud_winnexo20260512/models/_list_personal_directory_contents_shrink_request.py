@@ -19,7 +19,7 @@ class ListPersonalDirectoryContentsShrinkRequest(DaraModel):
         source_types_shrink: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The directory ID.
         # 
@@ -27,21 +27,21 @@ class ListPersonalDirectoryContentsShrinkRequest(DaraModel):
         self.directory_id = directory_id
         # The name of the digital employee.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The page number. Default value: 1.
         self.page = page
-        # The page size.
+        # The number of items per page.
         self.page_size = page_size
         # The field by which to sort the returned results. Valid values:
         # 
-        # - event_time: the event creation time
-        # - event_execute_start_time: the event execution time
-        # - event_execute_finish_time: the event completion time
+        # - event_time: the event creation time.
+        # - event_execute_start_time: the event execution time.
+        # - event_execute_finish_time: the event completion time.
         self.sort_field = sort_field
-        # The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.
+        # The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
         self.sort_order = sort_order
         # The list of service source types.
         self.source_types_shrink = source_types_shrink

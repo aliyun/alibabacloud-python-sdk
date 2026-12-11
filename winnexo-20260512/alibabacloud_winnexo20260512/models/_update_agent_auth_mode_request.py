@@ -14,21 +14,21 @@ class UpdateAgentAuthModeRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token (issued by the console). If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The authorization mode.
         # 
         # This parameter is required.
         self.auth_mode = auth_mode
-        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
+        # The name of the digital employee (operating object name, optional).
         # 
         # This parameter is required.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The ID of the tenant where the operation takes effect.
+        # The ID of the effective tenant.
         self.tenant_id = tenant_id
 
     def validate(self):

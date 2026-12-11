@@ -22,7 +22,7 @@ class ListTenantDirectoryResponseBody(DaraModel):
         self.code = code
         # The file information.
         self.items = items
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The page number. Default value: 1. Minimum value: 1. Maximum value: 200.
         self.page = page

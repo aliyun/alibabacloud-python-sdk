@@ -22,7 +22,7 @@ class PreviewGroupSourceResponseBody(DaraModel):
         self.code = code
         # The text content. This parameter is used for the CONTENT type.
         self.content = content
-        # Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
+        # Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.
         self.degraded = degraded
         # The file name extension. This parameter is used for the OSS_IMM type.
         self.file_ext = file_ext
@@ -34,7 +34,7 @@ class PreviewGroupSourceResponseBody(DaraModel):
         self.preview_type = preview_type
         # The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
         self.preview_url = preview_url
-        # The public download URL, which is the URL of the downloadable file.
+        # The public download URL, which is the URL of the file available for download.
         self.public_url = public_url
         # The request ID.
         self.request_id = request_id

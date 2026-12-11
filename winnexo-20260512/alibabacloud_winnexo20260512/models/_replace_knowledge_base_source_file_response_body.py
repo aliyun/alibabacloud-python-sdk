@@ -20,9 +20,9 @@ class ReplaceKnowledgeBaseSourceFileResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The OSS persistent storage address of the replacement file.
+        # The OSS persistence address of the replacement file.
         self.file_path = file_path
-        # The OSS persistent storage address of the replacement file.
+        # The OSS persistence address of the replacement file.
         self.file_public_url = file_public_url
         # The ID of the replacement file record.
         self.file_record_id = file_record_id

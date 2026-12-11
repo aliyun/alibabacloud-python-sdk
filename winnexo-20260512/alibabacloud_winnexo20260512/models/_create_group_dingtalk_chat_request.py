@@ -23,9 +23,9 @@ class CreateGroupDingtalkChatRequest(DaraModel):
         tenant_id: str = None,
         update_frequency: main_models.CreateGroupDingtalkChatRequestUpdateFrequency = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The chat ID, which is generally used for JSSDK.
+        # The chat ID. This parameter is typically used for JSSDK.
         # 
         # This parameter is required.
         self.chat_id = chat_id
@@ -45,17 +45,17 @@ class CreateGroupDingtalkChatRequest(DaraModel):
         self.history_start_time = history_start_time
         # The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
         self.notes = notes
-        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
+        # The name of the digital employee. This parameter is optional and represents the name of the operating object.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The source tags.
         self.source_tags = source_tags
-        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id
-        # The feature update frequency.
+        # The update frequency.
         self.update_frequency = update_frequency
 
     def validate(self):
@@ -168,8 +168,8 @@ class CreateGroupDingtalkChatRequestUpdateFrequency(DaraModel):
         # The cron expression for the timed scheduling node.
         self.cron = cron
         # Specifies whether the throttling rule is enabled. Valid values:
-        # - true: Enabled.
-        # - false: Disabled.
+        # - true: The rule is enabled.
+        # - false: The rule is disabled.
         self.enabled = enabled
         # The preset mode. You can ignore this parameter.
         self.preset = preset

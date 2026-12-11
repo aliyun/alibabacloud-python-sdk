@@ -19,7 +19,7 @@ class ListAliDingGroupMessagesResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # Indicates whether there is a next page.
+        # Specifies whether there is a next page.
         self.has_more = has_more
         # The file information.
         self.items = items
@@ -111,9 +111,9 @@ class ListAliDingGroupMessagesResponseBodyItems(DaraModel):
         # - **MARKDOWN**: Markdown message.
         # - **ACTIONCARD**: Card message.
         # 
-        # > Message buttons are not supported in Markdown messages.
+        # > Markdown messages cannot use message buttons.
         self.message_type = message_type
-        # The DingTalk ID of the enterprise customer service representative.
+        # The DingTalk ID of the customer service representative.
         self.sender_id = sender_id
         # The name of the message sender.
         self.sender_name = sender_name
@@ -200,13 +200,13 @@ class ListAliDingGroupMessagesResponseBodyItemsAttachments(DaraModel):
         self.attachment_type = attachment_type
         # The execution duration of the asynchronous task.
         self.duration_ms = duration_ms
-        # The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
+        # The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.
         self.file_name = file_name
-        # The file size in **bytes**.
+        # The file size in bytes.
         self.file_size = file_size
         # The thumbnail height in pixels.
         self.height = height
-        # The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
+        # The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
         self.mime_type = mime_type
         # The image width in pixels.
         self.width = width

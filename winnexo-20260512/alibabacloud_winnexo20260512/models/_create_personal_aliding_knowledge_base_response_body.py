@@ -21,9 +21,9 @@ class CreatePersonalAlidingKnowledgeBaseResponseBody(DaraModel):
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
-        # The creation time in ISO8601 format.
+        # The creation time in ISO 8601 format.
         self.gmt_create = gmt_create
-        # The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
+        # The knowledge base URL, which is echoed from the request parameter for caller alignment.
         self.kb_url = kb_url
         # The returned message.
         self.message = message

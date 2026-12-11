@@ -22,9 +22,9 @@ class ListUserVisibleKnowledgeBaseContentsResponseBody(DaraModel):
         self.code = code
         # The list of skill cards.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
-        # The page number. Default value: 1. The pages start from page 1.
+        # The page number. Default value: 1. Pages start from 1.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size
@@ -139,7 +139,7 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.item_id = item_id
         # The item type.
         self.item_type = item_type
-        # Indicates whether the resource has a pending knowledge base submission record for approval.
+        # Specifies whether the resource has a pending knowledge base submission record for approval.
         self.kb_submission_pending = kb_submission_pending
         # The name of the modifier.
         self.modifier_name = modifier_name
@@ -147,13 +147,13 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItems(DaraModel):
         self.name = name
         # The object bindings.
         self.object_bindings = object_bindings
-        # The visibility mode of the knowledge base for digital workers.
+        # The visibility mode of the knowledge base for digital employees.
         self.oo_visibility_mode = oo_visibility_mode
-        # Indicates whether the resource is read-only.
+        # Specifies whether the resource is read-only.
         self.read_only = read_only
         # The sharing information.
         self.share_infos = share_infos
-        # Indicates whether shared access is allowed.
+        # Specifies whether shared access is allowed.
         self.shared = shared
         # The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_failed_count = source_failed_count
@@ -335,17 +335,17 @@ class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos(DaraModel)
     ):
         # The ID of the Ray job.
         self.submission_id = submission_id
-        # The user ID of the submitter.
+        # The user ID of the timesheet submitter.
         self.submitter_id = submitter_id
         # The name of the submitter.
         self.submitter_name = submitter_name
-        # The ID of the target directory.
+        # The target directory ID.
         self.target_directory_id = target_directory_id
-        # The name of the target directory.
+        # The target directory name.
         self.target_directory_name = target_directory_name
-        # The ID of the root directory of the target enterprise knowledge base.
+        # The target enterprise knowledge base root directory ID.
         self.target_kb_root_directory_id = target_kb_root_directory_id
-        # The name of the target enterprise knowledge base.
+        # The target enterprise knowledge base name.
         self.target_kb_root_directory_name = target_kb_root_directory_name
 
     def validate(self):

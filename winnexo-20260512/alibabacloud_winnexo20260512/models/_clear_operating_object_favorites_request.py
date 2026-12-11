@@ -21,7 +21,7 @@ class ClearOperatingObjectFavoritesRequest(DaraModel):
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # The object type, such as customer. This parameter has a value when type is set to mention.
+        # The object type, such as customer. This parameter has a value when the type is mention.
         # 
         # This parameter is required.
         self.object_type = object_type
@@ -29,11 +29,11 @@ class ClearOperatingObjectFavoritesRequest(DaraModel):
         # 
         # This parameter is required.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The ID of the tenant.
+        # The tenant ID.
         self.tenant_id = tenant_id
 
     def validate(self):

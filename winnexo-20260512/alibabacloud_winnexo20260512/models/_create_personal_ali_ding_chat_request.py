@@ -22,9 +22,9 @@ class CreatePersonalAliDingChatRequest(DaraModel):
         tenant_id: str = None,
         update_frequency: main_models.CreatePersonalAliDingChatRequestUpdateFrequency = None,
     ):
-        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the DingTalk group chat session.
+        # The ID of the group chat session in DingTalk.
         # 
         # This parameter is required.
         self.chat_id = chat_id
@@ -38,17 +38,17 @@ class CreatePersonalAliDingChatRequest(DaraModel):
         # 
         # This parameter is required.
         self.history_start_time = history_start_time
-        # The content of meeting notes (optional), which is used for auxiliary analysis.
+        # The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
         self.notes = notes
         # The name of the digital employee (the name of the operating object, optional).
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
         self.source_tags = source_tags
-        # The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id
         # The feature update frequency.
         self.update_frequency = update_frequency
@@ -156,9 +156,9 @@ class CreatePersonalAliDingChatRequestUpdateFrequency(DaraModel):
     ):
         # The cron expression for the timed scheduling node.
         self.cron = cron
-        # **Enable or disable**
+        # **Enable/Disable**
         self.enabled = enabled
-        # The preset mode, which can be ignored.
+        # The preset mode. You can ignore this parameter.
         self.preset = preset
 
     def validate(self):

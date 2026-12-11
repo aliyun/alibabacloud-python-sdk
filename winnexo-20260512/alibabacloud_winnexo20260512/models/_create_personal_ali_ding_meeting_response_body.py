@@ -33,10 +33,10 @@ class CreatePersonalAliDingMeetingResponseBody(DaraModel):
         self.scope = scope
         # The unique identifier on the business system side, which is the business ID.
         self.source_id = source_id
-        # The signing status. Valid values:
-        # - CREATED: Created but not signed.
-        # - SUCCESS: Signed successfully.
-        # - STOP: Terminated.
+        # The contract status. Valid values:
+        # - CREATED: Created but not contracted.
+        # - SUCCESS: Contracted successfully.
+        # - STOP: Contract terminated.
         self.status = status
 
     def validate(self):

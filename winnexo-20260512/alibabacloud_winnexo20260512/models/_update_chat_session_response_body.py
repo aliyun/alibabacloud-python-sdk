@@ -15,9 +15,9 @@ class UpdateChatSessionResponseBody(DaraModel):
         request_id: str = None,
         session: main_models.UpdateChatSessionResponseBodySession = None,
     ):
-        # The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
+        # The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
         self.code = code
-        # The error description. This field is empty if the request is successful.
+        # The error message. This parameter is empty if the request is successful.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
@@ -88,7 +88,7 @@ class UpdateChatSessionResponseBodySession(DaraModel):
         self.created_at = created_at
         # The message ID.
         self.id = id
-        # Indicates whether the session has expired, which means the creation time is more than 30 days ago.
+        # Indicates whether the creation time is more than 30 days ago.
         self.is_expired = is_expired
         # The associated object ID.
         self.metadata = metadata
@@ -98,7 +98,7 @@ class UpdateChatSessionResponseBodySession(DaraModel):
         self.object = object
         # The associated object ID.
         self.object_id = object_id
-        # The operation object name.
+        # The name of the operation object.
         self.operating_object_name = operating_object_name
         # The title.
         self.title = title

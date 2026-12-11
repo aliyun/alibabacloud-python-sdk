@@ -39,7 +39,7 @@ class CreateGroupFeishuDocRequest(DaraModel):
         # 
         # This parameter is required.
         self.group_id = group_id
-        # The mirror name.
+        # The name.
         self.name = name
         # The meeting notes content. This parameter is optional and is used for auxiliary analysis.
         self.notes = notes
@@ -47,15 +47,15 @@ class CreateGroupFeishuDocRequest(DaraModel):
         self.object_bindings = object_bindings
         # The name of the operation object.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
+        # The resource tags. This parameter is optional. Specify a JSON string list, such as ["tagA","tagB"].
         self.source_tags = source_tags
         # The synchronization settings.
         self.sync_config = sync_config
-        # The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
+        # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

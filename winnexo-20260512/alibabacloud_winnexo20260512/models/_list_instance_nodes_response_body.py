@@ -19,7 +19,7 @@ class ListInstanceNodesResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The physical workflow instance ID, which is the planId.
+        # The physical workflow instance ID (planId).
         self.instance_id = instance_id
         # The error description.
         self.message = message
@@ -105,15 +105,15 @@ class ListInstanceNodesResponseBodyNodes(DaraModel):
         status: str = None,
         wait_type: str = None,
     ):
-        # The conclusion of the node result. This parameter is empty if there is no conclusion.
+        # The conclusion of the node result. Empty if there is no conclusion.
         self.conclusion = conclusion
-        # The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
+        # The total number of seconds from the first run to the terminal state. Empty if the time is missing.
         self.duration = duration
-        # The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
+        # The time when the node was first run. Empty for historical or unrun nodes.
         self.entered_at = entered_at
-        # The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
+        # The time when the node actually entered the terminal state. Empty if the node has not finished.
         self.finished_at = finished_at
-        # The display name of the node handler. This parameter is empty if the handler is unknown.
+        # The display name of the node owner. Empty if unknown.
         self.handler = handler
         # The lane position of the node in the workflow graph.
         self.lane = lane
@@ -129,7 +129,7 @@ class ListInstanceNodesResponseBodyNodes(DaraModel):
         self.rank = rank
         # The original running status of the node, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
         self.status = status
-        # The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
+        # The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.
         self.wait_type = wait_type
 
     def validate(self):

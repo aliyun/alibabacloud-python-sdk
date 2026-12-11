@@ -33,9 +33,9 @@ class SyncOrgStructureRequest(DaraModel):
         self.departments = departments
         # The list of members. This parameter is required when syncMembers is set to true.
         self.members = members
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The platform type. Valid values: saml, oauth2, and custom.
         # 
@@ -43,7 +43,7 @@ class SyncOrgStructureRequest(DaraModel):
         self.platform_type = platform_type
         # The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
         self.sso_settings_id = sso_settings_id
-        # Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.
+        # Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.
         self.sync_members = sync_members
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id
@@ -146,11 +146,11 @@ class SyncOrgStructureRequestMembers(DaraModel):
         dept_id: str = None,
         name: str = None,
     ):
-        # The user identifier. In SAML scenarios, this is the email address or UPN, which must match rbj_user_account.account_id.
+        # The user identifier. In SAML scenarios, this is the email address or UPN, and it must match rbj_user_account.account_id.
         self.account_id = account_id
         # The ID of the department to which the member belongs. The value must correspond to a deptId in departments.
         self.dept_id = dept_id
-        # The user display name. This parameter is optional.
+        # The user name. This parameter is optional and used for display purposes.
         self.name = name
 
     def validate(self):

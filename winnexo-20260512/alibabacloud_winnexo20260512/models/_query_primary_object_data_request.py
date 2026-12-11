@@ -19,19 +19,19 @@ class QueryPrimaryObjectDataRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the request is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The keyword for search. It matches the name field by default. If the description field is defined in the schema, it also matches the description field.
+        # The keyword for search. The keyword always matches the name field. If the description field is defined in the schema, the keyword also matches the description field.
         self.keyword = keyword
-        # Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited identifier.
+        # Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited flag.
         self.only_favorites = only_favorites
         # The operating object name, such as customer_1.
         # 
         # This parameter is required.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The page number, starting from 1.
+        # The page number. Pages start from 1.
         self.page = page
         # The number of entries per page. Valid values: 1 to 100.
         self.page_size = page_size

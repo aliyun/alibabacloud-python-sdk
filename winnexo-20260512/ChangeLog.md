@@ -1,3 +1,19 @@
+2026-12-11 Version: 1.14.0
+- Support API AddCollaborationGroupAgents.
+- Support API AddCollaborationGroupMembers.
+- Support API CreateAgent.
+- Support API CreateCollaborationGroup.
+- Support API GetAgent.
+- Support API GetCollaborationGroup.
+- Support API GetCollaborationGroupBusinessScopeOptions.
+- Support API RemoveCollaborationGroupAgents.
+- Support API RemoveCollaborationGroupMembers.
+- Support API SetCollaborationGroupBusinessScope.
+- Support API UpdateAgent.
+- Support API UpdateCollaborationGroup.
+- Support API UpdateCollaborationGroupAgents.
+
+
 2026-12-07 Version: 1.13.0
 - Support API SubmitWorkflowNodeMessage.
 - Update API SendAsyncChatMessage: add request parameters mcpCredentialParameters.

@@ -23,7 +23,7 @@ class GetSourceUploadSignatureResponseBody(DaraModel):
         self.code = code
         # The message type. Valid values: Text and Markdown.
         self.content_type = content_type
-        # The validity period of the task, in seconds.
+        # The validity period of the task in seconds.
         self.expires_in = expires_in
         # The publicly accessible URL of the DingTalk online document.
         self.file_public_url = file_public_url

@@ -18,7 +18,7 @@ class OfflineAnnouncementResponseBody(DaraModel):
     ):
         # The business ID of the announcement.
         self.announcement_id = announcement_id
-        # Indicates whether a change was made.
+        # Indicates whether the status is changed.
         self.changed = changed
         # The status code.
         self.code = code
@@ -28,7 +28,7 @@ class OfflineAnnouncementResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The status of the re-parsed data source.
+        # The data source status after reparsing.
         self.status = status
         # The updater.
         self.updated_by = updated_by

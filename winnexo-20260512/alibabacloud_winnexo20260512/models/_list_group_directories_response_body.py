@@ -24,7 +24,7 @@ class ListGroupDirectoriesResponseBody(DaraModel):
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
-        # The number of returned directories, which is equal to the length of the directories array.
+        # The number of returned directories, which equals the length of the directories array.
         self.total_count = total_count
 
     def validate(self):
@@ -93,13 +93,13 @@ class ListGroupDirectoriesResponseBodyDirectories(DaraModel):
         self.description = description
         # The directory ID, which includes the queried root directory and its descendants.
         self.directory_id = directory_id
-        # The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
+        # The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.
         self.directory_type = directory_type
         # The directory name.
         self.name = name
-        # The parent directory ID. This value is empty for the internal root directory of the workspace.
+        # The parent directory ID. This parameter is empty for the internal root of the workspace.
         self.parent_directory_id = parent_directory_id
-        # Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
+        # Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.
         self.read_only = read_only
 
     def validate(self):

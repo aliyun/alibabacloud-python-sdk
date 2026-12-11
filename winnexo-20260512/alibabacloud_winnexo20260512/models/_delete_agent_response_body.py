@@ -13,15 +13,15 @@ class DeleteAgentResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # 数字员工 ID，使用十进制字符串
+        # The digital employee ID. Use a decimal string.
         self.agent_id = agent_id
-        # 业务执行状态码，成功时为 200
+        # The business execution status code. The value is 200 if the operation is successful.
         self.code = code
-        # 是否已删除数字员工和专属关联
+        # Indicates whether the digital employee and the exclusive associations are deleted.
         self.deleted = deleted
-        # 业务结果描述，失败时包含错误说明
+        # The business result description. It contains error details if the operation fails.
         self.message = message
-        # 本次请求的追踪标识
+        # The tracking ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -17,7 +17,7 @@ class ExportWorkflowTemplateResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The error message.
+        # The error description.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
@@ -76,9 +76,9 @@ class ExportWorkflowTemplateResponseBodyTemplate(DaraModel):
     ):
         # The description of the template.
         self.description = description
-        # The node dependency edges. Each item contains from and to fields that reference stable stepIds.
+        # The node dependency edges. Each item contains from and to fields that reference stable step IDs.
         self.edges = edges
-        # The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
+        # The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
         self.layout = layout
         # The name of the template.
         self.name = name
@@ -166,19 +166,19 @@ class ExportWorkflowTemplateResponseBodyTemplateSteps(DaraModel):
         self.name = name
         # The name of the agent owner.
         self.owner_agent_name = owner_agent_name
-        # The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
+        # The owner type. Valid values: MEMBER (human) and AGENT (agent).
         self.owner_type = owner_type
         # The user ID of the human owner.
         self.owner_user_id = owner_user_id
-        # Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
+        # Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
         self.review_output = review_output
-        # The list of user IDs for the reviewers.
+        # The list of user IDs of the reviewers.
         self.reviewer_user_ids = reviewer_user_ids
         # The sort order of the step.
         self.sort_order = sort_order
         # The processing instructions for the step.
         self.specification = specification
-        # An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
+        # An ordered array of segments that supports text, mention, skill, app, files, and web_search. This preserves the referenced identities and order.
         self.specification_json = specification_json
         # The ID of the step.
         self.step_id = step_id

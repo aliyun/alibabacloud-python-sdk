@@ -12,7 +12,7 @@ class BatchCancelTodosResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The actual number of invalidated items. For idempotent repeated calls, the value is 0.
+        # The actual number of invalidated items. The value is 0 for idempotent repeated calls.
         self.cancelled_count = cancelled_count
         # The business status code. A value of 200 indicates success.
         self.code = code

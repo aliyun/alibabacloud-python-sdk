@@ -77,7 +77,7 @@ class SetWorkItemPinnedResponseBody(DaraModel):
         self.can_rename = can_rename
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The ID of the collaboration workspace.
+        # The ID of the collaboration space.
         self.collaboration_group_id = collaboration_group_id
         # The list of user IDs of the collaborators.
         self.collaborator_user_ids = collaborator_user_ids
@@ -107,7 +107,7 @@ class SetWorkItemPinnedResponseBody(DaraModel):
         self.item_type = item_type
         # The time when the work item last entered the processing state, in ISO 8601 format.
         self.last_processing_at = last_processing_at
-        # Indicates whether the topic is a free exploration topic during the compatibility period.
+        # Indicates whether the topic is a legacy free exploration topic during the compatibility period.
         self.legacy_topic = legacy_topic
         # The list of user IDs of the visible members.
         self.member_user_ids = member_user_ids
@@ -141,7 +141,7 @@ class SetWorkItemPinnedResponseBody(DaraModel):
         self.title = title
         # The time zone when the task was triggered.
         self.trigger_timezone = trigger_timezone
-        # The time when the task was triggered, in ISO 8601 format.
+        # The trigger time of the task, in ISO 8601 format.
         self.triggered_at = triggered_at
         # The optimistic version number.
         self.version = version
@@ -151,7 +151,7 @@ class SetWorkItemPinnedResponseBody(DaraModel):
         self.visibility_source = visibility_source
         # The ID of the work item.
         self.work_item_id = work_item_id
-        # The workflow status projection (four states).
+        # The four-state workflow projection.
         self.workflow_status = workflow_status
         # The list of IDs of the bound workflow templates.
         self.workflow_template_ids = workflow_template_ids
@@ -481,7 +481,7 @@ class SetWorkItemPinnedResponseBodyAttachments(DaraModel):
         self.attachment_id = attachment_id
         # The content type.
         self.content_type = content_type
-        # The access URL of the attachment (OpenAPI 302 redirect).
+        # The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
         self.ref_url = ref_url
         # The resource ID of the attachment.
         self.resource_id = resource_id

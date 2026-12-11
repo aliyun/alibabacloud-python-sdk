@@ -30,7 +30,7 @@ class ListGroupDirectoryResponseBody(DaraModel):
         self.page_size = page_size
         # The request tracking ID.
         self.request_id = request_id
-        # The total number of items before pagination after filtering, including matched physical content and referenced content.
+        # The total number of entries before pagination after filtering, including matched physical content and referenced content.
         self.total_count = total_count
 
     def validate(self):
@@ -115,9 +115,9 @@ class ListGroupDirectoryResponseBodyItems(DaraModel):
         source_status: str = None,
         source_type: str = None,
     ):
-        # The name of the directory creator or the resource submitter.
+        # The name of the user who created the directory or submitted the resource.
         self.creator_name = creator_name
-        # The directory ownership category. The output of the service is used, such as normal.
+        # The category to which the directory belongs. The output of the service is used, such as normal.
         self.directory_kind = directory_kind
         # The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
         self.directory_type = directory_type
@@ -129,7 +129,7 @@ class ListGroupDirectoryResponseBodyItems(DaraModel):
         self.item_id = item_id
         # The content type. Valid values: directory and resource.
         self.item_type = item_type
-        # The name of the user who last modified the item.
+        # The name of the user who last modified the content.
         self.modifier_name = modifier_name
         # The name of the content.
         self.name = name
@@ -137,11 +137,11 @@ class ListGroupDirectoryResponseBodyItems(DaraModel):
         self.object_bindings = object_bindings
         # Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
         self.read_only = read_only
-        # The resource ownership category. The output of the service is used.
+        # The category to which the resource belongs. The output of the service is used.
         self.source_kind = source_kind
-        # The resource parsing status. This parameter has a value for resource items.
+        # The parsing status of the resource. This parameter has a value only for resource items.
         self.source_status = source_status
-        # The resource type. This parameter has a value for resource items. The type display rules of the service are used.
+        # The resource type. This parameter has a value only for resource items. The type display rules of the service are used.
         self.source_type = source_type
 
     def validate(self):

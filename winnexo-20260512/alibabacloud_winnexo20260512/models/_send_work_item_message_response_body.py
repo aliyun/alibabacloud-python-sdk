@@ -15,7 +15,7 @@ class SendWorkItemMessageResponseBody(DaraModel):
         user_message_id: str = None,
         work_item_id: str = None,
     ):
-        # The business status code. The value is 200 for success, or a backend error code for failure.
+        # The business status code. A value of 200 indicates success. Other values indicate backend error codes.
         self.code = code
         # The error description. This parameter is empty if the request is successful.
         self.message = message

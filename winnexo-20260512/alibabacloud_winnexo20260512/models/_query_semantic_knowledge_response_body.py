@@ -14,7 +14,7 @@ class QuerySemanticKnowledgeResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id

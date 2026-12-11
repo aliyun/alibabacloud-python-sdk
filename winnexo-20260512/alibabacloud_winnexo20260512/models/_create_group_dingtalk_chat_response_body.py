@@ -19,7 +19,7 @@ class CreateGroupDingtalkChatResponseBody(DaraModel):
         source_id: str = None,
         status: str = None,
     ):
-        # The chat ID, which is generally used for JSSDK.
+        # The chat ID. This parameter is typically used for JSSDK.
         self.chat_id = chat_id
         # The status code.
         self.code = code
@@ -29,7 +29,7 @@ class CreateGroupDingtalkChatResponseBody(DaraModel):
         self.gmt_create = gmt_create
         # The project group ID.
         self.group_id = group_id
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The image name.
         self.name = name
@@ -37,7 +37,7 @@ class CreateGroupDingtalkChatResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The data source ID, which is unique within the tenant.
+        # The data source ID. The ID is unique within the tenant.
         self.source_id = source_id
         # The signing status. Valid values:
         # - CREATED: Created but not signed.

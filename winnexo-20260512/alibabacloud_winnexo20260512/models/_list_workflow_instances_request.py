@@ -21,21 +21,21 @@ class ListWorkflowInstancesRequest(DaraModel):
         status: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The exact requirement ID.
         self.business_id = business_id
-        # The ID of the collaboration space.
+        # The collaboration space ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The exact external initiator tag.
+        # The exact external initiator label.
         self.initiator = initiator
         # The keyword used to search titles or requirement IDs.
         self.keyword = keyword
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The page number. Pages start from 1.
         self.page = page
@@ -43,9 +43,9 @@ class ListWorkflowInstancesRequest(DaraModel):
         self.page_size = page_size
         # The field used for sorting.
         self.sort_by = sort_by
-        # The sorting direction.
+        # The sort direction.
         self.sort_order = sort_order
-        # The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.
+        # The status used to filter instances. Valid values: Running, Completed, Failed, and Terminated.
         self.status = status
         # The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
         self.tenant_id = tenant_id

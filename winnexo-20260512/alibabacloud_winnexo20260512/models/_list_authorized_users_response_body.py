@@ -23,7 +23,7 @@ class ListAuthorizedUsersResponseBody(DaraModel):
         self.code = code
         # The details.
         self.items = items
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -115,15 +115,13 @@ class ListAuthorizedUsersResponseBodyItems(DaraModel):
         self.granted_by = granted_by
         # The ID of the grantee.
         self.grantee_id = grantee_id
-        # The authorization object type. Valid values:
-        # - USER: User.
-        # - USER_GROUP: User group.
+        # The authorization object type. Valid values: USER, USER_GROUP.
         self.grantee_type = grantee_type
         # The Operation logs ID.
         self.id = id
         # The number of members.
         self.member_count = member_count
-        # The permission member types. Valid values:
+        # The permission member type. Valid values:
         # 
         # - **ORG**: Enterprise.
         # 

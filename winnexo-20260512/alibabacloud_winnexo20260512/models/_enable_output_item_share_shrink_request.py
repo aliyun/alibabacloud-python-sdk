@@ -20,21 +20,23 @@ class EnableOutputItemShareShrinkRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The output item ID.
+        # The ID of the output item.
         self.output_item_id = output_item_id
-        # The output item name. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and a prompt is returned to use outputItemId instead.
+        # The name of the output item. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and you are prompted to use outputItemId instead.
         self.output_item_name = output_item_name
         # The session ID used for exact filtering. The length is 1 to 128 characters. This parameter applies to common sessions, skill sessions, and the executionId of task executions.
         self.session_id = session_id
-        # The sharing scope. Valid values: PUBLIC (accessible to all users) and SPECIFIED (accessible to specified users or user groups).
+        # The sharing scope. Valid values:
+        # - PUBLIC: Accessible to all users.
+        # - SPECIFIED: Accessible to specified users or user groups.
         self.share_access_type = share_access_type
-        # The list of user group IDs for the specified scope.
+        # The list of user group IDs within the specified scope.
         self.share_user_group_ids_shrink = share_user_group_ids_shrink
-        # The list of platform user IDs for the specified scope.
+        # The list of platform user IDs within the specified scope.
         self.share_user_ids_shrink = share_user_ids_shrink
         # The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
         self.tenant_id = tenant_id

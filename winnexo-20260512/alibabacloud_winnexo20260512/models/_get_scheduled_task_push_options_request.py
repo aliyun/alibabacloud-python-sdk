@@ -16,15 +16,15 @@ class GetScheduledTaskPushOptionsRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+        # The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.
         self.collaboration_group_id = collaboration_group_id
-        # The name of the currently active digital employee. This parameter is empty if no digital employee is configured.
+        # The name of the active digital employee. This parameter is empty if no digital employee is configured.
         self.digital_employee_name = digital_employee_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

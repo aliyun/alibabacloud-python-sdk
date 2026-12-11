@@ -22,7 +22,7 @@ class ListUsersResponseBody(DaraModel):
         self.code = code
         # The user information.
         self.items = items
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The current page number.
         self.page = page

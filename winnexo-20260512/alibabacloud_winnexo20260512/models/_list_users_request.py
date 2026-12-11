@@ -22,7 +22,7 @@ class ListUsersRequest(DaraModel):
     ):
         # The list of cloud account IDs.
         self.account_ids = account_ids
-        # The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # Specifies whether the account is activated. Valid values:
         # - **true**: Activated.
@@ -30,19 +30,19 @@ class ListUsersRequest(DaraModel):
         self.is_active = is_active
         # The keyword for searching products. Fuzzy match is supported.
         self.keyword = keyword
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The page number.
         self.page = page
         # The number of entries to return per page.
         # 
-        # > The maximum number of entries per page is 30.
+        # > The maximum number of entries returned per page is 30.
         self.page_size = page_size
         # The list of new system role codes. This list fully replaces the existing roles and must contain at least one role. Valid values: SUPER_ADMIN, SYSTEM_ADMIN, SEMANTIC_ADMIN, SKILL_ADMIN, KB_ADMIN, AGENT_ADMIN, and APPLICATION_USER.
         self.role_codes = role_codes
-        # The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

@@ -28,7 +28,7 @@ class QuerySourceUsageSummaryResponseBody(DaraModel):
         self.retrieved_source_count = retrieved_source_count
         # The number of rows in the source data.
         self.source_count = source_count
-        # The number of times the source has been used in agents.
+        # The number of times the source is used in agents.
         self.usage_count = usage_count
         # The deduplicated number of sources with usage events.
         self.used_source_count = used_source_count

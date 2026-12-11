@@ -16,19 +16,19 @@ class UploadChatFileRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If passed, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The content type of the file. Valid values:
-        # - **image**: image
-        # - **document**: general document
-        # - **alidoc**: AliDoc
-        # - **text**: text
-        # - **video**: video
-        # - **audio**: audio
-        # - **archive**: archive
-        # - **app**: application
-        # - **link**: shortcut
-        # - **other**: other
+        # - **image**: Image.
+        # - **document**: General document.
+        # - **alidoc**: AliDoc.
+        # - **text**: Text.
+        # - **video**: Video.
+        # - **audio**: Audio.
+        # - **archive**: Archive.
+        # - **app**: Application.
+        # - **link**: Shortcut.
+        # - **other**: Other.
         self.content_type = content_type
         # The full path name of the file.
         # 
@@ -38,11 +38,11 @@ class UploadChatFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_url = file_url
-        # The name of the digital employee (operating object name). This parameter is optional.
+        # The name of the digital employee (the operating object name, optional).
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The ID of the effective tenant.
         self.tenant_id = tenant_id

@@ -21,7 +21,7 @@ class CreateGroupPublicUrlResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The ID of the folder.
+        # The directory ID.
         self.directory_id = directory_id
         # The creation time.
         self.gmt_create = gmt_create
@@ -33,13 +33,13 @@ class CreateGroupPublicUrlResponseBody(DaraModel):
         self.name = name
         # The URL of the web page.
         self.original_url = original_url
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The scope of permissions.
+        # The permission scope.
         self.scope = scope
-        # The ID of the source.
+        # The source ID.
         self.source_id = source_id
-        # The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+        # The refund status. If a refund is in progress, you must query to confirm the refund status. Valid values:
         # - SUCCESS: All operations succeeded.
         # - FAIL: Failed.
         # - WAIT_PAY: Waiting for refund.

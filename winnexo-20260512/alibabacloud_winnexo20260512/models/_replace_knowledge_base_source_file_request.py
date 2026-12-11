@@ -18,11 +18,11 @@ class ReplaceKnowledgeBaseSourceFileRequest(DaraModel):
         source_id: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If this parameter is specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.
         self.file_name = file_name
-        # The OSS persistent storage address of the replacement file.
+        # The OSS persistence address of the replacement file.
         # 
         # This parameter is required.
         self.file_path = file_path
@@ -34,17 +34,17 @@ class ReplaceKnowledgeBaseSourceFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.file_record_id = file_record_id
-        # Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which means the task is enqueued asynchronously.
+        # Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which indicates that the task is enqueued asynchronously.
         self.force_sync = force_sync
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The ID of the FILE data source to be replaced in the enterprise knowledge base.
         # 
         # This parameter is required.
         self.source_id = source_id
-        # The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+        # The tenant ID. This is a common parameter. Pass it explicitly by using --tenant-id in winnexo-cli.
         self.tenant_id = tenant_id
 
     def validate(self):

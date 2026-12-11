@@ -16,21 +16,21 @@ class SubmitWorkflowNodeMessageResponseBody(DaraModel):
         request_id: str = None,
         user_message_id: str = None,
     ):
-        # 业务状态码，成功为200
+        # The business status code. A value of 200 indicates success.
         self.code = code
-        # 节点已有会话ID
+        # The existing session ID of the node.
         self.conversation_id = conversation_id
-        # 当前物理计划ID
+        # The current physical plan ID.
         self.instance_id = instance_id
-        # 业务状态说明
+        # The business status description.
         self.message = message
-        # 工作流节点key
+        # The workflow node key.
         self.node_id = node_id
-        # 消息已入队，可继续查询节点详情
+        # Indicates whether the message is queued. You can continue to query the node details.
         self.queued = queued
-        # 请求追踪ID
+        # The request tracking ID.
         self.request_id = request_id
-        # 已持久化的用户消息ID
+        # The ID of the persisted user message.
         self.user_message_id = user_message_id
 
     def validate(self):

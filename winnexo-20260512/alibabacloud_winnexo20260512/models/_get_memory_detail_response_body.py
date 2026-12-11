@@ -18,11 +18,11 @@ class GetMemoryDetailResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The list of groups for automatically collected memories. If no automatic memories exist, this is an empty array.
+        # The list of groups for automatically collected memories. An empty array is returned if no automatic memories exist.
         self.groups = groups
         # The error description.
         self.message = message
-        # The manually added memory from profile.md. It includes the full content, existence status, and modification time.
+        # The manually added memory from profile.md, including the full content, existence status, and modification time.
         self.profile = profile
         # The request tracking ID.
         self.request_id = request_id
@@ -89,11 +89,11 @@ class GetMemoryDetailResponseBodyProfile(DaraModel):
         exists: bool = None,
         gmt_modified: int = None,
     ):
-        # The full body of the manual memory. If the memory has never been saved, this is an empty string.
+        # The full body of the manual memory. An empty string is returned if the memory has not been saved.
         self.content = content
-        # Indicates whether profile.md exists. If the memory has never been saved, the value is false.
+        # Indicates whether profile.md exists. The value is false if the file has not been saved.
         self.exists = exists
-        # The last modification time of profile.md, in UNIX seconds. If the file does not exist or its metadata cannot be retrieved, the value is null.
+        # The last modification time of profile.md as a UNIX timestamp in seconds. The value is null if the file does not exist or its metadata cannot be retrieved.
         self.gmt_modified = gmt_modified
 
     def validate(self):
@@ -135,11 +135,11 @@ class GetMemoryDetailResponseBodyGroups(DaraModel):
         items: List[main_models.GetMemoryDetailResponseBodyGroupsItems] = None,
         type: str = None,
     ):
-        # The last modification time of the group, in UNIX seconds. If no files exist, the value is null.
+        # The last modification time of the group as a UNIX timestamp in seconds. The value is null if no files exist.
         self.gmt_modified = gmt_modified
-        # The list of automatic memory entries under this type. If no entries exist, this is an empty array.
+        # The list of automatic memory items under this type. An empty array is returned if no items exist.
         self.items = items
-        # The automatic memory type. Valid values: user, feedback, reference, and project.
+        # The type of the automatic memory. Valid values: user, feedback, reference, and project.
         self.type = type
 
     def validate(self):
@@ -192,9 +192,9 @@ class GetMemoryDetailResponseBodyGroupsItems(DaraModel):
     ):
         # The body of the automatic memory, excluding the YAML frontmatter.
         self.content = content
-        # The additional description of the automatic memory. If no description is available, this is an empty string.
+        # The additional description of the automatic memory. An empty string is returned if no description is available.
         self.description = description
-        # The unique identifier of the automatic memory entry, which is the relative OSS path.
+        # The unique identifier of the automatic memory item, which is a relative OSS path.
         self.id = id
         # The title of the automatic memory, derived from the file metadata or file name.
         self.title = title

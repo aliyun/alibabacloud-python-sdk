@@ -25,13 +25,13 @@ class GetGraphSchemaResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.
+        # The registered schema ID of the active QueryAgent corresponding to the graph. The value is null if the schema is not registered.
         self.schema_id = schema_id
         # The version.
         # 
         # This parameter is required.
         self.schema_version = schema_version
-        # The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.
+        # The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
         # 
         # This parameter is required.
         self.yaml_edit = yaml_edit

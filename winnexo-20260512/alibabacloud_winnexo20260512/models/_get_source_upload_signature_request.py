@@ -18,23 +18,23 @@ class GetSourceUploadSignatureRequest(DaraModel):
         scope: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The message type. Valid values: Text and Markdown.
         self.content_type = content_type
-        # The expiration time of the signed URL, in seconds. Default value: 3600.
+        # The expiration time of the signed URL in seconds. Default value: 3600.
         self.expires = expires
         # The name of the file.
         # 
         # This parameter is required.
         self.filename = filename
-        # The ID of the collaboration space passed from the frontend. This parameter is required when scope is set to group, and must be a space accessible to the current user. It is written to the OSS path for positioning. The value must be 1 to 64 characters in length and can contain only letters, digits, underscores (_), and hyphens (-). This parameter is not used for other scope values.
+        # The ID of the collaboration space passed from the frontend. This parameter is required when scope is set to group. The space must be accessible to the current user and is used to locate the OSS write path. The value must be 1 to 64 characters in length and can contain only letters, digits, underscores, and hyphens. This parameter is not used for other scope values.
         self.group_id = group_id
-        # The name of the digital employee (operating object name). This parameter is optional.
+        # The name of the digital employee (operating object name, optional).
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The permission scope.
         self.scope = scope

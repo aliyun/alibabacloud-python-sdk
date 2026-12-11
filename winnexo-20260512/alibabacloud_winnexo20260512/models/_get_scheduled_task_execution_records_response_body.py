@@ -23,11 +23,11 @@ class GetScheduledTaskExecutionRecordsResponseBody(DaraModel):
         self.code = code
         # Specifies whether more data exists.
         self.has_more = has_more
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The page number, starting from 1.
         self.page = page
-        # The ID of the collaboration group, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
+        # The collaboration group ID, such as cg_101. If you pass this parameter, the results are returned by group dimension, and the caller must be a valid group member. If you do not pass this parameter, the results are returned by personal dimension, excluding group tasks.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -120,11 +120,11 @@ class GetScheduledTaskExecutionRecordsResponseBodyTasks(DaraModel):
         timezone: str = None,
         trigger_type: str = None,
     ):
-        # Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
+        # The pre-filter for a single task. If you do not pass this parameter, the execution records of all visible tasks are returned.
         self.collaboration_group_id = collaboration_group_id
         # The cron expression.
         self.cron_expression = cron_expression
-        # The description of the to-do card type.
+        # The to-do card type description.
         self.description = description
         # Specifies whether public access is enabled.
         self.is_open = is_open
@@ -141,8 +141,8 @@ class GetScheduledTaskExecutionRecordsResponseBodyTasks(DaraModel):
         # > Default value: UTC+8.
         self.timezone = timezone
         # The trigger type. Valid values:
-        # - Manual: Manual execution.
-        # - Cron: Scheduled trigger.
+        # - Manual: manual execution.
+        # - Cron: scheduled trigger.
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -261,7 +261,7 @@ class GetScheduledTaskExecutionRecordsResponseBodyTasksTimeline(DaraModel):
         self.is_expired = is_expired
         # The message ID.
         self.message_id = message_id
-        # The execution output content, which is available only for history records.
+        # The execution output content (historical records only).
         self.output_content = output_content
         # The timed scheduling time.
         self.scheduled_time = scheduled_time

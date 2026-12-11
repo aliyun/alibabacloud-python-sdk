@@ -14,7 +14,7 @@ class GetMemoryAutoExtractionSwitchResponseBody(DaraModel):
     ):
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled, and a value of false indicates that the switch is disabled.
+        # The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled.
         self.enabled = enabled
         # The error description.
         self.message = message

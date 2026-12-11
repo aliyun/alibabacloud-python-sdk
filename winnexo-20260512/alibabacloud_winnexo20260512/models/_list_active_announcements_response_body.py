@@ -18,7 +18,7 @@ class ListActiveAnnouncementsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
+        # The business status code. A value of 200 indicates success. A value of a backend error code (ERR.* or InvalidParameter.*) indicates failure.
         self.code = code
         # The list of MCP cards.
         self.items = items
@@ -26,7 +26,7 @@ class ListActiveAnnouncementsResponseBody(DaraModel):
         self.message = message
         # The page number, starting from 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -124,7 +124,7 @@ class ListActiveAnnouncementsResponseBodyItems(DaraModel):
         self.display_type = display_type
         # The custom effective end time.
         self.effective_end = effective_end
-        # The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
+        # The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
         self.effective_start = effective_start
         # The priority of the free task.
         # 
@@ -140,7 +140,7 @@ class ListActiveAnnouncementsResponseBodyItems(DaraModel):
         # 
         # ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
         # 
-        # - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
+        # - User-defined priorities, as shown in the following figure, where Generally urgent is added.
         # 
         # The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
         # 

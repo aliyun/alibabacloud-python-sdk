@@ -35,7 +35,7 @@ class GetNodeDetailResponseBody(DaraModel):
     ):
         # The actual work process grouped by thoughts, skills, tools, replies, and artifacts.
         self.agent_work_process = agent_work_process
-        # The artifacts. These include the saved node work records and artifacts.
+        # The artifacts, which are saved node work records or outputs.
         self.artifacts = artifacts
         # The sequence number of the node execution attempt.
         self.attempt_seq = attempt_seq
@@ -43,11 +43,11 @@ class GetNodeDetailResponseBody(DaraModel):
         self.code = code
         # The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
         self.conversation_archive_status = conversation_archive_status
-        # The timestamp when the conversation archiving is completed, in seconds.
+        # The timestamp when the conversation archiving is completed. Unit: seconds.
         self.conversation_archived_time = conversation_archived_time
         # The node conversation ID. This parameter is empty if the conversation is not created.
         self.conversation_id = conversation_id
-        # Indicates whether the current node conversation accepts further input.
+        # Specifies whether the current node conversation can continue to receive input.
         self.conversation_writable = conversation_writable
         # The display name of the node owner. This parameter is empty if the owner is unknown.
         self.handler = handler
@@ -63,9 +63,9 @@ class GetNodeDetailResponseBody(DaraModel):
         self.request_id = request_id
         # The node result summary, excluding inline content.
         self.result = result
-        # Indicates whether a follow-up turn is pending dispatch.
+        # Specifies whether there is a pending follow-up turn to be dispatched.
         self.resume_pending = resume_pending
-        # The run log. This includes the saved node work records and artifacts.
+        # The run log, which contains saved node work records or outputs.
         self.run_log = run_log
         # stateVersion
         self.state_version = state_version
@@ -255,13 +255,13 @@ class GetNodeDetailResponseBodyRunLog(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        # The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         self.detail = detail
         # The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The key of the associated node. This is not the conversation ID.
         self.node_id = node_id
-        # The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        # The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):
@@ -318,11 +318,11 @@ class GetNodeDetailResponseBodyArtifacts(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # The registered artifact ID. This value may be empty only for artifacts from the result summary.
+        # The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
         self.artifact_id = artifact_id
         # The unique key of the artifact in the node result.
         self.artifact_key = artifact_key
-        # The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+        # The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
         self.ref = ref
         # The artifact summary, excluding inline content.
         self.summary = summary
@@ -390,15 +390,15 @@ class GetNodeDetailResponseBodyAgentWorkProcess(DaraModel):
         thoughts: List[main_models.GetNodeDetailResponseBodyAgentWorkProcessThoughts] = None,
         tool_calls: List[main_models.GetNodeDetailResponseBodyAgentWorkProcessToolCalls] = None,
     ):
-        # The artifacts. These include the saved node work records and artifacts.
+        # The artifacts, which are saved node work records or outputs.
         self.artifacts = artifacts
-        # The replies. These include the saved node work records and artifacts.
+        # The replies, which are saved node work records or outputs.
         self.replies = replies
-        # The skill calls. These include the saved node work records and artifacts.
+        # The skill calls, which are saved node work records or outputs.
         self.skill_calls = skill_calls
-        # The thoughts. These include the saved node work records and artifacts.
+        # The thoughts, which are saved node work records or outputs.
         self.thoughts = thoughts
-        # The tool calls. These include the saved node work records and artifacts.
+        # The tool calls, which are saved node work records or outputs.
         self.tool_calls = tool_calls
 
     def validate(self):
@@ -500,13 +500,13 @@ class GetNodeDetailResponseBodyAgentWorkProcessToolCalls(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        # The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         self.detail = detail
         # The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The key of the associated node. This is not the conversation ID.
         self.node_id = node_id
-        # The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        # The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):
@@ -564,13 +564,13 @@ class GetNodeDetailResponseBodyAgentWorkProcessThoughts(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        # The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         self.detail = detail
         # The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The key of the associated node. This is not the conversation ID.
         self.node_id = node_id
-        # The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        # The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):
@@ -628,13 +628,13 @@ class GetNodeDetailResponseBodyAgentWorkProcessSkillCalls(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        # The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         self.detail = detail
         # The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The key of the associated node. This is not the conversation ID.
         self.node_id = node_id
-        # The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        # The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):
@@ -692,13 +692,13 @@ class GetNodeDetailResponseBodyAgentWorkProcessReplies(DaraModel):
     ):
         # The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
         self.action = action
-        # The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+        # The saved original record content. Tool invocations and artifact metadata are JSON character strings.
         self.detail = detail
         # The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
         self.duration = duration
         # The key of the associated node. This is not the conversation ID.
         self.node_id = node_id
-        # The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+        # The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
         self.timestamp = timestamp
 
     def validate(self):
@@ -755,11 +755,11 @@ class GetNodeDetailResponseBodyAgentWorkProcessArtifacts(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # The registered artifact ID. This value may be empty only for artifacts from the result summary.
+        # The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
         self.artifact_id = artifact_id
         # The unique key of the artifact in the node result.
         self.artifact_key = artifact_key
-        # The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+        # The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
         self.ref = ref
         # The artifact summary, excluding inline content.
         self.summary = summary

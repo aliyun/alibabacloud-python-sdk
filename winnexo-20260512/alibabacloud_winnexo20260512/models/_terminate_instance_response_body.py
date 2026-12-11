@@ -21,13 +21,13 @@ class TerminateInstanceResponseBody(DaraModel):
         self.instance_id = instance_id
         # The status after termination.
         self.instance_status = instance_status
-        # The error description.
+        # The error message.
         self.message = message
-        # The request trace ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The state version.
         self.state_version = state_version
-        # Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the code and message fields.
+        # Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the Code and Message fields.
         self.terminated = terminated
 
     def validate(self):

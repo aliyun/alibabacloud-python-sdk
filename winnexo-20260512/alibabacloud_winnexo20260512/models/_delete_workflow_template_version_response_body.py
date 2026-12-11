@@ -106,29 +106,29 @@ class DeleteWorkflowTemplateVersionResponseBodyItems(DaraModel):
         version: str = None,
         version_description: str = None,
     ):
-        # The user ID of the creator of the version.
+        # The user ID of the creator of this version.
         self.created_by_user_id = created_by_user_id
-        # The template description of the version. This can be displayed when v1 has no version description.
+        # The template description of this version. This can be displayed when v1 has no version description.
         self.description = description
-        # The time when the version was created. The time is in the ISO 8601 format.
+        # The time when this version was created. The time is in the ISO 8601 format.
         self.gmt_create = gmt_create
-        # The time when the version was modified. The time is in the ISO 8601 format.
+        # The time when this version was modified. The time is in the ISO 8601 format.
         self.gmt_modified = gmt_modified
-        # The time when the version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
+        # The time when this version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
         self.gmt_submitted = gmt_submitted
-        # Indicates whether this is the only current active version.
+        # Specifies whether this is the only current active version.
         self.is_effective = is_effective
-        # The template name of the version.
+        # The template name of this version.
         self.name = name
         # The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
         self.source_version = source_version
-        # The version status. Valid values: DRAFT and SUBMITTED.
+        # The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
         self.status = status
-        # The number of steps in the version.
+        # The number of steps in this version.
         self.step_count = step_count
-        # The user ID of the user who submitted the version. This is empty for a draft.
+        # The user ID of the user who submitted this version. This is empty for a draft.
         self.submitted_by_user_id = submitted_by_user_id
-        # The user ID of the last user who modified the version.
+        # The user ID of the user who last modified this version.
         self.updated_by_user_id = updated_by_user_id
         # The version number.
         self.version = version

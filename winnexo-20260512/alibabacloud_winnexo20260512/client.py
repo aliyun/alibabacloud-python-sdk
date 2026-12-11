@@ -212,6 +212,222 @@ class Client(OpenApiClient):
             return endpoint_map.get(region_id)
         return Utils.get_endpoint_rules(product_id, region_id, endpoint_rule, network, suffix)
 
+    def add_collaboration_group_agents_with_options(
+        self,
+        tmp_req: main_models.AddCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.AddCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/addCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddCollaborationGroupAgentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_collaboration_group_agents_with_options_async(
+        self,
+        tmp_req: main_models.AddCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.AddCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/addCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddCollaborationGroupAgentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_collaboration_group_agents(
+        self,
+        request: main_models.AddCollaborationGroupAgentsRequest,
+    ) -> main_models.AddCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_collaboration_group_agents_with_options(request, headers, runtime)
+
+    async def add_collaboration_group_agents_async(
+        self,
+        request: main_models.AddCollaborationGroupAgentsRequest,
+    ) -> main_models.AddCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_collaboration_group_agents_with_options_async(request, headers, runtime)
+
+    def add_collaboration_group_members_with_options(
+        self,
+        tmp_req: main_models.AddCollaborationGroupMembersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddCollaborationGroupMembersResponse:
+        tmp_req.validate()
+        request = main_models.AddCollaborationGroupMembersShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddCollaborationGroupMembers',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/addCollaborationGroupMembers',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddCollaborationGroupMembersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_collaboration_group_members_with_options_async(
+        self,
+        tmp_req: main_models.AddCollaborationGroupMembersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.AddCollaborationGroupMembersResponse:
+        tmp_req.validate()
+        request = main_models.AddCollaborationGroupMembersShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddCollaborationGroupMembers',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/addCollaborationGroupMembers',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddCollaborationGroupMembersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_collaboration_group_members(
+        self,
+        request: main_models.AddCollaborationGroupMembersRequest,
+    ) -> main_models.AddCollaborationGroupMembersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.add_collaboration_group_members_with_options(request, headers, runtime)
+
+    async def add_collaboration_group_members_async(
+        self,
+        request: main_models.AddCollaborationGroupMembersRequest,
+    ) -> main_models.AddCollaborationGroupMembersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.add_collaboration_group_members_with_options_async(request, headers, runtime)
+
     def add_user_group_members_with_options(
         self,
         tmp_req: main_models.AddUserGroupMembersRequest,
@@ -1576,6 +1792,190 @@ class Client(OpenApiClient):
         headers = {}
         return await self.count_todos_with_options_async(request, headers, runtime)
 
+    def create_agent_with_options(
+        self,
+        tmp_req: main_models.CreateAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.business_analysis):
+            request.business_analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_analysis, 'businessAnalysis', 'json')
+        if not DaraCore.is_null(tmp_req.business_logics):
+            request.business_logics_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_logics, 'businessLogics', 'json')
+        if not DaraCore.is_null(tmp_req.connection_codes):
+            request.connection_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.connection_codes, 'connectionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.linked_directories):
+            request.linked_directories_shrink = Utils.array_to_string_with_specified_style(tmp_req.linked_directories, 'linkedDirectories', 'json')
+        if not DaraCore.is_null(tmp_req.recommended_skills):
+            request.recommended_skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommended_skills, 'recommendedSkills', 'json')
+        if not DaraCore.is_null(tmp_req.relation_object_types):
+            request.relation_object_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.relation_object_types, 'relationObjectTypes', 'json')
+        if not DaraCore.is_null(tmp_req.skills):
+            request.skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.skills, 'skills', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.avatar_url):
+            body['avatarUrl'] = request.avatar_url
+        if not DaraCore.is_null(request.business_analysis_shrink):
+            body['businessAnalysis'] = request.business_analysis_shrink
+        if not DaraCore.is_null(request.business_logics_shrink):
+            body['businessLogics'] = request.business_logics_shrink
+        if not DaraCore.is_null(request.connection_codes_shrink):
+            body['connectionCodes'] = request.connection_codes_shrink
+        if not DaraCore.is_null(request.department_id):
+            body['departmentId'] = request.department_id
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.job_description):
+            body['jobDescription'] = request.job_description
+        if not DaraCore.is_null(request.linked_directories_shrink):
+            body['linkedDirectories'] = request.linked_directories_shrink
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        if not DaraCore.is_null(request.primary_object_type):
+            body['primaryObjectType'] = request.primary_object_type
+        if not DaraCore.is_null(request.recommended_skills_shrink):
+            body['recommendedSkills'] = request.recommended_skills_shrink
+        if not DaraCore.is_null(request.relation_object_types_shrink):
+            body['relationObjectTypes'] = request.relation_object_types_shrink
+        if not DaraCore.is_null(request.skills_shrink):
+            body['skills'] = request.skills_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_agent_with_options_async(
+        self,
+        tmp_req: main_models.CreateAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAgentResponse:
+        tmp_req.validate()
+        request = main_models.CreateAgentShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.business_analysis):
+            request.business_analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_analysis, 'businessAnalysis', 'json')
+        if not DaraCore.is_null(tmp_req.business_logics):
+            request.business_logics_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_logics, 'businessLogics', 'json')
+        if not DaraCore.is_null(tmp_req.connection_codes):
+            request.connection_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.connection_codes, 'connectionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.linked_directories):
+            request.linked_directories_shrink = Utils.array_to_string_with_specified_style(tmp_req.linked_directories, 'linkedDirectories', 'json')
+        if not DaraCore.is_null(tmp_req.recommended_skills):
+            request.recommended_skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommended_skills, 'recommendedSkills', 'json')
+        if not DaraCore.is_null(tmp_req.relation_object_types):
+            request.relation_object_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.relation_object_types, 'relationObjectTypes', 'json')
+        if not DaraCore.is_null(tmp_req.skills):
+            request.skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.skills, 'skills', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.avatar_url):
+            body['avatarUrl'] = request.avatar_url
+        if not DaraCore.is_null(request.business_analysis_shrink):
+            body['businessAnalysis'] = request.business_analysis_shrink
+        if not DaraCore.is_null(request.business_logics_shrink):
+            body['businessLogics'] = request.business_logics_shrink
+        if not DaraCore.is_null(request.connection_codes_shrink):
+            body['connectionCodes'] = request.connection_codes_shrink
+        if not DaraCore.is_null(request.department_id):
+            body['departmentId'] = request.department_id
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.job_description):
+            body['jobDescription'] = request.job_description
+        if not DaraCore.is_null(request.linked_directories_shrink):
+            body['linkedDirectories'] = request.linked_directories_shrink
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        if not DaraCore.is_null(request.primary_object_type):
+            body['primaryObjectType'] = request.primary_object_type
+        if not DaraCore.is_null(request.recommended_skills_shrink):
+            body['recommendedSkills'] = request.recommended_skills_shrink
+        if not DaraCore.is_null(request.relation_object_types_shrink):
+            body['relationObjectTypes'] = request.relation_object_types_shrink
+        if not DaraCore.is_null(request.skills_shrink):
+            body['skills'] = request.skills_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_agent(
+        self,
+        request: main_models.CreateAgentRequest,
+    ) -> main_models.CreateAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_agent_with_options(request, headers, runtime)
+
+    async def create_agent_async(
+        self,
+        request: main_models.CreateAgentRequest,
+    ) -> main_models.CreateAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_agent_with_options_async(request, headers, runtime)
+
     def create_announcement_with_options(
         self,
         tmp_req: main_models.CreateAnnouncementRequest,
@@ -1727,6 +2127,126 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_announcement_with_options_async(request, headers, runtime)
+
+    def create_collaboration_group_with_options(
+        self,
+        tmp_req: main_models.CreateCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCollaborationGroupResponse:
+        tmp_req.validate()
+        request = main_models.CreateCollaborationGroupShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.goal):
+            body['goal'] = request.goal
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCollaborationGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_collaboration_group_with_options_async(
+        self,
+        tmp_req: main_models.CreateCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCollaborationGroupResponse:
+        tmp_req.validate()
+        request = main_models.CreateCollaborationGroupShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.goal):
+            body['goal'] = request.goal
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/createCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCollaborationGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_collaboration_group(
+        self,
+        request: main_models.CreateCollaborationGroupRequest,
+    ) -> main_models.CreateCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_collaboration_group_with_options(request, headers, runtime)
+
+    async def create_collaboration_group_async(
+        self,
+        request: main_models.CreateCollaborationGroupRequest,
+    ) -> main_models.CreateCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_collaboration_group_with_options_async(request, headers, runtime)
 
     def create_conversation_with_options(
         self,
@@ -9154,6 +9674,110 @@ class Client(OpenApiClient):
         headers = {}
         return await self.generate_workflow_template_draft_with_options_async(request, headers, runtime)
 
+    def get_agent_with_options(
+        self,
+        request: main_models.GetAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_with_options_async(
+        self,
+        request: main_models.GetAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.operating_object_name):
+            body['operatingObjectName'] = request.operating_object_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent(
+        self,
+        request: main_models.GetAgentRequest,
+    ) -> main_models.GetAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_agent_with_options(request, headers, runtime)
+
+    async def get_agent_async(
+        self,
+        request: main_models.GetAgentRequest,
+    ) -> main_models.GetAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_agent_with_options_async(request, headers, runtime)
+
     def get_agent_work_log_with_options(
         self,
         request: main_models.GetAgentWorkLogRequest,
@@ -9453,6 +10077,222 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_chat_session_with_options_async(request, headers, runtime)
+
+    def get_collaboration_group_with_options(
+        self,
+        request: main_models.GetCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCollaborationGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCollaborationGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_collaboration_group_with_options_async(
+        self,
+        request: main_models.GetCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCollaborationGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCollaborationGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_collaboration_group(
+        self,
+        request: main_models.GetCollaborationGroupRequest,
+    ) -> main_models.GetCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_collaboration_group_with_options(request, headers, runtime)
+
+    async def get_collaboration_group_async(
+        self,
+        request: main_models.GetCollaborationGroupRequest,
+    ) -> main_models.GetCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_collaboration_group_with_options_async(request, headers, runtime)
+
+    def get_collaboration_group_business_scope_options_with_options(
+        self,
+        tmp_req: main_models.GetCollaborationGroupBusinessScopeOptionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCollaborationGroupBusinessScopeOptionsResponse:
+        tmp_req.validate()
+        request = main_models.GetCollaborationGroupBusinessScopeOptionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.direct_relations):
+            request.direct_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_relations, 'directRelations', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.core_object_type):
+            body['coreObjectType'] = request.core_object_type
+        if not DaraCore.is_null(request.direct_relations_shrink):
+            body['directRelations'] = request.direct_relations_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_attribute_options):
+            body['includeAttributeOptions'] = request.include_attribute_options
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCollaborationGroupBusinessScopeOptions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getCollaborationGroupBusinessScopeOptions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCollaborationGroupBusinessScopeOptionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_collaboration_group_business_scope_options_with_options_async(
+        self,
+        tmp_req: main_models.GetCollaborationGroupBusinessScopeOptionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCollaborationGroupBusinessScopeOptionsResponse:
+        tmp_req.validate()
+        request = main_models.GetCollaborationGroupBusinessScopeOptionsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.direct_relations):
+            request.direct_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_relations, 'directRelations', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.core_object_type):
+            body['coreObjectType'] = request.core_object_type
+        if not DaraCore.is_null(request.direct_relations_shrink):
+            body['directRelations'] = request.direct_relations_shrink
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.include_attribute_options):
+            body['includeAttributeOptions'] = request.include_attribute_options
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCollaborationGroupBusinessScopeOptions',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/getCollaborationGroupBusinessScopeOptions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCollaborationGroupBusinessScopeOptionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_collaboration_group_business_scope_options(
+        self,
+        request: main_models.GetCollaborationGroupBusinessScopeOptionsRequest,
+    ) -> main_models.GetCollaborationGroupBusinessScopeOptionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_collaboration_group_business_scope_options_with_options(request, headers, runtime)
+
+    async def get_collaboration_group_business_scope_options_async(
+        self,
+        request: main_models.GetCollaborationGroupBusinessScopeOptionsRequest,
+    ) -> main_models.GetCollaborationGroupBusinessScopeOptionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_collaboration_group_business_scope_options_with_options_async(request, headers, runtime)
 
     def get_collaboration_group_output_item_preview_with_options(
         self,
@@ -20570,6 +21410,222 @@ class Client(OpenApiClient):
         headers = {}
         return await self.register_app_resource_permissions_with_options_async(request, headers, runtime)
 
+    def remove_collaboration_group_agents_with_options(
+        self,
+        tmp_req: main_models.RemoveCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.RemoveCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/removeCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCollaborationGroupAgentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_collaboration_group_agents_with_options_async(
+        self,
+        tmp_req: main_models.RemoveCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.RemoveCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/removeCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCollaborationGroupAgentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_collaboration_group_agents(
+        self,
+        request: main_models.RemoveCollaborationGroupAgentsRequest,
+    ) -> main_models.RemoveCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_collaboration_group_agents_with_options(request, headers, runtime)
+
+    async def remove_collaboration_group_agents_async(
+        self,
+        request: main_models.RemoveCollaborationGroupAgentsRequest,
+    ) -> main_models.RemoveCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_collaboration_group_agents_with_options_async(request, headers, runtime)
+
+    def remove_collaboration_group_members_with_options(
+        self,
+        tmp_req: main_models.RemoveCollaborationGroupMembersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCollaborationGroupMembersResponse:
+        tmp_req.validate()
+        request = main_models.RemoveCollaborationGroupMembersShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCollaborationGroupMembers',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/removeCollaborationGroupMembers',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCollaborationGroupMembersResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_collaboration_group_members_with_options_async(
+        self,
+        tmp_req: main_models.RemoveCollaborationGroupMembersRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCollaborationGroupMembersResponse:
+        tmp_req.validate()
+        request = main_models.RemoveCollaborationGroupMembersShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.member_user_ids):
+            request.member_user_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.member_user_ids, 'memberUserIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.member_user_ids_shrink):
+            body['memberUserIds'] = request.member_user_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCollaborationGroupMembers',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/removeCollaborationGroupMembers',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCollaborationGroupMembersResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_collaboration_group_members(
+        self,
+        request: main_models.RemoveCollaborationGroupMembersRequest,
+    ) -> main_models.RemoveCollaborationGroupMembersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.remove_collaboration_group_members_with_options(request, headers, runtime)
+
+    async def remove_collaboration_group_members_async(
+        self,
+        request: main_models.RemoveCollaborationGroupMembersRequest,
+    ) -> main_models.RemoveCollaborationGroupMembersResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.remove_collaboration_group_members_with_options_async(request, headers, runtime)
+
     def remove_user_with_options(
         self,
         request: main_models.RemoveUserRequest,
@@ -24904,6 +25960,162 @@ class Client(OpenApiClient):
         headers = {}
         return await self.send_work_item_message_with_options_async(request, headers, runtime)
 
+    def set_collaboration_group_business_scope_with_options(
+        self,
+        tmp_req: main_models.SetCollaborationGroupBusinessScopeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetCollaborationGroupBusinessScopeResponse:
+        tmp_req.validate()
+        request = main_models.SetCollaborationGroupBusinessScopeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.core_attribute_names):
+            request.core_attribute_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.core_attribute_names, 'coreAttributeNames', 'json')
+        if not DaraCore.is_null(tmp_req.core_object_ids):
+            request.core_object_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.core_object_ids, 'coreObjectIds', 'json')
+        if not DaraCore.is_null(tmp_req.direct_analysis_views):
+            request.direct_analysis_views_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_analysis_views, 'directAnalysisViews', 'json')
+        if not DaraCore.is_null(tmp_req.direct_relations):
+            request.direct_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_relations, 'directRelations', 'json')
+        if not DaraCore.is_null(tmp_req.indirect_relations):
+            request.indirect_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.indirect_relations, 'indirectRelations', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.core_attribute_names_shrink):
+            body['coreAttributeNames'] = request.core_attribute_names_shrink
+        if not DaraCore.is_null(request.core_object_ids_shrink):
+            body['coreObjectIds'] = request.core_object_ids_shrink
+        if not DaraCore.is_null(request.core_object_type):
+            body['coreObjectType'] = request.core_object_type
+        if not DaraCore.is_null(request.direct_analysis_views_shrink):
+            body['directAnalysisViews'] = request.direct_analysis_views_shrink
+        if not DaraCore.is_null(request.direct_relations_shrink):
+            body['directRelations'] = request.direct_relations_shrink
+        if not DaraCore.is_null(request.expected_scope_version):
+            body['expectedScopeVersion'] = request.expected_scope_version
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.indirect_relations_shrink):
+            body['indirectRelations'] = request.indirect_relations_shrink
+        if not DaraCore.is_null(request.scope_mode):
+            body['scopeMode'] = request.scope_mode
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetCollaborationGroupBusinessScope',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/setCollaborationGroupBusinessScope',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetCollaborationGroupBusinessScopeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_collaboration_group_business_scope_with_options_async(
+        self,
+        tmp_req: main_models.SetCollaborationGroupBusinessScopeRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.SetCollaborationGroupBusinessScopeResponse:
+        tmp_req.validate()
+        request = main_models.SetCollaborationGroupBusinessScopeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.core_attribute_names):
+            request.core_attribute_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.core_attribute_names, 'coreAttributeNames', 'json')
+        if not DaraCore.is_null(tmp_req.core_object_ids):
+            request.core_object_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.core_object_ids, 'coreObjectIds', 'json')
+        if not DaraCore.is_null(tmp_req.direct_analysis_views):
+            request.direct_analysis_views_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_analysis_views, 'directAnalysisViews', 'json')
+        if not DaraCore.is_null(tmp_req.direct_relations):
+            request.direct_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.direct_relations, 'directRelations', 'json')
+        if not DaraCore.is_null(tmp_req.indirect_relations):
+            request.indirect_relations_shrink = Utils.array_to_string_with_specified_style(tmp_req.indirect_relations, 'indirectRelations', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.core_attribute_names_shrink):
+            body['coreAttributeNames'] = request.core_attribute_names_shrink
+        if not DaraCore.is_null(request.core_object_ids_shrink):
+            body['coreObjectIds'] = request.core_object_ids_shrink
+        if not DaraCore.is_null(request.core_object_type):
+            body['coreObjectType'] = request.core_object_type
+        if not DaraCore.is_null(request.direct_analysis_views_shrink):
+            body['directAnalysisViews'] = request.direct_analysis_views_shrink
+        if not DaraCore.is_null(request.direct_relations_shrink):
+            body['directRelations'] = request.direct_relations_shrink
+        if not DaraCore.is_null(request.expected_scope_version):
+            body['expectedScopeVersion'] = request.expected_scope_version
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.indirect_relations_shrink):
+            body['indirectRelations'] = request.indirect_relations_shrink
+        if not DaraCore.is_null(request.scope_mode):
+            body['scopeMode'] = request.scope_mode
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetCollaborationGroupBusinessScope',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/setCollaborationGroupBusinessScope',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetCollaborationGroupBusinessScopeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_collaboration_group_business_scope(
+        self,
+        request: main_models.SetCollaborationGroupBusinessScopeRequest,
+    ) -> main_models.SetCollaborationGroupBusinessScopeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.set_collaboration_group_business_scope_with_options(request, headers, runtime)
+
+    async def set_collaboration_group_business_scope_async(
+        self,
+        request: main_models.SetCollaborationGroupBusinessScopeRequest,
+    ) -> main_models.SetCollaborationGroupBusinessScopeResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.set_collaboration_group_business_scope_with_options_async(request, headers, runtime)
+
     def set_knowledge_base_visibility_with_options(
         self,
         tmp_req: main_models.SetKnowledgeBaseVisibilityRequest,
@@ -26472,6 +27684,194 @@ class Client(OpenApiClient):
         headers = {}
         return await self.transfer_todo_with_options_async(request, headers, runtime)
 
+    def update_agent_with_options(
+        self,
+        tmp_req: main_models.UpdateAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAgentResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAgentShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.business_analysis):
+            request.business_analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_analysis, 'businessAnalysis', 'json')
+        if not DaraCore.is_null(tmp_req.business_logics):
+            request.business_logics_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_logics, 'businessLogics', 'json')
+        if not DaraCore.is_null(tmp_req.connection_codes):
+            request.connection_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.connection_codes, 'connectionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.linked_directories):
+            request.linked_directories_shrink = Utils.array_to_string_with_specified_style(tmp_req.linked_directories, 'linkedDirectories', 'json')
+        if not DaraCore.is_null(tmp_req.recommended_skills):
+            request.recommended_skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommended_skills, 'recommendedSkills', 'json')
+        if not DaraCore.is_null(tmp_req.relation_object_types):
+            request.relation_object_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.relation_object_types, 'relationObjectTypes', 'json')
+        if not DaraCore.is_null(tmp_req.skills):
+            request.skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.skills, 'skills', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        if not DaraCore.is_null(request.avatar_url):
+            body['avatarUrl'] = request.avatar_url
+        if not DaraCore.is_null(request.business_analysis_shrink):
+            body['businessAnalysis'] = request.business_analysis_shrink
+        if not DaraCore.is_null(request.business_logics_shrink):
+            body['businessLogics'] = request.business_logics_shrink
+        if not DaraCore.is_null(request.clear_department):
+            body['clearDepartment'] = request.clear_department
+        if not DaraCore.is_null(request.connection_codes_shrink):
+            body['connectionCodes'] = request.connection_codes_shrink
+        if not DaraCore.is_null(request.department_id):
+            body['departmentId'] = request.department_id
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.job_description):
+            body['jobDescription'] = request.job_description
+        if not DaraCore.is_null(request.linked_directories_shrink):
+            body['linkedDirectories'] = request.linked_directories_shrink
+        if not DaraCore.is_null(request.primary_object_type):
+            body['primaryObjectType'] = request.primary_object_type
+        if not DaraCore.is_null(request.recommended_skills_shrink):
+            body['recommendedSkills'] = request.recommended_skills_shrink
+        if not DaraCore.is_null(request.relation_object_types_shrink):
+            body['relationObjectTypes'] = request.relation_object_types_shrink
+        if not DaraCore.is_null(request.skills_shrink):
+            body['skills'] = request.skills_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAgentResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_agent_with_options_async(
+        self,
+        tmp_req: main_models.UpdateAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAgentResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAgentShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.business_analysis):
+            request.business_analysis_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_analysis, 'businessAnalysis', 'json')
+        if not DaraCore.is_null(tmp_req.business_logics):
+            request.business_logics_shrink = Utils.array_to_string_with_specified_style(tmp_req.business_logics, 'businessLogics', 'json')
+        if not DaraCore.is_null(tmp_req.connection_codes):
+            request.connection_codes_shrink = Utils.array_to_string_with_specified_style(tmp_req.connection_codes, 'connectionCodes', 'json')
+        if not DaraCore.is_null(tmp_req.linked_directories):
+            request.linked_directories_shrink = Utils.array_to_string_with_specified_style(tmp_req.linked_directories, 'linkedDirectories', 'json')
+        if not DaraCore.is_null(tmp_req.recommended_skills):
+            request.recommended_skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.recommended_skills, 'recommendedSkills', 'json')
+        if not DaraCore.is_null(tmp_req.relation_object_types):
+            request.relation_object_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.relation_object_types, 'relationObjectTypes', 'json')
+        if not DaraCore.is_null(tmp_req.skills):
+            request.skills_shrink = Utils.array_to_string_with_specified_style(tmp_req.skills, 'skills', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_id):
+            body['agentId'] = request.agent_id
+        if not DaraCore.is_null(request.avatar_url):
+            body['avatarUrl'] = request.avatar_url
+        if not DaraCore.is_null(request.business_analysis_shrink):
+            body['businessAnalysis'] = request.business_analysis_shrink
+        if not DaraCore.is_null(request.business_logics_shrink):
+            body['businessLogics'] = request.business_logics_shrink
+        if not DaraCore.is_null(request.clear_department):
+            body['clearDepartment'] = request.clear_department
+        if not DaraCore.is_null(request.connection_codes_shrink):
+            body['connectionCodes'] = request.connection_codes_shrink
+        if not DaraCore.is_null(request.department_id):
+            body['departmentId'] = request.department_id
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.graph_name):
+            body['graphName'] = request.graph_name
+        if not DaraCore.is_null(request.job_description):
+            body['jobDescription'] = request.job_description
+        if not DaraCore.is_null(request.linked_directories_shrink):
+            body['linkedDirectories'] = request.linked_directories_shrink
+        if not DaraCore.is_null(request.primary_object_type):
+            body['primaryObjectType'] = request.primary_object_type
+        if not DaraCore.is_null(request.recommended_skills_shrink):
+            body['recommendedSkills'] = request.recommended_skills_shrink
+        if not DaraCore.is_null(request.relation_object_types_shrink):
+            body['relationObjectTypes'] = request.relation_object_types_shrink
+        if not DaraCore.is_null(request.skills_shrink):
+            body['skills'] = request.skills_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAgent',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateAgent',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAgentResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_agent(
+        self,
+        request: main_models.UpdateAgentRequest,
+    ) -> main_models.UpdateAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_agent_with_options(request, headers, runtime)
+
+    async def update_agent_async(
+        self,
+        request: main_models.UpdateAgentRequest,
+    ) -> main_models.UpdateAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_agent_with_options_async(request, headers, runtime)
+
     def update_agent_auth_mode_with_options(
         self,
         request: main_models.UpdateAgentAuthModeRequest,
@@ -26675,6 +28075,226 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_chat_session_with_options_async(request, headers, runtime)
+
+    def update_collaboration_group_with_options(
+        self,
+        request: main_models.UpdateCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCollaborationGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.expected_version):
+            body['expectedVersion'] = request.expected_version
+        if not DaraCore.is_null(request.goal):
+            body['goal'] = request.goal
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCollaborationGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_collaboration_group_with_options_async(
+        self,
+        request: main_models.UpdateCollaborationGroupRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCollaborationGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.expected_version):
+            body['expectedVersion'] = request.expected_version
+        if not DaraCore.is_null(request.goal):
+            body['goal'] = request.goal
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCollaborationGroup',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateCollaborationGroup',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCollaborationGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_collaboration_group(
+        self,
+        request: main_models.UpdateCollaborationGroupRequest,
+    ) -> main_models.UpdateCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_collaboration_group_with_options(request, headers, runtime)
+
+    async def update_collaboration_group_async(
+        self,
+        request: main_models.UpdateCollaborationGroupRequest,
+    ) -> main_models.UpdateCollaborationGroupResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_collaboration_group_with_options_async(request, headers, runtime)
+
+    def update_collaboration_group_agents_with_options(
+        self,
+        tmp_req: main_models.UpdateCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.UpdateCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.expected_version):
+            body['expectedVersion'] = request.expected_version
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCollaborationGroupAgentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_collaboration_group_agents_with_options_async(
+        self,
+        tmp_req: main_models.UpdateCollaborationGroupAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateCollaborationGroupAgentsResponse:
+        tmp_req.validate()
+        request = main_models.UpdateCollaborationGroupAgentsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.agent_names):
+            request.agent_names_shrink = Utils.array_to_string_with_specified_style(tmp_req.agent_names, 'agentNames', 'json')
+        query = {}
+        if not DaraCore.is_null(request.app_token):
+            query['appToken'] = request.app_token
+        if not DaraCore.is_null(request.ops_user_code):
+            query['opsUserCode'] = request.ops_user_code
+        if not DaraCore.is_null(request.ops_user_id):
+            query['opsUserId'] = request.ops_user_id
+        if not DaraCore.is_null(request.tenant_id):
+            query['tenantId'] = request.tenant_id
+        body = {}
+        if not DaraCore.is_null(request.agent_names_shrink):
+            body['agentNames'] = request.agent_names_shrink
+        if not DaraCore.is_null(request.collaboration_group_id):
+            body['collaborationGroupId'] = request.collaboration_group_id
+        if not DaraCore.is_null(request.expected_version):
+            body['expectedVersion'] = request.expected_version
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateCollaborationGroupAgents',
+            version = '2026-05-12',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/updateCollaborationGroupAgents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateCollaborationGroupAgentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_collaboration_group_agents(
+        self,
+        request: main_models.UpdateCollaborationGroupAgentsRequest,
+    ) -> main_models.UpdateCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_collaboration_group_agents_with_options(request, headers, runtime)
+
+    async def update_collaboration_group_agents_async(
+        self,
+        request: main_models.UpdateCollaborationGroupAgentsRequest,
+    ) -> main_models.UpdateCollaborationGroupAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_collaboration_group_agents_with_options_async(request, headers, runtime)
 
     def update_directory_with_options(
         self,

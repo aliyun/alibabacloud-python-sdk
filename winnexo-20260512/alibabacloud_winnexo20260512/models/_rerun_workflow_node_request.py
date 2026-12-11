@@ -17,19 +17,19 @@ class RerunWorkflowNodeRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration workspace.
+        # The collaboration space ID.
         # 
         # This parameter is required.
         self.collaboration_group_id = collaboration_group_id
-        # The key of the starting node for the rerun, which includes fixed planning nodes and business execution nodes.
+        # The key of the starting node for the rerun, including fixed planning nodes and business execution nodes.
         # 
         # This parameter is required.
         self.node_key = node_key
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
+        # The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
         # 
         # This parameter is required.
         self.plan_id = plan_id

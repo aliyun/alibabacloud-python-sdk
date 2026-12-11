@@ -24,7 +24,7 @@ class GetGraphDraftAssembledResponseBody(DaraModel):
         self.request_id = request_id
         # The version.
         self.schema_version = schema_version
-        # The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
+        # The raw YAML text of the graph schema trimmed by READ permissions, which retains $ref within the authorized subgraph.
         # 
         # This parameter is required.
         self.yaml_edit = yaml_edit

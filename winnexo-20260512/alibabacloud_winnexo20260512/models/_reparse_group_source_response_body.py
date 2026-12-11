@@ -17,7 +17,7 @@ class ReparseGroupSourceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The file name.
         self.name = name

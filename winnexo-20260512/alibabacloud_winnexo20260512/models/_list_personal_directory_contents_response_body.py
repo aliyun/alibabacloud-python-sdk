@@ -136,7 +136,7 @@ class ListPersonalDirectoryContentsResponseBodyItems(DaraModel):
         self.object_bindings = object_bindings
         # The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_failed_count = source_failed_count
-        # The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+        # The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
         self.source_kind = source_kind
         # The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
         self.source_ready_count = source_ready_count
@@ -267,13 +267,13 @@ class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings(DaraModel):
         object_type: str = None,
         object_type_name: str = None,
     ):
-        # The ID of the bound object.
+        # The bound object ID.
         self.object_id = object_id
-        # The name of the object.
+        # The object name.
         self.object_name = object_name
-        # The object type of the attached object, such as customer or project.
+        # The bound object type, such as customer or project.
         self.object_type = object_type
-        # The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
+        # The display name of the object type, such as Customer. This name is parsed from the graph schema. If the cache is missing, the value is null.
         self.object_type_name = object_type_name
 
     def validate(self):

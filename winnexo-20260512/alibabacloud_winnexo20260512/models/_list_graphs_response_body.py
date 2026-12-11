@@ -80,11 +80,11 @@ class ListGraphsResponseBodyItems(DaraModel):
         graph_name: str = None,
         is_default: bool = None,
     ):
-        # The business description of the graph. This is an empty string if not configured.
+        # The business description of the graph. If not configured, an empty string is returned.
         # 
         # This parameter is required.
         self.business_profile = business_profile
-        # The tool display name.
+        # The display name of the tool.
         # 
         # This parameter is required.
         self.display_name = display_name
@@ -92,7 +92,7 @@ class ListGraphsResponseBodyItems(DaraModel):
         # 
         # This parameter is required.
         self.graph_name = graph_name
-        # Specifies whether it is the default group.
+        # Indicates whether this is the default group.
         # 
         # This parameter is required.
         self.is_default = is_default

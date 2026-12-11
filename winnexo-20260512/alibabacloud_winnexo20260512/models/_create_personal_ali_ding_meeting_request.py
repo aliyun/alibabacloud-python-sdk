@@ -31,11 +31,11 @@ class CreatePersonalAliDingMeetingRequest(DaraModel):
         self.name = name
         # The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
         self.notes = notes
-        # The name of the digital employee, which is the name of the operating object. This parameter is optional.
+        # The name of the digital employee (the name of the operating object, optional).
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The original Shanji link. This parameter is required.
         # 

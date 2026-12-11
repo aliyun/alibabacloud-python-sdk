@@ -122,21 +122,21 @@ class ListWorkflowInstancesResponseBodyItems(DaraModel):
         title: str = None,
         work_item_id: str = None,
     ):
-        # The unique external requirement ID within the space.
+        # The unique external requirement ID in the space.
         self.business_id = business_id
-        # The ID of the collaboration space.
+        # The collaboration space ID.
         self.collaboration_group_id = collaboration_group_id
-        # The time when the logical instance was created. The time follows the ISO 8601 standard.
+        # The time when the logical instance was created, in ISO 8601 format.
         self.created_at = created_at
-        # The first active node. The value is null if the instance is in a terminal state.
+        # The first active node. This value is null if the instance is in a terminal state.
         self.current_node = current_node
         # All active nodes. Parallel DAGs are supported.
         self.current_nodes = current_nodes
-        # The time when the current plan reached a terminal state. The value is null if the plan has not ended.
+        # The time when the current plan reached a terminal state. This value is null if the plan has not ended.
         self.ended_at = ended_at
-        # The external initiator tag. This tag is not used for authentication.
+        # The external initiator label, which is not used for authentication.
         self.initiator = initiator
-        # The stable logical instance ID. This ID does not change when the work item is restarted.
+        # The stable logical instance ID, which remains unchanged when the work item is restarted.
         self.instance_id = instance_id
         # The original plan pause scope.
         self.pause_scope = pause_scope
@@ -148,17 +148,17 @@ class ListWorkflowInstancesResponseBodyItems(DaraModel):
         self.review_status = review_status
         # The revision number of the current physical plan.
         self.revision = revision
-        # The current run ID. This ID changes after a restart.
+        # The current run ID, which changes after a restart.
         self.run_id = run_id
         # The original runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
         self.runtime_status = runtime_status
-        # The time when the current plan node started for the first time. The value is null if the node has not been executed.
+        # The time when the current plan node started for the first time. This value is null if the node has not been executed.
         self.started_at = started_at
         # The runtime status version.
         self.state_version = state_version
         # Running/Completed/Failed/Terminated
         self.status = status
-        # The ID of the workflow template bound during creation.
+        # The ID of the workflow template bound at creation.
         self.template_id = template_id
         # The current requirement title.
         self.title = title
@@ -327,7 +327,7 @@ class ListWorkflowInstancesResponseBodyItemsProgress(DaraModel):
     ):
         # The number of visible nodes that have succeeded or been skipped.
         self.completed_count = completed_count
-        # The total number of visible nodes in the current graph. This number is not fixed at six.
+        # The total number of visible nodes in the current graph. This value is not fixed to six.
         self.total_count = total_count
 
     def validate(self):
@@ -368,7 +368,7 @@ class ListWorkflowInstancesResponseBodyItemsCurrentNodes(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital employee.
+        # The identifier of the handler or digital worker.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id
@@ -441,7 +441,7 @@ class ListWorkflowInstancesResponseBodyItemsCurrentNode(DaraModel):
     ):
         # The display name of the current handler.
         self.handler = handler
-        # The identifier of the handler or digital employee.
+        # The identifier of the handler or digital worker.
         self.handler_id = handler_id
         # The nodeKey of the actual running node.
         self.node_id = node_id

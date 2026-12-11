@@ -22,7 +22,7 @@ class CreateKnowledgeBaseAliDingDocResponseBody(DaraModel):
         self.code = code
         # The directory ID.
         self.directory_id = directory_id
-        # The public URL of the document. This value is echoed from the request parameter.
+        # The public URL of the document (echoed from the request parameter).
         self.file_public_url = file_public_url
         # The creation time.
         self.gmt_create = gmt_create
@@ -34,10 +34,10 @@ class CreateKnowledgeBaseAliDingDocResponseBody(DaraModel):
         self.request_id = request_id
         # The permission scope.
         self.scope = scope
-        # The unique identifier on the business system side, which is the business ID.
+        # The unique identifier in the business system, which is the business ID.
         self.source_id = source_id
         # The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:
-        # - SUCCESS: Succeeded.
+        # - SUCCESS: All succeeded.
         # - FAIL: Failed.
         # - WAIT_PAY: Waiting for refund.
         # - EXPIRE: Expired.

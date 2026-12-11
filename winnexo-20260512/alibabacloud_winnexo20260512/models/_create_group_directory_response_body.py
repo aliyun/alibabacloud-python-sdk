@@ -18,7 +18,7 @@ class CreateGroupDirectoryResponseBody(DaraModel):
         parent_directory_id: str = None,
         request_id: str = None,
     ):
-        # SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The response status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The description of the AI assistant.
         self.description = description

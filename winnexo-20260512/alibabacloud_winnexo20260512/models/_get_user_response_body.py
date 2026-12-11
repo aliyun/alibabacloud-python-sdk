@@ -35,7 +35,7 @@ class GetUserResponseBody(DaraModel):
         self.is_active = is_active
         # The last logon time.
         self.last_login_time = last_login_time
-        # The description of the status code.
+        # The status code description.
         self.message = message
         # The request ID.
         self.request_id = request_id

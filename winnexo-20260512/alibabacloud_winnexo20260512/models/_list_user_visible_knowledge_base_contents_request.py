@@ -19,7 +19,7 @@ class ListUserVisibleKnowledgeBaseContentsRequest(DaraModel):
         source_types: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If you specify this parameter, the operation is executed with the user identity specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The directory ID.
         # 
@@ -27,9 +27,9 @@ class ListUserVisibleKnowledgeBaseContentsRequest(DaraModel):
         self.directory_id = directory_id
         # The search keyword. Fuzzy search on version names is supported.
         self.keyword = keyword
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The page number.
         self.page = page
@@ -37,15 +37,15 @@ class ListUserVisibleKnowledgeBaseContentsRequest(DaraModel):
         self.page_size = page_size
         # The field by which to sort the returned results. Valid values:
         # 
-        # - event_time: the creation time of the event
-        # - event_execute_start_time: the execution start time of the event
-        # - event_execute_finish_time: the completion time of the event
+        # - event_time: Event creation time.
+        # - event_execute_start_time: Event execution time.
+        # - event_execute_finish_time: Event completion time.
         self.sort_field = sort_field
-        # Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
+        # The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.
         self.sort_order = sort_order
         # The list of service source types.
         self.source_types = source_types
-        # The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
+        # The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
         self.tenant_id = tenant_id
 
     def validate(self):

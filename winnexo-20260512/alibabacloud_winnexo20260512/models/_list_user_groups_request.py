@@ -12,13 +12,13 @@ class ListUserGroupsRequest(DaraModel):
         ops_user_id: str = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If you specify this parameter, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier value of the proxy user. This value corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You can specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier value of the proxy user. This value corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You can specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
-        # The tenant ID. This is a common parameter. You can explicitly pass this parameter by using the `--tenant-id` option in winnexo-cli.
+        # The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly pass this parameter by using `--tenant-id`.
         self.tenant_id = tenant_id
 
     def validate(self):

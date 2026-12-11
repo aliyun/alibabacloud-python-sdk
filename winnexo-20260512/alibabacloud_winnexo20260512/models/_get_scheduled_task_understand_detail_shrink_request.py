@@ -16,21 +16,21 @@ class GetScheduledTaskUnderstandDetailShrinkRequest(DaraModel):
         tenant_id: str = None,
         user_input: str = None,
     ):
-        # The platform application token issued by the console. If you pass this parameter, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The ID of the collaboration group to which the task belongs, such as cg_101. If you pass this parameter, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+        # The ID of the associated collaboration group, such as cg_101. If this parameter is passed, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
         self.collaboration_group_id = collaboration_group_id
-        # The name of the active digital employee. This parameter is empty if no digital employee is configured.
+        # The name of the currently effective digital employee. This parameter is empty if it is not configured.
         # 
         # This parameter is required.
         self.digital_employee_name_shrink = digital_employee_name_shrink
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The segments.
         self.segments_shrink = segments_shrink
-        # The ID of the effective tenant.
+        # The effective tenant ID.
         self.tenant_id = tenant_id
         # The natural language task description.
         self.user_input = user_input

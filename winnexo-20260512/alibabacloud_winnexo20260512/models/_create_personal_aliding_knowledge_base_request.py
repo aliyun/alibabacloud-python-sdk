@@ -22,11 +22,11 @@ class CreatePersonalAlidingKnowledgeBaseRequest(DaraModel):
         sync_config: main_models.CreatePersonalAlidingKnowledgeBaseRequestSyncConfig = None,
         tenant_id: str = None,
     ):
-        # The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If provided, the operation is performed as the user specified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The directory ID.
         self.directory_id = directory_id
-        # The display name of the knowledge base. If not provided, it is automatically populated with the root node name pulled from the remote server.
+        # The display name of the knowledge base. If not provided, it is automatically populated with the root node name retrieved from the remote end.
         self.kb_name = kb_name
         # The publicly accessible URL of the DingTalk knowledge base.
         # 
@@ -36,9 +36,9 @@ class CreatePersonalAlidingKnowledgeBaseRequest(DaraModel):
         self.object_bindings = object_bindings
         # The name of the digital employee, which is the operating object name. This parameter is optional.
         self.operating_object_name = operating_object_name
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The list of JSON strings for resource tags applied to all child sources created during knowledge base synchronization.
         self.source_tags = source_tags
@@ -146,7 +146,7 @@ class CreatePersonalAlidingKnowledgeBaseRequestSyncConfig(DaraModel):
     ):
         # The cron expression for the timed scheduling node.
         self.cron = cron
-        # Specifies whether to enable or disable synchronization.
+        # Specifies whether to **enable or disable** the feature.
         self.enabled = enabled
 
     def validate(self):
@@ -181,7 +181,7 @@ class CreatePersonalAlidingKnowledgeBaseRequestObjectBindings(DaraModel):
         object_id: str = None,
         object_type: str = None,
     ):
-        # The ID of the recommended item, which can be a **feedId** or a micro-application ID.
+        # The ID of the recommended item. The value can be a **feedId** or a micro-app ID.
         self.object_id = object_id
         # The advanced field type.
         self.object_type = object_type

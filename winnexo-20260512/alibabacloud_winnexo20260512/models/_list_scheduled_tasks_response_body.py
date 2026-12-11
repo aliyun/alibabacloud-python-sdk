@@ -23,7 +23,7 @@ class ListScheduledTasksResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # Indicates whether more data is available. Valid values: true (yes) and false (no).
+        # Indicates whether more data exists. Valid values: true and false.
         self.has_more = has_more
         # The list of skill cards.
         self.items = items
@@ -156,15 +156,15 @@ class ListScheduledTasksResponseBodyItems(DaraModel):
         self.abnormal_reason = abnormal_reason
         # The AUTO preference for the task. Valid values: none (default), performance (performance first), and credit (cost first).
         self.auto_preference = auto_preference
-        # Indicates whether the current caller can delete the task. This is available only to the task creator and group owner. This value is always true for personal tasks.
+        # Indicates whether the current caller can delete the task. Only the task creator and group owner can perform this operation. For personal tasks, this value is always true.
         self.can_delete = can_delete
         # Indicates whether the course can be edited or deleted.
         self.can_edit = can_edit
-        # Indicates whether the current caller can execute the task immediately. Visible tasks can be operated, and this value is false for abnormal tasks. This value is always true for personal tasks.
+        # Indicates whether the current caller can immediately execute the task. Visible tasks can be operated. For abnormal tasks, this value is false. For personal tasks, this value is always true.
         self.can_execute = can_execute
-        # Indicates whether the current caller can start or stop the task. This is available only to the task creator and group owner, and is false for abnormal tasks. This value is always true for personal tasks.
+        # Indicates whether the current caller can start or stop the task. Only the task creator and group owner can perform this operation. For abnormal tasks, this value is false. For personal tasks, this value is always true.
         self.can_toggle = can_toggle
-        # The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
+        # The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group space task is created, and the caller must be a valid group member. If left empty, a personal task is created.
         self.collaboration_group_id = collaboration_group_id
         # The creator.
         self.creator = creator
@@ -176,7 +176,7 @@ class ListScheduledTasksResponseBodyItems(DaraModel):
         self.description = description
         # The list of digital employee names.
         self.digital_employee_name = digital_employee_name
-        # The total number of executions.
+        # The cumulative number of executions.
         self.execution_count = execution_count
         # The creation time.
         self.gmt_create = gmt_create
@@ -184,21 +184,21 @@ class ListScheduledTasksResponseBodyItems(DaraModel):
         self.gmt_modified = gmt_modified
         # Indicates whether public access is enabled.
         self.is_open = is_open
-        # The execution model tier. If this parameter is not passed, the model tier is not updated.
+        # The execution model tier. If not passed, the model tier is not updated.
         self.model = model
         # The name.
         self.name = name
         # The task output session mode.
         self.output_mode = output_mode
-        # The task status. Running is returned immediately after submission.
+        # The task status. Running is returned immediately upon submission.
         self.status = status
         # The task ID.
         self.task_id = task_id
         # The type of the trigger.
         self.trigger_type = trigger_type
-        # The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.
+        # The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). For group tasks, the default value is PRIVATE if not passed. This field is ignored for personal tasks.
         self.visibility = visibility
-        # The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility scopes.
+        # The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility.
         self.visible_member_user_ids = visible_member_user_ids
 
     def validate(self):

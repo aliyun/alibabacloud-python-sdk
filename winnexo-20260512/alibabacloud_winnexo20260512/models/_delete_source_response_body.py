@@ -15,9 +15,9 @@ class DeleteSourceResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # Indicates whether the thread was deleted.
+        # Indicates whether the thread is deleted.
         self.deleted = deleted
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # The request ID.
         self.request_id = request_id

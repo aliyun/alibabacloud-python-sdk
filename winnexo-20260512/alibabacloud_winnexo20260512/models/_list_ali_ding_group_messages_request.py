@@ -18,18 +18,18 @@ class ListAliDingGroupMessagesRequest(DaraModel):
     ):
         # The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
-        # The conversation ID, which is typically used for JSSDK.
+        # The conversation ID. This parameter is typically used for JSSDK.
         # 
         # This parameter is required.
         self.chat_id = chat_id
-        # The traffic direction. Valid values:
+        # The inbound or outbound direction. Valid values:
         # - OutBound: Outbound.
         # - InBound: Inbound.
         # - Both: Both directions.
         self.direction = direction
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The number of entries per page.
         self.page_size = page_size

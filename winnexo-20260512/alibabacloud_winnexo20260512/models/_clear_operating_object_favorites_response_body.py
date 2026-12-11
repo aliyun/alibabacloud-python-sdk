@@ -17,21 +17,21 @@ class ClearOperatingObjectFavoritesResponseBody(DaraModel):
         request_id: str = None,
         verified: bool = None,
     ):
-        # The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+        # The status code. SUCCESS indicates success. If the operation fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
         self.code = code
         # The name of the graph. You can call listGraphs to obtain the graph name.
         self.graph_name = graph_name
         # The description of the status code.
         self.message = message
-        # The object type, such as customer. This parameter has a value when type is set to mention.
+        # The object type, such as customer. This parameter has a value when the type is mention.
         self.object_type = object_type
         # The name of the digital employee, which is the name of the operating object. This parameter is optional.
         self.operating_object_name = operating_object_name
-        # The number of remaining subscribed objects in the exact scope.
+        # The number of remaining followed objects within the specified scope.
         self.remaining_count = remaining_count
-        # The number of physical subscription records that are actually deleted.
+        # The number of physical follow records that are actually deleted.
         self.removed_count = removed_count
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Specifies whether the remaining records have been verified to be zero within the same transaction.
         self.verified = verified

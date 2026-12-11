@@ -22,11 +22,11 @@ class GetScheduledTaskUnderstandDetailResponseBody(DaraModel):
         self.code = code
         # The status code description.
         self.message = message
-        # The related objects.
+        # The associated objects.
         self.related_objects = related_objects
-        # The related semantics.
+        # The associated semantics.
         self.related_semantics = related_semantics
-        # The related skills.
+        # The associated skills.
         self.related_skills = related_skills
         # The request ID.
         self.request_id = request_id
@@ -129,7 +129,7 @@ class GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills(DaraModel):
         self.name = name
         # The skill code.
         self.skill_code = skill_code
-        # The source ID list of the related skill.
+        # The list of associated skill source IDs.
         self.source_ids = source_ids
 
     def validate(self):

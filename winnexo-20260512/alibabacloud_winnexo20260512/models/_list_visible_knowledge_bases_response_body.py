@@ -97,7 +97,7 @@ class ListVisibleKnowledgeBasesResponseBodyItems(DaraModel):
         self.creator_name = creator_name
         # The description.
         self.description = description
-        # The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
+        # The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.
         self.directory_id = directory_id
         # The creation time. The value is a timestamp in milliseconds.
         self.gmt_create = gmt_create

@@ -31,7 +31,7 @@ class CreateGroupFeishuDocResponseBody(DaraModel):
         self.group_id = group_id
         # The status code description.
         self.message = message
-        # The mirror name.
+        # The name.
         self.name = name
         # The request ID.
         self.request_id = request_id
@@ -40,9 +40,9 @@ class CreateGroupFeishuDocResponseBody(DaraModel):
         # The original project ID.
         self.source_id = source_id
         # The signing status. Valid values:
-        # - CREATED: created but not signed
-        # - SUCCESS: signed successfully
-        # - STOP: terminated
+        # - CREATED: Created but not signed.
+        # - SUCCESS: Signed successfully.
+        # - STOP: Terminated.
         self.status = status
 
     def validate(self):

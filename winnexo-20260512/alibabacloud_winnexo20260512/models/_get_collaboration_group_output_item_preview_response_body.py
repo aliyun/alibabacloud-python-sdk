@@ -21,7 +21,7 @@ class GetCollaborationGroupOutputItemPreviewResponseBody(DaraModel):
     ):
         # The common business status code.
         self.code = code
-        # The text content or preview prompt. This field can be empty.
+        # The text body or preview prompt. This field can be empty.
         self.content = content
         # Indicates whether the preview is degraded to a download preview.
         self.degraded = degraded

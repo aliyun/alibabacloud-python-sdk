@@ -30,13 +30,13 @@ class CreateKnowledgeBasePublicUrlResponseBody(DaraModel):
         self.name = name
         # The URL of the submitted public web page.
         self.original_url = original_url
-        # The request ID.
+        # The request tracking ID.
         self.request_id = request_id
         # The scope of the resource. The value is fixed to TENANT.
         self.scope = scope
         # The ID of the newly created source.
         self.source_id = source_id
-        # The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.
+        # The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.
         self.status = status
 
     def validate(self):

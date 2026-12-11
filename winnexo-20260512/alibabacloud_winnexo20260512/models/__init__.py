@@ -2,6 +2,14 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._add_collaboration_group_agents_request import AddCollaborationGroupAgentsRequest
+from ._add_collaboration_group_agents_shrink_request import AddCollaborationGroupAgentsShrinkRequest
+from ._add_collaboration_group_agents_response_body import AddCollaborationGroupAgentsResponseBody
+from ._add_collaboration_group_agents_response import AddCollaborationGroupAgentsResponse
+from ._add_collaboration_group_members_request import AddCollaborationGroupMembersRequest
+from ._add_collaboration_group_members_shrink_request import AddCollaborationGroupMembersShrinkRequest
+from ._add_collaboration_group_members_response_body import AddCollaborationGroupMembersResponseBody
+from ._add_collaboration_group_members_response import AddCollaborationGroupMembersResponse
 from ._add_user_group_members_request import AddUserGroupMembersRequest
 from ._add_user_group_members_shrink_request import AddUserGroupMembersShrinkRequest
 from ._add_user_group_members_response_body import AddUserGroupMembersResponseBody
@@ -46,10 +54,18 @@ from ._convert_direct_conversation_to_work_response import ConvertDirectConversa
 from ._count_todos_request import CountTodosRequest
 from ._count_todos_response_body import CountTodosResponseBody
 from ._count_todos_response import CountTodosResponse
+from ._create_agent_request import CreateAgentRequest
+from ._create_agent_shrink_request import CreateAgentShrinkRequest
+from ._create_agent_response_body import CreateAgentResponseBody
+from ._create_agent_response import CreateAgentResponse
 from ._create_announcement_request import CreateAnnouncementRequest
 from ._create_announcement_shrink_request import CreateAnnouncementShrinkRequest
 from ._create_announcement_response_body import CreateAnnouncementResponseBody
 from ._create_announcement_response import CreateAnnouncementResponse
+from ._create_collaboration_group_request import CreateCollaborationGroupRequest
+from ._create_collaboration_group_shrink_request import CreateCollaborationGroupShrinkRequest
+from ._create_collaboration_group_response_body import CreateCollaborationGroupResponseBody
+from ._create_collaboration_group_response import CreateCollaborationGroupResponse
 from ._create_conversation_request import CreateConversationRequest
 from ._create_conversation_shrink_request import CreateConversationShrinkRequest
 from ._create_conversation_response_body import CreateConversationResponseBody
@@ -264,6 +280,9 @@ from ._generate_workflow_template_draft_request import GenerateWorkflowTemplateD
 from ._generate_workflow_template_draft_shrink_request import GenerateWorkflowTemplateDraftShrinkRequest
 from ._generate_workflow_template_draft_response_body import GenerateWorkflowTemplateDraftResponseBody
 from ._generate_workflow_template_draft_response import GenerateWorkflowTemplateDraftResponse
+from ._get_agent_request import GetAgentRequest
+from ._get_agent_response_body import GetAgentResponseBody
+from ._get_agent_response import GetAgentResponse
 from ._get_agent_work_log_request import GetAgentWorkLogRequest
 from ._get_agent_work_log_response_body import GetAgentWorkLogResponseBody
 from ._get_agent_work_log_response import GetAgentWorkLogResponse
@@ -273,6 +292,13 @@ from ._get_ali_ding_minutes_content_response import GetAliDingMinutesContentResp
 from ._get_chat_session_request import GetChatSessionRequest
 from ._get_chat_session_response_body import GetChatSessionResponseBody
 from ._get_chat_session_response import GetChatSessionResponse
+from ._get_collaboration_group_request import GetCollaborationGroupRequest
+from ._get_collaboration_group_response_body import GetCollaborationGroupResponseBody
+from ._get_collaboration_group_response import GetCollaborationGroupResponse
+from ._get_collaboration_group_business_scope_options_request import GetCollaborationGroupBusinessScopeOptionsRequest
+from ._get_collaboration_group_business_scope_options_shrink_request import GetCollaborationGroupBusinessScopeOptionsShrinkRequest
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBody
+from ._get_collaboration_group_business_scope_options_response import GetCollaborationGroupBusinessScopeOptionsResponse
 from ._get_collaboration_group_output_item_preview_request import GetCollaborationGroupOutputItemPreviewRequest
 from ._get_collaboration_group_output_item_preview_response_body import GetCollaborationGroupOutputItemPreviewResponseBody
 from ._get_collaboration_group_output_item_preview_response import GetCollaborationGroupOutputItemPreviewResponse
@@ -606,6 +632,14 @@ from ._register_app_resource_permissions_request import RegisterAppResourcePermi
 from ._register_app_resource_permissions_shrink_request import RegisterAppResourcePermissionsShrinkRequest
 from ._register_app_resource_permissions_response_body import RegisterAppResourcePermissionsResponseBody
 from ._register_app_resource_permissions_response import RegisterAppResourcePermissionsResponse
+from ._remove_collaboration_group_agents_request import RemoveCollaborationGroupAgentsRequest
+from ._remove_collaboration_group_agents_shrink_request import RemoveCollaborationGroupAgentsShrinkRequest
+from ._remove_collaboration_group_agents_response_body import RemoveCollaborationGroupAgentsResponseBody
+from ._remove_collaboration_group_agents_response import RemoveCollaborationGroupAgentsResponse
+from ._remove_collaboration_group_members_request import RemoveCollaborationGroupMembersRequest
+from ._remove_collaboration_group_members_shrink_request import RemoveCollaborationGroupMembersShrinkRequest
+from ._remove_collaboration_group_members_response_body import RemoveCollaborationGroupMembersResponseBody
+from ._remove_collaboration_group_members_response import RemoveCollaborationGroupMembersResponse
 from ._remove_user_request import RemoveUserRequest
 from ._remove_user_response_body import RemoveUserResponseBody
 from ._remove_user_response import RemoveUserResponse
@@ -730,6 +764,10 @@ from ._send_chat_message_response import SendChatMessageResponse
 from ._send_work_item_message_request import SendWorkItemMessageRequest
 from ._send_work_item_message_response_body import SendWorkItemMessageResponseBody
 from ._send_work_item_message_response import SendWorkItemMessageResponse
+from ._set_collaboration_group_business_scope_request import SetCollaborationGroupBusinessScopeRequest
+from ._set_collaboration_group_business_scope_shrink_request import SetCollaborationGroupBusinessScopeShrinkRequest
+from ._set_collaboration_group_business_scope_response_body import SetCollaborationGroupBusinessScopeResponseBody
+from ._set_collaboration_group_business_scope_response import SetCollaborationGroupBusinessScopeResponse
 from ._set_knowledge_base_visibility_request import SetKnowledgeBaseVisibilityRequest
 from ._set_knowledge_base_visibility_shrink_request import SetKnowledgeBaseVisibilityShrinkRequest
 from ._set_knowledge_base_visibility_response_body import SetKnowledgeBaseVisibilityResponseBody
@@ -772,12 +810,23 @@ from ._transfer_todo_request import TransferTodoRequest
 from ._transfer_todo_shrink_request import TransferTodoShrinkRequest
 from ._transfer_todo_response_body import TransferTodoResponseBody
 from ._transfer_todo_response import TransferTodoResponse
+from ._update_agent_request import UpdateAgentRequest
+from ._update_agent_shrink_request import UpdateAgentShrinkRequest
+from ._update_agent_response_body import UpdateAgentResponseBody
+from ._update_agent_response import UpdateAgentResponse
 from ._update_agent_auth_mode_request import UpdateAgentAuthModeRequest
 from ._update_agent_auth_mode_response_body import UpdateAgentAuthModeResponseBody
 from ._update_agent_auth_mode_response import UpdateAgentAuthModeResponse
 from ._update_chat_session_request import UpdateChatSessionRequest
 from ._update_chat_session_response_body import UpdateChatSessionResponseBody
 from ._update_chat_session_response import UpdateChatSessionResponse
+from ._update_collaboration_group_request import UpdateCollaborationGroupRequest
+from ._update_collaboration_group_response_body import UpdateCollaborationGroupResponseBody
+from ._update_collaboration_group_response import UpdateCollaborationGroupResponse
+from ._update_collaboration_group_agents_request import UpdateCollaborationGroupAgentsRequest
+from ._update_collaboration_group_agents_shrink_request import UpdateCollaborationGroupAgentsShrinkRequest
+from ._update_collaboration_group_agents_response_body import UpdateCollaborationGroupAgentsResponseBody
+from ._update_collaboration_group_agents_response import UpdateCollaborationGroupAgentsResponse
 from ._update_directory_request import UpdateDirectoryRequest
 from ._update_directory_response_body import UpdateDirectoryResponseBody
 from ._update_directory_response import UpdateDirectoryResponse
@@ -896,6 +945,18 @@ from ._get_agent_work_log_response_body import GetAgentWorkLogResponseBodyLogs
 from ._get_ali_ding_minutes_content_response_body import GetAliDingMinutesContentResponseBodyTranscription
 from ._get_chat_session_response_body import GetChatSessionResponseBodyMessages
 from ._get_chat_session_response_body import GetChatSessionResponseBodySession
+from ._get_collaboration_group_response_body import GetCollaborationGroupResponseBodyBusinessScopeDirectAnalysisViews
+from ._get_collaboration_group_response_body import GetCollaborationGroupResponseBodyBusinessScopeDirectRelations
+from ._get_collaboration_group_response_body import GetCollaborationGroupResponseBodyBusinessScopeIndirectRelations
+from ._get_collaboration_group_response_body import GetCollaborationGroupResponseBodyBusinessScope
+from ._get_collaboration_group_business_scope_options_request import GetCollaborationGroupBusinessScopeOptionsRequestDirectRelations
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyAttributeOptionsAttributes
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyAttributeOptions
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyDirectAnalysisViews
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyDirectRelations
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyGraphs
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyIndirectRelations
+from ._get_collaboration_group_business_scope_options_response_body import GetCollaborationGroupBusinessScopeOptionsResponseBodyObjectTypes
 from ._get_knowledge_base_smart_index_configuration_response_body import GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights
 from ._get_knowledge_base_smart_index_configuration_response_body import GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards
 from ._get_knowledge_base_smart_index_configuration_response_body import GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph
@@ -1057,6 +1118,9 @@ from ._send_chat_message_request import SendChatMessageRequestContextItems
 from ._send_chat_message_request import SendChatMessageRequestFiles
 from ._send_chat_message_request import SendChatMessageRequestSegments
 from ._send_chat_message_request import SendChatMessageRequestTaskExecution
+from ._set_collaboration_group_business_scope_request import SetCollaborationGroupBusinessScopeRequestDirectAnalysisViews
+from ._set_collaboration_group_business_scope_request import SetCollaborationGroupBusinessScopeRequestDirectRelations
+from ._set_collaboration_group_business_scope_request import SetCollaborationGroupBusinessScopeRequestIndirectRelations
 from ._set_work_item_pinned_response_body import SetWorkItemPinnedResponseBodyAttachments
 from ._set_workflow_template_effective_version_response_body import SetWorkflowTemplateEffectiveVersionResponseBodySteps
 from ._submit_todo_request import SubmitTodoRequestAnswers
@@ -1092,6 +1156,14 @@ from ._update_workflow_node_configuration_response_body import UpdateWorkflowNod
 from ._update_workflow_template_response_body import UpdateWorkflowTemplateResponseBodySteps
 
 __all__ = [
+    AddCollaborationGroupAgentsRequest,
+    AddCollaborationGroupAgentsShrinkRequest,
+    AddCollaborationGroupAgentsResponseBody,
+    AddCollaborationGroupAgentsResponse,
+    AddCollaborationGroupMembersRequest,
+    AddCollaborationGroupMembersShrinkRequest,
+    AddCollaborationGroupMembersResponseBody,
+    AddCollaborationGroupMembersResponse,
     AddUserGroupMembersRequest,
     AddUserGroupMembersShrinkRequest,
     AddUserGroupMembersResponseBody,
@@ -1136,10 +1208,18 @@ __all__ = [
     CountTodosRequest,
     CountTodosResponseBody,
     CountTodosResponse,
+    CreateAgentRequest,
+    CreateAgentShrinkRequest,
+    CreateAgentResponseBody,
+    CreateAgentResponse,
     CreateAnnouncementRequest,
     CreateAnnouncementShrinkRequest,
     CreateAnnouncementResponseBody,
     CreateAnnouncementResponse,
+    CreateCollaborationGroupRequest,
+    CreateCollaborationGroupShrinkRequest,
+    CreateCollaborationGroupResponseBody,
+    CreateCollaborationGroupResponse,
     CreateConversationRequest,
     CreateConversationShrinkRequest,
     CreateConversationResponseBody,
@@ -1354,6 +1434,9 @@ __all__ = [
     GenerateWorkflowTemplateDraftShrinkRequest,
     GenerateWorkflowTemplateDraftResponseBody,
     GenerateWorkflowTemplateDraftResponse,
+    GetAgentRequest,
+    GetAgentResponseBody,
+    GetAgentResponse,
     GetAgentWorkLogRequest,
     GetAgentWorkLogResponseBody,
     GetAgentWorkLogResponse,
@@ -1363,6 +1446,13 @@ __all__ = [
     GetChatSessionRequest,
     GetChatSessionResponseBody,
     GetChatSessionResponse,
+    GetCollaborationGroupRequest,
+    GetCollaborationGroupResponseBody,
+    GetCollaborationGroupResponse,
+    GetCollaborationGroupBusinessScopeOptionsRequest,
+    GetCollaborationGroupBusinessScopeOptionsShrinkRequest,
+    GetCollaborationGroupBusinessScopeOptionsResponseBody,
+    GetCollaborationGroupBusinessScopeOptionsResponse,
     GetCollaborationGroupOutputItemPreviewRequest,
     GetCollaborationGroupOutputItemPreviewResponseBody,
     GetCollaborationGroupOutputItemPreviewResponse,
@@ -1696,6 +1786,14 @@ __all__ = [
     RegisterAppResourcePermissionsShrinkRequest,
     RegisterAppResourcePermissionsResponseBody,
     RegisterAppResourcePermissionsResponse,
+    RemoveCollaborationGroupAgentsRequest,
+    RemoveCollaborationGroupAgentsShrinkRequest,
+    RemoveCollaborationGroupAgentsResponseBody,
+    RemoveCollaborationGroupAgentsResponse,
+    RemoveCollaborationGroupMembersRequest,
+    RemoveCollaborationGroupMembersShrinkRequest,
+    RemoveCollaborationGroupMembersResponseBody,
+    RemoveCollaborationGroupMembersResponse,
     RemoveUserRequest,
     RemoveUserResponseBody,
     RemoveUserResponse,
@@ -1820,6 +1918,10 @@ __all__ = [
     SendWorkItemMessageRequest,
     SendWorkItemMessageResponseBody,
     SendWorkItemMessageResponse,
+    SetCollaborationGroupBusinessScopeRequest,
+    SetCollaborationGroupBusinessScopeShrinkRequest,
+    SetCollaborationGroupBusinessScopeResponseBody,
+    SetCollaborationGroupBusinessScopeResponse,
     SetKnowledgeBaseVisibilityRequest,
     SetKnowledgeBaseVisibilityShrinkRequest,
     SetKnowledgeBaseVisibilityResponseBody,
@@ -1862,12 +1964,23 @@ __all__ = [
     TransferTodoShrinkRequest,
     TransferTodoResponseBody,
     TransferTodoResponse,
+    UpdateAgentRequest,
+    UpdateAgentShrinkRequest,
+    UpdateAgentResponseBody,
+    UpdateAgentResponse,
     UpdateAgentAuthModeRequest,
     UpdateAgentAuthModeResponseBody,
     UpdateAgentAuthModeResponse,
     UpdateChatSessionRequest,
     UpdateChatSessionResponseBody,
     UpdateChatSessionResponse,
+    UpdateCollaborationGroupRequest,
+    UpdateCollaborationGroupResponseBody,
+    UpdateCollaborationGroupResponse,
+    UpdateCollaborationGroupAgentsRequest,
+    UpdateCollaborationGroupAgentsShrinkRequest,
+    UpdateCollaborationGroupAgentsResponseBody,
+    UpdateCollaborationGroupAgentsResponse,
     UpdateDirectoryRequest,
     UpdateDirectoryResponseBody,
     UpdateDirectoryResponse,
@@ -1986,6 +2099,18 @@ __all__ = [
     GetAliDingMinutesContentResponseBodyTranscription,
     GetChatSessionResponseBodyMessages,
     GetChatSessionResponseBodySession,
+    GetCollaborationGroupResponseBodyBusinessScopeDirectAnalysisViews,
+    GetCollaborationGroupResponseBodyBusinessScopeDirectRelations,
+    GetCollaborationGroupResponseBodyBusinessScopeIndirectRelations,
+    GetCollaborationGroupResponseBodyBusinessScope,
+    GetCollaborationGroupBusinessScopeOptionsRequestDirectRelations,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyAttributeOptionsAttributes,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyAttributeOptions,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyDirectAnalysisViews,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyDirectRelations,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyGraphs,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyIndirectRelations,
+    GetCollaborationGroupBusinessScopeOptionsResponseBodyObjectTypes,
     GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights,
     GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards,
     GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph,
@@ -2147,6 +2272,9 @@ __all__ = [
     SendChatMessageRequestFiles,
     SendChatMessageRequestSegments,
     SendChatMessageRequestTaskExecution,
+    SetCollaborationGroupBusinessScopeRequestDirectAnalysisViews,
+    SetCollaborationGroupBusinessScopeRequestDirectRelations,
+    SetCollaborationGroupBusinessScopeRequestIndirectRelations,
     SetWorkItemPinnedResponseBodyAttachments,
     SetWorkflowTemplateEffectiveVersionResponseBodySteps,
     SubmitTodoRequestAnswers,

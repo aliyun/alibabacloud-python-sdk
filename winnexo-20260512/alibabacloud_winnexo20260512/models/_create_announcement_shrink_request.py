@@ -24,7 +24,7 @@ class CreateAnnouncementShrinkRequest(DaraModel):
         tenant_id: str = None,
         title: str = None,
     ):
-        # The platform application token issued by the console. If this parameter is specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+        # The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
         self.app_token = app_token
         # The returned content.
         # 
@@ -36,11 +36,11 @@ class CreateAnnouncementShrinkRequest(DaraModel):
         self.display_type = display_type
         # The custom effective end time.
         self.effective_end = effective_end
-        # The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
+        # The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
         self.effective_start = effective_start
-        # The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
         self.ops_user_code = ops_user_code
-        # The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+        # The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
         self.ops_user_id = ops_user_id
         # The priority. Valid values:
         # 

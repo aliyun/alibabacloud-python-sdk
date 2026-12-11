@@ -21,19 +21,19 @@ class CreateFreeExplorationWorkItemResponseBody(DaraModel):
         title: str = None,
         visibility: str = None,
     ):
-        # The technical names of the selected digital workers.
+        # The technical names of the selected digital employees.
         self.agent_names = agent_names
         # The business status code. A value of 200 indicates success.
         self.code = code
-        # The ID of the collaboration workspace to which the work item belongs.
+        # The ID of the collaboration workspace.
         self.collaboration_group_id = collaboration_group_id
         # The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
         self.conversation_id = conversation_id
-        # The platform user ID of the creator.
+        # The user ID of the creator on the platform.
         self.created_by_user_id = created_by_user_id
-        # The work item mode. The value is fixed as FREE_EXPLORATION.
+        # The work item mode. The value is fixed to FREE_EXPLORATION.
         self.item_type = item_type
-        # The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
+        # The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
         self.member_user_ids = member_user_ids
         # The error description.
         self.message = message

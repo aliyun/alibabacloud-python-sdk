@@ -21,7 +21,7 @@ class CreateConversationResponseBody(DaraModel):
         self.code = code
         # The session ID.
         self.conversation_id = conversation_id
-        # The time when the share was created.
+        # The creation time of the share.
         self.created_at = created_at
         # The status code description.
         self.message = message
