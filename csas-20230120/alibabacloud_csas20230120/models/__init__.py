@@ -879,6 +879,7 @@ from ._get_connector_response_body import GetConnectorResponseBodyConnectorUpgra
 from ._get_connector_response_body import GetConnectorResponseBodyConnector
 from ._get_connector_client_response_body import GetConnectorClientResponseBodyConnectorClient
 from ._get_device_group_response_body import GetDeviceGroupResponseBodyDeviceGroup
+from ._get_device_online_heatmap_response_body import GetDeviceOnlineHeatmapResponseBodyDeviceOnlineDetails
 from ._get_dynamic_route_response_body import GetDynamicRouteResponseBodyDynamicRoute
 from ._get_forward_strategy_response_body import GetForwardStrategyResponseBodyForwardStrategy
 from ._get_idp_config_response_body import GetIdpConfigResponseBodyData
@@ -2054,6 +2055,7 @@ __all__ = [
     GetConnectorResponseBodyConnector,
     GetConnectorClientResponseBodyConnectorClient,
     GetDeviceGroupResponseBodyDeviceGroup,
+    GetDeviceOnlineHeatmapResponseBodyDeviceOnlineDetails,
     GetDynamicRouteResponseBodyDynamicRoute,
     GetForwardStrategyResponseBodyForwardStrategy,
     GetIdpConfigResponseBodyData,

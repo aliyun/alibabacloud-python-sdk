@@ -1,3 +1,7 @@
+2026-12-11 Version: 1.26.3
+- Update API GetDeviceOnlineHeatmap: add response parameters Body.DeviceOnlineDetails.
+
+
 2026-12-08 Version: 1.26.2
 - Update API CreateBackendReport: add request parameters ReportObjects.$.ChannelId.
 - Update API CreatePrivateAccessApplication: add request parameters PortalDisplay.
