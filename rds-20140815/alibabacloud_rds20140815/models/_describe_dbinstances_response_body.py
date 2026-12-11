@@ -18,7 +18,7 @@ class DescribeDBInstancesResponseBody(DaraModel):
         total_record_count: int = None,
     ):
         self.items = items
-        # The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
+        # The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
         self.next_token = next_token
         # The page number.
         # > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only **1** and can be ignored.

@@ -10825,6 +10825,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_audit_log_schema_with_options_async(request, runtime)
 
+    def describe_audit_storage_price_with_options(
+        self,
+        request: main_models.DescribeAuditStoragePriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditStoragePriceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.assumed_storage_gb):
+            query['AssumedStorageGB'] = request.assumed_storage_gb
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.estimate_hours):
+            query['EstimateHours'] = request.estimate_hours
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditStoragePrice',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditStoragePriceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_audit_storage_price_with_options_async(
+        self,
+        request: main_models.DescribeAuditStoragePriceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeAuditStoragePriceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.assumed_storage_gb):
+            query['AssumedStorageGB'] = request.assumed_storage_gb
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.estimate_hours):
+            query['EstimateHours'] = request.estimate_hours
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeAuditStoragePrice',
+            version = '2014-08-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeAuditStoragePriceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_audit_storage_price(
+        self,
+        request: main_models.DescribeAuditStoragePriceRequest,
+    ) -> main_models.DescribeAuditStoragePriceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_audit_storage_price_with_options(request, runtime)
+
+    async def describe_audit_storage_price_async(
+        self,
+        request: main_models.DescribeAuditStoragePriceRequest,
+    ) -> main_models.DescribeAuditStoragePriceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_audit_storage_price_with_options_async(request, runtime)
+
     def describe_audit_storage_usage_with_options(
         self,
         request: main_models.DescribeAuditStorageUsageRequest,

@@ -24,7 +24,7 @@ class CreateImportTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.db_instance_id = db_instance_id
-        # The estimated data size. Unit: GB.
+        # The estimated data space. Unit: GB.
         self.estimated_size = estimated_size
         # The IP address of the source MySQL host. ApsaraDB RDS accesses this IP address to retrieve backups.
         # 
@@ -39,7 +39,7 @@ class CreateImportTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.port = port
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -47,11 +47,11 @@ class CreateImportTaskRequest(DaraModel):
         self.source_instance_id = source_instance_id
         # The type of the source cloud instance.
         self.source_platform = source_platform
-        # The streaming port used to transfer backups.
+        # The streaming port used to transmit backups.
         # 
         # This parameter is required.
         self.stream_port = stream_port
-        # The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:
+        # The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:
         # ```
         # -- MySQL 5.7
         # mysql> CREATE USER \"myadmin\"@\"%\" IDENTIFIED BY \"s3cret\";

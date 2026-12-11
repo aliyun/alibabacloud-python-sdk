@@ -28,12 +28,12 @@ class ImportUserBackupFileRequest(DaraModel):
         # The JSON array that describes the information about the backup file in the OSS bucket. Example:
         # `{"Bucket":"test", "Object":"test/test_db_employees.xb","Location":"ap-southeast-1"}`
         # 
-        # The following list describes the parameters in the array:
+        # Parameters in the array:
         # * **Bucket**: the name of the OSS bucket where the backup file is stored. You can call the [GetBucket](https://help.aliyun.com/document_detail/31965.html) operation to query the bucket name.
         # * **Object**: the detailed path of the directory where the backup file is stored. You can call the [GetObject](https://help.aliyun.com/document_detail/31980.html) operation to query the object path.
-        # * **Location**: the region ID of the OSS bucket. You can call the [GetBucketLocation](https://help.aliyun.com/document_detail/31967.html) operation to query the region ID.
+        # * **Location**: the ID of the region where the OSS bucket is located. You can call the [GetBucketLocation](https://help.aliyun.com/document_detail/31967.html) operation to query the region ID.
         # 
-        # This parameter is required when **Mode** is set to **oss**. For **Location**, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.
+        # This parameter is required when **Mode** is set to **oss**. Set **Location** to the ID of the region where the OSS bucket is located. You can call the GetBucketLocation operation to query the region ID.
         self.backup_file = backup_file
         # The region ID of the OSS bucket where the backup file of the self-managed MySQL 5.7 database is stored. You can call the DescribeRegions operation to query the most recent region list.
         self.bucket_region = bucket_region
@@ -41,7 +41,7 @@ class ImportUserBackupFileRequest(DaraModel):
         # - true: Yes. The `MasterInfo` parameter is required.
         # - false: No.
         # 
-        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
         self.build_replication = build_replication
         # The description of the user backup to be imported.
         self.comment = comment
@@ -49,20 +49,20 @@ class ImportUserBackupFileRequest(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The version of the MySQL database. Valid values: **5.7** and **8.0**.
         self.engine_version = engine_version
-        # The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:
+        # The case-sensitive JSON array that provides the primary node information for setting up MySQL replication. Example:
         # 
         # ```
         # {"masterIp":"172.20.xx.xx","masterPort":"3306","masterUser":"replica","masterPassword":"W33uopkehBQ="}
         # 
         # ```
         # 
-        # The following list describes the parameters in the array:
+        # Parameters in the array:
         # - `masterIp`: the IP address of the primary node.
         # - `masterPort`: the port of the primary node.
         # - `masterUser`: the replication account of the primary node.
         # - `masterPassword`: the password of the replication account of the primary node. The password must be Base64-encoded.
         # 
-        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
         self.master_info = master_info
         # The import mode. Valid values:
         # 
@@ -72,8 +72,8 @@ class ImportUserBackupFileRequest(DaraModel):
         self.owner_id = owner_id
         # The region ID of the ApsaraDB RDS instance. You can call the DescribeRegions operation to query the most recent region list.
         # 
-        # > * The value of this parameter is the region ID where you want to create the ApsaraDB RDS instance.
-        # > * The value must be the same as the value of the **BucketRegion** parameter.
+        # > * Set this parameter to the ID of the region where you want to create the ApsaraDB RDS instance.
+        # > * The value of this parameter must be the same as the value of the **BucketRegion** parameter.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -91,23 +91,22 @@ class ImportUserBackupFileRequest(DaraModel):
         # The case-sensitive JSON array that provides the source information of the full backup. Example:
         # 
         # ```
-        # {"sourceIp":"172.20.xx
-        # .xx","sourcePort":"9999"}
+        # {"sourceIp":"172.20.xx.xx","sourcePort":"9999"}
         # 
         # ```
         # 
-        # The following list describes the parameters in the array:
+        # Parameters in the array:
         # 
-        # - `sourceIp`: the source IP address.
+        # - `sourceIp`: the IP address of the source.
         # 
         # - `sourcePort`: the port listened by Netcat on the source.
         # 
-        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+        # > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
         self.source_info = source_info
         # The zone ID. You can call the DescribeRegions operation to query the most recent zone list.
         # 
         # > * After you specify a zone, the system creates a snapshot within seconds in the zone, which significantly reduces the time required to import the backup.
-        # > * When you call the CreateDBInstance operation to create an instance by using the user backup, the instance is created in this zone.
+        # > * When you call the CreateDBInstance operation to create an instance by using the user backup, the new instance is created in this zone.
         self.zone_id = zone_id
 
     def validate(self):

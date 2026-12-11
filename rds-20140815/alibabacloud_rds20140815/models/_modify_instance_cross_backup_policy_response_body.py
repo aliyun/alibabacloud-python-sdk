@@ -17,7 +17,7 @@ class ModifyInstanceCrossBackupPolicyResponseBody(DaraModel):
         retent_type: int = None,
         retention: int = None,
     ):
-        # The status of the overall cross-region backup switch. Valid values:
+        # The status of the global cross-region backup switch. Valid values:
         # * **Disable**: disabled.
         # * **Enable**: enabled.
         self.backup_enabled = backup_enabled
@@ -33,11 +33,11 @@ class ModifyInstanceCrossBackupPolicyResponseBody(DaraModel):
         self.log_backup_enabled = log_backup_enabled
         # The region ID of the source instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query region IDs.
         self.region_id = region_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The retention method for cross-region backups. Default value: **1**, which indicates that backups are retained based on a specified retention period.
         self.retent_type = retent_type
-        # The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+        # The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
         self.retention = retention
 
     def validate(self):

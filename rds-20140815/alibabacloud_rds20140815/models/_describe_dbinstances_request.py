@@ -54,11 +54,11 @@ class DescribeDBInstancesRequest(DaraModel):
         # * **Standard**: standard access mode
         # * **Safe**: database proxy mode
         # 
-        # By default, instances of all access modes are returned.
+        # By default, instances with all access modes are returned.
         self.connection_mode = connection_mode
         # The endpoint of the instance. You can use this endpoint to query the corresponding instance.
         self.connection_string = connection_string
-        # The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
+        # The instance class. For more information, see [Instance classes](https://help.aliyun.com/document_detail/26312.html).
         self.dbinstance_class = dbinstance_class
         # The instance ID.
         self.dbinstance_id = dbinstance_id
@@ -107,7 +107,7 @@ class DescribeDBInstancesRequest(DaraModel):
         # Default value: **30**.
         # > If you specify this parameter, the **PageSize** and **PageNumber** parameters become invalid.
         self.max_results = max_results
-        # The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.
+        # The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are displayed on multiple pages, you can pass this value in the next call to display the next page.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -133,9 +133,9 @@ class DescribeDBInstancesRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The search key. You can perform a fuzzy search based on the instance ID or description.
+        # The search keyword. You can perform a fuzzy search based on the instance ID or description.
         self.search_key = search_key
-        # The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
+        # The tags that are bound to the instances you want to query, including tag keys and tag values. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
         self.tags = tags
         # The vSwitch ID.
         self.v_switch_id = v_switch_id

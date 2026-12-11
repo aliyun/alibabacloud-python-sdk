@@ -19,9 +19,9 @@ class ModifyInstanceCrossBackupPolicyRequest(DaraModel):
         retent_type: int = None,
         retention: int = None,
     ):
-        # Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:
-        # * **0**: disabled.
-        # * **1**: enabled.
+        # Specifies whether to enable the global cross-region backup switch for both data and log backups. Valid values:
+        # * **0**: disables the global cross-region backup switch.
+        # * **1**: enables the global cross-region backup switch.
         # 
         # >When you enable cross-region backup, you must specify the destination region ID.
         self.backup_enabled = backup_enabled
@@ -33,11 +33,11 @@ class ModifyInstanceCrossBackupPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # Specifies whether to enable the cross-region log backup switch. Valid values:
-        # * **0**: disabled.
-        # * **1**: enabled.
+        # Specifies whether to enable cross-region log backup. Valid values:
+        # * **0**: disables cross-region log backup.
+        # * **1**: enables cross-region log backup.
         # 
-        # >You can configure this parameter only when the overall cross-region backup switch is enabled.
+        # >You can configure this parameter only when the global cross-region backup switch is enabled.
         self.log_backup_enabled = log_backup_enabled
         self.owner_id = owner_id
         # The region ID of the source instance. You can call the DescribeRegions operation to query region IDs.
@@ -48,7 +48,7 @@ class ModifyInstanceCrossBackupPolicyRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The retention method for cross-region backups. Valid value: **1**, which indicates that backups are retained based on a specified retention period.
         self.retent_type = retent_type
-        # The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+        # The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
         self.retention = retention
 
     def validate(self):

@@ -332,6 +332,9 @@ from ._describe_audit_log_export_response import DescribeAuditLogExportResponse
 from ._describe_audit_log_schema_request import DescribeAuditLogSchemaRequest
 from ._describe_audit_log_schema_response_body import DescribeAuditLogSchemaResponseBody
 from ._describe_audit_log_schema_response import DescribeAuditLogSchemaResponse
+from ._describe_audit_storage_price_request import DescribeAuditStoragePriceRequest
+from ._describe_audit_storage_price_response_body import DescribeAuditStoragePriceResponseBody
+from ._describe_audit_storage_price_response import DescribeAuditStoragePriceResponse
 from ._describe_audit_storage_usage_request import DescribeAuditStorageUsageRequest
 from ._describe_audit_storage_usage_response_body import DescribeAuditStorageUsageResponseBody
 from ._describe_audit_storage_usage_response import DescribeAuditStorageUsageResponse
@@ -2126,6 +2129,9 @@ __all__ = [
     DescribeAuditLogSchemaRequest,
     DescribeAuditLogSchemaResponseBody,
     DescribeAuditLogSchemaResponse,
+    DescribeAuditStoragePriceRequest,
+    DescribeAuditStoragePriceResponseBody,
+    DescribeAuditStoragePriceResponse,
     DescribeAuditStorageUsageRequest,
     DescribeAuditStorageUsageResponseBody,
     DescribeAuditStorageUsageResponse,
