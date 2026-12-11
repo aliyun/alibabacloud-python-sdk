@@ -19,14 +19,23 @@ class ListImageCachesRequest(DaraModel):
         status: str = None,
         tags: List[main_models.ListImageCachesRequestTags] = None,
     ):
+        # The container image.
         self.image = image
+        # The name of the image cache.
         self.image_cache_name = image_cache_name
+        # The maximum number of results to return for a single request.
         self.max_results = max_results
+        # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The cache status of the image cache.
         self.status = status
+        # The tags of the image cache. You can specify up to 20 tags.
         self.tags = tags
 
     def validate(self):
@@ -105,7 +114,9 @@ class ListImageCachesRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key of the image cache.
         self.key = key
+        # The tag value of the image cache.
         self.value = value
 
     def validate(self):

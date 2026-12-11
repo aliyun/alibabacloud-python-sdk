@@ -16,10 +16,15 @@ class ListImageCachesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The image cache information.
         self.image_caches = image_caches
+        # The maximum number of results to return for a single request.
         self.max_results = max_results
+        # The pagination token returned for this call.
         self.next_token = next_token
+        # The request ID.
         self.request_id = request_id
+        # The total number of results returned.
         self.total_count = total_count
 
     def validate(self):
@@ -86,13 +91,21 @@ class ListImageCachesResponseBodyImageCaches(DaraModel):
         size: int = None,
         status: str = None,
     ):
+        # The time when the image cache was created. The time follows the ISO 8601 standard and is displayed in UTC.
         self.create_time = create_time
+        # The ID of the image cache.
         self.image_cache_id = image_cache_id
+        # The name of the image cache.
         self.image_cache_name = image_cache_name
+        # The container images in the image cache.
         self.images = images
+        # Available time when the image cache became available. Available time follows the ISO 8601 standard and is displayed in UTC.
         self.ready_time = ready_time
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The size of the image cache. Unit: GiB. Minimum value: 1.
         self.size = size
+        # The cache status of the image cache.
         self.status = status
 
     def validate(self):

@@ -12,6 +12,7 @@ class CreateImageCacheShrinkRequest(DaraModel):
         self,
         acr_registry_infos: List[main_models.CreateImageCacheShrinkRequestAcrRegistryInfos] = None,
         client_token: str = None,
+        enable_base_image_cache_match: bool = None,
         image_cache_name: str = None,
         image_registry_credentials: List[main_models.CreateImageCacheShrinkRequestImageRegistryCredentials] = None,
         images: List[str] = None,
@@ -20,21 +21,40 @@ class CreateImageCacheShrinkRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
         tags: List[main_models.CreateImageCacheShrinkRequestTags] = None,
+        type: str = None,
     ):
+        # The ACR Enterprise instance information.
         self.acr_registry_infos = acr_registry_infos
+        # The idempotency token.
         self.client_token = client_token
+        # Specifies whether to enable base image cache matching. Default value: `false`.
+        self.enable_base_image_cache_match = enable_base_image_cache_match
+        # The name of the image cache.
+        # 
         # This parameter is required.
         self.image_cache_name = image_cache_name
+        # The credentials of the image registry.
         self.image_registry_credentials = image_registry_credentials
+        # The container images used to create the image cache. Currently, only one image is supported.
+        # 
         # This parameter is required.
         self.images = images
+        # The network configurations for pulling images when creating the image cache.
+        # 
         # This parameter is required.
         self.network_config_shrink = network_config_shrink
+        # The platform type of the image cache. Valid values: linux/amd64 and windows/amd64. Default value: linux/amd64.
         self.platform = platform
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
+        # The tags of the image cache. You can specify up to 20 tags.
         self.tags = tags
+        # The type of the image cache. Valid values: `General` and `Base`. Default value: `General`.
+        self.type = type
 
     def validate(self):
         if self.acr_registry_infos:
@@ -62,6 +82,9 @@ class CreateImageCacheShrinkRequest(DaraModel):
 
         if self.client_token is not None:
             result['ClientToken'] = self.client_token
+
+        if self.enable_base_image_cache_match is not None:
+            result['EnableBaseImageCacheMatch'] = self.enable_base_image_cache_match
 
         if self.image_cache_name is not None:
             result['ImageCacheName'] = self.image_cache_name
@@ -91,6 +114,9 @@ class CreateImageCacheShrinkRequest(DaraModel):
             for k1 in self.tags:
                 result['Tags'].append(k1.to_map() if k1 else None)
 
+        if self.type is not None:
+            result['Type'] = self.type
+
         return result
 
     def from_map(self, m: dict = None):
@@ -103,6 +129,9 @@ class CreateImageCacheShrinkRequest(DaraModel):
 
         if m.get('ClientToken') is not None:
             self.client_token = m.get('ClientToken')
+
+        if m.get('EnableBaseImageCacheMatch') is not None:
+            self.enable_base_image_cache_match = m.get('EnableBaseImageCacheMatch')
 
         if m.get('ImageCacheName') is not None:
             self.image_cache_name = m.get('ImageCacheName')
@@ -134,6 +163,9 @@ class CreateImageCacheShrinkRequest(DaraModel):
                 temp_model = main_models.CreateImageCacheShrinkRequestTags()
                 self.tags.append(temp_model.from_map(k1))
 
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
+
         return self
 
 class CreateImageCacheShrinkRequestTags(DaraModel):
@@ -142,7 +174,9 @@ class CreateImageCacheShrinkRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key of the image cache.
         self.key = key
+        # The tag value of the image cache.
         self.value = value
 
     def validate(self):
@@ -180,10 +214,17 @@ class CreateImageCacheShrinkRequestImageRegistryCredentials(DaraModel):
         use_plain_http: bool = None,
         username: str = None,
     ):
+        # The password of the image registry.
         self.password = password
+        # The address of the image registry without the http:// or https:// prefix.
         self.server = server
+        # Specifies whether to skip certificate verification when you create an image cache by using images from a self-managed image registry that uses a self-signed certificate to prevent image pull failures caused by certificate verification failures.
+        # Default value: `false`.
         self.skip_cert_verification = skip_cert_verification
+        # Specifies whether the service uses the HTTP protocol to pull images to prevent image pull failures caused by protocol mismatches.
+        # Default value: `false`.
         self.use_plain_http = use_plain_http
+        # The username of the image registry.
         self.username = username
 
     def validate(self):
@@ -236,7 +277,9 @@ class CreateImageCacheShrinkRequestAcrRegistryInfos(DaraModel):
         instance_id: str = None,
         region_id: str = None,
     ):
+        # The ID of the ACR Enterprise instance.
         self.instance_id = instance_id
+        # The region to which the ACR Enterprise instance belongs.
         self.region_id = region_id
 
     def validate(self):

@@ -25,22 +25,40 @@ class GetImageCacheResponseBody(DaraModel):
         size: int = None,
         status: str = None,
         tags: List[main_models.GetImageCacheResponseBodyTags] = None,
+        type: str = None,
     ):
+        # The time when the image cache was created, in ISO 8601 format and UTC.
         self.create_time = create_time
+        # The events of the image cache.
         self.events = events
+        # The image cache ID.
         self.image_cache_id = image_cache_id
+        # The name of the image cache.
         self.image_cache_name = image_cache_name
+        # The names of the container images in the image cache.
         self.images = images
+        # The network configurations for pulling images when the image cache is created.
         self.network_config = network_config
+        # The billing method.
         self.payment_type = payment_type
+        # The platform type of the image cache. Valid values: linux/amd64 and windows/amd64.
         self.platform = platform
+        # The time when the image cache becomes active, in ISO 8601 format and UTC.
         self.ready_time = ready_time
+        # The region ID.
         self.region_id = region_id
+        # The request ID.
         self.request_id = request_id
+        # The resource group ID.
         self.resource_group_id = resource_group_id
+        # The size of the image cache. Unit: GiB. Minimum value: 1 GiB.
         self.size = size
+        # The status of the image cache.
         self.status = status
+        # The tags of the image cache. Up to 20 tags are supported.
         self.tags = tags
+        # The image cache type. Valid values: `General`, `Base`, and `Derived`.
+        self.type = type
 
     def validate(self):
         if self.events:
@@ -108,6 +126,9 @@ class GetImageCacheResponseBody(DaraModel):
             for k1 in self.tags:
                 result['Tags'].append(k1.to_map() if k1 else None)
 
+        if self.type is not None:
+            result['Type'] = self.type
+
         return result
 
     def from_map(self, m: dict = None):
@@ -164,6 +185,9 @@ class GetImageCacheResponseBody(DaraModel):
                 temp_model = main_models.GetImageCacheResponseBodyTags()
                 self.tags.append(temp_model.from_map(k1))
 
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
+
         return self
 
 class GetImageCacheResponseBodyTags(DaraModel):
@@ -172,7 +196,9 @@ class GetImageCacheResponseBodyTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
+        # The tag key of the image cache.
         self.key = key
+        # The tag value of the image cache.
         self.value = value
 
     def validate(self):
@@ -208,8 +234,11 @@ class GetImageCacheResponseBodyNetworkConfig(DaraModel):
         security_group_id: str = None,
         v_switch_ids: List[str] = None,
     ):
+        # The configurations of the elastic IP address (EIP) instance.
         self.eip_instance = eip_instance
+        # The security group ID.
         self.security_group_id = security_group_id
+        # The vSwitch IDs.
         self.v_switch_ids = v_switch_ids
 
     def validate(self):
@@ -253,8 +282,11 @@ class GetImageCacheResponseBodyNetworkConfigEipInstance(DaraModel):
         bandwidth: int = None,
         instance_id: str = None,
     ):
+        # Specifies whether to automatically create an EIP.
         self.auto_create = auto_create
+        # The bandwidth of the automatically created EIP. Unit: Mbit/s.
         self.bandwidth = bandwidth
+        # The elastic IP address.
         self.instance_id = instance_id
 
     def validate(self):
@@ -300,12 +332,19 @@ class GetImageCacheResponseBodyEvents(DaraModel):
         reason: str = None,
         type: str = None,
     ):
+        # The number of times the event was triggered.
         self.count = count
+        # The time when the event first occurred.
         self.first_timestamp = first_timestamp
+        # The time when the event last occurred.
         self.last_timestamp = last_timestamp
+        # The event message.
         self.message = message
+        # The event name.
         self.name = name
+        # The cause of the event.
         self.reason = reason
+        # The event type.
         self.type = type
 
     def validate(self):

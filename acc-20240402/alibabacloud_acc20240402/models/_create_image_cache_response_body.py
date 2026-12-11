@@ -10,7 +10,9 @@ class CreateImageCacheResponseBody(DaraModel):
         image_cache_id: str = None,
         request_id: str = None,
     ):
+        # The ID of the image cache.
         self.image_cache_id = image_cache_id
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

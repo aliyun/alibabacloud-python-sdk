@@ -1,3 +1,6 @@
+2026-12-11 Version: 2.0.4
+- Generated python 2024-04-02 for acc.
+
 2026-03-02 Version: 2.0.2
 - Update API CreateImageCache: add request parameters Platform.
 - Update API GetImageCache: add response parameters Body.Platform.

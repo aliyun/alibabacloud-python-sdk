@@ -10,8 +10,12 @@ class GetImageCacheRequest(DaraModel):
         image_cache_id: str = None,
         region_id: str = None,
     ):
+        # The image cache ID.
+        # 
         # This parameter is required.
         self.image_cache_id = image_cache_id
+        # The region ID.
+        # 
         # This parameter is required.
         self.region_id = region_id
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_acc20240402 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'acc'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'ap-northeast-2-pop': 'acc.aliyuncs.com',
@@ -93,6 +97,8 @@ class Client(OpenApiClient):
             query['AcrRegistryInfos'] = request.acr_registry_infos
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.enable_base_image_cache_match):
+            query['EnableBaseImageCacheMatch'] = request.enable_base_image_cache_match
         if not DaraCore.is_null(request.image_cache_name):
             query['ImageCacheName'] = request.image_cache_name
         if not DaraCore.is_null(request.image_registry_credentials):
@@ -109,6 +115,8 @@ class Client(OpenApiClient):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tags):
             query['Tags'] = request.tags
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -143,6 +151,8 @@ class Client(OpenApiClient):
             query['AcrRegistryInfos'] = request.acr_registry_infos
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.enable_base_image_cache_match):
+            query['EnableBaseImageCacheMatch'] = request.enable_base_image_cache_match
         if not DaraCore.is_null(request.image_cache_name):
             query['ImageCacheName'] = request.image_cache_name
         if not DaraCore.is_null(request.image_registry_credentials):
@@ -159,6 +169,8 @@ class Client(OpenApiClient):
             query['ResourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.tags):
             query['Tags'] = request.tags
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
