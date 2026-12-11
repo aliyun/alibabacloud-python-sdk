@@ -19,23 +19,27 @@ class GetSatelliteExtensionResponseBody(DaraModel):
         request_id: str = None,
         sync_status: str = None,
     ):
-        # The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.
+        # The applied configuration version last reported by the machine. The value is 0 if no report is received.
         self.applied_config_revision = applied_config_revision
-        # The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.
+        # The current extension configuration version of the environment agent. The version increases when any extension is created, updated, deleted, or rechecked.
         self.config_revision = config_revision
         # The configuration and runtime status of the extension.
         self.extension = extension
         # The ID of the currently bound machine. The value is an empty string if no machine is bound.
         self.machine_id = machine_id
-        # Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.
+        # Indicates whether the currently bound machine is online. Valid values:
+        # - ONLINE: The machine is online.
+        # - OFFLINE: The machine is offline.
+        # - UNKNOWN: The status is unknown.
+        # The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED, so you should also check this field.
         self.machine_presence = machine_presence
-        # The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.
+        # The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report is received.
         self.reported_at = reported_at
         # The request ID.
         self.request_id = request_id
         # The configuration synchronization status. Valid values:
         # - SYNCED: The machine has applied the current configuration.
-        # - PENDING: Waiting for the machine to apply the configuration.
+        # - PENDING: The configuration is waiting to be applied by the machine.
         # - OFFLINE: The machine is offline.
         # - NO_MACHINE: No machine is bound.
         self.sync_status = sync_status
@@ -121,7 +125,10 @@ class GetSatelliteExtensionResponseBodyExtension(DaraModel):
     ):
         # The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.create_time = create_time
-        # The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+        # The mode used for tools not listed in toolPolicies. Valid values:
+        # - auto: The automatic mode.
+        # - hil: The human-in-the-loop mode.
+        # - disabled: The disabled mode.
         self.default_tool_mode = default_tool_mode
         # The description of the extension. The value is an empty string if it is not set.
         self.description = description
@@ -133,11 +140,11 @@ class GetSatelliteExtensionResponseBodyExtension(DaraModel):
         self.extension_name = extension_name
         # The connection configuration of the MCP server, including the saved authentication credentials.
         self.mcp = mcp
-        # The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+        # The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check the appliedConfigRevision field. The value is an empty object if the machine has not reported the extension.
         self.state = state
         # The mode settings for individual tools.
         self.tool_policies = tool_policies
-        # The type of the extension. The current valid value is mcp.
+        # The type of the extension. The current value is mcp.
         self.type = type
         # The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.update_time = update_time
@@ -242,7 +249,10 @@ class GetSatelliteExtensionResponseBodyExtensionToolPolicies(DaraModel):
         mode: str = None,
         tool_name: str = None,
     ):
-        # The target mode for the tool. Valid values: auto, hil, and disabled.
+        # The target mode for the tool. Valid values:
+        # - auto: The automatic mode.
+        # - hil: The human-in-the-loop mode.
+        # - disabled: The disabled mode.
         self.mode = mode
         # The name of the tool.
         self.tool_name = tool_name
@@ -289,22 +299,27 @@ class GetSatelliteExtensionResponseBodyExtensionState(DaraModel):
         self.catalog_at = catalog_at
         # The error code. The value is an empty string if no error occurs.
         self.error_code = error_code
-        # The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.
+        # The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.
         self.error_message = error_message
         # The connection information of the MCP server. This information is for display purposes only.
         self.mcp = mcp
         # The tools that are not provided.
         self.skipped_tools = skipped_tools
-        # The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.
+        # The current stage. Valid values:
+        # - CONFIG: The configuration stage.
+        # - START: The start stage.
+        # - INITIALIZE: The initialization stage.
+        # - LIST_TOOLS: The tool listing stage.
+        # When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the stage where the failure occurred. In other states, the value is an empty string.
         self.stage = stage
         # The runtime status. Valid values:
-        # - STARTING: Connecting.
-        # - READY: Ready.
+        # - STARTING: The extension is connecting.
+        # - READY: The extension is ready.
         # - ERROR: An error occurred.
-        # - DISABLED: Disabled.
+        # - DISABLED: The extension is disabled.
         # - UNSUPPORTED_TYPE: The machine does not support the extension type.
         self.status = status
-        # The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+        # The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to the catalogAt field for the exact time.
         self.tools = tools
 
     def validate(self):
@@ -396,11 +411,14 @@ class GetSatelliteExtensionResponseBodyExtensionStateTools(DaraModel):
         name: str = None,
         tool_json: str = None,
     ):
-        # The effective mode of the tool. Valid values: auto, hil, and disabled.
+        # The effective mode of the tool. Valid values:
+        # - auto: The automatic mode.
+        # - hil: The human-in-the-loop mode.
+        # - disabled: The disabled mode.
         self.effective_mode = effective_mode
         # The name of the tool.
         self.name = name
-        # The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.
+        # The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.
         self.tool_json = tool_json
 
     def validate(self):
@@ -443,7 +461,12 @@ class GetSatelliteExtensionResponseBodyExtensionStateSkippedTools(DaraModel):
     ):
         # The name of the tool.
         self.name = name
-        # The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+        # The reason why the tool is not provided. Valid values:
+        # - TASK_REQUIRED: A task is required.
+        # - INVALID_X_MCP_HEADER: The X-MCP header is invalid.
+        # - DUPLICATE_NAME: The name is duplicated.
+        # - INVALID_NAME: The name is invalid.
+        # - TOO_LARGE: The tool is too large.
         self.reason = reason
 
     def validate(self):
@@ -483,7 +506,9 @@ class GetSatelliteExtensionResponseBodyExtensionStateMcp(DaraModel):
         self.protocol_version = protocol_version
         # The service information self-reported by the MCP server.
         self.server_info = server_info
-        # The actual transport method used. Valid values: streamable-http and sse.
+        # The actual transport method used. Valid values:
+        # - streamable-http: Streamable HTTP.
+        # - sse: Server-Sent Events.
         self.transport = transport
 
     def validate(self):
@@ -566,7 +591,7 @@ class GetSatelliteExtensionResponseBodyExtensionMcp(DaraModel):
     ):
         # The authentication configuration for accessing the MCP server.
         self.auth = auth
-        # The additional request headers added when connecting to the MCP server. The key is the request header name.
+        # The additional request headers used when connecting to the MCP server. The key is the request header name.
         self.headers = headers
         # The URL of the MCP server.
         self.url = url
@@ -613,7 +638,9 @@ class GetSatelliteExtensionResponseBodyExtensionMcpAuth(DaraModel):
     ):
         # The authentication information. The saved credentials are returned as-is.
         self.key_info = key_info
-        # The authentication method. Valid values: bearer and basic.
+        # The authentication method. Valid values:
+        # - bearer: Bearer authentication.
+        # - basic: Basic authentication.
         self.type = type
 
     def validate(self):

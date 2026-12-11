@@ -638,6 +638,118 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_mcp_service_with_options_async(name, request, headers, runtime)
 
+    def create_mission_with_options(
+        self,
+        request: main_models.CreateMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMissionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.blueprint):
+            body['blueprint'] = request.blueprint
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.notification):
+            body['notification'] = request.notification
+        if not DaraCore.is_null(request.notification_policy):
+            body['notificationPolicy'] = request.notification_policy
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMissionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_mission_with_options_async(
+        self,
+        request: main_models.CreateMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateMissionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.blueprint):
+            body['blueprint'] = request.blueprint
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.notification):
+            body['notification'] = request.notification
+        if not DaraCore.is_null(request.notification_policy):
+            body['notificationPolicy'] = request.notification_policy
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateMissionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_mission(
+        self,
+        request: main_models.CreateMissionRequest,
+    ) -> main_models.CreateMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_mission_with_options(request, headers, runtime)
+
+    async def create_mission_async(
+        self,
+        request: main_models.CreateMissionRequest,
+    ) -> main_models.CreateMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_mission_with_options_async(request, headers, runtime)
+
     def create_satellite_with_options(
         self,
         name: str,
@@ -1301,6 +1413,78 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
+
+    def delete_mission_with_options(
+        self,
+        name: str,
+        request: main_models.DeleteMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMissionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMissionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_mission_with_options_async(
+        self,
+        name: str,
+        request: main_models.DeleteMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMissionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMissionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_mission(
+        self,
+        name: str,
+        request: main_models.DeleteMissionRequest,
+    ) -> main_models.DeleteMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_mission_with_options(name, request, headers, runtime)
+
+    async def delete_mission_async(
+        self,
+        name: str,
+        request: main_models.DeleteMissionRequest,
+    ) -> main_models.DeleteMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_mission_with_options_async(name, request, headers, runtime)
 
     def delete_satellite_with_options(
         self,
@@ -2270,6 +2454,78 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
 
+    def get_mission_with_options(
+        self,
+        name: str,
+        request: main_models.GetMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMissionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMissionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_mission_with_options_async(
+        self,
+        name: str,
+        request: main_models.GetMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMissionResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMissionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_mission(
+        self,
+        name: str,
+        request: main_models.GetMissionRequest,
+    ) -> main_models.GetMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_mission_with_options(name, request, headers, runtime)
+
+    async def get_mission_async(
+        self,
+        name: str,
+        request: main_models.GetMissionRequest,
+    ) -> main_models.GetMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_mission_with_options_async(name, request, headers, runtime)
+
     def get_satellite_with_options(
         self,
         name: str,
@@ -3038,6 +3294,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_mcp_services_with_options_async(name, request, headers, runtime)
 
+    def list_missions_with_options(
+        self,
+        request: main_models.ListMissionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMissionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.digital_employee_name):
+            query['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMissions',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/missions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMissionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_missions_with_options_async(
+        self,
+        request: main_models.ListMissionsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMissionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.digital_employee_name):
+            query['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMissions',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/missions',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMissionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_missions(
+        self,
+        request: main_models.ListMissionsRequest,
+    ) -> main_models.ListMissionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_missions_with_options(request, headers, runtime)
+
+    async def list_missions_async(
+        self,
+        request: main_models.ListMissionsRequest,
+    ) -> main_models.ListMissionsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_missions_with_options_async(request, headers, runtime)
+
     def list_satellite_extensions_with_options(
         self,
         name: str,
@@ -3473,6 +3813,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.recheck_satellite_extension_with_options_async(name, satellite_id, extension_name, request, headers, runtime)
+
+    def run_mission_task_with_options(
+        self,
+        name: str,
+        blueprint_id: str,
+        request: main_models.RunMissionTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RunMissionTaskResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RunMissionTask',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}/blueprint/{DaraURL.percent_encode(blueprint_id)}/run',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunMissionTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def run_mission_task_with_options_async(
+        self,
+        name: str,
+        blueprint_id: str,
+        request: main_models.RunMissionTaskRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RunMissionTaskResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'RunMissionTask',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}/blueprint/{DaraURL.percent_encode(blueprint_id)}/run',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RunMissionTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def run_mission_task(
+        self,
+        name: str,
+        blueprint_id: str,
+        request: main_models.RunMissionTaskRequest,
+    ) -> main_models.RunMissionTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.run_mission_task_with_options(name, blueprint_id, request, headers, runtime)
+
+    async def run_mission_task_async(
+        self,
+        name: str,
+        blueprint_id: str,
+        request: main_models.RunMissionTaskRequest,
+    ) -> main_models.RunMissionTaskResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.run_mission_task_with_options_async(name, blueprint_id, request, headers, runtime)
 
     def unbind_satellite_machine_with_options(
         self,
@@ -3945,6 +4361,118 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_mcp_service_with_options_async(name, mcp_service_name, request, headers, runtime)
+
+    def update_mission_with_options(
+        self,
+        name: str,
+        request: main_models.UpdateMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateMissionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.blueprint):
+            body['blueprint'] = request.blueprint
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.notification):
+            body['notification'] = request.notification
+        if not DaraCore.is_null(request.notification_policy):
+            body['notificationPolicy'] = request.notification_policy
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateMissionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_mission_with_options_async(
+        self,
+        name: str,
+        request: main_models.UpdateMissionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateMissionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.blueprint):
+            body['blueprint'] = request.blueprint
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.digital_employee_name):
+            body['digitalEmployeeName'] = request.digital_employee_name
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.enabled):
+            body['enabled'] = request.enabled
+        if not DaraCore.is_null(request.notification):
+            body['notification'] = request.notification
+        if not DaraCore.is_null(request.notification_policy):
+            body['notificationPolicy'] = request.notification_policy
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateMission',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateMissionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_mission(
+        self,
+        name: str,
+        request: main_models.UpdateMissionRequest,
+    ) -> main_models.UpdateMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_mission_with_options(name, request, headers, runtime)
+
+    async def update_mission_async(
+        self,
+        name: str,
+        request: main_models.UpdateMissionRequest,
+    ) -> main_models.UpdateMissionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_mission_with_options_async(name, request, headers, runtime)
 
     def update_satellite_with_options(
         self,

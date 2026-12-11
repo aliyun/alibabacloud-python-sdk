@@ -12,7 +12,7 @@ class ListSatelliteMachinesRequest(DaraModel):
     ):
         # The maximum number of entries to return on a single page. Valid values: 1 to 500. Default value: 20.
         self.max_results = max_results
-        # The pagination token. Leave this parameter empty for the first request. To retrieve the next page, specify the nextToken value returned in the previous response.
+        # The pagination token. Leave this parameter empty for the first request. To retrieve the next page, set this parameter to the nextToken value returned in the previous response.
         self.next_token = next_token
 
     def validate(self):

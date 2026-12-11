@@ -20,9 +20,9 @@ class FetchSatelliteExtensionToolsResponseBody(DaraModel):
         status: str = None,
         tools: List[main_models.FetchSatelliteExtensionToolsResponseBodyTools] = None,
     ):
-        # The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.
+        # The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.
         self.error_code = error_code
-        # The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.
+        # The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.
         self.error_message = error_message
         # The ID of the machine that performs the retrieval.
         self.machine_id = machine_id
@@ -32,11 +32,11 @@ class FetchSatelliteExtensionToolsResponseBody(DaraModel):
         self.request_id = request_id
         # The tools that are not provided.
         self.skipped_tools = skipped_tools
-        # The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.
+        # The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.
         self.stage = stage
-        # The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.
+        # The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.
         self.status = status
-        # The retrieved tool catalog. If the retrieval fails, an empty array is returned.
+        # The retrieved tool catalog. An empty array is returned if the retrieval fails.
         self.tools = tools
 
     def validate(self):
@@ -135,7 +135,7 @@ class FetchSatelliteExtensionToolsResponseBodyTools(DaraModel):
     ):
         # The name of the tool.
         self.name = name
-        # The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.
+        # The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.
         self.tool_json = tool_json
 
     def validate(self):
@@ -172,7 +172,7 @@ class FetchSatelliteExtensionToolsResponseBodySkippedTools(DaraModel):
     ):
         # The name of the tool.
         self.name = name
-        # The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.
+        # The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.
         self.reason = reason
 
     def validate(self):
@@ -208,11 +208,11 @@ class FetchSatelliteExtensionToolsResponseBodyMcp(DaraModel):
         server_info: main_models.FetchSatelliteExtensionToolsResponseBodyMcpServerInfo = None,
         transport: str = None,
     ):
-        # The MCP protocol version actually used.
+        # The actual MCP protocol version used.
         self.protocol_version = protocol_version
-        # The service information self-reported by the MCP server.
+        # The service information reported by the MCP server.
         self.server_info = server_info
-        # The transport method actually used. Valid values: streamable-http, sse.
+        # The actual transport method used: streamable-http or sse.
         self.transport = transport
 
     def validate(self):

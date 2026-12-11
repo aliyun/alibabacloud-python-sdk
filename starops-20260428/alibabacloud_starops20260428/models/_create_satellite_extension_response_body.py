@@ -14,7 +14,7 @@ class CreateSatelliteExtensionResponseBody(DaraModel):
         extension: main_models.CreateSatelliteExtensionResponseBodyExtension = None,
         request_id: str = None,
     ):
-        # The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
+        # The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
         self.config_revision = config_revision
         # The extension configuration after creation, excluding the running status.
         self.extension = extension
@@ -85,7 +85,7 @@ class CreateSatelliteExtensionResponseBodyExtension(DaraModel):
         self.mcp = mcp
         # The mode settings for an individual tool.
         self.tool_policies = tool_policies
-        # The type of the extension. The current value is mcp.
+        # The type of the extension. Currently, the value is mcp.
         self.type = type
         # The last update time in ISO 8601 format (UTC), accurate to seconds.
         self.update_time = update_time
@@ -268,7 +268,7 @@ class CreateSatelliteExtensionResponseBodyExtensionMcpAuth(DaraModel):
     ):
         # The authentication information. The saved credentials are returned as-is.
         self.key_info = key_info
-        # The authentication method. Valid values: bearer and basic.
+        # The authentication method: bearer or basic.
         self.type = type
 
     def validate(self):

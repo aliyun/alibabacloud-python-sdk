@@ -10,9 +10,9 @@ class CreateSatelliteRequest(DaraModel):
         description: str = None,
         satellite_name: str = None,
     ):
-        # The description of the environment agent. It can be up to 1024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.
+        # The description of the environment agent. It cannot exceed 1,024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.
         self.description = description
-        # The name of the environment agent. It cannot be empty or contain only whitespace characters. It can be up to 256 bytes in length and does not support 4-byte characters such as emojis.
+        # The name of the environment agent. It cannot be empty or contain only whitespace characters. It cannot exceed 256 bytes in length and does not support 4-byte characters such as emojis.
         # 
         # This parameter is required.
         self.satellite_name = satellite_name

@@ -28,6 +28,9 @@ from ._create_digital_employee_skill_response import CreateDigitalEmployeeSkillR
 from ._create_mcp_service_request import CreateMcpServiceRequest
 from ._create_mcp_service_response_body import CreateMcpServiceResponseBody
 from ._create_mcp_service_response import CreateMcpServiceResponse
+from ._create_mission_request import CreateMissionRequest
+from ._create_mission_response_body import CreateMissionResponseBody
+from ._create_mission_response import CreateMissionResponse
 from ._create_satellite_request import CreateSatelliteRequest
 from ._create_satellite_response_body import CreateSatelliteResponseBody
 from ._create_satellite_response import CreateSatelliteResponse
@@ -52,6 +55,9 @@ from ._delete_digital_employee_umodel_common_schema_ref_response import DeleteDi
 from ._delete_mcp_service_request import DeleteMcpServiceRequest
 from ._delete_mcp_service_response_body import DeleteMcpServiceResponseBody
 from ._delete_mcp_service_response import DeleteMcpServiceResponse
+from ._delete_mission_request import DeleteMissionRequest
+from ._delete_mission_response_body import DeleteMissionResponseBody
+from ._delete_mission_response import DeleteMissionResponse
 from ._delete_satellite_request import DeleteSatelliteRequest
 from ._delete_satellite_response_body import DeleteSatelliteResponseBody
 from ._delete_satellite_response import DeleteSatelliteResponse
@@ -87,6 +93,9 @@ from ._get_digital_employee_umodel_response import GetDigitalEmployeeUmodelRespo
 from ._get_mcp_service_request import GetMcpServiceRequest
 from ._get_mcp_service_response_body import GetMcpServiceResponseBody
 from ._get_mcp_service_response import GetMcpServiceResponse
+from ._get_mission_request import GetMissionRequest
+from ._get_mission_response_body import GetMissionResponseBody
+from ._get_mission_response import GetMissionResponse
 from ._get_satellite_request import GetSatelliteRequest
 from ._get_satellite_response_body import GetSatelliteResponseBody
 from ._get_satellite_response import GetSatelliteResponse
@@ -115,6 +124,9 @@ from ._list_digital_employees_response import ListDigitalEmployeesResponse
 from ._list_mcp_services_request import ListMcpServicesRequest
 from ._list_mcp_services_response_body import ListMcpServicesResponseBody
 from ._list_mcp_services_response import ListMcpServicesResponse
+from ._list_missions_request import ListMissionsRequest
+from ._list_missions_response_body import ListMissionsResponseBody
+from ._list_missions_response import ListMissionsResponse
 from ._list_satellite_extensions_request import ListSatelliteExtensionsRequest
 from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBody
 from ._list_satellite_extensions_response import ListSatelliteExtensionsResponse
@@ -131,6 +143,9 @@ from ._list_threads_response import ListThreadsResponse
 from ._recheck_satellite_extension_request import RecheckSatelliteExtensionRequest
 from ._recheck_satellite_extension_response_body import RecheckSatelliteExtensionResponseBody
 from ._recheck_satellite_extension_response import RecheckSatelliteExtensionResponse
+from ._run_mission_task_request import RunMissionTaskRequest
+from ._run_mission_task_response_body import RunMissionTaskResponseBody
+from ._run_mission_task_response import RunMissionTaskResponse
 from ._unbind_satellite_machine_request import UnbindSatelliteMachineRequest
 from ._unbind_satellite_machine_response_body import UnbindSatelliteMachineResponseBody
 from ._unbind_satellite_machine_response import UnbindSatelliteMachineResponse
@@ -146,6 +161,9 @@ from ._update_digital_employee_umodel_response import UpdateDigitalEmployeeUmode
 from ._update_mcp_service_request import UpdateMcpServiceRequest
 from ._update_mcp_service_response_body import UpdateMcpServiceResponseBody
 from ._update_mcp_service_response import UpdateMcpServiceResponse
+from ._update_mission_request import UpdateMissionRequest
+from ._update_mission_response_body import UpdateMissionResponseBody
+from ._update_mission_response import UpdateMissionResponse
 from ._update_satellite_request import UpdateSatelliteRequest
 from ._update_satellite_response_body import UpdateSatelliteResponseBody
 from ._update_satellite_response import UpdateSatelliteResponse
@@ -191,6 +209,13 @@ from ._create_mcp_service_request import CreateMcpServiceRequestConnectionAuth
 from ._create_mcp_service_request import CreateMcpServiceRequestConnection
 from ._create_mcp_service_request import CreateMcpServiceRequestNetwork
 from ._create_mcp_service_request import CreateMcpServiceRequestTools
+from ._create_mission_request import CreateMissionRequestBlueprintCalendar
+from ._create_mission_request import CreateMissionRequestBlueprintCron
+from ._create_mission_request import CreateMissionRequestBlueprintEvent
+from ._create_mission_request import CreateMissionRequestBlueprint
+from ._create_mission_request import CreateMissionRequestConfiguration
+from ._create_mission_request import CreateMissionRequestNotification
+from ._create_mission_request import CreateMissionRequestNotificationPolicy
 from ._create_satellite_response_body import CreateSatelliteResponseBodySatellite
 from ._create_satellite_extension_request import CreateSatelliteExtensionRequestMcpAuth
 from ._create_satellite_extension_request import CreateSatelliteExtensionRequestMcp
@@ -225,6 +250,13 @@ from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceC
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceNetwork
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpServiceTools
 from ._get_mcp_service_response_body import GetMcpServiceResponseBodyMcpService
+from ._get_mission_response_body import GetMissionResponseBodyBlueprintCalendar
+from ._get_mission_response_body import GetMissionResponseBodyBlueprintCron
+from ._get_mission_response_body import GetMissionResponseBodyBlueprintEvent
+from ._get_mission_response_body import GetMissionResponseBodyBlueprint
+from ._get_mission_response_body import GetMissionResponseBodyConfiguration
+from ._get_mission_response_body import GetMissionResponseBodyNotification
+from ._get_mission_response_body import GetMissionResponseBodyNotificationPolicy
 from ._get_satellite_response_body import GetSatelliteResponseBodySatellite
 from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionMcpAuth
 from ._get_satellite_extension_response_body import GetSatelliteExtensionResponseBodyExtensionMcp
@@ -250,6 +282,8 @@ from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServ
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServicesMcpServiceListTools
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServicesMcpServiceList
 from ._list_mcp_services_response_body import ListMcpServicesResponseBodyMcpServices
+from ._list_missions_response_body import ListMissionsResponseBodyMissionsNotificationPolicy
+from ._list_missions_response_body import ListMissionsResponseBodyMissions
 from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsMcpAuth
 from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsMcp
 from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensionsStateMcpServerInfo
@@ -276,6 +310,13 @@ from ._update_mcp_service_request import UpdateMcpServiceRequestConnectionAuth
 from ._update_mcp_service_request import UpdateMcpServiceRequestConnection
 from ._update_mcp_service_request import UpdateMcpServiceRequestNetwork
 from ._update_mcp_service_request import UpdateMcpServiceRequestTools
+from ._update_mission_request import UpdateMissionRequestBlueprintCalendar
+from ._update_mission_request import UpdateMissionRequestBlueprintCron
+from ._update_mission_request import UpdateMissionRequestBlueprintEvent
+from ._update_mission_request import UpdateMissionRequestBlueprint
+from ._update_mission_request import UpdateMissionRequestConfiguration
+from ._update_mission_request import UpdateMissionRequestNotification
+from ._update_mission_request import UpdateMissionRequestNotificationPolicy
 from ._update_satellite_response_body import UpdateSatelliteResponseBodySatellite
 from ._update_satellite_extension_request import UpdateSatelliteExtensionRequestMcpAuth
 from ._update_satellite_extension_request import UpdateSatelliteExtensionRequestMcp
@@ -312,6 +353,9 @@ __all__ = [
     CreateMcpServiceRequest,
     CreateMcpServiceResponseBody,
     CreateMcpServiceResponse,
+    CreateMissionRequest,
+    CreateMissionResponseBody,
+    CreateMissionResponse,
     CreateSatelliteRequest,
     CreateSatelliteResponseBody,
     CreateSatelliteResponse,
@@ -336,6 +380,9 @@ __all__ = [
     DeleteMcpServiceRequest,
     DeleteMcpServiceResponseBody,
     DeleteMcpServiceResponse,
+    DeleteMissionRequest,
+    DeleteMissionResponseBody,
+    DeleteMissionResponse,
     DeleteSatelliteRequest,
     DeleteSatelliteResponseBody,
     DeleteSatelliteResponse,
@@ -371,6 +418,9 @@ __all__ = [
     GetMcpServiceRequest,
     GetMcpServiceResponseBody,
     GetMcpServiceResponse,
+    GetMissionRequest,
+    GetMissionResponseBody,
+    GetMissionResponse,
     GetSatelliteRequest,
     GetSatelliteResponseBody,
     GetSatelliteResponse,
@@ -399,6 +449,9 @@ __all__ = [
     ListMcpServicesRequest,
     ListMcpServicesResponseBody,
     ListMcpServicesResponse,
+    ListMissionsRequest,
+    ListMissionsResponseBody,
+    ListMissionsResponse,
     ListSatelliteExtensionsRequest,
     ListSatelliteExtensionsResponseBody,
     ListSatelliteExtensionsResponse,
@@ -415,6 +468,9 @@ __all__ = [
     RecheckSatelliteExtensionRequest,
     RecheckSatelliteExtensionResponseBody,
     RecheckSatelliteExtensionResponse,
+    RunMissionTaskRequest,
+    RunMissionTaskResponseBody,
+    RunMissionTaskResponse,
     UnbindSatelliteMachineRequest,
     UnbindSatelliteMachineResponseBody,
     UnbindSatelliteMachineResponse,
@@ -430,6 +486,9 @@ __all__ = [
     UpdateMcpServiceRequest,
     UpdateMcpServiceResponseBody,
     UpdateMcpServiceResponse,
+    UpdateMissionRequest,
+    UpdateMissionResponseBody,
+    UpdateMissionResponse,
     UpdateSatelliteRequest,
     UpdateSatelliteResponseBody,
     UpdateSatelliteResponse,
@@ -475,6 +534,13 @@ __all__ = [
     CreateMcpServiceRequestConnection,
     CreateMcpServiceRequestNetwork,
     CreateMcpServiceRequestTools,
+    CreateMissionRequestBlueprintCalendar,
+    CreateMissionRequestBlueprintCron,
+    CreateMissionRequestBlueprintEvent,
+    CreateMissionRequestBlueprint,
+    CreateMissionRequestConfiguration,
+    CreateMissionRequestNotification,
+    CreateMissionRequestNotificationPolicy,
     CreateSatelliteResponseBodySatellite,
     CreateSatelliteExtensionRequestMcpAuth,
     CreateSatelliteExtensionRequestMcp,
@@ -509,6 +575,13 @@ __all__ = [
     GetMcpServiceResponseBodyMcpServiceNetwork,
     GetMcpServiceResponseBodyMcpServiceTools,
     GetMcpServiceResponseBodyMcpService,
+    GetMissionResponseBodyBlueprintCalendar,
+    GetMissionResponseBodyBlueprintCron,
+    GetMissionResponseBodyBlueprintEvent,
+    GetMissionResponseBodyBlueprint,
+    GetMissionResponseBodyConfiguration,
+    GetMissionResponseBodyNotification,
+    GetMissionResponseBodyNotificationPolicy,
     GetSatelliteResponseBodySatellite,
     GetSatelliteExtensionResponseBodyExtensionMcpAuth,
     GetSatelliteExtensionResponseBodyExtensionMcp,
@@ -534,6 +607,8 @@ __all__ = [
     ListMcpServicesResponseBodyMcpServicesMcpServiceListTools,
     ListMcpServicesResponseBodyMcpServicesMcpServiceList,
     ListMcpServicesResponseBodyMcpServices,
+    ListMissionsResponseBodyMissionsNotificationPolicy,
+    ListMissionsResponseBodyMissions,
     ListSatelliteExtensionsResponseBodyExtensionsMcpAuth,
     ListSatelliteExtensionsResponseBodyExtensionsMcp,
     ListSatelliteExtensionsResponseBodyExtensionsStateMcpServerInfo,
@@ -560,6 +635,13 @@ __all__ = [
     UpdateMcpServiceRequestConnection,
     UpdateMcpServiceRequestNetwork,
     UpdateMcpServiceRequestTools,
+    UpdateMissionRequestBlueprintCalendar,
+    UpdateMissionRequestBlueprintCron,
+    UpdateMissionRequestBlueprintEvent,
+    UpdateMissionRequestBlueprint,
+    UpdateMissionRequestConfiguration,
+    UpdateMissionRequestNotification,
+    UpdateMissionRequestNotificationPolicy,
     UpdateSatelliteResponseBodySatellite,
     UpdateSatelliteExtensionRequestMcpAuth,
     UpdateSatelliteExtensionRequestMcp,

@@ -10,7 +10,7 @@ class DeleteSatelliteExtensionResponseBody(DaraModel):
         config_revision: int = None,
         request_id: str = None,
     ):
-        # The extension configuration version after deletion.
+        # The version of the extension configuration after the deletion.
         self.config_revision = config_revision
         # The request ID.
         self.request_id = request_id

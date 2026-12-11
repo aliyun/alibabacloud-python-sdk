@@ -1,3 +1,12 @@
+2026-12-11 Version: 1.6.0
+- Support API CreateMission.
+- Support API DeleteMission.
+- Support API GetMission.
+- Support API ListMissions.
+- Support API RunMissionTask.
+- Support API UpdateMission.
+
+
 2026-12-04 Version: 1.5.0
 - Support API CreateSatellite.
 - Support API CreateSatelliteExtension.

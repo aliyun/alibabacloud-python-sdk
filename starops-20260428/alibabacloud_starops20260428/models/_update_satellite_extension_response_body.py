@@ -14,7 +14,7 @@ class UpdateSatelliteExtensionResponseBody(DaraModel):
         extension: main_models.UpdateSatelliteExtensionResponseBodyExtension = None,
         request_id: str = None,
     ):
-        # The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
+        # The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
         self.config_revision = config_revision
         # The updated extension configuration, excluding the running status.
         self.extension = extension
@@ -69,13 +69,13 @@ class UpdateSatelliteExtensionResponseBodyExtension(DaraModel):
         type: str = None,
         update_time: str = None,
     ):
-        # The creation time in ISO 8601 format (UTC), accurate to seconds.
+        # The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.create_time = create_time
-        # The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.
+        # The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.
         self.default_tool_mode = default_tool_mode
-        # The description of the extension. If not set, it is an empty string.
+        # The description of the extension. If not set, the value is an empty string.
         self.description = description
-        # The display name. If not set, it is an empty string.
+        # The display name. If not set, the value is an empty string.
         self.display_name = display_name
         # Indicates whether the extension is enabled.
         self.enabled = enabled
@@ -87,7 +87,7 @@ class UpdateSatelliteExtensionResponseBodyExtension(DaraModel):
         self.tool_policies = tool_policies
         # The type of the extension. Currently, the value is mcp.
         self.type = type
-        # The last update time in ISO 8601 format (UTC), accurate to seconds.
+        # The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.update_time = update_time
 
     def validate(self):
@@ -181,7 +181,7 @@ class UpdateSatelliteExtensionResponseBodyExtensionToolPolicies(DaraModel):
         mode: str = None,
         tool_name: str = None,
     ):
-        # The target mode of the tool. Valid values: auto, hil, or disabled.
+        # The target mode of the tool. Valid values: auto, hil, and disabled.
         self.mode = mode
         # The name of the tool.
         self.tool_name = tool_name
@@ -221,7 +221,7 @@ class UpdateSatelliteExtensionResponseBodyExtensionMcp(DaraModel):
     ):
         # The authentication configuration for accessing the MCP server.
         self.auth = auth
-        # The additional request headers added when connecting to the MCP server. The key is the header name.
+        # The additional request headers used when connecting to the MCP server. The key is the header name.
         self.headers = headers
         # The URL of the MCP server.
         self.url = url
@@ -268,7 +268,7 @@ class UpdateSatelliteExtensionResponseBodyExtensionMcpAuth(DaraModel):
     ):
         # The authentication information. The saved credentials are returned as-is.
         self.key_info = key_info
-        # The authentication method: bearer or basic.
+        # The authentication method. Valid values: bearer and basic.
         self.type = type
 
     def validate(self):

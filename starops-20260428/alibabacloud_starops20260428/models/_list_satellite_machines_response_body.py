@@ -18,7 +18,7 @@ class ListSatelliteMachinesResponseBody(DaraModel):
     ):
         # The list of machines bound to the environment agent. Currently, an environment agent can be bound to at most one machine.
         self.machines = machines
-        # The maximum number of entries per page used for this query.
+        # The maximum number of entries returned on a single page for this query.
         self.max_results = max_results
         # The pagination token for the next page. An empty string indicates that no more results are available.
         self.next_token = next_token
@@ -92,15 +92,15 @@ class ListSatelliteMachinesResponseBodyMachines(DaraModel):
     ):
         # The time when the machine was bound to the environment agent. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.bound_at = bound_at
-        # The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.
+        # The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.
         self.capabilities = capabilities
-        # The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.
+        # The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.
         self.last_seen_time = last_seen_time
         # The machine ID.
         self.machine_id = machine_id
         # The basic information reported by the machine, such as the hostname, IP address, and operating system. This is an empty object if the machine has not reported any information.
         self.machine_info = machine_info
-        # The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.
+        # The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.
         self.offline_reason = offline_reason
         # Indicates whether the machine is currently online.
         self.online = online

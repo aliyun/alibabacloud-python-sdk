@@ -54,17 +54,17 @@ class GetSatelliteResponseBodySatellite(DaraModel):
         token: str = None,
         update_time: str = None,
     ):
-        # The creation time in ISO 8601 format (UTC), accurate to seconds.
+        # The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.create_time = create_time
-        # The description of the environment agent. If not specified, the value is an empty string.
+        # The description of the environment agent. If not set, this field is an empty string.
         self.description = description
         # The ID of the environment agent (Satellite).
         self.satellite_id = satellite_id
         # The name of the environment agent.
         self.satellite_name = satellite_name
-        # The binding token in the format of st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Anyone who holds this token can bind a machine to this environment agent. Keep the token secure. After a machine is unbound, you can use the same token to bind another machine.
+        # The binding token. The token is in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Anyone with this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind a new machine.
         self.token = token
-        # The last update time in ISO 8601 format (UTC), accurate to seconds.
+        # The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
         self.update_time = update_time
 
     def validate(self):

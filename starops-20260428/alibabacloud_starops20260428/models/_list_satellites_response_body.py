@@ -16,15 +16,15 @@ class ListSatellitesResponseBody(DaraModel):
         satellites: List[main_models.ListSatellitesResponseBodySatellites] = None,
         total: int = None,
     ):
-        # The maximum number of entries per page used for this query.
+        # The maximum number of entries returned on a single page for this request.
         self.max_results = max_results
         # The pagination token for the next page. An empty string indicates that no more results are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The list of environment agents. Bound tokens are not included.
+        # The list of satellites. Bound tokens are not included.
         self.satellites = satellites
-        # The total number of environment agents.
+        # The total number of satellites.
         self.total = total
 
     def validate(self):
@@ -88,15 +88,15 @@ class ListSatellitesResponseBodySatellites(DaraModel):
         satellite_name: str = None,
         update_time: str = None,
     ):
-        # The creation time in ISO 8601 format (UTC), accurate to seconds.
+        # The creation time in ISO 8601 format (UTC), accurate to the second.
         self.create_time = create_time
-        # The description of the environment agent. If not set, the value is an empty string.
+        # The description of the satellite. If no description is set, an empty string is returned.
         self.description = description
-        # The ID of the environment agent.
+        # The satellite ID.
         self.satellite_id = satellite_id
-        # The name of the environment agent.
+        # The satellite name.
         self.satellite_name = satellite_name
-        # The last update time in ISO 8601 format (UTC), accurate to seconds.
+        # The last update time in ISO 8601 format (UTC), accurate to the second.
         self.update_time = update_time
 
     def validate(self):

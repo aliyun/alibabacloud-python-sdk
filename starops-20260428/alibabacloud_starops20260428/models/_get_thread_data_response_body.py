@@ -19,15 +19,15 @@ class GetThreadDataResponseBody(DaraModel):
     ):
         # The message data.
         self.data = data
-        # The name of the current digital employee.
+        # The current digital employee information.
         self.digital_employee_name = digital_employee_name
-        # The maximum number of results to return.
+        # The maximum number of results.
         self.max_results = max_results
-        # The token to retrieve the next page of results. If this parameter is not returned, there are no more results.
+        # The pagination token for the next page.
         self.next_token = next_token
-        # The unique ID for this GetThreadData API request.
+        # The current request ID.
         self.request_id = request_id
-        # The unique ID of the thread.
+        # The current session ID.
         self.thread_id = thread_id
 
     def validate(self):
@@ -95,11 +95,11 @@ class GetThreadDataResponseBodyData(DaraModel):
         request_id: str = None,
         trace_id: str = None,
     ):
-        # A list of messages in the thread.
+        # The list of messages in the session.
         self.messages = messages
-        # The ID of the original request that generated this message.
+        # The first request ID in the root data of the current message request.
         self.request_id = request_id
-        # The unique ID that identifies the entire trace of a request.
+        # The first trace ID in the root data of the current message request.
         self.trace_id = trace_id
 
     def validate(self):
@@ -159,31 +159,31 @@ class GetThreadDataResponseBodyDataMessages(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # A list of called agents.
+        # The list of invoked agents.
         self.agents = agents
-        # A list of generated artifacts.
+        # The artifact output information.
         self.artifacts = artifacts
         # The current call ID.
         self.call_id = call_id
-        # The contents of the message.
+        # The content information.
         self.contents = contents
         # The message details.
         self.detail = detail
-        # A list of events.
+        # The list of events.
         self.events = events
-        # The parent call ID.
+        # The call ID of the parent level.
         self.parent_call_id = parent_call_id
-        # The role that initiates the message.
+        # The role that initiated the message.
         self.role = role
         # The sequence number of the message.
         self.seq = seq
-        # The message creation time in nanoseconds since the Unix epoch.
+        # The timestamp in nanoseconds.
         self.timestamp = timestamp
-        # A list of tools used to generate the message.
+        # The list of tools used.
         self.tools = tools
-        # The message type.
+        # The specific type of the message.
         self.type = type
-        # The message data version.
+        # The version number of the message data.
         self.version = version
 
     def validate(self):
