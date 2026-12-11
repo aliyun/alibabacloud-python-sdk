@@ -14,14 +14,14 @@ class DeleteBackupClientResourceResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+        # The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request is successful.
-        # - false: The request failed.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

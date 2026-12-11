@@ -28,10 +28,10 @@ class DescribeRestoreJobs2Request(DaraModel):
         #   - **ECS_FILE**: Restores data to ECS files.
         #   - **OSS**: Restores data to Alibaba Cloud OSS.
         #   - **NAS**: Restores data to Alibaba Cloud NAS.
-        #   - **COMMON_FILE_SYSTEM**: Restores data to Cloud Paralleled File System (CPFS) with an agent.
+        #   - **COMMON_FILE_SYSTEM**: Restores data to CPFS (agent-based).
         #   - **OTS_TABLE**: Restores data to Alibaba Cloud Tablestore.
-        #   - **UDM_ECS_ROLLBACK**: Restores data to an Alibaba Cloud ECS instance.
-        #   - **CPFS**: Restores data to CPFS agentless.
+        #   - **UDM_ECS_ROLLBACK**: Restores an Alibaba Cloud ECS instance.
+        #   - **CPFS**: Restores data to CPFS (agentless).
         self.restore_type = restore_type
 
     def validate(self):
@@ -95,14 +95,14 @@ class DescribeRestoreJobs2RequestFilters(DaraModel):
     ):
         # The key in the query filter. Valid values:
         #   - **RegionId**: The region ID.
-        #   - **PlanId**: Instance ID of the backup plan.
-        #   - **JobId**: Instance ID of the backup job.
-        #   - **VaultId**: Instance ID of the backup vault.
-        #   - **InstanceId**: Instance ID of the ECS instance.
-        #   - **Bucket**: The name of the OSS bucket.
-        #   - **FileSystemId**: Instance ID of the file system.
-        #   - **Status**: The status of the job.
-        #   - **CompleteTime**: The end time of the job.
+        #   - **PlanId**: The backup plan ID.
+        #   - **JobId**: The backup job ID.
+        #   - **VaultId**: The vault ID.
+        #   - **InstanceId**: The ECS instance ID.
+        #   - **Bucket**: The OSS bucket name.
+        #   - **FileSystemId**: The file system ID.
+        #   - **Status**: The job status.
+        #   - **CompleteTime**: The job completion time.
         self.key = key
         # The matching operator. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
         #   - **EQUAL**: Equal to.
@@ -111,7 +111,7 @@ class DescribeRestoreJobs2RequestFilters(DaraModel):
         #   - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
         #   - **LESS_THAN**: Less than.
         #   - **LESS_THAN_OR_EQUAL**: Less than or equal to.
-        #   - **BETWEEN**: Between. The value is a JSON array in the format of `[lower_bound,upper_bound]`.
+        #   - **BETWEEN**: Between. The value is a JSON array in the `[lower_bound, upper_bound]` format.
         #   - **IN**: In. The value is an array.
         # 
         # > When you use **CompleteTime** as the key, the IN operator is not supported.

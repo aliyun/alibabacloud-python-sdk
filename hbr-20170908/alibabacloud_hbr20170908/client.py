@@ -6710,6 +6710,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_basic_statistics_with_options_async(request, runtime)
 
+    def get_snapshot_error_file_download_link_with_options(
+        self,
+        request: main_models.GetSnapshotErrorFileDownloadLinkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSnapshotErrorFileDownloadLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_id):
+            query['ClientId'] = request.client_id
+        if not DaraCore.is_null(request.error_file):
+            query['ErrorFile'] = request.error_file
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        if not DaraCore.is_null(request.vault_id):
+            query['VaultId'] = request.vault_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSnapshotErrorFileDownloadLink',
+            version = '2017-09-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSnapshotErrorFileDownloadLinkResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_snapshot_error_file_download_link_with_options_async(
+        self,
+        request: main_models.GetSnapshotErrorFileDownloadLinkRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSnapshotErrorFileDownloadLinkResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_id):
+            query['ClientId'] = request.client_id
+        if not DaraCore.is_null(request.error_file):
+            query['ErrorFile'] = request.error_file
+        if not DaraCore.is_null(request.token):
+            query['Token'] = request.token
+        if not DaraCore.is_null(request.vault_id):
+            query['VaultId'] = request.vault_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSnapshotErrorFileDownloadLink',
+            version = '2017-09-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSnapshotErrorFileDownloadLinkResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_snapshot_error_file_download_link(
+        self,
+        request: main_models.GetSnapshotErrorFileDownloadLinkRequest,
+    ) -> main_models.GetSnapshotErrorFileDownloadLinkResponse:
+        runtime = RuntimeOptions()
+        return self.get_snapshot_error_file_download_link_with_options(request, runtime)
+
+    async def get_snapshot_error_file_download_link_async(
+        self,
+        request: main_models.GetSnapshotErrorFileDownloadLinkRequest,
+    ) -> main_models.GetSnapshotErrorFileDownloadLinkResponse:
+        runtime = RuntimeOptions()
+        return await self.get_snapshot_error_file_download_link_with_options_async(request, runtime)
+
     def get_temp_file_download_link_with_options(
         self,
         request: main_models.GetTempFileDownloadLinkRequest,

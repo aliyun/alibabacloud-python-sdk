@@ -1,3 +1,7 @@
+2026-12-11 Version: 2.8.0
+- Support API GetSnapshotErrorFileDownloadLink.
+
+
 2026-12-09 Version: 2.7.2
 - Update API ExecutePolicyV2: add request parameters All.
 

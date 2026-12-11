@@ -17,12 +17,12 @@ class InstallBackupClientsRequest(DaraModel):
         # The name of the RAM role created in the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
         # The cross-account backup type. Valid values: 
-        # - SELF_ACCOUNT: backup within the current account 
+        # - SELF_ACCOUNT: current account backup 
         # - CROSS_ACCOUNT: cross-account backup
         self.cross_account_type = cross_account_type
         # The ID of the source account used for cross-account backup.
         self.cross_account_user_id = cross_account_user_id
-        # The IDs of the ECS instances. Up to 20 instance IDs are supported.
+        # The list of ECS instance IDs. You can specify up to 20 instance IDs. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as ["i-xxx1","i-xxx2"]. If you pass the value in object format, a BadRequest error is returned.
         # 
         # This parameter is required.
         self.instance_ids = instance_ids

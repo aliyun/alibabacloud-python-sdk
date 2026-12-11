@@ -18,33 +18,31 @@ class DescribeUdmSnapshotsRequest(DaraModel):
         start_time: int = None,
         udm_region_id: str = None,
     ):
-        # The ID of the disk.
+        # The ID of the cloud disk.
         self.disk_id = disk_id
-        # The end of the time range to query. This value is a UNIX timestamp in seconds.
+        # The end time of the query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The ID of the ECS instance.
+        # The ECS instance ID.
         self.instance_id = instance_id
         # The ID of the backup job.
         self.job_id = job_id
-        # The list of snapshot IDs.
+        # The list of snapshot IDs. This parameter takes effect as a list of strings. Pass it in JSON array format, such as ["s-xxx1","s-xxx2"]. Passing it in object format returns a BadRequest error. Use JobId or InstanceId to filter and query snapshots.
         self.snapshot_ids = snapshot_ids
-        # The type of the data source. Valid values:
+        # The data source type. Valid values:
         # 
-        # - **UDM_ECS**: ECS instance backup
-        # 
-        # - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-        # 
-        # - **UDM_DISK**: disk backup
+        # - **UDM_ECS**: Instance backup.
+        # - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+        # - **UDM_DISK**: Cloud disk backup.
         # 
         # This parameter is required.
         self.source_type = source_type
-        # The beginning of the time range to query. This value is a UNIX timestamp in seconds.
+        # The start time of the query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The region ID of the ECS instance.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.udm_region_id = udm_region_id

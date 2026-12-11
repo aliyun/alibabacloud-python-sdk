@@ -17,19 +17,18 @@ class DescribeUdmSnapshotsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The HTTP status code. A value of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The message that is returned. If the request was successful, **successful** is returned. If the request failed, an error message is returned.
+        # The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The details of the snapshots.
+        # The collection of snapshot details.
         self.snapshots = snapshots
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request was successful.
-        # 
-        # - false: The request failed.
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
         # The total number of snapshots.
         self.total_count = total_count
@@ -126,77 +125,71 @@ class DescribeUdmSnapshotsResponseBodySnapshots(DaraModel):
     ):
         # The actual size of the snapshot. Unit: bytes.
         self.actual_bytes = actual_bytes
-        # The special retention type. This parameter is valid only for special retention backups. Valid values:
+        # The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:
         # 
-        # - **WEEKLY**: weekly special retention backup
-        # 
-        # - **MONTHLY**: monthly special retention backup
-        # 
-        # - **YEARLY**: yearly special retention backup
+        # - **WEEKLY**: Weekly advanced retention backup.
+        # - **MONTHLY**: Monthly advanced retention backup.
+        # - **YEARLY**: Yearly advanced retention backup.
         self.advanced_retention_type = advanced_retention_type
-        # The error message that is returned if the archiving fails.
+        # The archive error message.
         self.archive_error_message = archive_error_message
-        # The archiving status.
+        # The archive status.
         self.archive_status = archive_status
-        # The time when the archiving was triggered.
+        # The time when the archive is triggered.
         self.archive_trigger_time = archive_trigger_time
-        # The backup type. The value **COMPLETE** indicates a full backup.
+        # The backup type. A value of **COMPLETE** indicates a full backup.
         self.backup_type = backup_type
         # The total size of the data source. Unit: bytes.
         self.bytes_total = bytes_total
-        # Indicates whether the disk backup point can be deleted. This parameter is valid only if **SourceType** is set to **UDM_ECS_DISK**.
+        # Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.
         self.can_be_deleted = can_be_deleted
-        # The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.
+        # The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.
         self.complete_time = complete_time
         # The time when the backup snapshot was created.
         self.create_time = create_time
-        # The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.
+        # The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.
         self.created_time = created_time
-        # The details of the snapshot.
+        # The snapshot details.
         self.detail = detail
-        # The ID of the disk. The disk can be a cloud disk or a local disk.
+        # The ID of the cloud disk or local disk.
         self.disk_id = disk_id
-        # The time when the backup expires.
+        # The expiration time of the backup.
         self.expire_time = expire_time
-        # The ID of the ECS instance.
+        # The ECS instance ID.
         self.instance_id = instance_id
         # The ID of the backup job.
         self.job_id = job_id
-        # The ID of the native snapshot.
+        # The ID of the snapshot.
         self.native_snapshot_id = native_snapshot_id
-        # The information about the native snapshot.
+        # The snapshot information.
         self.native_snapshot_info = native_snapshot_info
         # The hash value of the parent snapshot.
         self.parent_snapshot_hash = parent_snapshot_hash
         # The prefix of the snapshot.
         self.prefix = prefix
-        # The timestamp of the snapshot. This value is a UNIX timestamp in seconds.
+        # The timestamp of the snapshot. The value is a UNIX timestamp in seconds.
         self.real_snapshot_time = real_snapshot_time
-        # The retention period of the snapshot in days.
+        # The retention period of the snapshot. Unit: days.
         self.retention = retention
         # The hash value of the snapshot.
         self.snapshot_hash = snapshot_hash
         # The ID of the backup snapshot.
         self.snapshot_id = snapshot_id
-        # The type of the data source. Valid values:
+        # The data source type. Valid values:
         # 
-        # - **UDM_ECS**: ECS instance backup
-        # 
-        # - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-        # 
-        # - **UDM_DISK**: disk backup
+        # - **UDM_ECS**: Instance backup.
+        # - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+        # - **UDM_DISK**: Cloud disk backup.
         self.source_type = source_type
-        # The time when the snapshot was started. This value is a UNIX timestamp in seconds.
+        # The start time of the snapshot. The value is a UNIX timestamp in seconds.
         self.start_time = start_time
-        # The status of the backup snapshot. Valid values:
+        # The status of the backup snapshot job. Valid values:
         # 
-        # - **COMPLETE**: The backup is successful.
-        # 
-        # - **PARTIAL_COMPLETE**: The backup is partially successful.
-        # 
-        # - **FAILED**: The backup failed.
+        # - **COMPLETE**: Successful.
+        # - **PARTIAL_COMPLETE**: Partially successful.
+        # - **FAILED**: Failed.
         self.status = status
-        # The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.
+        # The update time of the backup snapshot. The value is a UNIX timestamp in seconds.
         self.updated_time = updated_time
 
     def validate(self):
@@ -411,45 +404,45 @@ class DescribeUdmSnapshotsResponseBodySnapshotsDetail(DaraModel):
     ):
         # The consistency level.
         self.consistent_level = consistent_level
-        # Indicates whether the system disk is included.
+        # Indicates whether the system cloud disk is included.
         self.contain_os_disk = contain_os_disk
-        # The type of the source disk.
+        # The category of the source disk.
         self.disk_category = disk_category
-        # The name of the disk device.
+        # The name of the disk.
         self.disk_dev_name = disk_dev_name
-        # The mapping between devices and backup point IDs.
+        # The mapping between devices and restore point IDs.
         self.disk_hbr_snapshot_id_with_device_map = disk_hbr_snapshot_id_with_device_map
-        # The list of disk IDs that are included in the backup point.
+        # The list of cloud disk IDs backed up by the restore point.
         self.disk_id_list = disk_id_list
-        # The reason for the downgrade.
+        # The reason for downgrade.
         self.downgrade_reason = downgrade_reason
         # The hostname.
         self.host_name = host_name
-        # The mapping between instance IDs and disk IDs.
+        # The mapping between instance IDs and cloud disk IDs.
         self.instance_id_with_disk_id_list_map = instance_id_with_disk_id_list_map
         # The name of the instance.
         self.instance_name = instance_name
         # The instance type of the source instance.
         self.instance_type = instance_type
-        # Indicates whether the backup is created for the instant clone feature.
+        # Indicates whether the backup is created by the instant clone feature.
         self.instant_access = instant_access
-        # The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.
+        # The list of snapshot IDs, which correspond one-to-one with DiskIdList.
         self.native_snapshot_id_list = native_snapshot_id_list
-        # The ID of the system disk.
+        # The ID of the system cloud disk.
         self.os_disk_id = os_disk_id
         # The name of the operating system.
         self.os_name = os_name
         # The English name of the operating system.
         self.os_name_en = os_name_en
-        # The type of the operating system. Valid values: linux, windows.
+        # The operating system type, such as Linux or Windows.
         self.os_type = os_type
         # The performance level of the source disk.
         self.performance_level = performance_level
-        # The operating system.
+        # The system platform.
         self.platform = platform
         # The ID of the snapshot group.
         self.snapshot_group_id = snapshot_group_id
-        # Indicates whether the disk is a system disk.
+        # Indicates whether the disk is a system cloud disk.
         self.system_disk = system_disk
         # The name of the instance.
         self.vm_name = vm_name

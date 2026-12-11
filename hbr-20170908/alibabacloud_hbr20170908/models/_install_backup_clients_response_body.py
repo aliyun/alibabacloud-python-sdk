@@ -21,7 +21,7 @@ class InstallBackupClientsResponseBody(DaraModel):
         self.code = code
         # The ECS instance status.
         self.instance_statuses = instance_statuses
-        # The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
+        # The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -97,8 +97,8 @@ class InstallBackupClientsResponseBodyInstanceStatuses(DaraModel):
         instance_id: str = None,
         valid_instance: bool = None,
     ):
-        # The error code returned. Valid values:
-        # - Empty: The request is successful.
+        # The returned error code. Valid values:
+        # - Empty: The call is successful.
         # - **InstanceNotExists**: The ECS instance does not exist.
         # - **InstanceNotRunning**: The ECS instance is not in the Running state.
         # - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.

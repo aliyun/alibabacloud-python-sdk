@@ -19,22 +19,23 @@ class DescribeRestoreJobs2ResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The HTTP status code. A status code of 200 indicates that the request is successful.
+        # The return code. A value of 200 indicates that the request is successful.
         self.code = code
-        # The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+        # The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
         self.message = message
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.restore_jobs = restore_jobs
         # Indicates whether the request is successful. Valid values:
+        # 
         # - true: The request is successful.
         # - false: The request fails.
         self.success = success
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

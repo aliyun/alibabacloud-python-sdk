@@ -21,16 +21,16 @@ class UpgradeBackupClientsResponseBody(DaraModel):
         self.code = code
         # Instance status of the ECS instances. If instance status of an ECS instance does not meet the requirements for installing the client and the request contains more than one InstanceId, this field returns the error message.
         self.instance_statuses = instance_statuses
-        # The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.
+        # The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
+        # Indicates whether the request is successful.
         # 
         # - true: The request is successful.
         # - false: The request fails.
         self.success = success
-        # The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
+        # The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
         self.task_id = task_id
 
     def validate(self):
@@ -100,14 +100,14 @@ class UpgradeBackupClientsResponseBodyInstanceStatuses(DaraModel):
     ):
         # The returned error code. Valid values:
         # 
-        # - Empty: Indicates success.
-        # - **InstanceNotExists**: Indicates that the ECS instance does not exist.
-        # - **InstanceNotRunning**: Indicates that the ECS instance is not in the Running state.
-        # - **CloudAssistNotRunningOnInstance**: Indicates that Cloud Assistant is unavailable.
+        # - Empty: The operation is successful.
+        # - **InstanceNotExists**: The ECS instance does not exist.
+        # - **InstanceNotRunning**: The ECS instance is not in the Running state.
+        # - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
         self.error_code = error_code
         # The ECS instance ID.
         self.instance_id = instance_id
-        # Indicates whether the backup client can be installed on the ECS instance. Valid values:
+        # Indicates whether the backup client can be installed on the ECS instance.
         # 
         # - true: The backup client can be installed.
         # - false: The backup client cannot be installed.

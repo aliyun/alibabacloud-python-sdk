@@ -15,17 +15,17 @@ class UpgradeBackupClientsRequest(DaraModel):
         cross_account_user_id: int = None,
         instance_ids: Dict[str, Any] = None,
     ):
-        # The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.
+        # The list of backup client IDs. The total number of backup client IDs and ECS instance IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as ["c-xxx1","c-xxx2"]. If you pass the value as an object, a BadRequest error is returned.
         self.client_ids = client_ids
-        # The name of the role created in the RAM of the source account for cross-account backup.
+        # The name of the RAM role created in the source account for cross-account backup.
         self.cross_account_role_name = cross_account_role_name
         # The cross-account backup type. Valid values: 
-        # - SELF_ACCOUNT: backup within the current account
-        # - CROSS_ACCOUNT: cross-account backup
+        # - SELF_ACCOUNT: Backs up data within the current account.
+        # - CROSS_ACCOUNT: Backs up data across accounts.
         self.cross_account_type = cross_account_type
-        # The ID of the source account used for the cross-account backup feature.
+        # The ID of the source account used for cross-account backup.
         self.cross_account_user_id = cross_account_user_id
-        # The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.
+        # The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as ["i-xxx1","i-xxx2"]. If you pass the value as an object, a BadRequest error is returned.
         self.instance_ids = instance_ids
 
     def validate(self):

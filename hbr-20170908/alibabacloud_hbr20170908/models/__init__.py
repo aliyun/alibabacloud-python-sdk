@@ -234,6 +234,9 @@ from ._generate_ram_policy_response import GenerateRamPolicyResponse
 from ._get_basic_statistics_request import GetBasicStatisticsRequest
 from ._get_basic_statistics_response_body import GetBasicStatisticsResponseBody
 from ._get_basic_statistics_response import GetBasicStatisticsResponse
+from ._get_snapshot_error_file_download_link_request import GetSnapshotErrorFileDownloadLinkRequest
+from ._get_snapshot_error_file_download_link_response_body import GetSnapshotErrorFileDownloadLinkResponseBody
+from ._get_snapshot_error_file_download_link_response import GetSnapshotErrorFileDownloadLinkResponse
 from ._get_temp_file_download_link_request import GetTempFileDownloadLinkRequest
 from ._get_temp_file_download_link_response_body import GetTempFileDownloadLinkResponseBody
 from ._get_temp_file_download_link_response import GetTempFileDownloadLinkResponse
@@ -677,6 +680,9 @@ __all__ = [
     GetBasicStatisticsRequest,
     GetBasicStatisticsResponseBody,
     GetBasicStatisticsResponse,
+    GetSnapshotErrorFileDownloadLinkRequest,
+    GetSnapshotErrorFileDownloadLinkResponseBody,
+    GetSnapshotErrorFileDownloadLinkResponse,
     GetTempFileDownloadLinkRequest,
     GetTempFileDownloadLinkResponseBody,
     GetTempFileDownloadLinkResponse,
