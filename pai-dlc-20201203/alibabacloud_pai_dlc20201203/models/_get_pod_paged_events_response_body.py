@@ -22,9 +22,9 @@ class GetPodPagedEventsResponseBody(DaraModel):
         start_time: str = None,
         total_events_count: int = None,
     ):
-        # The end time of this event query. The time is in UTC.
+        # The end time of the event query. The time is in UTC.
         self.end_time = end_time
-        # The job events returned in this query.
+        # The list of job events returned in this query.
         self.events = events
         # The job ID.
         self.job_id = job_id
@@ -32,20 +32,20 @@ class GetPodPagedEventsResponseBody(DaraModel):
         self.latest_event_offset = latest_event_offset
         # The number of events returned in this query.
         self.max_lines = max_lines
-        # The ID of the job node to which the events to be queried belong.
+        # The ID of the job node to which the events belong.
         self.pod_id = pod_id
-        # The UIDs of the requested pods.
+        # The list of requested pod UIDs.
         self.pod_uids = pod_uids
-        # The request ID, which is used for diagnostics and troubleshooting.
+        # The ID of the request, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
         # Specifies whether to sort events in descending order. Valid values:
         # 
-        #   - **true**: Sorts events in descending order.
-        #   - **false**: Sorts events in ascending order.
+        # - **true**: Sorts events in descending order.
+        # - **false**: Sorts events in ascending order.
         self.reverse = reverse
-        # The start time of this event query. The time is in UTC.
+        # The start time of the event query. The time is in UTC.
         self.start_time = start_time
-        # The total number of events that match this query.
+        # The total number of events that match the query.
         self.total_events_count = total_events_count
 
     def validate(self):

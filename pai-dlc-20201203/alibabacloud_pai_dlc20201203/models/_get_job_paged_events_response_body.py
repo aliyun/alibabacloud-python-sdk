@@ -27,18 +27,18 @@ class GetJobPagedEventsResponseBody(DaraModel):
         self.events = events
         # The job ID.
         self.job_id = job_id
-        # The offset of the last event in this query.
+        # The offset of the last event returned in this query.
         self.latest_event_offest = latest_event_offest
         # The number of events returned in this query.
         self.max_lines = max_lines
         # The list of requested pod IDs.
         self.pods = pods
-        # The ID of the request.
+        # The ID of the request, which can be used for troubleshooting and support.
         self.request_id = request_id
-        # Specifies whether to sort events in descending order. Valid values:
+        # Indicates whether the events are sorted in descending order. Valid values:
         # 
-        #   - **true**: Sorts events in descending order.
-        #   - **false**: Sorts events in ascending order.
+        # - **true**: The events are sorted in descending order.
+        # - **false**: The events are sorted in ascending order.
         self.reverse = reverse
         # The start time of the event query. The time is in UTC.
         self.start_time = start_time

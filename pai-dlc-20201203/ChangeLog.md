@@ -1,3 +1,7 @@
+2026-12-11 Version: 1.14.2
+- Update API GetJob: add response parameters Body.SuccessPolicy.
+
+
 2026-12-09 Version: 1.14.1
 - Update API GetJob: add response parameters Body.UpdateJobContext.
 - Update API UpdateJob: add request parameters body.HotReplaceSpec.

@@ -56,6 +56,7 @@ class JobItem(DaraModel):
         status: str = None,
         status_history: List[main_models.StatusTransitionItem] = None,
         sub_status: str = None,
+        success_policy: str = None,
         system_envs: Dict[str, str] = None,
         template_id: str = None,
         template_name: str = None,
@@ -83,11 +84,11 @@ class JobItem(DaraModel):
         self.credential_config = credential_config
         # The list of all datasource configs used by the job.
         self.data_sources = data_sources
-        # The job name.
+        # The display name of the job.
         self.display_name = display_name
-        # The runtime of the job, in seconds.
+        # The job runtime in seconds.
         self.duration = duration
-        # The parameters for the elastic job.
+        # The elastic job parameters.
         self.elastic_spec = elastic_spec
         # Specifies whether the preemptible job feature is enabled.
         self.enable_preemptible_job = enable_preemptible_job
@@ -97,25 +98,25 @@ class JobItem(DaraModel):
         self.envs = envs
         # The time when the job was created, in UTC format.
         self.gmt_create_time = gmt_create_time
-        # The time when the job failed (UTC).
+        # The job failure time (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The time when the job was completed (UTC).
+        # The job completion time (UTC).
         self.gmt_finish_time = gmt_finish_time
-        # The time when the job was modified (UTC).
+        # The job modification time (UTC).
         self.gmt_modified_time = gmt_modified_time
-        # The time when the job started running, in UTC format.
+        # The time when the job started to run, in UTC format.
         self.gmt_running_time = gmt_running_time
-        # The time when the job was stopped (UTC).
+        # The job stop time (UTC).
         self.gmt_stopped_time = gmt_stopped_time
         # The time when the job was submitted, in UTC format.
         self.gmt_submitted_time = gmt_submitted_time
         # The time when the job was successfully completed, in UTC format.
         self.gmt_successed_time = gmt_successed_time
-        # Specifies whether the job is deleted.
+        # Indicates whether the job is deleted.
         self.is_deleted = is_deleted
         # The job ID.
         self.job_id = job_id
-        # The maximum runtime of the job.
+        # The maximum job runtime.
         self.job_max_running_time_minutes = job_max_running_time_minutes
         # The running statuses of replicas for each job role.
         self.job_replica_statuses = job_replica_statuses
@@ -137,7 +138,7 @@ class JobItem(DaraModel):
         self.node_names = node_names
         # The pods.
         self.pods = pods
-        # The priority of the job.
+        # The job priority.
         self.priority = priority
         # The reason code for the current status of the job. Valid values:
         # - InvalidParameter
@@ -158,27 +159,29 @@ class JobItem(DaraModel):
         self.resource_level = resource_level
         # The name of the resource where the job runs.
         self.resource_name = resource_name
-        # The name of the resource quota.
+        # The resource quota name.
         self.resource_quota_name = resource_quota_name
-        # The type of the resource. Valid values include ECS, Lingjun, and ACS.
+        # The resource type. Valid values include ECS, Lingjun, and ACS.
         self.resource_type = resource_type
-        # The number of times the job has been restarted.
+        # The number of job restarts.
         self.restart_times = restart_times
-        # The configured number of retries for the job.
+        # The number of retries configured for the job.
         self.retry_count = retry_count
-        # The scheduling strategy of the job.
+        # The job scheduling strategy.
         self.scheduling_strategy = scheduling_strategy
-        # The additional parameters of the job.
+        # The additional job parameters.
         self.settings = settings
         # The job status. Valid values:
         # - Succeeded
         # - Failed
         self.status = status
-        # The status transition information of the job.
+        # The job status transition information.
         self.status_history = status_history
-        # The substatus of the job, such as the preemption retry status.
+        # The job substatus, such as the preemption retry status.
         self.sub_status = sub_status
-        # The system environment variables.
+        # The job success policy.
+        self.success_policy = success_policy
+        # The system environment variable configurations.
         self.system_envs = system_envs
         # The ID of the job template used to create the job.
         self.template_id = template_id
@@ -190,7 +193,7 @@ class JobItem(DaraModel):
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries installed before the job runs.
         self.thirdparty_libs = thirdparty_libs
-        # Specifies whether the job uses oversold resources.
+        # Specifies whether the job uses idle resources.
         self.use_oversold_resource = use_oversold_resource
         # The startup command run by each node of the job.
         self.user_command = user_command
@@ -200,7 +203,7 @@ class JobItem(DaraModel):
         self.user_script = user_script
         # The user VPC.
         self.user_vpc = user_vpc
-        # The username of the job submitter.
+        # The username of the user who submitted the job.
         self.username = username
         # The working directory.
         self.working_dir = working_dir
@@ -395,6 +398,9 @@ class JobItem(DaraModel):
 
         if self.sub_status is not None:
             result['SubStatus'] = self.sub_status
+
+        if self.success_policy is not None:
+            result['SuccessPolicy'] = self.success_policy
 
         if self.system_envs is not None:
             result['SystemEnvs'] = self.system_envs
@@ -605,6 +611,9 @@ class JobItem(DaraModel):
         if m.get('SubStatus') is not None:
             self.sub_status = m.get('SubStatus')
 
+        if m.get('SuccessPolicy') is not None:
+            self.success_policy = m.get('SuccessPolicy')
+
         if m.get('SystemEnvs') is not None:
             self.system_envs = m.get('SystemEnvs')
 
@@ -666,8 +675,8 @@ class JobItemUserVpc(DaraModel):
         vpc_id: str = None,
     ):
         # The default routing. Valid values:
-        # - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-        # - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
+        # - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+        # - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
         self.default_route = default_route
         # The extended CIDR blocks to connect.
         self.extended_cidrs = extended_cidrs

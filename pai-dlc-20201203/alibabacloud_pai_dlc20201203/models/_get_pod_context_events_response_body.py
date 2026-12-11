@@ -15,13 +15,13 @@ class GetPodContextEventsResponseBody(DaraModel):
         pod_id: str = None,
         request_id: str = None,
     ):
-        # The list of context events returned by this query.
+        # The list of context events retrieved in this query.
         self.events = events
         # The job ID.
         self.job_id = job_id
         # The ID of the task node to which the queried event belongs.
         self.pod_id = pod_id
-        # The request ID used for diagnostics and troubleshooting.
+        # The ID of the request, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
 
     def validate(self):

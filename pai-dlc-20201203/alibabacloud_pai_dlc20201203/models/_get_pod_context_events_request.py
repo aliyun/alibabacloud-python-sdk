@@ -12,11 +12,11 @@ class GetPodContextEventsRequest(DaraModel):
         id: str = None,
         token: str = None,
     ):
-        # The number of preceding context events to retrieve.
+        # The number of context events to retrieve before the event.
         self.back_lines = back_lines
-        # The number of subsequent context events to retrieve.
+        # The number of context events to retrieve after the event.
         self.forward_lines = forward_lines
-        # The ID of the event used to retrieve the related context.
+        # The ID of the event, which is used to retrieve the related context.
         self.id = id
         # The temporary token used for authentication.
         self.token = token

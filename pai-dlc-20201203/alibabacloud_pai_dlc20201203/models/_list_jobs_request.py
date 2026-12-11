@@ -48,31 +48,28 @@ class ListJobsRequest(DaraModel):
         workspace_id: str = None,
     ):
         # The visibility of the job. Valid values:
-        # - PUBLIC: visible to all users in the workspace.
-        # - PRIVATE: visible only to you and administrators in the workspace. This is the default value.
+        # - PUBLIC: The job is visible to all users in the workspace.
+        # - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
         self.accessibility = accessibility
         # The ID of the user associated with the job.
         self.business_user_id = business_user_id
         # The caller.
         self.caller = caller
-        # The keyword used for full text search in the node description.
+        # The keyword used for the full text search of the node description.
         self.description = description
-        # The display name of the job. Fuzzy match is supported. The match is case-insensitive and does not support wildcards.
-        # For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but not job-t1.
-        # Default value: empty, which indicates all job names.
+        # The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.
         self.display_name = display_name
         # The search mode for DisplayName. Default value: wildcard match.
         self.display_name_search_mode = display_name_search_mode
         # Specifies whether to filter jobs that run on specified nodes.
         self.enable_assign_node = enable_assign_node
-        # The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.
+        # The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.
         self.end_time = end_time
-        # Specifies whether to retrieve the job list across workspaces. This parameter must be used together with `ShowOwn=true` to query the jobs recently submitted by the current user.
+        # Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.
         self.from_all_workspaces = from_all_workspaces
-        # Uses a full-text index to retrieve data in the images field. Chinese and English tokenization is supported.
+        # Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.
         self.image_search = image_search
-        # The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards.
-        # Default value: empty, which indicates any job ID.
+        # The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.
         self.job_id = job_id
         # The list of job IDs. Separate multiple IDs with commas (,). If both JobIds and JobId are specified, JobId takes precedence.
         self.job_ids = job_ids
@@ -90,17 +87,16 @@ class ListJobsRequest(DaraModel):
         # The minimum value (inclusive) for numeric range filtering. This parameter must be used together with NumericRangeField.
         self.numeric_range_min = numeric_range_min
         # The sort order. Valid values:
-        # 
         # - desc: descending order. This is the default value.
         # - asc: ascending order.
         self.order = order
-        # The idle resource information. Valid values:
+        # The off-peak resource information. Valid values:
         # - ForbiddenQuotaOverSold
         # - ForceQuotaOverSold
-        # - AcceptQuotaOverSold-true: true indicates that the job actually used idle resources.
+        # - AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.
         # - AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.
         self.oversold_info = oversold_info
-        # The page number for paging. Specifies the page to return in a paged query. The starting value is 1. Default value: 1.
+        # The page number for the paged query. Paging starts from 1. Default value: 1.
         self.page_number = page_number
         # The number of jobs to return on each page.
         self.page_size = page_size
@@ -111,25 +107,24 @@ class ListJobsRequest(DaraModel):
         self.payment_type = payment_type
         # The pipeline ID used to filter jobs.
         self.pipeline_id = pipeline_id
-        # Uses a full-text index to retrieve data in the reason field of a failed node. Chinese and English tokenization is supported.
+        # Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.
         self.reason_search = reason_search
         # The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
         self.resource_id = resource_id
         # The list of resource IDs used to filter jobs.
         self.resource_ids = resource_ids
-        # The name of the resource quota used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
+        # The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
         self.resource_quota_name = resource_quota_name
         # Specifies whether to query only the jobs submitted by the current user.
         self.show_own = show_own
-        # The field used for sorting. Valid values:
-        # 
+        # The field by which to sort the results. Valid values:
         # - DisplayName
         # - JobType
         # - Status
         # - GmtCreateTime
         # - GmtFinishTime
         self.sort_by = sort_by
-        # The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the jobs created in the last 7 days are queried by default.
+        # The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.
         self.start_time = start_time
         # The running status of the job. Valid values:
         # - Creating
@@ -148,15 +143,15 @@ class ListJobsRequest(DaraModel):
         self.status = status
         # The tags used for filtering.
         self.tags = tags
-        # The template ID used to filter jobs created by the specified template.
+        # The template ID used to filter jobs created from a specific template.
         self.template_id = template_id
         # The time field used for StartTime and EndTime filtering. Default value: creation time.
         self.time_range_field = time_range_field
-        # Uses a full-text index to retrieve data in the user_command field. Chinese and English tokenization is supported.
+        # Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.
         self.user_command_search = user_command_search
-        # The user ID of the job submitter used to filter the job list.
+        # The ID of the user who submitted the job, used to filter the query results.
         self.user_id_for_filter = user_id_for_filter
-        # The username of the job submitter used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
+        # The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
         self.username = username
         # The workspace ID. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
         self.workspace_id = workspace_id

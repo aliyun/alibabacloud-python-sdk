@@ -14,11 +14,11 @@ class ListJobsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The job list.
+        # The list of jobs.
         self.jobs = jobs
-        # The request ID, which is used for diagnostics and troubleshooting.
+        # The request ID, used for diagnostics and troubleshooting.
         self.request_id = request_id
-        # The total number of jobs that meet the filtering conditions.
+        # The total number of jobs that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):

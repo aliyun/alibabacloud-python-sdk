@@ -19,28 +19,28 @@ class GetPodPagedLogsRequest(DaraModel):
         start_time: str = None,
         token: str = None,
     ):
-        # Filters logs by specified containers. Separate multiple container names with commas (,).
+        # The names of the containers whose logs you want to filter. Separate multiple container names with commas (,).
         self.containers = containers
-        # The end time of the time range for the query. The system queries logs within the [StartTime, EndTime) range. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.
+        # The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job is completed or stopped, the default value is the end time of the job.
         self.end_time = end_time
         # Specifies whether to ignore log truncation. If you set this parameter to false, single log entries that exceed a specific length threshold are truncated. If you set this parameter to true, no log entries are truncated, but the logs may be returned early.
         self.ignore_truncate = ignore_truncate
-        # The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty, which means all logs are retrieved. For more information about search rules, see [View task logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
+        # The search keyword. If you specify this parameter, only logs that contain the keyword are returned. By default, this parameter is left empty and all logs are returned. For more information about search rules, see [View node logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
         self.key_words = key_words
-        # The number of log lines to return for a paging query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.
+        # The number of log lines to return for a paging query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.
         self.max_lines = max_lines
-        # The offset for the paging query of logs. The starting value is 0. Default value: 0.
+        # The offset value for paging log queries. The starting value is 0. Default value: 0.
         self.offset = offset
-        # The UIDs of the historical nodes to aggregate. If you leave this parameter empty, the system queries the aggregate logs of the current pod and historical pods by default. Separate multiple UIDs with commas (,).
+        # The list of UIDs of historical pods for log aggregation. If this parameter is left empty, the aggregated logs of the current pod and historical pods are queried by default. Separate multiple UIDs with commas (,).
         self.pod_uids = pod_uids
-        # Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in normal chronological order.
+        # Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset smaller than the specified value are searched and returned in reverse chronological order. If this parameter is set to false, logs are returned in chronological order.
         self.reverse = reverse
         # The log source. Valid values:
-        # - stdout: Standard output. 
-        # - stderr: Standard error.
-        # If this parameter is left empty, logs from all sources are returned.
+        # - stdout: standard output. 
+        # - stderr: standard error.
+        # If this parameter is left empty, logs from all sources are queried.
         self.source = source
-        # The start time of the time range for the query. The system queries logs within the [StartTime, EndTime) range. If this parameter is left empty, the start time of the job is used by default.
+        # The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.
         self.start_time = start_time
         # The temporary token used for authentication.
         self.token = token

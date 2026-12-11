@@ -23,7 +23,7 @@ class GetJobPagedLogsResponseBody(DaraModel):
         start_time: str = None,
         total_logs_count: int = None,
     ):
-        # The information about the containers that may be involved in the node.
+        # The container information associated with the node.
         self.container_info = container_info
         # The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
         self.containers = containers
@@ -35,14 +35,13 @@ class GetJobPagedLogsResponseBody(DaraModel):
         self.latest_log_offset = latest_log_offset
         # The list of DLC job logs returned in this query.
         self.logs = logs
-        # The number of log entries returned in the current query.
+        # The number of logs returned in the current query.
         self.max_lines = max_lines
         # The list of requested pod IDs.
         self.pods = pods
         # The request ID, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
-        # Specifies whether the logs are sorted in descending order. Valid values:
-        # 
+        # Indicates whether the logs are sorted in descending order. Valid values:
         # - **true**: The logs are sorted in descending order.
         # - **false**: The logs are sorted in ascending order.
         self.reverse = reverse
