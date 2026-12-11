@@ -9,7 +9,7 @@ class ListDeploymentJobCertRequest(DaraModel):
         self,
         job_id: int = None,
     ):
-        # The ID of the deployment task. You can call the [CreateDeploymentJob](https://help.aliyun.com/document_detail/2712234.html) operation to obtain the ID of a deployment task from the **JobId** parameter. You can also call the [ListDeploymentJob](https://help.aliyun.com/document_detail/2712223.html) operation to obtain the ID of a deployment task.
+        # The ID of the deployment task. The ID is the task **ID** returned by [CreateDeploymentJob](https://help.aliyun.com/document_detail/2712234.html). You can also obtain the ID by calling the [ListDeploymentJob](https://help.aliyun.com/document_detail/2712223.html) operation.
         # 
         # This parameter is required.
         self.job_id = job_id

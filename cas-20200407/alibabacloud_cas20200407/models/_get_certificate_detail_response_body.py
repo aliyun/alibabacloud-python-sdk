@@ -30,43 +30,44 @@ class GetCertificateDetailResponseBody(DaraModel):
         key_size: int = None,
         not_after: int = None,
         not_before: int = None,
+        owner_user_id: int = None,
         request_id: str = None,
         serial: str = None,
         subject_alternative_names: List[str] = None,
         tags: List[main_models.GetCertificateDetailResponseBodyTags] = None,
         using_product_list: List[str] = None,
     ):
-        # The certificate algorithm.
+        # The certificate algorithm. Valid values:
         # 
-        # - **RSA**: RSA algorithm.
-        # - **ECC**: ECC algorithm.
-        # - **SM2**: SM2 algorithm.
+        # - **RSA**: the RSA algorithm.
+        # - **ECC**: the ECC algorithm.
+        # - **SM2**: the SM2 algorithm.
         self.algorithm = algorithm
-        # The global certificate ID in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services.
-        #   --For the China site, the value is certificate ID + "-cn-hangzhou".
-        # For the International site, the value is certificate ID + "-ap-southeast-1".
-        # For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the International site is "123-ap-southeast-1".
+        # The global certificate ID. The format is certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
+        #   -- For the China site, the format is certificate ID + "-cn-hangzhou".
+        # For the international site, the format is certificate ID + "-ap-southeast-1".
+        # For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
         self.cert_identifier = cert_identifier
-        # The certificate chain information list.
+        # The list of certificate chain information.
         self.certificate_chain_list = certificate_chain_list
         # The certificate ID.
         self.certificate_id = certificate_id
         # The certificate name.
         self.certificate_name = certificate_name
-        # The certificate source.
-        # - BUY: Purchased certificate.
-        # - TEST: Test certificate.
-        # - UPLOAD: Uploaded certificate.
+        # The source of the certificate. Valid values:
+        # - BUY: a purchased certificate.
+        # - TEST: a test certificate.
+        # - UPLOAD: an uploaded certificate.
         self.certificate_source = certificate_source
-        # The certificate status.
-        # - **issued**: Issued.
-        # - **revoked**: Revoked.
-        # - **willExpire**: About to expire.
-        # - **expired**: Expired.
+        # The status of the certificate. Valid values:
+        # - **issued**: The certificate is issued.
+        # - **revoked**: The certificate is revoked.
+        # - **willExpire**: The certificate is about to expire.
+        # - **expired**: The certificate has expired.
         self.certificate_status = certificate_status
         # The common domain name.
         self.common_name = common_name
-        # The company information ID associated with the certificate application. This value is empty for DV certificates.
+        # The ID of the company information associated with the certificate application. This parameter is empty for DV certificates.
         self.company_id = company_id
         # The contact ID.
         self.contact_id = contact_id
@@ -74,42 +75,44 @@ class GetCertificateDetailResponseBody(DaraModel):
         self.csr = csr
         # The deployment information in JSON format:
         # 
-        # --Scope: Valid values are all/server. The value is all if the certificate has a private key, or server if it does not.
+        # --Scope: Valid values are all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
         # 
-        # --ServerName: The name of the server associated with the certificate instance.
+        # --ServerName: the name of the server associated with the certificate instance.
         # 
-        # --ResourceInstanceId: The resource identifier of the server associated with the certificate instance.
+        # --ResourceInstanceId: the resource ID of the server associated with the certificate instance.
         self.deployment_desc = deployment_desc
-        # All domain names included in the certificate. Multiple domain names are separated by commas (,).
+        # All domain names included in the certificate. Multiple domain names are separated by commas.
         self.domain = domain
-        # Indicates whether a private key exists on the backend for the current certificate. Valid values:
+        # Indicates whether a private key exists in the backend for the current certificate. Valid values:
         # 
         # - **true**
         # - **false**
         self.exist_private_key = exist_private_key
         # The public key fingerprint.
         self.finger_print = finger_print
-        # The instance ID.
+        # The ID of the instance.
         self.instance_id = instance_id
-        # The certificate issue authority.
+        # The certificate issuing authority.
         self.issuer = issuer
-        # The key algorithm length.
-        # - The RSA algorithm length is typically 2048, 3072, or 4096.
-        # - The ECC and SM2 algorithm length is typically 256.
+        # The length of the key algorithm.
+        # - For the RSA algorithm, the length is generally 2048, 3072, or 4096.
+        # - For the ECC and SM2 algorithms, the length is generally 256.
         self.key_size = key_size
         # The end time of the certificate validity period.
         self.not_after = not_after
         # The start time of the certificate validity period.
         self.not_before = not_before
-        # The request ID. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+        # The ID of the source account for sharing. This parameter is returned only for shared resources and is not returned for owned resources.
+        self.owner_user_id = owner_user_id
+        # The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
         self.request_id = request_id
         # The certificate serial number.
         self.serial = serial
-        # The list of Subject Alternative Names (SANs) of the certificate, returned in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
+        # The list of subject alternative names of the certificate in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
         self.subject_alternative_names = subject_alternative_names
-        # The tag list.
+        # The list of tags.
         self.tags = tags
-        # The list of Alibaba Cloud services to which the certificate is currently deployed.
+        # The list of cloud services to which the current certificate is being deployed.
         self.using_product_list = using_product_list
 
     def validate(self):
@@ -188,6 +191,9 @@ class GetCertificateDetailResponseBody(DaraModel):
 
         if self.not_before is not None:
             result['NotBefore'] = self.not_before
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.request_id is not None:
             result['RequestId'] = self.request_id
@@ -273,6 +279,9 @@ class GetCertificateDetailResponseBody(DaraModel):
         if m.get('NotBefore') is not None:
             self.not_before = m.get('NotBefore')
 
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
+
         if m.get('RequestId') is not None:
             self.request_id = m.get('RequestId')
 
@@ -299,7 +308,7 @@ class GetCertificateDetailResponseBodyTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the instance. Valid values of N: **1** to **20**. The tag key cannot be an empty string.
+        # The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
         # 
         # The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.tag_key = tag_key
@@ -347,9 +356,9 @@ class GetCertificateDetailResponseBodyCertificateChainList(DaraModel):
         self.not_after = not_after
         # The start time of the certificate validity period.
         self.not_before = not_before
-        # The remaining days of the certificate chain validity period.
+        # The remaining validity period of the certificate chain in days.
         self.remain_day = remain_day
-        # The common name of the certificate chain.
+        # The subject name of the certificate chain.
         self.subject = subject
 
     def validate(self):

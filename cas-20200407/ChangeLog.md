@@ -1,3 +1,18 @@
+2026-12-11 Version: 3.10.0
+- Support API ListUploadInstanceCertificates.
+- Support API ListUploadInstances.
+- Support API UpdateUploadInstanceTrustee.
+- Update API GetCertificateDetail: add response parameters Body.OwnerUserId.
+- Update API GetInstanceDetail: add request parameters OwnerUserId.
+- Update API GetInstanceDetail: add response parameters Body.OwnerUserId.
+- Update API GetInstanceSummary: add response parameters Body.TrusteeCount.
+- Update API GetUserCertificateDetail: add response parameters Body.OwnerUserId.
+- Update API ListCertificates: add response parameters Body.CertificateList.$.OwnerUserId.
+- Update API ListDeploymentJobCert: add response parameters Body.Data.$.OwnerUserId.
+- Update API ListInstances: add response parameters Body.InstanceList.$.OwnerUserId.
+- Update API ListUserCertificateOrder: add response parameters Body.CertificateOrderList.$.OwnerUserId.
+
+
 2026-12-03 Version: 3.9.6
 - Generated python 2020-04-07 for cas.
 

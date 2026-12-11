@@ -16,21 +16,21 @@ class ListCertificatesRequest(DaraModel):
         show_size: int = None,
     ):
         # The source of the certificate. Valid values:
-        # - BUY: a formal certificate.
-        # - TEST: a test certificate.
-        # - UPLOAD: an uploaded certificate.
+        # - BUY: Purchased certificate.
+        # - TEST: Test certificate.
+        # - UPLOAD: Uploaded certificate.
         self.certificate_source = certificate_source
         # The status of the certificate. Valid values:
         # - **issued**: Issued.
         # - **revoked**: Revoked.
-        # - **willExpire**: About to expire.
+        # - **willExpire**: Expiring soon.
         # - **expired**: Expired.
         self.certificate_status = certificate_status
-        # The page number of the current page.
+        # The current page number.
         self.current_page = current_page
         # The ID of the instance.
         self.instance_id = instance_id
-        # The keyword for fuzzy match. The keyword is matched against domain names, names, and corresponding resource IDs.
+        # The keyword for fuzzy match. It matches domain names, certificate names, and corresponding resource IDs.
         self.keyword = keyword
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

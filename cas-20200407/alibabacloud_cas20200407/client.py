@@ -3344,6 +3344,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.owner_user_id):
+            query['OwnerUserId'] = request.owner_user_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -3372,6 +3374,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.owner_user_id):
+            query['OwnerUserId'] = request.owner_user_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -5151,6 +5155,182 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_trustee_order_with_options_async(request, runtime)
 
+    def list_upload_instance_certificates_with_options(
+        self,
+        request: main_models.ListUploadInstanceCertificatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadInstanceCertificatesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_status):
+            query['CertificateStatus'] = request.certificate_status
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadInstanceCertificates',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadInstanceCertificatesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_upload_instance_certificates_with_options_async(
+        self,
+        request: main_models.ListUploadInstanceCertificatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadInstanceCertificatesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_status):
+            query['CertificateStatus'] = request.certificate_status
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadInstanceCertificates',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadInstanceCertificatesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_upload_instance_certificates(
+        self,
+        request: main_models.ListUploadInstanceCertificatesRequest,
+    ) -> main_models.ListUploadInstanceCertificatesResponse:
+        runtime = RuntimeOptions()
+        return self.list_upload_instance_certificates_with_options(request, runtime)
+
+    async def list_upload_instance_certificates_async(
+        self,
+        request: main_models.ListUploadInstanceCertificatesRequest,
+    ) -> main_models.ListUploadInstanceCertificatesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_upload_instance_certificates_with_options_async(request, runtime)
+
+    def list_upload_instances_with_options(
+        self,
+        request: main_models.ListUploadInstancesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadInstancesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_status):
+            query['CertificateStatus'] = request.certificate_status
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.trustee_flag):
+            query['TrusteeFlag'] = request.trustee_flag
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadInstances',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadInstancesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_upload_instances_with_options_async(
+        self,
+        request: main_models.ListUploadInstancesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUploadInstancesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_status):
+            query['CertificateStatus'] = request.certificate_status
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.trustee_flag):
+            query['TrusteeFlag'] = request.trustee_flag
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUploadInstances',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUploadInstancesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_upload_instances(
+        self,
+        request: main_models.ListUploadInstancesRequest,
+    ) -> main_models.ListUploadInstancesResponse:
+        runtime = RuntimeOptions()
+        return self.list_upload_instances_with_options(request, runtime)
+
+    async def list_upload_instances_async(
+        self,
+        request: main_models.ListUploadInstancesRequest,
+    ) -> main_models.ListUploadInstancesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_upload_instances_with_options_async(request, runtime)
+
     def list_user_certificate_order_with_options(
         self,
         request: main_models.ListUserCertificateOrderRequest,
@@ -6702,6 +6882,88 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateInstanceResponse:
         runtime = RuntimeOptions()
         return await self.update_instance_with_options_async(request, runtime)
+
+    def update_upload_instance_trustee_with_options(
+        self,
+        request: main_models.UpdateUploadInstanceTrusteeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateUploadInstanceTrusteeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_id):
+            query['CertificateId'] = request.certificate_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.trustee_flag):
+            query['TrusteeFlag'] = request.trustee_flag
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateUploadInstanceTrustee',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateUploadInstanceTrusteeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_upload_instance_trustee_with_options_async(
+        self,
+        request: main_models.UpdateUploadInstanceTrusteeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateUploadInstanceTrusteeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.certificate_id):
+            query['CertificateId'] = request.certificate_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.trustee_flag):
+            query['TrusteeFlag'] = request.trustee_flag
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateUploadInstanceTrustee',
+            version = '2020-04-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateUploadInstanceTrusteeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_upload_instance_trustee(
+        self,
+        request: main_models.UpdateUploadInstanceTrusteeRequest,
+    ) -> main_models.UpdateUploadInstanceTrusteeResponse:
+        runtime = RuntimeOptions()
+        return self.update_upload_instance_trustee_with_options(request, runtime)
+
+    async def update_upload_instance_trustee_async(
+        self,
+        request: main_models.UpdateUploadInstanceTrusteeRequest,
+    ) -> main_models.UpdateUploadInstanceTrusteeResponse:
+        runtime = RuntimeOptions()
+        return await self.update_upload_instance_trustee_with_options_async(request, runtime)
 
     def update_worker_resource_status_with_options(
         self,

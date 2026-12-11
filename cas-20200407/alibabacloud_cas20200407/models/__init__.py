@@ -192,6 +192,12 @@ from ._list_tag_resources_response import ListTagResourcesResponse
 from ._list_trustee_order_request import ListTrusteeOrderRequest
 from ._list_trustee_order_response_body import ListTrusteeOrderResponseBody
 from ._list_trustee_order_response import ListTrusteeOrderResponse
+from ._list_upload_instance_certificates_request import ListUploadInstanceCertificatesRequest
+from ._list_upload_instance_certificates_response_body import ListUploadInstanceCertificatesResponseBody
+from ._list_upload_instance_certificates_response import ListUploadInstanceCertificatesResponse
+from ._list_upload_instances_request import ListUploadInstancesRequest
+from ._list_upload_instances_response_body import ListUploadInstancesResponseBody
+from ._list_upload_instances_response import ListUploadInstancesResponse
 from ._list_user_certificate_order_request import ListUserCertificateOrderRequest
 from ._list_user_certificate_order_response_body import ListUserCertificateOrderResponseBody
 from ._list_user_certificate_order_response import ListUserCertificateOrderResponse
@@ -247,6 +253,9 @@ from ._update_deployment_job_status_response import UpdateDeploymentJobStatusRes
 from ._update_instance_request import UpdateInstanceRequest
 from ._update_instance_response_body import UpdateInstanceResponseBody
 from ._update_instance_response import UpdateInstanceResponse
+from ._update_upload_instance_trustee_request import UpdateUploadInstanceTrusteeRequest
+from ._update_upload_instance_trustee_response_body import UpdateUploadInstanceTrusteeResponseBody
+from ._update_upload_instance_trustee_response import UpdateUploadInstanceTrusteeResponse
 from ._update_worker_resource_status_request import UpdateWorkerResourceStatusRequest
 from ._update_worker_resource_status_response_body import UpdateWorkerResourceStatusResponseBody
 from ._update_worker_resource_status_response import UpdateWorkerResourceStatusResponse
@@ -292,6 +301,8 @@ from ._list_tag_keys_response_body import ListTagKeysResponseBodyTagKeys
 from ._list_tag_resources_request import ListTagResourcesRequestTag
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResourcesTagResource
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
+from ._list_upload_instance_certificates_response_body import ListUploadInstanceCertificatesResponseBodyCertificateList
+from ._list_upload_instances_response_body import ListUploadInstancesResponseBodyInstanceList
 from ._list_user_certificate_order_response_body import ListUserCertificateOrderResponseBodyCertificateOrderList
 from ._list_warehouse_response_body import ListWarehouseResponseBodyData
 from ._list_worker_resource_response_body import ListWorkerResourceResponseBodyData
@@ -491,6 +502,12 @@ __all__ = [
     ListTrusteeOrderRequest,
     ListTrusteeOrderResponseBody,
     ListTrusteeOrderResponse,
+    ListUploadInstanceCertificatesRequest,
+    ListUploadInstanceCertificatesResponseBody,
+    ListUploadInstanceCertificatesResponse,
+    ListUploadInstancesRequest,
+    ListUploadInstancesResponseBody,
+    ListUploadInstancesResponse,
     ListUserCertificateOrderRequest,
     ListUserCertificateOrderResponseBody,
     ListUserCertificateOrderResponse,
@@ -546,6 +563,9 @@ __all__ = [
     UpdateInstanceRequest,
     UpdateInstanceResponseBody,
     UpdateInstanceResponse,
+    UpdateUploadInstanceTrusteeRequest,
+    UpdateUploadInstanceTrusteeResponseBody,
+    UpdateUploadInstanceTrusteeResponse,
     UpdateWorkerResourceStatusRequest,
     UpdateWorkerResourceStatusResponseBody,
     UpdateWorkerResourceStatusResponse,
@@ -591,6 +611,8 @@ __all__ = [
     ListTagResourcesRequestTag,
     ListTagResourcesResponseBodyTagResourcesTagResource,
     ListTagResourcesResponseBodyTagResources,
+    ListUploadInstanceCertificatesResponseBodyCertificateList,
+    ListUploadInstancesResponseBodyInstanceList,
     ListUserCertificateOrderResponseBodyCertificateOrderList,
     ListWarehouseResponseBodyData,
     ListWorkerResourceResponseBodyData,

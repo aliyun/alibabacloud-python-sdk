@@ -20,7 +20,7 @@ class ListInstancesRequest(DaraModel):
         status: str = None,
         version_type: str = None,
     ):
-        # Specifies whether the instance is managed. Valid values:
+        # The hosting status. Valid values:
         # - 1: Managed.
         # - 0: Unmanaged.
         self.auto_reissue_flag = auto_reissue_flag
@@ -29,20 +29,18 @@ class ListInstancesRequest(DaraModel):
         # The certificate status. Valid values:
         # - **issued**: Issued.
         # - **revoked**: Revoked.
-        # - **willExpire**: Expiring soon.
+        # - **willExpire**: About to expire.
         # - **expired**: Expired.
         self.certificate_status = certificate_status
         # The certificate type. Valid values: DV, OV, and EV.
         self.certificate_type = certificate_type
-        # The paging Settings for the current page number in a paged query. Default value: **1**.
+        # The paging Settings for the page number of the current page in a paged query. Default value: **1**.
         self.current_page = current_page
-        # The instance type. Valid values:
-        # - BUY: Official certificate.
-        # - TEST: Test certificate.
+        # The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
         self.instance_type = instance_type
-        # The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
+        # The keyword for fuzzy match. It matches domain names, instance names, or resource IDs.
         self.keyword = keyword
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # Specifies whether to return only instances that meet the server deployment conditions. Valid values:
         # - 1: Yes.
@@ -53,13 +51,13 @@ class ListInstancesRequest(DaraModel):
         # The instance status. Valid values:
         # - **inactive**: Pending.
         # - **pending**: Under review. The latest certificate is submitted for review.
-        # - **willExpire**: Expiring soon.
-        # - **expired**: Expired.
+        # - **willExpire**: The instance is about to expire.
+        # - **expired**: The instance has expired.
         # - **refund**: Refunded.
         # - **normal**: Normal.
-        # - **closed**: Closed. The instance cannot be used.
+        # - **closed**: Closed and unavailable.
         self.status = status
-        # The edition. Valid values: basic, standard, professional, and ultimate.
+        # The edition type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
         self.version_type = version_type
 
     def validate(self):

@@ -14,9 +14,9 @@ class ListUserCertificateOrderRequest(DaraModel):
         show_size: int = None,
         status: str = None,
     ):
-        # The current page number for pagination.
+        # The current page number.
         self.current_page = current_page
-        # The keyword for fuzzy search, which matches domain names or corresponding resource IDs.
+        # The keyword for fuzzy match. It matches domain names or corresponding resource IDs.
         self.keyword = keyword
         # The resource type. Default value: **CPACK**. Valid values:
         # 
@@ -31,16 +31,16 @@ class ListUserCertificateOrderRequest(DaraModel):
         self.show_size = show_size
         # The order status. Valid values:
         # 
-        # - **PAYED**: Pending application. This value is valid when OrderType is set to CPACK or BUY.
-        # - **CHECKING**: Under review. This value is valid when OrderType is set to CPACK or BUY.
-        # - **CHECKED_FAIL**: Review failed. This value is valid when OrderType is set to CPACK or BUY.
+        # - **PAYED**: Pending application. Valid when OrderType is set to CPACK or BUY.
+        # - **CHECKING**: Under review. Valid when OrderType is set to CPACK or BUY.
+        # - **CHECKED_FAIL**: Review failed. Valid when OrderType is set to CPACK or BUY.
         # - **ISSUED**: Issued.
         # - **WILLEXPIRED**: Expiring soon.
         # - **EXPIRED**: Expired.
-        # - **NOTACTIVATED**: Not activated. This value is valid when OrderType is set to CPACK or BUY.
-        # - **REVOKED**: Revoked. This value is valid when OrderType is set to CPACK or BUY.
+        # - **NOTACTIVATED**: Not activated. Valid when OrderType is set to CPACK or BUY.
+        # - **REVOKED**: Revoked. Valid when OrderType is set to CPACK or BUY.
         # 
-        # If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.
+        # If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring soon certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.
         self.status = status
 
     def validate(self):

@@ -11,19 +11,19 @@ class AddCloudAccessRequest(DaraModel):
         secret_id: str = None,
         secret_key: str = None,
     ):
-        # The cloud service provider. Currently, only Tencent Cloud (**Tencent**) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+        # The cloud service provider. Currently, only Tencent Cloud (**Tencent**) is supported. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
         self.cloud_name = cloud_name
-        # The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+        # The secret ID for accessing cloud resource sets. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
         self.secret_id = secret_id
-        # The access key secret. Valid values:
+        # The secret of the access key. Valid values:
         # 
         # 1. If AkType is set to primary:
-        # - **Tencent**: The SecretAccessKey of the primary account.
+        # - **Tencent**: the SecretAccessKey of the primary account
         # 
         # 2. If AkType is set to sub:
-        # - **Tencent**: The SecretAccessKey of the sub-account.
+        # - **Tencent**: the SecretAccessKey of the sub-account
         # 
-        # Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+        # Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
         self.secret_key = secret_key
 
     def validate(self):

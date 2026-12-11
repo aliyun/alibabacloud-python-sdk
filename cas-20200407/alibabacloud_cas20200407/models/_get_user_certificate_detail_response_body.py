@@ -33,6 +33,7 @@ class GetUserCertificateDetailResponseBody(DaraModel):
         not_before: int = None,
         order_id: int = None,
         org_name: str = None,
+        owner_user_id: int = None,
         province: str = None,
         request_id: str = None,
         resource_group_id: str = None,
@@ -46,31 +47,31 @@ class GetUserCertificateDetailResponseBody(DaraModel):
     ):
         # The algorithm.
         self.algorithm = algorithm
-        # Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:
+        # Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:
         # 
         # - **true**: Yes.
         # 
         # - **false**: No.
         self.buy_in_aliyun = buy_in_aliyun
-        # The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.cert = cert
         # The certificate chain information.
         self.cert_chain = cert_chain
-        # The certificate ID appended with "-cn-hangzhou". For example, if the certificate ID is 123, the CertIdentifier is "123-cn-hangzhou".
+        # The certificate identifier, which is in the format of certificate ID + "-cn-hangzhou". For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.
         self.cert_identifier = cert_identifier
         # The SHA-2 algorithm value of the certificate.
         self.cert_sha_2 = cert_sha_2
-        # The city where the company or organization of the certificate purchaser is located.
+        # The city where the company or organization to which the user who purchased the certificate belongs is located.
         self.city = city
         # The primary domain name bound to the certificate.
         self.common = common
-        # The country where the company or organization of the certificate purchaser is located.
+        # The country where the company or organization to which the user who purchased the certificate belongs is located.
         self.country = country
-        # The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.encrypt_cert = encrypt_cert
-        # The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.encrypt_private_key = encrypt_private_key
-        # The certificate expiration date in the format of YYYY-MM-DD.
+        # The expiration date of the certificate. Format: YYYY-MM-DD.
         self.end_date = end_date
         # Indicates whether the certificate has expired. Valid values:
         # - **true**: The certificate has expired.
@@ -84,7 +85,7 @@ class GetUserCertificateDetailResponseBody(DaraModel):
         self.instance_id = instance_id
         # The certification authority.
         self.issuer = issuer
-        # The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.key = key
         # The certificate name.
         self.name = name
@@ -94,11 +95,13 @@ class GetUserCertificateDetailResponseBody(DaraModel):
         self.not_before = not_before
         # The ID of the certificate application order.
         self.order_id = order_id
-        # The name of the company or organization to which the certificate purchaser belongs.
+        # The name of the company or organization to which the user who purchased the certificate belongs.
         self.org_name = org_name
-        # The province where the company or organization of the certificate purchaser is located.
+        # The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.
+        self.owner_user_id = owner_user_id
+        # The province where the company or organization to which the user who purchased the certificate belongs is located.
         self.province = province
-        # The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.
+        # The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
         self.request_id = request_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
@@ -108,11 +111,11 @@ class GetUserCertificateDetailResponseBody(DaraModel):
         self.serial_no = serial_no
         # The SHA-2 value of the certificate.
         self.sha_2 = sha_2
-        # The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.sign_cert = sign_cert
-        # The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+        # The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
         self.sign_private_key = sign_private_key
-        # The certificate issuance date in the format of YYYY-MM-DD.
+        # The issuance date of the certificate. Format: YYYY-MM-DD.
         self.start_date = start_date
         # The tag list.
         self.tags = tags
@@ -202,6 +205,9 @@ class GetUserCertificateDetailResponseBody(DaraModel):
 
         if self.org_name is not None:
             result['OrgName'] = self.org_name
+
+        if self.owner_user_id is not None:
+            result['OwnerUserId'] = self.owner_user_id
 
         if self.province is not None:
             result['Province'] = self.province
@@ -311,6 +317,9 @@ class GetUserCertificateDetailResponseBody(DaraModel):
         if m.get('OrgName') is not None:
             self.org_name = m.get('OrgName')
 
+        if m.get('OwnerUserId') is not None:
+            self.owner_user_id = m.get('OwnerUserId')
+
         if m.get('Province') is not None:
             self.province = m.get('Province')
 
@@ -392,15 +401,15 @@ class GetUserCertificateDetailResponseBodyCertChain(DaraModel):
         not_before: int = None,
         remain_day: int = None,
     ):
-        # The common name in the certificate chain.
+        # The common name of the certificate chain.
         self.common_name = common_name
         # The common name of the issuer.
         self.issuer_common_name = issuer_common_name
-        # The end time of the certificate chain validity period.
+        # The end time of the validity period for the corresponding certificate chain.
         self.not_after = not_after
-        # The start time of the certificate chain validity period.
+        # The start time of the validity period for the corresponding certificate chain.
         self.not_before = not_before
-        # The remaining days of the certificate chain validity period.
+        # The remaining validity period of the certificate chain.
         self.remain_day = remain_day
 
     def validate(self):
