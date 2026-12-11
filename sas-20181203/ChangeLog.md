@@ -1,3 +1,7 @@
+2026-12-11 Version: 12.1.4
+- Update API DescribeImageInfoList: add response parameters Body.ImageInfos.$.InstanceName.
+
+
 2026-12-10 Version: 12.1.3
 - Update API DescribePropertySoftwareDetail: add request parameters ResourceDirectoryAccountId.
 - Update API DescribePropertySoftwareItem: add request parameters ResourceDirectoryAccountId.
