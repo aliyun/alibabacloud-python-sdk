@@ -23,11 +23,11 @@ class GetBillDetailFileListRequest(DaraModel):
         self.oss_access_key_id = oss_access_key_id
         # The AccessKey secret used to upload files to OSS.
         self.oss_access_key_secret = oss_access_key_secret
-        # The OSS bucket.
+        # The name of the OSS bucket.
         self.oss_bucket_name = oss_bucket_name
         # The endpoint of the region where the OSS bucket for file sharing is located.
         self.oss_endpoint = oss_endpoint
-        # The region where the OSS bucket is located.
+        # The region to which the current OSS bucket belongs.
         self.oss_region = oss_region
         # The STS token used to upload files to OSS.
         self.oss_security_token = oss_security_token

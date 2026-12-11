@@ -16,15 +16,15 @@ class CustomerNoteCreateRequest(DaraModel):
     ):
         # The contact information.
         self.contact_information = contact_information
-        # The contact name.
+        # The name of the contact.
         self.contact_name = contact_name
         # The customer name.
         self.customer_name = customer_name
         # The customer UID.
         self.customer_uid = customer_uid
-        # The note content.
+        # The content of the note.
         self.note_content = note_content
-        # The contact time (timestamp, in milliseconds).
+        # The contact time. The value is a timestamp in milliseconds.
         self.touch_date = touch_date
 
     def validate(self):

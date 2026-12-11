@@ -15,17 +15,17 @@ class CustomerNoteCreateResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The access denied details returned by the POP API when RAM permissions are missing.
+        # The details about the access denial returned by the POP API when the RAM user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
         # The status code.
         self.code = code
-        # The returned data.
+        # The ID of the created note.
         self.data = data
         # The HTTP status code returned by the POP API.
         self.http_status_code = http_status_code
         # The message returned for the request.
         self.message = message
-        # Same as Message.
+        # The message. Same as Message.
         self.msg = msg
         # The request ID.
         self.request_id = request_id

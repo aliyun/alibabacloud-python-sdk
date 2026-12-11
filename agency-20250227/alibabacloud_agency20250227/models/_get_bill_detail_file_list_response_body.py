@@ -23,11 +23,11 @@ class GetBillDetailFileListResponseBody(DaraModel):
         self.data = data
         # The message.
         self.message = message
-        # Same as Message.
+        # The message. This parameter is the same as the Message parameter.
         self.msg = msg
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -103,12 +103,12 @@ class GetBillDetailFileListResponseBodyData(DaraModel):
         self.file_name = file_name
         # The file URL.
         self.file_url = file_url
-        # The OSS file push status. Valid values:
+        # The push status of the OSS file. Valid values:
         # - 1: Pending.
         # - 2: Processing.
         # - 3: Completed.
         self.status = status
-        # The type. Valid values: Customer Acquisition, Channel Expansion.
+        # The type, such as customer acquisition or channel expansion.
         self.type = type
 
     def validate(self):

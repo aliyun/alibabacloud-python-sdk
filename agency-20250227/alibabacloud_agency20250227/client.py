@@ -1151,3 +1151,179 @@ class Client(OpenApiClient):
     ) -> main_models.GetSubPartnerOrderListResponse:
         runtime = RuntimeOptions()
         return await self.get_sub_partner_order_list_with_options_async(request, runtime)
+
+    def visit_detail_with_options(
+        self,
+        request: main_models.VisitDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VisitDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.visit_id):
+            body['VisitId'] = request.visit_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VisitDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VisitDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def visit_detail_with_options_async(
+        self,
+        request: main_models.VisitDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VisitDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.visit_id):
+            body['VisitId'] = request.visit_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VisitDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VisitDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def visit_detail(
+        self,
+        request: main_models.VisitDetailRequest,
+    ) -> main_models.VisitDetailResponse:
+        runtime = RuntimeOptions()
+        return self.visit_detail_with_options(request, runtime)
+
+    async def visit_detail_async(
+        self,
+        request: main_models.VisitDetailRequest,
+    ) -> main_models.VisitDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.visit_detail_with_options_async(request, runtime)
+
+    def visit_list_with_options(
+        self,
+        request: main_models.VisitListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VisitListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.creator_name):
+            query['CreatorName'] = request.creator_name
+        body = {}
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.customer_uid):
+            body['CustomerUid'] = request.customer_uid
+        if not DaraCore.is_null(request.page_num):
+            body['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.visit_begin_date):
+            body['VisitBeginDate'] = request.visit_begin_date
+        if not DaraCore.is_null(request.visit_end_date):
+            body['VisitEndDate'] = request.visit_end_date
+        if not DaraCore.is_null(request.visit_id):
+            body['VisitId'] = request.visit_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VisitList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VisitListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def visit_list_with_options_async(
+        self,
+        request: main_models.VisitListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.VisitListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.creator_name):
+            query['CreatorName'] = request.creator_name
+        body = {}
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.customer_uid):
+            body['CustomerUid'] = request.customer_uid
+        if not DaraCore.is_null(request.page_num):
+            body['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.visit_begin_date):
+            body['VisitBeginDate'] = request.visit_begin_date
+        if not DaraCore.is_null(request.visit_end_date):
+            body['VisitEndDate'] = request.visit_end_date
+        if not DaraCore.is_null(request.visit_id):
+            body['VisitId'] = request.visit_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'VisitList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.VisitListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def visit_list(
+        self,
+        request: main_models.VisitListRequest,
+    ) -> main_models.VisitListResponse:
+        runtime = RuntimeOptions()
+        return self.visit_list_with_options(request, runtime)
+
+    async def visit_list_async(
+        self,
+        request: main_models.VisitListRequest,
+    ) -> main_models.VisitListResponse:
+        runtime = RuntimeOptions()
+        return await self.visit_list_with_options_async(request, runtime)

@@ -1,3 +1,8 @@
+2026-12-11 Version: 1.3.0
+- Support API VisitDetail.
+- Support API VisitList.
+
+
 2026-12-01 Version: 1.2.4
 - Generated python 2025-02-27 for Agency.
 
