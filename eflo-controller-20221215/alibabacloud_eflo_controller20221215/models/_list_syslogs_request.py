@@ -18,15 +18,15 @@ class ListSyslogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.from_time = from_time
-        # The token for the next page. Include this token when you retrieve the next page of results.
+        # The token for the next page. Include this token to retrieve the next page of data.
         self.next_token = next_token
         # The node ID.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The query condition.
+        # The query conditions.
         self.query = query
-        # Specifies whether to query logs in reverse chronological order.
+        # Specifies whether to search in reverse chronological order.
         self.reverse = reverse
         # The end time. Specify a UNIX timestamp in seconds.
         # 

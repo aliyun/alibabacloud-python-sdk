@@ -351,6 +351,7 @@ from ._list_vscs_request import ListVscsRequestTag
 from ._list_vscs_shrink_request import ListVscsShrinkRequestTag
 from ._list_vscs_response_body import ListVscsResponseBodyVscsTags
 from ._list_vscs_response_body import ListVscsResponseBodyVscs
+from ._reimage_nodes_request import ReimageNodesRequestNodesSystemDisk
 from ._reimage_nodes_request import ReimageNodesRequestNodes
 from ._shrink_cluster_request import ShrinkClusterRequestNodeGroupsHyperNodes
 from ._shrink_cluster_request import ShrinkClusterRequestNodeGroupsNodes
@@ -708,6 +709,7 @@ __all__ = [
     ListVscsShrinkRequestTag,
     ListVscsResponseBodyVscsTags,
     ListVscsResponseBodyVscs,
+    ReimageNodesRequestNodesSystemDisk,
     ReimageNodesRequestNodes,
     ShrinkClusterRequestNodeGroupsHyperNodes,
     ShrinkClusterRequestNodeGroupsNodes,

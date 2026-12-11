@@ -10,7 +10,7 @@ class ReportNodesStatusResponseBody(DaraModel):
         error_message: str = None,
         request_id: str = None,
     ):
-        # The error message.
+        # Error Message
         self.error_message = error_message
         # The request ID.
         self.request_id = request_id

@@ -19,9 +19,9 @@ class CreateSessionResponseBody(DaraModel):
         self.server_sn = server_sn
         # The session ID.
         self.session_id = session_id
-        # The session credential.
+        # The session token.
         self.session_token = session_token
-        # The WebSocket address.
+        # The WebSocket endpoint.
         self.wss_endpoint = wss_endpoint
 
     def validate(self):

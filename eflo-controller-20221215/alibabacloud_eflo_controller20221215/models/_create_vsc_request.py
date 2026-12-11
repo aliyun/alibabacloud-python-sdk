@@ -17,19 +17,19 @@ class CreateVscRequest(DaraModel):
         vsc_name: str = None,
         vsc_type: str = None,
     ):
-        # A client token to ensure the idempotency of the request.
+        # The client token used to ensure idempotence.
         self.client_token = client_token
-        # The ID of the node.
+        # The node ID.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The tags of the resource.
+        # The resource tags.
         self.tag = tag
         # The custom name of the VSC. The name must be unique on a single compute node.
         self.vsc_name = vsc_name
-        # The type of the VSC. Valid values: primary and standard. The default value is primary.
+        # The VSC type. Valid values: primary and standard. Default value: primary.
         self.vsc_type = vsc_type
 
     def validate(self):

@@ -17,17 +17,11 @@ class ListDiagnosticResultsResponseBody(DaraModel):
     ):
         # The diagnostic information.
         self.diagnostic_results = diagnostic_results
-        # The number of entries per page in a paged query. Maximum value: 100.
-        # 
-        # Default value:
-        # 
-        # - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-        # 
-        # - If this parameter is set to a value greater than 100, the default value is 100.
+        # The maximum number of entries to return on each page during paging in a paged query. Valid values: 1 to 100. If you do not specify this parameter in the Settings, the default value is 10. If the specified value is greater than 100, the value 100 is used.
         self.max_results = max_results
-        # The NextToken for the next page. Include this value when you request the next page.
+        # The NextToken value for the next page. Include this value in the request to query the next page.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -90,11 +84,11 @@ class ListDiagnosticResultsResponseBodyDiagnosticResults(DaraModel):
         server_name: str = None,
         status: str = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The time when the diagnostic task was created. The time is in ISO 8601 format. Z in the example indicates UTC.
+        # The time when the diagnostic task was created. The time follows the ISO 8601 standard. Z in the example indicates UTC.
         self.creation_time = creation_time
         # The diagnostic content. For example, in the network diagnostic type, the diagnostic content includes static configuration checks and dynamic runtime checks.
         self.diag_content = diag_content
@@ -102,9 +96,9 @@ class ListDiagnosticResultsResponseBodyDiagnosticResults(DaraModel):
         self.diag_id = diag_id
         # The diagnostic result, which indicates success or failure.
         self.diag_result = diag_result
-        # The time when the diagnostic task was completed. The time is in ISO 8601 format. Z in the example indicates UTC.
+        # The time when the diagnostic task was completed. The time follows the ISO 8601 standard. Z in the example indicates UTC.
         self.finished_time = finished_time
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
         # The service name.
         self.server_name = server_name

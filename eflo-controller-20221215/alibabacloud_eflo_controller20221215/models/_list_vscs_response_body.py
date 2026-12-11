@@ -16,7 +16,7 @@ class ListVscsResponseBody(DaraModel):
         total_count: int = None,
         vscs: List[main_models.ListVscsResponseBodyVscs] = None,
     ):
-        # This parameter is not returned. Use the \\`TotalCount\\` parameter instead.
+        # This parameter is not returned. Use the \`TotalCount\` parameter instead.
         self.max_results = max_results
         # The token to retrieve the next page of results. If this parameter is empty, all results have been returned.
         # 
@@ -104,7 +104,7 @@ class ListVscsResponseBodyVscs(DaraModel):
         self.vsc_id = vsc_id
         # The custom name of the VSC.
         self.vsc_name = vsc_name
-        # The type of the VSC. Valid values: \\`primary\\` and \\`standard\\`.
+        # The type of the VSC. Valid values: \`primary\` and \`standard\`.
         self.vsc_type = vsc_type
 
     def validate(self):

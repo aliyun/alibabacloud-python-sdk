@@ -17,15 +17,15 @@ class ListFreeHyperNodesResponseBody(DaraModel):
     ):
         # The list of nodes.
         self.hyper_nodes = hyper_nodes
-        # The number of entries per page in a paged query. Maximum value: 100.
+        # The maximum number of results per paging for a paged query. Maximum value: 100.
         # 
         # Default value:
         # 
-        # •If this parameter is not specified or is set to a value less than 20, the default value is 20.
+        # - If this parameter is not specified or the Settings value is less than 20, the default value is 20.
         # 
-        # •If this parameter is set to a value greater than 100, the default value is 100.
+        # - If the Settings value is greater than 100, the default value is 100.
         self.max_results = max_results
-        # The pagination token returned by this call.
+        # The pagination token returned by the current call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -94,23 +94,23 @@ class ListFreeHyperNodesResponseBodyHyperNodes(DaraModel):
     ):
         # The commodity code.
         self.commodity_code = commodity_code
-        # The creation time. The time is in ISO 8601 format.
+        # The creation time in ISO 8601 format.
         self.create_time = create_time
-        # The machine expiration time. The time is in ISO 8601 format. Z in the example indicates UTC.
+        # The expiration time of the machine in ISO 8601 format. The Z in the example indicates UTC.
         self.expire_time = expire_time
         # The hostname.
         self.hostname = hostname
         # The cluster ID.
         self.hpn_zone = hpn_zone
-        # The node ID.
+        # The hypernode ID.
         self.hyper_node_id = hyper_node_id
         # The machine type.
         self.machine_type = machine_type
-        # The hyper node status.
+        # The hypernode status.
         self.operating_state = operating_state
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The hyper node status.
+        # The hypernode status.
         self.status = status
         # The list of tags.
         self.tags = tags

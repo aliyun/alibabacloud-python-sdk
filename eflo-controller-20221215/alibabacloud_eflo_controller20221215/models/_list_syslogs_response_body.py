@@ -14,9 +14,9 @@ class ListSyslogsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The paginated list of log objects.
+        # The paginated list of logs.
         self.logs = logs
-        # The NextToken for the next page. Include this value in the request to retrieve the next page of results.
+        # The token for the next page. Include this value to request the next page of data.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -87,7 +87,7 @@ class ListSyslogsResponseBodyLogs(DaraModel):
         self.cluster_id = cluster_id
         # The security domain of the client.
         self.domain = domain
-        # The Linux syslog standard field.
+        # The standard Linux syslog facility field.
         self.facility = facility
         # The hostname of the client.
         self.hostname = hostname
@@ -97,27 +97,27 @@ class ListSyslogsResponseBodyLogs(DaraModel):
         self.msg = msg
         # The node ID.
         self.node_id = node_id
-        # The Linux syslog standard field.
+        # The standard Linux syslog facility field.
         self.severity = severity
         # The unique identifier of the machine.
         self.sn = sn
         # The hostname of the syslog server.
         self.source = source
-        # The Linux syslog standard field.
+        # The standard Linux syslog facility field.
         self.syslogtag = syslogtag
-        # The tag for the hostname.
+        # The hostname tag.
         self.tag_hostname = tag_hostname
-        # The tag for the pack ID.
+        # The pack ID tag.
         self.tag_pack_id = tag_pack_id
-        # The tag for the path.
+        # The path tag.
         self.tag_path = tag_path
-        # The tag for the receive time. Specify a UNIX timestamp in seconds.
+        # The receive time tag. The value is a UNIX timestamp in seconds.
         self.tag_receive_time = tag_receive_time
-        # The tag for the user-defined ID.
+        # The user-defined ID tag.
         self.tag_user_defined_id = tag_user_defined_id
-        # The time in UNIX timestamp format.
+        # The UNIX timestamp.
         self.time = time
-        # The topic, which is logserver or log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
+        # The topic. Valid values: logserver and log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
         self.topic = topic
 
     def validate(self):

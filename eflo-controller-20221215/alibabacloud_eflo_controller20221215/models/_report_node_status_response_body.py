@@ -16,7 +16,7 @@ class ReportNodeStatusResponseBody(DaraModel):
         self.access_denied_detail = access_denied_detail
         # The error message.
         self.error_message = error_message
-        # The fault report ID.
+        # The fault report ID. When multiple nodes are reported at a time, multiple fault report IDs are returned and separated by commas. The order of the IDs is consistent with the order of the nodes in the request.
         self.report_id = report_id
         # The request ID.
         self.request_id = request_id

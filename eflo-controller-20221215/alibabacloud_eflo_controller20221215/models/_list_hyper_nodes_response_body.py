@@ -15,17 +15,16 @@ class ListHyperNodesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of nodes.
+        # The list of hypernodes.
         self.hyper_nodes = hyper_nodes
-        # The number of entries per page in a paged query. Maximum value: 100.
+        # The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
         # 
         # Default value:
         # 
-        # - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-        # 
-        # - If this parameter is set to a value greater than 100, the default value is 100.
+        # - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+        # - If the Settings value is greater than 100, the default value is 100.
         self.max_results = max_results
-        # The NextToken for the next page. Include this value when requesting the next page.
+        # The token used to query the next page. Include this value in the request to query the next page.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -97,37 +96,37 @@ class ListHyperNodesResponseBodyHyperNodes(DaraModel):
         task_id: str = None,
         zone_id: str = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
         # The commodity code.
         self.commodity_code = commodity_code
-        # The creation time. The time is in ISO 8601 format.
+        # The time when the hypernode was created. The time follows the ISO 8601 standard.
         self.create_time = create_time
-        # The expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+        # The time when the hypernode expires. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
         self.expire_time = expire_time
         # The hostname.
         self.hostname = hostname
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # The node ID.
+        # The ID of the hypernode.
         self.hyper_node_id = hyper_node_id
         # The machine type.
         self.machine_type = machine_type
-        # The node group ID.
+        # The ID of the node group.
         self.node_group_id = node_group_id
-        # The node group.
+        # The name of the node group.
         self.node_group_name = node_group_name
-        # The hyper node status.
+        # The operating state of the hypernode.
         self.operating_state = operating_state
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The node status.
+        # The status of the node.
         self.status = status
         # The list of tags.
         self.tags = tags
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
         # The zone ID.
         self.zone_id = zone_id

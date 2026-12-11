@@ -24,33 +24,32 @@ class ListHyperNodesRequest(DaraModel):
         tags: List[main_models.ListHyperNodesRequestTags] = None,
         zone_id: str = None,
     ):
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
         # The commodity code.
         self.commodity_code = commodity_code
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # The node ID.
+        # The ID of the hypernode.
         self.hyper_node_id = hyper_node_id
-        # The list of node IDs.
+        # The list of hypernode IDs.
         self.hyper_node_ids = hyper_node_ids
         # The machine type.
         self.machine_type = machine_type
-        # The number of entries per page in a paged query. Maximum value: 100.
+        # The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
         # 
         # Default value:
         # 
-        # - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-        # 
-        # - If this parameter is set to a value greater than 100, the default value is 100.
+        # - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+        # - If the Settings value is greater than 100, the default value is 100.
         self.max_results = max_results
-        # The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+        # The query token. Set the value to the NextToken value returned from the last API call.
         self.next_token = next_token
         # The name of the node group.
         self.node_group_name = node_group_name
-        # The node status. If this parameter is not specified, all statuses are returned. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
+        # The operating states of the nodes. If you do not specify this parameter, all states are queried. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
         self.operating_states = operating_states
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The tag information.
         self.tags = tags

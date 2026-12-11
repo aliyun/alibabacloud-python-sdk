@@ -20,17 +20,17 @@ class CreateNetTestTaskShrinkRequest(DaraModel):
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # Specify this parameter if NetTestType is set to CommTest.
+        # The communication test configurations. This field is required when the network test type is communication library testing.
         self.comm_test_shrink = comm_test_shrink
-        # Specify this parameter if NetTestType is set to DelayTest.
+        # The delay test configurations. This field is required when the network test type is latency testing.
         self.delay_test_shrink = delay_test_shrink
-        # The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+        # The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
         self.net_test_type = net_test_type
-        # The network mode.
+        # The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
         self.network_mode = network_mode
-        # The test port number.
+        # The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
         self.port = port
-        # This field is empty if TrafficModel is set to Fullmesh.
+        # The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
         self.traffic_test_shrink = traffic_test_shrink
 
     def validate(self):

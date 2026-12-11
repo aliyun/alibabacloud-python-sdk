@@ -10,9 +10,9 @@ class CreateNetTestTaskResponseBody(DaraModel):
         request_id: str = None,
         test_id: str = None,
     ):
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The ID of the network test task. This ID is the unique identifier for the task.
+        # The ID of the started test task, which is the unique identifier of the network test task.
         self.test_id = test_id
 
     def validate(self):

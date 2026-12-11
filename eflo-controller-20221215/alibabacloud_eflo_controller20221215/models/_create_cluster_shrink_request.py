@@ -23,23 +23,23 @@ class CreateClusterShrinkRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.CreateClusterShrinkRequestTag] = None,
     ):
-        # The cluster description.
+        # The description of the cluster.
         self.cluster_description = cluster_description
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The cluster type.
+        # The type of the cluster.
         self.cluster_type = cluster_type
-        # The components, which are software instances.
+        # The components (software instances).
         self.components_shrink = components_shrink
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # Specifies whether to ignore failed node tasks. Default value: false.
+        # Specifies whether to skip failed nodes. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
         # The network information.
         self.networks_shrink = networks_shrink
         # The node vSwitches.
         self.nimiz_vswitches_shrink = nimiz_vswitches_shrink
-        # The list of node groups.
+        # The list of node groups. This parameter is actually required. If it is not provided, the API returns InvalidParameter (NodeGroups field required).
         self.node_groups_shrink = node_groups_shrink
         # Specifies whether the network interface supports jumbo frames.
         self.open_eni_jumbo_frame = open_eni_jumbo_frame

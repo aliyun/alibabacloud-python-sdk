@@ -10,9 +10,9 @@ class CreateVscResponseBody(DaraModel):
         request_id: str = None,
         vsc_id: str = None,
     ):
-        # The ID of the request.
+        # Id of the request
         self.request_id = request_id
-        # The ID of the VSC that is created.
+        # The ID of the created VSC.
         self.vsc_id = vsc_id
 
     def validate(self):

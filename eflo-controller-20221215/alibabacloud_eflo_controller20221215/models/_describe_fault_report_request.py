@@ -9,7 +9,7 @@ class DescribeFaultReportRequest(DaraModel):
         self,
         report_id: str = None,
     ):
-        # The report ID.
+        # The ID of the fault report.
         # 
         # This parameter is required.
         self.report_id = report_id

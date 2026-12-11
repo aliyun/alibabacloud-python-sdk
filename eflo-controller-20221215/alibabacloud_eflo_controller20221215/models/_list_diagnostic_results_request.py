@@ -12,19 +12,13 @@ class ListDiagnosticResultsRequest(DaraModel):
         next_token: str = None,
         resource_group_id: str = None,
     ):
-        # The diagnostic type.
+        # The diagnostic type. This parameter is required. If you do not specify this parameter, the API returns a 400 error (field required).
         self.diag_type = diag_type
-        # The number of entries per page in a paged query. Maximum value: 100.
-        # 
-        # Default value:
-        # 
-        # - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-        # 
-        # - If this parameter is set to a value greater than 100, the default value is 100.
+        # The maximum number of entries to return on each page during paging in a paged query. Valid values: 1 to 100. If you do not specify this parameter in the Settings, the default value is 10. If the specified value is greater than 100, the value 100 is used.
         self.max_results = max_results
-        # The pagination token. Set this parameter to the value of NextToken that was returned from the previous API call.
+        # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

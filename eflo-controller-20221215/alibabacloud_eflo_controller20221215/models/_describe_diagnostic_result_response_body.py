@@ -21,17 +21,17 @@ class DescribeDiagnosticResultResponseBody(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The time when the device was created. The time is in ISO 8601 format.
+        # The time when the device was created. The time follows the ISO 8601 format.
         self.created_time = created_time
         # The diagnostic ID.
         self.diagnostic_id = diagnostic_id
         # The diagnostic information.
         self.diagnostic_results = diagnostic_results
-        # The diagnostic status.
+        # The diagnostic state.
         self.diagnostic_state = diagnostic_state
         # The diagnostic type.
         self.diagnostic_type = diagnostic_type
-        # The time when the node exception ended. The time is in ISO 8601 format with a time zone, in the yyyy-MM-ddTHH:mm:ss+0800 format.
+        # The time when the node exception ended. The time follows the ISO 8601 standard and includes the time zone. The format is yyyy-MM-ddTHH:mm:ss+0800.
         self.end_time = end_time
         # The list of node IDs.
         self.node_ids = node_ids

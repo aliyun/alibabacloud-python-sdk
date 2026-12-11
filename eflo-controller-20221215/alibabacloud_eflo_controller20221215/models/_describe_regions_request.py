@@ -9,14 +9,11 @@ class DescribeRegionsRequest(DaraModel):
         self,
         accept_language: str = None,
     ):
-        # The natural language that is used to filter responses. For more information, see RFC 7231.
+        # The language used to filter the returned results, such as Chinese, English, and Japanese. For more information, see RFC 7231. Valid values:
         # 
-        # zh-CN en-US Default value: zh-CN.
-        # 
-        # Valid values:
-        # 
-        # *   en-US
-        # *   zh-CN
+        # zh-CN
+        # en-US
+        # Default value: zh-CN.
         self.accept_language = accept_language
 
     def validate(self):

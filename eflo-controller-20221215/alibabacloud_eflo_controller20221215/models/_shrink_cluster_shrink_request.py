@@ -13,9 +13,9 @@ class ShrinkClusterShrinkRequest(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # Specifies whether to skip failed nodes. The default value is False.
+        # Specifies whether to skip failed nodes. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
-        # The information about the node groups.
+        # The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).
         self.node_groups_shrink = node_groups_shrink
 
     def validate(self):

@@ -13,7 +13,7 @@ class RebootNodesShrinkRequest(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # Specifies whether to allow skipping failed nodes. Default value: false.
+        # Specifies whether to skip failed nodes. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
         # The list of nodes.
         self.nodes_shrink = nodes_shrink

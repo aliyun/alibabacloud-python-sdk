@@ -1,3 +1,8 @@
+2026-12-11 Version: 3.2.3
+- Update API DescribeFaultReport: add response parameters Body.DiagnosisResult.
+- Update API ListFaultReports: add response parameters Body.Reports.$.DiagnosisResult.
+
+
 2026-11-13 Version: 3.2.1
 - Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Device.
 - Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Encrypted.

@@ -12,19 +12,19 @@ class ListNodeGroupsRequest(DaraModel):
         next_token: str = None,
         node_group_id: str = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
-        # The number of entries per page for a paged query. Maximum value: 100.
+        # The maximum number of entries to return per page in a paged query. This parameter is used for paging. Maximum value: 100.
         # 
         # Default value:
         # 
-        # *   If the value is not set or is set to less than 20, the default value is 20.
+        # - If no value is specified in the Settings or the specified value is less than 20, the default value is 20.
         # 
-        # *   If the value is set to greater than 100, the default value is 100.
+        # - If the specified value is greater than 100, the default value is 100.
         self.max_results = max_results
-        # The NextToken for the next page. Include this return value when requesting the next page.
+        # The pagination token for the next page. Include this value in the request to retrieve the next page.
         self.next_token = next_token
-        # The node group ID.
+        # The ID of the node group.
         self.node_group_id = node_group_id
 
     def validate(self):

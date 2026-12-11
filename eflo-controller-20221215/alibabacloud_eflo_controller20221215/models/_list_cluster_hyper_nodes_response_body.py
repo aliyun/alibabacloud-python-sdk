@@ -14,9 +14,9 @@ class ListClusterHyperNodesResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The node list.
+        # The hypernode list.
         self.hyper_nodes = hyper_nodes
-        # The pagination token returned in this call.
+        # The query token returned by the current call.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -86,15 +86,15 @@ class ListClusterHyperNodesResponseBodyHyperNodes(DaraModel):
         self.commodity_code = commodity_code
         # The creation time. The time is in ISO 8601 format.
         self.create_time = create_time
-        # The machine expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+        # The expiration time of the machine. The time is in ISO 8601 format. The Z in the example indicates UTC.
         self.expire_time = expire_time
-        # Indicates whether file storage mounting is supported.
+        # Specifies whether file system mounting is supported.
         self.file_system_mount_enabled = file_system_mount_enabled
         # The hostname.
         self.hostname = hostname
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # The node ID.
+        # The hypernode ID.
         self.hyper_node_id = hyper_node_id
         # The machine type.
         self.machine_type = machine_type
@@ -102,7 +102,7 @@ class ListClusterHyperNodesResponseBodyHyperNodes(DaraModel):
         self.node_group_id = node_group_id
         # The node group name.
         self.node_group_name = node_group_name
-        # The hypernode status.
+        # The hypernode operating state.
         self.operating_state = operating_state
         # The node status.
         self.status = status

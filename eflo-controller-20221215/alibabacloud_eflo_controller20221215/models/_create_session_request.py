@@ -13,9 +13,9 @@ class CreateSessionRequest(DaraModel):
     ):
         # The instance ID.
         self.node_id = node_id
-        # The type of the session corresponding to the session package.
+        # The session type of the session package.
         self.session_type = session_type
-        # The start time. The value is a 13-digit timestamp.
+        # The start time, which is a 13-digit timestamp.
         self.start_time = start_time
 
     def validate(self):

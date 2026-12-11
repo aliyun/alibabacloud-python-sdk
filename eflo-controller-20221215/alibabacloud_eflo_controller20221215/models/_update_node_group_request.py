@@ -20,7 +20,7 @@ class UpdateNodeGroupRequest(DaraModel):
     ):
         # Specifies whether file storage mounting is supported.
         self.file_system_mount_enabled = file_system_mount_enabled
-        # The default image ID of the node group. If this parameter is not specified, the image ID remains unchanged.
+        # The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.
         self.image_id = image_id
         # The name of the key pair.
         self.key_pair_name = key_pair_name
@@ -30,10 +30,10 @@ class UpdateNodeGroupRequest(DaraModel):
         self.new_node_group_name = new_node_group_name
         # The ID of the node group.
         self.node_group_id = node_group_id
-        # The name of the node RAM role. You can use the RAM API ListRoles to query the node RAM roles that you have created. The trusted entity of the configured role must be Lingjun AI Computing Service.
+        # The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
         # <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
         self.ram_role_name = ram_role_name
-        # The system cloud disk configuration.
+        # The configuration of the system cloud disk.
         self.system_disk = system_disk
         # The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
         self.user_data = user_data
@@ -111,10 +111,14 @@ class UpdateNodeGroupRequest(DaraModel):
 class UpdateNodeGroupRequestSystemDisk(DaraModel):
     def __init__(
         self,
+        category: str = None,
         encrypted: bool = None,
         kmskey_id: str = None,
         performance_level: str = None,
+        size: int = None,
     ):
+        # The type of the system cloud disk.
+        self.category = category
         # Specifies whether the system cloud disk is encrypted. Valid values:
         # - true: Encrypted.
         # - false: Not encrypted.
@@ -122,20 +126,22 @@ class UpdateNodeGroupRequestSystemDisk(DaraModel):
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk uses the key of the account that shares the image.
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.
         # 
-        # > System cloud disk encryption during instance creation is not active in Hong Kong (China) Zone D and Singapore Zone A.
+        # > Encrypting the system cloud disk during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
         self.encrypted = encrypted
         # The KMS key ID for the system cloud disk.
         # 
-        # If the Encrypted Settings is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot: The encryption key used by the snapshot is used by default.
-        # - If the cloud disk is created from a shared encrypted snapshot: The service key is used by default.
-        # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled: The specified account-level key is used by default.
-        # - In other cases: The service key is used by default.
+        # If the Encrypted Settings is true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+        # - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+        # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance level.
+        # The performance level of the cloud disk.
         self.performance_level = performance_level
+        # The size of the cloud disk.
+        self.size = size
 
     def validate(self):
         pass
@@ -145,6 +151,9 @@ class UpdateNodeGroupRequestSystemDisk(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.category is not None:
+            result['Category'] = self.category
+
         if self.encrypted is not None:
             result['Encrypted'] = self.encrypted
 
@@ -154,10 +163,16 @@ class UpdateNodeGroupRequestSystemDisk(DaraModel):
         if self.performance_level is not None:
             result['PerformanceLevel'] = self.performance_level
 
+        if self.size is not None:
+            result['Size'] = self.size
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('Category') is not None:
+            self.category = m.get('Category')
+
         if m.get('Encrypted') is not None:
             self.encrypted = m.get('Encrypted')
 
@@ -166,6 +181,9 @@ class UpdateNodeGroupRequestSystemDisk(DaraModel):
 
         if m.get('PerformanceLevel') is not None:
             self.performance_level = m.get('PerformanceLevel')
+
+        if m.get('Size') is not None:
+            self.size = m.get('Size')
 
         return self
 

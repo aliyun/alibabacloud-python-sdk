@@ -11,7 +11,7 @@ class ChangeNodeGroupShrinkRequest(DaraModel):
         nodes_shrink: str = None,
         target_node_group_id: str = None,
     ):
-        # Specifies whether to skip failed nodes. Default value: False.
+        # Specifies whether to skip failed nodes. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
         # The node information.
         self.nodes_shrink = nodes_shrink

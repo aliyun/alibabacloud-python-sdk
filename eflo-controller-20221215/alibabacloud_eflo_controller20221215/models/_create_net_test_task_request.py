@@ -23,17 +23,17 @@ class CreateNetTestTaskRequest(DaraModel):
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # Specify this parameter if NetTestType is set to CommTest.
+        # The communication test configurations. This field is required when the network test type is communication library testing.
         self.comm_test = comm_test
-        # Specify this parameter if NetTestType is set to DelayTest.
+        # The delay test configurations. This field is required when the network test type is latency testing.
         self.delay_test = delay_test
-        # The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+        # The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
         self.net_test_type = net_test_type
-        # The network mode.
+        # The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
         self.network_mode = network_mode
-        # The test port number.
+        # The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
         self.port = port
-        # This field is empty if TrafficModel is set to Fullmesh.
+        # The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
         self.traffic_test = traffic_test
 
     def validate(self):
@@ -119,15 +119,15 @@ class CreateNetTestTaskRequestTrafficTest(DaraModel):
     ):
         # The client resources.
         self.clients = clients
-        # The runtime duration of the flow task, in seconds.
+        # The running duration of the workflow task, in seconds.
         self.duration = duration
-        # If Protocol is set to RDMA, specify True or False. This field is empty if Protocol is set to TCP.
+        # If the protocol is RDMA, specify True or False. If the protocol is TCP, leave this field empty.
         self.gdr = gdr
         # The network protocol. Valid values: RDMA and TCP.
         self.protocol = protocol
-        # If Protocol is set to TCP, specify the number of concurrent connections for the test. If Protocol is set to RDMA, specify the QP value.
+        # The number of Concurrent Connections for the test when the protocol is TCP, or the configured queue pair (QP) value when the protocol is RDMA.
         self.qp = qp
-        # The list of servers.
+        # The server list.
         self.servers = servers
         # The traffic model. Valid values: MTON and Fullmesh.
         self.traffic_model = traffic_model
@@ -216,7 +216,7 @@ class CreateNetTestTaskRequestTrafficTestServers(DaraModel):
     ):
         # The bonded NIC port.
         self.bond = bond
-        # The IP address of the node.
+        # The node IP address.
         self.ip = ip
         # The node ID.
         self.node_id = node_id
@@ -278,9 +278,9 @@ class CreateNetTestTaskRequestTrafficTestClients(DaraModel):
         resource_id: str = None,
         server_name: str = None,
     ):
-        # The bonded port of the network interface card (NIC).
+        # The bonded NIC port.
         self.bond = bond
-        # The IP address of the node.
+        # The node IP address.
         self.ip = ip
         # The node ID.
         self.node_id = node_id
@@ -380,7 +380,7 @@ class CreateNetTestTaskRequestDelayTestHosts(DaraModel):
     ):
         # The bonded NIC port.
         self.bond = bond
-        # The IP address of the node.
+        # The node IP address.
         self.ip = ip
         # The node ID.
         self.node_id = node_id
@@ -443,11 +443,11 @@ class CreateNetTestTaskRequestCommTest(DaraModel):
     ):
         # The number of GPUs.
         self.gpunum = gpunum
-        # The hosts.
+        # The resource ID.
         self.hosts = hosts
         # The communication library model.
         self.model = model
-        # The type of communication library test. Valid values: ACCL and NCCL.
+        # The communication library test type. Valid values: ACCL and NCCL.
         self.type = type
 
     def validate(self):

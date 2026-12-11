@@ -85,9 +85,9 @@ class CreateNodeGroupRequestNodeGroup(DaraModel):
         # 
         # This parameter is required.
         self.image_id = image_id
-        # The name of the key pair.
+        # The name of the key pair. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.
         self.key_pair_name = key_pair_name
-        # The password.
+        # The logon password. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.
         self.login_password = login_password
         # The instance type.
         # 
@@ -99,14 +99,13 @@ class CreateNodeGroupRequestNodeGroup(DaraModel):
         # 
         # This parameter is required.
         self.node_group_name = node_group_name
-        # The name of the Resource Access Management (RAM) role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing.
-        # Note: You cannot clear an existing role.
+        # The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.
         self.ram_role_name = ram_role_name
-        # The system cloud disk configuration details of the node.
+        # The system cloud disk configuration of the node.
         self.system_disk = system_disk
         # The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
         self.user_data = user_data
-        # Specifies whether to enable GPU virtualization splitting.
+        # Specifies whether to enable vGPU splitting.
         self.virtual_gpu_enabled = virtual_gpu_enabled
 
     def validate(self):
@@ -208,7 +207,7 @@ class CreateNodeGroupRequestNodeGroupSystemDisk(DaraModel):
     ):
         # The cloud disk type. Valid values:
         # 
-        # - cloud_essd: ESSD.
+        #  - cloud_essd: ESSD.
         self.category = category
         # Specifies whether to encrypt the system cloud disk. Valid values:
         # - true: Encrypts the system cloud disk.
@@ -217,23 +216,23 @@ class CreateNodeGroupRequestNodeGroupSystemDisk(DaraModel):
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the recipient.
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.
         # 
-        # > Encrypting the system cloud disk during instance creation is not supported in Zone D of China (Hong Kong) and Zone A of Singapore.
+        # > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
         self.encrypted = encrypted
         # The KMS key ID corresponding to the system cloud disk.
         # 
-        # If Encrypted is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+        # If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-        # - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+        # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance level of the ESSD when it is used as the system cloud disk. Valid values:
-        # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
-        # - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+        # The performance level of the ESSD when used as the system cloud disk. Valid values:
+        # - PL0: Up to 10,000 random read/write IOPS per disk.
+        # - PL1: Up to 50,000 random read/write IOPS per disk.
         self.performance_level = performance_level
-        # The size. Unit: GB.
+        # The size of the system cloud disk. Unit: GB.
         self.size = size
 
     def validate(self):

@@ -17,11 +17,11 @@ class ListFaultReportsResponseBody(DaraModel):
     ):
         # The details of the access denial.
         self.access_denied_detail = access_denied_detail
-        # The pagination token.
+        # The NextToken pagination parameter.
         self.next_token = next_token
-        # The fault report details.
+        # The report details.
         self.reports = reports
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -75,23 +75,26 @@ class ListFaultReportsResponseBodyReports(DaraModel):
         self,
         create_time: str = None,
         description: str = None,
+        diagnosis_result: str = None,
         diagnosis_type: str = None,
         finish_time: str = None,
         node_id: str = None,
         report_id: str = None,
         status: str = None,
     ):
-        # The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the fault report was created. The format is YYYY-MM-DD HH:mm:ss.
         self.create_time = create_time
         # The description of the fault report.
         self.description = description
-        # The diagnosis type.
+        # The fault type in the diagnosis result. The value is in Chinese for the China site and in English for the international site.
+        self.diagnosis_result = diagnosis_result
+        # The type of diagnosis.
         self.diagnosis_type = diagnosis_type
-        # The time when the fault report was resolved. The time is in the YYYY-MM-DD HH:mm:ss format.
+        # The time when the processing of the fault report was completed. The format is YYYY-MM-DD HH:mm:ss.
         self.finish_time = finish_time
-        # The node ID.
+        # The ID of the node.
         self.node_id = node_id
-        # The fault report ID.
+        # The ID of the fault report.
         self.report_id = report_id
         # The status of the fault report.
         self.status = status
@@ -109,6 +112,9 @@ class ListFaultReportsResponseBodyReports(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.diagnosis_result is not None:
+            result['DiagnosisResult'] = self.diagnosis_result
 
         if self.diagnosis_type is not None:
             result['DiagnosisType'] = self.diagnosis_type
@@ -134,6 +140,9 @@ class ListFaultReportsResponseBodyReports(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DiagnosisResult') is not None:
+            self.diagnosis_result = m.get('DiagnosisResult')
 
         if m.get('DiagnosisType') is not None:
             self.diagnosis_type = m.get('DiagnosisType')

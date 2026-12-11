@@ -10,7 +10,7 @@ class RunCommandResponseBody(DaraModel):
         invoke_id: str = None,
         request_id: str = None,
     ):
-        # The command execution ID.
+        # The invocation ID.
         self.invoke_id = invoke_id
         # Id of the request
         self.request_id = request_id

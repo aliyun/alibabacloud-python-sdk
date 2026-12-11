@@ -14,9 +14,9 @@ class ListNodeGroupsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The cluster group information.
+        # The node group information of the cluster.
         self.groups = groups
-        # The NextToken for the next page. Include this return value when requesting the next page.
+        # The pagination token for the next page. Include this value in the request to retrieve the next page.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -79,31 +79,31 @@ class ListNodeGroupsResponseBodyGroups(DaraModel):
         virtual_gpu_enabled: bool = None,
         zone_id: str = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The creation time. The time is in ISO 8601 format.
+        # The creation time in ISO 8601 format.
         self.create_time = create_time
         # The description.
         self.description = description
         # Indicates whether file storage mounting is supported.
         self.file_system_mount_enabled = file_system_mount_enabled
-        # The group ID.
+        # The ID of the group.
         self.group_id = group_id
-        # The group name.
+        # The name of the group.
         self.group_name = group_name
-        # The image ID.
+        # The ID of the image.
         self.image_id = image_id
-        # The image name.
+        # The name of the image.
         self.image_name = image_name
-        # The machine type.
+        # The instance type.
         self.machine_type = machine_type
         # The number of nodes.
         self.node_count = node_count
-        # The update time. The time is in ISO 8601 format.
+        # The update time in ISO 8601 format.
         self.update_time = update_time
-        # Indicates whether GPU virtualization splitting is supported.
+        # Indicates whether vGPU splitting is supported.
         self.virtual_gpu_enabled = virtual_gpu_enabled
         # The zone ID.
         self.zone_id = zone_id

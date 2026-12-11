@@ -360,7 +360,7 @@ class DescribeHyperNodeResponseBodyNodesDisks(DaraModel):
         # Default value: false.
         # 
         # 
-        # >Notice: When you create a cloud disk from an encrypted snapshot by using a shared encrypted image, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the recipient\\"s key.
+        # >Notice: When you create a cloud disk from an encrypted snapshot by using a shared encrypted image, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the recipient\"s key.
         # 
         # > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
         self.encrypted = encrypted

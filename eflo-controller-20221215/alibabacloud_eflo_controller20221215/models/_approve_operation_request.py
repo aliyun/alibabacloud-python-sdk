@@ -12,11 +12,7 @@ class ApproveOperationRequest(DaraModel):
     ):
         # The node ID.
         self.node_id = node_id
-        # The O\\&M operation type
-        # 
-        # Valid value:
-        # 
-        # *   RepairMachine
+        # The O&M operation type. This parameter is required. If it is not provided, the API returns a 400 InvalidParameter (field required) error.
         self.operation_type = operation_type
 
     def validate(self):
