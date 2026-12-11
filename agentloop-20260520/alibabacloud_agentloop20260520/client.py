@@ -3041,6 +3041,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_pipeline_with_options_async(agent_space, pipeline_name, request, headers, runtime)
 
+    def delete_pipeline_draft_with_options(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.DeletePipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeletePipelineDraftResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeletePipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeletePipelineDraftResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_pipeline_draft_with_options_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.DeletePipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeletePipelineDraftResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeletePipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeletePipelineDraftResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_pipeline_draft(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.DeletePipelineDraftRequest,
+    ) -> main_models.DeletePipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_pipeline_draft_with_options(agent_space, draft_id, request, headers, runtime)
+
+    async def delete_pipeline_draft_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.DeletePipelineDraftRequest,
+    ) -> main_models.DeletePipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_pipeline_draft_with_options_async(agent_space, draft_id, request, headers, runtime)
+
     def describe_regions_with_options(
         self,
         request: main_models.DescribeRegionsRequest,
@@ -4432,6 +4508,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_pipeline_with_options_async(agent_space, pipeline_name, request, headers, runtime)
+
+    def get_pipeline_draft_with_options(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.GetPipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPipelineDraftResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPipelineDraftResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_pipeline_draft_with_options_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.GetPipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetPipelineDraftResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetPipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetPipelineDraftResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_pipeline_draft(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.GetPipelineDraftRequest,
+    ) -> main_models.GetPipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_pipeline_draft_with_options(agent_space, draft_id, request, headers, runtime)
+
+    async def get_pipeline_draft_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.GetPipelineDraftRequest,
+    ) -> main_models.GetPipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_pipeline_draft_with_options_async(agent_space, draft_id, request, headers, runtime)
 
     def get_pipeline_run_with_options(
         self,
@@ -6065,6 +6217,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_optimize_tasks_with_options_async(agent_space, request, headers, runtime)
 
+    def list_pipeline_drafts_with_options(
+        self,
+        agent_space: str,
+        request: main_models.ListPipelineDraftsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPipelineDraftsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.draft_type):
+            query['draftType'] = request.draft_type
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.pipeline_name):
+            query['pipelineName'] = request.pipeline_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPipelineDrafts',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPipelineDraftsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_pipeline_drafts_with_options_async(
+        self,
+        agent_space: str,
+        request: main_models.ListPipelineDraftsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListPipelineDraftsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.draft_type):
+            query['draftType'] = request.draft_type
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.pipeline_name):
+            query['pipelineName'] = request.pipeline_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListPipelineDrafts',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListPipelineDraftsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_pipeline_drafts(
+        self,
+        agent_space: str,
+        request: main_models.ListPipelineDraftsRequest,
+    ) -> main_models.ListPipelineDraftsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_pipeline_drafts_with_options(agent_space, request, headers, runtime)
+
+    async def list_pipeline_drafts_async(
+        self,
+        agent_space: str,
+        request: main_models.ListPipelineDraftsRequest,
+    ) -> main_models.ListPipelineDraftsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_pipeline_drafts_with_options_async(agent_space, request, headers, runtime)
+
     def list_pipeline_runs_with_options(
         self,
         agent_space: str,
@@ -6548,6 +6792,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.preview_pipeline_with_options_async(agent_space, request, headers, runtime)
+
+    def put_pipeline_draft_with_options(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.PutPipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PutPipelineDraftResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.draft_type):
+            body['draftType'] = request.draft_type
+        if not DaraCore.is_null(request.payload):
+            body['payload'] = request.payload
+        if not DaraCore.is_null(request.pipeline_name):
+            body['pipelineName'] = request.pipeline_name
+        if not DaraCore.is_null(request.summary):
+            body['summary'] = request.summary
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutPipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutPipelineDraftResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def put_pipeline_draft_with_options_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.PutPipelineDraftRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PutPipelineDraftResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.draft_type):
+            body['draftType'] = request.draft_type
+        if not DaraCore.is_null(request.payload):
+            body['payload'] = request.payload
+        if not DaraCore.is_null(request.pipeline_name):
+            body['pipelineName'] = request.pipeline_name
+        if not DaraCore.is_null(request.summary):
+            body['summary'] = request.summary
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutPipelineDraft',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/pipeline-drafts/{DaraURL.percent_encode(draft_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutPipelineDraftResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def put_pipeline_draft(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.PutPipelineDraftRequest,
+    ) -> main_models.PutPipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.put_pipeline_draft_with_options(agent_space, draft_id, request, headers, runtime)
+
+    async def put_pipeline_draft_async(
+        self,
+        agent_space: str,
+        draft_id: str,
+        request: main_models.PutPipelineDraftRequest,
+    ) -> main_models.PutPipelineDraftResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.put_pipeline_draft_with_options_async(agent_space, draft_id, request, headers, runtime)
 
     def remove_audit_conversion_source_with_options(
         self,

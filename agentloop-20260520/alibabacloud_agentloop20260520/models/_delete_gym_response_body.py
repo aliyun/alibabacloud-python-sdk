@@ -11,7 +11,7 @@ class DeleteGymResponseBody(DaraModel):
         gym_id: str = None,
         request_id: str = None,
     ):
-        # Indicates whether the gym is deleted. true is returned if the deletion succeeds or the gym does not exist.
+        # Indicates whether the deletion was successful or the target no longer exists. A value of true is returned in both cases.
         self.deleted = deleted
         # The ID of the deleted gym.
         self.gym_id = gym_id

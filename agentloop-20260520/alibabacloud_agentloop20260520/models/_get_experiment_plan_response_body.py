@@ -27,7 +27,7 @@ class GetExperimentPlanResponseBody(DaraModel):
         status: str = None,
         updated_at: int = None,
     ):
-        # The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+        # The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.
         self.config = config
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
@@ -43,7 +43,7 @@ class GetExperimentPlanResponseBody(DaraModel):
         self.experiments = experiments
         # Optional.
         self.input = input
-        # The name of the associated data processing pipeline. This field is empty if no pipeline is associated.
+        # The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.
         self.pipeline_name = pipeline_name
         # The ID of the experiment plan.
         self.plan_id = plan_id

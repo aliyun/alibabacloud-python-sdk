@@ -11,9 +11,9 @@ class UpdateGymResponseBody(DaraModel):
         gym: main_models.Gym = None,
         request_id: str = None,
     ):
-        # The updated gym resource. The assets field is omitted.
+        # The updated gym resource. The assets are omitted.
         self.gym = gym
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

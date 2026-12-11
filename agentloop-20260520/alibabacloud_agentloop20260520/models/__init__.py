@@ -121,6 +121,9 @@ from ._delete_optimize_task_response import DeleteOptimizeTaskResponse
 from ._delete_pipeline_request import DeletePipelineRequest
 from ._delete_pipeline_response_body import DeletePipelineResponseBody
 from ._delete_pipeline_response import DeletePipelineResponse
+from ._delete_pipeline_draft_request import DeletePipelineDraftRequest
+from ._delete_pipeline_draft_response_body import DeletePipelineDraftResponseBody
+from ._delete_pipeline_draft_response import DeletePipelineDraftResponse
 from ._describe_regions_request import DescribeRegionsRequest
 from ._describe_regions_response_body import DescribeRegionsResponseBody
 from ._describe_regions_response import DescribeRegionsResponse
@@ -172,6 +175,9 @@ from ._get_optimize_task_response import GetOptimizeTaskResponse
 from ._get_pipeline_request import GetPipelineRequest
 from ._get_pipeline_response_body import GetPipelineResponseBody
 from ._get_pipeline_response import GetPipelineResponse
+from ._get_pipeline_draft_request import GetPipelineDraftRequest
+from ._get_pipeline_draft_response_body import GetPipelineDraftResponseBody
+from ._get_pipeline_draft_response import GetPipelineDraftResponse
 from ._get_pipeline_run_request import GetPipelineRunRequest
 from ._get_pipeline_run_response_body import GetPipelineRunResponseBody
 from ._get_pipeline_run_response import GetPipelineRunResponse
@@ -225,6 +231,9 @@ from ._list_optimize_runs_response import ListOptimizeRunsResponse
 from ._list_optimize_tasks_request import ListOptimizeTasksRequest
 from ._list_optimize_tasks_response_body import ListOptimizeTasksResponseBody
 from ._list_optimize_tasks_response import ListOptimizeTasksResponse
+from ._list_pipeline_drafts_request import ListPipelineDraftsRequest
+from ._list_pipeline_drafts_response_body import ListPipelineDraftsResponseBody
+from ._list_pipeline_drafts_response import ListPipelineDraftsResponse
 from ._list_pipeline_runs_request import ListPipelineRunsRequest
 from ._list_pipeline_runs_response_body import ListPipelineRunsResponseBody
 from ._list_pipeline_runs_response import ListPipelineRunsResponse
@@ -241,6 +250,9 @@ from ._pause_pipeline_response import PausePipelineResponse
 from ._preview_pipeline_request import PreviewPipelineRequest
 from ._preview_pipeline_response_body import PreviewPipelineResponseBody
 from ._preview_pipeline_response import PreviewPipelineResponse
+from ._put_pipeline_draft_request import PutPipelineDraftRequest
+from ._put_pipeline_draft_response_body import PutPipelineDraftResponseBody
+from ._put_pipeline_draft_response import PutPipelineDraftResponse
 from ._remove_audit_conversion_source_request import RemoveAuditConversionSourceRequest
 from ._remove_audit_conversion_source_response import RemoveAuditConversionSourceResponse
 from ._resume_pipeline_request import ResumePipelineRequest
@@ -428,6 +440,7 @@ from ._list_evaluator_skills_response_body import ListEvaluatorSkillsResponseBod
 from ._list_evaluators_response_body import ListEvaluatorsResponseBodyEvaluators
 from ._list_optimize_runs_response_body import ListOptimizeRunsResponseBodyOptimizeRuns
 from ._list_optimize_tasks_response_body import ListOptimizeTasksResponseBodyOptimizeTasks
+from ._list_pipeline_drafts_response_body import ListPipelineDraftsResponseBodyDrafts
 from ._list_pipeline_runs_response_body import ListPipelineRunsResponseBodyRuns
 from ._list_pipelines_response_body import ListPipelinesResponseBodyPipelinesExecutePolicyContinuous
 from ._list_pipelines_response_body import ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce
@@ -626,6 +639,9 @@ __all__ = [
     DeletePipelineRequest,
     DeletePipelineResponseBody,
     DeletePipelineResponse,
+    DeletePipelineDraftRequest,
+    DeletePipelineDraftResponseBody,
+    DeletePipelineDraftResponse,
     DescribeRegionsRequest,
     DescribeRegionsResponseBody,
     DescribeRegionsResponse,
@@ -677,6 +693,9 @@ __all__ = [
     GetPipelineRequest,
     GetPipelineResponseBody,
     GetPipelineResponse,
+    GetPipelineDraftRequest,
+    GetPipelineDraftResponseBody,
+    GetPipelineDraftResponse,
     GetPipelineRunRequest,
     GetPipelineRunResponseBody,
     GetPipelineRunResponse,
@@ -730,6 +749,9 @@ __all__ = [
     ListOptimizeTasksRequest,
     ListOptimizeTasksResponseBody,
     ListOptimizeTasksResponse,
+    ListPipelineDraftsRequest,
+    ListPipelineDraftsResponseBody,
+    ListPipelineDraftsResponse,
     ListPipelineRunsRequest,
     ListPipelineRunsResponseBody,
     ListPipelineRunsResponse,
@@ -746,6 +768,9 @@ __all__ = [
     PreviewPipelineRequest,
     PreviewPipelineResponseBody,
     PreviewPipelineResponse,
+    PutPipelineDraftRequest,
+    PutPipelineDraftResponseBody,
+    PutPipelineDraftResponse,
     RemoveAuditConversionSourceRequest,
     RemoveAuditConversionSourceResponse,
     ResumePipelineRequest,
@@ -933,6 +958,7 @@ __all__ = [
     ListEvaluatorsResponseBodyEvaluators,
     ListOptimizeRunsResponseBodyOptimizeRuns,
     ListOptimizeTasksResponseBodyOptimizeTasks,
+    ListPipelineDraftsResponseBodyDrafts,
     ListPipelineRunsResponseBodyRuns,
     ListPipelinesResponseBodyPipelinesExecutePolicyContinuous,
     ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce,

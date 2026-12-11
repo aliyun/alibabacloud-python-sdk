@@ -18,11 +18,11 @@ class InvokeGymActionRequest(DaraModel):
         # 
         # This parameter is required.
         self.action = action
-        # The extended parameters for the action. When the action is set to smoke, the following parameters are supported: sampleInput (a JSON object or string) and force (a Boolean value, default value: false).
+        # The extended parameters related to the action. When the action is smoke, sampleInput (a JSON object or string) and force (a Boolean value, default value: false) are supported.
         self.params = params
-        # The optional trigger ID for the action. The ID must be 1 to 64 characters in length and is deduplicated within 24 hours. If you omit this parameter, the server generates the ID.
+        # The optional trigger ID for the action. It must be 1 to 64 characters in length and is deduplicated within 24 hours. If you do not specify this parameter, the server generates a trigger ID.
         self.trigger_id = trigger_id
-        # The optional client token for idempotency. The token can contain up to 64 ASCII characters.
+        # The optional idempotency token, which can contain up to 64 ASCII characters.
         self.client_token = client_token
 
     def validate(self):

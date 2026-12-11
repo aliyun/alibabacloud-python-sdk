@@ -16,15 +16,15 @@ class ListGymsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
+        # The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
         self.gyms = gyms
-        # The maximum number of items per page used in the current query.
+        # The maximum number of items per page used in this query.
         self.max_results = max_results
-        # The pagination token for the next page. A valid value is returned only when more matching results exist.
+        # The token for the next page. A valid value is returned only when more matching results exist.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of training gyms that meet all filter conditions.
+        # The total number of gyms that meet all filter conditions.
         self.total_count = total_count
 
     def validate(self):

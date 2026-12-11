@@ -10,13 +10,13 @@ class GetAuditConversionSourceResponseBody(DaraModel):
         id: str = None,
         selected: bool = None,
     ):
-        # The normalized ID of the transformation object.
+        # The normalized ID of the conversion object.
         # 
         # This parameter is required.
         self.id = id
-        # Indicates whether the object is included in the transformation list of the current type. Valid values:
-        # - true: The object is included.
-        # - false: The object is not included. If no audit configuration exists, false is returned. This does not indicate whether the object is online or the task is healthy.
+        # Indicates whether the object is included in the conversion list of the current type. Valid values:
+        # - true: Included.
+        # - false: Not included. If no audit configuration exists, false is returned. This does not indicate that the object is online or the task is healthy.
         # 
         # This parameter is required.
         self.selected = selected

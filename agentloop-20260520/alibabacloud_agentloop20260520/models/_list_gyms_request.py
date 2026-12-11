@@ -14,17 +14,17 @@ class ListGymsRequest(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The desired O&M state used for filtering. Valid values: active, draining, and disabled.
+        # Filters gyms by desired O&M state. Valid values: active, draining, and disabled.
         self.desired_state = desired_state
         # The keyword used to match the displayName or gymId. Maximum length: 64 characters.
         self.keyword = keyword
-        # The maximum number of training gyms to return per page. Valid values: 1 to 100. Default value: 50.
+        # The maximum number of gyms to return per page. Valid values: 1 to 100. Default value: 50.
         self.max_results = max_results
         # The pagination token returned from the previous request. Omit this parameter for the first request.
         self.next_token = next_token
-        # The running status used for filtering. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
+        # Filters gyms by running status. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
         self.status = status
-        # The type of the training gym used for filtering. Currently, only local_gym is supported.
+        # Filters gyms by type. Currently, only local_gym is supported.
         self.type = type
 
     def validate(self):

@@ -15,15 +15,15 @@ class UpdateGymRequest(DaraModel):
         display_name: str = None,
         client_token: str = None,
     ):
-        # The type-specific extended configuration. Explicit subfields are merged.
+        # The type-specific extended configuration. The configuration is merged by explicit subfields.
         self.config = config
-        # The description of the gym. It can contain up to 512 characters.
+        # The description of the gym. The description can be up to 512 characters in length.
         self.description = description
         # The desired O&M state. Valid values: active, draining, and disabled.
         self.desired_state = desired_state
-        # The display name of the gym. It must be 1 to 128 characters in length.
+        # The display name of the gym. The name must be 1 to 128 characters in length.
         self.display_name = display_name
-        # The optional idempotency token. It can contain up to 64 ASCII characters.
+        # The optional idempotency token. The token can contain up to 64 ASCII characters.
         self.client_token = client_token
 
     def validate(self):

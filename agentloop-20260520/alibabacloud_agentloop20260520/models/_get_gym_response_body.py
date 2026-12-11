@@ -11,7 +11,7 @@ class GetGymResponseBody(DaraModel):
         gym: main_models.Gym = None,
         request_id: str = None,
     ):
-        # The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.
+        # The gym details. The asset snapshot body is returned based on the value of includeAssets.
         self.gym = gym
         # The request ID.
         self.request_id = request_id
