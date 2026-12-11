@@ -17,7 +17,7 @@ class ResourceLimitDetails(DaraModel):
         self.gclevel = gclevel
         # The resource limit details.
         self.resource_limit = resource_limit
-        # Specifies whether to ignore resource checks.
+        # Specifies whether to ignore the resource check.
         self.should_ignore_resource_check = should_ignore_resource_check
 
     def validate(self):

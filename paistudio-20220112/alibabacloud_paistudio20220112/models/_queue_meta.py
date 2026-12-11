@@ -20,27 +20,27 @@ class QueueMeta(DaraModel):
         status: str = None,
         use_oversold_resource: bool = None,
     ):
-        # The time when the task was dequeued.
+        # The time when the task is dequeued.
         self.gmt_dequeued_time = gmt_dequeued_time
-        # The time when the task was enqueued.
+        # The time when the task is enqueued.
         self.gmt_enqueued_time = gmt_enqueued_time
-        # The time when the position of the task in the queue was changed.
+        # The time when the position of the task in the queue changes.
         self.gmt_position_modified_time = gmt_position_modified_time
         # The name of the task in the queue.
         self.name = name
-        # The position of the task in the queue. This parameter takes effect only when the task is queued.
+        # The position of the task in the queue. This takes effect only when the task is queued.
         self.position = position
-        # The dequeue strategy.
+        # The dequeue policy.
         self.queue_strategy = queue_strategy
         # The resource quota queue to which the task belongs.
         self.quota_id = quota_id
-        # The resources occupied by the task in the queue.
+        # The information about the resources occupied by the task in the queue.
         self.resource = resource
-        # The scheduled resources occupied by the task in the queue.
+        # The information about the scheduled resources occupied by the task in the queue.
         self.scheduled_resource = scheduled_resource
         # The status of the task in the queue, such as enqueued or dequeued.
         self.status = status
-        # Specifies whether the task uses idle resources.
+        # Indicates whether the task uses idle resources.
         self.use_oversold_resource = use_oversold_resource
 
     def validate(self):

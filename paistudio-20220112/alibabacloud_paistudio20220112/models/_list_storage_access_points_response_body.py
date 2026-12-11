@@ -20,15 +20,15 @@ class ListStorageAccessPointsResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.access_points = access_points
-        # Always returns the actual page number used. If the page number exceeds the last page, the list is empty, but TotalCount still represents the total number of matched items.
+        # The current page number.
         self.page_number = page_number
-        # Always returns the actual page size used, which may be greater than the actual number of entries returned on the current page.
+        # The number of items per page.
         self.page_size = page_size
-        # The unique identifier of the request, which is used to locate and troubleshoot issues.
+        # The request ID.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # The total number of access points for which the role has mount permissions and that match the keyword.
+        # The total number of access points that have mount permissions and match the keyword.
         # 
         # This parameter is required.
         self.total_count = total_count
@@ -101,35 +101,35 @@ class ListStorageAccessPointsResponseBodyAccessPoints(DaraModel):
         status: str = None,
         tags: List[main_models.ListStorageAccessPointsResponseBodyAccessPointsTags] = None,
     ):
-        # The ARN of the access point returned by NAS, which is the same as AccessPointArn.
+        # The access point ARN returned by NAS, which is the same as AccessPointArn.
         self.arn = arn
         # The full ARN of the access point.
         # 
         # This parameter is required.
         self.access_point_arn = access_point_arn
-        # The ID of the access point.
+        # The access point ID.
         # 
         # This parameter is required.
         self.access_point_id = access_point_id
-        # Indicates whether the role has write permissions for the access point. This write capability prompt is generated based on the RAM batch authentication result of the selected role and may come from a short-term cache. Actual write permissions must still be verified when a task is submitted.
+        # Indicates whether the role has write permissions for the access point.
         # 
         # This parameter is required.
         self.can_write = can_write
-        # The time when the NAS resource was created. The value is a UTC ISO 8601 string.
+        # The time when the NAS resource was created, in UTC ISO 8601 format.
         self.create_time = create_time
         # The description of the NAS access point, which is used as the display name of the access point.
         self.description = description
         # The file system ID.
         self.file_system_id = file_system_id
-        # The time when the NAS resource was modified. The value is a UTC ISO 8601 string.
+        # The time when the NAS resource was modified, in UTC ISO 8601 format.
         self.modify_time = modify_time
         # The region to which the access point belongs.
         self.region_id = region_id
-        # The root directory information of the NAS access point.
+        # The root directory information of the NAS resource.
         self.root_directory = root_directory
         # The status of the NAS access point. The original value and case are preserved and are not changed based on CanWrite.
         self.status = status
-        # The list of NAS tags. The value can be null if NAS does not return tags.
+        # The list of NAS tags. This value can be null if NAS does not return tags.
         self.tags = tags
 
     def validate(self):
@@ -235,9 +235,9 @@ class ListStorageAccessPointsResponseBodyAccessPointsTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag.
+        # The tag key.
         self.key = key
-        # The value of the tag.
+        # The tag value.
         self.value = value
 
     def validate(self):

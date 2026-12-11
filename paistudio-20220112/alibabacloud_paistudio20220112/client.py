@@ -1721,6 +1721,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_quota_with_options_async(quota_id, request, headers, runtime)
 
+    def get_quota_workload_diagnosis_with_options(
+        self,
+        quota_id: str,
+        workload_id: str,
+        request: main_models.GetQuotaWorkloadDiagnosisRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaWorkloadDiagnosisResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaWorkloadDiagnosis',
+            version = '2022-01-12',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/{DaraURL.percent_encode(quota_id)}/workloads/{DaraURL.percent_encode(workload_id)}/diagnosis',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaWorkloadDiagnosisResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_quota_workload_diagnosis_with_options_async(
+        self,
+        quota_id: str,
+        workload_id: str,
+        request: main_models.GetQuotaWorkloadDiagnosisRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetQuotaWorkloadDiagnosisResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetQuotaWorkloadDiagnosis',
+            version = '2022-01-12',
+            protocol = 'HTTPS',
+            pathname = f'/api/v1/quotas/{DaraURL.percent_encode(quota_id)}/workloads/{DaraURL.percent_encode(workload_id)}/diagnosis',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetQuotaWorkloadDiagnosisResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_quota_workload_diagnosis(
+        self,
+        quota_id: str,
+        workload_id: str,
+        request: main_models.GetQuotaWorkloadDiagnosisRequest,
+    ) -> main_models.GetQuotaWorkloadDiagnosisResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_quota_workload_diagnosis_with_options(quota_id, workload_id, request, headers, runtime)
+
+    async def get_quota_workload_diagnosis_async(
+        self,
+        quota_id: str,
+        workload_id: str,
+        request: main_models.GetQuotaWorkloadDiagnosisRequest,
+    ) -> main_models.GetQuotaWorkloadDiagnosisResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_quota_workload_diagnosis_with_options_async(quota_id, workload_id, request, headers, runtime)
+
     def get_resource_group_with_options(
         self,
         resource_group_id: str,

@@ -33,39 +33,39 @@ class QuotaConfig(DaraModel):
     ):
         # The ACS-related configuration.
         self.acs = acs
-        # The ID of the cluster where the quota resides.
+        # The cluster ID of the quota.
         self.cluster_id = cluster_id
-        # The ID of the control plane cluster.
+        # The control plane cluster ID.
         self.control_plane_cluster_id = control_plane_cluster_id
-        # The default driver version for the resource quota.
+        # The default GPU driver version of the resource quota.
         self.default_gpudriver = default_gpudriver
         # Specifies whether GPU sharing is enabled.
         self.enable_gpushare = enable_gpushare
-        # Specifies whether subquota resources can be preempted.
+        # Specifies whether sub-quota resources can be preempted.
         self.enable_preempt_subquota_workloads = enable_preempt_subquota_workloads
-        # Specifies whether guaranteed resource preemption within the quota is enabled.
+        # Specifies whether self-quota guaranteed resource preemption is enabled.
         self.enable_self_quota_preemption = enable_self_quota_preemption
-        # Specifies whether subquota resources can be preempted.
+        # Specifies whether sub-quota resources can be preempted.
         self.enable_sub_quota_preemption = enable_sub_quota_preemption
         # The elastic network interface controller (NIC) cache configuration.
         self.eni_cache_config = eni_cache_config
         # Specifies whether the resource is encrypted.
         self.is_encrypted_resource = is_encrypted_resource
-        # The off-peak resource usage configuration.
+        # The oversold resource usage configuration.
         self.oversold_usage_config = oversold_usage_config
-        # The resource specification template.
+        # The resource specification templates.
         self.resource_specs = resource_specs
         # The sandbox cache configuration.
         self.sandbox_cache_config = sandbox_cache_config
-        # The preemption configuration for the current quota.
+        # The self-quota preemption configuration.
         self.self_quota_preemption_config = self_quota_preemption_config
-        # The subquota workload preemption configuration.
+        # The sub-quota task preemption configuration.
         self.sub_quota_preemption_config = sub_quota_preemption_config
-        # The driver versions supported by the resource quota.
+        # The GPU driver versions supported by the resource quota.
         self.support_gpudrivers = support_gpudrivers
         # Specifies whether RDMA is supported.
         self.support_rdma = support_rdma
-        # The scenarios for the resource quota.
+        # The usage scenarios of the resource quota.
         self.use_case = use_case
         # The user VPC information.
         self.user_vpc = user_vpc

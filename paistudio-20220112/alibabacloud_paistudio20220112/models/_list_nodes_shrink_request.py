@@ -44,11 +44,11 @@ class ListNodesShrinkRequest(DaraModel):
         # - CPU
         # - GPU
         # 
-        # If this parameter is left empty, all types are queried.
+        # Default value: empty, which indicates all types.
         self.accelerator_type = accelerator_type
         # The zone where the nodes reside.
         self.availability_zone = availability_zone
-        # The clique ID.
+        # The Clique ID.
         self.clique_id = clique_id
         # The performance level of the cloud disk.
         self.disk_pl = disk_pl
@@ -56,7 +56,7 @@ class ListNodesShrinkRequest(DaraModel):
         self.filter_by_quota_id = filter_by_quota_id
         # Used together with QuotaId to display nodes in the quota that belong to specific resource groups.
         self.filter_by_resource_group_ids = filter_by_resource_group_ids
-        # The GPU card type. Fuzzy match is supported.
+        # The GPU type. Fuzzy match is supported.
         self.gputype = gputype
         # The number of healthy nodes.
         self.health_count_shrink = health_count_shrink
@@ -64,29 +64,29 @@ class ListNodesShrinkRequest(DaraModel):
         self.health_rate_shrink = health_rate_shrink
         # The name of the hypernode.
         self.hyper_node = hyper_node
-        # The hyperzone where the nodes reside.
+        # The HyperZone where the nodes reside.
         self.hyper_zone = hyper_zone
         # The layout mode.
         self.layout_mode = layout_mode
         # The IDs of the machine groups to which the nodes belong.
         self.machine_group_ids = machine_group_ids
-        # The names of the nodes to display. Separate multiple names with commas.
+        # The names of the nodes to display, separated by commas.
         self.node_names = node_names
-        # The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.
+        # The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.
         self.node_statuses = node_statuses
-        # The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
+        # The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
         self.node_types = node_types
-        # The sort order. Valid values:
+        # The sorting order. Valid values:
         # - desc: descending order.
         # - asc: ascending order.
         self.order = order
         # The order ID information.
         self.order_instance_ids = order_instance_ids
-        # The order status of the node.
+        # The order status of the nodes.
         self.order_statuses = order_statuses
         # The page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries to return per page in a paging query.
+        # The number of entries per page in a paging query.
         self.page_size = page_size
         # The billing method of the node orders.
         self.payment_type = payment_type
@@ -96,11 +96,14 @@ class ListNodesShrinkRequest(DaraModel):
         self.quota_id = quota_id
         # The reason codes for the current status of the nodes.
         self.reason_codes = reason_codes
-        # The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
+        # The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:
+        # 1. The user ID of the specified resource group must match the user ID of the request.
+        # 2. The resource groups in the list must be of the same type.
+        # 3. The VPCs recorded for the resource groups in the list must be the same.
         self.resource_group_ids = resource_group_ids
         # The name of the resource group.
         self.resource_group_name = resource_group_name
-        # The field by which to sort the results.
+        # The sorting criterion.
         self.sort_by = sort_by
         # Specifies whether to return resource usage information. This parameter takes effect only when QuotaId is specified.
         self.verbose = verbose

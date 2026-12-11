@@ -13,17 +13,17 @@ class ListStorageAccessPointsRequest(DaraModel):
         page_size: int = None,
         role_arn: str = None,
     ):
-        # Performs a case-insensitive inclusion match on the NAS Description (the display name of the access point) or AccessPointId. A match on either field is sufficient. Leading and trailing whitespace is removed. If the parameter is omitted or empty, no filtering is applied. The results are filtered before pagination. TotalCount represents the total number of matched items.
+        # The search keyword.
         self.access_point_name = access_point_name
-        # Initially supports BMCPFS file systems. Pass the actual file system ID. Do not pass a mount domain name or URI.
+        # The file system ID.
         # 
         # This parameter is required.
         self.file_system_id = file_system_id
-        # Valid values: 1 to 2147483647. Default value: 1. If pagination parameters are omitted, the first page is returned with 100 entries per page.
+        # The page number.
         self.page_number = page_number
-        # Valid values: 1 to 100. Default value: 100.
+        # The number of items per page.
         self.page_size = page_size
-        # The specific ARN of the role under the current authenticated account. Wildcards are not allowed.
+        # The ARN of the role.
         # 
         # This parameter is required.
         self.role_arn = role_arn

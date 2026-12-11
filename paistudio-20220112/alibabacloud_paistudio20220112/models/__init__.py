@@ -157,6 +157,9 @@ from ._get_node_metrics_response import GetNodeMetricsResponse
 from ._get_quota_request import GetQuotaRequest
 from ._get_quota_response_body import GetQuotaResponseBody
 from ._get_quota_response import GetQuotaResponse
+from ._get_quota_workload_diagnosis_request import GetQuotaWorkloadDiagnosisRequest
+from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBody
+from ._get_quota_workload_diagnosis_response import GetQuotaWorkloadDiagnosisResponse
 from ._get_resource_group_request import GetResourceGroupRequest
 from ._get_resource_group_shrink_request import GetResourceGroupShrinkRequest
 from ._get_resource_group_response_body import GetResourceGroupResponseBody
@@ -300,6 +303,9 @@ from ._create_training_job_request import CreateTrainingJobRequestLabels
 from ._create_training_job_request import CreateTrainingJobRequestOutputChannels
 from ._create_training_job_request import CreateTrainingJobRequestScheduler
 from ._create_training_job_request import CreateTrainingJobRequestUserVpc
+from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis
+from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodyDiagnosis
+from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodySchedulingDiagnosis
 from ._get_resource_group_request import GetResourceGroupRequestTag
 from ._get_resource_group_response_body import GetResourceGroupResponseBodyTags
 from ._get_resource_group_machine_group_request import GetResourceGroupMachineGroupRequestTag
@@ -509,6 +515,9 @@ __all__ = [
     GetQuotaRequest,
     GetQuotaResponseBody,
     GetQuotaResponse,
+    GetQuotaWorkloadDiagnosisRequest,
+    GetQuotaWorkloadDiagnosisResponseBody,
+    GetQuotaWorkloadDiagnosisResponse,
     GetResourceGroupRequest,
     GetResourceGroupShrinkRequest,
     GetResourceGroupResponseBody,
@@ -652,6 +661,9 @@ __all__ = [
     CreateTrainingJobRequestOutputChannels,
     CreateTrainingJobRequestScheduler,
     CreateTrainingJobRequestUserVpc,
+    GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis,
+    GetQuotaWorkloadDiagnosisResponseBodyDiagnosis,
+    GetQuotaWorkloadDiagnosisResponseBodySchedulingDiagnosis,
     GetResourceGroupRequestTag,
     GetResourceGroupResponseBodyTags,
     GetResourceGroupMachineGroupRequestTag,

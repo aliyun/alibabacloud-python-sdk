@@ -1,3 +1,7 @@
+2026-12-11 Version: 2.8.0
+- Support API GetQuotaWorkloadDiagnosis.
+
+
 2026-12-04 Version: 2.7.0
 - Generated python 2022-01-12 for PaiStudio.
 
