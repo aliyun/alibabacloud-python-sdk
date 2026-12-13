@@ -117,6 +117,7 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         resource_group_id: str = None,
         secondary_zone: str = None,
         series: str = None,
+        serverless_summary: main_models.DescribeDBInstancesResponseBodyDBInstancesServerlessSummary = None,
         status: str = None,
         storage_type: str = None,
         storage_used: int = None,
@@ -130,21 +131,21 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         gdn_role: str = None,
         is_in_gdn: bool = None,
     ):
-        # The name of the log node.
+        # The name of the CDC node.
         self.cdc_instance_name = cdc_instance_name
-        # The node specifications of the CN node. Valid values:
+        # The CN node specifications. Valid values:
         # 
-        # - **polarx.x4.medium.2e**: 2 cores and 8 GB memory
-        # - **polarx.x4.large.2e**: 4 cores and 16 GB memory
-        # - **polarx.x8.large.2e**: 4 cores and 32 GB memory
-        # - **polarx.x4.xlarge.2e**: 8 cores and 32 GB memory
-        # - **polarx.x8.xlarge.2e**: 8 cores and 64 GB memory
-        # - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB memory
-        # - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB memory
-        # - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB memory
-        # - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB memory
-        # - **polarx.st.8xlarge.2e**: 60 cores and 470 GB memory
-        # - **polarx.st.12xlarge.2e**: 90 cores and 720 GB memory
+        # - **polarx.x4.medium.2e**: 2 cores, 8 GB.
+        # - **polarx.x4.large.2e**: 4 cores, 16 GB.
+        # - **polarx.x8.large.2e**: 4 cores, 32 GB.
+        # - **polarx.x4.xlarge.2e**: 8 cores, 32 GB.
+        # - **polarx.x8.xlarge.2e**: 8 cores, 64 GB.
+        # - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB.
+        # - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB.
+        # - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB.
+        # - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB.
+        # - **polarx.st.8xlarge.2e**: 60 cores, 470 GB.
+        # - **polarx.st.12xlarge.2e**: 90 cores, 720 GB.
         self.cn_node_class_code = cn_node_class_code
         # The number of CN nodes.
         self.cn_node_count = cn_node_count
@@ -152,47 +153,48 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         self.columnar_instance_name = columnar_instance_name
         # The information about the column store read-only instance.
         self.columnar_read_dbinstances = columnar_read_dbinstances
-        # The commodity type.
+        # The commodity code.
         self.commodity_code = commodity_code
-        # Indicates whether the multi-stream log service is included. Valid values:
+        # Indicates whether the multi-flow log service is included. Valid values:
         # 
-        # - **true**: yes
-        # - **false**: no
+        # - **true**: Yes.
+        # - **false**: No.
         self.contain_binlog_x = contain_binlog_x
         # The CPU architecture.
         self.cpu_type = cpu_type
         # The creation time.
         self.create_time = create_time
-        # The database instance name.
+        # The name of the database instance.
         self.dbinstance_name = dbinstance_name
         # The database type.
         self.dbtype = dbtype
         # The database version.
         self.dbversion = dbversion
-        # The database description.
+        # The description of the instance.
         self.description = description
-        # The node specifications of the DN node. Valid values:
-        # - **mysql.n2.medium.25**: 2 cores and 4 GB memory
-        # - **mysql.n4.medium.25**: 2 cores and 8 GB memory
-        # - **mysql.x8.medium.25**: 2 cores and 16 GB memory
-        # - **mysql.n2.large.25**: 4 cores and 8 GB memory
-        # - **mysql.n4.large.25**: 4 cores and 16 GB memory
-        # - **mysql.x8.large.25**: 4 cores and 32 GB memory
-        # - **mysql.n2.xlarge.25**: 8 cores and 16 GB memory
-        # - **mysql.n4.xlarge.25**: 8 cores and 32 GB memory
-        # - **mysql.x8.xlarge.25**: 8 cores and 64 GB memory
-        # - **mysql.n4.2xlarge.25**: 16 cores and 64 GB memory
-        # - **mysql.x8.2xlarge.25**: 16 cores and 128 GB memory
-        # - **mysql.x4.4xlarge.25**: 32 cores and 128 GB memory
-        # - **mysql.x8.4xlarge.25**: 32 cores and 256 GB memory
-        # - **mysql.st.8xlarge.25**: 60 cores and 470 GB memory
-        # - **mysql.st.12xlarge.25**: 90 cores and 720 GB memory
+        # The DN node specifications. Valid values:
+        # 
+        # - **mysql.n2.medium.25**: 2 cores, 4 GB.
+        # - **mysql.n4.medium.25**: 2 cores, 8 GB.
+        # - **mysql.x8.medium.25**: 2 cores, 16 GB.
+        # - **mysql.n2.large.25**: 4 cores, 8 GB.
+        # - **mysql.n4.large.25**: 4 cores, 16 GB.
+        # - **mysql.x8.large.25**: 4 cores, 32 GB.
+        # - **mysql.n2.xlarge.25**: 8 cores, 16 GB.
+        # - **mysql.n4.xlarge.25**: 8 cores, 32 GB.
+        # - **mysql.x8.xlarge.25**: 8 cores, 64 GB.
+        # - **mysql.n4.2xlarge.25**: 16 cores, 64 GB.
+        # - **mysql.x8.2xlarge.25**: 16 cores, 128 GB.
+        # - **mysql.x4.4xlarge.25**: 32 cores, 128 GB.
+        # - **mysql.x8.4xlarge.25**: 32 cores, 256 GB.
+        # - **mysql.st.8xlarge.25**: 60 cores, 470 GB.
+        # - **mysql.st.12xlarge.25**: 90 cores, 720 GB.
         self.dn_node_class_code = dn_node_class_code
         # The number of DN nodes.
         self.dn_node_count = dn_node_count
-        # The engine type.
+        # The database engine.
         self.engine = engine
-        # The database engine version.
+        # The DPI engine version.
         self.engine_version = engine_version
         # The expiration time.
         self.expire_time = expire_time
@@ -202,9 +204,9 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         self.id = id
         # Indicates whether the instance is locked.
         self.lock_mode = lock_mode
-        # The lock reason.
+        # The reason why the instance is locked.
         self.lock_reason = lock_reason
-        # The current kernel version.
+        # The current Milvus version.
         self.minor_version = minor_version
         # The network type.
         self.network = network
@@ -215,8 +217,9 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         # The list of nodes.
         self.nodes = nodes
         # The billing method of the instance. Valid values:
-        # - **Postpaid**: pay-as-you-go
-        # - **Prepaid**: subscription
+        # 
+        # - **Postpaid**: Pay-as-you-go.
+        # - **Prepaid**: Subscription.
         self.pay_type = pay_type
         # The primary instance ID.
         self.primary_instance_id = primary_instance_id
@@ -233,41 +236,46 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         # The secondary zone.
         self.secondary_zone = secondary_zone
         # The instance edition. Valid values:
+        # 
         # - **enterprise**: Enterprise Edition
         # - **standard**: Standard Edition
         self.series = series
-        # The instance status. For more information, see the following table.
+        # The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.
+        self.serverless_summary = serverless_summary
+        # The instance status. For more information, see the following description.
         self.status = status
         # The storage type.
         self.storage_type = storage_type
-        # The used storage.
+        # The used storage capacity.
         self.storage_used = storage_used
         # Indicates whether the current instance supports multi-stream. Valid values:
-        # - **true**: yes
-        # - **false**: no
+        # 
+        # - **true**: Yes.
+        # - **false**: No.
         self.support_binlog_x = support_binlog_x
         # The tag set.
         self.tag_set = tag_set
-        # The third zone in a Three-zone deployment.
+        # The tertiary zone in a Three-zone deployment when the instance is active.
         self.tertiary_zone = tertiary_zone
         # The topology type. Valid values:
         # 
-        # - **3azones**: Three-zone deployment
-        # - **1azone**: Single zone
+        # - **3azones**: Three-zone deployment.
+        # - **1azone**: Single-zone deployment.
         # 
         # This parameter is required.
         self.topology_type = topology_type
         # The instance type. Valid values:
-        # - **ReadWrite**: primary instance
-        # - **ReadOnly**: read-only instance
+        # 
+        # - **ReadWrite**: Primary instance.
+        # - **ReadOnly**: Read-only instance.
         self.type = type
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpcid = vpcid
         # The zone ID.
         self.zone_id = zone_id
         # The GDN role.
         self.gdn_role = gdn_role
-        # Indicates whether the instance belongs to a GDN.
+        # Indicates whether the instance belongs to a global database network (GDN).
         self.is_in_gdn = is_in_gdn
 
     def validate(self):
@@ -275,6 +283,8 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
             for v1 in self.nodes:
                  if v1:
                     v1.validate()
+        if self.serverless_summary:
+            self.serverless_summary.validate()
         if self.tag_set:
             for v1 in self.tag_set:
                  if v1:
@@ -391,6 +401,9 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
 
         if self.series is not None:
             result['Series'] = self.series
+
+        if self.serverless_summary is not None:
+            result['ServerlessSummary'] = self.serverless_summary.to_map()
 
         if self.status is not None:
             result['Status'] = self.status
@@ -542,6 +555,10 @@ class DescribeDBInstancesResponseBodyDBInstances(DaraModel):
         if m.get('Series') is not None:
             self.series = m.get('Series')
 
+        if m.get('ServerlessSummary') is not None:
+            temp_model = main_models.DescribeDBInstancesResponseBodyDBInstancesServerlessSummary()
+            self.serverless_summary = temp_model.from_map(m.get('ServerlessSummary'))
+
         if m.get('Status') is not None:
             self.status = m.get('Status')
 
@@ -617,6 +634,97 @@ class DescribeDBInstancesResponseBodyDBInstancesTagSet(DaraModel):
 
         if m.get('Value') is not None:
             self.value = m.get('Value')
+
+        return self
+
+class DescribeDBInstancesResponseBodyDBInstancesServerlessSummary(DaraModel):
+    def __init__(
+        self,
+        config_version: int = None,
+        current_observed_at: str = None,
+        current_pcu: float = None,
+        dn_baseline_pcu: float = None,
+        dn_max_pcu: float = None,
+        serverless_mode: str = None,
+        serverless_type: str = None,
+        status: str = None,
+    ):
+        # The Serverless configuration version number. It increments after a configuration change.
+        self.config_version = config_version
+        # The time when the current PCU was observed, in UTC format.
+        self.current_observed_at = current_observed_at
+        # The most recently observed effective PCU for the DN.
+        self.current_pcu = current_pcu
+        # The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.
+        self.dn_baseline_pcu = dn_baseline_pcu
+        # The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+        self.dn_max_pcu = dn_max_pcu
+        # The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.
+        self.serverless_mode = serverless_mode
+        # The Serverless commercial type. The value for the sensitive mode is sensitive.
+        self.serverless_type = serverless_type
+        # The current status of the Serverless operation or configuration.
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.config_version is not None:
+            result['ConfigVersion'] = self.config_version
+
+        if self.current_observed_at is not None:
+            result['CurrentObservedAt'] = self.current_observed_at
+
+        if self.current_pcu is not None:
+            result['CurrentPcu'] = self.current_pcu
+
+        if self.dn_baseline_pcu is not None:
+            result['DnBaselinePcu'] = self.dn_baseline_pcu
+
+        if self.dn_max_pcu is not None:
+            result['DnMaxPcu'] = self.dn_max_pcu
+
+        if self.serverless_mode is not None:
+            result['ServerlessMode'] = self.serverless_mode
+
+        if self.serverless_type is not None:
+            result['ServerlessType'] = self.serverless_type
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ConfigVersion') is not None:
+            self.config_version = m.get('ConfigVersion')
+
+        if m.get('CurrentObservedAt') is not None:
+            self.current_observed_at = m.get('CurrentObservedAt')
+
+        if m.get('CurrentPcu') is not None:
+            self.current_pcu = m.get('CurrentPcu')
+
+        if m.get('DnBaselinePcu') is not None:
+            self.dn_baseline_pcu = m.get('DnBaselinePcu')
+
+        if m.get('DnMaxPcu') is not None:
+            self.dn_max_pcu = m.get('DnMaxPcu')
+
+        if m.get('ServerlessMode') is not None:
+            self.serverless_mode = m.get('ServerlessMode')
+
+        if m.get('ServerlessType') is not None:
+            self.serverless_type = m.get('ServerlessType')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
 
         return self
 

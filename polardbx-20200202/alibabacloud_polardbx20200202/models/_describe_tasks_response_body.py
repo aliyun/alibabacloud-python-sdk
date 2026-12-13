@@ -16,7 +16,7 @@ class DescribeTasksResponseBody(DaraModel):
         request_id: str = None,
         total_record_count: int = None,
     ):
-        # The list of items.
+        # The list of result items.
         self.items = items
         # The page number.
         self.page_number = page_number
@@ -93,18 +93,19 @@ class DescribeTasksResponseBodyItems(DaraModel):
         task_error_code: str = None,
         task_error_message: str = None,
         task_id: str = None,
+        workflow_id: str = None,
     ):
-        # The start time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+        # The start time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.begin_time = begin_time
-        # The name of the database associated with the task. This parameter is usually empty.
+        # The name of the database associated with the task. This field is usually empty.
         self.dbname = dbname
-        # The end time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+        # The end time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.finish_time = finish_time
-        # The task progress, in percentage.
+        # The progress of the task, in percentage.
         self.progress = progress
-        # The detailed task progress. This parameter is usually empty.
+        # The detailed progress of the task. This field is usually empty.
         self.progress_info = progress_info
-        # The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.
+        # The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.
         self.scale_out_token = scale_out_token
         # The task status. Valid values:
         # 
@@ -119,6 +120,8 @@ class DescribeTasksResponseBodyItems(DaraModel):
         self.task_error_message = task_error_message
         # The task ID.
         self.task_id = task_id
+        # The identifier of the workflow associated with the task.
+        self.workflow_id = workflow_id
 
     def validate(self):
         pass
@@ -161,6 +164,9 @@ class DescribeTasksResponseBodyItems(DaraModel):
         if self.task_id is not None:
             result['TaskId'] = self.task_id
 
+        if self.workflow_id is not None:
+            result['WorkflowId'] = self.workflow_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -197,6 +203,9 @@ class DescribeTasksResponseBodyItems(DaraModel):
 
         if m.get('TaskId') is not None:
             self.task_id = m.get('TaskId')
+
+        if m.get('WorkflowId') is not None:
+            self.workflow_id = m.get('WorkflowId')
 
         return self
 

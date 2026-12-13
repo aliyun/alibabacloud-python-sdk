@@ -15,7 +15,7 @@ class DescribeTransformStatusResponseBody(DaraModel):
     ):
         # The monitoring data.
         self.data = data
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -61,7 +61,7 @@ class DescribeTransformStatusResponseBodyData(DaraModel):
     ):
         # Specifies whether the task can be canceled.
         self.can_cancel = can_cancel
-        # Indicates whether the current task is completed.
+        # Specifies whether the current task is completed.
         self.can_finish = can_finish
         # Specifies whether a migration switchover can be performed. Valid values:
         # - **true**: Yes.
@@ -71,13 +71,13 @@ class DescribeTransformStatusResponseBodyData(DaraModel):
         self.can_switch = can_switch
         # Specifies whether the switchover operation can be undone.
         self.can_undo_switch = can_undo_switch
-        # The name of the enterprise instance.
+        # The name of the Enterprise instance.
         self.enterprise_ins_name = enterprise_ins_name
         # The current migration or upgrade phase.
         self.phase = phase
         # The report summary information.
         self.report_summary = report_summary
-        # The generation date of the data report.
+        # The report time. The value is a UNIX timestamp in milliseconds.
         self.report_time = report_time
         # The name of the standard instance.
         self.standard_ins_name = standard_ins_name

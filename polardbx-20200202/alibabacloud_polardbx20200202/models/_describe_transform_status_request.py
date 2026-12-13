@@ -11,9 +11,9 @@ class DescribeTransformStatusRequest(DaraModel):
         query_report: bool = None,
         region_id: str = None,
     ):
-        # The instance name.
+        # The name of the instance.
         self.dbinstance_name = dbinstance_name
-        # The validation report.
+        # The check report.
         self.query_report = query_report
         # The region ID.
         self.region_id = region_id

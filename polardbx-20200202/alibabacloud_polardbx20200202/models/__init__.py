@@ -711,6 +711,9 @@ from ._create_context_0response_body import CreateContext0ResponseBodyData
 from ._create_context_dbresponse_body import CreateContextDBResponseBodyAccessDeniedDetail
 from ._create_context_dbresponse_body import CreateContextDBResponseBodyData
 from ._create_custom_endpoint_response_body import CreateCustomEndpointResponseBodyData
+from ._create_dbinstance_request import CreateDBInstanceRequestServerlessConfigurationRulesMetricExpressions
+from ._create_dbinstance_request import CreateDBInstanceRequestServerlessConfigurationRules
+from ._create_dbinstance_request import CreateDBInstanceRequestServerlessConfiguration
 from ._create_data_import_task_response_body import CreateDataImportTaskResponseBodyData
 from ._create_gdn_instance_response_body import CreateGdnInstanceResponseBodyData
 from ._create_mem_0response_body import CreateMem0ResponseBodyAccessDeniedDetail
@@ -745,6 +748,7 @@ from ._delete_context_0response_body import DeleteContext0ResponseBodyAccessDeni
 from ._delete_context_0response_body import DeleteContext0ResponseBodyData
 from ._delete_context_dbresponse_body import DeleteContextDBResponseBodyAccessDeniedDetail
 from ._delete_context_dbresponse_body import DeleteContextDBResponseBodyData
+from ._delete_dbinstance_response_body import DeleteDBInstanceResponseBodyData
 from ._delete_gdn_instance_response_body import DeleteGdnInstanceResponseBodyData
 from ._delete_mem_0response_body import DeleteMem0ResponseBodyAccessDeniedDetail
 from ._delete_mem_0response_body import DeleteMem0ResponseBodyData
@@ -821,6 +825,7 @@ from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttr
 from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes
 from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList
 from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance
+from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary
 from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet
 from ._describe_dbinstance_attribute_response_body import DescribeDBInstanceAttributeResponseBodyDBInstance
 from ._describe_dbinstance_config_response_body import DescribeDBInstanceConfigResponseBodyData
@@ -842,6 +847,7 @@ from ._describe_dbinstance_via_endpoint_response_body import DescribeDBInstanceV
 from ._describe_dbinstance_via_endpoint_response_body import DescribeDBInstanceViaEndpointResponseBodyDBInstanceTagSet
 from ._describe_dbinstance_via_endpoint_response_body import DescribeDBInstanceViaEndpointResponseBodyDBInstance
 from ._describe_dbinstances_response_body import DescribeDBInstancesResponseBodyDBInstancesNodes
+from ._describe_dbinstances_response_body import DescribeDBInstancesResponseBodyDBInstancesServerlessSummary
 from ._describe_dbinstances_response_body import DescribeDBInstancesResponseBodyDBInstancesTagSet
 from ._describe_dbinstances_response_body import DescribeDBInstancesResponseBodyDBInstances
 from ._describe_dbnode_performance_response_body import DescribeDBNodePerformanceResponseBodyPerformanceKeysPerformanceItemPointsPerformanceItemValue
@@ -1758,6 +1764,9 @@ __all__ = [
     CreateContextDBResponseBodyAccessDeniedDetail,
     CreateContextDBResponseBodyData,
     CreateCustomEndpointResponseBodyData,
+    CreateDBInstanceRequestServerlessConfigurationRulesMetricExpressions,
+    CreateDBInstanceRequestServerlessConfigurationRules,
+    CreateDBInstanceRequestServerlessConfiguration,
     CreateDataImportTaskResponseBodyData,
     CreateGdnInstanceResponseBodyData,
     CreateMem0ResponseBodyAccessDeniedDetail,
@@ -1792,6 +1801,7 @@ __all__ = [
     DeleteContext0ResponseBodyData,
     DeleteContextDBResponseBodyAccessDeniedDetail,
     DeleteContextDBResponseBodyData,
+    DeleteDBInstanceResponseBodyData,
     DeleteGdnInstanceResponseBodyData,
     DeleteMem0ResponseBodyAccessDeniedDetail,
     DeleteMem0ResponseBodyData,
@@ -1868,6 +1878,7 @@ __all__ = [
     DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes,
     DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList,
     DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance,
+    DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary,
     DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet,
     DescribeDBInstanceAttributeResponseBodyDBInstance,
     DescribeDBInstanceConfigResponseBodyData,
@@ -1889,6 +1900,7 @@ __all__ = [
     DescribeDBInstanceViaEndpointResponseBodyDBInstanceTagSet,
     DescribeDBInstanceViaEndpointResponseBodyDBInstance,
     DescribeDBInstancesResponseBodyDBInstancesNodes,
+    DescribeDBInstancesResponseBodyDBInstancesServerlessSummary,
     DescribeDBInstancesResponseBodyDBInstancesTagSet,
     DescribeDBInstancesResponseBodyDBInstances,
     DescribeDBNodePerformanceResponseBodyPerformanceKeysPerformanceItemPointsPerformanceItemValue,

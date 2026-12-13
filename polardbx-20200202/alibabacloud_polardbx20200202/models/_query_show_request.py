@@ -21,25 +21,25 @@ class QueryShowRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The database name. This parameter is required for queries marked as "Database name" or "Database name, table name" in the following table. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-).
+        # The database name. This parameter is required when Key is set to CREATE_DATABASE, CREATE_TABLE, TABLES, BROADCASTS, TABLEGROUP, TOPOLOGY, TABLE_INFO, TRANS, COLUMNAR_TRANS, METADATA_LOCK, DDL, DDL_RESULT, DDL_STATUS, or SEQUENCES. The name must be 1 to 64 characters in length and can contain letters, digits, underscores, and hyphens.
         self.database_name = database_name
-        # Specifies whether to request extended results. Default value: false. For example, when querying PROCESSLIST, you can pass true to obtain the full SQL text. This option requires support from the target kernel.
+        # Specifies whether to request extended results. Default value: `false`. For example, when querying `PROCESSLIST`, you can pass `true` to obtain the complete SQL text. This option requires support from the target kernel.
         self.full = full
-        # The query type. For valid values and required name parameters, see the following table.
+        # The query type. For the required conditions of the database name and table name, see the parameter descriptions of DatabaseName and TableName. For the SQL statements corresponding to each query type, see the QueryShow operation description.
         # 
         # This parameter is required.
         self.key = key
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20.
+        # The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20. When using Alibaba Cloud CLI to automatically obtain all paginated results, pass `--pager path=Data TotalCount=TotalNumber`.
         self.page_size = page_size
         # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The table name. This parameter is required when querying table definitions, topologies, table information, or metadata locks. Pass the original table name, which must be 1 to 64 characters in length.
+        # The table name. When Key is set to CREATE_TABLE, TOPOLOGY, TABLE_INFO, or METADATA_LOCK, both TableName and DatabaseName are required. Pass the original table name, which must be 1 to 64 characters in length.
         self.table_name = table_name
-        # The global variable name. This parameter is only used for VARIABLES. Pass the full variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.
+        # The global variable name, used only for `VARIABLES`. Pass the complete variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.
         self.variable_name = variable_name
 
     def validate(self):

@@ -1,3 +1,20 @@
+2026-12-13 Version: 3.15.2
+- Update API CreateDBInstance: add request parameters CpuType.
+- Update API CreateDBInstance: add request parameters ServerlessConfiguration.
+- Update API CreateDBInstance: add request parameters SpecCategory.
+- Update API CreateDBInstance: add request parameters SpecificationComplete.
+- Update API CreateDBInstance: add response parameters Body.ConfigVersion.
+- Update API CreateDBInstance: add response parameters Body.Status.
+- Update API DeleteDBInstance: add response parameters Body.Data.
+- Update API DescribeDBInstanceAttribute: add response parameters Body.DBInstance.ServerlessSummary.
+- Update API DescribeDBInstances: add response parameters Body.DBInstances.$.ServerlessSummary.
+- Update API DescribeTasks: add response parameters Body.Items.$.WorkflowId.
+- Update API RestoreDBInstance: add request parameters ServerlessConfiguration.
+- Update API RestoreDBInstance: add request parameters TargetMode.
+- Update API RestoreDBInstance: add response parameters Body.ConfigVersion.
+- Update API RestoreDBInstance: add response parameters Body.Status.
+
+
 2026-12-09 Version: 3.15.1
 - Update API DescribeContext0Info: add response parameters Body.Data.Instance.SSLEnabled.
 

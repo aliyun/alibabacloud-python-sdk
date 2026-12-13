@@ -1823,6 +1823,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.extra_params):
             request.extra_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.extra_params, 'ExtraParams', 'json')
+        if not DaraCore.is_null(tmp_req.serverless_configuration):
+            request.serverless_configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.serverless_configuration, 'ServerlessConfiguration', 'json')
         query = {}
         if not DaraCore.is_null(request.auto_renew):
             query['AutoRenew'] = request.auto_renew
@@ -1832,6 +1834,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cn_class):
             query['CnClass'] = request.cn_class
+        if not DaraCore.is_null(request.cpu_type):
+            query['CpuType'] = request.cpu_type
         if not DaraCore.is_null(request.dbnode_class):
             query['DBNodeClass'] = request.dbnode_class
         if not DaraCore.is_null(request.dbnode_count):
@@ -1872,6 +1876,12 @@ class Client(OpenApiClient):
             query['SecondaryZone'] = request.secondary_zone
         if not DaraCore.is_null(request.series):
             query['Series'] = request.series
+        if not DaraCore.is_null(request.serverless_configuration_shrink):
+            query['ServerlessConfiguration'] = request.serverless_configuration_shrink
+        if not DaraCore.is_null(request.spec_category):
+            query['SpecCategory'] = request.spec_category
+        if not DaraCore.is_null(request.specification_complete):
+            query['SpecificationComplete'] = request.specification_complete
         if not DaraCore.is_null(request.storage_type):
             query['StorageType'] = request.storage_type
         if not DaraCore.is_null(request.tertiary_zone):
@@ -1915,6 +1925,8 @@ class Client(OpenApiClient):
         Utils.convert(tmp_req, request)
         if not DaraCore.is_null(tmp_req.extra_params):
             request.extra_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.extra_params, 'ExtraParams', 'json')
+        if not DaraCore.is_null(tmp_req.serverless_configuration):
+            request.serverless_configuration_shrink = Utils.array_to_string_with_specified_style(tmp_req.serverless_configuration, 'ServerlessConfiguration', 'json')
         query = {}
         if not DaraCore.is_null(request.auto_renew):
             query['AutoRenew'] = request.auto_renew
@@ -1924,6 +1936,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.cn_class):
             query['CnClass'] = request.cn_class
+        if not DaraCore.is_null(request.cpu_type):
+            query['CpuType'] = request.cpu_type
         if not DaraCore.is_null(request.dbnode_class):
             query['DBNodeClass'] = request.dbnode_class
         if not DaraCore.is_null(request.dbnode_count):
@@ -1964,6 +1978,12 @@ class Client(OpenApiClient):
             query['SecondaryZone'] = request.secondary_zone
         if not DaraCore.is_null(request.series):
             query['Series'] = request.series
+        if not DaraCore.is_null(request.serverless_configuration_shrink):
+            query['ServerlessConfiguration'] = request.serverless_configuration_shrink
+        if not DaraCore.is_null(request.spec_category):
+            query['SpecCategory'] = request.spec_category
+        if not DaraCore.is_null(request.specification_complete):
+            query['SpecificationComplete'] = request.specification_complete
         if not DaraCore.is_null(request.storage_type):
             query['StorageType'] = request.storage_type
         if not DaraCore.is_null(request.tertiary_zone):
@@ -17534,10 +17554,14 @@ class Client(OpenApiClient):
             query['SecondaryZone'] = request.secondary_zone
         if not DaraCore.is_null(request.series):
             query['Series'] = request.series
+        if not DaraCore.is_null(request.serverless_configuration):
+            query['ServerlessConfiguration'] = request.serverless_configuration
         if not DaraCore.is_null(request.source_instance_region):
             query['SourceInstanceRegion'] = request.source_instance_region
         if not DaraCore.is_null(request.storage_type):
             query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.target_mode):
+            query['TargetMode'] = request.target_mode
         if not DaraCore.is_null(request.tertiary_zone):
             query['TertiaryZone'] = request.tertiary_zone
         if not DaraCore.is_null(request.topology_type):
@@ -17622,10 +17646,14 @@ class Client(OpenApiClient):
             query['SecondaryZone'] = request.secondary_zone
         if not DaraCore.is_null(request.series):
             query['Series'] = request.series
+        if not DaraCore.is_null(request.serverless_configuration):
+            query['ServerlessConfiguration'] = request.serverless_configuration
         if not DaraCore.is_null(request.source_instance_region):
             query['SourceInstanceRegion'] = request.source_instance_region
         if not DaraCore.is_null(request.storage_type):
             query['StorageType'] = request.storage_type
+        if not DaraCore.is_null(request.target_mode):
+            query['TargetMode'] = request.target_mode
         if not DaraCore.is_null(request.tertiary_zone):
             query['TertiaryZone'] = request.tertiary_zone
         if not DaraCore.is_null(request.topology_type):

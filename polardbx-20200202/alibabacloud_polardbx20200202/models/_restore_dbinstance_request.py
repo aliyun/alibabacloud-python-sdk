@@ -30,8 +30,10 @@ class RestoreDBInstanceRequest(DaraModel):
         restore_time: str = None,
         secondary_zone: str = None,
         series: str = None,
+        serverless_configuration: str = None,
         source_instance_region: str = None,
         storage_type: str = None,
+        target_mode: str = None,
         tertiary_zone: str = None,
         topology_type: str = None,
         used_time: int = None,
@@ -39,12 +41,11 @@ class RestoreDBInstanceRequest(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
-        # Specifies whether to enable auto-renewal. Default value: true.
-        # 
-        # - true: Enabled.
-        # - false: Disabled.
+        # Specifies whether to enable auto-renewal. Default value: true. Valid values:
+        # - true: Enables auto-renewal.
+        # - false: Disables auto-renewal.
         self.auto_renew = auto_renew
-        # The backup set ID.
+        # The ID of the backup set.
         self.backup_set_id = backup_set_id
         # The region where the backup set resides.
         # 
@@ -52,57 +53,54 @@ class RestoreDBInstanceRequest(DaraModel):
         self.backup_set_region = backup_set_region
         # The number of compute nodes.
         self.cnnode_count = cnnode_count
-        # The client token used to ensure the idempotence of the request. Use a different value for each request.
+        # The client token that is used to ensure the idempotence of the request. Make sure that the value is unique for each creation request.
         self.client_token = client_token
         # The name of the source instance.
         # 
         # This parameter is required.
         self.clone_instance_name = clone_instance_name
         # The compute node specifications. Valid values:
-        # 
-        # - polarx.x4.medium.2e: 2 cores, 8 GB
-        # - polarx.x4.large.2e: 4 cores, 16 GB
-        # - polarx.x8.large.2e: 4 cores, 32 GB
-        # - polarx.x4.xlarge.2e: 8 cores, 32 GB
-        # - polarx.x8.xlarge.2e: 8 cores, 64 GB
-        # - polarx.x4.2xlarge.2e: 16 cores, 64 GB
-        # - polarx.x8.2xlarge.2e: 16 cores, 128 GB
-        # - polarx.x4.4xlarge.2e: 32 cores, 128 GB
-        # - polarx.x8.4xlarge.2e: 32 cores, 256 GB
-        # - polarx.st.8xlarge.2e: 60 cores, 470 GB
-        # - polarx.st.12xlarge.2e: 90 cores, 720 GB
+        # - polarx.x4.medium.2e: 2 cores and 8 GB memory.
+        # - polarx.x4.large.2e: 4 cores and 16 GB memory.
+        # - polarx.x8.large.2e: 4 cores and 32 GB memory.
+        # - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
+        # - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
+        # - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
+        # - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
+        # - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
+        # - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
+        # - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
+        # - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
         self.cn_class = cn_class
         # The node specifications. Valid values:
-        # 
-        # - polarx.x4.medium.2e: 2 cores, 8 GB
-        # - polarx.x4.large.2e: 4 cores, 16 GB
-        # - polarx.x8.large.2e: 4 cores, 32 GB
-        # - polarx.x4.xlarge.2e: 8 cores, 32 GB
-        # - polarx.x8.xlarge.2e: 8 cores, 64 GB
-        # - polarx.x4.2xlarge.2e: 16 cores, 64 GB
-        # - polarx.x8.2xlarge.2e: 16 cores, 128 GB
-        # - polarx.x4.4xlarge.2e: 32 cores, 128 GB
-        # - polarx.x8.4xlarge.2e: 32 cores, 256 GB
-        # - polarx.st.8xlarge.2e: 60 cores, 470 GB
-        # - polarx.st.12xlarge.2e: 90 cores, 720 GB
+        # - polarx.x4.medium.2e: 2 cores and 8 GB memory.
+        # - polarx.x4.large.2e: 4 cores and 16 GB memory.
+        # - polarx.x8.large.2e: 4 cores and 32 GB memory.
+        # - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
+        # - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
+        # - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
+        # - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
+        # - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
+        # - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
+        # - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
+        # - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
         self.dbnode_class = dbnode_class
-        # The number of instance nodes. The minimum value is 2.
+        # The number of nodes in the instance. The minimum value is 2.
         self.dbnode_count = dbnode_count
         # The number of storage nodes.
         self.dnnode_count = dnnode_count
         # The storage node specifications. Valid values:
-        # 
-        # - mysql.n4.medium.25: 2 cores, 8 GB
-        # - mysql.n4.large.25: 4 cores, 16 GB
-        # - mysql.x8.large.25: 4 cores, 32 GB
-        # - mysql.n4.xlarge.25: 8 cores, 32 GB
-        # - mysql.x8.xlarge.25: 8 cores, 64 GB
-        # - mysql.n4.2xlarge.25: 16 cores, 64 GB
-        # - mysql.x8.2xlarge.25: 16 cores, 128 GB
-        # - mysql.x4.4xlarge.25: 32 cores, 128 GB
-        # - mysql.x8.4xlarge.25: 32 cores, 256 GB
-        # - mysql.st.8xlarge.25: 60 cores, 470 GB
-        # - mysql.st.12xlarge.25: 90 cores, 720 GB
+        # - mysql.n4.medium.25: 2 cores and 8 GB memory.
+        # - mysql.n4.large.25: 4 cores and 16 GB memory.
+        # - mysql.x8.large.25: 4 cores and 32 GB memory.
+        # - mysql.n4.xlarge.25: 8 cores and 32 GB memory.
+        # - mysql.x8.xlarge.25: 8 cores and 64 GB memory.
+        # - mysql.n4.2xlarge.25: 16 cores and 64 GB memory.
+        # - mysql.x8.2xlarge.25: 16 cores and 128 GB memory.
+        # - mysql.x4.4xlarge.25: 32 cores and 128 GB memory.
+        # - mysql.x8.4xlarge.25: 32 cores and 256 GB memory.
+        # - mysql.st.8xlarge.25: 60 cores and 470 GB memory.
+        # - mysql.st.12xlarge.25: 90 cores and 720 GB memory.
         self.dn_class = dn_class
         # The MySQL DPI engine version. Valid values: 5.7 and 8.0.
         # 
@@ -112,14 +110,13 @@ class RestoreDBInstanceRequest(DaraModel):
         self.gdn_role = gdn_role
         # The network type. Only VPC is supported.
         self.network_type = network_type
-        # The billing method of the instance.
-        # 
-        # - PREPAY: subscription
-        # - POSTPAY: pay-as-you-go
+        # The billing method of the instance. Valid values:
+        # - PREPAY: subscription.
+        # - POSTPAY: pay-as-you-go.
         # 
         # This parameter is required.
         self.pay_type = pay_type
-        # The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+        # The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
         self.period = period
         # The primary zone.
         self.primary_zone = primary_zone
@@ -131,37 +128,41 @@ class RestoreDBInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID. This parameter can be left empty. This parameter is not supported.
+        # The resource group ID. This parameter can be left empty. Resource groups are not supported.
         self.resource_group_id = resource_group_id
-        # The point in time to which you want to restore the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The point in time to which you want to restore the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.restore_time = restore_time
         # The secondary zone.
         self.secondary_zone = secondary_zone
-        # The instance series. Valid values:
-        # 
+        # The edition of the instance. Valid values:
         # - enterprise: Enterprise Edition.
         # - standard: Standard Edition.
         self.series = series
+        # The serverless configuration used when TargetMode or PayType is set to Serverless. The backend verifies the completeness of the configuration.
+        self.serverless_configuration = serverless_configuration
         # The region where the source instance resides.
         # 
         # This parameter is required.
         self.source_instance_region = source_instance_region
         # The storage type.
         self.storage_type = storage_type
-        # The zone for Three-zone deployment.
+        # The mode to recover the target instance. Valid values:
+        # - SERVERLESS: serverless mode.
+        # - FIXED: defined specifications.
+        self.target_mode = target_mode
+        # The active tertiary zone in a Three-zone deployment.
         self.tertiary_zone = tertiary_zone
         # The topology type. Valid values:
-        # 
-        # - 3azones: three-zone deployment.
-        # - 1azone: single-zone deployment.
+        # - 3azones: Three-zone deployment.
+        # - 1azone: Single-zone deployment.
         # 
         # This parameter is required.
         self.topology_type = topology_type
-        # The subscription duration. Specify the number of months or years.
+        # The subscription duration. You can specify the duration in months or years.
         # 
-        # > If Period is set to Year, valid values of this parameter are 1, 2, and 3.
+        # > If Period is set to Year, valid values are 1, 2, and 3.
         self.used_time = used_time
-        # VPC ID。
+        # The VPC ID.
         self.vpcid = vpcid
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
@@ -245,11 +246,17 @@ class RestoreDBInstanceRequest(DaraModel):
         if self.series is not None:
             result['Series'] = self.series
 
+        if self.serverless_configuration is not None:
+            result['ServerlessConfiguration'] = self.serverless_configuration
+
         if self.source_instance_region is not None:
             result['SourceInstanceRegion'] = self.source_instance_region
 
         if self.storage_type is not None:
             result['StorageType'] = self.storage_type
+
+        if self.target_mode is not None:
+            result['TargetMode'] = self.target_mode
 
         if self.tertiary_zone is not None:
             result['TertiaryZone'] = self.tertiary_zone
@@ -342,11 +349,17 @@ class RestoreDBInstanceRequest(DaraModel):
         if m.get('Series') is not None:
             self.series = m.get('Series')
 
+        if m.get('ServerlessConfiguration') is not None:
+            self.serverless_configuration = m.get('ServerlessConfiguration')
+
         if m.get('SourceInstanceRegion') is not None:
             self.source_instance_region = m.get('SourceInstanceRegion')
 
         if m.get('StorageType') is not None:
             self.storage_type = m.get('StorageType')
+
+        if m.get('TargetMode') is not None:
+            self.target_mode = m.get('TargetMode')
 
         if m.get('TertiaryZone') is not None:
             self.tertiary_zone = m.get('TertiaryZone')

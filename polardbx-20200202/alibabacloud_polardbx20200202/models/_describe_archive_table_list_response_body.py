@@ -15,7 +15,7 @@ class DescribeArchiveTableListResponseBody(DaraModel):
     ):
         # The data.
         self.data = data
-        # requestId
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -58,13 +58,13 @@ class DescribeArchiveTableListResponseBodyData(DaraModel):
         tobe_archived_conut: int = None,
         total: int = None,
     ):
-        # The page number.
+        # The page index.
         self.page_index = page_index
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The number of tables whose archiving is paused.
+        # The number of tables in the paused state.
         self.paused_count = paused_count
-        # The number of tables currently being archived.
+        # The number of tables that are being archived.
         self.running_count = running_count
         # The number of successfully archived tables.
         self.success_count = success_count
@@ -72,7 +72,7 @@ class DescribeArchiveTableListResponseBodyData(DaraModel):
         self.tables = tables
         # The number of tables to be archived.
         self.tobe_archived_conut = tobe_archived_conut
-        # The total number of entries.
+        # The total count.
         self.total = total
 
     def validate(self):
@@ -158,17 +158,17 @@ class DescribeArchiveTableListResponseBodyDataTables(DaraModel):
     ):
         # The archiving status. Valid values: SUCCESS, PAUSE, and RUNNING.
         self.archive_status = archive_status
-        # The time when the table was created.
+        # The time when the table was created. The value is a UNIX timestamp in milliseconds.
         self.created_date = created_date
         # The number of files.
         self.file_count = file_count
-        # The time of the last successful archiving.
+        # The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.
         self.last_success_archive_time = last_success_archive_time
-        # The name of the database.
+        # The database name.
         self.schema_name = schema_name
-        # The amount of storage space used.
+        # The amount of space used.
         self.space_size = space_size
-        # The name of the table.
+        # The table name.
         self.table_name = table_name
 
     def validate(self):

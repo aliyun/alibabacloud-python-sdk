@@ -100,6 +100,7 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         search_instance: main_models.DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance = None,
         secondary_zone: str = None,
         series: str = None,
+        serverless_summary: main_models.DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary = None,
         spec_category: str = None,
         status: str = None,
         storage_type: str = None,
@@ -112,28 +113,29 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
-        # Indicates whether the AI gateway is enabled.
+        # Specifies whether the AI gateway is enabled.
         self.ai_gateway_enabled = ai_gateway_enabled
         # Indicates whether the column store index feature is supported.
         self.can_not_create_columnar = can_not_create_columnar
         # The CN node specifications. Valid values:
-        # - **polarx.x4.medium.2e**: 2 cores and 8 GB of memory
-        # - **polarx.x4.large.2e**: 4 cores and 16 GB of memory
-        # - **polarx.x8.large.2e**: 4 cores and 32 GB of memory
-        # - **polarx.x4.xlarge.2e**: 8 cores and 32 GB of memory
-        # - **polarx.x8.xlarge.2e**: 8 cores and 64 GB of memory
-        # - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB of memory
-        # - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB of memory
-        # - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB of memory
-        # - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB of memory
-        # - **polarx.st.8xlarge.2e**: 60 cores and 470 GB of memory
-        # - **polarx.st.12xlarge.2e**: 90 cores and 720 GB of memory
+        # 
+        # - **polarx.x4.medium.2e**: 2 cores, 8 GB
+        # - **polarx.x4.large.2e**: 4 cores, 16 GB
+        # - **polarx.x8.large.2e**: 4 cores, 32 GB
+        # - **polarx.x4.xlarge.2e**: 8 cores, 32 GB
+        # - **polarx.x8.xlarge.2e**: 8 cores, 64 GB
+        # - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB
+        # - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB
+        # - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB
+        # - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB
+        # - **polarx.st.8xlarge.2e**: 60 cores, 470 GB
+        # - **polarx.st.12xlarge.2e**: 90 cores, 720 GB
         self.cn_node_class_code = cn_node_class_code
-        # The number of compute nodes (CNs).
+        # The number of CN nodes.
         self.cn_node_count = cn_node_count
         # The name of the column store engine instance.
         self.columnar_instance_name = columnar_instance_name
-        # The information about the column store read-only instances.
+        # The column store read-only instance information.
         self.columnar_read_dbinstances = columnar_read_dbinstances
         # The commodity type of the instance. The value is fixed as drds_polarxpost_public_cn.
         self.commodity_code = commodity_code
@@ -141,11 +143,12 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         self.conn_addrs = conn_addrs
         # The internal network connection information.
         self.connection_string = connection_string
-        # The chip type. Default value: intel.
+        # The processor type. Default value: intel.
         self.cpu_type = cpu_type
         # The creation time.
         self.create_time = create_time
         # The instance type. Valid values:
+        # 
         # - **ReadWrite**: primary instance
         # - **ReadOnly**: read-only instance
         self.dbinstance_type = dbinstance_type
@@ -159,48 +162,51 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         self.dbtype = dbtype
         # The database version.
         self.dbversion = dbversion
-        # The instance description.
+        # The description of the instance.
         self.description = description
-        # Indicates whether the specifications of the data nodes (DNs) in the instance are different. Valid values:
+        # Indicates whether the DN nodes of the instance have different specifications. Valid values:
+        # 
         # - true: The specifications are different.
         # - false: The specifications are the same.
         self.different_dnspec = different_dnspec
         # The DN node specifications. Valid values:
-        # - **mysql.n2.medium.25**: 2 cores and 4 GB of memory
-        # - **mysql.n4.medium.25**: 2 cores and 8 GB of memory
-        # - **mysql.x8.medium.25**: 2 cores and 16 GB of memory
-        # - **mysql.n2.large.25**: 4 cores and 8 GB of memory
-        # - **mysql.n4.large.25**: 4 cores and 16 GB of memory
-        # - **mysql.x8.large.25**: 4 cores and 32 GB of memory
-        # - **mysql.n2.xlarge.25**: 8 cores and 16 GB of memory
-        # - **mysql.n4.xlarge.25**: 8 cores and 32 GB of memory
-        # - **mysql.x8.xlarge.25**: 8 cores and 64 GB of memory
-        # - **mysql.n4.2xlarge.25**: 16 cores and 64 GB of memory
-        # - **mysql.x8.2xlarge.25**: 16 cores and 128 GB of memory
-        # - **mysql.x4.4xlarge.25**: 32 cores and 128 GB of memory
-        # - **mysql.x8.4xlarge.25**: 32 cores and 256 GB of memory
-        # - **mysql.st.8xlarge.25**: 60 cores and 470 GB of memory
-        # - **mysql.st.12xlarge.25**: 90 cores and 720 GB of memory
+        # 
+        # - **mysql.n2.medium.25**: 2 cores, 4 GB
+        # - **mysql.n4.medium.25**: 2 cores, 8 GB
+        # - **mysql.x8.medium.25**: 2 cores, 16 GB
+        # - **mysql.n2.large.25**: 4 cores, 8 GB
+        # - **mysql.n4.large.25**: 4 cores, 16 GB
+        # - **mysql.x8.large.25**: 4 cores, 32 GB
+        # - **mysql.n2.xlarge.25**: 8 cores, 16 GB
+        # - **mysql.n4.xlarge.25**: 8 cores, 32 GB
+        # - **mysql.x8.xlarge.25**: 8 cores, 64 GB
+        # - **mysql.n4.2xlarge.25**: 16 cores, 64 GB
+        # - **mysql.x8.2xlarge.25**: 16 cores, 128 GB
+        # - **mysql.x4.4xlarge.25**: 32 cores, 128 GB
+        # - **mysql.x8.4xlarge.25**: 32 cores, 256 GB
+        # - **mysql.st.8xlarge.25**: 60 cores, 470 GB
+        # - **mysql.st.12xlarge.25**: 90 cores, 720 GB
         self.dn_node_class_code = dn_node_class_code
-        # The number of data nodes (DNs).
+        # The number of DN nodes.
         self.dn_node_count = dn_node_count
-        # The disk space size of the storage node, in GB.
+        # The size of the disk space for the storage node. Unit: GB.
         self.dn_storage_space = dn_storage_space
         # The database type. The value is fixed as polarx.
         self.engine = engine
-        # The database DPI engine version. Default value: 2.0.
+        # The DPI engine version. Default value: 2.0.
         self.engine_version = engine_version
-        # The expiration time. The format is yyyy-MM-ddTHH:mm:ss.sss+0000 (UTC time).
+        # The expiration time. The time is in the yyyy-MM-ddTHH:mm:ss.sss+0000 format and follows the UTC standard.
         self.expire_date = expire_date
         # Indicates whether the instance has expired. Valid values:
+        # 
         # - **true**: The instance has expired.
         # - **false**: The instance is running normally.
         self.expired = expired
-        # The name of the global database network (GDN) instance.
+        # The GDN instance name.
         self.gdn_instance_name = gdn_instance_name
-        # The list of GDN members.
+        # The GDN member list.
         self.gdn_member_list = gdn_member_list
-        # The GDN role.
+        # The role in the global database network (GDN).
         self.gdn_role = gdn_role
         # The ID of the primary instance. If this parameter is not returned, the instance is a primary instance.
         self.id = id
@@ -213,22 +219,24 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         # The latest kernel version supported by the instance.
         self.latest_minor_version = latest_minor_version
         # The lock mode of the instance. Valid values:
-        # - **Unlock**: The instance is running normally.
-        # - **ManualLock**: The instance is manually locked.
-        # - **LockByExpiration**: The instance is automatically locked upon expiration.
-        # - **LockByRestoration**: The instance is automatically locked before a rollback.
-        # - **LockByDiskQuota**: The instance is automatically locked when the storage space is exhausted.
-        # - **LockReadInstanceByDiskQuota**: The read-only instance is automatically locked when the storage space is exhausted.
+        # 
+        # - **Unlock**: normal
+        # - **ManualLock**: manually locked
+        # - **LockByExpiration**: automatically locked due to expiration
+        # - **LockByRestoration**: automatically locked before a rollback
+        # - **LockByDiskQuota**: automatically locked due to full storage space
+        # - **LockReadInstanceByDiskQuota**: automatically locked due to full storage space of the read-only instance
         self.lock_mode = lock_mode
-        # The end time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.
+        # The end time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.
         self.maintain_end_time = maintain_end_time
-        # The start time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.
+        # The start time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.
         self.maintain_start_time = maintain_start_time
         # The current kernel version.
         self.minor_version = minor_version
-        # The network type of the instance. Only VPC is supported, which indicates a virtual private cloud (VPC).
+        # The network type of the instance. Only VPC is supported, which indicates a virtual private cloud.
         self.network = network
         # The billing method of the instance. Valid values:
+        # 
         # - **Postpaid**: pay-as-you-go
         # - **Prepaid**: subscription
         self.pay_type = pay_type
@@ -242,52 +250,58 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         self.primary_zone = primary_zone
         # The list of read-only instance names.
         self.read_dbinstances = read_dbinstances
-        # The region of the instance.
+        # The region where the instance resides.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The status of the three-role mode. Valid values:
-        # - **false**: disabled
+        # Indicates whether the three-role mode is enabled. Valid values:
+        # 
+        # - **false**: not enabled
         # - **true**: enabled
         self.rights_separation_enabled = rights_separation_enabled
-        # The status of the three-role mode. Valid values:
-        # - **disabled**: The feature is disabled.
-        # - **enabled**: The feature is enabled.
-        # - **processing**: The feature is being configured.
-        # - **unknown**: The status is unknown, which may be caused by a connection failure to the instance.
+        # The three-role mode status. Valid values:
+        # 
+        # - **disabled**: not enabled
+        # - **enabled**: enabled
+        # - **processing**: processing
+        # - **unknown**: unknown, which may be caused by instance connection failures
         self.rights_separation_status = rights_separation_status
-        # Indicates whether the search engine is activated.
+        # Specifies whether the search engine is activated.
         self.search_enabled = search_enabled
-        # Indicates whether the search engine is activated.
+        # Specifies whether the search engine is activated.
         self.search_instance = search_instance
         # The secondary zone.
         self.secondary_zone = secondary_zone
         # The instance edition. Valid values:
+        # 
         # - **enterprise**: Enterprise Edition
         # - **standard**: Standard Edition
         self.series = series
-        # Valid values:
-        # - exclusive: Exclusive.
-        # - general: General.
+        # The summary of serverless configurations and current resources. This field is not returned for instances with defined specifications.
+        self.serverless_summary = serverless_summary
+        # The specification category. Valid values:
+        # - exclusive: Dedicated.
+        # - general: General-purpose.
         self.spec_category = spec_category
         # The instance status. For more information, see the following description.
         self.status = status
         # The storage type.
         self.storage_type = storage_type
-        # The amount of storage used, in bytes.
+        # The used storage space, in bytes.
         self.storage_used = storage_used
         # The tag set.
         self.tag_set = tag_set
-        # The third zone.
+        # The tertiary zone.
         self.tertiary_zone = tertiary_zone
         # The topology type. Valid values:
         # 
-        # - **3azones**: Three-zone deployment.
-        # - **1azone**: Single-zone deployment.
+        # - **3azones**: Three-zone deployment
+        # - **1azone**: single zone
         # 
         # This parameter is required.
         self.topology_type = topology_type
         # The instance type. Valid values:
+        # 
         # - **ReadWrite**: primary instance
         # - **ReadOnly**: read-only instance
         self.type = type
@@ -295,7 +309,7 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         self.vpcid = vpcid
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The zone where the instance is located.
+        # The zone where the instance is deployed.
         self.zone_id = zone_id
 
     def validate(self):
@@ -313,6 +327,8 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
                     v1.validate()
         if self.search_instance:
             self.search_instance.validate()
+        if self.serverless_summary:
+            self.serverless_summary.validate()
         if self.tag_set:
             for v1 in self.tag_set:
                  if v1:
@@ -481,6 +497,9 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
 
         if self.series is not None:
             result['Series'] = self.series
+
+        if self.serverless_summary is not None:
+            result['ServerlessSummary'] = self.serverless_summary.to_map()
 
         if self.spec_category is not None:
             result['SpecCategory'] = self.spec_category
@@ -684,6 +703,10 @@ class DescribeDBInstanceAttributeResponseBodyDBInstance(DaraModel):
         if m.get('Series') is not None:
             self.series = m.get('Series')
 
+        if m.get('ServerlessSummary') is not None:
+            temp_model = main_models.DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary()
+            self.serverless_summary = temp_model.from_map(m.get('ServerlessSummary'))
+
         if m.get('SpecCategory') is not None:
             self.spec_category = m.get('SpecCategory')
 
@@ -759,6 +782,97 @@ class DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet(DaraModel):
 
         return self
 
+class DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary(DaraModel):
+    def __init__(
+        self,
+        config_version: int = None,
+        current_observed_at: str = None,
+        current_pcu: float = None,
+        dn_baseline_pcu: float = None,
+        dn_max_pcu: float = None,
+        serverless_mode: str = None,
+        serverless_type: str = None,
+        status: str = None,
+    ):
+        # The version number of the serverless configuration. The value is incremented after a configuration change.
+        self.config_version = config_version
+        # The time when the current PCU was observed. The time is displayed in UTC.
+        self.current_observed_at = current_observed_at
+        # The most recently observed effective PCU of the DN.
+        self.current_pcu = current_pcu
+        # The baseline PCU of the DN. Valid values: 0 to 32. Step size: 0.5.
+        self.dn_baseline_pcu = dn_baseline_pcu
+        # The maximum PCU of the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+        self.dn_max_pcu = dn_max_pcu
+        # The serverless mode. Valid value: SENSITIVE, which indicates the sensitive mode of the Standard Edition.
+        self.serverless_mode = serverless_mode
+        # The serverless commercial type. Valid value: sensitive, which indicates the sensitive mode.
+        self.serverless_type = serverless_type
+        # The current status of the serverless operation or configuration.
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.config_version is not None:
+            result['ConfigVersion'] = self.config_version
+
+        if self.current_observed_at is not None:
+            result['CurrentObservedAt'] = self.current_observed_at
+
+        if self.current_pcu is not None:
+            result['CurrentPcu'] = self.current_pcu
+
+        if self.dn_baseline_pcu is not None:
+            result['DnBaselinePcu'] = self.dn_baseline_pcu
+
+        if self.dn_max_pcu is not None:
+            result['DnMaxPcu'] = self.dn_max_pcu
+
+        if self.serverless_mode is not None:
+            result['ServerlessMode'] = self.serverless_mode
+
+        if self.serverless_type is not None:
+            result['ServerlessType'] = self.serverless_type
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ConfigVersion') is not None:
+            self.config_version = m.get('ConfigVersion')
+
+        if m.get('CurrentObservedAt') is not None:
+            self.current_observed_at = m.get('CurrentObservedAt')
+
+        if m.get('CurrentPcu') is not None:
+            self.current_pcu = m.get('CurrentPcu')
+
+        if m.get('DnBaselinePcu') is not None:
+            self.dn_baseline_pcu = m.get('DnBaselinePcu')
+
+        if m.get('DnMaxPcu') is not None:
+            self.dn_max_pcu = m.get('DnMaxPcu')
+
+        if m.get('ServerlessMode') is not None:
+            self.serverless_mode = m.get('ServerlessMode')
+
+        if m.get('ServerlessType') is not None:
+            self.serverless_type = m.get('ServerlessType')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        return self
+
 class DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance(DaraModel):
     def __init__(
         self,
@@ -803,11 +917,12 @@ class DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList(DaraModel):
         role: str = None,
         status: str = None,
     ):
-        # The member name, which is the PolarDB-X instance name.
+        # The name of the member, which is the name of the PolarDB-X instance.
         self.member_name = member_name
-        # The node role. Valid values:
-        # - **master**: primary node
-        # - **standby**: secondary node
+        # The role of the node. Valid values:
+        # 
+        # - **master**: The primary node.
+        # - **standby**: The secondary node.
         self.role = role
         # The status.
         self.status = status
@@ -864,7 +979,7 @@ class DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes(DaraModel):
         self.node_class = node_class
         # The region ID of the node.
         self.region_id = region_id
-        # The zone name of the node.
+        # The name of the zone where the node is deployed.
         self.zone_id = zone_id
 
     def validate(self):
@@ -931,9 +1046,7 @@ class DescribeDBInstanceAttributeResponseBodyDBInstanceConnAddrs(DaraModel):
         self.connection_string = connection_string
         # The connection port number.
         self.port = port
-        # The connection type. Valid values:
-        # - **VPC**: internal network connection
-        # - **PUBLIC**: public network connection
+        # The connection type. **VPC** indicates an internal network connection, and **PUBLIC** indicates a public network connection.
         self.type = type
         # The VPC ID.
         self.vpcid = vpcid
