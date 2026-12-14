@@ -38,9 +38,9 @@ class GetMissionResponseBody(DaraModel):
         self.digital_employee_name = digital_employee_name
         # The display name of the mission.
         self.display_name = display_name
-        # Indicates whether the mission is enabled.
+        # Specifies whether the mission is enabled.
         self.enabled = enabled
-        # The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and cannot exceed 64 characters in length.
+        # The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and be up to 64 characters in length.
         self.name = name
         # The task notification configuration of the mission, including the list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors cannot exceed 10) and the IM connector receiving targets.
         self.notification = notification
@@ -52,7 +52,7 @@ class GetMissionResponseBody(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.update_time = update_time
-        # The custom variable key-value pairs at the mission level. This is a JSON object where the values are strings.
+        # The key-value pairs of custom variables at the mission level. The variables are represented as a JSON object with string values.
         self.variables = variables
 
     def validate(self):
@@ -165,11 +165,11 @@ class GetMissionResponseBodyNotificationPolicy(DaraModel):
         region: str = None,
         workspace: str = None,
     ):
-        # The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
+        # The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
         self.hil_channels = hil_channels
-        # The ID of the region associated with the notification policy. You must specify this parameter together with workspace.
+        # The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
         self.region = region
-        # The name of the observability workspace associated with the notification policy. You must specify this parameter together with region.
+        # The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
         self.workspace = workspace
 
     def validate(self):
@@ -233,25 +233,25 @@ class GetMissionResponseBodyNotification(DaraModel):
         webhook: List[str] = None,
         wechat: List[str] = None,
     ):
-        # Reserved field. This field is not currently supported. The voice call notification channel is disabled. Do not use this field.
+        # Reserved field. This field is currently not supported. The voice call notification channel is disabled. Do not use this field.
         self.call = call
-        # The notification receiving target mapping grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
+        # The mapping of notification receiving targets grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
         self.connector = connector
-        # Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.
+        # Reserved field. This field is currently not supported. The contact group notification channel is not active. Do not use this field.
         self.contact_group = contact_group
         # The list of CloudMonitor DingTalk chatbot IDs.
         self.dingtalk = dingtalk
         # The list of CloudMonitor contact IDs. Each contact must have an email address configured.
         self.email = email
-        # The list of CloudMonitor Lark chatbot IDs.
+        # The list of Lark chatbot IDs for CloudMonitor.
         self.feishu = feishu
-        # The list of CloudMonitor Slack chatbot IDs.
+        # The list of CloudMonitor Slack bot IDs.
         self.slack = slack
         # The list of CloudMonitor contact IDs. Each contact must have a phone number configured.
         self.sms = sms
-        # The list of CloudMonitor custom alert webhook IDs.
+        # The list of custom alert webhook IDs for CloudMonitor.
         self.webhook = webhook
-        # The list of CloudMonitor WeCom chatbot IDs.
+        # The list of CloudMonitor WeCom bot IDs.
         self.wechat = wechat
 
     def validate(self):
@@ -352,15 +352,15 @@ class GetMissionResponseBodyConfiguration(DaraModel):
         model_config: str = None,
         plan: str = None,
     ):
-        # Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and echoed back, and does not trigger quota interception. Do not rely on this field.
+        # Reserved field. Not supported. The maximum credit quota for the mission. Currently, it is only saved and echoed back without triggering quota interception. Do not rely on this field.
         self.credits = credits
-        # The user-defined extended configuration key-value pairs. The value is a JSON object where values only support strings. The platform only persistently saves and echoes back the configuration without parsing the specific content.
+        # The user-defined extended configuration key-value pairs, formatted as a JSON object with string values. The platform only persistently saves and echoes back the configuration without parsing the specific content.
         self.custom_config = custom_config
-        # Specifies whether to enable login-free share links for task report artifacts.
+        # Specifies whether to enable the logon-free sharing link for task report artifacts.
         self.enable_share_token = enable_share_token
         # The JSON string for model configuration. It supports specifying provider and modelId (which must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
         self.model_config = model_config
-        # The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If it is not empty, the length must be 256 to 40,960 bytes.
+        # The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.
         self.plan = plan
 
     def validate(self):
@@ -414,9 +414,9 @@ class GetMissionResponseBodyBlueprint(DaraModel):
         cron: List[main_models.GetMissionResponseBodyBlueprintCron] = None,
         event: List[main_models.GetMissionResponseBodyBlueprintEvent] = None,
     ):
-        # Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.
+        # Reserved field. Not supported. The list of calendar-based scheduled blueprints. Do not use this field.
         self.calendar = calendar
-        # The list of cron timed scheduling blueprints.
+        # The list of cron-based timed scheduling blueprints.
         self.cron = cron
         # The list of event-triggered blueprints based on log or workspace events.
         self.event = event
@@ -498,10 +498,7 @@ class GetMissionResponseBodyBlueprintEvent(DaraModel):
         variables: Dict[str, Any] = None,
         workspace: str = None,
     ):
-        # The concurrent execution control policy for event triggers. Settings:
-        # - skip: skips the current trigger if the number of nodes in concurrent execution reaches maxConcurrency.
-        # - queue: does not queue the node currently and will execute as a direct trigger.
-        # Default value: skip.
+        # The concurrent execution control policy for event triggers. If set to skip, the current trigger is skipped when the number of concurrent tasks reaches maxConcurrency. If set to queue, tasks are not currently queued and are executed as direct triggers. Default value: skip.
         self.concurrency_policy = concurrency_policy
         # The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.
         self.debounce_seconds = debounce_seconds
@@ -513,7 +510,7 @@ class GetMissionResponseBodyBlueprintEvent(DaraModel):
         self.enabled = enabled
         # The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
         self.id = id
-        # The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.
+        # The name of the SLS Logstore to which the event source belongs. This parameter must be specified together with project.
         self.logstore = logstore
         # The maximum number of concurrent event-triggered tasks. Valid values: 1 to 100. Default value: 1.
         self.max_concurrency = max_concurrency
@@ -523,13 +520,13 @@ class GetMissionResponseBodyBlueprintEvent(DaraModel):
         self.project = project
         # The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         self.prompt = prompt
-        # The SPL statement for event filtering. It must start with an asterisk (*) and use pipe filtering (for example, * | where level = \"ERROR\"). If this parameter is left empty, all events are forwarded.
+        # The Search Processing Language (SPL) statement for event filtering. It must start with an asterisk (*) and use pipe filtering, such as * | where level = \"ERROR\". If left empty, all events are forwarded.
         self.spl = spl
-        # The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.
+        # The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. It is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
         self.timeout_seconds = timeout_seconds
-        # The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        # The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         self.variables = variables
-        # The name of the observable workspace to which the listened events belong. You can specify this parameter alone or in combination with project or logstore.
+        # The name of the observability workspace to which the listened events belong. You can specify this parameter alone or use it together with project and logstore.
         self.workspace = workspace
 
     def validate(self):
@@ -653,10 +650,7 @@ class GetMissionResponseBodyBlueprintCron(DaraModel):
         timeout_seconds: int = None,
         variables: Dict[str, Any] = None,
     ):
-        # The concurrent execution policy. Valid values:
-        # - skip: Skips the current trigger if the previous task is not completed.
-        # - queue: Queues the task for execution.
-        # Default value: skip.
+        # The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
         self.concurrency_policy = concurrency_policy
         # The standard cron expression. The minimum trigger interval is 5 minutes, and the length cannot exceed 256 characters.
         self.cron_expression = cron_expression
@@ -674,13 +668,13 @@ class GetMissionResponseBodyBlueprintCron(DaraModel):
         self.priority = priority
         # The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         self.prompt = prompt
-        # Reserved field. Not currently supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+        # Reserved field. Not supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
         self.run_immediately = run_immediately
         # The scheduling time zone in the ±HHMM format. Default value: +0800.
         self.time_zone = time_zone
         # The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
         self.timeout_seconds = timeout_seconds
-        # The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        # The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         self.variables = variables
 
     def validate(self):
@@ -792,34 +786,31 @@ class GetMissionResponseBodyBlueprintCalendar(DaraModel):
         timeout_seconds: int = None,
         variables: Dict[str, Any] = None,
     ):
-        # (Reserved field. Not currently supported.) The concurrent execution policy. Valid values:
-        # - skip: Skips the current trigger if the previous task is not completed.
-        # - queue: Queues the task for execution.
-        # Default value: skip.
+        # (Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
         self.concurrency_policy = concurrency_policy
-        # (Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
+        # (Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
         self.delay = delay
-        # (Reserved field. Not currently supported.) The description of the blueprint. The length cannot exceed 512 characters.
+        # (Reserved field. Not supported.) The description of the blueprint. The length cannot exceed 512 characters.
         self.description = description
-        # (Reserved field. Not currently supported.) The display name of the blueprint. The length cannot exceed 255 characters.
+        # (Reserved field. Not supported.) The display name of the blueprint. The length cannot exceed 255 characters.
         self.display_name = display_name
-        # (Reserved field. Not currently supported.) Specifies whether the blueprint is enabled.
+        # (Reserved field. Not supported.) Specifies whether the blueprint is enabled.
         self.enabled = enabled
-        # (Reserved field. Not currently supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
+        # (Reserved field. Not supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
         self.id = id
-        # (Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
+        # (Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
-        # (Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
+        # (Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
         self.prompt = prompt
-        # (Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
+        # (Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
         self.rrule = rrule
-        # (Reserved field. Not currently supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+        # (Reserved field. Not supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
         self.run_immediately = run_immediately
-        # (Reserved field. Not currently supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
+        # (Reserved field. Not supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
         self.time_zone = time_zone
-        # (Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
+        # (Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
         self.timeout_seconds = timeout_seconds
-        # (Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+        # (Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
         self.variables = variables
 
     def validate(self):

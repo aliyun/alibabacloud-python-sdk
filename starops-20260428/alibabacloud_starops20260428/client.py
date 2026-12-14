@@ -3626,6 +3626,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_satellites_with_options_async(name, request, headers, runtime)
 
+    def list_tasks_with_options(
+        self,
+        name: str,
+        request: main_models.ListTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.blueprint_id):
+            query['blueprintId'] = request.blueprint_id
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTasks',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}/tasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTasksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tasks_with_options_async(
+        self,
+        name: str,
+        request: main_models.ListTasksRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.blueprint_id):
+            query['blueprintId'] = request.blueprint_id
+        if not DaraCore.is_null(request.end_time):
+            query['endTime'] = request.end_time
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.start_time):
+            query['startTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTasks',
+            version = '2026-04-28',
+            protocol = 'HTTPS',
+            pathname = f'/mission/{DaraURL.percent_encode(name)}/tasks',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTasksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tasks(
+        self,
+        name: str,
+        request: main_models.ListTasksRequest,
+    ) -> main_models.ListTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_tasks_with_options(name, request, headers, runtime)
+
+    async def list_tasks_async(
+        self,
+        name: str,
+        request: main_models.ListTasksRequest,
+    ) -> main_models.ListTasksResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_tasks_with_options_async(name, request, headers, runtime)
+
     def list_threads_with_options(
         self,
         name: str,

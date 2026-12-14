@@ -136,6 +136,9 @@ from ._list_satellite_machines_response import ListSatelliteMachinesResponse
 from ._list_satellites_request import ListSatellitesRequest
 from ._list_satellites_response_body import ListSatellitesResponseBody
 from ._list_satellites_response import ListSatellitesResponse
+from ._list_tasks_request import ListTasksRequest
+from ._list_tasks_response_body import ListTasksResponseBody
+from ._list_tasks_response import ListTasksResponse
 from ._list_threads_request import ListThreadsRequest
 from ._list_threads_shrink_request import ListThreadsShrinkRequest
 from ._list_threads_response_body import ListThreadsResponseBody
@@ -295,6 +298,8 @@ from ._list_satellite_extensions_response_body import ListSatelliteExtensionsRes
 from ._list_satellite_extensions_response_body import ListSatelliteExtensionsResponseBodyExtensions
 from ._list_satellite_machines_response_body import ListSatelliteMachinesResponseBodyMachines
 from ._list_satellites_response_body import ListSatellitesResponseBodySatellites
+from ._list_tasks_response_body import ListTasksResponseBodyStatusCounts
+from ._list_tasks_response_body import ListTasksResponseBodyTasks
 from ._list_threads_request import ListThreadsRequestFilter
 from ._list_threads_response_body import ListThreadsResponseBodyThreadsVariables
 from ._list_threads_response_body import ListThreadsResponseBodyThreads
@@ -461,6 +466,9 @@ __all__ = [
     ListSatellitesRequest,
     ListSatellitesResponseBody,
     ListSatellitesResponse,
+    ListTasksRequest,
+    ListTasksResponseBody,
+    ListTasksResponse,
     ListThreadsRequest,
     ListThreadsShrinkRequest,
     ListThreadsResponseBody,
@@ -620,6 +628,8 @@ __all__ = [
     ListSatelliteExtensionsResponseBodyExtensions,
     ListSatelliteMachinesResponseBodyMachines,
     ListSatellitesResponseBodySatellites,
+    ListTasksResponseBodyStatusCounts,
+    ListTasksResponseBodyTasks,
     ListThreadsRequestFilter,
     ListThreadsResponseBodyThreadsVariables,
     ListThreadsResponseBodyThreads,
