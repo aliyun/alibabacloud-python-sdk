@@ -16,9 +16,9 @@ class QueryIntlFixedPriceOrderListRequest(DaraModel):
         self.biz_id = biz_id
         # The page number.
         self.current_page = current_page
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The order status.
+        # The status.
         self.status = status
 
     def validate(self):

@@ -19,11 +19,11 @@ class CheckTransferInFeasibilityResponseBody(DaraModel):
         self.can_transfer = can_transfer
         # The error code returned when the domain name cannot be transferred in.
         self.code = code
-        # The error description returned when the domain name cannot be transferred in.
+        # The error message returned when the domain name cannot be transferred in.
         self.message = message
-        # The product ID of the domain name.
+        # The ID of the domain name product.
         self.product_id = product_id
-        # The unique request access token.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

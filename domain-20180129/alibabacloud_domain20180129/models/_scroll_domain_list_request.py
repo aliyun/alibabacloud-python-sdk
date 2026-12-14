@@ -31,77 +31,73 @@ class ScrollDomainListRequest(DaraModel):
         trade_type: int = None,
         user_client_ip: str = None,
     ):
-        # The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+        # The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
         self.domain_group_id = domain_group_id
-        # The status of the domain name. Valid values:
-        # 
-        # *   **0**: All.
-        # *   **1**: The domain name needs to be renewed.
-        # *   **2**: The domain name needs to be redeemed.
-        # *   **3**: The domain name is normal.
-        # *   **4**: The domain name is being transferred from Alibaba Cloud.
-        # *   **5**: The information about the domain name registrant is being modified.
-        # *   **6**: Real-name verification is not performed on the domain name.
-        # *   **7**: Real-name verification for the domain name fails. Real-name reverification is required.
-        # *   **8**: The domain name is being reviewed.
+        # The domain name status. Valid values:
+        # - **0**: All.
+        # - **1**: Urgent renewal required.
+        # - **2**: Urgent redemption required.
+        # - **3**: Normal.
+        # - **4**: Being transferred out of Alibaba Cloud. 
+        # - **5**: Modifying registrant information.
+        # - **6**: Real-name verification not performed.
+        # - **7**: Real-name verification failed. Perform real-name verification again.
+        # - **8**: Under review.
         self.domain_status = domain_status
-        # The end of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.end_expiration_date = end_expiration_date
-        # The end of domain name length to query.
+        # The maximum length of the domain names to query.
         self.end_length = end_length
-        # The end of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.end_registration_date = end_registration_date
-        # The keyword that is used to exclude domain names.
+        # The excluded keyword.
         self.excluded = excluded
-        # Specifies whether to exclude the prefix keyword.
+        # The excluded prefix keyword.
         self.excluded_prefix = excluded_prefix
-        # Specifies whether to exclude the suffix keyword.
+        # The excluded suffix keyword.
         self.excluded_suffix = excluded_suffix
-        # The composition of the domain name.
+        # The domain name composition.
         self.form = form
         # The keyword.
         self.key_word = key_word
-        # Specifies whether the keyword is the prefix.
+        # The prefix keyword.
         self.key_word_prefix = key_word_prefix
-        # Specifies whether the keyword is the suffix.
+        # The suffix keyword.
         self.key_word_suffix = key_word_suffix
-        # The language of the error message to return if the request fails. Valid values:
-        # 
-        # *   **zh**: Chinese.
-        # *   **en**: English.
+        # The language of the error message returned by the API. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
         # The number of entries per page.
         self.page_size = page_size
-        # The type of the domain name. Valid values:
-        # 
-        # *   **New gTLD**
-        # *   **gTLD**
-        # *   **ccTLD**
-        # *   **other**
+        # The domain name type. Valid values:
+        # - **New gTLD**
+        # - **gTLD**
+        # - **ccTLD**
+        # - **other**
         self.product_domain_type = product_domain_type
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The scroll ID. This parameter is a technical parameter.
+        # The scroll ID used for pagination.
         self.scroll_id = scroll_id
-        # The beginning of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.start_expiration_date = start_expiration_date
-        # The start of the domain name length to query.
+        # The minimum length of the domain names to query.
         self.start_length = start_length
-        # The beginning of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.start_registration_date = start_registration_date
-        # The suffixes of domain names to be queried. Separate multiple suffixes with commas (,).
+        # The list of suffixes to query. Separate multiple suffixes with commas (,).
         self.suffixs = suffixs
-        # The publishing status of the domain name. Valid values:
-        # 
-        # *   **2**: The domain name is published at a fixed price.
-        # *   **3**: The domain name is published with the price negotiable.
-        # *   **4**: The domain name is published for bidding.
-        # *   **6**: The domain name is published with price push.
-        # *   **-1**: The domain name is not published.
+        # The publishing status. Valid values:
+        # - **2**: Published with a Buy It Now price.
+        # - **3**: Published for online negotiation.
+        # - **4**: Published for auction.
+        # - **6**: Published for domain push with a price.
+        # - **-1**: Not published for domain name trading.
         self.trade_type = trade_type
-        # The IP address of the client. Set the value to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

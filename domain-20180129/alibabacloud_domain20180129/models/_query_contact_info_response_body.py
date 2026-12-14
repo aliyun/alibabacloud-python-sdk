@@ -26,41 +26,41 @@ class QueryContactInfoResponseBody(DaraModel):
         zh_registrant_name: str = None,
         zh_registrant_organization: str = None,
     ):
-        # Mailing address (English).
+        # The mailing address in English.
         self.address = address
-        # City (English).
+        # The city in English.
         self.city = city
-        # Country code. For example, **CN** represents China and **US** represents the United States.
+        # The country code. For example, **CN** represents China, and **US** represents the United States.
         self.country = country
-        # Domain registration date.
+        # The domain name registration date. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
         self.create_date = create_date
-        # Mailbox.
+        # The email address.
         self.email = email
-        # Postal code.
+        # The postal code.
         self.postal_code = postal_code
-        # Province (English).
+        # The province in English.
         self.province = province
-        # Contact name (English).
+        # The name of the contact in English.
         self.registrant_name = registrant_name
-        # Registrant name (English).
+        # The name of the domain name registrant in English.
         self.registrant_organization = registrant_organization
-        # Unique request access token.
+        # The unique request ID.
         self.request_id = request_id
-        # The country code for the telephone number. For example, the country code for China is **86**.
+        # The country calling code. For example, the country calling code for China is **86**.
         self.tel_area = tel_area
-        # Telephone extension number.
+        # The extension number.
         self.tel_ext = tel_ext
-        # Telephone number.
+        # The phone number.
         self.telephone = telephone
-        # Mailing address (in Chinese).
+        # The mailing address in Chinese.
         self.zh_address = zh_address
-        # City (Chinese).
+        # The city in Chinese.
         self.zh_city = zh_city
-        # Province (Chinese).
+        # The province in Chinese.
         self.zh_province = zh_province
-        # Contact name (Chinese).
+        # The name of the contact in Chinese.
         self.zh_registrant_name = zh_registrant_name
-        # Registrant name (Chinese).
+        # The name of the domain name registrant in Chinese.
         self.zh_registrant_organization = zh_registrant_organization
 
     def validate(self):

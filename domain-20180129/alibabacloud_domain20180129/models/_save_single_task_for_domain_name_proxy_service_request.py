@@ -12,23 +12,23 @@ class SaveSingleTaskForDomainNameProxyServiceRequest(DaraModel):
         status: bool = None,
         user_client_ip: str = None,
     ):
-        # Domain name.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # Language of the error message returned by the API. Valid values:
-        # - **zh**: Chinese;
+        # The language of the error message returned by the API. Valid values:
+        # - **zh**: Chinese.
         # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # Enabled or shutdown status. Valid values:
-        # - **true**: Enabled;
-        # - **false**: Shutdown.
+        # Specifies whether to enable the service. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Disabled.
         # 
         # This parameter is required.
         self.status = status
-        # User IP address. You can set it to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

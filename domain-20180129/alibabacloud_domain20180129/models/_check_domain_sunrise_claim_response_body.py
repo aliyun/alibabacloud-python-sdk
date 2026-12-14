@@ -13,7 +13,7 @@ class CheckDomainSunriseClaimResponseBody(DaraModel):
     ):
         # The trademark keyword key provided by the TMDB database.
         self.claim_key = claim_key
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
         # Result. Valid values:
         # - **0**: Not a trademark keyword or not in the claim domain lifecycle.

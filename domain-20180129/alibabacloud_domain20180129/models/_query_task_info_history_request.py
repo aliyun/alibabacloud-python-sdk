@@ -15,25 +15,25 @@ class QueryTaskInfoHistoryRequest(DaraModel):
         task_no_cursor: str = None,
         user_client_ip: str = None,
     ):
-        # Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+        # The start time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.begin_create_time = begin_create_time
-        # Cursor for creation date (technical parameter).
+        # The cursor for the creation date. This is a technical parameter.
         self.create_time_cursor = create_time_cursor
-        # End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+        # The end time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.end_create_time = end_create_time
-        # Language for API error messages. Valid values:  
-        # - **zh**: Chinese  
-        # - **en**: English  
+        # The language of the error message returned by the API. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
-        # Default value is **en**.
+        # Default value: **en**.
         self.lang = lang
-        # Page size.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # Job cursor; pass in the job number from the corresponding page cursor during pagination (technical parameter).
+        # The task cursor. When you navigate to the next page, pass the task number from the cursor of the corresponding page. This is a technical parameter.
         self.task_no_cursor = task_no_cursor
-        # User IP address, which can be set to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -42,45 +42,45 @@ class SaveSingleTaskForCreatingOrderActivateRequest(DaraModel):
         zh_registrant_name: str = None,
         zh_registrant_organization: str = None,
     ):
-        # The detailed address in English.
+        # The detailed address (English).
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.address = address
-        # Specifies whether to use Alibaba Cloud DNS servers. Valid values: **true** and **false**. Default value: **true**.
+        # Specifies whether to use Alibaba Cloud DNS. Valid values: **true** and **false**. Default value: **true**.
         # 
         # > - If you set this parameter to **true**, you do not need to specify the **Dns1** and **Dns2** parameters. Otherwise, the specified **Dns1** and **Dns2** parameters do not take effect.
         # - If you set this parameter to **false**, you must specify the **Dns1** and **Dns2** parameters.
         self.aliyun_dns = aliyun_dns
-        # The city name in English.
+        # The city (English).
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.city = city
-        # The country code, such as **CN**.
+        # The country code. Example: **CN**.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.country = country
-        # The ID of the voucher. Default value: a string.
+        # The voucher ID.
         self.coupon_no = coupon_no
-        # The first custom DNS server.
+        # The custom DNS server 1.
         # 
-        # > - This parameter is available and required only when the **AliyunDns** parameter is set to **false**.
+        # > - This parameter is available and required only when **AliyunDns** is set to **false**.
         # - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
         self.dns_1 = dns_1
-        # The second custom DNS server.
+        # The custom DNS server 2.
         # 
-        # > - This parameter is available and required only when the **AliyunDns** parameter is set to **false**.
+        # > - This parameter is available and required only when **AliyunDns** is set to **false**.
         # - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
         self.dns_2 = dns_2
-        # The domain name that you want to register.
-        # > When you register a domain name, you must specify the registrant information. If you do not specify the registrant information, the domain name registration fails. You can specify the RegistrantProfileId parameter to use a registrant profile that defines the registrant information.
+        # The domain name to be registered.
+        # > When you register a domain name, you must specify the registrant information. Otherwise, the domain name registration fails. You can specify the RegistrantProfileId parameter to define the registrant information by using a registrant profile.
         # 
         # This parameter is required.
         self.domain_name = domain_name
         # The email address.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.email = email
-        # Specifies whether to enable the domain name privacy protection service. Valid values:
+        # Specifies whether to enable domain name privacy protection. Valid values:
         # - **true**: Enable.
         # - **false**: Do not enable.
         # 
@@ -102,47 +102,47 @@ class SaveSingleTaskForCreatingOrderActivateRequest(DaraModel):
         self.permit_premium_activation = permit_premium_activation
         # The postal code.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.postal_code = postal_code
-        # The ID of the coupon.
+        # The coupon ID.
         self.promotion_no = promotion_no
-        # The province name in English.
+        # The province (English).
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.province = province
-        # The name of the domain name contact in English.
+        # The domain name contact (English).
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.registrant_name = registrant_name
-        # The name of the domain name registrant in English.
+        # The name of the domain name registrant (English).
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.registrant_organization = registrant_organization
-        # The ID of the domain name registrant profile. The profile contains information such as the registrant name, contact name, phone number, and email address. You can use only a real-name verified registrant profile to register a domain name. If you have created a registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
+        # The ID of the domain name registrant profile. A registrant profile contains the registrant name, domain name contact, phone number, and email address. You can use only a real-name verified registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
         # 
-        # > After you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email** parameter.
+        # > If you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email** parameters.
         self.registrant_profile_id = registrant_profile_id
         # The type of the domain name registrant. Valid values:
         # - **1**: Individual.
         # - **2**: Enterprise or organization.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.registrant_type = registrant_type
         # None.
         self.resource_group_id = resource_group_id
         # The subscription duration. Unit: **year**. Default value: **1 year**. Maximum value: **10 years**.
         self.subscription_duration = subscription_duration
-        # The country code for the phone number, such as **86** for China.
+        # The country code for the phone number. Example: **86** for China.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.tel_area = tel_area
         # The extension number.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.tel_ext = tel_ext
         # The phone number.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.telephone = telephone
         # Specifies whether to allow the registration of trademark domain names. Valid values:
         # - **false**: Not allowed.
@@ -161,27 +161,27 @@ class SaveSingleTaskForCreatingOrderActivateRequest(DaraModel):
         # 
         # Default value: **false**.
         self.use_promotion = use_promotion
-        # The IP address of the client. You can set this parameter to **127.0.0.1**.
+        # The IP address of the client. Example: **127.0.0.1**.
         self.user_client_ip = user_client_ip
-        # The detailed address in Chinese.
+        # The detailed address (Chinese).
         # 
-        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.zh_address = zh_address
-        # The city name in Chinese.
+        # The city (Chinese).
         # 
-        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.zh_city = zh_city
-        # The province name in Chinese.
+        # The province (Chinese).
         # 
-        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.zh_province = zh_province
-        # The name of the domain name contact in Chinese.
+        # The domain name contact (Chinese).
         # 
-        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.zh_registrant_name = zh_registrant_name
-        # The name of the domain name registrant in Chinese.
+        # The name of the domain name registrant (Chinese).
         # 
-        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+        # > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
         self.zh_registrant_organization = zh_registrant_organization
 
     def validate(self):

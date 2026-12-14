@@ -11,17 +11,17 @@ class FuzzyMatchDomainSensitiveWordRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # The domain name keyword (a term contained in the domain name excluding its suffix). Separate multiple keywords with commas (,).
+        # The domain name keyword, which refers to the words in the domain name excluding the suffix. Separate multiple keywords with commas (,).
         # 
         # This parameter is required.
         self.keyword = keyword
-        # The language of the error message returned by the API. Valid values:  
-        # - **zh**: Chinese  
-        # - **en**: English  
+        # The language of the error message returned by the API operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # The User IP address. You can set this parameter to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -31,75 +31,68 @@ class QueryDomainListRequest(DaraModel):
         tag: List[main_models.QueryDomainListRequestTag] = None,
         user_client_ip: str = None,
     ):
+        # The auto-renewal status. Valid values:
+        # - true: enabled
+        # - false: disabled
         self.auto_renew_enabled = auto_renew_enabled
-        # The name of the domain owner.
+        # The name of the domain name registrant.
         self.ccompany = ccompany
+        # Filters domain names by DNS server name.
         self.dns = dns
-        # <props="china">The ID of the domain group. You can obtain this ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
-        # <props="intl">The ID of the domain group.
+        # <props="china">The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to query the ID.
+        # <props="intl">The ID of the domain name group.
         self.domain_group_id = domain_group_id
-        # The domain name to query.
+        # The domain name. You can search for the domain name in the domain name list.
         self.domain_name = domain_name
-        # The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+        # The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.end_expiration_date = end_expiration_date
-        # The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+        # The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.end_registration_date = end_registration_date
-        # The language for API error messages. Valid values:
-        # 
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
-        # 
         # - **en**: English.
         # 
-        # The default value is **en**.
+        # Default value: **en**.
         self.lang = lang
-        # The sort order for the results. Valid values:
-        # 
-        # - **ASC**: Ascending.
-        # 
-        # - **DESC**: Descending.
-        # 
-        # > The default value is **DESC**.
+        # The sort order of the business content, such as the registration time and expiration time. Valid values:
+        # - **ASC**: ascending order
+        # - **DESC**: descending order
+        # > If you do not specify this parameter, the default value is **DESC**.
         self.order_by_type = order_by_type
-        # The field to use for sorting. Valid values:
+        # The sort field. Valid values:
+        # - **RegistrationDate**: sorts by registration time
+        # - **ExpirationDate**: sorts by expiration time
         # 
-        # - **RegistrationDate**: Sorts by registration date.
-        # 
-        # - **ExpirationDate**: Sorts by expiration date.
-        # 
-        # > By default, the results are sorted by the time they were added to the system.
+        # > If you do not specify this parameter, the default sort field is the creation time.
         self.order_key_type = order_key_type
-        # The page number for the paginated results.
+        # The page number of the domain name list.
         # 
         # This parameter is required.
         self.page_num = page_num
-        # The number of entries to return on each page.
+        # The number of entries per page in the domain name list.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The domain type. Valid values:
-        # 
-        # - **New gTLD**: new generic top-level domain.
-        # 
-        # - **gTLD**: generic top-level domain.
-        # 
-        # - **ccTLD**: country-code top-level domain.
+        # The domain name type. Valid values:
+        # - **New gTLD**: new generic top-level domain
+        # - **gTLD**: generic top-level domain
+        # - **ccTLD**: country code top-level domain
         self.product_domain_type = product_domain_type
-        # The type of list to return. Valid values:
-        # 
-        # - **1**: Domain names that require urgent renewal.
-        # 
-        # - **2**: Domain names that require urgent redemption.
+        # The type of the list query. Valid values:
+        # - **1**: urgent renewal list
+        # - **2**: urgent redemption list
         self.query_type = query_type
+        # Filters domain names by domain name registrar.
         self.registrar = registrar
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+        # The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.start_expiration_date = start_expiration_date
-        # The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+        # The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.start_registration_date = start_registration_date
-        # A list of tags.
+        # The list of tags.
         self.tag = tag
-        # The user\\"s client IP address. You can set this parameter to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):
@@ -250,9 +243,9 @@ class QueryDomainListRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag.
+        # The tag key.
         self.key = key
-        # The value of the tag.
+        # The tag value.
         self.value = value
 
     def validate(self):

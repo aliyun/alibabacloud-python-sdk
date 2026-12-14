@@ -19,21 +19,21 @@ class ListServerLockResponseBody(DaraModel):
         total_item_num: int = None,
         total_page_num: int = None,
     ):
-        # The page number.
+        # The current page number of the domain name list.
         self.current_page_num = current_page_num
-        # The response parameters.
+        # The domain name list.
         self.data = data
-        # Indicates whether the current page is followed by a page.
+        # Indicates whether a next page exists.
         self.next_page = next_page
         # The number of entries per page.
         self.page_size = page_size
-        # Indicates whether the current page is preceded by a page.
+        # Indicates whether a previous page exists.
         self.pre_page = pre_page
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of domain name records.
         self.total_item_num = total_item_num
-        # The total number of pages returned.
+        # The total number of pages in the domain name list.
         self.total_page_num = total_page_num
 
     def validate(self):
@@ -120,25 +120,29 @@ class ListServerLockResponseBodyData(DaraModel):
         start_date: str = None,
         user_id: str = None,
     ):
-        # The instance ID of the domain name.
+        # The domain name instance ID.
         self.domain_instance_id = domain_instance_id
         # The domain name that has valid registry lock information.
         self.domain_name = domain_name
-        # The expiration time.
+        # The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.expire_date = expire_date
         # The creation time.
         self.gmt_create = gmt_create
-        # The time when the domain name was last modified.
+        # The last modification time.
         self.gmt_modified = gmt_modified
-        # The instance ID of the domain name for which the registry lock is enabled.
+        # The registry lock instance ID.
         self.lock_instance_id = lock_instance_id
-        # The ID of the product to which the domain name with the registry lock enabled belongs.
+        # The ID of the lock product.
         self.lock_product_id = lock_product_id
-        # The status of the registry lock.
+        # The registry lock status. Valid values:
+        # 
+        # - 1: Not enabled.
+        # - 2: Enabled.
+        # - 3: Disabled.
         self.server_lock_status = server_lock_status
-        # The start time.
+        # The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.start_date = start_date
-        # The user ID.
+        # The ID of the Alibaba Cloud user.
         self.user_id = user_id
 
     def validate(self):

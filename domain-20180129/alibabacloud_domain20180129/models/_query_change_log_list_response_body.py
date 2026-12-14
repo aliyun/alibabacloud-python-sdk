@@ -25,15 +25,15 @@ class QueryChangeLogListResponseBody(DaraModel):
         self.data = data
         # Indicates whether a next page exists.
         self.next_page = next_page
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # The unique request ID.
+        # The request ID.
         self.request_id = request_id
-        # The API returns a maximum of 1,000 recent records per query, regardless of the specified page size. If your query matches more than 1,000 records, **ResultLimit** is **true**. To retrieve all results, narrow the time range and query again. Otherwise, **ResultLimit** is **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
-        # The total number of items.
+        # The total number of records.
         self.total_item_num = total_item_num
         # The total number of pages.
         self.total_page_num = total_page_num

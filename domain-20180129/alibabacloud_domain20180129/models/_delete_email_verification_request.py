@@ -11,17 +11,17 @@ class DeleteEmailVerificationRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # Email addresses to be deleted, separated by commas (,).
+        # The email addresses to be deleted. Separate multiple email addresses with commas (,).
         # 
         # This parameter is required.
         self.email = email
-        # Language of the error message returned by the API. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # User IP address, which can be set to 127.0.0.1.
+        # The IP address of the user. You can set this parameter to 127.0.0.1.
         self.user_client_ip = user_client_ip
 
     def validate(self):

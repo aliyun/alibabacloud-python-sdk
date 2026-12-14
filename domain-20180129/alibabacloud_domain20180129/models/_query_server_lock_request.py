@@ -11,16 +11,16 @@ class QueryServerLockRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # Domain instance ID.
+        # The domain name instance ID.
         self.instance_id = instance_id
-        # Language of error messages returned by the API. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # 
         # - zh: Chinese
         # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # User IP address. You can set it to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -13,26 +13,26 @@ class QueryFailingReasonListForQualificationRequest(DaraModel):
         qualification_type: str = None,
         user_client_ip: str = None,
     ):
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Language of error messages returned by the API. Valid values:
+        # The language of the error message returned by the API. Valid values:
         # 
-        # - zh: Chinese  
-        # - en: English  
+        # - zh: Chinese
+        # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # Number of records to query.
+        # The number of records to query.
         # 
         # This parameter is required.
         self.limit = limit
-        # Qualification verification API type. Fixed value: **knet**.
+        # The qualification verification API type. Set the value to **knet**.
         # 
         # This parameter is required.
         self.qualification_type = qualification_type
-        # User IP address.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

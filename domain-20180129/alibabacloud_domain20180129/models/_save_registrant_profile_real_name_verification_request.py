@@ -32,109 +32,109 @@ class SaveRegistrantProfileRealNameVerificationRequest(DaraModel):
         zh_registrant_name: str = None,
         zh_registrant_organization: str = None,
     ):
-        # Detailed address (in English).  
+        # The detailed address in English.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.address = address
-        # City (in English).  
+        # The city name in English.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.city = city
-        # Country code, such as **CN**.
+        # The country code, such as **CN**.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.country = country
-        # Email address.  
+        # The email address.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.email = email
-        # Base64-encoded image of the identity verification document. Image requirements:  
-        # - Format must be **jpg** or **bmp**.  
-        # - Original image size must be between **55 KB and 1 MB**.
+        # The Base64-encoded image of the real-name verification material. The image must meet the following requirements:
+        # - The image is in **JPG** or **BMP** format.
+        # - The size of the original image is **55 KB to 1 MB**.
         self.identity_credential = identity_credential
-        # Certificate number for identity verification.
+        # The certificate number for real-name verification.
         self.identity_credential_no = identity_credential_no
-        # Type of certificate used for identity verification. Valid values:  
-        # - **SFZ**: Identity card.  
-        # - **HZ**: Passport.  
-        # - **YYZZ**: Business license.  
-        # - **ORG**: Organization code certificate.  
-        # - **XYDM**: Unified Social Credit Code certificate.  
-        # - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.  
+        # The type of the certificate for real-name verification. Valid values:
+        # - **SFZ**: Resident identity card.
+        # - **HZ**: Passport.
+        # - **YYZZ**: Business license.
+        # - **ORG**: Organization code certificate.
+        # - **XYDM**: Unified Social Credit Code certificate.
+        # - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
         # 
-        # > For more certificate types, see [Supported Certificate Types for Identity Verification](https://help.aliyun.com/document_detail/72209.html).
+        # > For more information about valid values for other certificate types, see [Certificate types that support real-name verification](https://help.aliyun.com/document_detail/72209.html).
         self.identity_credential_type = identity_credential_type
-        # Language of the error message returned by the API. Valid values:  
-        # - **zh**: Chinese  
-        # - **en**: English  
+        # The language of the error message returned by the API operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # Postal code.  
+        # The postal code.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.postal_code = postal_code
-        # Province (in English).  
+        # The province name in English.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.province = province
-        # Domain name contact (in English).  
+        # The name of the domain name contact in English.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.registrant_name = registrant_name
-        # Registrant name (in English).
+        # The name of the domain name registrant in English.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.registrant_organization = registrant_organization
-        # ID of the registrant profile template to be saved.  
+        # The ID of the domain name registrant profile to be saved.
         # 
-        # The system automatically generates this ID after a registrant profile is successfully created. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the registrant profile ID.
+        # The ID is automatically generated by the system after the registrant profile is created. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the ID of the registrant profile.
         self.registrant_profile_id = registrant_profile_id
-        # Templatetype. Valid values:  
-        # - **common**: General template.  
-        # - **cnnic**: CNNIC template.  
+        # The templatetype of the registrant profile. Valid values:
+        # - **common**: General template.
+        # - **cnnic**: CNNIC template.
         # 
-        # > The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domains under the CNNIC registry, such as ".cn" and ".中国", registered on the Alibaba Cloud international site must use the CNNIC template. Other domains must use the general template.
+        # > The CNNIC template is supported only on the Alibaba Cloud International site. Domain names registered under the CNNIC registry, such as ".cn", on the Alibaba Cloud International site must use the CNNIC template. Other domain names use the general template.
         self.registrant_profile_type = registrant_profile_type
-        # Type of the registrant. Valid values:  
-        # - **1**: Individual.  
-        # - **2**: Enterprise or organization.  
+        # The type of the domain name registrant. Valid values:
+        # - **1**: Individual.
+        # - **2**: Enterprise or organization.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.registrant_type = registrant_type
-        # Telephone country code.
+        # The country code for the phone number.
         # 
-        # > For example, the telephone country code for China is **86**.
+        # > For example, the country code for China is **86**.
         self.tel_area = tel_area
-        # Extension number.
+        # The extension number.
         # 
-        # > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.tel_ext = tel_ext
-        # Telephone number.  
+        # The phone number.
         # 
-        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.telephone = telephone
-        # User IP address. You can set it to **127.0.0.1**.
+        # The IP address of the user. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
-        # Full address (in Chinese).
+        # The detailed address in Chinese.
         # 
-        # > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.zh_address = zh_address
-        # City (in Chinese).  
+        # The city name in Chinese.
         # 
-        # > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+        # > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.zh_city = zh_city
-        # Province (in Chinese).  
+        # The province name in Chinese.
         # 
-        # > This parameter applies only to the China site (aliyun.com). It is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.zh_province = zh_province
-        # Domain name contact (in Chinese).  
+        # The name of the domain name contact in Chinese.
         # 
-        # > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+        # > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.zh_registrant_name = zh_registrant_name
-        # Registrant name (in Chinese).
+        # The name of the domain name registrant in Chinese.
         # 
-        # > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+        # > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
         self.zh_registrant_organization = zh_registrant_organization
 
     def validate(self):

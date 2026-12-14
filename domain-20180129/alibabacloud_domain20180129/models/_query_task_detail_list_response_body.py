@@ -28,7 +28,7 @@ class QueryTaskDetailListResponseBody(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_item_num = total_item_num

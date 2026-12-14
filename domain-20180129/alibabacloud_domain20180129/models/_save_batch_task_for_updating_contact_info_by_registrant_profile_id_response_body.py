@@ -10,9 +10,9 @@ class SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponseBody(DaraM
         request_id: str = None,
         task_no: str = None,
     ):
-        # A unique ID for the request.
+        # The unique request ID.
         self.request_id = request_id
-        # The ID of the asynchronous task.
+        # The task ID.
         self.task_no = task_no
 
     def validate(self):

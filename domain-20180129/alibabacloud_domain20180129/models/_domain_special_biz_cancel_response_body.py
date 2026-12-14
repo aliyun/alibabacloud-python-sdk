@@ -24,27 +24,27 @@ class DomainSpecialBizCancelResponseBody(DaraModel):
     ):
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application for which the error code is returned.
+        # The name of the application that generates the error code.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message.
         self.dynamic_message = dynamic_message
-        # The array of error parameters that are returned.
+        # The array of returned error parameters.
         self.error_args = error_args
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code that is directly returned.
+        # The HTTP status code returned.
         self.http_status_code = http_status_code
-        # The returned data.
+        # The returned object.
         self.module = module
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values: true and false.
+        # Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.
         self.success = success
-        # Indicates whether to perform synchronous processing.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):

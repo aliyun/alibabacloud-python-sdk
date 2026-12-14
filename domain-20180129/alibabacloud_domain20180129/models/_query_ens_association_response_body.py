@@ -12,7 +12,7 @@ class QueryEnsAssociationResponseBody(DaraModel):
     ):
         # The wallet address in the ENS system.
         self.address = address
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

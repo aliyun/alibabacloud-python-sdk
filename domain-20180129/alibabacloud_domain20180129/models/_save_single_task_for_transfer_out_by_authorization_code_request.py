@@ -10,11 +10,11 @@ class SaveSingleTaskForTransferOutByAuthorizationCodeRequest(DaraModel):
         authorization_code: str = None,
         domain_name: str = None,
     ):
-        # Schema of Response
+        # The authorization code.
         # 
         # This parameter is required.
         self.authorization_code = authorization_code
-        # The transfer key.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name

@@ -10,15 +10,13 @@ class QueryDomainSuffixRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # The language of the error message in the API response. Valid values:
-        # 
+        # The language of the error message returned by the API. Valid values:
         # - **zh**: Chinese.
-        # 
         # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # The user IP address.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

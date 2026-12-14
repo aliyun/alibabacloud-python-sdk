@@ -24,7 +24,7 @@ class SaveSingleTaskForTransferProhibitionLockRequest(DaraModel):
         self.lang = lang
         # Enabled or shutdown status. Valid values:
         # - **true**: Enabled;
-        # - **false**: shutdown.
+        # - **false**: Shutdown.
         # 
         # This parameter is required.
         self.status = status

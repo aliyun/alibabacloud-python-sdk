@@ -14,11 +14,11 @@ class DeleteEmailVerificationResponseBody(DaraModel):
         request_id: str = None,
         success_list: List[main_models.DeleteEmailVerificationResponseBodySuccessList] = None,
     ):
-        # List of email addresses for which deletion failed.
+        # The list of email addresses that failed to be deleted.
         self.fail_list = fail_list
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # List of successfully deleted email addresses.
+        # The list of email addresses that were successfully deleted.
         self.success_list = success_list
 
     def validate(self):
@@ -77,11 +77,11 @@ class DeleteEmailVerificationResponseBodySuccessList(DaraModel):
         email: str = None,
         message: str = None,
     ):
-        # Returned code.
+        # The returned code.
         self.code = code
-        # Email address that was successfully deleted.
+        # The email address that was successfully deleted.
         self.email = email
-        # Message returned upon successful deletion of the email address.
+        # The message returned when the email address is successfully deleted.
         self.message = message
 
     def validate(self):
@@ -123,11 +123,11 @@ class DeleteEmailVerificationResponseBodyFailList(DaraModel):
         email: str = None,
         message: str = None,
     ):
-        # Returned code.
+        # The returned code.
         self.code = code
-        # Email address for which deletion failed.
+        # The email address that failed to be deleted.
         self.email = email
-        # Message returned upon failure to delete the email address.
+        # The message returned when the email address fails to be deleted.
         self.message = message
 
     def validate(self):

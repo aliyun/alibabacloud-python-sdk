@@ -29,8 +29,8 @@ class SaveSingleTaskForAddingDSRecordRequest(DaraModel):
         # - **14**: ECDSA Curve P-384 with SHA-384.
         # - **15**: Ed25519 and Ed448.
         # - **252**: Reserved for Indirect Keys.
-        # - **253**: private algorithm.
-        # - **254**: private algorithm OID.
+        # - **253**: Private algorithm.
+        # - **254**: Private algorithm OID.
         # 
         # This parameter is required.
         self.algorithm = algorithm

@@ -19,11 +19,11 @@ class ScrollDomainListResponseBody(DaraModel):
         self.data = data
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
         # The scroll ID.
         self.scroll_id = scroll_id
-        # The number of remaining domain names to be queried.
+        # The total number of remaining entries.
         self.total_item_num = total_item_num
 
     def validate(self):

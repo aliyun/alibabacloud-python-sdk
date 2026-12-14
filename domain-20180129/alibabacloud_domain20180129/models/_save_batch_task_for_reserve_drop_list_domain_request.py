@@ -13,11 +13,11 @@ class SaveBatchTaskForReserveDropListDomainRequest(DaraModel):
         contact_template_id: str = None,
         domains: List[main_models.SaveBatchTaskForReserveDropListDomainRequestDomains] = None,
     ):
-        # The contact template ID.
+        # The ID of the contact template.
         # 
         # This parameter is required.
         self.contact_template_id = contact_template_id
-        # The domain list.
+        # The list of domain names.
         # 
         # This parameter is required.
         self.domains = domains
@@ -63,19 +63,17 @@ class SaveBatchTaskForReserveDropListDomainRequestDomains(DaraModel):
         dns_2: str = None,
         domain_name: str = None,
     ):
-        # The first custom DNS server.
+        # The custom DNS1.
         # 
-        # > - This parameter is required only if you set **AliyunDns** to **false**.
-        # 
-        # - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+        # > - This parameter is available and required only when **OrderActivateParam.N.AliyunDns** is set to **false**.
+        # > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
         self.dns_1 = dns_1
-        # The second custom DNS server.
+        # The custom DNS2.
         # 
-        # > - This parameter is required only if you set **AliyunDns** to **false**.
-        # 
-        # - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+        # > - This parameter is available and required only when **AliyunDns** is set to **false**.
+        # > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
         self.dns_2 = dns_2
-        # The domain name to reserve.
+        # The Wanwang domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name

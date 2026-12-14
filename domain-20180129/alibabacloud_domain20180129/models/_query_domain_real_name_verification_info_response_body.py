@@ -39,7 +39,7 @@ class QueryDomainRealNameVerificationInfoResponseBody(DaraModel):
         self.identity_credential_url = identity_credential_url
         # Instance ID.
         self.instance_id = instance_id
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
         # Updated At.
         self.submission_date = submission_date

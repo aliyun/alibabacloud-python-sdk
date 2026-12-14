@@ -85,7 +85,7 @@ class QueryDomainByDomainNameResponseBody(DaraModel):
         # 
         # - ccTLD
         self.domain_type = domain_type
-        # The registrant\\"s email.
+        # The registrant\"s email.
         self.email = email
         # Indicates whether the domain name has a `clientHold` status due to email verification failure.
         self.email_verification_client_hold = email_verification_client_hold

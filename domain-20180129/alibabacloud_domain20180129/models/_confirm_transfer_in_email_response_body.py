@@ -15,7 +15,7 @@ class ConfirmTransferInEmailResponseBody(DaraModel):
         success_list: main_models.ConfirmTransferInEmailResponseBodySuccessList = None,
     ):
         self.fail_list = fail_list
-        # Unique request access token
+        # The unique request ID.
         self.request_id = request_id
         self.success_list = success_list
 

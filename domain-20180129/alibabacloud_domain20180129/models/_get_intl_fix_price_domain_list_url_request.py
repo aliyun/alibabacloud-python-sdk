@@ -9,7 +9,7 @@ class GetIntlFixPriceDomainListUrlRequest(DaraModel):
         self,
         list_date: str = None,
     ):
-        # The date when the list is exported.
+        # The date of the file.
         self.list_date = list_date
 
     def validate(self):

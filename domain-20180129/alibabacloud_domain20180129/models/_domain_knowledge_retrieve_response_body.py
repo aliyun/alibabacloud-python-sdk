@@ -13,9 +13,9 @@ class DomainKnowledgeRetrieveResponseBody(DaraModel):
         data: List[main_models.DomainKnowledgeRetrieveResponseBodyData] = None,
         request_id: str = None,
     ):
-        # La liste des résultats récupérés.
+        # The list of retrieve result.
         self.data = data
-        # L\\"identifiant de la requête.
+        # Id of the request
         self.request_id = request_id
 
     def validate(self):
@@ -59,11 +59,11 @@ class DomainKnowledgeRetrieveResponseBodyData(DaraModel):
         source: str = None,
         text: str = None,
     ):
-        # Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.
+        # The score of the retrieved text. A higher score indicates a more relevant result.
         self.score = score
-        # La source des résultats récupérés.
+        # Source of retrieve results.
         self.source = source
-        # Le texte récupéré.
+        # Retrieved text.
         self.text = text
 
     def validate(self):

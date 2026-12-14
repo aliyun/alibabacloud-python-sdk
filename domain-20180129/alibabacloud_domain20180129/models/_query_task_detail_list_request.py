@@ -18,11 +18,9 @@ class QueryTaskDetailListRequest(DaraModel):
     ):
         # The domain name.
         self.domain_name = domain_name
-        # The domain name instance ID.
-        # 
-        # > You can call <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) to query the domain name instance ID.
+        # The domain name instance ID. You can obtain the domain name instance ID by calling the <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) operation.
         self.instance_id = instance_id
-        # The language of the error message returned by the operation. Valid values:
+        # The language of the error message returned by the API. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         # 
@@ -36,17 +34,17 @@ class QueryTaskDetailListRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The task number. This is the TaskNo value returned by a successfully executed task.
+        # The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.
         # 
         # This parameter is required.
         self.task_no = task_no
         # The task status. Valid values:
-        # - **0**: Waiting to be executed.
+        # - **0**: Pending.
         # - **1**: Executing.
         # - **2**: Successful.
         # - **3**: Failed.
         self.task_status = task_status
-        # The user IP address. You can set this parameter to **127.0.0.1**.
+        # The IP address of the client. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

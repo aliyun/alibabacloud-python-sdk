@@ -19,21 +19,21 @@ class QueryOperationAuditInfoListResponseBody(DaraModel):
         total_item_num: int = None,
         total_page_num: int = None,
     ):
-        # Current page number.
+        # The current page number.
         self.current_page_num = current_page_num
-        # Review data.
+        # The audit data.
         self.data = data
-        # Indicates whether there is a next page.
+        # Indicates whether a next page exists.
         self.next_page = next_page
-        # Number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Total number of records.
+        # The total number of records.
         self.total_item_num = total_item_num
-        # Total number of pages.
+        # The total number of pages.
         self.total_page_num = total_page_num
 
     def validate(self):
@@ -119,31 +119,31 @@ class QueryOperationAuditInfoListResponseBodyData(DaraModel):
         remark: str = None,
         update_time: int = None,
     ):
-        # Information pending review.
+        # The information to be reviewed.
         self.audit_info = audit_info
-        # Review status. Valid values:
+        # The audit status. Valid values:
         # 
-        # - **0**: Information to be completed.
+        # - **0**: Pending information completion.
         # - **1**, **2**, **3**, **4**: Under review.
         # - **5**: Review failed.
         # - **6**: Review succeeded.
         # - **7**: Review canceled.
         self.audit_status = audit_status
-        # Review type. Valid value:
+        # The audit type. Valid values:
         # 
         # **1**: Offline domain name transfer.
         self.audit_type = audit_type
-        # Name of the reviewed business.
+        # The name of the audited business.
         self.business_name = business_name
-        # Record creation time.
+        # The time when the record was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # Domain name.
+        # The domain name.
         self.domain_name = domain_name
-        # Review record ID.
+        # The ID of the audit record.
         self.id = id
-        # Review remark.
+        # The audit remark.
         self.remark = remark
-        # Record update time.
+        # The time when the record was updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

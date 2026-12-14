@@ -15,16 +15,17 @@ class CreateIntlFixedPriceDomainOrderRequest(DaraModel):
     ):
         # Specifies whether to enable automatic payment. Valid values:
         # 
-        # - false (default): manual payment.
+        # - false: Manual payment. This is the default value.
         # 
-        #  - true: automatic payment.
+        # - true: Automatic payment.
         self.auto_pay = auto_pay
-        # The contact ID.
+        # The ID of the contact.
         self.contact_id = contact_id
         # The domain name.
         self.domain = domain
         # The expected price.
         self.expected_price = expected_price
+        # The product type.
         self.product_type = product_type
 
     def validate(self):

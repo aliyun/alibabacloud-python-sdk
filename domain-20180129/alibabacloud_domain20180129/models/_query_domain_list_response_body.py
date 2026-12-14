@@ -19,20 +19,20 @@ class QueryDomainListResponseBody(DaraModel):
         total_item_num: int = None,
         total_page_num: int = None,
     ):
-        # The current page number.
+        # The current page number of the domain name list.
         self.current_page_num = current_page_num
         self.data = data
-        # Indicates whether a next page is available.
+        # Indicates whether a next page exists.
         self.next_page = next_page
-        # The number of domain names per page.
+        # The number of entries per page in the domain name list.
         self.page_size = page_size
-        # Indicates whether a previous page is available.
+        # Indicates whether a previous page exists.
         self.pre_page = pre_page
         # The unique request ID.
         self.request_id = request_id
         # The total number of domain names.
         self.total_item_num = total_item_num
-        # The total number of pages.
+        # The total number of pages in the domain name list.
         self.total_page_num = total_page_num
 
     def validate(self):

@@ -14,27 +14,26 @@ class QueryDomainGroupListRequest(DaraModel):
         show_deleting_group: bool = None,
         user_client_ip: str = None,
     ):
-        # The user-defined domain group name.
+        # The custom name of the domain name group.
         self.domain_group_name = domain_group_name
-        # The language of error messages in the response. Valid values:
+        # The language of the error message returned by the API. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
-        # - **zh**: Chinese
-        # 
-        # - **en**: English
-        # 
-        # The default value is **en**.
+        # Default value: **en**.
         self.lang = lang
+        # The sort order of domain name groups. A value of ASC specifies ascending order, and other values specify descending order.
         self.order_by_type = order_by_type
+        # The field by which to sort domain name groups. A value of groupName sorts by group name, updateTime sorts by update time, and other values sort by creation time.
         self.order_key_type = order_key_type
-        # Specifies whether to show domain groups that are being deleted. Valid values:
+        # Specifies whether to display domain name groups that are being deleted. Valid values:
         # 
-        # - **false**
+        # - **false**: No.
+        # - **true**: Yes.
         # 
-        # - **true**
-        # 
-        # The default value is **false**.
+        # Default value: **false**.
         self.show_deleting_group = show_deleting_group
-        # The client IP address. You can set this parameter to **127.0.0.1**.
+        # The IP address of the client. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -10,9 +10,9 @@ class SaveBatchTaskForReserveDropListDomainResponseBody(DaraModel):
         request_id: str = None,
         task_no: str = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The task ID.
+        # The task number.
         self.task_no = task_no
 
     def validate(self):

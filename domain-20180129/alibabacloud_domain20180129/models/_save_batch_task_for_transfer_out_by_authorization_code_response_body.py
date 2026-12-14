@@ -10,9 +10,9 @@ class SaveBatchTaskForTransferOutByAuthorizationCodeResponseBody(DaraModel):
         request_id: str = None,
         task_no: str = None,
     ):
-        # The unique ID for the request.
+        # The unique request ID.
         self.request_id = request_id
-        # The ID of the batch transfer-out task.
+        # The task ID.
         self.task_no = task_no
 
     def validate(self):

@@ -1,3 +1,8 @@
+2026-12-14 Version: 5.1.2
+- Update API QueryDomainByInstanceId: add response parameters Body.AutoRenewEnabled.
+- Update API QueryDomainByInstanceId: add response parameters Body.Registrar.
+
+
 2026-10-08 Version: 5.1.1
 - Update API SaveBatchTaskForCreatingOrderActivate: add request parameters OrderActivateParam.$.ExpectedPunycode.
 - Update API SaveSingleTaskForCreatingOrderActivate: add request parameters ExpectedPunycode.

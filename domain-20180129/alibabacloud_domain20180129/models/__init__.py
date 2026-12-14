@@ -2,6 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._real_name_contact_data import RealNameContactData
 from ._acknowledge_task_result_request import AcknowledgeTaskResultRequest
 from ._acknowledge_task_result_response_body import AcknowledgeTaskResultResponseBody
 from ._acknowledge_task_result_response import AcknowledgeTaskResultResponse
@@ -403,6 +404,11 @@ from ._verify_contact_field_response import VerifyContactFieldResponse
 from ._verify_email_request import VerifyEmailRequest
 from ._verify_email_response_body import VerifyEmailResponseBody
 from ._verify_email_response import VerifyEmailResponse
+from ._real_name_contact_data import RealNameContactDataContactor
+from ._real_name_contact_data import RealNameContactDataProductContacts
+from ._real_name_contact_data import RealNameContactDataRealNameCredentials
+from ._real_name_contact_data import RealNameContactDataRealNameEvidenceResults
+from ._real_name_contact_data import RealNameContactDataRealNameEvidence
 from ._batch_fuzzy_match_domain_sensitive_word_response_body import BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWordsMatchedSensitiveWord
 from ._batch_fuzzy_match_domain_sensitive_word_response_body import BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWords
 from ._batch_fuzzy_match_domain_sensitive_word_response_body import BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResult
@@ -519,6 +525,7 @@ from ._transfer_in_check_mail_token_response_body import TransferInCheckMailToke
 from ._transfer_in_check_mail_token_response_body import TransferInCheckMailTokenResponseBodySuccessList
 
 __all__ = [
+    RealNameContactData,
     AcknowledgeTaskResultRequest,
     AcknowledgeTaskResultResponseBody,
     AcknowledgeTaskResultResponse,
@@ -920,6 +927,11 @@ __all__ = [
     VerifyEmailRequest,
     VerifyEmailResponseBody,
     VerifyEmailResponse,
+    RealNameContactDataContactor,
+    RealNameContactDataProductContacts,
+    RealNameContactDataRealNameCredentials,
+    RealNameContactDataRealNameEvidenceResults,
+    RealNameContactDataRealNameEvidence,
     BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWordsMatchedSensitiveWord,
     BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWords,
     BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResult,

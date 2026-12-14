@@ -10,9 +10,9 @@ class QueryDomainSpecialBizDetailRequest(DaraModel):
         biz_id: int = None,
         user_client_ip: str = None,
     ):
-        # The business ID.
+        # The service ID.
         self.biz_id = biz_id
-        # The IP address of the client.
+        # The client IP address.
         self.user_client_ip = user_client_ip
 
     def validate(self):

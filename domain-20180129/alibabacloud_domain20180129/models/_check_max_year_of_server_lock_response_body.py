@@ -10,9 +10,9 @@ class CheckMaxYearOfServerLockResponseBody(DaraModel):
         max_year: int = None,
         request_id: str = None,
     ):
-        # Maximum number of years that can be purchased.
+        # The maximum number of years for which the domain name can be purchased.
         self.max_year = max_year
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

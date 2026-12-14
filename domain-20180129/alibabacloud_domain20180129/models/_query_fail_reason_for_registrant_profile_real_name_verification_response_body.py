@@ -13,9 +13,9 @@ class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody(DaraMo
         data: List[main_models.QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData] = None,
         request_id: str = None,
     ):
-        # The List of reasons why identity verification failed the Review.
+        # The list of reasons for the real-name verification failure.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -58,11 +58,11 @@ class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData(Da
         date: str = None,
         fail_reason: str = None,
     ):
-        # The Review Date.
+        # The date of the verification. The format is YYYY-MM-DD HH:mm:ss.
         self.date = date
-        # The reason why identity verification failed the Review.
+        # The reason for the real-name verification failure.
         # 
-        # For Solutions after identity verification fails the Review, see [Reasons for identity verification failure and Solutions](https://help.aliyun.com/document_detail/35885.html).
+        # For more information about how to handle a real-name verification failure, see [Reasons for real-name verification failures and solutions](https://help.aliyun.com/document_detail/35885.html).
         self.fail_reason = fail_reason
 
     def validate(self):

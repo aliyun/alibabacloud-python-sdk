@@ -10,6 +10,7 @@ from darabonba.model import DaraModel
 class QueryDomainByInstanceIdResponseBody(DaraModel):
     def __init__(
         self,
+        auto_renew_enabled: str = None,
         cnnic_privacy_service_status: str = None,
         dns_list: main_models.QueryDomainByInstanceIdResponseBodyDnsList = None,
         domain_group_id: int = None,
@@ -35,6 +36,7 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
         registrant_organization: str = None,
         registrant_type: str = None,
         registrant_updating_status: str = None,
+        registrar: str = None,
         registration_date: str = None,
         registration_date_long: int = None,
         remark: str = None,
@@ -48,146 +50,122 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
         zh_registrant_name: str = None,
         zh_registrant_organization: str = None,
     ):
+        # Indicates whether auto-renewal is enabled.
+        self.auto_renew_enabled = auto_renew_enabled
+        # The CNNIC registry privacy protection status.
         self.cnnic_privacy_service_status = cnnic_privacy_service_status
         self.dns_list = dns_list
-        # The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+        # The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
         self.domain_group_id = domain_group_id
         # The name of the domain name group.
         self.domain_group_name = domain_group_name
+        # The lifecycle status of the domain name. Possible values include REGISTRATION_GRACE_PERIOD (registration grace period), ACTIVE (normal), RENEWAL_GRACE_PERIOD (renewal grace period), REDEMPTION_PERIOD (redemption period), PENDING_DELETE (pending deletion), and EXPIRED (expired). The enumerated values may be extended. Do not rely solely on the current values to implement business logic.
         self.domain_lifecycle_status = domain_lifecycle_status
-        # The domain name.
+        # The queried domain name.
         self.domain_name = domain_name
         # Indicates whether the domain name privacy protection service is enabled.
         self.domain_name_proxy_service = domain_name_proxy_service
-        # The status of the domain name review. Valid values:
-        # 
-        # - **NONAUDIT**: The domain name is not verified.
-        # 
-        # - **SUCCEED**: The domain name is verified.
-        # 
-        # - **FAILED**: The domain name fails to be verified.
-        # 
-        # - **AUDITING**: The domain name is being verified.
+        # The naming review status of the domain name. Valid values:
+        # - **NONAUDIT**: not reviewed
+        # - **SUCCEED**: approved
+        # - **FAILED**: review failed
+        # - **AUDITING**: under review
         self.domain_name_verification_status = domain_name_verification_status
         # The status of the domain name. Valid values:
         # 
-        # - 1: The domain name needs to be renewed.
-        # 
-        # - 2: The domain name needs to be redeemed.
-        # 
-        # - 3: The domain name is normal.
+        # - 1: renewal required                                 
+        # - 2: redemption required                                 
+        # - 3: normal
         self.domain_status = domain_status
         # The type of the domain name. Valid values:
         # 
-        # - New gTLD.
-        # 
-        # - gTLD.
-        # 
-        # - ccTLD.
+        # - New gTLD                                 
+        # - gTLD                                 
+        # - ccTLD
         self.domain_type = domain_type
         # The email address of the domain name registrant.
         self.email = email
-        # Indicates whether the DNS resolution for the domain name is suspended. Valid values:
+        # Indicates whether the domain name resolution is suspended. Valid values:
         # 
-        # - **false**: The DNS resolution for the domain name is not suspended.
-        # 
-        # - **true**: The DNS resolution for the domain name is suspended.
+        # - **false**: The domain name resolution is not suspended.
+        # - **true**: The domain name resolution is suspended.
         self.email_verification_client_hold = email_verification_client_hold
         # Indicates whether the email address of the domain name registrant is verified. Valid values:
-        # 
         # - **0**: The email address is not verified.
-        # 
         # - **1**: The email address is verified.
         self.email_verification_status = email_verification_status
-        # The number of days from the expiration date to the current date.
+        # The difference in days between the expiration date of the domain name and the current time.
         self.expiration_curr_date_diff = expiration_curr_date_diff
-        # The expiration date of the domain name.
+        # The expiration time of the queried domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.expiration_date = expiration_date
-        # The expiration timestamp of the domain name.
+        # The timestamp of the expiration time.
         self.expiration_date_long = expiration_date_long
         # The expiration status of the domain name. Valid values:
-        # 
-        # - **1**: The domain name has not expired.
-        # 
-        # - **2**: The domain name has expired.
+        # - **1**: The domain name is not expired.
+        # - **2**: The domain name is expired.
         self.expiration_date_status = expiration_date_status
         # The instance ID of the domain name.
         self.instance_id = instance_id
-        # Indicates whether the domain name is a premium domain name. Valid values:
-        # 
-        # - **true**: a premium domain name.
-        # 
-        # - **false**: not a premium domain name.
+        # Indicates whether the domain name is a premium word. Valid values:
+        # - **true**: The domain name is a premium word.
+        # - **false**: The domain name is not a premium word.
         self.premium = premium
+        # The domain name privacy service status.
         self.privacy_service_status = privacy_service_status
         # The real-name verification status of the domain name. Valid values:
+        # - **NONAUDIT**: not reviewed
+        # - **SUCCEED**: approved
+        # - **FAILED**: review failed
+        # - **AUDITING**: under review
         # 
-        # - **NONAUDIT**: The real-name verification is not performed.
-        # 
-        # - **SUCCEED**: The real-name verification is successful.
-        # 
-        # - **FAILED**: The real-name verification fails.
-        # 
-        # - **AUDITING**: The real-name verification is in progress.
-        # 
-        # > The real-name verification status of a domain name is a composite status of domain name review and real-name verification. The real-name verification of a domain name is successful only when both the domain name review and real-name verification are successful.
+        # > The real-name verification status is a combination of the domain name naming review status and the real-name verification status. Real-name verification is considered successful only when both the domain name naming review and the real-name verification are approved.
         self.real_name_status = real_name_status
-        # The name of the contact person.
+        # The name of the contact.
         self.registrant_name = registrant_name
-        # The registrant of the domain name.
+        # The domain name registrant organization.
         self.registrant_organization = registrant_organization
         # The type of the domain name registrant. Valid values:
-        # 
-        # - **1**: an individual.
-        # 
-        # - **2**: an enterprise.
+        # - **1**: individual
+        # - **2**: organization
         self.registrant_type = registrant_type
-        # The status of the domain name registrant. Valid values:
-        # 
-        # - **PENDING**: The information about the domain name registrant is being modified.
-        # 
-        # - **NORMAL**: The information about the domain name registrant is not being modified.
+        # The modification status of the domain name registrant. Valid values:
+        # - **PENDING**: The information of the domain name registrant is being modified.
+        # - **NORMAL**: normal
         self.registrant_updating_status = registrant_updating_status
-        # The registration date of the domain name.
+        # The registrar.
+        self.registrar = registrar
+        # The registration time of the domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.registration_date = registration_date
-        # The registration timestamp of the domain name.
+        # The timestamp of the registration time.
         self.registration_date_long = registration_date_long
-        # The remarks of the domain name.
+        # The remark of the domain name.
         self.remark = remark
         # The request ID.
         self.request_id = request_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         self.tag = tag
-        # The status of the domain name transfer. Valid values:
-        # 
-        # - **NORMAL**: The domain name is not being transferred out of Alibaba Cloud.
-        # 
-        # - **PENDING**: The domain name is being transferred out of Alibaba Cloud.
+        # The transfer-out status of the domain name. Valid values:
+        # - **NORMAL**: normal
+        # - **PENDING**: being transferred out of Alibaba Cloud
         self.transfer_out_status = transfer_out_status
-        # The status of the domain name transfer lock. Valid values:
-        # 
-        # - **NONE_SETTING**: The domain name transfer lock is not enabled.
-        # 
-        # - **OPEN**: The domain name transfer lock is enabled.
-        # 
-        # - **CLOSE**: The domain name transfer lock is disabled.
+        # The status of the lock to transfer a domain name to another Alibaba Cloud account. Valid values:
+        # - **NONE_SETTING**: Settings not configured
+        # - **OPEN**: enabled
+        # - **CLOSE**: shutdown
         self.transfer_prohibition_lock = transfer_prohibition_lock
-        # The status of the security lock for the domain name. Valid values:
-        # 
-        # - **NONE_SETTING**: The security lock is not enabled.
-        # 
-        # - **OPEN**: The security lock is enabled.
-        # 
-        # - **CLOSE**: The security lock is disabled.
+        # The update prohibition lock status of the domain name. Valid values:
+        # - **NONE_SETTING**: not set
+        # - **OPEN**: enabled
+        # - **CLOSE**: disabled
         self.update_prohibition_lock = update_prohibition_lock
-        # The user ID (UID) of the Alibaba Cloud account.
+        # The ID of the Alibaba Cloud user (Alibaba Cloud account UID).
         self.user_id = user_id
-        # The contact person in Chinese.
+        # The Chinese name of the contact.
         # 
         # > This parameter is applicable only to the China site.
         self.zh_registrant_name = zh_registrant_name
-        # The registrant of the domain name in Chinese.
+        # The Chinese name of the domain name registrant.
         # 
         # > This parameter is applicable only to the China site.
         self.zh_registrant_organization = zh_registrant_organization
@@ -203,6 +181,9 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_renew_enabled is not None:
+            result['AutoRenewEnabled'] = self.auto_renew_enabled
+
         if self.cnnic_privacy_service_status is not None:
             result['CnnicPrivacyServiceStatus'] = self.cnnic_privacy_service_status
 
@@ -278,6 +259,9 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
         if self.registrant_updating_status is not None:
             result['RegistrantUpdatingStatus'] = self.registrant_updating_status
 
+        if self.registrar is not None:
+            result['Registrar'] = self.registrar
+
         if self.registration_date is not None:
             result['RegistrationDate'] = self.registration_date
 
@@ -318,6 +302,9 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AutoRenewEnabled') is not None:
+            self.auto_renew_enabled = m.get('AutoRenewEnabled')
+
         if m.get('CnnicPrivacyServiceStatus') is not None:
             self.cnnic_privacy_service_status = m.get('CnnicPrivacyServiceStatus')
 
@@ -393,6 +380,9 @@ class QueryDomainByInstanceIdResponseBody(DaraModel):
 
         if m.get('RegistrantUpdatingStatus') is not None:
             self.registrant_updating_status = m.get('RegistrantUpdatingStatus')
+
+        if m.get('Registrar') is not None:
+            self.registrar = m.get('Registrar')
 
         if m.get('RegistrationDate') is not None:
             self.registration_date = m.get('RegistrationDate')

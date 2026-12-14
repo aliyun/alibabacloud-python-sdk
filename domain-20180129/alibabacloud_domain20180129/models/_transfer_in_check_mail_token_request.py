@@ -11,7 +11,7 @@ class TransferInCheckMailTokenRequest(DaraModel):
         token: str = None,
         user_client_ip: str = None,
     ):
-        # The language of the error message returned by the operation. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         # 

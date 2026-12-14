@@ -14,25 +14,25 @@ class QueryTaskListRequest(DaraModel):
         page_size: int = None,
         user_client_ip: str = None,
     ):
-        # Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+        # The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.begin_create_time = begin_create_time
-        # End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+        # The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
         self.end_create_time = end_create_time
-        # Language for API error messages. Valid values:  
-        # - **zh**: Chinese.  
-        # - **en**: English.  
+        # The language of the error message returned by the API. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # Page number for paging.
+        # The page number.
         # 
         # This parameter is required.
         self.page_num = page_num
-        # Page size for paging.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # User IP address.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

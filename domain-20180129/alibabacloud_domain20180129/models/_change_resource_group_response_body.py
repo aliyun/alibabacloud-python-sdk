@@ -10,11 +10,11 @@ class ChangeResourceGroupResponseBody(DaraModel):
         request_id: str = None,
         result: str = None,
     ):
-        # The unique ID of this request.
+        # The unique ID of the request.
         self.request_id = request_id
-        # Operation result. Valid values:
-        # - **true**: The operation succeeded.
-        # - **false**: The operation failed.
+        # The result of the operation. Valid values:
+        # - **true**: The operation is successful.
+        # - **false**: The operation fails.
         self.result = result
 
     def validate(self):

@@ -15,13 +15,13 @@ class SubmitEmailVerificationResponseBody(DaraModel):
         request_id: str = None,
         success_list: List[main_models.SubmitEmailVerificationResponseBodySuccessList] = None,
     ):
-        # List of emails for which verification messages already exist.
+        # The list of email addresses for which verification emails already exist.
         self.exist_list = exist_list
-        # List of emails for which verification messages failed to send.
+        # The list of email addresses for which verification emails failed to be sent.
         self.fail_list = fail_list
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # List of emails for which verification messages were sent successfully.
+        # The list of email addresses for which verification emails were successfully sent.
         self.success_list = success_list
 
     def validate(self):
@@ -95,11 +95,11 @@ class SubmitEmailVerificationResponseBodySuccessList(DaraModel):
         email: str = None,
         message: str = None,
     ):
-        # Returned code.
+        # The returned code.
         self.code = code
-        # Email address for verification.
+        # The email address to be verified.
         self.email = email
-        # Returned message.
+        # The returned message.
         self.message = message
 
     def validate(self):
@@ -143,7 +143,7 @@ class SubmitEmailVerificationResponseBodyFailList(DaraModel):
     ):
         # The returned code.
         self.code = code
-        # Email address for verification.
+        # The email address to be verified.
         self.email = email
         # The returned message.
         self.message = message
@@ -187,11 +187,11 @@ class SubmitEmailVerificationResponseBodyExistList(DaraModel):
         email: str = None,
         message: str = None,
     ):
-        # Returned code.
+        # The returned code.
         self.code = code
-        # Email address for verification.
+        # The email address to be verified.
         self.email = email
-        # Returned message.
+        # The returned message.
         self.message = message
 
     def validate(self):

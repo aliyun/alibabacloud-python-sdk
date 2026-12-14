@@ -12,25 +12,23 @@ class CancelDomainVerificationRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # The action type. Valid values:
-        # 
-        # *   **DOMAINAUDIT**: review a domain name review.
-        # *   **AUDITCONTACT**: review a contact.
+        # The type of the operation. Valid values:
+        # - **DOMAINAUDIT**: Domain name audit.
+        # - **AUDITCONTACT**: Contact audit.
         # 
         # This parameter is required.
         self.action_type = action_type
-        # Thee instance ID of the domain name. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation to query the instance ID.
+        # The ID of the domain name instance. You can obtain the ID by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language of the error message to return if the request fails. Valid values:
-        # 
-        # *   **zh**: Chinese.
-        # *   **en**: English.
+        # The language of the error message returned by the API operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # The IP address of the client. Set the value to **127.0.0.1**.
+        # The user IP address. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

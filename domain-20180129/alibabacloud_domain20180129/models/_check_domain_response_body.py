@@ -19,31 +19,31 @@ class CheckDomainResponseBody(DaraModel):
         request_id: str = None,
         static_price_info: main_models.CheckDomainResponseBodyStaticPriceInfo = None,
     ):
-        # Indicates whether the domain name can be registered. Valid values:  
-        # - **1**: Registrable.  
-        # - **3**: Pre-registration.  
-        # - **4**: Deletion reservation available.  
-        # - **0**: Not registrable.  
-        # - **-1**: Abnormal.  
-        # - **-2**: Registration paused.  
+        # Indicates whether the domain name can be registered. Valid values:
+        # - **1**: Available for registration.
+        # - **3**: Pre-registration.
+        # - **4**: Available for deletion back-order.
+        # - **0**: Unavailable for registration.
+        # - **-1**: Exception.
+        # - **-2**: Registration suspended.
         # - **-3**: Blacklisted.
         self.avail = avail
         # The queried domain name.
         self.domain_name = domain_name
-        # Indicates whether dynamic pricing is enabled. Valid values:  
-        # - **true**: Yes.  
+        # Indicates whether dynamic pricing is enabled. Valid values:
+        # - **true**: Yes.
         # - **false**: No.
         self.dynamic_check = dynamic_check
-        # Indicates whether the domain name is a premium term. Valid values:  
-        # - **true**: Yes.  
+        # Indicates whether the domain name is a premium domain name. Valid values:
+        # - **true**: Yes.
         # - **false**: No.
         self.premium = premium
-        # Registration price for premium domain names.
+        # The registration price of the premium domain name.
         self.price = price
-        # The reason for non-registrability returned by the domain name registry.  
-        # > The reason may vary depending on the domain name registry.
+        # The reason why the domain name cannot be registered, returned by the domain name registry.
+        # > The reason varies depending on the domain name registry.
         self.reason = reason
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
         self.static_price_info = static_price_info
 

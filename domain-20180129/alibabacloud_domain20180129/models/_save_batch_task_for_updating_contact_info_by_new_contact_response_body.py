@@ -10,9 +10,9 @@ class SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody(DaraModel):
         request_id: str = None,
         task_no: str = None,
     ):
-        # Unique request access token.
+        # The unique request ID.
         self.request_id = request_id
-        # Job number.
+        # The task ID.
         self.task_no = task_no
 
     def validate(self):

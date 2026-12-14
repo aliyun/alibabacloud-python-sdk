@@ -19,31 +19,31 @@ class QueryServerLockResponseBody(DaraModel):
         start_date: str = None,
         user_id: str = None,
     ):
-        # Domain instance ID.
+        # The domain name instance ID.
         self.domain_instance_id = domain_instance_id
         # The queried domain name.
         self.domain_name = domain_name
-        # Expiration Time.
+        # The expiration time. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.expire_date = expire_date
-        # Creation Time.
+        # The creation time.
         self.gmt_create = gmt_create
-        # Updated At.
+        # The last modification time.
         self.gmt_modified = gmt_modified
-        # Registry lock instance ID.
+        # The registry lock instance ID.
         self.lock_instance_id = lock_instance_id
-        # Lock product ID.
+        # The ID of the lock product.
         self.lock_product_id = lock_product_id
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Registry lock status. Valid values:
+        # The status of the registry lock. Valid values:
         # 
-        # - 1: Disabled
+        # - 1: Not enabled
         # - 2: Enabled
-        # - 3: Shutdown
+        # - 3: Disabled
         self.server_lock_status = server_lock_status
-        # The time when the lock takes effect.
+        # The time when the lock takes effect. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
         self.start_date = start_date
-        # User UID.
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):

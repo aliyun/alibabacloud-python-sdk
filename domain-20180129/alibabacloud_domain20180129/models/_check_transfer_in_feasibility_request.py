@@ -12,19 +12,19 @@ class CheckTransferInFeasibilityRequest(DaraModel):
         transfer_authorization_code: str = None,
         user_client_ip: str = None,
     ):
-        # The domain name to be validated.
+        # The domain name to be checked.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The language of the error message returned by the API. Valid values:
-        # - **zh**: Chinese
-        # - **en**: English
+        # The language of the error message returned by the API operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # The transfer-in password for the domain name.
+        # The transfer authorization code of the domain name.
         self.transfer_authorization_code = transfer_authorization_code
-        # The user IP address. You can set it to **127.0.0.1**.
+        # The IP address of the client. You can set this parameter to **127.0.0.1**.
         self.user_client_ip = user_client_ip
 
     def validate(self):

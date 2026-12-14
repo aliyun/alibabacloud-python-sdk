@@ -13,21 +13,21 @@ class SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDReques
         registrant_profile_id: int = None,
         user_client_ip: str = None,
     ):
-        # The domain name to submit for real-name verification.
+        # The domain name for which you want to submit a real-name verification task.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The ID of the domain name instance.
+        # The instance ID of the domain name.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language of the error message to return. Valid values: `zh` (Chinese) and `en` (English). Default value: `en`.
+        # The language of the error messages returned by the API. Valid values: zh: Chinese. en: English. Default value: en.
         self.lang = lang
-        # The ID of the registrant profile to use for real-name verification.
+        # The ID of the domain name registrant profile used for real-name verification.
         # 
         # This parameter is required.
         self.registrant_profile_id = registrant_profile_id
-        # The IP address of the client that makes the request.
+        # The IP address of the user client.
         self.user_client_ip = user_client_ip
 
     def validate(self):

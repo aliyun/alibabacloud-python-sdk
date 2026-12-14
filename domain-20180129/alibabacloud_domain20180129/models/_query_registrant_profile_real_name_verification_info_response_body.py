@@ -16,29 +16,29 @@ class QueryRegistrantProfileRealNameVerificationInfoResponseBody(DaraModel):
         request_id: str = None,
         submission_date: str = None,
     ):
-        # The Base64-encoded image of the identity verification documents.
+        # The Base64-encoded image of the real-name verification material.
         self.identity_credential = identity_credential
-        # The certificate number used for identity verification.
+        # The certificate number for real-name verification.
         self.identity_credential_no = identity_credential_no
-        # The type of certificate used for identity verification. Valid values:  
-        # - **SFZ**: Identity card.  
-        # - **HZ**: Passport.  
-        # - **YYZZ**: Business license.  
-        # - **ORG**: Organization code certificate.  
-        # - **XYDM**: Unified Social Credit Code certificate.  
-        # - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.  
+        # The type of the certificate used for real-name verification. Valid values:
+        # - **SFZ**: Resident identity card.
+        # - **HZ**: Passport.
+        # - **YYZZ**: Business license.
+        # - **ORG**: Organization code certificate.
+        # - **XYDM**: Unified social credit code certificate.
+        # - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
         # 
-        # > For more certificate types, see [Certificate Types Supported for Identity Verification](https://help.aliyun.com/document_detail/72209.html).
+        # > For more information about certificate types, see [Certificate types that support real-name verification](https://help.aliyun.com/document_detail/72209.html).
         self.identity_credential_type = identity_credential_type
-        # The download URL of the identity verification image.
+        # The download URL of the real-name verification image.
         self.identity_credential_url = identity_credential_url
-        # The update time of the identity verification documents.
+        # The time when the real-name verification material was updated.
         self.modification_date = modification_date
-        # The ID of the queried information template.
+        # The ID of the queried registrant profile.
         self.registrant_profile_id = registrant_profile_id
         # The request ID.
         self.request_id = request_id
-        # The submission time of the identity verification documents.
+        # The time when the real-name verification material was submitted.
         self.submission_date = submission_date
 
     def validate(self):

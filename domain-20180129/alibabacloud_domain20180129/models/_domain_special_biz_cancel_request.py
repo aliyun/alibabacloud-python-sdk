@@ -14,7 +14,7 @@ class DomainSpecialBizCancelRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The IP address of the client.
+        # The IP address of the user client.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -14,17 +14,20 @@ class ConfirmTransferInEmailRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # Domain name list
+        # The list of domain names.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # Mailbox
+        # The email address.
         # 
         # This parameter is required.
         self.email = email
-        # Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.
+        # The language of the error message returned by the API. Valid values:
+        # - zh: Chinese.
+        # - en: English.
+        # Default value: en.
         self.lang = lang
-        # User IP
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

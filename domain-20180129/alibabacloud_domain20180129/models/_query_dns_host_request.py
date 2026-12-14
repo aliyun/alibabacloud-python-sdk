@@ -11,19 +11,17 @@ class QueryDnsHostRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # The ID of the domain name instance. Call the QueryDomainList API to obtain this ID.
+        # The instance ID of the domain name. You can obtain the ID by calling the QueryDomainList operation.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The language for returned error messages. Valid values:
-        # 
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
-        # 
         # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # The user\\"s IP address.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

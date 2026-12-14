@@ -57,15 +57,15 @@ class CheckIntlFixPriceDomainStatusResponseBodyModule(DaraModel):
     ):
         # The currency. Valid values:
         # 
-        # - RMB: Chinese Yuan.
+        # - RMB: RMB.
         # 
-        # - USD: US Dollar.
+        # - USD: USD.
         self.currency = currency
-        # The expiration date of the domain name. After this date, the domain name requires renewal.
+        # The expiration date of the domain name. After this time, the domain name must be renewed. The value is a UNIX timestamp in seconds.
         self.dead_date = dead_date
         # The domain name.
         self.domain = domain
-        # The sale deadline of the domain name. After this time, the domain name is no longer available for sale.
+        # The end time of the domain name sale. After this time, the domain name is no longer available for sale. The value is a UNIX timestamp in seconds.
         self.end_time = end_time
         # Indicates whether the domain name is a premium domain name. Valid values:
         # 
@@ -75,7 +75,7 @@ class CheckIntlFixPriceDomainStatusResponseBodyModule(DaraModel):
         self.premium = premium
         # The price.
         self.price = price
-        # The registration date of the domain name.
+        # The registration date of the domain name. The value is a UNIX timestamp in seconds.
         self.reg_date = reg_date
 
     def validate(self):

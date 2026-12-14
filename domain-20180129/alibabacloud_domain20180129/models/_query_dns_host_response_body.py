@@ -13,9 +13,9 @@ class QueryDnsHostResponseBody(DaraModel):
         dns_host_list: List[main_models.QueryDnsHostResponseBodyDnsHostList] = None,
         request_id: str = None,
     ):
-        # A list of DNS hosts.
+        # The DNS host information.
         self.dns_host_list = dns_host_list
-        # A unique ID for the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -60,7 +60,7 @@ class QueryDnsHostResponseBodyDnsHostList(DaraModel):
     ):
         # The DNS name.
         self.dns_name = dns_name
-        # A list of IP addresses.
+        # The list of IP addresses corresponding to the DNS host.
         self.ip_list = ip_list
 
     def validate(self):

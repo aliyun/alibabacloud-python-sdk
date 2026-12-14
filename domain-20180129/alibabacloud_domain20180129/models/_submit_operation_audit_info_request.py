@@ -13,21 +13,21 @@ class SubmitOperationAuditInfoRequest(DaraModel):
         id: int = None,
         lang: str = None,
     ):
-        # The information to be reviewed. The displayed information varies by business type.
+        # The information to be audited. The displayed information varies based on the business type.
         self.audit_info = audit_info
         # The business type. Valid values:
         # 
-        # **1**: Transfer a domain name offline, that is, transfer the domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
+        # **1**: Offline domain name transfer. This transfers a domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
         # 
         # This parameter is required.
         self.audit_type = audit_type
-        # The domain name. You can specify one or more domain names, separated by commas (,).
+        # The domain name. You can specify one or more domain names. Separate multiple domain names with commas (,).
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The review ID.
+        # The audit ID.
         self.id = id
-        # The language of the error message returned by the API. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         # 

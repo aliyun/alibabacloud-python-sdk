@@ -28,7 +28,7 @@ class QueryTransferInListResponseBody(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # The unique request access token.
+        # The request ID.
         self.request_id = request_id
         # Total number of entries.
         self.total_item_num = total_item_num

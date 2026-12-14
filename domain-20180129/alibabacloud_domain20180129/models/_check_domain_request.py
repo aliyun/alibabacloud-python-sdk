@@ -13,23 +13,23 @@ class CheckDomainRequest(DaraModel):
         fee_period: int = None,
         lang: str = None,
     ):
-        # Domain name.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # Operation command. Valid values:  
-        # - **create**: Purchase.  
-        # - **renew**: Renewal.  
-        # - **transfer**: Transfer-in.  
-        # - **restore**: Redeem.
+        # The operation command. Valid values:
+        # - **create**: Registration.
+        # - **renew**: Renewal.
+        # - **transfer**: Transfer-in.
+        # - **restore**: Redemption.
         self.fee_command = fee_command
-        # Currency type. Valid value: **USD** (US Dollar).
+        # The currency type. Valid value: **USD** (US dollar).
         self.fee_currency = fee_currency
-        # Registration period in years. Unit: **year**. Valid range: **1** to **10** years.
+        # The purchase period in **years**. Valid values: **1** to **10**.
         self.fee_period = fee_period
-        # Language of error messages returned by the API. Valid values:  
-        # - **zh**: Chinese.  
-        # - **en**: English.  
+        # The language of the error message returned by the operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang

@@ -32,65 +32,65 @@ class SaveBatchTaskForUpdatingContactInfoByNewContactRequest(DaraModel):
         zh_registrant_name: str = None,
         zh_registrant_organization: str = None,
     ):
-        # Specific address.
+        # The detailed address.
         self.address = address
-        # City.
+        # The city.
         self.city = city
-        # Contact type. Valid values:  
-        # - **registrant**: Registrant.  
-        # - **admin**: Administrator.  
-        # - **billing**: Billing contact.  
+        # The contact type. Valid values:
+        # - **registrant**: Domain name registrant.
+        # - **admin**: Administrator.
+        # - **billing**: Billing contact.
         # - **tech**: Technical contact.
         # 
         # This parameter is required.
         self.contact_type = contact_type
-        # Country code, such as **CN** or **US**.
+        # The country code, such as **CN** or **US**.
         self.country = country
-        # Domain name list.
+        # The list of domain names.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # Mailbox.
+        # The email address.
         self.email = email
-        # Language of error messages returned by the API. Valid values:  
-        # - **zh**: Chinese.  
-        # - **en**: English.  
+        # The language of the error message returned by the API operation. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # Postal code.
+        # The postal code.
         self.postal_code = postal_code
-        # Province.
+        # The province.
         self.province = province
-        # Contact name.
+        # The name of the contact.
         self.registrant_name = registrant_name
-        # Registrant organization name.
+        # The name of the registrant.
         self.registrant_organization = registrant_organization
-        # Domain registrant type. Valid values:  
-        # - **1**: Individual.  
+        # The registrant type. Valid values:
+        # - **1**: Individual.
         # - **2**: Enterprise.
         # 
         # This parameter is required.
         self.registrant_type = registrant_type
-        # Telephone country code.
+        # The country code of the phone number.
         self.tel_area = tel_area
-        # Extension number.
+        # The extension number.
         self.tel_ext = tel_ext
-        # Telephone number.
+        # The phone number.
         self.telephone = telephone
-        # Whether to add a transfer-out prohibition restriction. This parameter only takes effect when **ContactType** is **registrant**, indicating whether the domain name is restricted from transfer-out for 60 days after the registrant is modified. The default value is **false**, which means transfer-out is not restricted.
+        # Specifies whether to add a transfer prohibition lock. This parameter takes effect only when **ContactType** is set to **registrant**, and specifies whether to restrict the domain name from being transferred out within 60 days after the registrant is modified. Default value: **false**, which indicates that the transfer-out is not restricted.
         self.transfer_out_prohibited = transfer_out_prohibited
-        # User IP.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
-        # Chinese address.
+        # The address in Chinese.
         self.zh_address = zh_address
-        # Chinese city.
+        # The city name in Chinese.
         self.zh_city = zh_city
-        # Chinese province.
+        # The province name in Chinese.
         self.zh_province = zh_province
-        # Chinese contact name.
+        # The contact name in Chinese.
         self.zh_registrant_name = zh_registrant_name
-        # Chinese registrant organization name.
+        # The registrant name in Chinese.
         self.zh_registrant_organization = zh_registrant_organization
 
     def validate(self):

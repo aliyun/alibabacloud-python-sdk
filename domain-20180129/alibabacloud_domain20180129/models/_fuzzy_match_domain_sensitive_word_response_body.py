@@ -15,11 +15,11 @@ class FuzzyMatchDomainSensitiveWordResponseBody(DaraModel):
         matched_sentive_words: main_models.FuzzyMatchDomainSensitiveWordResponseBodyMatchedSentiveWords = None,
         request_id: str = None,
     ):
-        # Indicates whether the domain name contains sensitive words. Valid values:  
-        # - **true**: The domain name contains sensitive words.  
+        # Indicates whether the domain name contains sensitive words. Valid values:
+        # - **true**: The domain name contains sensitive words.
         # - **false**: The domain name does not contain sensitive words.
         self.exist = exist
-        # The domain name keyword that was passed in.
+        # The input domain name keyword.
         self.keyword = keyword
         self.matched_sentive_words = matched_sentive_words
         # The request ID.

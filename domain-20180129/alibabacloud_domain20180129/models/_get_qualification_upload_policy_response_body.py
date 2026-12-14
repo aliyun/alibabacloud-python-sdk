@@ -16,21 +16,21 @@ class GetQualificationUploadPolicyResponseBody(DaraModel):
         request_id: str = None,
         signature: str = None,
     ):
-        # Access ID.
+        # The access ID.
         self.accessid = accessid
-        # File path.
+        # The file directory.
         self.dir = dir
-        # Expiration time.
+        # The expiration time.
         self.expire = expire
-        # OSS Endpoint.
+        # The OSS endpoint.
         self.host = host
-        # Encryption policy.
+        # The encryption policy.
         self.policy = policy
-        # File prefix.
+        # The file prefix.
         self.prefix = prefix
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Signature data.
+        # The signature data.
         self.signature = signature
 
     def validate(self):

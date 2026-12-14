@@ -13,9 +13,9 @@ class QueryFailReasonForDomainRealNameVerificationResponseBody(DaraModel):
         data: List[main_models.QueryFailReasonForDomainRealNameVerificationResponseBodyData] = None,
         request_id: str = None,
     ):
-        # List of reasons for identity verification failure.
+        # The list of reasons for domain name real-name verification failures.
         self.data = data
-        # Unique request access token.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -59,15 +59,15 @@ class QueryFailReasonForDomainRealNameVerificationResponseBodyData(DaraModel):
         domain_name_verification_status: str = None,
         fail_reason: str = None,
     ):
-        # Date.
+        # The date. The format is YYYY-MM-DD HH:mm:ss.
         self.date = date
-        # Review Status. Valid values:  
-        # - **NONAUDIT**: Not authenticated.  
-        # - **SUCCEED**: Succeeded.  
-        # - **FAILED**: Review failed.  
+        # The naming review status. Valid values:
+        # - **NONAUDIT**: Not verified.
+        # - **SUCCEED**: Succeeded.
+        # - **FAILED**: Review failed.
         # - **AUDITING**: Under review.
         self.domain_name_verification_status = domain_name_verification_status
-        # Reason for real-name verification failure.
+        # The reason for the domain name real-name verification failure.
         self.fail_reason = fail_reason
 
     def validate(self):

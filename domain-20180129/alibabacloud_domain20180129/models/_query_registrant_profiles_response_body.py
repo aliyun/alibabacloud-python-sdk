@@ -21,22 +21,22 @@ class QueryRegistrantProfilesResponseBody(DaraModel):
     ):
         # The current page number.
         self.current_page_num = current_page_num
-        # Indicates whether there is a next page. Valid values:
+        # Specifies whether a next page exists. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.next_page = next_page
-        # The number of records per page. Default value: **0**. Maximum value: **5000**.
+        # The number of entries per page. Default value: **0**. Maximum value: **5000**.
         self.page_size = page_size
-        # Indicates whether there is a previous page. Valid values:
+        # Specifies whether a previous page exists. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.pre_page = pre_page
         self.registrant_profiles = registrant_profiles
         # The request ID.
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         # 
-        # > The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.
+        # > The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.
         self.total_item_num = total_item_num
         # The total number of pages.
         self.total_page_num = total_page_num

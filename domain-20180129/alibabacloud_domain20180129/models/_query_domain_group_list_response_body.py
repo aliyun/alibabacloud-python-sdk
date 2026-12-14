@@ -14,7 +14,7 @@ class QueryDomainGroupListResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.data = data
-        # The unique request ID.
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):

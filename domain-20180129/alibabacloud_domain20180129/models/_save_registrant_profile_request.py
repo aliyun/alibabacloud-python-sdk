@@ -67,7 +67,7 @@ class SaveRegistrantProfileRequest(DaraModel):
         # > You must specify this parameter when updating an information template. After the information template is successfully created, you can invoke the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) API to query the information template ID.
         self.registrant_profile_id = registrant_profile_id
         # Information template type. Valid values:
-        # - **common**: Common template.
+        # - **common**: General template.
         # - **cnnic**: CNNIC template.
         # 
         # > The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domain names such as ".cn" and ".中国" registered under the CNNIC domain name registry on the Alibaba Cloud international site require the CNNIC template. All other domain names use the common template.
@@ -90,7 +90,7 @@ class SaveRegistrantProfileRequest(DaraModel):
         self.zh_address = zh_address
         # City (in Chinese). Enter the name of the city where the registrant resides.
         # 
-        # > Include the word "City" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
+        # > Include the Chinese character "市" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
         self.zh_city = zh_city
         # Province (Chinese). Enter the name of the province where the registrant is located.  
         # 

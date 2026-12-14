@@ -13,25 +13,25 @@ class ChangeResourceGroupRequest(DaraModel):
         resource_type: str = None,
         user_client_ip: str = None,
     ):
-        # The language in which error messages are returned by the API. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         # 
         # Default value: **zh**.
         self.lang = lang
-        # The ID of the resource group to which you want to shift the domain name.
+        # The ID of the destination resource group.
         # 
-        # You can view the resource group ID in the [Resource Management Console](https://resourcemanager.console.aliyun.com/resource-groups).
+        # You can view the resource group ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups).
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
-        # The resource ID of the domain name.
+        # The ID of the domain name resource.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The resource type of the domain name. This parameter is fixed to “Domain” and does not need to be specified.
+        # The type of the domain name resource. Set the value to Domain. You do not need to specify this parameter.
         self.resource_type = resource_type
-        # The IP address of the user client.
+        # The IP address of the client.
         self.user_client_ip = user_client_ip
 
     def validate(self):

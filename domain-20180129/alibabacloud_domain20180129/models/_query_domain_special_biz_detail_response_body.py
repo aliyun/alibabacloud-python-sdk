@@ -25,30 +25,29 @@ class QueryDomainSpecialBizDetailResponseBody(DaraModel):
     ):
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The name of the application for which the error code is returned.
+        # The name of the application that generated the error code.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic error message.
         self.dynamic_message = dynamic_message
-        # The array of error parameters that are returned.
+        # The array of returned error parameters.
         self.error_args = error_args
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_msg = error_msg
-        # The HTTP status code that is directly returned.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # The returned data.
+        # The response object.
         self.module = module
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # 
-        # *   **true**
-        # *   **false**
+        # Indicates whether the call was successful. Valid values:
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
-        # Indicates whether to perform synchronous processing.
+        # Indicates whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -163,17 +162,17 @@ class QueryDomainSpecialBizDetailResponseBodyModule(DaraModel):
         update_time: int = None,
         user_id: str = None,
     ):
-        # The review information.
+        # The review message.
         self.audit_msg = audit_msg
         # The business name.
         self.biz_name = biz_name
-        # The business ID.
+        # The business number.
         self.biz_no = biz_no
         # The business status.
         self.biz_status = biz_status
         # The business type.
         self.biz_type = biz_type
-        # The time when the business was created.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The domain name.
         self.domain_name = domain_name
@@ -181,25 +180,25 @@ class QueryDomainSpecialBizDetailResponseBodyModule(DaraModel):
         self.domain_special_biz_contact = domain_special_biz_contact
         # The certificate information.
         self.domain_special_biz_credentials = domain_special_biz_credentials
-        # The information about the order.
+        # The order information.
         self.domain_special_order_result = domain_special_order_result
-        # The time when the business was created.
+        # The creation time.
         self.gmt_create = gmt_create
-        # The time when the business was modified.
+        # The update time.
         self.gmt_modified = gmt_modified
         # The primary key.
         self.id = id
         # The order ID.
         self.order_id = order_id
-        # The service ID.
+        # The product ID.
         self.product_id = product_id
         # The instance ID.
         self.sale_id = sale_id
-        # The business status.
+        # The business status displayed on the frontend.
         self.status = status
-        # The description of business status.
+        # The description of the business status displayed on the frontend.
         self.status_desc = status_desc
-        # The time when the business was updated.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
         # The user ID.
         self.user_id = user_id
@@ -365,9 +364,9 @@ class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult(Dara
         sale_id: str = None,
         sub_order_id: str = None,
     ):
-        # The cost type.
+        # The charge type.
         self.action_type = action_type
-        # The amount of the order.
+        # The order amount.
         self.order_amount = order_amount
         # The currency.
         self.order_currency = order_currency
@@ -375,13 +374,13 @@ class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult(Dara
         self.order_id = order_id
         # The order status.
         self.order_status = order_status
-        # The time when the order was placed.
+        # The time when the order was placed. The time is displayed in ISO 8601 format in UTC, such as 2023-09-19T14:28Z.
         self.order_time = order_time
-        # The validity period.
+        # The validity period in years.
         self.order_year = order_year
         # The instance ID.
         self.sale_id = sale_id
-        # The suborder ID.
+        # The sub-order ID.
         self.sub_order_id = sub_order_id
 
     def validate(self):
@@ -463,7 +462,7 @@ class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials(D
         holder_cert: int = None,
         sale_id: str = None,
     ):
-        # The ID of the associated workflow.
+        # The associated process ID.
         self.biz_id = biz_id
         # The certificate number.
         self.credential_no = credential_no
@@ -563,7 +562,7 @@ class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact(DaraM
         tel_main: str = None,
         vsp_contact_id: str = None,
     ):
-        # The business ID.
+        # The service ID.
         self.biz_id = biz_id
         # The city.
         self.ccity = ccity
@@ -591,25 +590,27 @@ class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact(DaraM
         self.email = email
         # The extended information.
         self.extend = extend
-        # The fax country code.
+        # The country code of the fax number.
         self.fax_area = fax_area
         # The fax extension number.
         self.fax_ext = fax_ext
-        # The fax number with an area code or mobile number.
+        # The area code and fax or mobile phone number.
         self.fax_main = fax_main
-        # The mobile number.
+        # The mobile phone number.
         self.mobile = mobile
-        # The zip code.
+        # The postal code.
         self.postalcode = postalcode
-        # The contact type. Valid values: 1: individual. 2: enterprise.
+        # The registrant type. Valid values:
+        # - 1: Individual.
+        # - 2: Enterprise.
         self.reg_type = reg_type
         # The registrant ID.
         self.registrant_id = registrant_id
-        # The calling code of the country or region where the domain name contact is located.
+        # The country code of the phone number.
         self.tel_area = tel_area
-        # The telephone extension number.
+        # The phone extension number.
         self.tel_ext = tel_ext
-        # The landline number with an area code or mobile number.
+        # The area code and landline or mobile phone number.
         self.tel_main = tel_main
         # The VSP contact ID.
         self.vsp_contact_id = vsp_contact_id

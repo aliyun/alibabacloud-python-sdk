@@ -13,9 +13,9 @@ class QueryFailingReasonListForQualificationResponseBody(DaraModel):
         data: List[main_models.QueryFailingReasonListForQualificationResponseBodyData] = None,
         request_id: str = None,
     ):
-        # List of domain name qualification verification failures.
+        # The list of domain name qualification verification failures.
         self.data = data
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -58,9 +58,9 @@ class QueryFailingReasonListForQualificationResponseBodyData(DaraModel):
         date: str = None,
         fail_reason: str = None,
     ):
-        # Review date.
+        # The verification date. The format is YYYY-MM-DD HH:mm:ss.
         self.date = date
-        # Reason for domain name qualification verification failure.
+        # The reason for the domain name qualification verification failure.
         self.fail_reason = fail_reason
 
     def validate(self):

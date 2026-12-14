@@ -10,7 +10,7 @@ class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponseBody(DaraMod
         request_id: str = None,
         task_no: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The task ID.
         self.task_no = task_no

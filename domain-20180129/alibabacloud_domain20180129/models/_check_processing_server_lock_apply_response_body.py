@@ -10,12 +10,12 @@ class CheckProcessingServerLockApplyResponseBody(DaraModel):
         exists: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether the domain name has a registry lock service request with the **Processing** status at the domain name registry. Valid values:
+        # Indicates whether a registry lock application for the domain name is in the **processing** state. Valid values:
         # 
-        # - true: exists
-        # - false: does not exist
+        # - true: Yes.
+        # - false: No.
         self.exists = exists
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

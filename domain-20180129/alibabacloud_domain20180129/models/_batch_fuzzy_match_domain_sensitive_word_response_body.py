@@ -160,8 +160,6 @@ class BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultList
 
         return self
 
-
-
 class BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWordsMatchedSensitiveWord(DaraModel):
     def __init__(
         self,

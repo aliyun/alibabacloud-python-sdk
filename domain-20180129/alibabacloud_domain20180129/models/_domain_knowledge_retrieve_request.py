@@ -11,13 +11,13 @@ class DomainKnowledgeRetrieveRequest(DaraModel):
         keyword: str = None,
         site: str = None,
     ):
-        # Le nombre de résultats à renvoyer.
+        # The number of retrieve results that need to be returned.
         self.global_top_n = global_top_n
-        # Les mots-clés à récupérer.
+        # Keywords to be retrieved.
         # 
         # This parameter is required.
         self.keyword = keyword
-        # Les sites de la base de connaissances à interroger, y compris cn pour le national, intl pour l\\"international et all pour tous.
+        # Search knowledge base sites, including domestic cn, international intl, and all.
         self.site = site
 
     def validate(self):

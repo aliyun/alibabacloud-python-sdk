@@ -12,10 +12,10 @@ class CheckMaxYearOfServerLockRequest(DaraModel):
         lang: str = None,
         user_client_ip: str = None,
     ):
-        # Type of purchase operation. Valid values:
+        # The service type to purchase. Valid values:
         # 
-        # - activate: new registration
-        # - renew: renewal
+        # - activate: New registration
+        # - renew: Renewal
         # 
         # This parameter is required.
         self.check_action = check_action
@@ -23,14 +23,14 @@ class CheckMaxYearOfServerLockRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # Language of error messages returned by the API. Valid values:
+        # The language of the error message returned by the API operation. Valid values:
         # 
         # - zh: Chinese
         # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # User IP address.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
 
     def validate(self):

@@ -35,7 +35,7 @@ class QueryArtExtensionResponseBody(DaraModel):
         self.object_type = object_type
         # Reference.
         self.reference = reference
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
         # Art subject.
         self.subject = subject

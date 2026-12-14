@@ -18,32 +18,32 @@ class QueryOperationAuditInfoDetailResponseBody(DaraModel):
         request_id: str = None,
         update_time: int = None,
     ):
-        # Review information.
+        # The audit information.
         self.audit_info = audit_info
-        # Review Status. Valid values:  
-        # - **0**: Pending supplementary information.  
-        # - **1**, **2**, **3**, **4**: Under review.  
-        # - **5**: Review failed.  
-        # - **6**: Review succeeded.  
+        # The audit status. Valid values:
+        # - **0**: Pending supplementary information.
+        # - **1**, **2**, **3**, **4**: Under review.
+        # - **5**: Review failed.
+        # - **6**: Review succeeded.
         # - **7**: Review canceled.
         self.audit_status = audit_status
-        # Review Type. Valid value:  
+        # The audit type. Valid values:
         # 
         # **1**: Offline domain name transfer.
         self.audit_type = audit_type
-        # Name of the reviewed business.
+        # The name of the audited business.
         self.business_name = business_name
-        # Record creation time.
+        # The time when the record was created. This value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # Domain name.
+        # The domain name.
         self.domain_name = domain_name
-        # Review record ID.
+        # The ID of the audit record.
         self.id = id
-        # Review remark.
+        # The audit remark.
         self.remark = remark
-        # Request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Record update time.
+        # The time when the record was updated. This value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

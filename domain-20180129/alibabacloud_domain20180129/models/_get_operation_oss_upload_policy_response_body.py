@@ -15,19 +15,19 @@ class GetOperationOssUploadPolicyResponseBody(DaraModel):
         request_id: str = None,
         signature: str = None,
     ):
-        # Access ID.
+        # The AccessKey ID.
         self.accessid = accessid
-        # Encrypted policy.
+        # The encoded policy.
         self.encoded_policy = encoded_policy
-        # Expiration time.
+        # The expiration time. The value is a UNIX timestamp in milliseconds.
         self.expire_time = expire_time
-        # File directory.
+        # The file path.
         self.file_dir = file_dir
-        # OSS Endpoint。
+        # The OSS endpoint.
         self.host = host
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
-        # Signature data.
+        # The signature.
         self.signature = signature
 
     def validate(self):

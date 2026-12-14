@@ -13,7 +13,7 @@ class QueryIntlFixedPriceOrderListResponseBody(DaraModel):
         module: main_models.QueryIntlFixedPriceOrderListResponseBodyModule = None,
         request_id: str = None,
     ):
-        # The response object.
+        # The returned object.
         self.module = module
         # The request ID.
         self.request_id = request_id
@@ -59,7 +59,7 @@ class QueryIntlFixedPriceOrderListResponseBodyModule(DaraModel):
         self.current_page_num = current_page_num
         # The order list data.
         self.data = data
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
         # The total number of entries.
         self.total_item_num = total_item_num
@@ -136,16 +136,15 @@ class QueryIntlFixedPriceOrderListResponseBodyModuleData(DaraModel):
         self.create_time = create_time
         # The domain name.
         self.domain = domain
-        # The order type. Valid values:
-        # - 11: international fixed-price.
+        # The order type. Valid values: 11: international fixed-price.
         self.order_type = order_type
         # The price.
         self.price = price
         # The order status. Valid values:
-        # - 5: Transaction closed.
-        # - 6: Paid.
-        # - 7: Pending production.
-        # - 9: Transaction completed.
+        # - 5: transaction closed
+        # - 6: paid
+        # - 7: pending production
+        # - 9: transaction completed
         self.status = status
         # The update time.
         self.update_time = update_time

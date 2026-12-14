@@ -18,7 +18,7 @@ class LookupTmchNoticeResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.claims = claims
-        # The TMCH notification ID.
+        # The TMCH notice ID.
         self.id = id
         # The trademark label.
         self.label = label
@@ -26,7 +26,7 @@ class LookupTmchNoticeResponseBody(DaraModel):
         self.not_after = not_after
         # The start time of the trademark notice.
         self.not_before = not_before
-        # A unique identifier for the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

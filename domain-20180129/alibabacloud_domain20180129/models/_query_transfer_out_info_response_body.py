@@ -22,7 +22,7 @@ class QueryTransferOutInfoResponseBody(DaraModel):
         self.expiration_date = expiration_date
         # Time when the transfer-out request was received from the domain name registry.
         self.pending_request_date = pending_request_date
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
         # Encoding of the transfer-out failure reason.
         self.result_code = result_code

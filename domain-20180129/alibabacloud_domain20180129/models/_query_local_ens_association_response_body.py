@@ -12,7 +12,7 @@ class QueryLocalEnsAssociationResponseBody(DaraModel):
     ):
         # The ENS address recorded in the Alibaba Cloud system.
         self.address = address
-        # Unique request access token.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

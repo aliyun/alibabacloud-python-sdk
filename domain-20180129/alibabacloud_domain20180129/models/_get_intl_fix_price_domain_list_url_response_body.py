@@ -11,7 +11,7 @@ class GetIntlFixPriceDomainListUrlResponseBody(DaraModel):
         module: main_models.GetIntlFixPriceDomainListUrlResponseBodyModule = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The response object.
         self.module = module
         # The request ID.
         self.request_id = request_id
@@ -49,7 +49,7 @@ class GetIntlFixPriceDomainListUrlResponseBodyModule(DaraModel):
         self,
         download_url: str = None,
     ):
-        # The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).
+        # The download URL for the list of international fixed-price domain names for sale.
         self.download_url = download_url
 
     def validate(self):

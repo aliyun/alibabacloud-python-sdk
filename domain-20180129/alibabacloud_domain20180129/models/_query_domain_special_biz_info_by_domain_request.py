@@ -11,7 +11,7 @@ class QueryDomainSpecialBizInfoByDomainRequest(DaraModel):
         domain_name: str = None,
         user_client_ip: str = None,
     ):
-        # The business type.
+        # The service type.
         # 
         # This parameter is required.
         self.biz_type = biz_type
@@ -19,7 +19,7 @@ class QueryDomainSpecialBizInfoByDomainRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The IP address of the client.
+        # The IP address of the user client.
         self.user_client_ip = user_client_ip
 
     def validate(self):

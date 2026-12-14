@@ -15,9 +15,9 @@ class SaveSingleTaskForApplyQuickTransferOutOpenlyRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The language of the returned error message. Valid values: zh (Chinese) and en (English). The default is en.
+        # The language of the error message returned by the API operation. Valid values: zh: Chinese. en: English. Default value: en.
         self.lang = lang
-        # The user\\"s client IP.
+        # The IP address of the user request.
         self.user_client_ip = user_client_ip
 
     def validate(self):
