@@ -10,7 +10,7 @@ class CreateAttachmentsUploadTaskRequest(DaraModel):
         file_extension: str = None,
         source_name: str = None,
     ):
-        # The lowercase file name extension without a leading dot. Supported image formats include jpg, jpeg, png, bmp, and webp. Supported document and compressed archive formats include md, markdown, pdf, doc, docx, dot, dotx, docm, dotm, rtf, odt, xls, xlsx, xlsm, csv, tsv, ppt, pptx, potx, pptm, potm, ppsm, zip, tar, gz, tgz, bz2, and xz. The actual supported formats are subject to the server-side limits. If the format is not allowed, HTTP 400 (InvalidParameter.FileExtensionNotAllowed) is returned.
+        # The lowercase file name extension without a leading dot. Supported formats include image formats (jpg, jpeg, png, bmp, and webp) and document and compressed archive formats (md, markdown, pdf, doc, docx, dot, dotx, docm, dotm, rtf, odt, xls, xlsx, xlsm, csv, tsv, ppt, pptx, potx, pptm, potm, ppsm, zip, tar, gz, tgz, bz2, and xz). The actual limits enforced by the server prevail. If the format is not allowed, HTTP 400 (InvalidParameter.FileExtensionNotAllowed) is returned.
         # 
         # This parameter is required.
         self.file_extension = file_extension

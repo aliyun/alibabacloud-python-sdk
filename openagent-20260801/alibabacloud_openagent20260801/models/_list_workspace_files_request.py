@@ -12,13 +12,13 @@ class ListWorkspaceFilesRequest(DaraModel):
         prefix: str = None,
         type: str = None,
     ):
-        # The maximum number of entries to return on a single page. Valid values: positive integers. Default value: 20. Maximum value: 100.
+        # The maximum number of entries to return on a single page. Valid values: a positive integer. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The pagination cursor. Do not specify this parameter for the first query. For subsequent queries, pass the nextToken value returned in the response of the previous page.
         self.next_token = next_token
         # Filters files by the relative path prefix in the workspace. If you do not specify this parameter, files in all paths are returned.
         self.prefix = prefix
-        # Filters files by category: source for uploaded input files, and artifact for generated artifact files. If you do not specify this parameter, all files are returned.
+        # Filters files by category. Valid values: source (uploaded input files) and artifact (generated artifact files). If you do not specify this parameter, all files are returned.
         self.type = type
 
     def validate(self):

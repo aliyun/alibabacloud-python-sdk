@@ -66,11 +66,11 @@ class GetWorkspaceFileUrlResponseBodyData(DaraModel):
         expires_at: str = None,
         path: str = None,
     ):
-        # The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.
+        # The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.
         # 
         # This parameter is required.
         self.download_url = download_url
-        # The expiration time of the credential or download link in ISO 8601 format (UTC).
+        # The expiration time of the credential or download link, in ISO 8601 format (UTC).
         # 
         # This parameter is required.
         self.expires_at = expires_at

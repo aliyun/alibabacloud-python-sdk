@@ -1,3 +1,7 @@
+2026-12-14 Version: 2.2.0
+- Support API GetJobWorkspaceFileUrl.
+
+
 2026-12-07 Version: 2.1.0
 - Support API CreateAttachmentsUploadTask.
 - Support API FinishAttachmentsUploadTask.

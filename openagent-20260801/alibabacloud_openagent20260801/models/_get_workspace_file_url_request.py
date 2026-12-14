@@ -9,7 +9,7 @@ class GetWorkspaceFileUrlRequest(DaraModel):
         self,
         path: str = None,
     ):
-        # The relative path of the file to be downloaded in the workspace, which is obtained from the files[].path field returned by the file list operation.
+        # The relative path of the file to download in the workspace. This value is obtained from the files[].path field returned by the file list API operation.
         # 
         # This parameter is required.
         self.path = path

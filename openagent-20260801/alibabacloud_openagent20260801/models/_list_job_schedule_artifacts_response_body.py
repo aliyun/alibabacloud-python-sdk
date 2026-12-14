@@ -17,15 +17,15 @@ class ListJobScheduleArtifactsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The paging list and statistics information of artifacts for the specified scheduled node.
+        # The paging list and statistics of artifacts for the specified scheduled task.
         # 
         # This parameter is required.
         self.data = data
-        # The business error code. This field is not returned when the request is successful.
+        # The business error code. This field is not returned if the request is successful.
         self.error_code = error_code
-        # The HTTP status code. This field is not returned when the request is successful.
+        # The HTTP status code. This field is not returned if the request is successful.
         self.http_status_code = http_status_code
-        # The error message. This field is not returned when the request is successful.
+        # The error message. This field is not returned if the request is successful.
         self.message = message
         # The request ID, which is used to locate and troubleshoot issues.
         # 
@@ -100,7 +100,7 @@ class ListJobScheduleArtifactsResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.items = items
-        # The maximum number of entries per page that takes effect for this query.
+        # The maximum number of records per page that takes effect for this query.
         # 
         # This parameter is required.
         self.max_results = max_results
@@ -108,7 +108,7 @@ class ListJobScheduleArtifactsResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.next_token = next_token
-        # The total number of artifacts that meet the current filter conditions.
+        # The total number of artifacts that match the current filter conditions.
         # 
         # This parameter is required.
         self.total = total
@@ -172,7 +172,7 @@ class ListJobScheduleArtifactsResponseBodyDataItems(DaraModel):
         source_name: str = None,
         source_type: str = None,
     ):
-        # The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+        # The file type of the artifact. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others).
         # 
         # This parameter is required.
         self.file_type = file_type
@@ -204,7 +204,7 @@ class ListJobScheduleArtifactsResponseBodyDataItems(DaraModel):
         # 
         # This parameter is required.
         self.source_name = source_name
-        # The source type of the artifact. Valid values: CONVERSATION and SCHEDULED_TASK. This operation always returns SCHEDULED_TASK.
+        # The source type of the artifact. Valid values: CONVERSATION (regular conversation) and SCHEDULED_TASK (scheduled task). This operation always returns SCHEDULED_TASK.
         # 
         # This parameter is required.
         self.source_type = source_type

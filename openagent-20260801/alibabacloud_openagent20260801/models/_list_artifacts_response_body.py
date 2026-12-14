@@ -17,15 +17,15 @@ class ListArtifactsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The paging list and statistics information of artifacts in regular sessions.
+        # The paging list and statistics information of regular session artifacts.
         # 
         # This parameter is required.
         self.data = data
-        # The business error code. This field is not returned when the request is successful.
+        # The business error code. This field is not returned if the request is successful.
         self.error_code = error_code
-        # The HTTP status code. This field is not returned when the request is successful.
+        # The HTTP status code. This field is not returned if the request is successful.
         self.http_status_code = http_status_code
-        # The error message. This field is not returned when the request is successful.
+        # The error message. This field is not returned if the request is successful.
         self.message = message
         # The request ID, which is used to locate and troubleshoot issues.
         # 
@@ -173,7 +173,7 @@ class ListArtifactsResponseBodyDataItems(DaraModel):
         source_name: str = None,
         source_type: str = None,
     ):
-        # The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+        # The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).
         # 
         # This parameter is required.
         self.file_type = file_type
@@ -181,11 +181,11 @@ class ListArtifactsResponseBodyDataItems(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.
+        # The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.
         # 
         # This parameter is required.
         self.job_execution_id = job_execution_id
-        # The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.
+        # The ID of the associated scheduled task. This value is always null for regular session artifacts.
         # 
         # This parameter is required.
         self.job_schedule_id = job_schedule_id
@@ -201,7 +201,7 @@ class ListArtifactsResponseBodyDataItems(DaraModel):
         # 
         # This parameter is required.
         self.path = path
-        # The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.
+        # The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.
         # 
         # This parameter is required.
         self.session_id = session_id

@@ -12,11 +12,11 @@ class UpdateReadonlyModeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The current effective configuration information.
+        # The currently active configuration information.
         self.data = data
         # The request ID, which is used to locate and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. A value of true indicates success.
+        # Indicates whether the request is successful. A value of true indicates success.
         self.success = success
 
     def validate(self):
@@ -62,15 +62,15 @@ class UpdateReadonlyModeResponseBodyData(DaraModel):
         value: str = None,
         value_type: str = None,
     ):
-        # The configuration name. The value is fixed to readonly.
+        # The configuration name, which is fixed to readonly.
         self.config_name = config_name
-        # Indicates whether a configuration record exists.
+        # Indicates whether a configuration record already exists.
         self.exists = exists
         # The last update time in ISO 8601 format.
         self.gmt_update = gmt_update
-        # The current effective configuration value, returned as a string of true or false.
+        # The currently active configuration value, which returns true or false as a string.
         self.value = value
-        # The type of the configuration value. The value is BOOL for this operation.
+        # The type of the configuration value. For this operation, the value is BOOL.
         self.value_type = value_type
 
     def validate(self):

@@ -20,6 +20,9 @@ from ._delete_session_response import DeleteSessionResponse
 from ._finish_attachments_upload_task_request import FinishAttachmentsUploadTaskRequest
 from ._finish_attachments_upload_task_response_body import FinishAttachmentsUploadTaskResponseBody
 from ._finish_attachments_upload_task_response import FinishAttachmentsUploadTaskResponse
+from ._get_job_workspace_file_url_request import GetJobWorkspaceFileUrlRequest
+from ._get_job_workspace_file_url_response_body import GetJobWorkspaceFileUrlResponseBody
+from ._get_job_workspace_file_url_response import GetJobWorkspaceFileUrlResponse
 from ._get_readonly_mode_request import GetReadonlyModeRequest
 from ._get_readonly_mode_response_body import GetReadonlyModeResponseBody
 from ._get_readonly_mode_response import GetReadonlyModeResponse
@@ -65,6 +68,7 @@ from ._create_attachments_upload_task_response_body import CreateAttachmentsUplo
 from ._create_session_response_body import CreateSessionResponseBodyData
 from ._delete_session_response_body import DeleteSessionResponseBodyData
 from ._finish_attachments_upload_task_response_body import FinishAttachmentsUploadTaskResponseBodyData
+from ._get_job_workspace_file_url_response_body import GetJobWorkspaceFileUrlResponseBodyData
 from ._get_readonly_mode_response_body import GetReadonlyModeResponseBodyData
 from ._get_run_response_body import GetRunResponseBodyDataOutcomeInterruptsDataApiCalls
 from ._get_run_response_body import GetRunResponseBodyDataOutcomeInterruptsData
@@ -122,6 +126,9 @@ __all__ = [
     FinishAttachmentsUploadTaskRequest,
     FinishAttachmentsUploadTaskResponseBody,
     FinishAttachmentsUploadTaskResponse,
+    GetJobWorkspaceFileUrlRequest,
+    GetJobWorkspaceFileUrlResponseBody,
+    GetJobWorkspaceFileUrlResponse,
     GetReadonlyModeRequest,
     GetReadonlyModeResponseBody,
     GetReadonlyModeResponse,
@@ -167,6 +174,7 @@ __all__ = [
     CreateSessionResponseBodyData,
     DeleteSessionResponseBodyData,
     FinishAttachmentsUploadTaskResponseBodyData,
+    GetJobWorkspaceFileUrlResponseBodyData,
     GetReadonlyModeResponseBodyData,
     GetRunResponseBodyDataOutcomeInterruptsDataApiCalls,
     GetRunResponseBodyDataOutcomeInterruptsData,

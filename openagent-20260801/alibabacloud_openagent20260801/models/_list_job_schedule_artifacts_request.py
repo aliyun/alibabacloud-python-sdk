@@ -12,13 +12,13 @@ class ListJobScheduleArtifactsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # Filters artifacts by file type. Separate multiple types with commas. Valid values: image, document, spreadsheet, ppt, html, code, and other. If you do not specify this parameter or leave it empty, artifacts are not filtered by type.
+        # Filters artifacts by file type. Separate multiple types with commas to form a union. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others). If this parameter is not specified or is empty, no filtering by type is applied.
         self.file_types = file_types
-        # Filters artifacts by a literal substring of the actual file name. The path and source name are not matched. Maximum length: 1024 characters. If you do not specify this parameter or specify an empty string, artifacts are not filtered by file name.
+        # Filters artifacts by a literal substring of the actual file name. The path and source name are not matched. The maximum length is 1,024 characters. If this parameter is not specified or is an empty string, no filtering by file name is applied.
         self.keyword = keyword
-        # The maximum number of entries to return on a single page. Valid values: 1 to 100. Default value: 20.
+        # The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the response of the previous page.
+        # The pagination cursor. The maximum length is 2,048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the previous response as is.
         self.next_token = next_token
 
     def validate(self):

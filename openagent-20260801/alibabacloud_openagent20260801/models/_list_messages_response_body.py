@@ -64,13 +64,13 @@ class ListMessagesResponseBodyData(DaraModel):
         timeline: List[main_models.ListMessagesResponseBodyDataTimeline] = None,
         total: int = None,
     ):
-        # The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+        # The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
         self.context_usage = context_usage
         # The pagination token for the next page. A value of null indicates that no more data is available.
         self.next_token = next_token
-        # The ID of the session to which the messages belong.
+        # The ID of the session to which the message belongs.
         self.session_id = session_id
-        # The message records returned in the timeline.
+        # The message records returned in chronological order.
         self.timeline = timeline
         # The number of timeline records on the current page, which is equal to the length of the timeline array.
         self.total = total
@@ -187,7 +187,7 @@ class ListMessagesResponseBodyDataTimelineMessage(DaraModel):
     ):
         # The type identifier of the activity message.
         self.activity_type = activity_type
-        # The content of the message. The structure is determined by the message type.
+        # The message content. The structure is determined by the message type.
         self.content = content
         # The encrypted content. The example is an invalid placeholder value and does not contain real ciphertext.
         self.encrypted_value = encrypted_value
@@ -203,7 +203,7 @@ class ListMessagesResponseBodyDataTimelineMessage(DaraModel):
         self.name = name
         # The resume input corresponding to the historical interrupt.
         self.resume_input = resume_input
-        # The role of the message. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
+        # The message role. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
         self.role = role
         # The ID of the tool invocation associated with the tool result.
         self.tool_call_id = tool_call_id
@@ -327,7 +327,7 @@ class ListMessagesResponseBodyDataTimelineMessageToolCalls(DaraModel):
         self.id = id
         # The extended metadata of the tool invocation.
         self.metadata = metadata
-        # The type of the tool invocation. The value is fixed as `function`.
+        # The tool invocation type. The value is fixed as `function`.
         self.type = type
 
     def validate(self):
@@ -487,7 +487,7 @@ class ListMessagesResponseBodyDataTimelineMessageResumeInputResume(DaraModel):
         self.interrupt_id = interrupt_id
         # The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
         self.payload = payload
-        # The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
+        # The response method for the current interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
         self.status = status
 
     def validate(self):
@@ -530,7 +530,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcome(DaraModel):
     ):
         # The list of historical interrupts.
         self.interrupts = interrupts
-        # The type of the interrupt result. The value is fixed as `interrupt`.
+        # The interrupt result type. The value is fixed as `interrupt`.
         self.type = type
 
     def validate(self):
@@ -579,7 +579,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts(Dara
         response_schema: Dict[str, Any] = None,
         tool_call_id: str = None,
     ):
-        # The supplementary business data of the interrupt.
+        # The supplementary business data for the interrupt.
         self.data = data
         # The expiration time of the interrupt, in RFC 3339 format.
         self.expires_at = expires_at
@@ -589,7 +589,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts(Dara
         self.message = message
         # The extended metadata of the interrupt.
         self.metadata = metadata
-        # The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+        # The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
         self.reason = reason
         # The JSON schema that the resume result payload must follow.
         self.response_schema = response_schema
@@ -672,7 +672,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData(
     ):
         # The list of API operations that require approval.
         self.api_calls = api_calls
-        # The ID of the associated approval request.
+        # The ID of the associated approval ticket.
         self.approval_id = approval_id
         # The URL of the approval page. The example URL cannot be used for actual approval.
         self.approval_url = approval_url
@@ -750,7 +750,7 @@ class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataA
     ):
         # The name of the API action.
         self.action = action
-        # 待审批的命令原文
+        # The original command pending approval.
         self.command = command
         # The description of the operation pending approval.
         self.description = description
@@ -805,9 +805,9 @@ class ListMessagesResponseBodyDataContextUsage(DaraModel):
         self.unit = unit
         # The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
         self.used = used
-        # The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+        # The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
         self.used_percentage = used_percentage
-        # The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+        # The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.
         self.version = version
 
     def validate(self):

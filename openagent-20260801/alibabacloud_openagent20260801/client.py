@@ -483,6 +483,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.finish_attachments_upload_task_with_options_async(session_id, file_id, request, headers, runtime)
 
+    def get_job_workspace_file_url_with_options(
+        self,
+        job_schedule_id: str,
+        job_execution_id: str,
+        request: main_models.GetJobWorkspaceFileUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobWorkspaceFileUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobWorkspaceFileUrl',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/job-schedules/{DaraURL.percent_encode(job_schedule_id)}/executions/{DaraURL.percent_encode(job_execution_id)}/workspace/files/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobWorkspaceFileUrlResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_job_workspace_file_url_with_options_async(
+        self,
+        job_schedule_id: str,
+        job_execution_id: str,
+        request: main_models.GetJobWorkspaceFileUrlRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetJobWorkspaceFileUrlResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.path):
+            query['path'] = request.path
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetJobWorkspaceFileUrl',
+            version = '2026-08-01',
+            protocol = 'HTTPS',
+            pathname = f'/openapi/v1/job-schedules/{DaraURL.percent_encode(job_schedule_id)}/executions/{DaraURL.percent_encode(job_execution_id)}/workspace/files/download-url',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetJobWorkspaceFileUrlResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_job_workspace_file_url(
+        self,
+        job_schedule_id: str,
+        job_execution_id: str,
+        request: main_models.GetJobWorkspaceFileUrlRequest,
+    ) -> main_models.GetJobWorkspaceFileUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_job_workspace_file_url_with_options(job_schedule_id, job_execution_id, request, headers, runtime)
+
+    async def get_job_workspace_file_url_async(
+        self,
+        job_schedule_id: str,
+        job_execution_id: str,
+        request: main_models.GetJobWorkspaceFileUrlRequest,
+    ) -> main_models.GetJobWorkspaceFileUrlResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_job_workspace_file_url_with_options_async(job_schedule_id, job_execution_id, request, headers, runtime)
+
     def get_readonly_mode_with_options(
         self,
         request: main_models.GetReadonlyModeRequest,

@@ -17,7 +17,7 @@ class ListAuthorizedJobSchedulesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The paginated list of scheduled tasks for which you have artifact viewing permissions.
+        # The paginated list of scheduled tasks with artifact viewing permissions.
         # 
         # This parameter is required.
         self.data = data
@@ -31,7 +31,7 @@ class ListAuthorizedJobSchedulesResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.request_id = request_id
-        # Indicates whether the request is successful. A value of true indicates success.
+        # Indicates whether the request is successful. A value of true indicates that the request is successful.
         # 
         # This parameter is required.
         self.success = success
@@ -95,11 +95,11 @@ class ListAuthorizedJobSchedulesResponseBodyData(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The list of scheduled tasks for which you have artifact viewing permissions and that have valid artifacts.
+        # The list of scheduled tasks for which you have artifact viewing permissions and that contain valid artifacts.
         # 
         # This parameter is required.
         self.job_schedules = job_schedules
-        # The maximum number of entries per page that takes effect for this query.
+        # The maximum number of entries returned on a single page for the current query.
         # 
         # This parameter is required.
         self.max_results = max_results
@@ -158,7 +158,7 @@ class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules(DaraModel):
         start_time: str = None,
         status: str = None,
     ):
-        # The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the list of artifacts under this task.
+        # The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the artifacts of the task.
         # 
         # This parameter is required.
         self.job_schedule_id = job_schedule_id
@@ -166,22 +166,19 @@ class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules(DaraModel):
         # 
         # This parameter is required.
         self.job_schedule_name = job_schedule_name
-        # The current scheduling expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
+        # The current schedule expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
         # 
         # This parameter is required.
         self.schedule_expression = schedule_expression
-        # The scheduling type. Valid values: CRON (Cron expression scheduling), RATE (fixed-interval scheduling), and AT (one-time trigger scheduling).
+        # The schedule type. Valid values: CRON (Cron expression-based scheduling), RATE (fixed-interval scheduling), and AT (one-time scheduling).
         # 
         # This parameter is required.
         self.schedule_type = schedule_type
-        # The start time when the schedule takes effect, in ISO 8601 format with a time zone. If no start time is configured, null is returned.
+        # The start time when the schedule takes effect, in ISO 8601 format with time zone. If no start time is configured, null is returned.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The enablement status of the scheduled task. Valid values:
-        # - Enabled: The task is enabled.
-        # - Disabled: The task is disabled.
-        # Enabled and disabled tasks are returned as long as they have valid artifacts.
+        # The status of the scheduled task. Valid values: Enabled and Disabled. Both enabled and disabled tasks are returned as long as they contain valid artifacts.
         # 
         # This parameter is required.
         self.status = status

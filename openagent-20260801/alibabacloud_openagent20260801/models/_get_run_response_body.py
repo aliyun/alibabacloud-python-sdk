@@ -65,7 +65,7 @@ class GetRunResponseBodyData(DaraModel):
         status: str = None,
         updated_at: str = None,
     ):
-        # The creation time of the run, in ISO 8601 format.
+        # The time when the run was created, in ISO 8601 format.
         self.created_at = created_at
         # The run outcome.
         self.outcome = outcome
@@ -73,16 +73,9 @@ class GetRunResponseBodyData(DaraModel):
         self.run_id = run_id
         # The session ID.
         self.session_id = session_id
-        # The run status. Valid values:
-        # - `PENDING`: pending execution
-        # - `RUNNING`: running
-        # - `WAITING_USER`: waiting for interrupt processing
-        # - `COMPLETED`: completed
-        # - `FAILED`: failed
-        # - `CANCELLED`: canceled
-        # - `REJECTED`: rejected
+        # The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
         self.status = status
-        # The last update time of the run, in ISO 8601 format.
+        # The time when the run was last updated, in ISO 8601 format.
         self.updated_at = updated_at
 
     def validate(self):
@@ -145,9 +138,7 @@ class GetRunResponseBodyDataOutcome(DaraModel):
     ):
         # The list of interrupts.
         self.interrupts = interrupts
-        # The outcome type. Valid values:
-        # - `success`: successfully completed
-        # - `interrupt`: waiting for interrupt processing
+        # The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
         self.type = type
 
     def validate(self):
@@ -202,19 +193,15 @@ class GetRunResponseBodyDataOutcomeInterrupts(DaraModel):
         self.expires_at = expires_at
         # The interrupt ID.
         self.id = id
-        # The interrupt message.
+        # The interrupt prompt.
         self.message = message
         # The extended information.
         self.metadata = metadata
-        # The interrupt reason. Valid values:
-        # - `tool_call`: tool invoke processing required
-        # - `input_required`: user input required
-        # - `confirmation`: confirmation required
-        # - `out_of_band_approval`: out-of-band approval pending
+        # The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
         self.reason = reason
-        # The JSON Schema that the payload must conform to when resuming the interrupt.
+        # The JSON schema that the payload must conform to when resuming the interrupt.
         self.response_schema = response_schema
-        # The tool invoke ID.
+        # The tool invocation ID.
         self.tool_call_id = tool_call_id
 
     def validate(self):
@@ -297,9 +284,9 @@ class GetRunResponseBodyDataOutcomeInterruptsData(DaraModel):
         self.approval_id = approval_id
         # The approval URL.
         self.approval_url = approval_url
-        # Indicates whether the interrupt can be canceled.
+        # Indicates whether it can be cancelled.
         self.cancellable = cancellable
-        # The change summary.
+        # The change digest.
         self.change_digest = change_digest
         # The approval title.
         self.title = title

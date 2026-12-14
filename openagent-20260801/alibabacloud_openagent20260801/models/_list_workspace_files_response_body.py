@@ -14,7 +14,7 @@ class ListWorkspaceFilesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The list of files in the session workspace and pagination information.
+        # The list of session workspace files and pagination information.
         # 
         # This parameter is required.
         self.data = data
@@ -71,11 +71,11 @@ class ListWorkspaceFilesResponseBodyData(DaraModel):
     ):
         # The list of workspace file entries.
         self.files = files
-        # The maximum number of entries returned on a single page for this query.
+        # The maximum number of entries returned on a single page for the current query.
         # 
         # This parameter is required.
         self.max_results = max_results
-        # The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.
+        # The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.
         self.next_token = next_token
         # The session ID. You can obtain the session ID by calling CreateSession or ListSessions.
         # 

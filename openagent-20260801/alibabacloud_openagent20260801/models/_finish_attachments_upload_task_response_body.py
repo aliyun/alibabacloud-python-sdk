@@ -20,7 +20,7 @@ class FinishAttachmentsUploadTaskResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.request_id = request_id
-        # Indicates whether the request was successful. A value of true indicates success.
+        # Indicates whether the request is successful. A value of true indicates success.
         # 
         # This parameter is required.
         self.success = success
