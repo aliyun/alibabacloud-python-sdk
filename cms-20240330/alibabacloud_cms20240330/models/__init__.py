@@ -806,6 +806,10 @@ from ._list_transformers_response import ListTransformersResponse
 from ._list_user_notify_histories_request import ListUserNotifyHistoriesRequest
 from ._list_user_notify_histories_response_body import ListUserNotifyHistoriesResponseBody
 from ._list_user_notify_histories_response import ListUserNotifyHistoriesResponse
+from ._list_workspace_addon_releases_request import ListWorkspaceAddonReleasesRequest
+from ._list_workspace_addon_releases_shrink_request import ListWorkspaceAddonReleasesShrinkRequest
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBody
+from ._list_workspace_addon_releases_response import ListWorkspaceAddonReleasesResponse
 from ._list_workspaces_request import ListWorkspacesRequest
 from ._list_workspaces_shrink_request import ListWorkspacesShrinkRequest
 from ._list_workspaces_response_body import ListWorkspacesResponseBody
@@ -1429,6 +1433,12 @@ from ._list_services_request import ListServicesRequestTags
 from ._list_services_response_body import ListServicesResponseBodyServices
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
 from ._list_user_notify_histories_response_body import ListUserNotifyHistoriesResponseBodyHistoryList
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleasesStoragesMetadata
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleasesStoragesSpec
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleasesStorages
+from ._list_workspace_addon_releases_response_body import ListWorkspaceAddonReleasesResponseBodyReleases
 from ._list_workspaces_request import ListWorkspacesRequestTags
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyWorkspacesTags
 from ._list_workspaces_response_body import ListWorkspacesResponseBodyWorkspaces
@@ -2363,6 +2373,10 @@ __all__ = [
     ListUserNotifyHistoriesRequest,
     ListUserNotifyHistoriesResponseBody,
     ListUserNotifyHistoriesResponse,
+    ListWorkspaceAddonReleasesRequest,
+    ListWorkspaceAddonReleasesShrinkRequest,
+    ListWorkspaceAddonReleasesResponseBody,
+    ListWorkspaceAddonReleasesResponse,
     ListWorkspacesRequest,
     ListWorkspacesShrinkRequest,
     ListWorkspacesResponseBody,
@@ -2986,6 +3000,12 @@ __all__ = [
     ListServicesResponseBodyServices,
     ListTagResourcesResponseBodyTagResources,
     ListUserNotifyHistoriesResponseBodyHistoryList,
+    ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries,
+    ListWorkspaceAddonReleasesResponseBodyReleasesStoragesMetadata,
+    ListWorkspaceAddonReleasesResponseBodyReleasesStoragesSpec,
+    ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus,
+    ListWorkspaceAddonReleasesResponseBodyReleasesStorages,
+    ListWorkspaceAddonReleasesResponseBodyReleases,
     ListWorkspacesRequestTags,
     ListWorkspacesResponseBodyWorkspacesTags,
     ListWorkspacesResponseBodyWorkspaces,

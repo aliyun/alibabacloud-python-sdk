@@ -17,20 +17,20 @@ class ListTransformersRequest(DaraModel):
         workspace: str = None,
     ):
         # The sort order of the returned versions. Valid values:
-        # asc: Ascending order. 
-        # desc: Descending order.
+        # - asc: Ascending order. 
+        # - desc: Descending order.
         self.direction = direction
-        # Specifies whether the event transformer is enabled.
+        # Specifies whether the event processing flow is enabled.
         self.enable = enable
-        # The maximum number of results per page.
+        # The page size.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
-        # The field by which to sort the results.
+        # The sort field.
         self.order_by = order_by
-        # The ID of the event transformer.
+        # The ID of the event processing flow.
         self.transformer_id = transformer_id
-        # The name of the event transformer.
+        # The name of the event processing flow.
         self.transformer_name = transformer_name
         # The name of the workspace.
         self.workspace = workspace

@@ -15,13 +15,13 @@ class ListTransformersResponseBody(DaraModel):
         request_id: str = None,
         transformer_list: List[main_models.TransformerForView] = None,
     ):
-        # The maximum number of results per page.
+        # The page size.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
-        # The list of event transformers.
+        # The list of event processing flows.
         self.transformer_list = transformer_list
 
     def validate(self):

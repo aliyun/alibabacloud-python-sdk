@@ -13,7 +13,7 @@ class ListDigitalEmployeeSkillsRequest(DaraModel):
     ):
         # The maximum number of records to return for the current request.
         self.max_results = max_results
-        # The token for the next page. A null value indicates that no additional pages are available.
+        # The token for the next page. A null value indicates that no more pages are available.
         self.next_token = next_token
         # The name of the skill.
         self.skill_name = skill_name

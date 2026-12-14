@@ -10,9 +10,9 @@ class AlertTargetConflictFailure(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # 检测阶段的安全失败码，不是接口调用错误码。
+        # The security failure code during the detection phase, which is not an API call error code.
         self.code = code
-        # 安全通用失败说明，不包含客户配置、SQL、URL 或凭证。
+        # The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.
         self.message = message
 
     def validate(self):

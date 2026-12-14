@@ -18,7 +18,7 @@ class UpdatePrometheusViewRequest(DaraModel):
         status: str = None,
         workspace: str = None,
     ):
-        # The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+        # The authentication-free read policy, which supports IP address ranges and VPC IDs.
         self.auth_free_read_policy = auth_free_read_policy
         # Specifies whether authentication-free read is supported.
         self.enable_auth_free_read = enable_auth_free_read
@@ -108,7 +108,7 @@ class UpdatePrometheusViewRequestPrometheusInstances(DaraModel):
         self.prometheus_instance_id = prometheus_instance_id
         # The region.
         self.region_id = region_id
-        # The user ID.
+        # The ID of the user.
         self.user_id = user_id
 
     def validate(self):

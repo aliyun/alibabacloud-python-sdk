@@ -36,6 +36,7 @@ class Client(OpenApiClient):
             'ap-northeast-2': 'metrics.ap-northeast-2.aliyuncs.com',
             'ap-northeast-1': 'metrics.ap-northeast-1.aliyuncs.com',
             'ap-southeast-1': 'metrics.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-2': 'metrics.ap-southeast-2.aliyuncs.com',
             'ap-southeast-3': 'metrics.ap-southeast-3.aliyuncs.com',
             'ap-southeast-5': 'metrics.ap-southeast-5.aliyuncs.com',
             'ap-southeast-6': 'metrics.ap-southeast-6.aliyuncs.com',
@@ -48,6 +49,8 @@ class Client(OpenApiClient):
             'cn-shanghai': 'metrics.cn-shanghai.aliyuncs.com',
             'cn-hongkong': 'metrics.cn-hongkong.aliyuncs.com',
             'cn-shenzhen': 'metrics.cn-shenzhen.aliyuncs.com',
+            'cn-nanjing': 'metrics.cn-nanjing.aliyuncs.com',
+            'cn-fuzhou': 'metrics.cn-fuzhou.aliyuncs.com',
             'cn-chengdu': 'metrics.cn-chengdu.aliyuncs.com',
             'cn-guangzhou': 'metrics.cn-guangzhou.aliyuncs.com',
             'cn-huhehaote': 'metrics.cn-huhehaote.aliyuncs.com',
@@ -55,8 +58,10 @@ class Client(OpenApiClient):
             'us-southeast-1': 'metrics.us-southeast-1.aliyuncs.com',
             'eu-west-1': 'metrics.eu-west-1.aliyuncs.com',
             'eu-west-2': 'metrics.eu-west-2.aliyuncs.com',
+            'eu-west-3': 'metrics.eu-west-3.aliyuncs.com',
             'eu-central-1': 'metrics.eu-central-1.aliyuncs.com',
             'us-east-1': 'metrics.us-east-1.aliyuncs.com',
+            'sa-east-1': 'metrics.sa-east-1.aliyuncs.com',
             'us-west-1': 'metrics.us-west-1.aliyuncs.com',
             'na-south-1': 'metrics.na-south-1.aliyuncs.com',
             'me-east-1': 'metrics.me-east-1.aliyuncs.com',
@@ -16832,6 +16837,106 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_user_notify_histories_with_options_async(request, headers, runtime)
+
+    def list_workspace_addon_releases_with_options(
+        self,
+        workspace: str,
+        tmp_req: main_models.ListWorkspaceAddonReleasesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceAddonReleasesResponse:
+        tmp_req.validate()
+        request = main_models.ListWorkspaceAddonReleasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.addon_name):
+            request.addon_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.addon_name, 'addonName', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.addon_name_shrink):
+            query['addonName'] = request.addon_name_shrink
+        if not DaraCore.is_null(request.env_type):
+            query['envType'] = request.env_type
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceAddonReleases',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace)}/addon-releases',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceAddonReleasesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_workspace_addon_releases_with_options_async(
+        self,
+        workspace: str,
+        tmp_req: main_models.ListWorkspaceAddonReleasesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListWorkspaceAddonReleasesResponse:
+        tmp_req.validate()
+        request = main_models.ListWorkspaceAddonReleasesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.addon_name):
+            request.addon_name_shrink = Utils.array_to_string_with_specified_style(tmp_req.addon_name, 'addonName', 'simple')
+        query = {}
+        if not DaraCore.is_null(request.addon_name_shrink):
+            query['addonName'] = request.addon_name_shrink
+        if not DaraCore.is_null(request.env_type):
+            query['envType'] = request.env_type
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListWorkspaceAddonReleases',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace)}/addon-releases',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListWorkspaceAddonReleasesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_workspace_addon_releases(
+        self,
+        workspace: str,
+        request: main_models.ListWorkspaceAddonReleasesRequest,
+    ) -> main_models.ListWorkspaceAddonReleasesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_workspace_addon_releases_with_options(workspace, request, headers, runtime)
+
+    async def list_workspace_addon_releases_async(
+        self,
+        workspace: str,
+        request: main_models.ListWorkspaceAddonReleasesRequest,
+    ) -> main_models.ListWorkspaceAddonReleasesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_workspace_addon_releases_with_options_async(workspace, request, headers, runtime)
 
     def list_workspaces_with_options(
         self,

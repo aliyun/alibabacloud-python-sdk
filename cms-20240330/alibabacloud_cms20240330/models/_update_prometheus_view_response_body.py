@@ -10,7 +10,7 @@ class UpdatePrometheusViewResponseBody(DaraModel):
         prometheus_view_id: str = None,
         request_id: str = None,
     ):
-        # The instance ID of the Prometheus view graph instance.
+        # The graph instance ID of the Prometheus view.
         self.prometheus_view_id = prometheus_view_id
         # Id of the request
         self.request_id = request_id

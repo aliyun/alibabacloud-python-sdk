@@ -19,21 +19,21 @@ class AlertTargetConflictCandidate(DaraModel):
         origins: List[main_models.AlertTargetConflictOrigin] = None,
         source: str = None,
     ):
-        # 绑定当前结果版本和 ObjectKey 的不透明引用，不是长期业务 ID 或授权凭据。
+        # The opaque reference that binds the current result version and ObjectKey. It is not a long-term business ID or authorization credential.
         self.candidate_ref = candidate_ref
-        # ISO 8601 格式，包含时区；按实际数据库时区和精度解释，不是 DTS 追平时间，可为空。
+        # The replica modification time in ISO 8601 format, including the time zone. It is interpreted based on the actual database time zone and precision, is not the DTS catch-up time, and can be empty.
         self.gmt_modified = gmt_modified
-        # 新检测原样保存并返回本候选的原标识变体，不脱敏，不用于替代不透明 ObjectKey。
+        # The original identifier variant of this candidate saved and returned as-is by the new detection. It is not masked and is not used to replace the opaque ObjectKey.
         self.identifier = identifier
-        # 新检测原样保存并返回候选名称，不脱敏；按纯文本展示，不执行其中的 HTML。
+        # The candidate name saved and returned as-is by the new detection. It is not masked, is displayed as plain text, and does not execute any embedded HTML.
         self.name = name
-        # ISO 8601 格式，包含时区；本次检测最后完整观察该候选的时间。
+        # The observation time in ISO 8601 format, including the time zone. It indicates the time when this candidate was last fully observed during the current detection.
         self.observed_at = observed_at
-        # 例如 DIRECT_WEBHOOK、CONTACT_CALLBACK；区分独立对象与联系人派生产物。
+        # The origin type, such as DIRECT_WEBHOOK or CONTACT_CALLBACK. It distinguishes independent objects from contact-derived artifacts.
         self.origin_kind = origin_kind
-        # 等价候选可以保留多个原点；新检测的原点业务标识与名称原样保存并返回，不脱敏，不返回物理行 ID。
+        # The origin summary. Equivalent candidates can retain multiple origins. The business identifiers and names of the origins from the new detection are saved and returned as-is without data masking, and physical row IDs are not returned.
         self.origins = origins
-        # CMS、ARMS 或 OBS；是结果元数据，不是可选择检测范围的客户入参。
+        # The source of the candidate, such as CMS, ARMS, or OBS. This is result metadata, not a customer input parameter for selecting the detection scope.
         self.source = source
 
     def validate(self):

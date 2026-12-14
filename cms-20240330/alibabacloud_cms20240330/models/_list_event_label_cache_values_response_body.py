@@ -15,9 +15,9 @@ class ListEventLabelCacheValuesResponseBody(DaraModel):
     ):
         # The maximum number of results returned for the current request.
         self.max_results = max_results
-        # The unique identifier of the request, used for troubleshooting.
+        # The unique identifier of the request, which is used for troubleshooting.
         self.request_id = request_id
-        # The list of all matching tag values.
+        # The list of all matched tag values.
         self.values = values
 
     def validate(self):

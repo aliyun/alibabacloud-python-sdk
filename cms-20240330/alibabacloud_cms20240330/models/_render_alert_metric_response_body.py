@@ -11,9 +11,9 @@ class RenderAlertMetricResponseBody(DaraModel):
         expr: str = None,
         request_id: str = None,
     ):
-        # The input metric ID used to confirm the request source.
+        # The input metric ID used to identify the request source.
         self.alert_metric_id = alert_metric_id
-        # The rendered complete query expression that can be directly executed.
+        # The fully rendered query expression that can be directly executed.
         self.expr = expr
         # The unique ID of the request.
         self.request_id = request_id

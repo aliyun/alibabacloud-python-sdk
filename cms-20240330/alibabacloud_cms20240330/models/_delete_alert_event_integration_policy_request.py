@@ -9,7 +9,7 @@ class DeleteAlertEventIntegrationPolicyRequest(DaraModel):
         self,
         workspace: str = None,
     ):
-        # The workspace name.
+        # The name of the workspace.
         self.workspace = workspace
 
     def validate(self):

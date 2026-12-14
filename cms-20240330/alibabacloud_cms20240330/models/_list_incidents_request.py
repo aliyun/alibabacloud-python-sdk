@@ -45,13 +45,13 @@ class ListIncidentsRequest(DaraModel):
         self.owner = owner
         # The account ID of the participant.
         self.participant = participant
-        # The ID of the backup plan.
+        # The backup plan ID.
         self.plan_id = plan_id
         # The UUID of the associated incident.
         self.related_incident_uuid = related_incident_uuid
         # The resource product, such as ECS.
         self.resource_domain = resource_domain
-        # The ID of the resource entity.
+        # The resource entity ID.
         self.resource_entity_id = resource_entity_id
         # The resource entity type.
         self.resource_entity_type = resource_entity_type
@@ -63,19 +63,19 @@ class ListIncidentsRequest(DaraModel):
         self.root_cause_category = root_cause_category
         # The severity level.
         self.severity = severity
-        # The Solutions description.
+        # The solution description.
         self.solution = solution
         # The effective start time.
         self.start_time = start_time
         # The collector state.
         self.state = state
-        # The array of tags.
+        # The tag array.
         self.tags = tags
         # The text node index.
         self.text_index = text_index
         # The session title.
         self.title = title
-        # The name of the workspace.
+        # The workspace name.
         # 
         # This parameter is required.
         self.workspace = workspace

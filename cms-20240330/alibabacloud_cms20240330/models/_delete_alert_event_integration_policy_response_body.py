@@ -10,7 +10,7 @@ class DeleteAlertEventIntegrationPolicyResponseBody(DaraModel):
         alert_event_integration_policy_id: str = None,
         request_id: str = None,
     ):
-        # The integration ID.
+        # The ID of the integration.
         self.alert_event_integration_policy_id = alert_event_integration_policy_id
         # The request ID.
         self.request_id = request_id

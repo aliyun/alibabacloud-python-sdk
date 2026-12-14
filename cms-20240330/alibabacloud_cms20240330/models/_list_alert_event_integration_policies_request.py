@@ -25,7 +25,7 @@ class ListAlertEventIntegrationPoliciesRequest(DaraModel):
         # - **asc**: Ascending order.
         # - **desc**: Descending order.
         # 
-        # > A forward query indicates that the results are sorted in ascending order of time.
+        # > A forward query indicates that the results are sorted in ascending chronological order.
         self.direction = direction
         # Specifies whether the integration is enabled.
         self.enable = enable

@@ -15,7 +15,7 @@ class RenderAlertMetricRequest(DaraModel):
     ):
         # The filter condition values.
         self.filter_values = filter_values
-        # The actual values of the parameters. This parameter is required if user input is involved, such as INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type do not need to be provided.
+        # The actual values of the parameters. This parameter is required if user input is involved, such as for INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type are not required.
         self.param_values = param_values
 
     def validate(self):

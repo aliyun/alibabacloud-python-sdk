@@ -22,7 +22,7 @@ class CreateChatRequest(DaraModel):
         self.digital_employee_name = digital_employee_name
         # The list of messages.
         self.messages = messages
-        # The ID of the conversation thread.
+        # The ID of the session thread.
         self.thread_id = thread_id
         # The list of variables.
         self.variables = variables

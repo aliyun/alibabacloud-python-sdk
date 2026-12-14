@@ -97,10 +97,10 @@ class GetThreadDataResponseBodyData(DaraModel):
     ):
         # The list of messages in the session.
         self.messages = messages
-        # The request ID of the current message request.
+        # The ID of the current message request.
         # The first request ID in the root data.
         self.request_id = request_id
-        # The trace ID of the current message request.
+        # The ID of the current message request.
         # The first trace ID in the root data.
         self.trace_id = trace_id
 
@@ -161,7 +161,7 @@ class GetThreadDataResponseBodyDataMessages(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The list of invoked agents.
+        # The list of called agents.
         self.agents = agents
         # The artifact output information.
         self.artifacts = artifacts
@@ -175,7 +175,7 @@ class GetThreadDataResponseBodyDataMessages(DaraModel):
         self.events = events
         # The execution ID of the parent level.
         self.parent_call_id = parent_call_id
-        # The role of the message initiator.
+        # The role that initiated the message.
         self.role = role
         # The sequence number of the message.
         self.seq = seq
