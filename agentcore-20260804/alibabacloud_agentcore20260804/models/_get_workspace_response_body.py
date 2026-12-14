@@ -91,6 +91,7 @@ class GetWorkspaceResponseBodyData(DaraModel):
         name: str = None,
         network_configuration: main_models.GetWorkspaceResponseBodyDataNetworkConfiguration = None,
         region_id: str = None,
+        resource_group_id: str = None,
         status: str = None,
         status_reason: str = None,
         storage_type: str = None,
@@ -109,6 +110,7 @@ class GetWorkspaceResponseBodyData(DaraModel):
         self.network_configuration = network_configuration
         # The region ID of the workspace.
         self.region_id = region_id
+        self.resource_group_id = resource_group_id
         # The workspace status. Valid values: Initializing, InitializationFailed, Initialized, Deleting, and Deleted.
         self.status = status
         # The reason for the workspace status.
@@ -147,6 +149,9 @@ class GetWorkspaceResponseBodyData(DaraModel):
         if self.region_id is not None:
             result['regionId'] = self.region_id
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.status is not None:
             result['status'] = self.status
 
@@ -184,6 +189,9 @@ class GetWorkspaceResponseBodyData(DaraModel):
 
         if m.get('regionId') is not None:
             self.region_id = m.get('regionId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         if m.get('status') is not None:
             self.status = m.get('status')

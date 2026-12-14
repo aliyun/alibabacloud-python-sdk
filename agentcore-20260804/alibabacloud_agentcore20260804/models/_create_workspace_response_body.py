@@ -27,7 +27,7 @@ class CreateWorkspaceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -101,37 +101,37 @@ class CreateWorkspaceResponseBodyData(DaraModel):
         tenant_id: str = None,
         workspace_id: str = None,
     ):
-        # The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
+        # The AI Registry namespace ID. Returned after related resources are bound; may be empty during initialization.
         self.ai_registry_namespace_id = ai_registry_namespace_id
         # The OSS storage authorization status.
         self.authorization_status = authorization_status
-        # The name of the private OSS bucket.
+        # The private OSS bucket name.
         self.bucket_name = bucket_name
-        # The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
+        # The Cloud Monitor workspace ID. Returned after related resources are bound; may be empty during initialization. When binding to an existing user CMS workspace, returns the CMS workspace name specified in the creation request.
         self.cms_workspace_id = cms_workspace_id
-        # The time when the workspace was created. The time is displayed in the ISO 8601 format.
+        # The workspace creation time in ISO-8601 format.
         # 
         # This parameter is required.
         self.create_time = create_time
-        # The name of the workspace.
+        # The workspace name.
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The region ID of the workspace.
+        # The region ID where the workspace is located.
         self.region_id = region_id
-        # The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.
+        # The resource group ID to which the workspace belongs. May not yet be returned when the creation request is accepted.
         self.resource_group_id = resource_group_id
         # The workspace status.
         self.status = status
-        # The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.
+        # Supplementary reason for the current workspace status; used to display the specific reason when initialization fails or authorization is pending. May be empty under normal circumstances.
         self.status_reason = status_reason
-        # The storage type of the workspace.
+        # The workspace storage type.
         self.storage_type = storage_type
-        # The list of tags for the workspace. An empty array is returned if no tags are set.
+        # The workspace tag list. Returns an empty array when no tags are set.
         # 
         # This parameter is required.
         self.tags = tags
-        # The ID of the tenant.
+        # The tenant ID to which the workspace belongs.
         self.tenant_id = tenant_id
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -300,11 +300,11 @@ class CreateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.CreateWorkspaceResponseBodyDataNetworkConfigurationVpc = None,
     ):
-        # The configuration value for the private network ingress switch.
+        # The configuration value of the private network ingress switch.
         self.private_ingress_enabled = private_ingress_enabled
-        # Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
+        # Returns the target configuration value; Updating indicates that the change is still in progress, and UpdateFailed indicates that the current round of change has failed. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        # Returns the target configuration value; Updating indicates that the change is in progress, and UpdateFailed indicates that the change has failed. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control.
         self.public_ingress_enabled = public_ingress_enabled
         # The user VPC network configuration.
         self.vpc = vpc
@@ -356,11 +356,11 @@ class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # Specifies whether to enable the VPC network.
+        # Whether to enable the VPC network.
         self.enabled = enabled
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
-        # The ID of the user VPC.
+        # The user VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):

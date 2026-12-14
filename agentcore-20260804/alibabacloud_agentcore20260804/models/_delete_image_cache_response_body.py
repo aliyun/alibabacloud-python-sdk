@@ -19,7 +19,7 @@ class DeleteImageCacheResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.code = code
-        # The delete image cache result.
+        # The image cache deletion result.
         # 
         # This parameter is required.
         self.data = data
@@ -98,7 +98,7 @@ class DeleteImageCacheResponseBodyData(DaraModel):
         deletion_pending: bool = None,
         image_id: str = None,
     ):
-        # Indicates whether the deletion is in progress. The current implementation always returns false. To check the cache visibility, call GetImageCache or ListImageCaches.
+        # Indicates whether the deletion is still in progress. The current implementation always returns false. To confirm the visibility of the cache, call GetImageCache or ListImageCaches.
         # 
         # This parameter is required.
         self.deletion_pending = deletion_pending

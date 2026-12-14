@@ -10,9 +10,12 @@ from darabonba.model import DaraModel
 class UpdateWorkspaceRequest(DaraModel):
     def __init__(
         self,
+        region_id: str = None,
         body: main_models.UpdateWorkspaceRequestBody = None,
         client_token: str = None,
     ):
+        # 工作空间所在的地域 ID。
+        self.region_id = region_id
         # The update workspace request body.
         self.body = body
         # The client idempotency token.
@@ -27,6 +30,9 @@ class UpdateWorkspaceRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.region_id is not None:
+            result['RegionId'] = self.region_id
+
         if self.body is not None:
             result['body'] = self.body.to_map()
 
@@ -37,6 +43,9 @@ class UpdateWorkspaceRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('RegionId') is not None:
+            self.region_id = m.get('RegionId')
+
         if m.get('body') is not None:
             temp_model = main_models.UpdateWorkspaceRequestBody()
             self.body = temp_model.from_map(m.get('body'))

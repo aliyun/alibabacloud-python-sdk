@@ -9,12 +9,15 @@ class ListWorkspacesRequest(DaraModel):
         self,
         max_results: int = None,
         next_token: str = None,
+        resource_group_id: str = None,
         skip: int = None,
     ):
         # The maximum number of records to return per page.
         self.max_results = max_results
         # The cursor used to query the next page.
         self.next_token = next_token
+        # 指定时仅返回属于该资源组的工作空间。
+        self.resource_group_id = resource_group_id
         # The number of workspaces to skip.
         self.skip = skip
 
@@ -32,6 +35,9 @@ class ListWorkspacesRequest(DaraModel):
         if self.next_token is not None:
             result['nextToken'] = self.next_token
 
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         if self.skip is not None:
             result['skip'] = self.skip
 
@@ -44,6 +50,9 @@ class ListWorkspacesRequest(DaraModel):
 
         if m.get('nextToken') is not None:
             self.next_token = m.get('nextToken')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         if m.get('skip') is not None:
             self.skip = m.get('skip')

@@ -26,17 +26,17 @@ class ListChunksResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The currently published chunks. Chunks within a single asset are sorted by chunkSeq. Chunks across assets are sorted by assetId and chunkSeq.
         self.items = items
-        # The page size used for this request.
+        # The page size used for the current request.
         self.max_results = max_results
         # The description of the data masking result.
         self.message = message
-        # The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+        # The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
         self.next_token = next_token
         # The request tracking ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.
+        # Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
         self.total_count = total_count
 
     def validate(self):
@@ -134,21 +134,21 @@ class ListChunksResponseBodyItems(DaraModel):
         self.asset_id = asset_id
         # The logical sequence number starting from 1 within the published asset. Re-chunking may change the sequence number. When editing, you must pass back the chunkToken of this item at the same time.
         self.chunk_seq = chunk_seq
-        # The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+        # The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
         self.chunk_size = chunk_size
-        # The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.
+        # The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
         self.chunk_token = chunk_token
         # The content of the currently published chunk.
         self.content = content
         # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
-        # Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+        # Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
         self.enabled = enabled
         # The name of the original file corresponding to the published chunk.
         self.file_name = file_name
-        # The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+        # Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
         self.source_location = source_location
-        # The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+        # The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
         self.title_path = title_path
         # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at

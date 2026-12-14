@@ -1,3 +1,13 @@
+2026-12-14 Version: 3.10.3
+- Update API CreateWorkspace: add request parameters regionId.
+- Update API CreateWorkspace: add request parameters resourceGroupId.
+- Update API DeleteWorkspace: add request parameters RegionId.
+- Update API GetWorkspace: add response parameters Body.data.resourceGroupId.
+- Update API ListWorkspaces: add request parameters resourceGroupId.
+- Update API ListWorkspaces: add response parameters Body.items.$.resourceGroupId.
+- Update API UpdateWorkspace: add request parameters RegionId.
+
+
 2026-12-10 Version: 3.10.2
 - Update API CreateAgentIMChannel: add request parameters body.protocolType.
 - Update API CreateAgentIMChannel: add response parameters Body.data.appliedProtocolType.

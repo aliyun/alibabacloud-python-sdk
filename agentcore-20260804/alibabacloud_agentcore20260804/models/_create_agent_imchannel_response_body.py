@@ -19,11 +19,11 @@ class CreateAgentIMChannelResponseBody(DaraModel):
     ):
         # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
-        # The information about the created IM channel.
+        # The IM channel information after creation.
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The request processing result message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -104,23 +104,23 @@ class CreateAgentIMChannelResponseBodyData(DaraModel):
         self.agent_id = agent_id
         # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
         self.applied_protocol_type = applied_protocol_type
-        # The channel behavior configuration.
+        # The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
         self.channel_config = channel_config
         # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+        # The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
         self.credential_summary = credential_summary
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
-        # The public network access URL of the attached service endpoint.
+        # The public network access address of the attached ServiceEndpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
+        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
+        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason

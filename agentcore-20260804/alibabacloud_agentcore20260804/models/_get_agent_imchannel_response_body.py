@@ -17,13 +17,13 @@ class GetAgentIMChannelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. The value is SUCCESS for a successful request.
         self.code = code
         # The IM channel details.
         self.data = data
-        # The HTTP status code. The value is 200 if the request is successful.
+        # The HTTP status code. The value is 200 for a successful request.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The request processing result message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -104,23 +104,23 @@ class GetAgentIMChannelResponseBodyData(DaraModel):
         self.agent_id = agent_id
         # The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
         self.applied_protocol_type = applied_protocol_type
-        # The behavior configuration of the channel.
+        # The channel behavior configuration.
         self.channel_config = channel_config
         # The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
         self.channel_type = channel_type
         # The creation time in RFC 3339 format.
         self.create_time = create_time
-        # The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+        # The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
         self.credential_summary = credential_summary
         # Specifies whether the IM channel is enabled. Default value: true.
         self.enabled = enabled
-        # The public network access URL of the attached ServiceEndpoint.
+        # The public network access URL of the attached service endpoint.
         self.endpoint_url = endpoint_url
         # The IM channel ID.
         self.im_channel_id = im_channel_id
-        # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+        # The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason
@@ -238,7 +238,7 @@ class GetAgentIMChannelResponseBodyDataCredentialSummary(DaraModel):
         configured_secret_fields: List[str] = None,
         non_secret_fields: Dict[str, str] = None,
     ):
-        # The list of configured secret field names, excluding secret values.
+        # The list of configured secret field names. Secret values are not included.
         self.configured_secret_fields = configured_secret_fields
         # The non-sensitive credential fields and their values.
         self.non_secret_fields = non_secret_fields

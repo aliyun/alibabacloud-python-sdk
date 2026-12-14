@@ -12,11 +12,17 @@ class CreateWorkspaceRequest(DaraModel):
         self,
         body: main_models.CreateWorkspaceRequestBody = None,
         client_token: str = None,
+        region_id: str = None,
+        resource_group_id: str = None,
     ):
         # The request body for creating a workspace.
         self.body = body
         # The client idempotency token.
         self.client_token = client_token
+        # The region ID where the workspace is located.
+        self.region_id = region_id
+        # The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+        self.resource_group_id = resource_group_id
 
     def validate(self):
         if self.body:
@@ -33,6 +39,12 @@ class CreateWorkspaceRequest(DaraModel):
         if self.client_token is not None:
             result['clientToken'] = self.client_token
 
+        if self.region_id is not None:
+            result['regionId'] = self.region_id
+
+        if self.resource_group_id is not None:
+            result['resourceGroupId'] = self.resource_group_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -43,6 +55,12 @@ class CreateWorkspaceRequest(DaraModel):
 
         if m.get('clientToken') is not None:
             self.client_token = m.get('clientToken')
+
+        if m.get('regionId') is not None:
+            self.region_id = m.get('regionId')
+
+        if m.get('resourceGroupId') is not None:
+            self.resource_group_id = m.get('resourceGroupId')
 
         return self
 
@@ -56,9 +74,9 @@ class CreateWorkspaceRequestBody(DaraModel):
         scan_policy: str = None,
         storage_type: str = None,
     ):
-        # If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.
+        # If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.
         self.agent_space = agent_space
-        # If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.
+        # If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.
         self.cms_workspace = cms_workspace
         # The name of the workspace.
         # 
@@ -66,9 +84,9 @@ class CreateWorkspaceRequestBody(DaraModel):
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.
+        # An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.
         self.scan_policy = scan_policy
-        # The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.
+        # The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.
         self.storage_type = storage_type
 
     def validate(self):
@@ -131,11 +149,11 @@ class CreateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.CreateWorkspaceRequestBodyNetworkConfigurationVpc = None,
     ):
-        # Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.
+        # Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.
         self.private_ingress_enabled = private_ingress_enabled
-        # Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        # Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.
+        # Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.
         self.public_ingress_enabled = public_ingress_enabled
         # The user VPC network configuration.
         self.vpc = vpc
@@ -187,11 +205,11 @@ class CreateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # Specifies whether to enable the VPC network.
+        # Whether to enable the VPC network.
         self.enabled = enabled
-        # The list of vSwitch IDs. When the VPC network is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.
+        # The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.
         self.v_switch_ids = v_switch_ids
-        # The ID of the user VPC.
+        # The user VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):

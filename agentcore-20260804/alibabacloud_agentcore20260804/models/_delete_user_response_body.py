@@ -21,7 +21,7 @@ class DeleteUserResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message. An error description is returned if the request fails.
+        # The response message. Returns an error description if the request fails.
         self.message = message
         # The request ID.
         self.request_id = request_id

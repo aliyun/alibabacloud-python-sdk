@@ -7,9 +7,12 @@ from darabonba.model import DaraModel
 class UpdateWorkspaceShrinkRequest(DaraModel):
     def __init__(
         self,
+        region_id: str = None,
         body_shrink: str = None,
         client_token: str = None,
     ):
+        # 工作空间所在的地域 ID。
+        self.region_id = region_id
         # The update workspace request body.
         self.body_shrink = body_shrink
         # The client idempotency token.
@@ -23,6 +26,9 @@ class UpdateWorkspaceShrinkRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.region_id is not None:
+            result['RegionId'] = self.region_id
+
         if self.body_shrink is not None:
             result['body'] = self.body_shrink
 
@@ -33,6 +39,9 @@ class UpdateWorkspaceShrinkRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('RegionId') is not None:
+            self.region_id = m.get('RegionId')
+
         if m.get('body') is not None:
             self.body_shrink = m.get('body')
 

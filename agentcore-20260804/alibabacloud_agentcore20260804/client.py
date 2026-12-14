@@ -3729,6 +3729,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         body = {}
         if not DaraCore.is_null(request.body_shrink):
             body['body'] = request.body_shrink
@@ -3767,6 +3771,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         body = {}
         if not DaraCore.is_null(request.body_shrink):
             body['body'] = request.body_shrink
@@ -6293,8 +6301,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.DeleteWorkspaceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'DeleteWorkspace',
@@ -6320,8 +6332,12 @@ class Client(OpenApiClient):
         runtime: RuntimeOptions,
     ) -> main_models.DeleteWorkspaceResponse:
         request.validate()
+        query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'DeleteWorkspace',
@@ -15361,6 +15377,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.skip):
             query['skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
@@ -15395,6 +15413,8 @@ class Client(OpenApiClient):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['resourceGroupId'] = request.resource_group_id
         if not DaraCore.is_null(request.skip):
             query['skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
@@ -19706,6 +19726,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.body):
             request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
         query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}
@@ -19745,6 +19767,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(tmp_req.body):
             request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
         query = {}
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}

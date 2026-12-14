@@ -54,7 +54,7 @@ class CreateModelRequestBody(DaraModel):
         max_tokens: int = None,
         model_name: str = None,
     ):
-        # The model capability configurations.
+        # The model capability configuration.
         self.capabilities = capabilities
         # The model connection ID.
         # 
@@ -64,7 +64,7 @@ class CreateModelRequestBody(DaraModel):
         self.context_size = context_size
         # The model description. Maximum length: 255 characters.
         self.description = description
-        # The maximum number of output tokens supported by the model in a single generation.
+        # The maximum number of output tokens supported per generation.
         self.max_tokens = max_tokens
         # The upstream model name.
         # 
@@ -139,11 +139,11 @@ class CreateModelRequestBodyCapabilities(DaraModel):
         self.audio = audio
         # Specifies whether the model supports document input.
         self.document = document
-        # Specifies whether the model is able to invoke tool calling multiple times in a single response.
+        # Specifies whether the model is able to invoke multiple tool calling operations in a single response.
         self.multi_tool_call = multi_tool_call
         # Specifies whether the model supports reasoning capabilities.
         self.reasoning = reasoning
-        # Specifies whether the model is able to invoke tool calling in a streaming manner.
+        # Specifies whether the model is able to invoke streaming tool calling.
         self.stream_tool_call = stream_tool_call
         # Specifies whether the model supports tool calling.
         self.tool_call = tool_call
