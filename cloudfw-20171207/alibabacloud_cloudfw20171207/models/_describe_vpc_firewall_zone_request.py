@@ -19,7 +19,7 @@ class DescribeVpcFirewallZoneRequest(DaraModel):
         self.cen_id = cen_id
         # The environment.
         self.environment = environment
-        # The language type.
+        # The language.
         self.lang = lang
         # The UID of the Cloud Firewall member account.
         self.member_uid = member_uid
