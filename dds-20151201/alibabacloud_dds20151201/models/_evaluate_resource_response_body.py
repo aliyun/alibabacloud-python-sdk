@@ -12,9 +12,9 @@ class EvaluateResourceResponseBody(DaraModel):
         engine_version: str = None,
         request_id: str = None,
     ):
-        # Indicates whether sufficient resources are available in the current region. Valid values:
+        # Indicates whether resources are available in the current region. Valid values:
         # - **1**: Sufficient resources are available.
-        # - **0**: Insufficient resources are available.
+        # - **0**: Resources are insufficient.
         self.dbinstance_available = dbinstance_available
         # The database engine. The value is fixed as MongoDB.
         self.engine = engine

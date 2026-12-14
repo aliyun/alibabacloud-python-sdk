@@ -1,3 +1,55 @@
+2026-12-14 Version: 9.7.0
+- Support API TransformDBInstanceToEcs.
+- Update API CreateBackup: add request parameters Comment.
+- Update API CreateDBInstance: add request parameters OpenSearch.
+- Update API CreateDBInstance: add request parameters SearchClass.
+- Update API CreateDBInstance: add request parameters SearchCount.
+- Update API CreateDBInstance: add request parameters SearchStorage.
+- Update API CreateNodeRoleTag: add request parameters ClientToken.
+- Update API CreateNodeRoleTag: add request parameters DryRun.
+- Update API CreateShardingDBInstance: add request parameters OpenSearch.
+- Update API CreateShardingDBInstance: add request parameters SearchClass.
+- Update API CreateShardingDBInstance: add request parameters SearchCount.
+- Update API CreateShardingDBInstance: add request parameters SearchStorage.
+- Update API DeleteNode: add request parameters DryRun.
+- Update API DescribeBackups: add response parameters Body.Backups.$.Comment.
+- Update API DescribeBackups: add response parameters Body.Backups.$.HasSearchBackup.
+- Update API DescribeClusterBackups: add response parameters Body.ClusterBackups.$.Comment.
+- Update API DescribeClusterBackups: add response parameters Body.ClusterBackups.$.Backups.$.HasSearchBackup.
+- Update API DescribeDBInstanceAttribute: add response parameters Body.DBInstances.$.ShardList.$.DrainStatus.
+- Update API DescribeDBInstances: add request parameters KeyId.
+- Update API DescribeKernelReleaseNotes: add request parameters CharacterType.
+- Update API DescribePrice: add request parameters IgnoreExistingNodes.
+- Update API ModifyDBInstanceAttribute: add request parameters ClientToken.
+- Update API ModifyDBInstanceAttribute: add request parameters DryRun.
+- Update API ModifyDBInstanceConfig: add request parameters ClientToken.
+- Update API ModifyDBInstanceConfig: add request parameters DryRun.
+- Update API ModifyDBInstanceDiskType: add request parameters ClientToken.
+- Update API ModifyDBInstanceDiskType: add request parameters DryRun.
+- Update API ModifyDBInstanceMaintainTime: add request parameters ClientToken.
+- Update API ModifyDBInstanceMaintainTime: add request parameters DryRun.
+- Update API ModifyDBInstanceMonitor: add request parameters ClientToken.
+- Update API ModifyDBInstanceMonitor: add request parameters DryRun.
+- Update API ModifyDBInstanceSpec: add request parameters DeleteRoleIds.
+- Update API ModifyInstanceAutoRenewalAttribute: add request parameters ClientToken.
+- Update API ModifyInstanceAutoRenewalAttribute: add request parameters DryRun.
+- Update API ModifyNodeSpec: add request parameters DryRun.
+- Update API ModifyNodeSpecBatch: add request parameters DryRun.
+- Update API RestartDBInstance: add request parameters ClientToken.
+- Update API RestartDBInstance: add request parameters DryRun.
+- Update API RestartNode: add request parameters ClientToken.
+- Update API RestartNode: add request parameters DryRun.
+- Update API SwitchDBInstanceHA: add request parameters ClientToken.
+- Update API SwitchDBInstanceHA: add request parameters DryRun.
+- Update API TransformInstanceChargeType: add request parameters ClientToken.
+- Update API TransformInstanceChargeType: add request parameters DryRun.
+- Update API UpgradeDBInstanceEngineVersion: add request parameters ClientToken.
+- Update API UpgradeDBInstanceEngineVersion: add request parameters DryRun.
+- Update API UpgradeDBInstanceKernelVersion: add request parameters CharacterType.
+- Update API UpgradeDBInstanceKernelVersion: add request parameters ClientToken.
+- Update API UpgradeDBInstanceKernelVersion: add request parameters DryRun.
+
+
 2026-11-19 Version: 9.6.0
 - Support API DescribeAccountRoles.
 - Support API DescribeDatabases.

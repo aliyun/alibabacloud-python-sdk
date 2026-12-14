@@ -9,19 +9,25 @@ class DeleteNodeRequest(DaraModel):
         self,
         client_token: str = None,
         dbinstance_id: str = None,
+        dry_run: bool = None,
         node_id: str = None,
         owner_account: str = None,
         owner_id: int = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
         self.client_token = client_token
         # The instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The ID of the shard or mongos node to be deleted. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/61923.html) operation to query the node ID.
+        # Specifies whether to perform a dry run on the request. Valid values:
+        # - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+        # - false: Sends a normal request. If the request passes the dry run, the system directly performs the operation.
+        # Default value: false.
+        self.dry_run = dry_run
+        # The ID of the shard or Mongos node to be deleted. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/61923.html) operation to query the node ID.
         # 
         # This parameter is required.
         self.node_id = node_id
@@ -43,6 +49,9 @@ class DeleteNodeRequest(DaraModel):
 
         if self.dbinstance_id is not None:
             result['DBInstanceId'] = self.dbinstance_id
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.node_id is not None:
             result['NodeId'] = self.node_id
@@ -68,6 +77,9 @@ class DeleteNodeRequest(DaraModel):
 
         if m.get('DBInstanceId') is not None:
             self.dbinstance_id = m.get('DBInstanceId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('NodeId') is not None:
             self.node_id = m.get('NodeId')

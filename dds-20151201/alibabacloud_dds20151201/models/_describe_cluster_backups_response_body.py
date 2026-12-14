@@ -18,7 +18,7 @@ class DescribeClusterBackupsResponseBody(DaraModel):
     ):
         # The cluster backup sets. A cluster backup set contains the backup sets of all nodes.
         self.cluster_backups = cluster_backups
-        # The maximum number of entries returned for the request.
+        # The maximum number of entries returned for the current request.
         self.max_results = max_results
         # The page number.
         self.page_number = page_number
@@ -91,28 +91,29 @@ class DescribeClusterBackupsResponseBodyClusterBackups(DaraModel):
         cluster_backup_size: str = None,
         cluster_backup_start_time: str = None,
         cluster_backup_status: str = None,
+        comment: str = None,
         engine_version: str = None,
         extra_info: main_models.DescribeClusterBackupsResponseBodyClusterBackupsExtraInfo = None,
         is_avail: int = None,
         progress: str = None,
     ):
         # The status of the attached log backup. Valid values:
-        # - **Init**: The attached log backup is being initialized.
+        # - **Init**: Initialized.
         # - **No_Need**: No attached log backup is required.
         # - **Running**: The attached log backup is in progress.
-        # - **Ready**: The attached log backup is complete.
+        # - **Ready**: The attached log backup is completed.
         # - **Failed**: The attached log backup fails.
         # 
-        # > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.
+        # > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.
         self.attach_log_status = attach_log_status
-        # The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
         # 
         # 
         # >Notice: A value of "9999-01-01T00:00:00Z" indicates long-term retention (LTR).</notice>
         self.backup_expire_time = backup_expire_time
-        # The backup sets of child nodes in a single cluster backup set.
+        # The backup sets of the child nodes in a single cluster backup set.
         self.backups = backups
-        # The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
         self.cluster_backup_end_time = cluster_backup_end_time
         # The cluster backup set ID.
         self.cluster_backup_id = cluster_backup_id
@@ -120,10 +121,12 @@ class DescribeClusterBackupsResponseBodyClusterBackups(DaraModel):
         self.cluster_backup_mode = cluster_backup_mode
         # The size of the cluster backup set. Unit: bytes.
         self.cluster_backup_size = cluster_backup_size
-        # The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
         self.cluster_backup_start_time = cluster_backup_start_time
         # The status of the cluster backup set.
         self.cluster_backup_status = cluster_backup_status
+        # The backup comment.
+        self.comment = comment
         # The instance version at the time of backup. Valid values:
         # 
         # - **7.0**
@@ -186,6 +189,9 @@ class DescribeClusterBackupsResponseBodyClusterBackups(DaraModel):
         if self.cluster_backup_status is not None:
             result['ClusterBackupStatus'] = self.cluster_backup_status
 
+        if self.comment is not None:
+            result['Comment'] = self.comment
+
         if self.engine_version is not None:
             result['EngineVersion'] = self.engine_version
 
@@ -231,6 +237,9 @@ class DescribeClusterBackupsResponseBodyClusterBackups(DaraModel):
 
         if m.get('ClusterBackupStatus') is not None:
             self.cluster_backup_status = m.get('ClusterBackupStatus')
+
+        if m.get('Comment') is not None:
+            self.comment = m.get('Comment')
 
         if m.get('EngineVersion') is not None:
             self.engine_version = m.get('EngineVersion')
@@ -287,22 +296,23 @@ class DescribeClusterBackupsResponseBodyClusterBackupsBackups(DaraModel):
         backup_start_time: str = None,
         backup_status: str = None,
         extra_info: main_models.DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo = None,
+        has_search_backup: bool = None,
         instance_name: str = None,
         is_avail: str = None,
     ):
         # The public endpoint used to download the backup file. If the backup file cannot be downloaded, an empty string is returned.
         self.backup_download_url = backup_download_url
-        # The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
         self.backup_end_time = backup_end_time
         # The backup ID.
         self.backup_id = backup_id
-        # The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.
+        # The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.
         self.backup_intranet_download_url = backup_intranet_download_url
         # The backup name.
         self.backup_name = backup_name
         # The size of the backup file. Unit: bytes.
         self.backup_size = backup_size
-        # The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
         self.backup_start_time = backup_start_time
         # The backup status. Valid values:
         # - **Success**: The backup is successful.
@@ -310,11 +320,13 @@ class DescribeClusterBackupsResponseBodyClusterBackupsBackups(DaraModel):
         self.backup_status = backup_status
         # The information about the instance node associated with the backup.
         self.extra_info = extra_info
+        # Indicates whether the shard backup set contains the backup of the Search node.
+        self.has_search_backup = has_search_backup
         # The name of the MongoDB shard.
         self.instance_name = instance_name
         # Indicates whether the backup set is available. Valid values:
-        # * **0**: unavailable.
-        # * **1**: available.
+        # - **0**: Unavailable.
+        # - **1**: Available.
         self.is_avail = is_avail
 
     def validate(self):
@@ -353,6 +365,9 @@ class DescribeClusterBackupsResponseBodyClusterBackupsBackups(DaraModel):
         if self.extra_info is not None:
             result['ExtraInfo'] = self.extra_info.to_map()
 
+        if self.has_search_backup is not None:
+            result['HasSearchBackup'] = self.has_search_backup
+
         if self.instance_name is not None:
             result['InstanceName'] = self.instance_name
 
@@ -390,6 +405,9 @@ class DescribeClusterBackupsResponseBodyClusterBackupsBackups(DaraModel):
         if m.get('ExtraInfo') is not None:
             temp_model = main_models.DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo()
             self.extra_info = temp_model.from_map(m.get('ExtraInfo'))
+
+        if m.get('HasSearchBackup') is not None:
+            self.has_search_backup = m.get('HasSearchBackup')
 
         if m.get('InstanceName') is not None:
             self.instance_name = m.get('InstanceName')

@@ -25,26 +25,26 @@ class DescribeBackupsRequest(DaraModel):
     ):
         # The instance ID.
         # 
-        # If you set the **DBInstanceId** parameter to the ID of a sharded cluster instance, the number of instance IDs is the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
+        # If the **DBInstanceId** parameter is set to the ID of a sharded cluster instance, the number of instance IDs must be the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
         self.backup_id = backup_id
-        # The backup task ID.
+        # The backup job ID.
         self.backup_job_id = backup_job_id
         # The instance ID.
-        # > If you set this parameter to the ID of a sharded cluster instance, you must also specify the **NodeId** parameter.
+        # > If the ID of a sharded cluster instance is specified for this parameter, you must also specify the **NodeId** parameter.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
         # The region where the backup resides.
         # 
         # 
-        # > This parameter is required for geo-redundancy backups.
+        # > Required for geo-redundancy.
         self.dest_region = dest_region
-        # The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
-        # > This parameter is invalid if BackupId is specified.
+        # The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
+        # > This parameter does not take effect if BackupId is specified.
         self.end_time = end_time
         # Instance ID of the shard node in the sharded cluster instance.
         # 
-        # > This parameter is required if you set the **DBInstanceId** parameter to instance ID of a sharded cluster instance.
+        # > This parameter is required if the **DBInstanceId** parameter is set to instance ID of a sharded cluster instance.
         self.node_id = node_id
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -63,13 +63,13 @@ class DescribeBackupsRequest(DaraModel):
         # The region where the instance resides.
         # 
         # > 
-        # > - This parameter is required to restore a deleted instance.
-        # > - This parameter is required for geo-redundancy backups.
+        # > - Required for restoring deleted instances.
+        # > - Required for geo-redundancy.
         self.src_region = src_region
-        # The beginning of the time range to query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+        # The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
         # 
         # 
-        # > This parameter is invalid if BackupId is specified.
+        # > This parameter does not take effect if BackupId is specified.
         self.start_time = start_time
 
     def validate(self):

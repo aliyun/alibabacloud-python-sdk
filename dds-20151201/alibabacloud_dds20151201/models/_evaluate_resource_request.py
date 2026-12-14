@@ -28,7 +28,7 @@ class EvaluateResourceRequest(DaraModel):
         self.dbinstance_class = dbinstance_class
         # The instance ID. This parameter is required when you evaluate resources for changing instance specifications.
         self.dbinstance_id = dbinstance_id
-        # The database engine. Set the value to **MongoDB**.
+        # The database engine. Valid value: **MongoDB**.
         self.engine = engine
         # The database engine version.
         # 
@@ -38,19 +38,19 @@ class EvaluateResourceRequest(DaraModel):
         self.owner_id = owner_id
         # The number of read-only nodes in the instance. Valid values: **1** to **5**.
         # 
-        # > This parameter is not required for standalone instances<ph props ="china"> or serverless instances</ph>.
+        # > This parameter is not required for standalone instances<ph props ="china"> and serverless instances</ph>.
         self.readonly_replicas = readonly_replicas
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available regions.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The number of nodes in the instance.
         # 
-        # - For a standalone instance, set the value to **1**.
+        # - Set the value to **1** for a standalone instance.
         # 
-        # - For an instance with shared storage, set the value to **2**.
+        # - Set the value to **2** for a shared storage instance.
         # 
-        # - For a replica set instance, valid values are **3**, **5**, and **7**.
+        # - Valid values for a replica set instance: **3**, **5**, and **7**.
         # 
         # <props="china">
         # > This parameter is not required for serverless instances.
@@ -59,7 +59,7 @@ class EvaluateResourceRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The shard information of the sharded cluster instance. This parameter is required when you evaluate resources for a sharded cluster instance.
         # 
-        # When you evaluate resources for a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
+        # When you evaluate resources for purchasing a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
         # 
         # ```
         # {
@@ -71,30 +71,30 @@ class EvaluateResourceRequest(DaraModel):
         #          [{"Storage":50,"DBInstanceClass":"dds.shard.standard"},{"Storage":50,"DBInstanceClass":"dds.shard.standard"},   {"Storage":50,"DBInstanceClass":"dds.shard.standard"}]
         #  }
         # ```
-        # The parameter descriptions in the example are as follows:
+        # The metric description in the example is as follows:
         # 
-        #  - ConfigSvrs: the Configserver nodes.
-        #  - Mongos: the mongos nodes.
-        #  - Shards: the shard nodes.
+        #  - ConfigSvrs: the ConfigServer node.
+        #  - Mongos: the mongos node.
+        #  - Shards: the shard node.
         #  - Storage: the storage capacity of the target shard.
-        #  - DBInstanceClass: the instance type of the target shard. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+        #  - DBInstanceClass: the instance type of the target shard. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
         # 
-        # When you evaluate resources for upgrading or downgrading a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
+        # When you evaluate resources for the Upgrade/Downgrade of a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
         # 
         # ```
         # {
         #      "NodeId": "d-bp147c4d9ca7****", "NodeClass": "dds.shard.standard"
         # } 
         # ```
-        # The parameter descriptions in the example are as follows:
+        # The metric description in the example is as follows:
         # 
         # - NodeId: the ID of the target node.
-        # - NodeClass: the instance type of the target node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+        # - NodeClass: the instance type of the target node. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
         self.shards_info = shards_info
         # The storage capacity of the replica set instance. Unit: GB.
         # > This parameter is required when the instance uses cloud disks.
         self.storage = storage
-        # The zone ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available zones.
+        # The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
         # 
         # This parameter is required.
         self.zone_id = zone_id

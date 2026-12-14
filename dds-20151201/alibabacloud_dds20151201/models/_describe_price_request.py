@@ -11,6 +11,7 @@ class DescribePriceRequest(DaraModel):
         commodity_code: str = None,
         coupon_no: str = None,
         dbinstances: str = None,
+        ignore_existing_nodes: bool = None,
         order_param_out: str = None,
         order_type: str = None,
         owner_account: str = None,
@@ -21,35 +22,37 @@ class DescribePriceRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The additional parameter for business information.
+        # The additional business information.
         self.business_info = business_info
         # The commodity code. Valid values:
-        # - **dds**: pay-as-you-go replica set instance
-        # - **badds**: subscription replica set instance
-        # - **dds_sharding**: pay-as-you-go sharded cluster instance
-        # - **badds_sharding**: subscription sharded cluster instance
-        # - **badds_sharding_intl**: subscription sharded cluster instance on the international site
-        # - **dds_sharding_intl**: pay-as-you-go sharded cluster instance on the international site
-        # - **badds_sharding_jp**: subscription sharded cluster instance on the Japan site
-        # - **badds_intl**: subscription replica set instance on the international site
-        # - **dds_intl**: pay-as-you-go replica set instance on the international site
+        # - **dds**: pay-as-you-go Replica Set Edition.
+        # - **badds**: subscription Replica Set Edition.
+        # - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
+        # - **badds_sharding**: subscription Sharded Cluster Edition.
+        # - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
+        # - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
+        # - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
+        # - **badds_intl**: subscription Replica Set Edition (international site).
+        # - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
         self.commodity_code = commodity_code
         # Specifies whether to use a coupon. Valid values:
-        # - **default** or **null** (default): Use a coupon.
-        # - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+        # - **default** or **null** (default): Uses a coupon.
+        # - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
         self.coupon_no = coupon_no
-        # The JSON-formatted string that contains multiple pieces of information about instances. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+        # The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
         # 
         # This parameter is required.
         self.dbinstances = dbinstances
+        # Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+        self.ignore_existing_nodes = ignore_existing_nodes
         # Specifies whether to return order parameters. Valid values:
-        # - **false** (default): Do not return order parameters.
-        # - **true**: Return order parameters.
+        # - **false** (default): Does not return order parameters.
+        # - **true**: Returns order parameters.
         self.order_param_out = order_param_out
         # The order type. Valid values:
-        # - **BUY**: Create an instance.
-        # - **UPGRADE**: Upgrade instance configurations.
-        # - **RENEW**: Renew an instance.
+        # - **BUY**: Creates an instance.
+        # - **UPGRADE**: Modifies the configurations.
+        # - **RENEW**: Renews the instance.
         # 
         # This parameter is required.
         self.order_type = order_type
@@ -83,6 +86,9 @@ class DescribePriceRequest(DaraModel):
 
         if self.dbinstances is not None:
             result['DBInstances'] = self.dbinstances
+
+        if self.ignore_existing_nodes is not None:
+            result['IgnoreExistingNodes'] = self.ignore_existing_nodes
 
         if self.order_param_out is not None:
             result['OrderParamOut'] = self.order_param_out
@@ -126,6 +132,9 @@ class DescribePriceRequest(DaraModel):
 
         if m.get('DBInstances') is not None:
             self.dbinstances = m.get('DBInstances')
+
+        if m.get('IgnoreExistingNodes') is not None:
+            self.ignore_existing_nodes = m.get('IgnoreExistingNodes')
 
         if m.get('OrderParamOut') is not None:
             self.order_param_out = m.get('OrderParamOut')

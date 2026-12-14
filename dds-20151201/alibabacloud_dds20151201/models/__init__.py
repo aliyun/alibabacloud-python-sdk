@@ -399,6 +399,9 @@ from ._tag_resources_response import TagResourcesResponse
 from ._transfer_cluster_backup_request import TransferClusterBackupRequest
 from ._transfer_cluster_backup_response_body import TransferClusterBackupResponseBody
 from ._transfer_cluster_backup_response import TransferClusterBackupResponse
+from ._transform_dbinstance_to_ecs_request import TransformDBInstanceToEcsRequest
+from ._transform_dbinstance_to_ecs_response_body import TransformDBInstanceToEcsResponseBody
+from ._transform_dbinstance_to_ecs_response import TransformDBInstanceToEcsResponse
 from ._transform_instance_charge_type_request import TransformInstanceChargeTypeRequest
 from ._transform_instance_charge_type_response_body import TransformInstanceChargeTypeResponseBody
 from ._transform_instance_charge_type_response import TransformInstanceChargeTypeResponse
@@ -991,6 +994,9 @@ __all__ = [
     TransferClusterBackupRequest,
     TransferClusterBackupResponseBody,
     TransferClusterBackupResponse,
+    TransformDBInstanceToEcsRequest,
+    TransformDBInstanceToEcsResponseBody,
+    TransformDBInstanceToEcsResponse,
     TransformInstanceChargeTypeRequest,
     TransformInstanceChargeTypeResponseBody,
     TransformInstanceChargeTypeResponse,

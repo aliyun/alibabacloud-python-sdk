@@ -7,7 +7,9 @@ from darabonba.model import DaraModel
 class UpgradeDBInstanceEngineVersionRequest(DaraModel):
     def __init__(
         self,
+        client_token: str = None,
         dbinstance_id: str = None,
+        dry_run: bool = None,
         engine_version: str = None,
         owner_account: str = None,
         owner_id: int = None,
@@ -15,13 +17,19 @@ class UpgradeDBInstanceEngineVersionRequest(DaraModel):
         resource_owner_id: int = None,
         switch_mode: int = None,
     ):
-        # The ID of the instance.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+        self.client_token = client_token
+        # The instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The database version to which you want to upgrade. Valid values: **3.4**, **4.0**, and **4.2**.
+        # Specifies whether to perform a dry run on the request. Valid values:
+        # - true: Performs a dry run without actually calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # - false (default): Sends a normal request and directly executes the operation after the check succeeds.
+        self.dry_run = dry_run
+        # The target database version for the upgrade.
         # 
-        # > This database version must be later than the current database version of the instance.
+        # > The storage engine of the instance imposes constraints on the selection of database versions. For more information, see [MongoDB database version upgrade instructions](https://help.aliyun.com/document_detail/398673.html). You can also call the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/468471.html) operation to query the versions to which the instance can be upgraded.
         # 
         # This parameter is required.
         self.engine_version = engine_version
@@ -29,11 +37,10 @@ class UpgradeDBInstanceEngineVersionRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The time when to perform the upgrade. Valid values:
+        # The upgrade mode for the instance version. Valid values:
         # 
-        # - **0**: immediately performs the upgrade.
-        # 
-        # - **1**: performs the upgrade during the maintenance window.
+        # - 0: Immediate upgrade.
+        # - 1: Upgrade within the maintenance window.
         self.switch_mode = switch_mode
 
     def validate(self):
@@ -44,8 +51,14 @@ class UpgradeDBInstanceEngineVersionRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.client_token is not None:
+            result['ClientToken'] = self.client_token
+
         if self.dbinstance_id is not None:
             result['DBInstanceId'] = self.dbinstance_id
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.engine_version is not None:
             result['EngineVersion'] = self.engine_version
@@ -69,8 +82,14 @@ class UpgradeDBInstanceEngineVersionRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ClientToken') is not None:
+            self.client_token = m.get('ClientToken')
+
         if m.get('DBInstanceId') is not None:
             self.dbinstance_id = m.get('DBInstanceId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('EngineVersion') is not None:
             self.engine_version = m.get('EngineVersion')

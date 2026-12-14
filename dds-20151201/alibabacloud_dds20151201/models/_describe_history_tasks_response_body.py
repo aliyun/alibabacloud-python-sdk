@@ -144,7 +144,7 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         self.current_step_name = current_step_name
         # The database type. The value is fixed to mongodb.
         self.db_type = db_type
-        # The end time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.end_time = end_time
         # The instance ID
         self.instance_id = instance_id
@@ -162,7 +162,7 @@ class DescribeHistoryTasksResponseBodyItems(DaraModel):
         self.region_id = region_id
         # The estimated remaining execution time. Unit: seconds. The value 0 indicates that the task is completed.
         self.remain_time = remain_time
-        # The start time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.start_time = start_time
         # The task status. Valid values:
         # 

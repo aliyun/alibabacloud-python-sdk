@@ -909,6 +909,8 @@ class Client(OpenApiClient):
             query['BackupMethod'] = request.backup_method
         if not DaraCore.is_null(request.backup_retention_period):
             query['BackupRetentionPeriod'] = request.backup_retention_period
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.owner_account):
@@ -949,6 +951,8 @@ class Client(OpenApiClient):
             query['BackupMethod'] = request.backup_method
         if not DaraCore.is_null(request.backup_retention_period):
             query['BackupRetentionPeriod'] = request.backup_retention_period
+        if not DaraCore.is_null(request.comment):
+            query['Comment'] = request.comment
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.owner_account):
@@ -1043,6 +1047,8 @@ class Client(OpenApiClient):
             query['MaintainStartTime'] = request.maintain_start_time
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
+        if not DaraCore.is_null(request.open_search):
+            query['OpenSearch'] = request.open_search
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1067,6 +1073,12 @@ class Client(OpenApiClient):
             query['RestoreTime'] = request.restore_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.search_class):
+            query['SearchClass'] = request.search_class
+        if not DaraCore.is_null(request.search_count):
+            query['SearchCount'] = request.search_count
+        if not DaraCore.is_null(request.search_storage):
+            query['SearchStorage'] = request.search_storage
         if not DaraCore.is_null(request.secondary_zone_id):
             query['SecondaryZoneId'] = request.secondary_zone_id
         if not DaraCore.is_null(request.security_iplist):
@@ -1159,6 +1171,8 @@ class Client(OpenApiClient):
             query['MaintainStartTime'] = request.maintain_start_time
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
+        if not DaraCore.is_null(request.open_search):
+            query['OpenSearch'] = request.open_search
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1183,6 +1197,12 @@ class Client(OpenApiClient):
             query['RestoreTime'] = request.restore_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.search_class):
+            query['SearchClass'] = request.search_class
+        if not DaraCore.is_null(request.search_count):
+            query['SearchCount'] = request.search_count
+        if not DaraCore.is_null(request.search_storage):
+            query['SearchStorage'] = request.search_storage
         if not DaraCore.is_null(request.secondary_zone_id):
             query['SecondaryZoneId'] = request.secondary_zone_id
         if not DaraCore.is_null(request.security_iplist):
@@ -1615,8 +1635,12 @@ class Client(OpenApiClient):
     ) -> main_models.CreateNodeRoleTagResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1653,8 +1677,12 @@ class Client(OpenApiClient):
     ) -> main_models.CreateNodeRoleTagResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1743,6 +1771,8 @@ class Client(OpenApiClient):
             query['Mongos'] = request.mongos
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
+        if not DaraCore.is_null(request.open_search):
+            query['OpenSearch'] = request.open_search
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1767,6 +1797,12 @@ class Client(OpenApiClient):
             query['RestoreTime'] = request.restore_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.search_class):
+            query['SearchClass'] = request.search_class
+        if not DaraCore.is_null(request.search_count):
+            query['SearchCount'] = request.search_count
+        if not DaraCore.is_null(request.search_storage):
+            query['SearchStorage'] = request.search_storage
         if not DaraCore.is_null(request.secondary_zone_id):
             query['SecondaryZoneId'] = request.secondary_zone_id
         if not DaraCore.is_null(request.security_iplist):
@@ -1853,6 +1889,8 @@ class Client(OpenApiClient):
             query['Mongos'] = request.mongos
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
+        if not DaraCore.is_null(request.open_search):
+            query['OpenSearch'] = request.open_search
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -1877,6 +1915,12 @@ class Client(OpenApiClient):
             query['RestoreTime'] = request.restore_time
         if not DaraCore.is_null(request.restore_type):
             query['RestoreType'] = request.restore_type
+        if not DaraCore.is_null(request.search_class):
+            query['SearchClass'] = request.search_class
+        if not DaraCore.is_null(request.search_count):
+            query['SearchCount'] = request.search_count
+        if not DaraCore.is_null(request.search_storage):
+            query['SearchStorage'] = request.search_storage
         if not DaraCore.is_null(request.secondary_zone_id):
             query['SecondaryZoneId'] = request.secondary_zone_id
         if not DaraCore.is_null(request.security_iplist):
@@ -2225,6 +2269,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -2265,6 +2311,8 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -5515,6 +5563,8 @@ class Client(OpenApiClient):
             query['ExpireTime'] = request.expire_time
         if not DaraCore.is_null(request.expired):
             query['Expired'] = request.expired
+        if not DaraCore.is_null(request.key_id):
+            query['KeyId'] = request.key_id
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
         if not DaraCore.is_null(request.owner_account):
@@ -5593,6 +5643,8 @@ class Client(OpenApiClient):
             query['ExpireTime'] = request.expire_time
         if not DaraCore.is_null(request.expired):
             query['Expired'] = request.expired
+        if not DaraCore.is_null(request.key_id):
+            query['KeyId'] = request.key_id
         if not DaraCore.is_null(request.network_type):
             query['NetworkType'] = request.network_type
         if not DaraCore.is_null(request.owner_account):
@@ -6595,6 +6647,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeKernelReleaseNotesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.character_type):
+            query['CharacterType'] = request.character_type
         if not DaraCore.is_null(request.kernel_version):
             query['KernelVersion'] = request.kernel_version
         if not DaraCore.is_null(request.owner_account):
@@ -6631,6 +6685,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeKernelReleaseNotesResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.character_type):
+            query['CharacterType'] = request.character_type
         if not DaraCore.is_null(request.kernel_version):
             query['KernelVersion'] = request.kernel_version
         if not DaraCore.is_null(request.owner_account):
@@ -7155,6 +7211,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstances):
             query['DBInstances'] = request.dbinstances
+        if not DaraCore.is_null(request.ignore_existing_nodes):
+            query['IgnoreExistingNodes'] = request.ignore_existing_nodes
         if not DaraCore.is_null(request.order_param_out):
             query['OrderParamOut'] = request.order_param_out
         if not DaraCore.is_null(request.order_type):
@@ -7207,6 +7265,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstances):
             query['DBInstances'] = request.dbinstances
+        if not DaraCore.is_null(request.ignore_existing_nodes):
+            query['IgnoreExistingNodes'] = request.ignore_existing_nodes
         if not DaraCore.is_null(request.order_param_out):
             query['OrderParamOut'] = request.order_param_out
         if not DaraCore.is_null(request.order_type):
@@ -10277,10 +10337,14 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceAttributeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.dbinstance_release_protection):
             query['DBInstanceReleaseProtection'] = request.dbinstance_release_protection
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -10315,10 +10379,14 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceAttributeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.dbinstance_release_protection):
             query['DBInstanceReleaseProtection'] = request.dbinstance_release_protection
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -10367,12 +10435,16 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.config_name):
             query['ConfigName'] = request.config_name
         if not DaraCore.is_null(request.config_value):
             query['ConfigValue'] = request.config_value
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -10407,12 +10479,16 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceConfigResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.config_name):
             query['ConfigName'] = request.config_name
         if not DaraCore.is_null(request.config_value):
             query['ConfigValue'] = request.config_value
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -10675,12 +10751,16 @@ class Client(OpenApiClient):
             query['AutoRenew'] = request.auto_renew
         if not DaraCore.is_null(request.business_info):
             query['BusinessInfo'] = request.business_info
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.coupon_no):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.db_instance_storage_type):
             query['DbInstanceStorageType'] = request.db_instance_storage_type
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.extra_param):
             query['ExtraParam'] = request.extra_param
         if not DaraCore.is_null(request.order_type):
@@ -10721,12 +10801,16 @@ class Client(OpenApiClient):
             query['AutoRenew'] = request.auto_renew
         if not DaraCore.is_null(request.business_info):
             query['BusinessInfo'] = request.business_info
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.coupon_no):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.db_instance_storage_type):
             query['DbInstanceStorageType'] = request.db_instance_storage_type
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.extra_param):
             query['ExtraParam'] = request.extra_param
         if not DaraCore.is_null(request.order_type):
@@ -10775,8 +10859,12 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceMaintainTimeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.maintain_end_time):
             query['MaintainEndTime'] = request.maintain_end_time
         if not DaraCore.is_null(request.maintain_start_time):
@@ -10815,8 +10903,12 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceMaintainTimeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.maintain_end_time):
             query['MaintainEndTime'] = request.maintain_end_time
         if not DaraCore.is_null(request.maintain_start_time):
@@ -10869,8 +10961,12 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceMonitorResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.granularity):
             query['Granularity'] = request.granularity
         if not DaraCore.is_null(request.owner_account):
@@ -10907,8 +11003,12 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceMonitorResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.granularity):
             query['Granularity'] = request.granularity
         if not DaraCore.is_null(request.owner_account):
@@ -11277,6 +11377,8 @@ class Client(OpenApiClient):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.dbinstance_storage):
             query['DBInstanceStorage'] = request.dbinstance_storage
+        if not DaraCore.is_null(request.delete_role_ids):
+            query['DeleteRoleIds'] = request.delete_role_ids
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
@@ -11353,6 +11455,8 @@ class Client(OpenApiClient):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.dbinstance_storage):
             query['DBInstanceStorage'] = request.dbinstance_storage
+        if not DaraCore.is_null(request.delete_role_ids):
+            query['DeleteRoleIds'] = request.delete_role_ids
         if not DaraCore.is_null(request.dry_run):
             query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
@@ -11821,8 +11925,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_renew):
             query['AutoRenew'] = request.auto_renew
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.duration):
             query['Duration'] = request.duration
         if not DaraCore.is_null(request.owner_account):
@@ -11863,8 +11971,12 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.auto_renew):
             query['AutoRenew'] = request.auto_renew
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.duration):
             query['Duration'] = request.duration
         if not DaraCore.is_null(request.owner_account):
@@ -12023,6 +12135,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
             query['EffectiveTime'] = request.effective_time
         if not DaraCore.is_null(request.from_app):
@@ -12093,6 +12207,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
             query['EffectiveTime'] = request.effective_time
         if not DaraCore.is_null(request.from_app):
@@ -12177,6 +12293,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
             query['EffectiveTime'] = request.effective_time
         if not DaraCore.is_null(request.nodes_info):
@@ -12239,6 +12357,8 @@ class Client(OpenApiClient):
             query['CouponNo'] = request.coupon_no
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.effective_time):
             query['EffectiveTime'] = request.effective_time
         if not DaraCore.is_null(request.nodes_info):
@@ -13299,8 +13419,12 @@ class Client(OpenApiClient):
     ) -> main_models.RestartDBInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.node_type):
@@ -13343,8 +13467,12 @@ class Client(OpenApiClient):
     ) -> main_models.RestartDBInstanceResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.node_type):
@@ -13401,8 +13529,12 @@ class Client(OpenApiClient):
     ) -> main_models.RestartNodeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -13443,8 +13575,12 @@ class Client(OpenApiClient):
     ) -> main_models.RestartNodeResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -13499,8 +13635,12 @@ class Client(OpenApiClient):
     ) -> main_models.SwitchDBInstanceHAResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -13541,8 +13681,12 @@ class Client(OpenApiClient):
     ) -> main_models.SwitchDBInstanceHAResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.node_id):
             query['NodeId'] = request.node_id
         if not DaraCore.is_null(request.owner_account):
@@ -13778,6 +13922,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.transfer_cluster_backup_with_options_async(request, runtime)
 
+    def transform_dbinstance_to_ecs_with_options(
+        self,
+        request: main_models.TransformDBInstanceToEcsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TransformDBInstanceToEcsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.auto_pay):
+            query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.coupon_no):
+            query['CouponNo'] = request.coupon_no
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dbinstance_storage_type):
+            query['DBInstanceStorageType'] = request.dbinstance_storage_type
+        if not DaraCore.is_null(request.effective_time):
+            query['EffectiveTime'] = request.effective_time
+        if not DaraCore.is_null(request.order_type):
+            query['OrderType'] = request.order_type
+        if not DaraCore.is_null(request.storage):
+            query['Storage'] = request.storage
+        if not DaraCore.is_null(request.target_class):
+            query['TargetClass'] = request.target_class
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TransformDBInstanceToEcs',
+            version = '2015-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TransformDBInstanceToEcsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def transform_dbinstance_to_ecs_with_options_async(
+        self,
+        request: main_models.TransformDBInstanceToEcsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.TransformDBInstanceToEcsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.auto_pay):
+            query['AutoPay'] = request.auto_pay
+        if not DaraCore.is_null(request.coupon_no):
+            query['CouponNo'] = request.coupon_no
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dbinstance_storage_type):
+            query['DBInstanceStorageType'] = request.dbinstance_storage_type
+        if not DaraCore.is_null(request.effective_time):
+            query['EffectiveTime'] = request.effective_time
+        if not DaraCore.is_null(request.order_type):
+            query['OrderType'] = request.order_type
+        if not DaraCore.is_null(request.storage):
+            query['Storage'] = request.storage
+        if not DaraCore.is_null(request.target_class):
+            query['TargetClass'] = request.target_class
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'TransformDBInstanceToEcs',
+            version = '2015-12-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.TransformDBInstanceToEcsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def transform_dbinstance_to_ecs(
+        self,
+        request: main_models.TransformDBInstanceToEcsRequest,
+    ) -> main_models.TransformDBInstanceToEcsResponse:
+        runtime = RuntimeOptions()
+        return self.transform_dbinstance_to_ecs_with_options(request, runtime)
+
+    async def transform_dbinstance_to_ecs_async(
+        self,
+        request: main_models.TransformDBInstanceToEcsRequest,
+    ) -> main_models.TransformDBInstanceToEcsResponse:
+        runtime = RuntimeOptions()
+        return await self.transform_dbinstance_to_ecs_with_options_async(request, runtime)
+
     def transform_instance_charge_type_with_options(
         self,
         request: main_models.TransformInstanceChargeTypeRequest,
@@ -13793,8 +14035,12 @@ class Client(OpenApiClient):
             query['BusinessInfo'] = request.business_info
         if not DaraCore.is_null(request.charge_type):
             query['ChargeType'] = request.charge_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.coupon_no):
             query['CouponNo'] = request.coupon_no
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.owner_account):
@@ -13843,8 +14089,12 @@ class Client(OpenApiClient):
             query['BusinessInfo'] = request.business_info
         if not DaraCore.is_null(request.charge_type):
             query['ChargeType'] = request.charge_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.coupon_no):
             query['CouponNo'] = request.coupon_no
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.instance_id):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.owner_account):
@@ -14119,8 +14369,12 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeDBInstanceEngineVersionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.engine_version):
             query['EngineVersion'] = request.engine_version
         if not DaraCore.is_null(request.owner_account):
@@ -14159,8 +14413,12 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeDBInstanceEngineVersionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.engine_version):
             query['EngineVersion'] = request.engine_version
         if not DaraCore.is_null(request.owner_account):
@@ -14213,8 +14471,14 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeDBInstanceKernelVersionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.character_type):
+            query['CharacterType'] = request.character_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
@@ -14251,8 +14515,14 @@ class Client(OpenApiClient):
     ) -> main_models.UpgradeDBInstanceKernelVersionResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.character_type):
+            query['CharacterType'] = request.character_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.dry_run):
+            query['DryRun'] = request.dry_run
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):

@@ -13,7 +13,7 @@ class DescribeAvailableResourceResponseBody(DaraModel):
         request_id: str = None,
         supported_dbtypes: main_models.DescribeAvailableResourceResponseBodySupportedDBTypes = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.supported_dbtypes = supported_dbtypes
 

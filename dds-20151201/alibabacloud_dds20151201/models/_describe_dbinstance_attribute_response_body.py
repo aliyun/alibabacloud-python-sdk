@@ -824,6 +824,7 @@ class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShard
         self,
         connect_string: str = None,
         current_kernel_version: str = None,
+        drain_status: str = None,
         ebs_bandwidth: int = None,
         ebs_iops: int = None,
         ecs_bandwidth: int = None,
@@ -843,6 +844,8 @@ class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShard
     ):
         self.connect_string = connect_string
         self.current_kernel_version = current_kernel_version
+        # draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。
+        self.drain_status = drain_status
         self.ebs_bandwidth = ebs_bandwidth
         self.ebs_iops = ebs_iops
         self.ecs_bandwidth = ecs_bandwidth
@@ -873,6 +876,9 @@ class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShard
 
         if self.current_kernel_version is not None:
             result['CurrentKernelVersion'] = self.current_kernel_version
+
+        if self.drain_status is not None:
+            result['DrainStatus'] = self.drain_status
 
         if self.ebs_bandwidth is not None:
             result['EbsBandwidth'] = self.ebs_bandwidth
@@ -931,6 +937,9 @@ class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShard
 
         if m.get('CurrentKernelVersion') is not None:
             self.current_kernel_version = m.get('CurrentKernelVersion')
+
+        if m.get('DrainStatus') is not None:
+            self.drain_status = m.get('DrainStatus')
 
         if m.get('EbsBandwidth') is not None:
             self.ebs_bandwidth = m.get('EbsBandwidth')

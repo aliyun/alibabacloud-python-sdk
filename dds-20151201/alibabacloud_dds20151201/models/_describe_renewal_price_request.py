@@ -15,13 +15,11 @@ class DescribeRenewalPriceRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Additional business information, provided as a JSON string.
+        # The additional business information parameter.
         self.business_info = business_info
         # Specifies whether to use a coupon. Valid values:
-        # 
-        # - **default** or **null** (default): Use a coupon.
-        # 
-        # - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+        # - **default** or **null** (default): Uses a coupon.
+        # - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
         self.coupon_no = coupon_no
         # The instance ID.
         # 

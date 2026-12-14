@@ -20,7 +20,7 @@ class DescribePriceResponseBody(DaraModel):
         # The order information list.
         self.order = order
         # The order parameters.
-        # >This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
+        # > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
         self.order_params = order_params
         # The request ID.
         self.request_id = request_id
@@ -1433,18 +1433,18 @@ class DescribePriceResponseBodyOrder(DaraModel):
         self.is_contract_activity = is_contract_activity
         # The order message.
         self.message = message
-        # The list of promotion information.
+        # The list of promotion activity information.
         self.optional_promotions = optional_promotions
         # The original price of the order.
         self.original_amount = original_amount
-        # The matched promotions.
+        # The matched promotion activities.
         self.prom_detail_list = prom_detail_list
         self.rule_ids = rule_ids
-        # Indicates whether the discount information is displayed.
+        # Specifies whether to display the discount information.
         self.show_discount_info = show_discount_info
-        # The discounted price.
+        # The discount price.
         self.stand_discount_price = stand_discount_price
-        # The standard discounted price.
+        # The discounted price.
         self.stand_price = stand_price
         # The aggregated price of the order.
         self.total_cost_amount = total_cost_amount
@@ -1616,7 +1616,7 @@ class DescribePriceResponseBodyOrderDepreciateInfo(DaraModel):
         month_price: float = None,
         original_stand_amount: float = None,
     ):
-        # The price reduction ratio.
+        # The price reduction rate.
         self.cheap_rate = cheap_rate
         # The total price on the official website after the price reduction.
         self.cheap_stand_amount = cheap_stand_amount
@@ -1628,7 +1628,7 @@ class DescribePriceResponseBodyOrderDepreciateInfo(DaraModel):
         self.differential_name = differential_name
         # Indicates whether a contract discount is applied.
         self.is_contract_activity = is_contract_activity
-        # Indicates whether the price reduction margin is displayed.
+        # Specifies whether to display the price reduction margin.
         self.is_show = is_show
         # The list price.
         self.list_price = list_price
@@ -1728,11 +1728,11 @@ class DescribePriceResponseBodyOrderDepreciateInfoContractActivity(DaraModel):
         self.activity_id = activity_id
         # The activity name.
         self.activity_name = activity_name
-        # The price after discount.
+        # The final price after the discount.
         self.final_fee = final_fee
         # The total discount amount.
         self.final_prom_fee = final_prom_fee
-        # The promotion ID.
+        # The discount ID.
         self.option_code = option_code
         self.option_ids = option_ids
         # The original price.

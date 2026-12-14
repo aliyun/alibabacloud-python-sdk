@@ -15,12 +15,11 @@ class DescribeTagsResponseBody(DaraModel):
         tags: List[main_models.DescribeTagsResponseBodyTags] = None,
     ):
         # The token used to start the next query.
-        # 
-        # > If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.
+        # > This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.
         self.next_token = next_token
         # The ID of the request.
         self.request_id = request_id
-        # Details about the tags.
+        # The tag information.
         self.tags = tags
 
     def validate(self):
@@ -69,9 +68,9 @@ class DescribeTagsResponseBodyTags(DaraModel):
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The key of the tag.
+        # The tag key.
         self.tag_key = tag_key
-        # The values of the tags.
+        # The tag values.
         self.tag_values = tag_values
 
     def validate(self):

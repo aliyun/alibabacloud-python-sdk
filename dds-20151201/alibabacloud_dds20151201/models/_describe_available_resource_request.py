@@ -21,49 +21,40 @@ class DescribeAvailableResourceRequest(DaraModel):
         storage_type: str = None,
         zone_id: str = None,
     ):
-        # The instance type of the instance.
+        # The instance type.
         self.dbinstance_class = dbinstance_class
-        # The architecture of the instance. Valid values:
-        # 
-        # - **normal**: replica set instance
-        # 
-        # - **sharding**: sharded cluster instance
+        # The database type of the instance. Valid values:
+        # - **normal**: replica set instance.
+        # - **sharding**: sharded cluster instance.
         self.db_type = db_type
-        # The major engine version of the instance.
+        # The database engine version.
         self.engine_version = engine_version
-        # The billing method of the instance. Valid values:
-        # 
-        # - **PrePaid** (default): subscription
-        # 
-        # - **PostPaid**: pay-as-you-go
+        # The billing method. Valid values:
+        # - **PrePaid** (default): subscription.
+        # - **PostPaid**: pay-as-you-go.
         self.instance_charge_type = instance_charge_type
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the latest available regions.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The number of nodes, only applicable to replica sets.
+        # The number of nodes. This parameter is applicable only to replica set instances.
         self.replication_factor = replication_factor
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The storage type of the instance. Valid values:
+        # The storage type. Valid values:
+        # - local_ssd: local SSD.
+        # - cloud_essd1: PL1 ESSD.
+        # - cloud_essd2: PL2 ESSD.
+        # - cloud_essd3: PL3 ESSD.
+        # - cloud_auto: AutoPL cloud disk.
         # 
-        # - local_ssd: local SSD
-        # 
-        # - cloud_essd1: PL1 enhanced SSD (ESSD)
-        # 
-        # - cloud_essd2: PL2 ESSD
-        # 
-        # - cloud_essd3: PL3 ESSD
-        # 
-        # - cloud_auto: ESSD AutoPL disk
-        # 
-        # This parameter is empty by default, which indicates all types of storage resources are queried.
+        # Default value: empty, which indicates that all storage types are queried.
         self.storage_type = storage_type
-        # The ID of the zone. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the available zones.
+        # The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
         self.zone_id = zone_id
 
     def validate(self):

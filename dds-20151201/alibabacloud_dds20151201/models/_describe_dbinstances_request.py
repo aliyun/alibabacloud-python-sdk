@@ -22,6 +22,7 @@ class DescribeDBInstancesRequest(DaraModel):
         engine_version: str = None,
         expire_time: str = None,
         expired: str = None,
+        key_id: str = None,
         network_type: str = None,
         owner_account: str = None,
         owner_id: int = None,
@@ -38,38 +39,40 @@ class DescribeDBInstancesRequest(DaraModel):
         zone_id: str = None,
     ):
         # The billing method of the instance. Valid values:
+        # 
         # - **PrePaid**: subscription.
         # - **PostPaid**: pay-as-you-go.
         self.charge_type = charge_type
         # The endpoint of the node. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the endpoint.
         self.connection_domain = connection_domain
-        # The instance specification. For more information about valid values, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+        # The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
         self.dbinstance_class = dbinstance_class
         # The instance name. The name must meet the following requirements:
         # 
-        # - It must start with a Chinese character or a letter.
-        # - It can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).
+        # - It must start with a letter or a Chinese character.
+        # - It can contain digits, letters, Chinese characters, underscores (_), and hyphens (-).
         # - It must be 2 to 256 characters in length.
         self.dbinstance_description = dbinstance_description
         # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The instance status. For more details about valid values, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
+        # The instance status. For details, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
         self.dbinstance_status = dbinstance_status
         # The instance type. Valid values: 
         # - **sharding**: sharded cluster instance.
-        # - **replicate**: default value. Replica set instance or single-node instance.
+        # - **replicate**: replica set and standalone instances (default).
         #  <props="china">
-        # - **serverless**: Serverless instance.
+        # - **serverless**: serverless instance.
         self.dbinstance_type = dbinstance_type
-        # Specifies whether to filter standard or test instances.
+        # Specifies whether to filter standard instances or test instances. Valid values:
         # 
-        # 1. Single-node instances and DBFS instances: customized
-        # 2. Standard instances (replica set and sharded cluster): standard
-        # 3. Default (displays all instances): default
+        # - **customized**: standalone instances and DBFS instances.
+        # - **standard**: standard instances, including replica set and sharded cluster instances.
+        # - **default**: all instances (default).
         self.dbnode_type = dbnode_type
         # The database engine. Set the value to **MongoDB**.
         self.engine = engine
         # The database engine version. Valid values:
+        # 
         # - **7.0**
         # - **6.0**
         # - **5.0**
@@ -78,13 +81,18 @@ class DescribeDBInstancesRequest(DaraModel):
         # - **4.0**
         # - **3.4**
         self.engine_version = engine_version
-        # The expiration time of the instance in the yyyy-MM-ddTHH:mm:ssZ format (UTC). This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
+        # The expiration time of the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
         self.expire_time = expire_time
         # The expiration status of the instance. Valid values:
-        # - **true**: expired.
-        # - **false**: not expired.
+        # 
+        # - **true**: The instance has expired.
+        # - **false**: The instance has not expired.
         self.expired = expired
+        # The KMS key ID. If you specify this parameter, only instances that use this key for storage encryption (cloud disk encryption or TDE) are returned. If you do not specify this parameter, instances are not filtered by key, and all instances are returned. You can combine this parameter with other filter conditions such as DBInstanceId to perform an intersection query. Note: Instances with column encryption (encryption in transit, not encrypted at rest) are not included in key-based queries.
+        self.key_id = key_id
         # The network type of the instance. Valid values:
+        # 
         # - **Classic**: classic network.
         # - **VPC**: VPC.
         self.network_type = network_type
@@ -98,7 +106,7 @@ class DescribeDBInstancesRequest(DaraModel):
         # - **50**
         # - **100**
         self.page_size = page_size
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query region IDs.
         self.region_id = region_id
         # The number of nodes in the replica set instance. Valid values:
         # 
@@ -112,11 +120,11 @@ class DescribeDBInstancesRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The tags.
         self.tag = tag
-        # The vSwitch ID of the VPC.
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
         # The VPC ID.
         self.vpc_id = vpc_id
-        # The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the zone ID.
+        # The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
         self.zone_id = zone_id
 
     def validate(self):
@@ -165,6 +173,9 @@ class DescribeDBInstancesRequest(DaraModel):
 
         if self.expired is not None:
             result['Expired'] = self.expired
+
+        if self.key_id is not None:
+            result['KeyId'] = self.key_id
 
         if self.network_type is not None:
             result['NetworkType'] = self.network_type
@@ -250,6 +261,9 @@ class DescribeDBInstancesRequest(DaraModel):
         if m.get('Expired') is not None:
             self.expired = m.get('Expired')
 
+        if m.get('KeyId') is not None:
+            self.key_id = m.get('KeyId')
+
         if m.get('NetworkType') is not None:
             self.network_type = m.get('NetworkType')
 
@@ -305,15 +319,15 @@ class DescribeDBInstancesRequestTag(DaraModel):
     ):
         # The tag key of the instance. Valid values of N: **1** to **20**.
         # 
-        # - The tag key cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
-        # - The tag key can be up to 64 characters in length.
-        # - The tag key cannot be an empty string.
+        # - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # - It can be up to 64 characters in length.
+        # - It cannot be an empty string.
         self.key = key
         # The tag value of the instance. Valid values of N: **1** to **20**.
         # 
-        # - The tag value cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
-        # - The tag value can be up to 128 characters in length.
-        # - The tag value can be an empty string.
+        # - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+        # - It can be up to 128 characters in length.
+        # - The tag value can be empty.
         self.value = value
 
     def validate(self):

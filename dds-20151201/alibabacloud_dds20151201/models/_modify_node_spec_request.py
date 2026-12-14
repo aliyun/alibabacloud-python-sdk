@@ -13,6 +13,7 @@ class ModifyNodeSpecRequest(DaraModel):
         client_token: str = None,
         coupon_no: str = None,
         dbinstance_id: str = None,
+        dry_run: bool = None,
         effective_time: str = None,
         from_app: str = None,
         node_class: str = None,
@@ -30,24 +31,28 @@ class ModifyNodeSpecRequest(DaraModel):
         target_vswitch_id: str = None,
         target_zone_id: str = None,
     ):
-        # Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.
+        # Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
         self.align_primary_zone = align_primary_zone
         # Specifies whether to enable automatic payment. Valid values:
-        # - **true** (default): Automatic payment is enabled. Make sure that your account has sufficient balance.
-        # - **false**: Manual payment is enabled.
+        # - **true** (default): Enables automatic payment. Make sure that your account has sufficient balance.
+        # - **false**: Disables automatic payment and requires manual payment.
         self.auto_pay = auto_pay
         # The additional parameter that contains business information.
         self.business_info = business_info
         # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
         self.client_token = client_token
         # Specifies whether to use a coupon. Valid values:
-        # - **default** or **null** (default): Use a coupon.
-        # - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+        # - **default** or **null** (default): Uses a coupon.
+        # - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
         self.coupon_no = coupon_no
         # The instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
+        # Specifies whether to perform a dry run on the request. Valid values:
+        # - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+        self.dry_run = dry_run
         # The effective period of the configuration change. Valid values: 
         # - **Immediately** (default): The configuration change takes effect immediately.
         # - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
@@ -60,14 +65,14 @@ class ModifyNodeSpecRequest(DaraModel):
         self.node_class = node_class
         # The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
         # 
-        # > If the value is a shard node ID, you must also specify the **NodeStorage** parameter.
+        # > If you specify a shard node ID, you must also specify the **NodeStorage** parameter.
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The storage space of the shard node. The step size is 10 GB.
+        # The storage space of the shard node. The step size is 10. Unit: GB.
         # 
-        # - For local SSDs, valid values: **10** to **2000**.
-        # - For PL1 ESSDs, valid values: **20** to **16000**.
+        # - Local SSD: **10** to **2000**.
+        # - PL1 ESSD: **20** to **16000**.
         self.node_storage = node_storage
         # The order type. Valid values:
         # - **UPGRADE**: Upgrade.
@@ -85,16 +90,16 @@ class ModifyNodeSpecRequest(DaraModel):
         # > **[Deprecated]** This parameter is deprecated. Use the EffectiveTime parameter instead.
         self.switch_time = switch_time
         # The destination hidden zone for zone migration.
-        # >Notice: This parameter is supported only for cloud disk instances.</notice>
+        # >Notice: Only cloud disk instances are supported.</notice>
         self.target_hidden_zone_id = target_hidden_zone_id
         # The destination secondary zone for zone migration.
-        # >Notice: This parameter is supported only for cloud disk instances.</notice>
+        # >Notice: Only cloud disk instances are supported.</notice>
         self.target_secondary_zone_id = target_secondary_zone_id
         # The ID of the destination vSwitch for zone migration.
-        # >Notice: This parameter is supported only for cloud disk instances.</notice>
+        # >Notice: Only cloud disk instances are supported.</notice>
         self.target_vswitch_id = target_vswitch_id
         # The destination primary zone for zone migration.
-        # >Notice: This parameter is supported only for cloud disk instances.</notice>
+        # >Notice: Only cloud disk instances are supported.</notice>
         self.target_zone_id = target_zone_id
 
     def validate(self):
@@ -122,6 +127,9 @@ class ModifyNodeSpecRequest(DaraModel):
 
         if self.dbinstance_id is not None:
             result['DBInstanceId'] = self.dbinstance_id
+
+        if self.dry_run is not None:
+            result['DryRun'] = self.dry_run
 
         if self.effective_time is not None:
             result['EffectiveTime'] = self.effective_time
@@ -192,6 +200,9 @@ class ModifyNodeSpecRequest(DaraModel):
 
         if m.get('DBInstanceId') is not None:
             self.dbinstance_id = m.get('DBInstanceId')
+
+        if m.get('DryRun') is not None:
+            self.dry_run = m.get('DryRun')
 
         if m.get('EffectiveTime') is not None:
             self.effective_time = m.get('EffectiveTime')

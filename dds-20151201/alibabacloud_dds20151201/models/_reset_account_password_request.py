@@ -40,7 +40,7 @@ class ResetAccountPasswordRequest(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The database to which the account belongs.
         # 
-        # - The name cannot contain the following characters: \\0, /, \\, ., space, ", and $.
+        # - The name cannot contain the following characters: \0, /, \, ., space, ", and $.
         # - The name cannot be local.
         self.dbname = dbname
         self.owner_account = owner_account

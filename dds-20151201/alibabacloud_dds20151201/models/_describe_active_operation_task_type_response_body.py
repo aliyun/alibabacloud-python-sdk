@@ -15,7 +15,7 @@ class DescribeActiveOperationTaskTypeResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The O\\&M tasks.
+        # The O\&M tasks.
         self.type_list = type_list
 
     def validate(self):

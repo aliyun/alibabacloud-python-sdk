@@ -14,11 +14,11 @@ class DescribeActiveOperationTaskTypeRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Specifies whether to return historical O\\&M tasks. Valid values:
+        # Specifies whether to return historical O\&M tasks. Valid values:
         # 
-        # - **0** (default): The system returns only pending O\\&M tasks.
+        # - **0** (default): The system returns only pending O\&M tasks.
         # 
-        # - **1**: The system returns historical O\\&M tasks.
+        # - **1**: The system returns historical O\&M tasks.
         self.is_history = is_history
         self.owner_account = owner_account
         self.owner_id = owner_id

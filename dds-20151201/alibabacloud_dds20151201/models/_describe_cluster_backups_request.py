@@ -31,9 +31,9 @@ class DescribeClusterBackupsRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The region where the cross-region backup resides.
+        # The region where the geo-redundancy backup resides.
         # 
-        # > This parameter is required when you query cross-region backups.
+        # > This parameter is required when you query geo-redundancy backups.
         self.dest_region = dest_region
         # The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
         # > This parameter does not take effect when BackupId is specified.
@@ -59,7 +59,7 @@ class DescribeClusterBackupsRequest(DaraModel):
         # The region where the instance resides.
         # 
         # > - This parameter is required when you query the backup sets of a released instance.
-        # > - This parameter is required when you query cross-region backups.
+        # > - This parameter is required when you query geo-redundancy backups.
         self.src_region = src_region
         # The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
         # > This parameter does not take effect when BackupId is specified.

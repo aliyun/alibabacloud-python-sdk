@@ -129,7 +129,9 @@ class DescribeBackupsResponseBodyBackupsBackup(DaraModel):
         backup_start_time: str = None,
         backup_status: str = None,
         backup_type: str = None,
+        comment: str = None,
         engine_version: str = None,
+        has_search_backup: bool = None,
         is_avail: bool = None,
     ):
         self.backup_dbnames = backup_dbnames
@@ -147,7 +149,9 @@ class DescribeBackupsResponseBodyBackupsBackup(DaraModel):
         self.backup_start_time = backup_start_time
         self.backup_status = backup_status
         self.backup_type = backup_type
+        self.comment = comment
         self.engine_version = engine_version
+        self.has_search_backup = has_search_backup
         self.is_avail = is_avail
 
     def validate(self):
@@ -203,8 +207,14 @@ class DescribeBackupsResponseBodyBackupsBackup(DaraModel):
         if self.backup_type is not None:
             result['BackupType'] = self.backup_type
 
+        if self.comment is not None:
+            result['Comment'] = self.comment
+
         if self.engine_version is not None:
             result['EngineVersion'] = self.engine_version
+
+        if self.has_search_backup is not None:
+            result['HasSearchBackup'] = self.has_search_backup
 
         if self.is_avail is not None:
             result['IsAvail'] = self.is_avail
@@ -258,8 +268,14 @@ class DescribeBackupsResponseBodyBackupsBackup(DaraModel):
         if m.get('BackupType') is not None:
             self.backup_type = m.get('BackupType')
 
+        if m.get('Comment') is not None:
+            self.comment = m.get('Comment')
+
         if m.get('EngineVersion') is not None:
             self.engine_version = m.get('EngineVersion')
+
+        if m.get('HasSearchBackup') is not None:
+            self.has_search_backup = m.get('HasSearchBackup')
 
         if m.get('IsAvail') is not None:
             self.is_avail = m.get('IsAvail')

@@ -9,6 +9,7 @@ class CreateBackupRequest(DaraModel):
         self,
         backup_method: str = None,
         backup_retention_period: int = None,
+        comment: str = None,
         dbinstance_id: str = None,
         owner_account: str = None,
         owner_id: int = None,
@@ -16,19 +17,21 @@ class CreateBackupRequest(DaraModel):
         resource_owner_id: int = None,
     ):
         # The backup method of the instance. Valid values:
-        # - **Snapshot**: snapshot backup
-        # - **Logical**: logical backup
-        # - **Physical**: physical backup (default)
+        # - **Snapshot**: snapshot backup.
+        # - **Logical**: logical backup.
+        # - **Physical** (default): physical backup.
         # 
-        # > - Cloud disk instances support only snapshot backup.
-        # > - Only replica set and sharded cluster instances support selecting the backup method. You do not need to specify this parameter for standalone instances. The backup method is fixed to snapshot backup.
+        # > - Cloud disk instances support only snapshot backups.
+        # > - Only replica set and sharded cluster instances support selecting a backup method. For standalone instances, you do not need to specify this parameter, and snapshot backup is used by default.
         self.backup_method = backup_method
-        # The retention period of the backup. This parameter is applicable only to replica set and sharded cluster instances with cloud disks.
+        # The retention period of the backup. This parameter is applicable only to cloud disk replica set and cloud disk sharded cluster instances.
         # 
-        # > If you do not specify this parameter, the default backup policy applies. Valid values: 
-        # > - 7 to 730: 7 to 730 days
-        # > - -1: long-term retention
+        # > If you do not specify this parameter, the retention period remains the same as that in the default backup policy. Valid values: 
+        # > - 7 to 730: The backup is retained for 7 to 730 days.
+        # > - -1: The backup is permanently retained.
         self.backup_retention_period = backup_retention_period
+        # The backup note. It cannot start with http:// or https://. It can contain uppercase and lowercase letters, Chinese characters, digits, underscores (_), and hyphens (-). The value must be 2 to 256 characters in length.
+        self.comment = comment
         # The instance ID.
         # 
         # This parameter is required.
@@ -51,6 +54,9 @@ class CreateBackupRequest(DaraModel):
 
         if self.backup_retention_period is not None:
             result['BackupRetentionPeriod'] = self.backup_retention_period
+
+        if self.comment is not None:
+            result['Comment'] = self.comment
 
         if self.dbinstance_id is not None:
             result['DBInstanceId'] = self.dbinstance_id
@@ -76,6 +82,9 @@ class CreateBackupRequest(DaraModel):
 
         if m.get('BackupRetentionPeriod') is not None:
             self.backup_retention_period = m.get('BackupRetentionPeriod')
+
+        if m.get('Comment') is not None:
+            self.comment = m.get('Comment')
 
         if m.get('DBInstanceId') is not None:
             self.dbinstance_id = m.get('DBInstanceId')
