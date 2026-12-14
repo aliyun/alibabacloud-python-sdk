@@ -14,7 +14,7 @@ class BatchAddRgToSdnRequest(DaraModel):
     ):
         # The workspace ID.
         self.office_site_id = office_site_id
-        # The region of the workspace.
+        # The workspace region.
         self.office_site_region = office_site_region
         # The list of resource group IDs.
         self.resource_group_id_json_list = resource_group_id_json_list

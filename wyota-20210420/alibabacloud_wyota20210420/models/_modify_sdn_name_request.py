@@ -12,13 +12,13 @@ class ModifySdnNameRequest(DaraModel):
         office_site_region: str = None,
         sdn_id: str = None,
     ):
-        # The name of the virtual leased line.
+        # The name of the virtual private line.
         self.name = name
         # The ID of the workspace.
         self.office_site_id = office_site_id
         # The region of the workspace.
         self.office_site_region = office_site_region
-        # The ID of the virtual leased line.
+        # The ID of the virtual private line.
         self.sdn_id = sdn_id
 
     def validate(self):

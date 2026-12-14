@@ -17,7 +17,7 @@ class ListIpGeolocationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.
+        # The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
         self.code = code
         # The query result for the location of the public IP address of the terminal.
         self.data = data
@@ -27,7 +27,7 @@ class ListIpGeolocationResponseBody(DaraModel):
         self.message = message
         # The request ID used to locate the call.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.
+        # Indicates whether the call is successful. Valid values: true: successful, false: failed.
         self.success = success
 
     def validate(self):
@@ -87,7 +87,7 @@ class ListIpGeolocationResponseBodyData(DaraModel):
         self,
         location_lists: List[str] = None,
     ):
-        # The list of locations for the public IP addresses of terminals.
+        # The list of locations of the public IP addresses of terminals.
         self.location_lists = location_lists
 
     def validate(self):

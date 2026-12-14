@@ -1,3 +1,7 @@
+2026-12-14 Version: 3.5.0
+- Support API ListUserInvitationCodes.
+
+
 2026-12-07 Version: 3.4.0
 - Support API AutoUpgradeInOneGroup.
 - Support API BatchAddRgToSdn.

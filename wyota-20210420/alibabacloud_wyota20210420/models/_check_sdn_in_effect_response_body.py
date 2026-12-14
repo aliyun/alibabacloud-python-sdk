@@ -14,17 +14,19 @@ class CheckSdnInEffectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+        # The status code that indicates the business processing result. If the call fails, you can use this code and the error message to troubleshoot the issue.
         self.code = code
-        # The check results for the current effective scope of the SDN configuration.
+        # The check result for the current effective scope of the SDN configuration.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
         # The error message returned when the call fails.
         self.message = message
-        # The request ID, which is used to locate the call.
+        # The request ID used to trace the call.
         self.request_id = request_id
-        # Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

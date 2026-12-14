@@ -12,7 +12,7 @@ class GetOrCreateAgwBindTokenRequest(DaraModel):
     ):
         # The main business type.
         self.main_biz_type = main_biz_type
-        # The ID of the terminal group.
+        # The group ID.
         self.terminal_group_id = terminal_group_id
 
     def validate(self):

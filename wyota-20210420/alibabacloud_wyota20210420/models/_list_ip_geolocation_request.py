@@ -10,7 +10,7 @@ class ListIpGeolocationRequest(DaraModel):
         client_type: int = None,
         main_biz_type: str = None,
     ):
-        # The device type. Valid values: 0: Hardware terminal. 1: Software terminal.
+        # The device type. Valid values: 0: hardware terminal, 1: software terminal.
         self.client_type = client_type
         # The main business type.
         self.main_biz_type = main_biz_type

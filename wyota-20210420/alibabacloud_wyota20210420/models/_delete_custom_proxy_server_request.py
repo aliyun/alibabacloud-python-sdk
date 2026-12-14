@@ -15,7 +15,7 @@ class DeleteCustomProxyServerRequest(DaraModel):
         self.office_site_id = office_site_id
         # The region ID of the office network where the custom proxy is located.
         self.office_site_region = office_site_region
-        # The proxy ID.
+        # The ID of the proxy.
         self.proxy_id = proxy_id
 
     def validate(self):

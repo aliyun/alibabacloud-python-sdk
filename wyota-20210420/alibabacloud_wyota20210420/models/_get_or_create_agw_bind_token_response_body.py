@@ -23,9 +23,9 @@ class GetOrCreateAgwBindTokenResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The error message returned when the call fails.
         self.message = message
-        # The request ID used to locate this call.
+        # The request ID used to locate the call.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values: true: Successful. false: Failed.
+        # Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
         self.success = success
 
     def validate(self):

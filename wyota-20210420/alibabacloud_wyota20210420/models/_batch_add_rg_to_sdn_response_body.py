@@ -13,15 +13,15 @@ class BatchAddRgToSdnResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue by using this code and the error message.
+        # The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.
         self.code = code
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The error message returned when the call fails.
+        # The error message returned if the call fails.
         self.message = message
-        # The request ID used to trace the call.
+        # The request ID used to locate the call.
         self.request_id = request_id
-        # Indicates whether the call was successful. A value of true indicates that the call was successful, and a value of false indicates that the call failed.
+        # Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
         self.success = success
 
     def validate(self):

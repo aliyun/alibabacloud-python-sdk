@@ -2499,6 +2499,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_user_bind_infos_with_options_async(request, runtime)
 
+    def list_user_invitation_codes_with_options(
+        self,
+        request: main_models.ListUserInvitationCodesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUserInvitationCodesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
+        if not DaraCore.is_null(request.invitation_code):
+            body['InvitationCode'] = request.invitation_code
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.search_keyword):
+            body['SearchKeyword'] = request.search_keyword
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.terminal_group_id):
+            body['TerminalGroupId'] = request.terminal_group_id
+        if not DaraCore.is_null(request.user_name):
+            body['UserName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUserInvitationCodes',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUserInvitationCodesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_user_invitation_codes_with_options_async(
+        self,
+        request: main_models.ListUserInvitationCodesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListUserInvitationCodesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
+        if not DaraCore.is_null(request.invitation_code):
+            body['InvitationCode'] = request.invitation_code
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.search_keyword):
+            body['SearchKeyword'] = request.search_keyword
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.terminal_group_id):
+            body['TerminalGroupId'] = request.terminal_group_id
+        if not DaraCore.is_null(request.user_name):
+            body['UserName'] = request.user_name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListUserInvitationCodes',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListUserInvitationCodesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_user_invitation_codes(
+        self,
+        request: main_models.ListUserInvitationCodesRequest,
+    ) -> main_models.ListUserInvitationCodesResponse:
+        runtime = RuntimeOptions()
+        return self.list_user_invitation_codes_with_options(request, runtime)
+
+    async def list_user_invitation_codes_async(
+        self,
+        request: main_models.ListUserInvitationCodesRequest,
+    ) -> main_models.ListUserInvitationCodesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_user_invitation_codes_with_options_async(request, runtime)
+
     def list_version_distribution_with_options(
         self,
         request: main_models.ListVersionDistributionRequest,
