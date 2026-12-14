@@ -26,13 +26,13 @@ class ObtainCredentialResponseBody(DaraModel):
         status: str = None,
         update_time: int = None,
     ):
-        # The creation time, in UNIX timestamp format. Unit: milliseconds.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The credential content.
         self.credential_content = credential_content
         # The creation type of the credential. Valid values:
         # - system_init: Created by the system.
-        # - user_custom: Created by the user.
+        # - user_custom: Created by a user.
         self.credential_creation_type = credential_creation_type
         # The external unique identifier of the credential.
         self.credential_external_id = credential_external_id
@@ -42,19 +42,19 @@ class ObtainCredentialResponseBody(DaraModel):
         self.credential_identifier = credential_identifier
         # The credential name.
         self.credential_name = credential_name
-        # The Scenarios label of the credential. Valid values:
+        # The scenarios label of the credential. Valid values:
         # - llm: Large language model.
         # - saas: Third-party SaaS service.
         self.credential_scenario_label = credential_scenario_label
         # The credential sharing scope.
         self.credential_sharing_scope = credential_sharing_scope
-        # The subject ID that the credential belongs to.
+        # The ID of the subject to which the credential belongs.
         self.credential_subject_id = credential_subject_id
-        # The subject type that the credential belongs to. Valid values:
+        # The subject type to which the credential belongs. Valid values:
         # - authentication_token_provider: Authentication token provider.
         self.credential_subject_type = credential_subject_type
         # The credential type. Valid values:
-        # - api_key: API Key authentication credential.
+        # - api_key: API key authentication credential.
         # - oauth_client: OAuth client authentication credential.
         self.credential_type = credential_type
         # The credential description.
@@ -67,7 +67,7 @@ class ObtainCredentialResponseBody(DaraModel):
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.status = status
-        # The update time, in UNIX timestamp format. Unit: milliseconds.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -194,7 +194,7 @@ class ObtainCredentialResponseBodyCredentialContent(DaraModel):
         api_key_content: main_models.ObtainCredentialResponseBodyCredentialContentApiKeyContent = None,
         oauth_client_content: main_models.ObtainCredentialResponseBodyCredentialContentOauthClientContent = None,
     ):
-        # The credential content of the API Key credential type.
+        # The credential content of the API key credential type.
         self.api_key_content = api_key_content
         # The credential content of the OAuth client authentication credential type.
         self.oauth_client_content = oauth_client_content
@@ -272,7 +272,7 @@ class ObtainCredentialResponseBodyCredentialContentApiKeyContent(DaraModel):
         self,
         api_key: str = None,
     ):
-        # The value of the API Key.
+        # The value of the API key.
         self.api_key = api_key
 
     def validate(self):

@@ -15,19 +15,19 @@ class GenerateTokenByAuthorizationServerResponseBody(DaraModel):
         scope: str = None,
         token_type: str = None,
     ):
-        # Access credential.
+        # The access token.
         self.access_token = access_token
-        # Expiration time of the access credential, as a UNIX timestamp in seconds.
+        # The expiration time of the access token. The value is a UNIX timestamp in seconds.
         self.expires_at = expires_at
-        # Validity period of the access credential, in seconds.
+        # The validity period of the access token, in seconds.
         self.expires_in = expires_in
-        # Identity credential.
+        # The ID token.
         self.id_token = id_token
-        # Refresh token.
+        # The refresh token.
         self.refresh_token = refresh_token
-        # Scope.
+        # The scope.
         self.scope = scope
-        # Token type.
+        # The token type.
         self.token_type = token_type
 
     def validate(self):

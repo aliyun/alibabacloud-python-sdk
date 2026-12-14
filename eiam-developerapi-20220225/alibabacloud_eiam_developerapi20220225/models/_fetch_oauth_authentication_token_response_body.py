@@ -27,13 +27,13 @@ class FetchOAuthAuthenticationTokenResponseBody(DaraModel):
         self.authentication_token_id = authentication_token_id
         # The authentication token type.
         # 
-        # > The value is fixed as `oauth_access_token`, indicating an OAuth Access Token type authentication token.
+        # > The value is fixed as `oauth_access_token`, which indicates an OAuth access token.
         self.authentication_token_type = authentication_token_type
         # The consumer ID of the authentication token.
         self.consumer_id = consumer_id
         # The consumer type of the authentication token.
         self.consumer_type = consumer_type
-        # The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.
+        # The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The creator ID of the authentication token.
         self.creator_id = creator_id
@@ -41,17 +41,17 @@ class FetchOAuthAuthenticationTokenResponseBody(DaraModel):
         self.creator_type = creator_type
         # The credential provider ID.
         self.credential_provider_id = credential_provider_id
-        # The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.
+        # The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.expiration_time = expiration_time
         # The instance ID.
         self.instance_id = instance_id
-        # The content of the OAuth Access Token type authentication token.
+        # The content of the OAuth access token.
         self.oauth_access_token_content = oauth_access_token_content
-        # The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.
+        # The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.
         self.oauth_authorization_session = oauth_authorization_session
         # Indicates whether the authentication token is revoked.
         self.revoked = revoked
-        # The update time of the authentication token. This value is a UNIX timestamp in milliseconds.
+        # The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -219,11 +219,11 @@ class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent(DaraModel
         scope: str = None,
         token_type: str = None,
     ):
-        # The access_token field in the OAuth protocol token endpoint response.
+        # The access_token field in the token endpoint response of the OAuth protocol.
         self.access_token_value = access_token_value
-        # The scope field in the OAuth protocol token endpoint response.
+        # The scope field in the token endpoint response of the OAuth protocol.
         self.scope = scope
-        # The token_type field in the OAuth protocol token endpoint response.
+        # The token_type field in the token endpoint response of the OAuth protocol.
         self.token_type = token_type
 
     def validate(self):

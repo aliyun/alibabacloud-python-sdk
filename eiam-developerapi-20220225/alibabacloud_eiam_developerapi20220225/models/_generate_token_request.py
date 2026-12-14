@@ -22,48 +22,38 @@ class GenerateTokenRequest(DaraModel):
     ):
         # The client ID.
         self.client_id = client_id
-        # The client secret. This parameter is required when \\`grant_type\\` is \\`client_credentials\\` and the \\`client_secret_post\\` method is used.
+        # The client secret. This value is required when grant_type is client_credentials and the client_secret_post method is used.
         self.client_secret = client_secret
-        # The authorization code. This parameter is required when \\`grant_type\\` is \\`authorization_code\\`.
+        # The authorization code. This parameter is required when grant_type is authorization_code.
         self.code = code
-        # The code verifier. This is used in the authorization code grant type when PKCE is enabled.
+        # The code verifier used when the PKCE mechanism is enabled in the authorization code grant mode.
         self.code_verifier = code_verifier
-        # The device code. This parameter is required when \\`grant_type\\` is \\`urn:ietf:params:oauth:grant-type:device_code\\` (device flow).
+        # The device code. This parameter is required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
         self.device_code = device_code
         # The excluded tag.
         self.exclusive_tag = exclusive_tag
-        # The authorization grant type. The following types are supported:
-        # 
-        # - \\`client_credentials\\`: Client credentials grant. Requires \\`client_id\\` and \\`client_secret\\`.
-        # 
-        # - \\`refresh_token\\`: Refresh token grant.
-        # 
-        # - \\`authorization_code\\`: Authorization code grant.
-        # 
-        # - \\`urn:ietf:params:oauth:grant-type:device_code\\`: Device flow.
-        # 
-        # - \\`password\\`: Password grant.
+        # The grant type. Valid values:
+        # - client_credentials: Client credentials grant. Requires client_id and client_secret.
+        # - refresh_token: Refresh token.
+        # - authorization_code: Authorization code grant.
+        # - urn:ietf:params:oauth:grant-type:device_code: Device flow.
+        # - password: Password grant.
         # 
         # This parameter is required.
         self.grant_type = grant_type
-        # The username. This parameter is required for password mode.
+        # The username. This parameter is required in the password grant mode.
         self.password = password
-        # The redirection URI. This parameter is required for the authorization code grant type. It must match the redirection URI in the request to get the authorization code.
+        # The redirect URI. This parameter is required when grant_type is authorization_code. It must be the same as the redirect URI used in the authorization code request.
         self.redirect_uri = redirect_uri
-        # The refresh token. This parameter is required when \\`grant_type\\` is \\`refresh_token\\` (refresh token grant).
+        # The refresh token. This parameter is required when grant_type is refresh_token.
         self.refresh_token = refresh_token
-        # The scope. This parameter is optional. Multiple values are supported. Separate multiple values with spaces.
-        # Valid values:
-        # 
-        # - openid
-        # 
+        # The scope. This parameter is optional. Multiple values are supported and must be separated by spaces. Valid values:
+        # - openid 
         # - email
-        # 
         # - phone
-        # 
         # - profile
         self.scope = scope
-        # The username. This parameter is required for the password grant type.
+        # The username. This parameter is required in the password grant mode.
         self.username = username
 
     def validate(self):

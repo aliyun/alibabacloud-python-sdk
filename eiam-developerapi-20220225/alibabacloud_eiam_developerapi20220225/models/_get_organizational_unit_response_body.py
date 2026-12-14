@@ -18,33 +18,29 @@ class GetOrganizationalUnitResponseBody(DaraModel):
         parent_id: str = None,
         update_time: int = None,
     ):
-        # The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The description of the organizational unit.
+        # The description.
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
-        # The external ID of the organizational unit.
+        # The external ID.
         self.organizational_unit_external_id = organizational_unit_external_id
-        # The ID of the organizational unit.
+        # The organizational unit ID.
         self.organizational_unit_id = organizational_unit_id
-        # The name of the organizational unit.
+        # The organizational unit name.
         self.organizational_unit_name = organizational_unit_name
-        # The source ID of the organizational unit.
+        # The source ID.
         self.organizational_unit_source_id = organizational_unit_source_id
-        # The source type of the organizational unit. Valid values:
-        # 
-        # - build_in: The organizational unit was created in Identity as a Service (IDaaS).
-        # 
-        # - ding_talk: The organizational unit was imported from DingTalk.
-        # 
-        # - ad: The organizational unit was imported from Microsoft Active Directory (AD).
-        # 
-        # - ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.
+        # The source type. Valid values:
+        # - build_in: Self-managed.
+        # - ding_talk: Imported from DingTalk.
+        # - ad: Imported from AD.
+        # - ldap: Imported from LDAP.
         self.organizational_unit_source_type = organizational_unit_source_type
-        # The ID of the parent organizational unit.
+        # The parent organizational unit ID.
         self.parent_id = parent_id
-        # The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The last update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

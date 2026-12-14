@@ -14,7 +14,7 @@ class ReinstateAuthenticationTokenByConsumerRequest(DaraModel):
         # 
         # This parameter is required.
         self.consumer_id = consumer_id
-        # The credential provider identifier.
+        # The identifier of the credential provider.
         # 
         # This parameter is required.
         self.credential_provider_identifier = credential_provider_identifier

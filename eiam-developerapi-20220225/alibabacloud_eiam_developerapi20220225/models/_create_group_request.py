@@ -12,7 +12,7 @@ class CreateGroupRequest(DaraModel):
     ):
         # The external ID.
         self.group_external_id = group_external_id
-        # The organization name.
+        # The group name.
         # 
         # This parameter is required.
         self.group_name = group_name

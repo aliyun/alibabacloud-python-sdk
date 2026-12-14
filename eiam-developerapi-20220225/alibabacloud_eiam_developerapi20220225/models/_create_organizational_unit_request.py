@@ -12,13 +12,11 @@ class CreateOrganizationalUnitRequest(DaraModel):
         organizational_unit_name: str = None,
         parent_id: str = None,
     ):
-        # The description of the organizational unit.
+        # The description of the organizational unit. The maximum length is 128 characters.
         self.description = description
-        # The external ID of the organizational unit. The external ID can be used to map external data to the data of the organizational unit in Employee Identity and Access Management (EIAM) of Identity as a Service (IDaaS). By default, the external ID is the organizational unit ID.
-        # 
-        # For organizational units with the same source type and source ID, each organizational unit has a unique external ID.
+        # The external ID of the organizational unit. This ID is used to map external data to IDaaS organizational units. Default value: the ID of the IDaaS organizational unit. The maximum length is 64 characters.
         self.organizational_unit_external_id = organizational_unit_external_id
-        # The name of the organizational unit.
+        # The name of the organizational unit. The maximum length is 64 characters.
         # 
         # This parameter is required.
         self.organizational_unit_name = organizational_unit_name

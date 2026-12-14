@@ -26,35 +26,34 @@ class ObtainJwtAuthenticationTokenResponseBody(DaraModel):
         self.authentication_token_id = authentication_token_id
         # The type of the authentication token.
         # 
-        # > The value is always `jwt`, indicating a JWT-based authentication token.
+        # > The value is fixed as `jwt`, which indicates a JWT authentication token.
         self.authentication_token_type = authentication_token_type
         # The ID of the authentication token consumer.
         self.consumer_id = consumer_id
-        # The type of entity that consumes the authentication token. Valid values:
+        # The type of the authentication token consumer. Valid values:
         # 
-        # - `application`: The token is consumed by an application.
-        # 
-        # - `custom`: Indicates a user-defined consumer.
+        # - application: application
+        # - custom: custom type
         self.consumer_type = consumer_type
-        # The creation time of the authentication token, provided as a Unix timestamp in milliseconds.
+        # The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the authentication token\\"s creator.
+        # The ID of the authentication token creator.
         self.creator_id = creator_id
-        # The type of the entity that created the authentication token. Valid value:
+        # The type of the authentication token creator. Valid values:
         # 
-        # - `application`: The token was created by an application.
+        # - application: application
         self.creator_type = creator_type
         # The ID of the credential provider.
         self.credential_provider_id = credential_provider_id
-        # The expiration time of the authentication token, provided as a Unix timestamp in milliseconds.
+        # The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.expiration_time = expiration_time
-        # The ID of the instance.
+        # The instance ID.
         self.instance_id = instance_id
-        # The content of the JWT-based authentication token.
+        # The content of the JWT authentication token.
         self.jwt_content = jwt_content
-        # Indicates whether the authentication token has been revoked.
+        # Indicates whether the authentication token is revoked.
         self.revoked = revoked
-        # The time the authentication token was last updated, provided as a Unix timestamp in milliseconds.
+        # The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -157,7 +156,7 @@ class ObtainJwtAuthenticationTokenResponseBodyJwtContent(DaraModel):
         derived_short_token: str = None,
         jwt_value: str = None,
     ):
-        # A short token derived from the JWT.
+        # The derived short token of the JWT.
         self.derived_short_token = derived_short_token
         # The JWT content.
         self.jwt_value = jwt_value

@@ -18,13 +18,13 @@ class FetchOAuthAuthenticationTokenRequest(DaraModel):
         # 
         # This parameter is required.
         self.credential_provider_identifier = credential_provider_identifier
-        # Custom key-value pairs appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
+        # The custom key-value pairs that are appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
         self.custom_parameters = custom_parameters
         # Specifies whether to ignore existing valid tokens and force re-authorization. Default value: false.
         self.force_authentication = force_authentication
-        # The scope corresponding to the OAuth protocol.
+        # The scope of the OAuth protocol.
         # 
-        # > If not specified, the scope of the issued OAuth Access Token defaults to the scope configuration of the corresponding credential provider.
+        # > If you do not specify this parameter, the scope of the issued OAuth access token is the scope configured for the corresponding credential provider.
         # 
         # >Notice: Multiple scope values are separated by spaces.
         self.scope = scope

@@ -35,65 +35,63 @@ class GetUserResponseBody(DaraModel):
         user_source_type: str = None,
         username: str = None,
     ):
-        # The time when the account expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The expiration time of the account. The value is a UNIX timestamp in milliseconds.
         self.account_expire_time = account_expire_time
-        # The time when the account was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation time of the account. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The extended fields of the account.
+        # The list of extended fields of the account.
         self.custom_fields = custom_fields
         # The description of the account.
         self.description = description
         # The display name of the account.
         self.display_name = display_name
-        # The email address of the user.
+        # The email address.
         self.email = email
-        # Indicates whether the email address has been verified. A value of true indicates that the email address has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the email address has not been verified.
+        # Indicates whether the email address is verified. A value of true indicates that the email address has been verified by the user or set as verified by the administrator. A value of false indicates that the email address is not verified.
         self.email_verified = email_verified
-        # The groups to which the account belongs.
+        # The list of groups to which the account belongs.
         self.groups = groups
         # The instance ID.
         self.instance_id = instance_id
-        # The time when the account lock expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The expiration time of the account lock. The value is a UNIX timestamp in milliseconds.
         self.lock_expire_time = lock_expire_time
-        # The organizational units to which the account belongs.
+        # The list of organizations to which the account belongs.
         self.organizational_units = organizational_units
         # Indicates whether the password is set.
         self.password_set = password_set
-        # The mobile number of the user who owns the account.
+        # The phone number of the account.
         self.phone_number = phone_number
-        # Indicates whether the mobile number has been verified. A value of true indicates that the mobile number has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the mobile number has not been verified.
+        # Indicates whether the phone number is verified. A value of true indicates that the phone number has been verified by the user or set as verified by the administrator. A value of false indicates that the phone number is not verified.
         self.phone_number_verified = phone_number_verified
-        # The country code of the mobile number. For example, the country code of China is 86 without 00 or +.
+        # The phone region code. For example, the region code for the Chinese mainland is 86, without 00 or +.
         self.phone_region = phone_region
-        # The ID of the primary organizational unit of the account.
+        # The ID of the primary organization to which the account belongs.
         self.primary_organizational_unit_id = primary_organizational_unit_id
-        # The time when the account was registered. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The registration time of the account. The value is a UNIX timestamp in milliseconds.
         self.register_time = register_time
-        # The status of the account. Valid values: enabled disabled
+        # The status of the account. Valid values:
+        # - enabled: Enabled.
+        # - disabled: Disabled.
         self.status = status
-        # The time when the account was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The last update time of the account. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
-        # The external ID of the account. The external ID can be used to map external data to the data of the account in EIAM of Identity as a Service (IDaaS). By default, the external ID is the account ID.
+        # The external ID of the account. It is used to map external data to the IDaaS account. The default value is the IDaaS account ID.
         # 
-        # Note: For accounts with the same source type and source ID, each account has a unique external ID.
+        # Note: The external ID is unique within the same source type and source ID.
         self.user_external_id = user_external_id
         # The account ID.
         self.user_id = user_id
         # The source ID of the account.
         # 
-        # If the account was created in IDaaS, its source ID is the ID of the IDaaS instance. If the account was imported, its source ID is the enterprise ID in the source. For example, if the account was imported from DingTalk, its source ID is the corpId value of the enterprise in DingTalk.
+        # For self-managed accounts, the default value is the instance ID. For other types, the value corresponds to the enterprise ID of the respective source. For example, for accounts imported from DingTalk, the value is the corpId of the DingTalk enterprise.
         self.user_source_id = user_source_id
         # The source type of the account. Valid values:
-        # 
-        # - build_in: The account was created in IDaaS.
-        # 
-        # - ding_talk: The account was imported from DingTalk.
-        # 
-        # - ad: The account was imported from Microsoft Active Directory (AD).
-        # 
-        # - ldap: The account was imported from a Lightweight Directory Access Protocol (LDAP) service.
+        # - build_in: self-managed.
+        # - ding_talk: imported from DingTalk.
+        # - ad: imported from AD.
+        # - ldap: imported from LDAP.
         self.user_source_type = user_source_type
-        # The username of the account.
+        # The username.
         self.username = username
 
     def validate(self):
@@ -287,11 +285,11 @@ class GetUserResponseBodyOrganizationalUnits(DaraModel):
         organizational_unit_name: str = None,
         primary: bool = None,
     ):
-        # The ID of the organizational unit.
+        # The organization ID.
         self.organizational_unit_id = organizational_unit_id
-        # The name of the organizational unit.
+        # The organization name.
         self.organizational_unit_name = organizational_unit_name
-        # Indicates whether the organizational unit is the primary organizational unit.
+        # Indicates whether the organization is the primary organization.
         self.primary = primary
 
     def validate(self):
@@ -378,9 +376,10 @@ class GetUserResponseBodyCustomFields(DaraModel):
         field_name: str = None,
         field_value: str = None,
     ):
-        # The name of the extended field.
+        # The identifier of the extended field.
         self.field_name = field_name
-        # The value of the extended field. Field values are returned as strings regardless of the data types of the fields. For example, true or false is returned for a Boolean field.
+        # The field value.
+        # Field values of any data type are returned as strings. For example, a Boolean value is returned as "true" or "false".
         self.field_value = field_value
 
     def validate(self):

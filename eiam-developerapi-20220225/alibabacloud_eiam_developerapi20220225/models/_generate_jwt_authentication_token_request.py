@@ -17,27 +17,25 @@ class GenerateJwtAuthenticationTokenRequest(DaraModel):
         issuer: str = None,
         subject: str = None,
     ):
-        # The \\`aud\\` field of the JWT.
+        # The aud field of the JWT.
         # 
         # This parameter is required.
         self.audiences = audiences
-        # Credential provider identity.
+        # The credential provider identifier.
         # 
         # This parameter is required.
         self.credential_provider_identifier = credential_provider_identifier
-        # Custom claims.
+        # The custom claims.
         # 
-        # >Notice: 
-        # 
-        # Key-value pairs. Keys must be strings.
+        # >Notice: The claims are in key-value pairs, where the keys must be of the string type.
         self.custom_claims = custom_claims
         # The validity period of the JWT, in seconds.
         self.expiration = expiration
-        # Whether the generated JWT needs to include a "derived short token".
+        # Specifies whether to include a derived short token when generating the JWT.
         self.include_derived_short_token = include_derived_short_token
-        # The \\`iss\\` field of the JWT.
+        # The iss field of the JWT.
         self.issuer = issuer
-        # The \\`sub\\` field of the JWT.
+        # The sub field of the JWT.
         # 
         # This parameter is required.
         self.subject = subject

@@ -10,17 +10,15 @@ class RevokeAuthenticationTokenRequest(DaraModel):
         token: str = None,
         token_type_hint: str = None,
     ):
-        # Original authentication token.
+        # The plaintext of the authentication token.
         # 
-        # > You can pass either the original authentication token or a derived short token.
+        # > You can pass either the plaintext of the authentication token or a derived short token of the authentication token.
         # 
         # This parameter is required.
         self.token = token
-        # Authentication token type hint.
+        # The type hint of the authentication token.
         # 
-        # >Notice: 
-        # 
-        # Currently, no value is required.
+        # >Notice: Currently, no value is required.
         self.token_type_hint = token_type_hint
 
     def validate(self):

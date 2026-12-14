@@ -22,39 +22,38 @@ class GenerateJwtAuthenticationTokenResponseBody(DaraModel):
         revoked: bool = None,
         update_time: int = None,
     ):
-        # Authentication token ID.
+        # The authentication token ID.
         self.authentication_token_id = authentication_token_id
-        # Authentication token type.
+        # The authentication token type.
         # 
-        # > The value is fixed as `jwt`, indicating a JWT authentication token.
+        # > The value is fixed as `jwt`, which indicates a JWT authentication token.
         self.authentication_token_type = authentication_token_type
-        # Authentication token consumer ID.
+        # The consumer ID of the authentication token.
         self.consumer_id = consumer_id
-        # Authentication token consumer type. Valid values:
+        # The consumer type of the authentication token. Valid values:
         # 
-        # - application: Application
-        # 
-        # - custom: Custom type
+        # - application: application
+        # - custom: custom type
         self.consumer_type = consumer_type
-        # The creation time of the authentication token, UNIX timestamp, in milliseconds.
+        # The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # Authentication token creator ID.
+        # The creator ID of the authentication token.
         self.creator_id = creator_id
-        # Authentication token creator type. Valid values:
+        # The creator type of the authentication token. Valid values:
         # 
-        # - application: Application
+        # - application: application
         self.creator_type = creator_type
-        # Credential provider ID.
+        # The credential provider ID.
         self.credential_provider_id = credential_provider_id
-        # Authentication token expiration time, UNIX timestamp, in milliseconds.
+        # The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.expiration_time = expiration_time
-        # Instance ID.
+        # The instance ID.
         self.instance_id = instance_id
-        # JWT authentication token content.
+        # The content of the JWT authentication token.
         self.jwt_content = jwt_content
-        # Whether the authentication token is revoked.
+        # Indicates whether the authentication token is revoked.
         self.revoked = revoked
-        # The update time of the authentication token, UNIX timestamp, in milliseconds.
+        # The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -159,7 +158,7 @@ class GenerateJwtAuthenticationTokenResponseBodyJwtContent(DaraModel):
     ):
         # The derived short token of the JWT.
         self.derived_short_token = derived_short_token
-        # JWT content.
+        # The JWT content.
         self.jwt_value = jwt_value
 
     def validate(self):

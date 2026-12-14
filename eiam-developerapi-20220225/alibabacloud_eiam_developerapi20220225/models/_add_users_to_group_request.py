@@ -11,7 +11,7 @@ class AddUsersToGroupRequest(DaraModel):
         self,
         user_ids: List[str] = None,
     ):
-        # The account IDs.
+        # The list of account IDs.
         # 
         # This parameter is required.
         self.user_ids = user_ids

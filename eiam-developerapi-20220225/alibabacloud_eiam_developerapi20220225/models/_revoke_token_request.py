@@ -20,7 +20,9 @@ class RevokeTokenRequest(DaraModel):
         # 
         # This parameter is required.
         self.token = token
-        # The type of the token. Valid values: access_token refresh_token
+        # The token type. Valid values:
+        # access_token
+        # refresh_token
         self.token_type_hint = token_type_hint
 
     def validate(self):

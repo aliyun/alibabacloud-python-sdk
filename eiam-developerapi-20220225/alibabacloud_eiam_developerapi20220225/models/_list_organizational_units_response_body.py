@@ -72,7 +72,7 @@ class ListOrganizationalUnitsResponseBodyData(DaraModel):
         self.description = description
         # The instance ID.
         self.instance_id = instance_id
-        # The external ID of the organization. This ID is used to map external data to the organization\\"s data in IDaaS. The default value is the IDaaS organization ID.
+        # The external ID of the organization. This ID is used to map external data to the organization\"s data in IDaaS. The default value is the IDaaS organization ID.
         # 
         # Note: The external ID must be unique for the same source type and source ID.
         self.organizational_unit_external_id = organizational_unit_external_id
@@ -82,17 +82,17 @@ class ListOrganizationalUnitsResponseBodyData(DaraModel):
         self.organizational_unit_name = organizational_unit_name
         # The source ID of the organization.
         # 
-        # For the \\`build_in\\` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \\`corpId\\` of the DingTalk enterprise.
+        # For the \`build_in\` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \`corpId\` of the DingTalk enterprise.
         self.organizational_unit_source_id = organizational_unit_source_id
         # The source type of the organization. Valid values:
         # 
-        # - \\`build_in\\`: The organization is created in IDaaS.
+        # - \`build_in\`: The organization is created in IDaaS.
         # 
-        # - \\`ding_talk\\`: The organization is imported from DingTalk.
+        # - \`ding_talk\`: The organization is imported from DingTalk.
         # 
-        # - \\`ad\\`: The organization is imported from Active Directory (AD).
+        # - \`ad\`: The organization is imported from Active Directory (AD).
         # 
-        # - \\`ldap\\`: The organization is imported from LDAP.
+        # - \`ldap\`: The organization is imported from LDAP.
         self.organizational_unit_source_type = organizational_unit_source_type
         # The parent organization ID.
         self.parent_id = parent_id

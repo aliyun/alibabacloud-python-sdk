@@ -1,3 +1,6 @@
+2026-12-14 Version: 1.9.1
+- Generated python 2022-02-25 for Eiam-developerapi.
+
 2026-09-23 Version: 1.9.0
 - Support API PatchOrganizationalUnitParentId.
 

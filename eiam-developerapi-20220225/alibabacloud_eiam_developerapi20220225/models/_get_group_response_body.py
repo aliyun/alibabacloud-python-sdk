@@ -17,7 +17,7 @@ class GetGroupResponseBody(DaraModel):
         instance_id: str = None,
         update_time: int = None,
     ):
-        # The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the group was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The group description.
         self.description = description
@@ -27,13 +27,13 @@ class GetGroupResponseBody(DaraModel):
         self.group_id = group_id
         # The group name.
         self.group_name = group_name
-        # The source ID of the group.
+        # The group source ID.
         self.group_source_id = group_source_id
-        # The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.
+        # The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).
         self.group_source_type = group_source_type
         # The instance ID.
         self.instance_id = instance_id
-        # The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.
+        # The time when the group was last updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):

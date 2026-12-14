@@ -24,41 +24,39 @@ class GenerateTokenByAuthorizationServerRequest(DaraModel):
         scope: str = None,
         username: str = None,
     ):
-        # Federated application credential name.
+        # The application federated credential name.
         self.application_federated_credential_name = application_federated_credential_name
-        # Client assertion.
+        # The client assertion.
         self.client_assertion = client_assertion
-        # Client assertion type.
+        # The client assertion type.
         self.client_assertion_type = client_assertion_type
-        # Client ID.
-        # 
-        # This parameter is required.
+        # The client ID.
         self.client_id = client_id
-        # Client key.
+        # The client secret.
         self.client_secret = client_secret
-        # Client certificate.
+        # The client certificate.
         self.client_x509 = client_x509
-        # Intermediate certificate list.
+        # The list of intermediate certificates.
         self.client_x509chain = client_x509chain
-        # Authorization code. Required when grant_type is authorization_code.
+        # The authorization code. Required when grant_type is set to authorization_code for the authorization code grant type.
         self.code = code
-        # You can validate the code.
+        # The code verifier.
         self.code_verifier = code_verifier
-        # Device code. Required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
+        # The device code. Required when grant_type is set to urn:ietf:params:oauth:grant-type:device_code for the device authorization grant type.
         self.device_code = device_code
-        # Grant type.
+        # The grant type.
         # 
         # This parameter is required.
         self.grant_type = grant_type
-        # Password.
+        # The user password.
         self.password = password
-        # Redirection URI. Required when grant_type is authorization_code. Must match the redirect_uri used in the authorization code request.
+        # The redirect URI. Required when grant_type is set to authorization_code for the authorization code grant type. The value must be identical to the redirect URI used in the authorization code request.
         self.redirect_uri = redirect_uri
-        # Refresh token.
+        # The refresh token.
         self.refresh_token = refresh_token
-        # Scope.
+        # The scope.
         self.scope = scope
-        # Username.
+        # The username.
         self.username = username
 
     def validate(self):

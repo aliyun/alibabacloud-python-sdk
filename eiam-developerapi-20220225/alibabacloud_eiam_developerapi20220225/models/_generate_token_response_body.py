@@ -18,15 +18,15 @@ class GenerateTokenResponseBody(DaraModel):
         self.access_token = access_token
         # The expiration time. The value is a UNIX timestamp in seconds.
         self.expires_at = expires_at
-        # The validity period of the token in seconds.
+        # The validity period, in seconds.
         self.expires_in = expires_in
         # The ID token.
         self.id_token = id_token
         # The refresh token.
         self.refresh_token = refresh_token
         # The token type. Valid values:
-        # Basic - Basic type
-        # Bearer - Bearer type
+        # - Basic: Basic type.
+        # - Bearer: Bearer type.
         self.token_type = token_type
 
     def validate(self):

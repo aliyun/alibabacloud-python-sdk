@@ -9,7 +9,7 @@ class GetUserIdByEmailRequest(DaraModel):
         self,
         email: str = None,
     ):
-        # The email address of the user who owns the account.
+        # The email address of the account.
         # 
         # This parameter is required.
         self.email = email

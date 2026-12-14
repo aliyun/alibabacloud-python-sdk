@@ -10,17 +10,15 @@ class ValidateAuthenticationTokenRequest(DaraModel):
         token: str = None,
         token_type_hint: str = None,
     ):
-        # The original authentication token.
+        # The raw authentication token.
         # 
-        # > Pass either the original authentication token or a derived short token.
+        # > You can pass either the raw authentication token or a derived short token.
         # 
         # This parameter is required.
         self.token = token
-        # A hint about the type of the authentication token.
+        # The authentication token type hint.
         # 
-        # >Notice: 
-        # 
-        # No value is currently required for this parameter.
+        # >Notice: Currently, no value is required.</notice>
         self.token_type_hint = token_type_hint
 
     def validate(self):

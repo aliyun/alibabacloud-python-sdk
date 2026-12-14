@@ -9,7 +9,7 @@ class CreateUserResponseBody(DaraModel):
         self,
         user_id: str = None,
     ):
-        # The user ID.
+        # The account ID.
         self.user_id = user_id
 
     def validate(self):

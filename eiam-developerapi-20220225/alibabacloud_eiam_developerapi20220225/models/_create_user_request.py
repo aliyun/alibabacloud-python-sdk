@@ -24,33 +24,33 @@ class CreateUserRequest(DaraModel):
         user_external_id: str = None,
         username: str = None,
     ):
-        # A list of custom fields for the account.
+        # The list of extended fields for the account.
         self.custom_fields = custom_fields
-        # The account description. The maximum length is 256 characters.
+        # The description of the account. The maximum length is 256 characters.
         self.description = description
-        # The display name. The maximum length is 128 characters.
+        # The display name of the account. The maximum length is 128 characters.
         self.display_name = display_name
-        # The email address. The local-part of the address can contain uppercase and lowercase letters, digits, periods (`.`), underscores (`_`), and hyphens (`-`). The maximum length is 128 characters.
+        # The email address. The email prefix can contain uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). The maximum length is 128 characters.
         self.email = email
-        # Specifies whether the email is verified. This parameter is required if `email` is set. Typically, set this to `true`.
+        # Specifies whether the email address is verified. This field is required if the email address is specified. Set this parameter to true if no special business requirements exist.
         self.email_verified = email_verified
-        # The account password. For password complexity rules, see the password policy in the IDaaS console.
+        # The account password. For password rules, refer to the password policy in the IDaaS console.
         self.password = password
         # The password initialization configuration.
         self.password_initialization_config = password_initialization_config
-        # The account phone number. It must be 6 to 15 digits long.
+        # The mobile phone number of the account. It must be 6 to 15 digits in length.
         self.phone_number = phone_number
-        # Specifies whether the phone number is verified. This parameter is required if `phoneNumber` is set. Typically, set this to `true`.
+        # Specifies whether the mobile phone number is verified. This field is required if the mobile phone number is specified. Set this parameter to true if no special business requirements exist.
         self.phone_number_verified = phone_number_verified
-        # The phone region code. For example, the code for the Chinese mainland is `86`. Do not include a `00` prefix or a plus sign (`+`). This parameter is required if `phoneNumber` is set.
+        # The region code of the mobile phone number. Example: 86 for the Chinese mainland, without 00 or +. This parameter is required if the mobile phone number is specified.
         self.phone_region = phone_region
         # The ID of the primary organizational unit.
         # 
         # This parameter is required.
         self.primary_organizational_unit_id = primary_organizational_unit_id
-        # The external user ID, used to associate the account with an external system. The maximum length is 128 characters. If unspecified, it defaults to the account ID.
+        # The external ID of the account, which is used to associate the account with an external system. The maximum length is 128 characters. If this parameter is not specified, the account ID is used by default.
         self.user_external_id = user_external_id
-        # The username. It can contain letters, digits, and the following special characters: underscore (`_`), period (`.`), at sign (`@`), and hyphen (`-`). The maximum length is 256 characters.
+        # The username. It can contain letters, digits, and the following special characters: underscore (_), period (.), at sign (@), and hyphen (-). The maximum length is 256 characters.
         # 
         # This parameter is required.
         self.username = username
@@ -166,27 +166,20 @@ class CreateUserRequestPasswordInitializationConfig(DaraModel):
         password_initialization_type: str = None,
         user_notification_channels: List[str] = None,
     ):
-        # The password forced update status. By default, this feature is disabled. Valid values:
-        # 
-        # - `enabled`: Enables the feature.
-        # 
-        # - `disabled`: Disables the feature.
+        # Specifies whether to force the user to change the password. By default, this feature is disabled. Valid values:
+        # - enabled: Enabled.
+        # - disabled: Disabled.
         self.password_forced_update_status = password_forced_update_status
-        # The priority of the password initialization policy. Valid values:
-        # 
-        # - `global`: Uses the instance-level password initialization policy and ignores the custom settings in this request. For more information, see the password initialization policy configuration in the IDaaS console.
-        # 
-        # - `custom`: Uses the custom password initialization policy defined in this request. This includes settings for forced password updates, the initialization type, and notification channels.
+        # The password initialization policy priority. By default, this parameter does not take effect. Valid values:
+        # - global: Global priority. The instance-level password initialization policy is used, and the password initialization settings specified in this request do not take effect. For more information, refer to the password initialization policy in the password-related policies.
+        # - custom: Custom priority. The password initialization policy specified in this request takes effect, including whether to force password change, the password initialization method, and the notification channel.
         self.password_initialization_policy_priority = password_initialization_policy_priority
-        # The password initialization type. Valid values:
-        # 
-        # - `random`: A randomly generated password.
+        # The password initialization method. Valid values:
+        # - random: Random.
         self.password_initialization_type = password_initialization_type
-        # The user notification channels. Valid values:
-        # 
-        # - `email`: Email
-        # 
-        # - `sms`: SMS
+        # The notification channels for the password. Valid values:
+        # - email: Email.
+        # - sms: SMS.
         self.user_notification_channels = user_notification_channels
 
     def validate(self):
@@ -235,9 +228,9 @@ class CreateUserRequestCustomFields(DaraModel):
         field_name: str = None,
         field_value: str = None,
     ):
-        # The name of the custom field. You can view the field\\"s data type and value range in the IDaaS console.
+        # The identifier of the extended field. You can view the detailed information of the corresponding extended field value, including the type and value range, in the console.
         self.field_name = field_name
-        # The value of the custom field.
+        # The value of the extended field.
         self.field_value = field_value
 
     def validate(self):

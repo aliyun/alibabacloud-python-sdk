@@ -9,7 +9,7 @@ class GenerateDeviceCodeRequest(DaraModel):
         self,
         scope: str = None,
     ):
-        # The authorization scope.
+        # The scope.
         self.scope = scope
 
     def validate(self):

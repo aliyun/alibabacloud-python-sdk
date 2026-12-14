@@ -10,11 +10,11 @@ class RevokeAuthenticationTokenByConsumerRequest(DaraModel):
         consumer_id: str = None,
         credential_provider_identifier: str = None,
     ):
-        # Consumer ID of the authentication token.
+        # The ID of the authentication token consumer.
         # 
         # This parameter is required.
         self.consumer_id = consumer_id
-        # Credential provider identifier.
+        # The identifier of the credential provider.
         # 
         # This parameter is required.
         self.credential_provider_identifier = credential_provider_identifier
