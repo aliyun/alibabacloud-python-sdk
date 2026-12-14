@@ -21,19 +21,19 @@ class DescribeBackupClientsResponseBody(DaraModel):
     ):
         # The backup clients.
         self.clients = clients
-        # The return code. A value of 200 indicates success.
+        # The return code. A value of 200 indicates that the request was successful.
         self.code = code
-        # The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
+        # The returned message. If the request is successful, successful is returned. If the request fails, the corresponding error message is returned.
         self.message = message
-        # The page number. Pages start from 1. Default value: 1.
+        # The number of the page to return. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 99. Default value: 10.
+        # The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - true: The request is successful.
-        # - false: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - true: The request was successful.
+        # - false: The request failed.
         self.success = success
         # The total number of backup clients that meet the query conditions.
         self.total_count = total_count
@@ -131,17 +131,17 @@ class DescribeBackupClientsResponseBodyClients(DaraModel):
         updated_time: int = None,
         zone_id: str = None,
     ):
-        # Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
-        # - true: The client is a hardware monitoring all-in-one client.
-        # - false: The client is not a hardware monitoring all-in-one client.
+        # Indicates whether the client is a hardware monitoring appliance client. Valid values:
+        # - true: The client is a hardware monitoring appliance client.
+        # - false: The client is not a hardware monitoring appliance client.
         self.appliance = appliance
         # The system architecture of the backup client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
         # * **amd64**
         # * **386**
         self.arch_type = arch_type
         # The protection status of the backup client. Valid values:
-        # * **UNPROTECTED**: unprotected
-        # * **PROTECTED**: protected
+        # * **UNPROTECTED**: the server is unprotected
+        # * **PROTECTED**: the server is protected
         self.backup_status = backup_status
         # The ID of the backup client.
         self.client_id = client_id
@@ -155,12 +155,12 @@ class DescribeBackupClientsResponseBodyClients(DaraModel):
         self.hostname = hostname
         # The instance ID.
         # 
-        # - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
-        # - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
+        # - If the client is an ECS file backup client, this parameter indicates the ECS instance ID.
+        # - If the client is a local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
         self.instance_id = instance_id
         # The name of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
         self.instance_name = instance_name
-        # The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
+        # The time when the last heartbeat was sent from the backup client. The time is a UNIX timestamp. Unit: seconds.
         self.last_heart_beat_time = last_heart_beat_time
         # The latest version number of the backup client.
         self.max_client_version = max_client_version
@@ -340,15 +340,15 @@ class DescribeBackupClientsResponseBodyClientsTags(DaraModel):
     ):
         # The tag key of the vault. Valid values of N: 1 to 20.
         # 
-        # - The tag key cannot start with `aliyun` or `acs:`. 
-        # - The tag key cannot contain `http://` or `https://`.
-        # - The tag key cannot be an empty string.
+        # - The key cannot start with `aliyun` or `acs:`. 
+        # - The key cannot contain `http://` or `https://`.
+        # - The key cannot be an empty string.
         self.key = key
         # The tag value of the vault. Valid values of N: 1 to 20.
         # 
-        # - The tag value cannot start with `aliyun` or `acs:`. 
-        # - The tag value cannot contain `http://` or `https://`.
-        # - The tag value cannot be an empty string.
+        # - The value cannot start with `aliyun` or `acs:`. 
+        # - The value cannot contain `http://` or `https://`.
+        # - The value cannot be an empty string.
         self.value = value
 
     def validate(self):
@@ -392,7 +392,7 @@ class DescribeBackupClientsResponseBodyClientsSettings(DaraModel):
         proxy_user: str = None,
         use_https: str = None,
     ):
-        # Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
+        # Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
         self.alert_on_partial_complete = alert_on_partial_complete
         # The type of the data plane access point. Valid values:
         # 
@@ -402,9 +402,9 @@ class DescribeBackupClientsResponseBodyClientsSettings(DaraModel):
         self.data_network_type = data_network_type
         # The data plane proxy settings. Valid values:
         # 
-        # - **DISABLE**: no proxy
-        # - **USE_CONTROL_PROXY** (default): same as the control plane configuration
-        # - **CUSTOM**: custom configuration (HTTP protocol)
+        # - **DISABLE**: do not use a proxy
+        # - **USE_CONTROL_PROXY** (default): use the same configuration as the control plane
+        # - **CUSTOM**: use custom configuration (HTTP protocol)
         self.data_proxy_setting = data_proxy_setting
         # The number of CPU cores used by a single backup job. A value of 0 indicates no limit.
         self.max_cpu_core = max_cpu_core
@@ -420,7 +420,7 @@ class DescribeBackupClientsResponseBodyClientsSettings(DaraModel):
         self.proxy_port = proxy_port
         # The username of the custom data plane proxy server.
         self.proxy_user = proxy_user
-        # Indicates whether to use HTTPS to transmit data plane data. Valid values:
+        # Specifies whether to use HTTPS to transmit data plane data. Valid values:
         # - true: HTTPS is used.
         # - false: HTTP is used.
         self.use_https = use_https

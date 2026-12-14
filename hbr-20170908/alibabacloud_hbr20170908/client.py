@@ -8872,6 +8872,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_policy_v2with_options_async(request, runtime)
 
+    def update_snapshot_expire_time_with_options(
+        self,
+        request: main_models.UpdateSnapshotExpireTimeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSnapshotExpireTimeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.expire_time):
+            query['ExpireTime'] = request.expire_time
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.source_type):
+            query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.vault_id):
+            query['VaultId'] = request.vault_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSnapshotExpireTime',
+            version = '2017-09-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSnapshotExpireTimeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_snapshot_expire_time_with_options_async(
+        self,
+        request: main_models.UpdateSnapshotExpireTimeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateSnapshotExpireTimeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.expire_time):
+            query['ExpireTime'] = request.expire_time
+        if not DaraCore.is_null(request.snapshot_id):
+            query['SnapshotId'] = request.snapshot_id
+        if not DaraCore.is_null(request.source_type):
+            query['SourceType'] = request.source_type
+        if not DaraCore.is_null(request.vault_id):
+            query['VaultId'] = request.vault_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateSnapshotExpireTime',
+            version = '2017-09-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateSnapshotExpireTimeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_snapshot_expire_time(
+        self,
+        request: main_models.UpdateSnapshotExpireTimeRequest,
+    ) -> main_models.UpdateSnapshotExpireTimeResponse:
+        runtime = RuntimeOptions()
+        return self.update_snapshot_expire_time_with_options(request, runtime)
+
+    async def update_snapshot_expire_time_async(
+        self,
+        request: main_models.UpdateSnapshotExpireTimeRequest,
+    ) -> main_models.UpdateSnapshotExpireTimeResponse:
+        runtime = RuntimeOptions()
+        return await self.update_snapshot_expire_time_with_options_async(request, runtime)
+
     def update_vault_with_options(
         self,
         request: main_models.UpdateVaultRequest,

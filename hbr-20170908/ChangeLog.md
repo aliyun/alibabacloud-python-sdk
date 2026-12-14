@@ -1,3 +1,7 @@
+2026-12-14 Version: 2.9.0
+- Support API UpdateSnapshotExpireTime.
+
+
 2026-12-11 Version: 2.8.0
 - Support API GetSnapshotErrorFileDownloadLink.
 

@@ -308,6 +308,9 @@ from ._update_policy_v2request import UpdatePolicyV2Request
 from ._update_policy_v2shrink_request import UpdatePolicyV2ShrinkRequest
 from ._update_policy_v2response_body import UpdatePolicyV2ResponseBody
 from ._update_policy_v2response import UpdatePolicyV2Response
+from ._update_snapshot_expire_time_request import UpdateSnapshotExpireTimeRequest
+from ._update_snapshot_expire_time_response_body import UpdateSnapshotExpireTimeResponseBody
+from ._update_snapshot_expire_time_response import UpdateSnapshotExpireTimeResponse
 from ._update_vault_request import UpdateVaultRequest
 from ._update_vault_response_body import UpdateVaultResponseBody
 from ._update_vault_response import UpdateVaultResponse
@@ -754,6 +757,9 @@ __all__ = [
     UpdatePolicyV2ShrinkRequest,
     UpdatePolicyV2ResponseBody,
     UpdatePolicyV2Response,
+    UpdateSnapshotExpireTimeRequest,
+    UpdateSnapshotExpireTimeResponseBody,
+    UpdateSnapshotExpireTimeResponse,
     UpdateVaultRequest,
     UpdateVaultResponseBody,
     UpdateVaultResponse,

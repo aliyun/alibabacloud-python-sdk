@@ -14,9 +14,9 @@ class GetSnapshotErrorFileDownloadLinkRequest(DaraModel):
     ):
         # The ID of the backup client. Optional.
         self.client_id = client_id
-        # The file that records backup failure information, including information about partially completed backups. Set the value to the ErrorFile field returned by operations such as ListSnapshots. The value is typically the backup job ID with a .csv suffix. Temporary report files that start with temp/ are also supported.
+        # The file that records backup failure information, including information about partially completed backups. The value is the ErrorFile field returned by operations such as ListSnapshots. It is usually the backup job ID with a .csv suffix. Temporary report files starting with temp/ are also supported.
         self.error_file = error_file
-        # **[Deprecated]** Do not specify this parameter.
+        # Deprecated. Do not specify this parameter.
         self.token = token
         # The ID of the backup vault. Optional.
         self.vault_id = vault_id

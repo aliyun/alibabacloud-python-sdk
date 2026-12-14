@@ -15,7 +15,7 @@ class GetSnapshotErrorFileDownloadLinkResponseBody(DaraModel):
     ):
         # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message. The value is typically successful if the request is successful, or the corresponding error message if an error occurs.
+        # The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
         self.message = message
         # The ID of the request.
         self.request_id = request_id
@@ -23,7 +23,7 @@ class GetSnapshotErrorFileDownloadLinkResponseBody(DaraModel):
         # - true: The request is successful.
         # - false: The request failed.
         self.success = success
-        # The download URL of the error file. The URL is a signed temporary Object Storage Service (OSS) URL and is valid for 1 hour.
+        # The download URL of the error file. It is a signed temporary Object Storage Service (OSS) URL that is valid for 1 hour.
         self.url = url
 
     def validate(self):
