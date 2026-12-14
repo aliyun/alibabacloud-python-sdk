@@ -13,15 +13,15 @@ class ModifySQLCatalogProfileResponseBody(DaraModel):
         task_id: str = None,
         template_id: str = None,
     ):
-        # The current version of the profile and user edits. When you modify the profile, set ExpectedProfileVersion to the most recently read version.
+        # The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
         self.profile_version = profile_version
-        # The request ID, used for troubleshooting. This is not an asynchronous task ID.
+        # The ID of the request, which is used for troubleshooting. This is not an asynchronous task ID.
         self.request_id = request_id
-        # The status of the current object. For a profile task, READY indicates that the task is complete, whereas PENDING or PROCESSING indicates that the task is accepted or being executed. For the data watermark status, you must check it together with CompleteThrough.
+        # The status of the current object. For profile tasks, READY indicates completion, while PENDING or PROCESSING only indicates that the task is accepted or being executed. The data watermark status must be evaluated together with CompleteThrough.
         self.status = status
-        # The asynchronous task identifier. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the result back by using ProfileStatus and ProfileTaskId in the template details.
+        # The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the status back through ProfileStatus and ProfileTaskId in the template details.
         self.task_id = task_id
-        # The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. You can obtain this identifier from the template list of the current instance.
+        # The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain it from the template list of the current instance.
         self.template_id = template_id
 
     def validate(self):

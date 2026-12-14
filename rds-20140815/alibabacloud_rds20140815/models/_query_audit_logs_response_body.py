@@ -39,7 +39,7 @@ class QueryAuditLogsResponseBody(DaraModel):
         self.next_token = next_token
         # The query ID.
         self.query_id = query_id
-        # The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.
+        # The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
         self.records = records
         # Id of the request
         self.request_id = request_id
@@ -178,9 +178,9 @@ class QueryAuditLogsResponseBodyStatistics(DaraModel):
         self.elapsed_millis = elapsed_millis
         # The number of rows returned in this response. This is not the total number of rows for the entire query or instance.
         self.returned_rows = returned_rows
-        # The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.
+        # The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
         self.scanned_bytes = scanned_bytes
-        # The number of rows scanned in this query. This is not equal to the number of rows returned.
+        # The number of rows scanned by this query. This is not equal to the number of rows returned.
         self.scanned_rows = scanned_rows
 
     def validate(self):
@@ -229,9 +229,9 @@ class QueryAuditLogsResponseBodyDataCompleteness(DaraModel):
         latest_event_time: str = None,
         status: str = None,
     ):
-        # The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+        # The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
         self.complete_through = complete_through
-        # The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.
+        # The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
         self.ingestion_lag_seconds = ingestion_lag_seconds
         # The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.
         self.latest_event_time = latest_event_time
@@ -288,7 +288,7 @@ class QueryAuditLogsResponseBodyColumns(DaraModel):
         supported_operators: List[str] = None,
         type: str = None,
     ):
-        # The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.
+        # The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
         self.aggregatable = aggregatable
         # The description of the field.
         self.description = description
@@ -300,9 +300,9 @@ class QueryAuditLogsResponseBodyColumns(DaraModel):
         self.nullable = nullable
         # Indicates whether the column can be used as an OrderBy field.
         self.sortable = sortable
-        # The filter operators supported by the field. Not all operators can be used simply because the field is readable.
+        # The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
         self.supported_operators = supported_operators
-        # The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
+        # The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
         self.type = type
 
     def validate(self):

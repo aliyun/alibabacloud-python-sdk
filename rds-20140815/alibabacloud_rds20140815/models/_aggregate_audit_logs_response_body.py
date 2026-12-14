@@ -220,7 +220,7 @@ class AggregateAuditLogsResponseBodyDataCompleteness(DaraModel):
         latest_event_time: str = None,
         status: str = None,
     ):
-        # The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.
+        # The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.
         self.complete_through = complete_through
         # The estimated data lake ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
         self.ingestion_lag_seconds = ingestion_lag_seconds
@@ -279,21 +279,21 @@ class AggregateAuditLogsResponseBodyColumns(DaraModel):
         supported_operators: List[str] = None,
         type: str = None,
     ):
-        # The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+        # The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.
         self.aggregatable = aggregatable
         # The field description.
         self.description = description
-        # Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+        # Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.
         self.filterable = filterable
-        # The field name. The original name returned by the current schema is used during the query.
+        # The field name. The original name returned by the current schema is used in queries.
         self.name = name
         # Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
         self.nullable = nullable
         # Specifies whether the column can be used as an OrderBy field.
         self.sortable = sortable
-        # The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+        # The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.
         self.supported_operators = supported_operators
-        # The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.
+        # The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.
         self.type = type
 
     def validate(self):

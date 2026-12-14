@@ -26,7 +26,7 @@ class AggregateAuditLogsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # Specifies whether to perform only validation and scan volume estimation without actual execution.
+        # Specifies whether to perform only validation and estimate the scan volume without actual execution.
         self.dry_run = dry_run
         # The end time of the query in ISO 8601 format.
         # 
@@ -34,19 +34,19 @@ class AggregateAuditLogsShrinkRequest(DaraModel):
         self.end_time = end_time
         # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
         self.filter_shrink = filter_shrink
-        # The list of dimensions for aggregation grouping.
+        # The list of aggregation grouping dimensions.
         self.group_by_shrink = group_by_shrink
         # The maximum number of aggregation results to return.
         self.limit = limit
-        # The list of measure definitions for aggregation.
+        # The list of aggregation metric definitions.
         self.measures_shrink = measures_shrink
-        # The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+        # The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
         self.next_token = next_token
-        # The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+        # The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
         self.node_id = node_id
         # The list of sorting rules.
         self.order_by_shrink = order_by_shrink
-        # The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+        # The region ID of the instance. The request uses the RDS endpoint of this region.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -56,7 +56,7 @@ class AggregateAuditLogsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The configuration for time bucket aggregation.
+        # The time bucket aggregation configuration.
         self.time_bucket_shrink = time_bucket_shrink
 
     def validate(self):

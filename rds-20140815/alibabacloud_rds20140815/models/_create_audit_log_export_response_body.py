@@ -15,7 +15,7 @@ class CreateAuditLogExportResponseBody(DaraModel):
         self.export_id = export_id
         # The request ID.
         self.request_id = request_id
-        # The status of the task. After creation, the status is typically PENDING.
+        # The task status. The value is usually PENDING after creation.
         self.status = status
 
     def validate(self):

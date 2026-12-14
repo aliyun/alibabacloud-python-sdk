@@ -20,7 +20,7 @@ class CreateAuditLogExportRequest(DaraModel):
         region_id: str = None,
         start_time: str = None,
     ):
-        # The idempotency token. The same token for the same instance returns the same export task.
+        # The idempotency token. The same token under the same instance returns the same export task.
         # 
         # This parameter is required.
         self.client_token = client_token
@@ -28,7 +28,7 @@ class CreateAuditLogExportRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The end time of the export task. The time must be in RFC 3339 format.
+        # The end time of the export task in RFC 3339 format.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -36,15 +36,15 @@ class CreateAuditLogExportRequest(DaraModel):
         self.export_format = export_format
         # The list of fields to export.
         self.fields = fields
-        # The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+        # The filter conditions, which are consistent with those in QueryAuditLogs.
         self.filter = filter
-        # The list of sorting rules.
+        # The list of sorting collations.
         self.order_by = order_by
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The start time of the export task. The time must be in RFC 3339 format.
+        # The start time of the export task in RFC 3339 format.
         # 
         # This parameter is required.
         self.start_time = start_time
@@ -134,7 +134,7 @@ class CreateAuditLogExportRequestOrderBy(DaraModel):
         direction: str = None,
         field: str = None,
     ):
-        # The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current operation.
+        # The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current API operation.
         self.direction = direction
         # The field name allowed by the current schema. This field is not used for logical filter operators.
         self.field = field
@@ -182,7 +182,7 @@ class CreateAuditLogExportRequestFilter(DaraModel):
         self.operator = operator
         # The value used for single-value filtering, encoded as a string based on the field type. This parameter is not used for IN, NOT_IN, or BETWEEN.
         self.value = value
-        # The list of values for IN, NOT_IN, or BETWEEN. For BETWEEN, two boundary values are used.
+        # The list of values for IN, NOT_IN, or BETWEEN. BETWEEN uses two boundary values.
         self.values = values
 
     def validate(self):

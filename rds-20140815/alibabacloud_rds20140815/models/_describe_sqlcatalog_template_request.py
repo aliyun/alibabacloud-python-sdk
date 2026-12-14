@@ -13,7 +13,7 @@ class DescribeSQLCatalogTemplateRequest(DaraModel):
         region_id: str = None,
         template_id: str = None,
     ):
-        # The ID of the ApsaraDB RDS instance.
+        # The RDS instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
@@ -21,11 +21,11 @@ class DescribeSQLCatalogTemplateRequest(DaraModel):
         self.include_anomaly_evidence = include_anomaly_evidence
         # Specifies whether to return the template body. Default value: false. Enable this parameter only when necessary.
         self.include_sql = include_sql
-        # The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+        # The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the SQL template.
+        # The SQL template ID.
         # 
         # This parameter is required.
         self.template_id = template_id

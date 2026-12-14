@@ -13,7 +13,7 @@ class DescribeAuditStoragePriceRequest(DaraModel):
     ):
         # The assumed storage capacity for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not specified, the latest billable usage sample is used. If no sample is available, the estimated cost is not returned.
         self.assumed_storage_gb = assumed_storage_gb
-        # The instance ID. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.
+        # The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id

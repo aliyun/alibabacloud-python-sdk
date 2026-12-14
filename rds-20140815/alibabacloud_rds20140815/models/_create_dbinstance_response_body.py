@@ -20,43 +20,43 @@ class CreateDBInstanceResponseBody(DaraModel):
     ):
         # The internal endpoint of the instance.
         self.connection_string = connection_string
-        # The ID of the instance. If you set the **Amount** parameter to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
+        # The instance ID. If the **Amount** parameter is set to a value greater than **1**, the corresponding number of instance IDs are returned and separated by commas.
         # 
         # For example, if the **Amount** parameter is set to **3**, three instance IDs are returned. Example:
-        # `rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3`
+        # `rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3`
         self.dbinstance_id = dbinstance_id
-        # Indicates that the current request requires a precheck before the instance is created.
+        # Indicates whether the current request requires a precheck before creating the instance.
         # 
         # * The value is fixed to **true**.
-        # * If no precheck is performed, this parameter is not returned.
+        # * This parameter is not returned if no precheck is performed.
         self.dry_run = dry_run
         # Indicates whether the precheck for creating the instance passed. Valid values:
-        # * **true**: Passed.
-        # * **false**: Failed.
+        # * **true**: The precheck passed.
+        # * **false**: The precheck failed.
         # 
-        # > * If no precheck is performed, this parameter is not returned.
+        # > * This parameter is not returned if no precheck is performed.
         # > * If the precheck fails, the corresponding error is returned.
         self.dry_run_result = dry_run_result
         # The prompt message for the batch creation task.
         # 
-        # > This parameter is returned only when the **Amount** parameter is greater than 1.
+        # > This parameter is returned only when the **Amount** parameter is set to a value greater than 1.
         self.message = message
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
         # The port number corresponding to the internal endpoint of the instance.
         self.port = port
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether tags were successfully bound to the instance. Valid values:
-        # * **true**: Successful.
-        # * **false**: Failed.
+        # Indicates whether tags are successfully bound to the instance. Valid values:
+        # * **true**: The tags are successfully bound.
+        # * **false**: The tags fail to be bound.
         # 
-        # > If no tags are bound to the instance, this parameter is not returned.
+        # > This parameter is not returned if no tags are bound to the instance.
         self.tag_result = tag_result
-        # The ID of the batch creation task.
+        # The task ID of the batch creation task.
         # 
-        # * This parameter is returned only when the **Amount** parameter is greater than 1.
-        # * You cannot currently view the task by using the **TaskId** value.
+        # * This parameter is returned only when the **Amount** parameter is set to a value greater than 1.
+        # * Currently, you cannot view the task by using the **TaskId** value.
         self.task_id = task_id
 
     def validate(self):

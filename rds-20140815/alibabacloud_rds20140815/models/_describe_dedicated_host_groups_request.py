@@ -14,12 +14,12 @@ class DescribeDedicatedHostGroupsRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the dedicated cluster.
+        # The dedicated cluster ID.
         self.dedicated_host_group_id = dedicated_host_group_id
         # The host image used to query dedicated clusters. Valid values:
-        # * **WindowsWithMssqlStdLicense**: Windows (with SQL Server Standard Edition license).
-        # * **WindowsWithMssqlEntLisence**: Windows (with SQL Server Enterprise Edition license).
-        # * **WindowsWithMssqlWebLisence**: Windows (with SQL Server Web Edition license).
+        # * **WindowsWithMssqlStdLicense**: Windows (including the SQL Server Standard Edition license).
+        # * **WindowsWithMssqlEntLisence**: Windows (including the SQL Server Enterprise Edition license).
+        # * **WindowsWithMssqlWebLisence**: Windows (including the SQL Server Web Edition license).
         # * **AliLinux**: Linux.
         self.image_category = image_category
         self.owner_id = owner_id

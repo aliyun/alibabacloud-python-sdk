@@ -12,7 +12,7 @@ class GenerateSQLCatalogProfilesShrinkRequest(DaraModel):
         region_id: str = None,
         template_ids_shrink: str = None,
     ):
-        # The RDS instance ID.
+        # The ID of the ApsaraDB RDS instance.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
@@ -22,7 +22,7 @@ class GenerateSQLCatalogProfilesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The IDs of the templates for which to generate profiles. You can specify 1 to 100 template IDs.
+        # The IDs of the templates for which you want to generate profiles. You can specify 1 to 100 template IDs.
         # 
         # This parameter is required.
         self.template_ids_shrink = template_ids_shrink

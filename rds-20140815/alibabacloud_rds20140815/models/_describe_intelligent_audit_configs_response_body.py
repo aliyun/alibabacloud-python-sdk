@@ -33,7 +33,7 @@ class DescribeIntelligentAuditConfigsResponseBody(DaraModel):
         self.pending_count = pending_count
         # The request ID.
         self.request_id = request_id
-        # The total number of returned results in specified instance mode. This field is not returned in discovery mode.
+        # The total number of returned instances in specified instance mode. This field is not returned in discovery mode.
         self.total_count = total_count
 
     def validate(self):
@@ -124,33 +124,33 @@ class DescribeIntelligentAuditConfigsResponseBodyItems(DaraModel):
         region_id: str = None,
         retention_cleanup_enabled: bool = None,
     ):
-        # The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based solely on a successful request.
+        # The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
         self.audit_enabled = audit_enabled
-        # The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
+        # The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
         self.audit_retention_days = audit_retention_days
-        # The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the process is not complete.
+        # The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
         self.audit_status = audit_status
-        # The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
+        # The configuration update time. The value is a UNIX timestamp in milliseconds.
         self.config_updated_at = config_updated_at
         # The ID of the ApsaraDB RDS instance. The instance must belong to the current caller account.
         self.dbinstance_name = dbinstance_name
-        # The SQL asset delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the mode name.
+        # The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
         self.delivery_mode = delivery_mode
-        # The database DPI engine identifier, such as mysql. Do not infer the availability of a specific database DPI engine version based on this field.
+        # The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
         self.engine = engine
         # The error code of the current failed item or task. The actual returned value prevails.
         self.error_code = error_code
         # The error message of the current failed item or task. Retain the RequestId for troubleshooting.
         self.error_message = error_message
-        # Specifies whether to retain the legacy SQL asset delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
+        # Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
         self.keep_old_audit = keep_old_audit
-        # The ID of the most recent SQL asset change task for the instance. You can use this ID to query task details by calling DescribeTaskInfo.
+        # The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
         self.last_task_id = last_task_id
-        # The current pending or exception reason. An empty value does not independently prove that the task is complete.
+        # The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
         self.pending_reason = pending_reason
         # The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
         self.region_id = region_id
-        # The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
+        # The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
         self.retention_cleanup_enabled = retention_cleanup_enabled
 
     def validate(self):

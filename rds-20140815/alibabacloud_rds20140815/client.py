@@ -4628,6 +4628,8 @@ class Client(OpenApiClient):
             query['BackupSetId'] = request.backup_set_id
         if not DaraCore.is_null(request.backup_set_region):
             query['BackupSetRegion'] = request.backup_set_region
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_mode):
@@ -4720,6 +4722,8 @@ class Client(OpenApiClient):
             query['BackupSetId'] = request.backup_set_id
         if not DaraCore.is_null(request.backup_set_region):
             query['BackupSetRegion'] = request.backup_set_region
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.connection_mode):

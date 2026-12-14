@@ -25,19 +25,19 @@ class DescribeAuditStorageUsageResponseBody(DaraModel):
         self.billable_storage_bytes = billable_storage_bytes
         # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The end time of the attributed hour in UNIX seconds.
+        # The end time of the associated hour in UNIX seconds.
         self.hour_end_utc = hour_end_utc
-        # The start time of the attributed hour in UNIX seconds.
+        # The start time of the associated hour in UNIX seconds.
         self.hour_start_utc = hour_start_utc
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The actual end time of the sampling in UNIX seconds.
         self.sample_finished_at_utc = sample_finished_at_utc
         # The actual start time of the sampling in UNIX seconds.
         self.sample_started_at_utc = sample_started_at_utc
-        # The account sealing time in UNIX seconds.
+        # The time of account sealing in UNIX seconds.
         self.sealed_at_utc = sealed_at_utc
-        # The total physical bytes of data. This field is empty when data collection is pending.
+        # The total physical bytes of data. This field is empty when data is pending collection.
         self.storage_bytes = storage_bytes
         # PENDING/CURRENT/STALE
         self.usage_status = usage_status

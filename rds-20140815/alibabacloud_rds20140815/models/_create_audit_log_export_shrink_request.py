@@ -17,7 +17,7 @@ class CreateAuditLogExportShrinkRequest(DaraModel):
         region_id: str = None,
         start_time: str = None,
     ):
-        # The idempotency token. The same token for the same instance returns the same export task.
+        # The idempotency token. The same token under the same instance returns the same export task.
         # 
         # This parameter is required.
         self.client_token = client_token
@@ -25,7 +25,7 @@ class CreateAuditLogExportShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The end time of the export task. The time must be in RFC 3339 format.
+        # The end time of the export task in RFC 3339 format.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -33,15 +33,15 @@ class CreateAuditLogExportShrinkRequest(DaraModel):
         self.export_format = export_format
         # The list of fields to export.
         self.fields_shrink = fields_shrink
-        # The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+        # The filter conditions, which are consistent with those in QueryAuditLogs.
         self.filter_shrink = filter_shrink
-        # The list of sorting rules.
+        # The list of sorting collations.
         self.order_by_shrink = order_by_shrink
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The start time of the export task. The time must be in RFC 3339 format.
+        # The start time of the export task in RFC 3339 format.
         # 
         # This parameter is required.
         self.start_time = start_time

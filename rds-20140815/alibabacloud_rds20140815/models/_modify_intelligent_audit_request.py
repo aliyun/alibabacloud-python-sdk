@@ -13,7 +13,7 @@ class ModifyIntelligentAuditRequest(DaraModel):
         keep_old_audit: bool = None,
         region_id: str = None,
     ):
-        # The number of days to retain SQL asset details. If this parameter is omitted, the existing configuration is retained. Default value for the first time: 7.
+        # The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.
         self.audit_retention_days = audit_retention_days
         # The SQL asset switch. Valid values:
         # - **enable**: Enables the SQL asset.
@@ -25,11 +25,11 @@ class ModifyIntelligentAuditRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # Specifies whether to retain the legacy SLS SQL asset delivery. If this parameter is omitted, the existing configuration is retained. Default value for the first time: **true**. Valid values:
-        # - **true**: Retains the legacy SLS SQL asset delivery.
-        # - **false**: Does not retain the legacy SLS SQL asset delivery.
+        # Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: **true**. Valid values:
+        # - **true**: Retains legacy SLS SQL asset delivery.
+        # - **false**: Does not retain legacy SLS SQL asset delivery.
         self.keep_old_audit = keep_old_audit
-        # The region ID. You can call the DescribeRegions operation to query the region ID.
+        # The region ID. You can call DescribeRegions to query the region ID.
         self.region_id = region_id
 
     def validate(self):

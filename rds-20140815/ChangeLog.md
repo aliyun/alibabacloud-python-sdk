@@ -1,3 +1,7 @@
+2026-12-14 Version: 16.4.1
+- Update API CreateDdrInstance: add request parameters Category.
+
+
 2026-12-11 Version: 16.4.0
 - Support API DescribeAuditStoragePrice.
 

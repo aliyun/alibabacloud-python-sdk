@@ -30,46 +30,46 @@ class DescribeAuditStoragePriceResponseBody(DaraModel):
     ):
         # The billing eligibility frozen for the hour to which the sample belongs. This field is returned only when a usage sample exists and does not indicate the current activation status.
         self.billable = billable
-        # The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a billing amount.
+        # The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.
         self.billable_storage_bytes = billable_storage_bytes
-        # The currency of the catalog price. Valid values: CNY for the Chinese site and USD for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
+        # The currency of the catalog price. CNY is used for the Chinese site, and USD is used for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
         self.currency = currency
         # The ID of the queried instance.
         self.dbinstance_id = dbinstance_id
         # The estimation duration for this request, in hours. Default value: 24. Valid values: 1 to 8760.
         self.estimate_hours = estimate_hours
         # The source of the estimated capacity. Valid values:
-        # - ASSUMED: Uses the AssumedStorageGB value from the request.
+        # - ASSUMED: Uses the AssumedStorageGB value in the request.
         # - LATEST_SAMPLE: Uses the latest billable usage sample.
         # - NONE: No estimated capacity is available, and the cost is not returned.
         self.estimate_source = estimate_source
-        # The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a billed or discounted price. This field is omitted if the price is unavailable or no capacity is available.
+        # The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
         self.estimated_cost = estimated_cost
         # The capacity used for this estimation, represented as a decimal string, in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes divided by 2^30. This field is omitted if no capacity is available.
         self.estimated_storage_gb = estimated_storage_gb
-        # The end time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.
+        # The end time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
         self.hour_end_utc = hour_end_utc
-        # The start time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.
+        # The start time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
         self.hour_start_utc = hour_start_utc
         # The price availability status. Valid values:
         # - AVAILABLE: The catalog unit price is retrieved.
-        # - UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are still retained.
+        # - UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are retained.
         self.price_status = price_status
         # The unit of the catalog unit price. Valid values: CNY/(GB*hour) and USD/(GB*hour). 1 GB = 2^30 bytes.
         self.price_unit = price_unit
-        # The region where the instance resides. This region is consistent with the RDS endpoint used for the current request.
+        # The region of the instance, which is consistent with the ApsaraDB RDS endpoint used for this request.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The actual completion time of the sampling. The value is a UTC UNIX timestamp in seconds.
+        # The actual completion time of the sampling, in UTC UNIX timestamp format, in seconds.
         self.sample_finished_at_utc = sample_finished_at_utc
-        # The actual start time of the sampling. The value is a UTC UNIX timestamp in seconds.
+        # The actual start time of the sampling, in UTC UNIX timestamp format, in seconds.
         self.sample_started_at_utc = sample_started_at_utc
-        # The time when the billing settlement for the hour to which the usage belongs is completed. The value is a UTC UNIX timestamp in seconds.
+        # The time when the billing settlement for the hour to which the usage belongs is completed, in UTC UNIX timestamp format, in seconds.
         self.sealed_at_utc = sealed_at_utc
-        # The total physical storage bytes of all data files in the latest sample. This field is not returned if no sample is available. This is not a cost value.
+        # The total physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost value.
         self.storage_bytes = storage_bytes
-        # The catalog unit price for SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
+        # The catalog unit price of SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
         self.unit_price = unit_price
         # The usage sample status. Valid values:
         # - PENDING: No sample has been collected. This does not indicate zero usage.

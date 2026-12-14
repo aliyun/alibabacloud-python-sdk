@@ -31,14 +31,17 @@ class UpgradeDBInstanceMajorVersionRequest(DaraModel):
         zone_id_slave_1: str = None,
         zone_id_slave_2: str = None,
     ):
+        # Specifies whether to allow DDL operations during the major engine version upgrade. Valid values:
+        # - **true**: allowed.
+        # - **false**: not allowed.
         self.allow_ddl = allow_ddl
-        # The time when statistics information is collected for the database.
-        # - **Before**: Collects statistics information before the switchover. This ensures business stability. If the instance has a large data volume, the upgrade may take a long time.
-        # - **After**: Collects statistics information after the switchover. This speeds up the instance upgrade. Accessing tables for which no statistics information is generated after the upgrade may result in inaccurate execution plans and even database breakdown during peak hours.
+        # Select the time point to execute statistics information collection for the database.
+        # - **Before**: Statistics information is collected before the cutover. This ensures business stability. If the data volume of the instance is too large, the upgrade may take a long time.
+        # - **After**: Statistics information is collected after the cutover. The instance is upgraded faster. However, accessing tables for which no statistics information is generated after the upgrade may result in inaccurate execution plans and even cause a database breakdown during peak hours.
         # 
-        # > If you do not perform a switchover, collecting statistics information before the switchover means collecting statistics information before the new instance enables read and write operations, and collecting statistics information after the switchover means collecting statistics information after the new instance enables read and write operations.
+        # > For the no-cutover scenario, collecting statistics information before the cutover means collecting statistics information before the new instance is available for read and write operations, and collecting statistics information after the cutover means collecting statistics information after the new instance is available for read and write operations.
         self.collect_stat_mode = collect_stat_mode
-        # An internal reserved parameter. You do not need to configure this parameter.
+        # An internal reserved field. You do not need to pass this parameter.
         self.custom_extra_info = custom_extra_info
         # The instance type after the upgrade. The CPU and memory configurations must be greater than or equal to those of the original instance. If **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
         # 
@@ -48,37 +51,37 @@ class UpgradeDBInstanceMajorVersionRequest(DaraModel):
         self.dbinstance_class = dbinstance_class
         # The original instance ID.
         self.dbinstance_id = dbinstance_id
-        # The storage capacity of the instance after the upgrade. Unit: GB. If **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
+        # The instance storage after the upgrade. Unit: GB. If **UpgradeMode** (upgrade mode) is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
         # 
         # Valid values:
-        # - **PL1 ESSD cloud disk**: 20 GB to 3,200 GB
-        # - **PL2 ESSD cloud disk**: 500 GB to 3,200 GB
-        # - **PL3 ESSD cloud disk**: 1,500 GB to 3,200 GB
-        # - **Premium ESSD cloud disk**: 40 GB to 2,000 GB
+        # - **PL1 ESSD**: 20 GB to 3,200 GB
+        # - **PL2 ESSD**: 500 GB to 3,200 GB
+        # - **PL3 ESSD**: 1,500 GB to 3,200 GB
+        # - **Premium ESSD**: 40 GB to 2,000 GB
         # 
-        # > When you perform a major engine version upgrade for an instance with Premium Local SSDs, storage capacity reduction is supported. For more information about the minimum storage capacity that you can select, see [Upgrade the major engine version of the database](https://help.aliyun.com/document_detail/203309.html).
+        # > When you upgrade the major engine version of an instance with premium local SSDs, instance storage reduction is supported. For more information about the minimum instance storage that you can select, see [Upgrade the major database version](https://help.aliyun.com/document_detail/203309.html).
         self.dbinstance_storage = dbinstance_storage
         # The storage type of the instance after the upgrade.
         # 
         # Valid values:
-        # - **cloud_ssd**: standard SSD cloud disk
-        # - **cloud_essd**: PL1 ESSD cloud disk
-        # - **cloud_essd2**: PL2 ESSD cloud disk
-        # - **cloud_essd3**: PL3 ESSD cloud disk
-        # - **general_essd**: Premium ESSD cloud disk
+        # - **cloud_ssd**: standard SSD
+        # - **cloud_essd**: PL1 ESSD
+        # - **cloud_essd2**: PL2 ESSD
+        # - **cloud_essd3**: PL3 ESSD
+        # - **general_essd**: Premium ESSD
         # 
         # The major engine version upgrade feature is based on cloud disk snapshots. The following storage types are supported after the upgrade:
-        # - If the original instance uses standard SSD cloud disks, you can select standard SSD cloud disks.
-        # - If the original instance uses ESSD cloud disks, you can select PL1 ESSD cloud disks, PL2 ESSD cloud disks, PL3 ESSD cloud disks, or Premium ESSD cloud disks.
-        # - If the original instance uses Premium Local SSDs, you can select PL1 ESSD cloud disks, PL2 ESSD cloud disks, PL3 ESSD cloud disks, or Premium ESSD cloud disks.
+        # - If the original instance uses standard SSDs, you can select standard SSDs.
+        # - If the original instance uses ESSDs, you can select PL1 ESSDs, PL2 ESSDs, PL3 ESSDs, or Premium ESSDs.
+        # - If the original instance uses premium local SSDs, you can select PL1 ESSDs, PL2 ESSDs, PL3 ESSDs, or Premium ESSDs.
         self.dbinstance_storage_type = dbinstance_storage_type
         # The network type of the instance after the upgrade. Set the value to VPC. Only VPC-connected instances support major engine version upgrades.
         # 
-        # If the network type is classic network, switch the network type to VPC first. For more information about how to view or switch the network type, see [Change the network type of an instance](https://help.aliyun.com/document_detail/96761.html).
+        # If the instance is connected to the classic network, switch the network type to VPC first. For more information about how to view or switch the network type, see [Change the network type of an instance](https://help.aliyun.com/document_detail/96761.html).
         self.instance_network_type = instance_network_type
         # The billing method. Set the value to Postpaid, which indicates the pay-as-you-go billing method.
         # 
-        # > If you need to change the billing method of the instance after the upgrade, see [Switch the billing method of an instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html).
+        # > If you want to change the billing method of the instance after the upgrade, see [Switch the billing method of an instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html).
         # 
         # This parameter is required.
         self.pay_type = pay_type
@@ -87,38 +90,38 @@ class UpgradeDBInstanceMajorVersionRequest(DaraModel):
         # The internal IP address of the target instance. You do not need to configure this parameter. The system automatically assigns an IP address based on the VPCId and vSwitchId parameters.
         self.private_ip_address = private_ip_address
         self.resource_owner_id = resource_owner_id
-        # The switchover configuration. Specify whether to switch traffic to the new version instance based on your business requirements.
+        # The cutover configuration. Specify whether to switch traffic to the new-version instance based on your business requirements.
         # 
         # Valid values:
         # 
-        # - **true**: Switchover. The system automatically switches traffic. This option is typically used to execute a formal upgrade after you confirm that your business can run stably on the new version.
-        # - **false**: No switchover. The system does not automatically switch traffic. This option is typically used to test the compatibility of your current business with the new version before a formal upgrade.
+        # - **true**: Cutover is performed, and automatic switchover is executed. This option is generally used to execute a formal upgrade after you confirm that your business can run stably on the new version.
+        # - **false**: Cutover is not performed, and automatic switchover is not executed. This option is generally used to test the compatibility of the current business with the new version before a formal upgrade.
         # 
-        # > - If you choose to perform automatic switchover:
-        # >     - No backoff is supported after the switchover. Proceed with caution.
-        # >     - During the switchover procedure, the original instance becomes read-only and data cannot be written. Make sure that you perform the switchover during off-peak hours.
-        # >     - If read-only instances are created for the original instance, you cannot perform automatic switchover. You can only upgrade the instance without automatic switchover, and the original read-only instances are not cloned. After the upgrade is complete, you must create new read-only instances for the new version instance.
-        # > - If you choose not to perform automatic switchover:
+        # > - If you select cutover:
+        # >     - No backoff is supported after cutover. Proceed with caution.
+        # >     - During the switchover procedure, the original instance becomes read-only and data cannot be written. Make sure that you execute the cutover during off-peak hours.
+        # >     - If read-only instances are created for the original instance, you cannot select cutover. You can only upgrade the instance without cutover, and the original read-only instances are not cloned. After the upgrade is complete, you must create read-only instances for the new-version instance.
+        # > - If you select no cutover:
         # >     - The business on the original instance is not affected during the migration.
-        # >     - If you upgrade the instance without automatic switchover, you must change the database endpoint in your application to the endpoint of the new instance after the migration is complete. For more information about how to view the endpoint, see [View or change the internal and public endpoints and port numbers](https://help.aliyun.com/document_detail/96788.html).
+        # >     - If you upgrade the instance without cutover, you must change the database endpoint in your application to the endpoint of the new instance after the migration is complete. For more information about how to view the endpoint, see [View or change the internal and public endpoints and port numbers](https://help.aliyun.com/document_detail/96788.html).
         self.switch_over = switch_over
         # A reserved parameter. You do not need to configure this parameter.
         self.switch_time = switch_time
-        # The time when the switchover is performed. This parameter is used together with SwitchOver and takes effect only when **SwitchOver** is set to **true**.
+        # The time when the cutover is performed. This parameter is used together with the SwitchOver parameter and takes effect only when **SwitchOver** is set to **true**.
         # 
         # Valid values:
-        # - **Immediate**: The switchover takes effect immediately.
-        # - **MaintainTime**: The switchover takes effect within the maintenance window. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.
+        # - **Immediate**: The cutover is performed immediately.
+        # - **MaintainTime**: The cutover is performed within the maintenance window. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.
         self.switch_time_mode = switch_time_mode
-        # The target major engine version of the instance after the upgrade. The value must be the same as the target version in the settings when you execute the pre-upgrade check.
+        # The target major engine version after the upgrade. The value must be the same as the target version specified when you perform the pre-check for the major engine version upgrade.
         # 
-        # > You can invoke the UpgradeDBInstanceMajorVersionPrecheck operation to execute a pre-upgrade check for a major engine version upgrade.
+        # > You can call the UpgradeDBInstanceMajorVersionPrecheck operation to perform the pre-check for the major engine version upgrade.
         self.target_major_version = target_major_version
-        # The upgrade mode. If **SwitchOver** is set to **true**, you must configure this parameter. Valid values:
+        # The upgrade mode. If **SwitchOver** (cutover configuration) is set to **true**, you must configure this parameter. Valid values:
         # 
-        # - **inPlaceUpgrade**: In-place upgrade. The major engine version upgrade task is performed on the original instance, and no new version instance is created. The major engine version of the original instance is upgraded, and the original instance will inherit its original orders, instance name, tags, CloudMonitor alert rules, and backup rules.
-        # - **blueGreenDeployment**: Blue-green deployment. The major engine version upgrade retains the original instance and creates a new version instance. You are not charged for the new instance while it is being created. After the new instance is created, fees are generated, and the billing method may change. After the upgrade is complete, both the original instance and the new instance generate fees, and the new instance does not enjoy the discounts of the original instance.
-        # - **zeroDownTimeUpgrade**: Zero-downtime upgrade. The system uses pg_upgrade to upgrade the original instance to the target version and implements incremental updates through native logical replication. Manual switchover is supported during the upgrade procedure, and you can verify the new version instance before the switchover. From the start of the upgrade to the manual switchover, the instance can maintain normal read and write operations. During the switchover, the read-only duration of the instance is measured in seconds.
+        # - **inPlaceUpgrade**: in-place upgrade. The major engine version upgrade task is executed on the original instance, and no new-version instance is created. The major engine version of the original instance is upgraded, and the original order, instance name, tags, CloudMonitor alert rules, and backup rules are inherited.
+        # - **blueGreenDeployment**: blue-green deployment. The major engine version upgrade retains the original instance and creates a new-version instance. You are not charged for the new instance while it is being created, but you are charged after it is created, and the billing method may change. After the upgrade is complete, both the original instance and the new instance incur fees, and the new instance does not enjoy the discounts of the original instance.
+        # - **zeroDownTimeUpgrade**: zero-downtime upgrade. The system uses pg_upgrade to upgrade the original instance to the target version and implements incremental updates through native logical replication. Manual switchover is supported during the upgrade procedure, and you can verify the high-version instance before the switchover. From the start of the upgrade to the manual switchover, the instance can maintain normal read and write operations. During the switchover procedure, the read-only time of the instance is measured in seconds.
         self.upgrade_mode = upgrade_mode
         # A reserved parameter. You do not need to configure this parameter.
         self.used_time = used_time
@@ -126,23 +129,23 @@ class UpgradeDBInstanceMajorVersionRequest(DaraModel):
         # 
         # You can call the DescribeDBInstanceAttribute operation to view the VPC ID of the original instance.
         self.vpcid = vpcid
-        # The vSwitch ID of the target instance. If **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
+        # The vSwitch ID of the target instance. If **UpgradeMode** (upgrade mode) is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
         # - If the original instance is a Basic Edition instance, configure the vSwitch ID of the target instance.
-        # - If the original instance is a high availability series instance, you can configure the vSwitch IDs of the target primary and secondary instances, separated by commas (,).
+        # - If the original instance is a high availability series instance, you can configure the vSwitch IDs of the target primary and secondary instances. Separate multiple IDs with commas (,).
         # 
-        # > The configured vSwitch of the target instance must be in the same zone as the original instance. You can invoke the DescribeVSwitches operation to query the vSwitch ID.
+        # > The configured vSwitch of the target instance must be in the same zone as the original instance. You can call the DescribeVSwitches operation to query the vSwitch ID.
         self.v_switch_id = v_switch_id
         # The ID of the target primary zone. If **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
         # 
         # You can call the DescribeRegions operation to view the zone ID.
         # 
-        # ApsaraDB RDS for PostgreSQL supports deploying the new instance in a different zone within the same region as the original instance after the upgrade.
+        # ApsaraDB RDS for PostgreSQL allows you to configure the new instance in a different zone within the same region as the original instance after the upgrade.
         self.zone_id = zone_id
-        # The ID of the target secondary zone. You can configure this parameter only when the original instance is a high availability series instance. If **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**, you **do not need to configure** this parameter.
+        # This parameter is configurable only when the original instance is of the High-availability Edition. It specifies the ID of the secondary zone for the destination instance. You do not need to configure this parameter when **UpgradeMode** is set to **inPlaceUpgrade** or **zeroDownTimeUpgrade**.
         # 
-        # ApsaraDB RDS for PostgreSQL supports deploying the new secondary instance in a different zone within the same region as the original instance after the upgrade.
+        # ApsaraDB RDS for PostgreSQL allows you to deploy the new secondary instance in a different zone within the same region as the original instance after the upgrade.
         # 
-        # You can invoke the DescribeRegions operation to view the zone ID.
+        # You can call the DescribeRegions operation to query zone IDs.
         self.zone_id_slave_1 = zone_id_slave_1
         # A reserved parameter. You do not need to configure this parameter.
         self.zone_id_slave_2 = zone_id_slave_2

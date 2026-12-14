@@ -20,7 +20,7 @@ class CreateDdrInstanceResponseBody(DaraModel):
         self.dbinstance_id = dbinstance_id
         # The order ID.
         self.order_id = order_id
-        # The port number of the new instance.
+        # The connection port of the new instance.
         # > The **DBInstanceNetType** parameter determines whether the port is an internal port or a public port.
         self.port = port
         # The request ID.

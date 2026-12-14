@@ -18,11 +18,11 @@ class ModifySQLCatalogProfileShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The read profile version, used for concurrent update checks.
+        # The profile version that was read, which is used for concurrent update checks.
         # 
         # This parameter is required.
         self.expected_profile_version = expected_profile_version
-        # The profile fields that are manually confirmed or revised. Pass an empty object to clear the manual profile.
+        # The manually confirmed or revised profile fields. Pass an empty object to clear the manual profile.
         # 
         # This parameter is required.
         self.manual_profile_shrink = manual_profile_shrink
@@ -30,7 +30,7 @@ class ModifySQLCatalogProfileShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The tags of the template. You can specify up to 20 tags. Pass an empty array to clear the tags.
+        # The tags of the template. A maximum of 20 tags are allowed. Pass an empty array to clear the tags.
         # 
         # This parameter is required.
         self.tags_shrink = tags_shrink

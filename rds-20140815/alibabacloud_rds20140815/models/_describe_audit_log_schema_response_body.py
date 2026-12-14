@@ -30,13 +30,13 @@ class DescribeAuditLogSchemaResponseBody(DaraModel):
         supports_dry_run: bool = None,
         supports_node_id: bool = None,
     ):
-        # The summary of the service field policy and the current lake capability version. Re-obtain this when changes occur.
+        # The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
         self.capability_version = capability_version
         # The list of audit fields.
         self.columns = columns
-        # The logical table name for SQL asset details.
+        # The logical table name of SQL asset details.
         self.logical_table = logical_table
-        # The maximum number of aggregate measures.
+        # The maximum number of aggregate metrics.
         self.max_aggregate_measures = max_aggregate_measures
         # The maximum number of aggregate results.
         self.max_aggregate_rows = max_aggregate_rows
@@ -44,7 +44,7 @@ class DescribeAuditLogSchemaResponseBody(DaraModel):
         self.max_filter_depth = max_filter_depth
         # The maximum number of nodes in the filter tree.
         self.max_filter_nodes = max_filter_nodes
-        # The upper limit on the total number of filter values in the entire request list.
+        # The maximum total number of list filter values in the entire request.
         self.max_in_values = max_in_values
         # The maximum page size.
         self.max_page_size = max_page_size
@@ -60,13 +60,13 @@ class DescribeAuditLogSchemaResponseBody(DaraModel):
         self.schema_version = schema_version
         # The list of supported aggregate functions.
         self.supported_aggregate_functions = supported_aggregate_functions
-        # The aggregate functions that allow an attached filter.
+        # The aggregate functions that allow attached filters.
         self.supported_filtered_aggregate_functions = supported_filtered_aggregate_functions
         # The list of supported time bucket granularities.
         self.supported_time_buckets = supported_time_buckets
-        # Specifies whether dry-run queries are supported.
+        # Indicates whether dry-run queries are supported.
         self.supports_dry_run = supports_dry_run
-        # Specifies whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+        # Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
         self.supports_node_id = supports_node_id
 
     def validate(self):
@@ -227,29 +227,29 @@ class DescribeAuditLogSchemaResponseBodyColumns(DaraModel):
         self.aggregatable = aggregatable
         # The description of the field meaning.
         self.description = description
-        # Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+        # Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
         self.filterable = filterable
-        # Specifies whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+        # Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
         self.groupable = groupable
         # The maximum number of UTF-8 bytes for a single text keyword.
         self.max_keyword_bytes = max_keyword_bytes
         # The field name. Use the original name returned by the current schema when querying.
         self.name = name
-        # Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
+        # Indicates whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
         self.nullable = nullable
-        # Specifies whether detail selection and export are allowed.
+        # Indicates whether detail selection and export are allowed.
         self.selectable = selectable
         # Indicates whether the field contains sensitive content.
         self.sensitive = sensitive
-        # Specifies whether the column can be used as an OrderBy field.
+        # Indicates whether the column can be used as an OrderBy field.
         self.sortable = sortable
         # The aggregate functions allowed for the field. This cannot be inferred from the global function list.
         self.supported_aggregate_functions = supported_aggregate_functions
-        # The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
+        # The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
         self.supported_operators = supported_operators
         # The text match semantics.
         self.text_match_mode = text_match_mode
-        # The logical type of the field. Process numeric, Boolean, time, and null values according to the type.
+        # The logical type of the field. Process numeric, Boolean, time, and null values based on the type.
         self.type = type
 
     def validate(self):

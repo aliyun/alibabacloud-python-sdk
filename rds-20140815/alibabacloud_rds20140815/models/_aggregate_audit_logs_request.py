@@ -29,7 +29,7 @@ class AggregateAuditLogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # Specifies whether to perform only validation and scan volume estimation without actual execution.
+        # Specifies whether to perform only validation and estimate the scan volume without actual execution.
         self.dry_run = dry_run
         # The end time of the query in ISO 8601 format.
         # 
@@ -37,19 +37,19 @@ class AggregateAuditLogsRequest(DaraModel):
         self.end_time = end_time
         # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
         self.filter = filter
-        # The list of dimensions for aggregation grouping.
+        # The list of aggregation grouping dimensions.
         self.group_by = group_by
         # The maximum number of aggregation results to return.
         self.limit = limit
-        # The list of measure definitions for aggregation.
+        # The list of aggregation metric definitions.
         self.measures = measures
-        # The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+        # The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
         self.next_token = next_token
-        # The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+        # The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
         self.node_id = node_id
         # The list of sorting rules.
         self.order_by = order_by
-        # The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+        # The region ID of the instance. The request uses the RDS endpoint of this region.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -59,7 +59,7 @@ class AggregateAuditLogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The configuration for time bucket aggregation.
+        # The time bucket aggregation configuration.
         self.time_bucket = time_bucket
 
     def validate(self):
@@ -194,7 +194,7 @@ class AggregateAuditLogsRequestTimeBucket(DaraModel):
         self.alias = alias
         # The time bucket field. Default value: event_time.
         self.field = field
-        # The time bucket interval. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
+        # The time bucket granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
         self.interval = interval
 
     def validate(self):
@@ -235,9 +235,9 @@ class AggregateAuditLogsRequestOrderBy(DaraModel):
         direction: str = None,
         field: str = None,
     ):
-        # The sort direction. Valid values: asc and desc.
+        # The sorting direction. Valid values: asc and desc.
         self.direction = direction
-        # The field to sort by.
+        # The sorting field.
         self.field = field
 
     def validate(self):
@@ -275,13 +275,13 @@ class AggregateAuditLogsRequestMeasures(DaraModel):
         function: str = None,
         percentile: float = None,
     ):
-        # The alias for the result.
+        # The result alias.
         self.alias = alias
-        # The field to aggregate.
+        # The aggregation field.
         self.field = field
-        # The filter condition for the current measure. In the first phase, only COUNT is supported, which is used to calculate the total number of executions and the number of errors simultaneously within the same group.
+        # The filter condition for the current metric. In the first phase, only COUNT is supported, which is used to calculate the total execute count and error count simultaneously within the same group.
         self.filter = filter
-        # The aggregation functions, such as count, sum, avg, max, min, and percentile.
+        # The aggregate functions, such as count, sum, avg, max, min, or percentile.
         self.function = function
         # The percentile value used for the percentile function. The value must be greater than 0 and less than 100. For example, 95 indicates P95.
         self.percentile = percentile

@@ -16,11 +16,11 @@ class ModifyIntelligentAuditResponseBody(DaraModel):
     ):
         # The number of days to retain audit details.
         self.audit_retention_days = audit_retention_days
-        # The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.
+        # The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.
         self.audit_status = audit_status
         # The instance ID.
         self.dbinstance_name = dbinstance_name
-        # Specifies whether to retain the legacy SLS SQL asset delivery.
+        # Indicates whether legacy SLS SQL asset delivery is retained.
         self.keep_old_audit = keep_old_audit
         # The request ID.
         self.request_id = request_id

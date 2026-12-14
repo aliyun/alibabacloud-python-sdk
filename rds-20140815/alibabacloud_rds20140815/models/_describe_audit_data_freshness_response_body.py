@@ -70,9 +70,9 @@ class DescribeAuditDataFreshnessResponseBodyDataCompleteness(DaraModel):
         latest_event_time: str = None,
         status: str = None,
     ):
-        # The data completeness cutoff time.
+        # The data completeness end time.
         self.complete_through = complete_through
-        # The data lake ingestion lag, in seconds.
+        # The data lake ingestion latency, in seconds.
         self.ingestion_lag_seconds = ingestion_lag_seconds
         # The latest event time.
         self.latest_event_time = latest_event_time
