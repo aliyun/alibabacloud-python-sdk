@@ -14,7 +14,7 @@ class TermQueryShrinkRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # Extended parameters.
+        # The extended parameters.
         self.ext_shrink = ext_shrink
         # The translation model.
         # 
@@ -28,9 +28,9 @@ class TermQueryShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.target_language = target_language
-        # The source text to search for intervention terms.
+        # The input sentence that contains terms for intervention.
         self.text = text
-        # The ID of the Model Studio workspace used for the request.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id

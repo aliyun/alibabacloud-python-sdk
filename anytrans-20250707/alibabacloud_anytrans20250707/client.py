@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_anytrans20250707 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,10 +21,10 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'AnyTrans'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
-        self._endpoint_map = {
-            'cn-beijing': 'anytrans.cn-beijing.aliyuncs.com'
-        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('anytrans', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -274,6 +275,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.batch_translate_for_html_with_options_async(request, headers, runtime)
+
+    def cache_translate_with_options(
+        self,
+        request: main_models.CacheTranslateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CacheTranslateResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.model):
+            body['model'] = request.model
+        if not DaraCore.is_null(request.operation):
+            body['operation'] = request.operation
+        if not DaraCore.is_null(request.src_text):
+            body['srcText'] = request.src_text
+        if not DaraCore.is_null(request.tgt_lang):
+            body['tgtLang'] = request.tgt_lang
+        if not DaraCore.is_null(request.tgt_text):
+            body['tgtText'] = request.tgt_text
+        if not DaraCore.is_null(request.workspace_id):
+            body['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CacheTranslate',
+            version = '2025-07-07',
+            protocol = 'HTTPS',
+            pathname = f'/pop/anytrans/translate/cache',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CacheTranslateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cache_translate_with_options_async(
+        self,
+        request: main_models.CacheTranslateRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CacheTranslateResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.model):
+            body['model'] = request.model
+        if not DaraCore.is_null(request.operation):
+            body['operation'] = request.operation
+        if not DaraCore.is_null(request.src_text):
+            body['srcText'] = request.src_text
+        if not DaraCore.is_null(request.tgt_lang):
+            body['tgtLang'] = request.tgt_lang
+        if not DaraCore.is_null(request.tgt_text):
+            body['tgtText'] = request.tgt_text
+        if not DaraCore.is_null(request.workspace_id):
+            body['workspaceId'] = request.workspace_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CacheTranslate',
+            version = '2025-07-07',
+            protocol = 'HTTPS',
+            pathname = f'/pop/anytrans/translate/cache',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CacheTranslateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cache_translate(
+        self,
+        request: main_models.CacheTranslateRequest,
+    ) -> main_models.CacheTranslateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.cache_translate_with_options(request, headers, runtime)
+
+    async def cache_translate_async(
+        self,
+        request: main_models.CacheTranslateRequest,
+    ) -> main_models.CacheTranslateResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.cache_translate_with_options_async(request, headers, runtime)
 
     def get_doc_translate_task_with_options(
         self,

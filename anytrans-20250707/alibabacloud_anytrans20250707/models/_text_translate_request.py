@@ -18,25 +18,25 @@ class TextTranslateRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # Extended parameters to control translation behavior
+        # The extended parameters that control translation behavior.
         self.ext = ext
-        # text format
+        # The text format.
         self.format = format
-        # Model type
+        # The model type.
         self.scene = scene
-        # Source language code
+        # The source language code.
         # 
         # This parameter is required.
         self.source_language = source_language
-        # Target Language Code
+        # The target language code.
         # 
         # This parameter is required.
         self.target_language = target_language
-        # Text to be translated
+        # The text to be translated.
         # 
         # This parameter is required.
         self.text = text
-        # Workspace ID
+        # The workspace ID.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
@@ -113,24 +113,25 @@ class TextTranslateRequestExt(DaraModel):
         terminologies: List[main_models.TextTranslateRequestExtTerminologies] = None,
         text_transform: main_models.TextTranslateRequestExtTextTransform = None,
     ):
-        # Expert agent
+        # The expert agent. Add the agent to the whitelist before use.
         self.agent = agent
-        # Translation Behavior Control
+        # The configuration for translation behavior.
         self.config = config
-        # Domain hint
+        # The domain hint.
         self.domain_hint = domain_hint
-        # List of Translation Examples
+        # The list of translation examples.
         self.examples = examples
+        # Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
         self.lang_detect = lang_detect
-        # Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements "user-based isolation" for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements "scenario-based isolation" for terminology intervention so that interventions for one scenario do not affect others.)
+        # The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
         self.param_map = param_map
-        # Prefix Configuration
+        # The prefix configuration.
         self.prefix = prefix
-        # Sensitive word list
+        # The list of sensitive words.
         self.sensitives = sensitives
-        # Translation terminology
+        # The translation terminology library.
         self.terminologies = terminologies
-        # Translated Text Conversion
+        # The text transformation for the translated text.
         self.text_transform = text_transform
 
     def validate(self):
@@ -237,11 +238,11 @@ class TextTranslateRequestExtTextTransform(DaraModel):
         to_title: bool = None,
         to_upper: bool = None,
     ):
-        # Convert to lowercase
+        # Specifies whether to convert the text to lowercase.
         self.to_lower = to_lower
-        # First letter capitalized
+        # Specifies whether to capitalize the first letter of each word.
         self.to_title = to_title
-        # Convert to uppercase
+        # Specifies whether to convert the text to uppercase.
         self.to_upper = to_upper
 
     def validate(self):
@@ -282,9 +283,9 @@ class TextTranslateRequestExtTerminologies(DaraModel):
         src: str = None,
         tgt: str = None,
     ):
-        # Source text
+        # The source text.
         self.src = src
-        # Target text
+        # The target text.
         self.tgt = tgt
 
     def validate(self):
@@ -319,9 +320,9 @@ class TextTranslateRequestExtExamples(DaraModel):
         src: str = None,
         tgt: str = None,
     ):
-        # Source text
+        # The source text.
         self.src = src
-        # Target text
+        # The target text.
         self.tgt = tgt
 
     def validate(self):
@@ -355,7 +356,7 @@ class TextTranslateRequestExtConfig(DaraModel):
         self,
         skip_csi_check: bool = None,
     ):
-        # Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)
+        # Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.
         self.skip_csi_check = skip_csi_check
 
     def validate(self):

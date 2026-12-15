@@ -312,7 +312,7 @@ class GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos(DaraMo
         yec: int = None,
         ysc: int = None,
     ):
-        # An array of coordinates defining the cell\\"s bounding box.
+        # An array of coordinates defining the cell\"s bounding box.
         self.pos = pos
         # The cell ID.
         self.table_cell_id = table_cell_id

@@ -18,25 +18,25 @@ class SubmitDocTranslateTaskRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # Extension parameters that control translation features.
+        # The extended parameters that control the translation feature.
         self.ext = ext
-        # The format for the translation.
+        # The translation format.
         self.format = format
         # The translation model.
         # 
         # This parameter is required.
         self.scene = scene
-        # The source language code.
+        # The source language.
         # 
         # This parameter is required.
         self.source_language = source_language
-        # The target language code.
+        # The target language.
         self.target_language = target_language
-        # The URL of the document to translate.
+        # The URL of the file to be translated.
         # 
         # This parameter is required.
         self.text = text
-        # The ID of the Model Studio workspace for the current request.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
@@ -108,15 +108,15 @@ class SubmitDocTranslateTaskRequestExt(DaraModel):
         terminologies: List[main_models.SubmitDocTranslateTaskRequestExtTerminologies] = None,
         tracking_data: str = None,
     ):
-        # Configuration settings for the translation job.
+        # The translation behavior configuration.
         self.config = config
-        # A prompt that tailors the translation style to a specific domain.
+        # The domain style prompt, which makes the translation conform to the expression characteristics of a specific domain.
         self.domain_hint = domain_hint
-        # A map for advanced configuration. Use `bizUserId` to apply terminologies on a per-user basis and `bizType` to apply them on a per-scenario basis. This prevents terminology conflicts between different users or scenarios.
+        # The extension parameter settings (bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference).
         self.param_map = param_map
-        # The glossary to apply to the translation.
+        # The translation terminology library.
         self.terminologies = terminologies
-        # User-defined pass-through data. The service does not process this data and returns it as-is in the response. This is useful for scenarios such as tracking.
+        # The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
         self.tracking_data = tracking_data
 
     def validate(self):
@@ -180,9 +180,9 @@ class SubmitDocTranslateTaskRequestExtTerminologies(DaraModel):
         src: str = None,
         tgt: str = None,
     ):
-        # The source text that the custom translation will replace.
+        # The source text.
         self.src = src
-        # The custom translation for the corresponding source term.
+        # The translated text after intervention.
         self.tgt = tgt
 
     def validate(self):
@@ -217,9 +217,9 @@ class SubmitDocTranslateTaskRequestExtConfig(DaraModel):
         is_bilingual: bool = None,
         skip_img_trans: bool = None,
     ):
-        # Specifies whether to generate a bilingual document containing both the source and target text.
+        # Specifies whether to display the document translation results bilingually.
         self.is_bilingual = is_bilingual
-        # Specifies whether to translate images in PDF documents.
+        # Specifies whether to translate images in the PDF document.
         self.skip_img_trans = skip_img_trans
 
     def validate(self):

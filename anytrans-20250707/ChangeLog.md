@@ -1,3 +1,7 @@
+2026-12-15 Version: 2.3.0
+- Support API CacheTranslate.
+
+
 2026-07-08 Version: 2.2.2
 - Generated python 2025-07-07 for AnyTrans.
 

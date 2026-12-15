@@ -17,15 +17,15 @@ class TextTranslateResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The data object returned by the request.
+        # The returned data.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # A message that provides details about the response.
+        # The error message.
         self.message = message
-        # The unique identifier for the request.
+        # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -87,11 +87,11 @@ class TextTranslateResponseBodyData(DaraModel):
         translation: str = None,
         usage: main_models.TextTranslateResponseBodyDataUsage = None,
     ):
-        # The detected source language.
+        # The automatically detected source language code.
         self.detected_lang = detected_lang
-        # The translated text.
+        # The translation result.
         self.translation = translation
-        # Details about the Tokens consumed by the request.
+        # The token usage.
         self.usage = usage
 
     def validate(self):
@@ -135,11 +135,11 @@ class TextTranslateResponseBodyDataUsage(DaraModel):
         output_tokens: int = None,
         total_tokens: int = None,
     ):
-        # The number of Tokens in the input text.
+        # The number of input tokens.
         self.input_tokens = input_tokens
-        # The number of Tokens in the output text.
+        # The number of output tokens.
         self.output_tokens = output_tokens
-        # The total number of Tokens consumed by the request.
+        # The total number of tokens.
         self.total_tokens = total_tokens
 
     def validate(self):

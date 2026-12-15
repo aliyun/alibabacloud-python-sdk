@@ -15,15 +15,15 @@ class SubmitLongTextTranslateTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code of the API call.
+        # The response status code.
         self.code = code
-        # The object that contains the returned data.
+        # The returned data.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # A message that corresponds to the code.
+        # The response message.
         self.message = message
-        # The unique ID for the API request, used for tracing.
+        # The request ID used to trace the API call chain.
         self.request_id = request_id
         # Indicates whether the API call was successful.
         self.success = success
@@ -87,11 +87,11 @@ class SubmitLongTextTranslateTaskResponseBodyData(DaraModel):
         task_id: str = None,
         tracking_data: str = None,
     ):
-        # The status of the translation task.
+        # The translation status.
         self.status = status
         # The ID of the long-text translation task.
         self.task_id = task_id
-        # A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.
+        # The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
         self.tracking_data = tracking_data
 
     def validate(self):

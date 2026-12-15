@@ -18,19 +18,19 @@ class SubmitLongTextTranslateTaskRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # A container for extended parameters that control translation features.
+        # The extended parameters that control the translation feature.
         self.ext = ext
-        # The format of the source text.
+        # The translation format.
         self.format = format
         # The translation model.
         self.scene = scene
-        # The language code of the source language.
+        # The source language.
         self.source_language = source_language
-        # The language code of the target language.
+        # The target language.
         self.target_language = target_language
-        # The long source text to translate.
+        # The long text to be translated.
         self.text = text
-        # The ID of the Model Studio workspace.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
@@ -105,21 +105,21 @@ class SubmitLongTextTranslateTaskRequestExt(DaraModel):
         text_transform: main_models.SubmitLongTextTranslateTaskRequestExtTextTransform = None,
         tracking_data: str = None,
     ):
-        # Translation Behavior Control
+        # The translation behavior control.
         self.config = config
-        # A natural language string in English that guides the model toward a specific translation style.
+        # The domain hint. This is a natural language text in English used to indicate the translation style of the large language model.
         self.domain_hint = domain_hint
-        # A list of translation examples to provide context to the model.
+        # The list of translation examples.
         self.examples = examples
-        # Extended parameter configuration (bizUserId: A user ID at the business level, used to differentiate between business users and apply terminology interventions that are isolated on a per-user basis. bizType: A business scenario type or identifier, used to differentiate between scenarios and apply terminology interventions that are isolated on a per-scenario basis.)
+        # The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.
         self.param_map = param_map
-        # A list of sensitive words to filter from the translation result.
+        # The sensitive word dictionary.
         self.sensitives = sensitives
-        # A list of term pairs to customize the translation.
+        # The translation terminology dictionary.
         self.terminologies = terminologies
-        # Specifies case conversion rules for the target text.
+        # The case conversion for the translated text.
         self.text_transform = text_transform
-        # User-defined passthrough data is not processed by the translation service and is returned as is for use in scenarios such as tracking.
+        # The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
         self.tracking_data = tracking_data
 
     def validate(self):
@@ -214,11 +214,11 @@ class SubmitLongTextTranslateTaskRequestExtTextTransform(DaraModel):
         to_title: bool = None,
         to_upper: bool = None,
     ):
-        # Specifies whether to convert the target text to lowercase.
+        # Specifies whether to convert all translated text to lowercase.
         self.to_lower = to_lower
-        # Specifies whether to convert the target text to title case.
+        # Specifies whether to capitalize the first letter of each word in the translated text.
         self.to_title = to_title
-        # Specifies whether to convert the target text to uppercase.
+        # Specifies whether to convert all translated text to uppercase.
         self.to_upper = to_upper
 
     def validate(self):
@@ -259,9 +259,9 @@ class SubmitLongTextTranslateTaskRequestExtTerminologies(DaraModel):
         src: str = None,
         tgt: str = None,
     ):
-        # The source text of the term pair.
+        # The source text.
         self.src = src
-        # The custom target text.
+        # The translated text after intervention.
         self.tgt = tgt
 
     def validate(self):
@@ -296,9 +296,9 @@ class SubmitLongTextTranslateTaskRequestExtExamples(DaraModel):
         src: str = None,
         tgt: str = None,
     ):
-        # The source text in the example.
+        # The source text.
         self.src = src
-        # The target text in the example.
+        # The target text.
         self.tgt = tgt
 
     def validate(self):
@@ -332,7 +332,7 @@ class SubmitLongTextTranslateTaskRequestExtConfig(DaraModel):
         self,
         skip_csi_check: bool = None,
     ):
-        # Specifies whether to skip the Content Moderation check. (To skip the check, you must first complete the process to disable Content Moderation and then call the operation.)
+        # Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before calling this operation.
         self.skip_csi_check = skip_csi_check
 
     def validate(self):

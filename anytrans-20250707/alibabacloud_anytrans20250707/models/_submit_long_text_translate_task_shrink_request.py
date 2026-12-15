@@ -15,19 +15,19 @@ class SubmitLongTextTranslateTaskShrinkRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # A container for extended parameters that control translation features.
+        # The extended parameters that control the translation feature.
         self.ext_shrink = ext_shrink
-        # The format of the source text.
+        # The translation format.
         self.format = format
         # The translation model.
         self.scene = scene
-        # The language code of the source language.
+        # The source language.
         self.source_language = source_language
-        # The language code of the target language.
+        # The target language.
         self.target_language = target_language
-        # The long source text to translate.
+        # The long text to be translated.
         self.text = text
-        # The ID of the Model Studio workspace.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id

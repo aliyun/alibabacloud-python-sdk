@@ -17,7 +17,7 @@ class TermQueryRequest(DaraModel):
         text: str = None,
         workspace_id: str = None,
     ):
-        # Extended parameters.
+        # The extended parameters.
         self.ext = ext
         # The translation model.
         # 
@@ -31,9 +31,9 @@ class TermQueryRequest(DaraModel):
         # 
         # This parameter is required.
         self.target_language = target_language
-        # The source text to search for intervention terms.
+        # The input sentence that contains terms for intervention.
         self.text = text
-        # The ID of the Model Studio workspace used for the request.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
@@ -95,7 +95,7 @@ class TermQueryRequestExt(DaraModel):
         self,
         param_map: Any = None,
     ):
-        # Specifies extended parameters to isolate term interventions.
+        # The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
         self.param_map = param_map
 
     def validate(self):

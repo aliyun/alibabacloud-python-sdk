@@ -107,7 +107,7 @@ class SubmitHtmlTranslateTaskRequestExt(DaraModel):
     ):
         # Provides specific configuration settings for the translation task.
         self.config = config
-        # A natural language prompt in English to guide the model\\"s translation style.
+        # A natural language prompt in English to guide the model\"s translation style.
         self.domain_hint = domain_hint
         # A list of translation examples.
         self.examples = examples

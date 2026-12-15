@@ -16,9 +16,9 @@ class BatchTranslateShrinkRequest(DaraModel):
         text_shrink: str = None,
         workspace_id: str = None,
     ):
-        # The name of the calling application.
+        # The call source.
         self.app_name = app_name
-        # The extended parameters that control translation features.
+        # The extended parameters used to control the translation feature.
         self.ext_shrink = ext_shrink
         # The translation format.
         self.format = format
@@ -32,11 +32,11 @@ class BatchTranslateShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.target_language = target_language
-        # A map of texts to translate, in which the key is a custom identifier and the value is the source text.
+        # The text to be translated in batches.
         # 
         # This parameter is required.
         self.text_shrink = text_shrink
-        # The ID of the Model Studio workspace used for this request.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id

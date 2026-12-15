@@ -10,6 +10,9 @@ from ._batch_translate_for_html_request import BatchTranslateForHtmlRequest
 from ._batch_translate_for_html_shrink_request import BatchTranslateForHtmlShrinkRequest
 from ._batch_translate_for_html_response_body import BatchTranslateForHtmlResponseBody
 from ._batch_translate_for_html_response import BatchTranslateForHtmlResponse
+from ._cache_translate_request import CacheTranslateRequest
+from ._cache_translate_response_body import CacheTranslateResponseBody
+from ._cache_translate_response import CacheTranslateResponse
 from ._get_doc_translate_task_request import GetDocTranslateTaskRequest
 from ._get_doc_translate_task_response_body import GetDocTranslateTaskResponseBody
 from ._get_doc_translate_task_response import GetDocTranslateTaskResponse
@@ -69,6 +72,7 @@ from ._batch_translate_for_html_request import BatchTranslateForHtmlRequestExt
 from ._batch_translate_for_html_response_body import BatchTranslateForHtmlResponseBodyDataTranslationListUsage
 from ._batch_translate_for_html_response_body import BatchTranslateForHtmlResponseBodyDataTranslationList
 from ._batch_translate_for_html_response_body import BatchTranslateForHtmlResponseBodyData
+from ._cache_translate_response_body import CacheTranslateResponseBodyData
 from ._get_doc_translate_task_response_body import GetDocTranslateTaskResponseBodyData
 from ._get_html_translate_task_response_body import GetHtmlTranslateTaskResponseBodyDataUsage
 from ._get_html_translate_task_response_body import GetHtmlTranslateTaskResponseBodyData
@@ -130,6 +134,9 @@ __all__ = [
     BatchTranslateForHtmlShrinkRequest,
     BatchTranslateForHtmlResponseBody,
     BatchTranslateForHtmlResponse,
+    CacheTranslateRequest,
+    CacheTranslateResponseBody,
+    CacheTranslateResponse,
     GetDocTranslateTaskRequest,
     GetDocTranslateTaskResponseBody,
     GetDocTranslateTaskResponse,
@@ -189,6 +196,7 @@ __all__ = [
     BatchTranslateForHtmlResponseBodyDataTranslationListUsage,
     BatchTranslateForHtmlResponseBodyDataTranslationList,
     BatchTranslateForHtmlResponseBodyData,
+    CacheTranslateResponseBodyData,
     GetDocTranslateTaskResponseBodyData,
     GetHtmlTranslateTaskResponseBodyDataUsage,
     GetHtmlTranslateTaskResponseBodyData,

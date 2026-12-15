@@ -17,13 +17,13 @@ class TermEditResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code.
+        # The response status code.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -88,9 +88,9 @@ class TermEditResponseBodyData(DaraModel):
         fail_count: int = None,
         terms: List[main_models.TermEditResponseBodyDataTerms] = None,
     ):
-        # The number of items that failed to be processed.
+        # The number of failures.
         self.fail_count = fail_count
-        # An array of intervention term objects.
+        # The list of intervention terms.
         self.terms = terms
 
     def validate(self):
@@ -136,7 +136,7 @@ class TermEditResponseBodyDataTerms(DaraModel):
     ):
         # The source text.
         self.src = src
-        # The term ID.
+        # The ID of the term.
         self.term_id = term_id
         # The target text.
         self.tgt = tgt

@@ -17,7 +17,7 @@ class TermEditRequest(DaraModel):
         target_language: str = None,
         workspace_id: str = None,
     ):
-        # The action type.
+        # The operation type.
         # 
         # This parameter is required.
         self.action = action
@@ -29,15 +29,15 @@ class TermEditRequest(DaraModel):
         # 
         # This parameter is required.
         self.scene = scene
-        # The source language. The value must be a valid BCP-47 language code.
+        # The source language.
         # 
         # This parameter is required.
         self.source_language = source_language
-        # The target language. The value must be a valid BCP-47 language code.
+        # The target language.
         # 
         # This parameter is required.
         self.target_language = target_language
-        # The ID of the Model Studio workspace.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
@@ -100,9 +100,9 @@ class TermEditRequestExt(DaraModel):
         param_map: Any = None,
         terms: List[main_models.TermEditRequestExtTerms] = None,
     ):
-        # The extended parameter configuration.
+        # The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
         self.param_map = param_map
-        # The intervention term list.
+        # The list of intervention terms.
         # 
         # This parameter is required.
         self.terms = terms
@@ -152,9 +152,9 @@ class TermEditRequestExtTerms(DaraModel):
         # 
         # This parameter is required.
         self.src = src
-        # The intervention term ID.
+        # The ID of the intervention term.
         self.term_id = term_id
-        # The post-intervention translation.
+        # The translated text after intervention.
         # 
         # This parameter is required.
         self.tgt = tgt

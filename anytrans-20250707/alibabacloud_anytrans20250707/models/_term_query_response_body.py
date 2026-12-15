@@ -27,7 +27,7 @@ class TermQueryResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates if the API call succeeded.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -88,9 +88,9 @@ class TermQueryResponseBodyData(DaraModel):
         fail_count: int = None,
         terms: List[main_models.TermQueryResponseBodyDataTerms] = None,
     ):
-        # The number of items that failed processing.
+        # The number of failures.
         self.fail_count = fail_count
-        # A list of identified intervention terms.
+        # The list of intervened terms.
         self.terms = terms
 
     def validate(self):
@@ -134,11 +134,11 @@ class TermQueryResponseBodyDataTerms(DaraModel):
         term_id: str = None,
         tgt: str = None,
     ):
-        # The term in the source language.
+        # The source text.
         self.src = src
-        # The ID of the intervention term.
+        # The ID of the intervened term.
         self.term_id = term_id
-        # The translated term in the target language.
+        # The translated text after intervention.
         self.tgt = tgt
 
     def validate(self):

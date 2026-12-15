@@ -17,15 +17,15 @@ class SubmitDocTranslateTaskResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
         # The response message.
         self.message = message
-        # The request ID, used to trace the API call.
+        # The request ID, which is used to trace the API call chain.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):
@@ -89,9 +89,9 @@ class SubmitDocTranslateTaskResponseBodyData(DaraModel):
     ):
         # The task status.
         self.status = status
-        # The document translation task ID.
+        # The ID of the document translation task.
         self.task_id = task_id
-        # User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.
+        # The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
         self.tracking_data = tracking_data
 
     def validate(self):

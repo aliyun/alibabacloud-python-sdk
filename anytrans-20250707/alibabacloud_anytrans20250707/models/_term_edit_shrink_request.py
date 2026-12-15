@@ -14,7 +14,7 @@ class TermEditShrinkRequest(DaraModel):
         target_language: str = None,
         workspace_id: str = None,
     ):
-        # The action type.
+        # The operation type.
         # 
         # This parameter is required.
         self.action = action
@@ -26,15 +26,15 @@ class TermEditShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.scene = scene
-        # The source language. The value must be a valid BCP-47 language code.
+        # The source language.
         # 
         # This parameter is required.
         self.source_language = source_language
-        # The target language. The value must be a valid BCP-47 language code.
+        # The target language.
         # 
         # This parameter is required.
         self.target_language = target_language
-        # The ID of the Model Studio workspace.
+        # The ID of the Model Studio workspace used for the current request.
         # 
         # This parameter is required.
         self.workspace_id = workspace_id
