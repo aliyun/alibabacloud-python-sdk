@@ -13,7 +13,7 @@ class DescribeZonesResponseBody(DaraModel):
         request_id: str = None,
         zones: List[main_models.DescribeZonesResponseBodyZones] = None,
     ):
-        # The request ID. This ID is returned regardless of whether the API operation is successful.
+        # The request ID. This ID is returned regardless of whether the API call is successful.
         self.request_id = request_id
         # The list of zones.
         self.zones = zones
@@ -56,10 +56,13 @@ class DescribeZonesResponseBodyZones(DaraModel):
     def __init__(
         self,
         local_name: str = None,
+        resource_types: List[str] = None,
         zone_id: str = None,
     ):
-        # The localized name of the zone.
+        # The local name of the zone.
         self.local_name = local_name
+        # The list of resource types supported in the zone.
+        self.resource_types = resource_types
         # The zone ID.
         self.zone_id = zone_id
 
@@ -74,6 +77,9 @@ class DescribeZonesResponseBodyZones(DaraModel):
         if self.local_name is not None:
             result['LocalName'] = self.local_name
 
+        if self.resource_types is not None:
+            result['ResourceTypes'] = self.resource_types
+
         if self.zone_id is not None:
             result['ZoneId'] = self.zone_id
 
@@ -83,6 +89,9 @@ class DescribeZonesResponseBodyZones(DaraModel):
         m = m or dict()
         if m.get('LocalName') is not None:
             self.local_name = m.get('LocalName')
+
+        if m.get('ResourceTypes') is not None:
+            self.resource_types = m.get('ResourceTypes')
 
         if m.get('ZoneId') is not None:
             self.zone_id = m.get('ZoneId')

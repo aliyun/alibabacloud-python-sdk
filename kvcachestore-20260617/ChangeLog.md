@@ -1,3 +1,10 @@
+2026-12-15 Version: 1.1.6
+- Update API DescribeRegions: add request parameters ResourceType.
+- Update API DescribeRegions: add response parameters Body.Regions.$.ResourceTypes.
+- Update API DescribeZones: add request parameters ResourceType.
+- Update API DescribeZones: add response parameters Body.Zones.$.ResourceTypes.
+
+
 2026-11-30 Version: 1.1.5
 - Generated python 2026-06-17 for Kvcachestore.
 
