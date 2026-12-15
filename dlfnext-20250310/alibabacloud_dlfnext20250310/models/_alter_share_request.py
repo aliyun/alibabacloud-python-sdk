@@ -13,7 +13,7 @@ class AlterShareRequest(DaraModel):
     ):
         # The comment for the share.
         self.comment = comment
-        # Specifies whether to enable the write permission for the share.
+        # Specifies whether to enable write permissions for the share.
         self.enable_write = enable_write
         # The name of the share.
         self.share_name = share_name

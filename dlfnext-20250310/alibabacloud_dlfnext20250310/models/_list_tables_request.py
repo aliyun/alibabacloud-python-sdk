@@ -11,11 +11,11 @@ class ListTablesRequest(DaraModel):
         page_token: str = None,
         table_name_pattern: str = None,
     ):
-        # The maximum number of records to return.
+        # The maximum number of records to return for this request.
         self.max_results = max_results
-        # The token to retrieve the next page of results. If the response does not include this parameter, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
-        # The table name pattern.
+        # The fuzzy match pattern for the table name.
         self.table_name_pattern = table_name_pattern
 
     def validate(self):

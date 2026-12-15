@@ -12,13 +12,13 @@ class ListUsersRequest(DaraModel):
         type: str = None,
         user_name: str = None,
     ):
-        # The number of entries to return on each page.
+        # The maximum number of results per page.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
-        # The type of the user.
+        # The user type.
         self.type = type
-        # The user name.
+        # The username.
         self.user_name = user_name
 
     def validate(self):

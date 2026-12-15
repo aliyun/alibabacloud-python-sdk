@@ -13,9 +13,9 @@ class ListReceiversResponseBody(DaraModel):
         next_page_token: str = None,
         receivers: List[main_models.Receiver] = None,
     ):
-        # The token to retrieve the next page of results. A null value indicates that this is the last page.
+        # The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.
         self.next_page_token = next_page_token
-        # A list of receivers.
+        # The list of recipients.
         self.receivers = receivers
 
     def validate(self):

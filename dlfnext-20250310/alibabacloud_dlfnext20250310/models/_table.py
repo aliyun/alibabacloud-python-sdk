@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import Dict
+
 from alibabacloud_dlfnext20250310 import models as main_models
 from darabonba.model import DaraModel
 
@@ -20,8 +22,10 @@ class Table(DaraModel):
         schema_id: int = None,
         status: str = None,
         storage_action: str = None,
+        storage_action_params: Dict[str, str] = None,
         storage_action_timestamp: int = None,
         storage_class: str = None,
+        storage_refresh_status: str = None,
         type: str = None,
         updated_at: int = None,
         updated_by: str = None,
@@ -32,28 +36,32 @@ class Table(DaraModel):
         self.created_by = created_by
         # The Iceberg table metadata.
         self.iceberg_table_metadata = iceberg_table_metadata
-        # The table UUID.
+        # The UUID of the table.
         self.id = id
         # Specifies whether the table is an external table.
         self.is_external = is_external
-        # The table name.
+        # The name of the table.
         self.name = name
-        # The table owner.
+        # The owner of the table.
         self.owner = owner
-        # The table path.
+        # The path of the table.
         self.path = path
         # The table schema information.
         self.schema = schema
-        # The table schema ID.
+        # The ID of the table schema information.
         self.schema_id = schema_id
         # The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
         self.status = status
         # The storage class transition status.
         self.storage_action = storage_action
-        # The storage class transition time.
+        # The parameters for the storage action.
+        self.storage_action_params = storage_action_params
+        # The time of the storage class transition.
         self.storage_action_timestamp = storage_action_timestamp
         # The storage class.
         self.storage_class = storage_class
+        # The refresh status of the storage class.
+        self.storage_refresh_status = storage_refresh_status
         # The type.
         self.type = type
         # The update time.
@@ -108,11 +116,17 @@ class Table(DaraModel):
         if self.storage_action is not None:
             result['storageAction'] = self.storage_action
 
+        if self.storage_action_params is not None:
+            result['storageActionParams'] = self.storage_action_params
+
         if self.storage_action_timestamp is not None:
             result['storageActionTimestamp'] = self.storage_action_timestamp
 
         if self.storage_class is not None:
             result['storageClass'] = self.storage_class
+
+        if self.storage_refresh_status is not None:
+            result['storageRefreshStatus'] = self.storage_refresh_status
 
         if self.type is not None:
             result['type'] = self.type
@@ -165,11 +179,17 @@ class Table(DaraModel):
         if m.get('storageAction') is not None:
             self.storage_action = m.get('storageAction')
 
+        if m.get('storageActionParams') is not None:
+            self.storage_action_params = m.get('storageActionParams')
+
         if m.get('storageActionTimestamp') is not None:
             self.storage_action_timestamp = m.get('storageActionTimestamp')
 
         if m.get('storageClass') is not None:
             self.storage_class = m.get('storageClass')
+
+        if m.get('storageRefreshStatus') is not None:
+            self.storage_refresh_status = m.get('storageRefreshStatus')
 
         if m.get('type') is not None:
             self.type = m.get('type')

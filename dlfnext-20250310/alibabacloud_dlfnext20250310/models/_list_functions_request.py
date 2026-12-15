@@ -11,11 +11,11 @@ class ListFunctionsRequest(DaraModel):
         max_results: int = None,
         page_token: str = None,
     ):
-        # A pattern to filter function names.
+        # The fuzzy match pattern for the function name.
         self.function_name_pattern = function_name_pattern
-        # The maximum number of records to return in the response.
+        # The maximum number of records to return for the request.
         self.max_results = max_results
-        # A pagination token. Use this token to retrieve the next page of results. Pass an empty string ("") if this parameter is not returned in the response.
+        # The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty string (\"\").
         self.page_token = page_token
 
     def validate(self):

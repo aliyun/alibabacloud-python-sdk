@@ -25,40 +25,40 @@ class CacheCluster(DaraModel):
         v_switches: List[main_models.CacheClusterVSwitches] = None,
         vpc_id: str = None,
     ):
-        # Cluster ID
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # Cluster name
+        # The cluster name.
         self.cluster_name = cluster_name
-        # Creation time
+        # The creation time.
         self.created_at = created_at
-        # Creator name
+        # The name of the creator.
         self.created_by = created_by
-        # Version of the deployed instance
+        # The deployed instance version.
         self.deploy_instance_version = deploy_instance_version
-        # Deployed options version
+        # The deployed options version.
         self.deploy_options_version = deploy_options_version
-        # Milvus Version
+        # The instance version.
         self.instance_version = instance_version
-        # Cache cluster configuration
+        # The cache cluster configuration.
         self.options = options
-        # Options version
+        # The options version.
         self.options_version = options_version
-        # Cache cluster status. Valid values:
-        # ● NEW: Newly created and not started.
-        # ● STARTING: Starting.
-        # ● START_FAILED: Start failed.
-        # ● RUNNING: Running.
-        # ● PENDING_RESTART: Pending restart.
-        # ● PENDING_TERMINATE: Pending termination.
-        # ● TERMINATING: Terminating.
-        # ● TERMINATE_FAILED: Termination failed.
-        # ● TERMINATED: Terminated.
+        # The cache cluster status. Valid values:
+        # - NEW: The cluster is created but not started.
+        # - STARTING: The cluster is starting.
+        # - START_FAILED: The cluster failed to start.
+        # - RUNNING: The cluster is running.
+        # - PENDING_RESTART: The cluster is pending a restart.
+        # - PENDING_TERMINATE: The cluster is pending termination.
+        # - TERMINATING: The cluster is being terminated.
+        # - TERMINATE_FAILED: The cluster failed to terminate.
+        # - TERMINATED: The cluster is terminated.
         self.status = status
-        # Update time
+        # The update time.
         self.updated_at = updated_at
-        # Updater name
+        # The name of the updater.
         self.updated_by = updated_by
-        # vSwitch list
+        # The list of vSwitches.
         self.v_switches = v_switches
         # VPC ID
         self.vpc_id = vpc_id
@@ -169,17 +169,15 @@ class CacheCluster(DaraModel):
 
         return self
 
-
-
 class CacheClusterVSwitches(DaraModel):
     def __init__(
         self,
         v_switch_id: str = None,
         zone: str = None,
     ):
-        # vSwitch ID
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # Instance zone
+        # The zone of the instance.
         self.zone = zone
 
     def validate(self):

@@ -12,7 +12,7 @@ class DescribeRegionsResponseBody(DaraModel):
         self,
         regions: List[main_models.DescribeRegionsResponseBodyRegions] = None,
     ):
-        # The regions.
+        # The list of regions.
         self.regions = regions
 
     def validate(self):
@@ -53,7 +53,7 @@ class DescribeRegionsResponseBodyRegions(DaraModel):
     ):
         # The description.
         self.description = description
-        # The region ID.
+        # The name.
         self.name = name
         # The display name.
         self.show_name = show_name

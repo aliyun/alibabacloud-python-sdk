@@ -19,8 +19,10 @@ class Partition(DaraModel):
         record_count: int = None,
         spec: Dict[str, Any] = None,
         storage_action: str = None,
+        storage_action_params: Dict[str, str] = None,
         storage_action_timestamp: int = None,
         storage_class: str = None,
+        storage_refresh_status: str = None,
         total_buckets: int = None,
         updated_at: int = None,
         updated_by: str = None,
@@ -29,26 +31,30 @@ class Partition(DaraModel):
         self.created_at = created_at
         # The creator.
         self.created_by = created_by
-        # Indicates whether the tagging is complete.
+        # Indicates whether the marking is completed.
         self.done = done
         # The number of files.
         self.file_count = file_count
         # The file size.
         self.file_size_in_bytes = file_size_in_bytes
-        # The creation time of the latest file.
+        # The latest file creation time.
         self.last_file_creation_time = last_file_creation_time
-        # The extension options.
+        # The extended options.
         self.options = options
         # The number of records.
         self.record_count = record_count
-        # The key-value pairs of the partition values.
+        # The key-value pairs of partition values.
         self.spec = spec
-        # The storage type conversion status.
+        # The storage class transition status.
         self.storage_action = storage_action
-        # The storage type conversion time.
+        # The storage action parameters.
+        self.storage_action_params = storage_action_params
+        # The storage class transition time.
         self.storage_action_timestamp = storage_action_timestamp
-        # The storage type.
+        # The storage class.
         self.storage_class = storage_class
+        # The storage class refresh status.
+        self.storage_refresh_status = storage_refresh_status
         # The total number of buckets.
         self.total_buckets = total_buckets
         # The update time.
@@ -94,11 +100,17 @@ class Partition(DaraModel):
         if self.storage_action is not None:
             result['storageAction'] = self.storage_action
 
+        if self.storage_action_params is not None:
+            result['storageActionParams'] = self.storage_action_params
+
         if self.storage_action_timestamp is not None:
             result['storageActionTimestamp'] = self.storage_action_timestamp
 
         if self.storage_class is not None:
             result['storageClass'] = self.storage_class
+
+        if self.storage_refresh_status is not None:
+            result['storageRefreshStatus'] = self.storage_refresh_status
 
         if self.total_buckets is not None:
             result['totalBuckets'] = self.total_buckets
@@ -143,11 +155,17 @@ class Partition(DaraModel):
         if m.get('storageAction') is not None:
             self.storage_action = m.get('storageAction')
 
+        if m.get('storageActionParams') is not None:
+            self.storage_action_params = m.get('storageActionParams')
+
         if m.get('storageActionTimestamp') is not None:
             self.storage_action_timestamp = m.get('storageActionTimestamp')
 
         if m.get('storageClass') is not None:
             self.storage_class = m.get('storageClass')
+
+        if m.get('storageRefreshStatus') is not None:
+            self.storage_refresh_status = m.get('storageRefreshStatus')
 
         if m.get('totalBuckets') is not None:
             self.total_buckets = m.get('totalBuckets')

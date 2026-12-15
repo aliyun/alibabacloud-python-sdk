@@ -12,17 +12,13 @@ class ListDatabaseDetailsRequest(DaraModel):
         page_token: str = None,
         status: str = None,
     ):
-        # The SQL-style right fuzzy match pattern for database names. The percent sign (%) is supported.
+        # The SQL-style right fuzzy match pattern for database names. The percent sign (%) wildcard is supported.
         self.database_name_pattern = database_name_pattern
-        # The page size.
-        # Default value:
-        # 	1000
-        # Maximum value:
-        # 	1000
+        # The number of entries per page. Default value: 1000. Maximum value: 1000.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\\"\\").
+        # The pagination token used to obtain the next page of results. If no token is returned in the response, pass an empty string ("").
         self.page_token = page_token
-        # The filter for the database deletion status. active indicates a normal database, and retained indicates a soft-deleted database that is still retained in the recycle bin.
+        # The deletion status filter for databases. Valid values: active: normal databases. retained: soft-deleted databases that are still retained in the recycle bin.
         self.status = status
 
     def validate(self):

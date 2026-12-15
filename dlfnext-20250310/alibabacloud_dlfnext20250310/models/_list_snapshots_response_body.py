@@ -13,9 +13,9 @@ class ListSnapshotsResponseBody(DaraModel):
         next_page_token: str = None,
         snapshots: List[main_models.Snapshot] = None,
     ):
-        # The token used to retrieve the next page of results. If this parameter is not returned, all results have been returned.
+        # The page token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
         self.next_page_token = next_page_token
-        # A list of snapshots.
+        # The list of snapshots.
         self.snapshots = snapshots
 
     def validate(self):

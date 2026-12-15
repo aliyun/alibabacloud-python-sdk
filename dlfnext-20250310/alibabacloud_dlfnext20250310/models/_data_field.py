@@ -13,13 +13,13 @@ class DataField(DaraModel):
         name: str = None,
         type: main_models.FullDataType = None,
     ):
-        # The column description.
+        # The description of the table field.
         self.description = description
-        # The column ID.
+        # The ID of the table field.
         self.id = id
-        # The column name.
+        # The name of the table field.
         self.name = name
-        # The column type.
+        # The type of the table field.
         self.type = type
 
     def validate(self):

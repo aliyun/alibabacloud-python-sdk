@@ -11,11 +11,11 @@ class CreateRoleRequest(DaraModel):
         display_name: str = None,
         role_name: str = None,
     ):
-        # The role description.
+        # The description of the role.
         self.description = description
-        # The role display name.
+        # The display name of the role.
         self.display_name = display_name
-        # The role name.
+        # The name of the role.
         self.role_name = role_name
 
     def validate(self):

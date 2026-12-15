@@ -12,9 +12,9 @@ class CreateDatabaseRequest(DaraModel):
         name: str = None,
         options: Dict[str, str] = None,
     ):
-        # The name of the database.
+        # The database name.
         self.name = name
-        # The configuration options.
+        # The list of configuration parameters.
         self.options = options
 
     def validate(self):

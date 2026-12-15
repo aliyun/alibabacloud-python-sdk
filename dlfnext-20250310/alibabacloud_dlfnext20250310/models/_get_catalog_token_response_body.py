@@ -12,9 +12,9 @@ class GetCatalogTokenResponseBody(DaraModel):
         expires_at_millis: int = None,
         token: Dict[str, str] = None,
     ):
-        # The token expiration time.
+        # The expiration time of the temporary access credentials.
         self.expires_at_millis = expires_at_millis
-        # The token for the catalog.
+        # The temporary access credentials for the data catalog.
         self.token = token
 
     def validate(self):

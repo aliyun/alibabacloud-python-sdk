@@ -9,7 +9,7 @@ class GetTableSummaryRequest(DaraModel):
         self,
         date: str = None,
     ):
-        # The date of the storage overview, in the YYYY-MM-DD format.
+        # The date of the storage overview, in YYYY-MM-DD format.
         self.date = date
 
     def validate(self):

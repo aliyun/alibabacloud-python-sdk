@@ -2,11 +2,29 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from ._ask_dlf_usage_summary import AskDlfUsageSummary
 from ._cache_cluster import CacheCluster
 from ._cache_load_task_info import CacheLoadTaskInfo
 from ._catalog import Catalog
 from ._catalog_summary import CatalogSummary
 from ._catalog_summary_trend import CatalogSummaryTrend
+from ._clean_room import CleanRoom
+from ._clean_room_analysis import CleanRoomAnalysis
+from ._clean_room_analysis_output import CleanRoomAnalysisOutput
+from ._clean_room_analysis_parameter import CleanRoomAnalysisParameter
+from ._clean_room_asset import CleanRoomAsset
+from ._clean_room_asset_column import CleanRoomAssetColumn
+from ._clean_room_asset_spec import CleanRoomAssetSpec
+from ._clean_room_collaborator import CleanRoomCollaborator
+from ._clean_room_collaborator_spec import CleanRoomCollaboratorSpec
+from ._clean_room_output_delivery import CleanRoomOutputDelivery
+from ._clean_room_output_destination import CleanRoomOutputDestination
+from ._clean_room_output_destination_spec import CleanRoomOutputDestinationSpec
+from ._clean_room_permission import CleanRoomPermission
+from ._clean_room_review import CleanRoomReview
+from ._clean_room_run import CleanRoomRun
+from ._clean_room_run_asset import CleanRoomRunAsset
+from ._clean_room_run_output import CleanRoomRunOutput
 from ._column_mask import ColumnMask
 from ._data_field import DataField
 from ._database import Database
@@ -28,6 +46,8 @@ from ._iceberg_snapshot import IcebergSnapshot
 from ._iceberg_table import IcebergTable
 from ._iceberg_table_metadata import IcebergTableMetadata
 from ._identifier import Identifier
+from ._juice_meta import JuiceMeta
+from ._lance_table_task import LanceTableTask
 from ._mo_mvalues import MoMValues
 from ._move import Move
 from ._namespace import Namespace
@@ -42,6 +62,9 @@ from ._receiver import Receiver
 from ._resource_tag import ResourceTag
 from ._role import Role
 from ._row_filter import RowFilter
+from ._saved_query import SavedQuery
+from ._saved_query_resource import SavedQueryResource
+from ._saved_query_summary import SavedQuerySummary
 from ._schema import Schema
 from ._share import Share
 from ._share_options import ShareOptions
@@ -108,6 +131,9 @@ from ._drop_database_response import DropDatabaseResponse
 from ._drop_receiver_response import DropReceiverResponse
 from ._drop_share_response import DropShareResponse
 from ._drop_table_response import DropTableResponse
+from ._get_access_control_settings_request import GetAccessControlSettingsRequest
+from ._get_access_control_settings_response_body import GetAccessControlSettingsResponseBody
+from ._get_access_control_settings_response import GetAccessControlSettingsResponse
 from ._get_catalog_response import GetCatalogResponse
 from ._get_catalog_by_id_response import GetCatalogByIdResponse
 from ._get_catalog_kms_grants_request import GetCatalogKmsGrantsRequest
@@ -233,6 +259,8 @@ from ._subscribe_response import SubscribeResponse
 from ._untag_resources_request import UntagResourcesRequest
 from ._untag_resources_shrink_request import UntagResourcesShrinkRequest
 from ._untag_resources_response import UntagResourcesResponse
+from ._update_access_control_settings_request import UpdateAccessControlSettingsRequest
+from ._update_access_control_settings_response import UpdateAccessControlSettingsResponse
 from ._update_role_request import UpdateRoleRequest
 from ._update_role_response import UpdateRoleResponse
 from ._update_role_users_request import UpdateRoleUsersRequest
@@ -242,6 +270,7 @@ from ._update_vpc_config_response import UpdateVpcConfigResponse
 from ._verify_catalog_kms_request import VerifyCatalogKmsRequest
 from ._verify_catalog_kms_response_body import VerifyCatalogKmsResponseBody
 from ._verify_catalog_kms_response import VerifyCatalogKmsResponse
+from ._ask_dlf_usage_summary import AskDlfUsageSummaryGroups
 from ._cache_cluster import CacheClusterVSwitches
 from ._permission import PermissionColumns
 from ._statement_result import StatementResultSchema
@@ -250,11 +279,29 @@ from ._get_vpc_config_response_body import GetVpcConfigResponseBodyTrustedVpcs
 from ._update_vpc_config_request import UpdateVpcConfigRequestUpdates
 
 __all__ = [
+    AskDlfUsageSummary,
     CacheCluster,
     CacheLoadTaskInfo,
     Catalog,
     CatalogSummary,
     CatalogSummaryTrend,
+    CleanRoom,
+    CleanRoomAnalysis,
+    CleanRoomAnalysisOutput,
+    CleanRoomAnalysisParameter,
+    CleanRoomAsset,
+    CleanRoomAssetColumn,
+    CleanRoomAssetSpec,
+    CleanRoomCollaborator,
+    CleanRoomCollaboratorSpec,
+    CleanRoomOutputDelivery,
+    CleanRoomOutputDestination,
+    CleanRoomOutputDestinationSpec,
+    CleanRoomPermission,
+    CleanRoomReview,
+    CleanRoomRun,
+    CleanRoomRunAsset,
+    CleanRoomRunOutput,
     ColumnMask,
     DataField,
     Database,
@@ -276,6 +323,8 @@ __all__ = [
     IcebergTable,
     IcebergTableMetadata,
     Identifier,
+    JuiceMeta,
+    LanceTableTask,
     MoMValues,
     Move,
     Namespace,
@@ -290,6 +339,9 @@ __all__ = [
     ResourceTag,
     Role,
     RowFilter,
+    SavedQuery,
+    SavedQueryResource,
+    SavedQuerySummary,
     Schema,
     Share,
     ShareOptions,
@@ -356,6 +408,9 @@ __all__ = [
     DropReceiverResponse,
     DropShareResponse,
     DropTableResponse,
+    GetAccessControlSettingsRequest,
+    GetAccessControlSettingsResponseBody,
+    GetAccessControlSettingsResponse,
     GetCatalogResponse,
     GetCatalogByIdResponse,
     GetCatalogKmsGrantsRequest,
@@ -481,6 +536,8 @@ __all__ = [
     UntagResourcesRequest,
     UntagResourcesShrinkRequest,
     UntagResourcesResponse,
+    UpdateAccessControlSettingsRequest,
+    UpdateAccessControlSettingsResponse,
     UpdateRoleRequest,
     UpdateRoleResponse,
     UpdateRoleUsersRequest,
@@ -490,6 +547,7 @@ __all__ = [
     VerifyCatalogKmsRequest,
     VerifyCatalogKmsResponseBody,
     VerifyCatalogKmsResponse,
+    AskDlfUsageSummaryGroups,
     CacheClusterVSwitches,
     PermissionColumns,
     StatementResultSchema,

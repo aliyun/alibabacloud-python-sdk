@@ -11,9 +11,9 @@ class ListPartitionsRequest(DaraModel):
         page_token: str = None,
         partition_name_pattern: str = None,
     ):
-        # The maximum number of records to retrieve in a single request.
+        # The maximum number of records to retrieve at a time.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of data. If the response does not include this token, pass an empty string ("") or an empty character (\\"\\").
+        # The pagination token used to retrieve the next page of data. If not provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
         # The partition name pattern.
         self.partition_name_pattern = partition_name_pattern

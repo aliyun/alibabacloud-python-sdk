@@ -15,15 +15,15 @@ class CreateCatalogRequest(DaraModel):
         share_id: str = None,
         type: str = None,
     ):
-        # Specifies whether the catalog is a shared data catalog.
+        # Specifies whether the data catalog is shared.
         self.is_shared = is_shared
-        # The name of the data catalog.
+        # The name.
         self.name = name
         # The configuration parameter struct.
         self.options = options
         # The share ID.
         self.share_id = share_id
-        # The type of the data catalog.
+        # The type.
         self.type = type
 
     def validate(self):

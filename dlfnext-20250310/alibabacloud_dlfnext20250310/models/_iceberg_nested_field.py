@@ -13,15 +13,15 @@ class IcebergNestedField(DaraModel):
         optional: bool = None,
         type: str = None,
     ):
-        # The comment for the field.
+        # The comment.
         self.doc = doc
-        # The field ID.
+        # id
         self.id = id
-        # The field name.
+        # The column name.
         self.name = name
-        # Indicates whether the field is optional.
+        # Specifies whether the column is optional.
         self.optional = optional
-        # The field type.
+        # The type.
         self.type = type
 
     def validate(self):

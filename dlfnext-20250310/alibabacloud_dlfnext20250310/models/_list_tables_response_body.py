@@ -12,9 +12,9 @@ class ListTablesResponseBody(DaraModel):
         next_page_token: str = None,
         tables: List[str] = None,
     ):
-        # The token to retrieve the next page of results. If this parameter is null, all results have been returned.
+        # The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
         self.next_page_token = next_page_token
-        # A list of tables.
+        # The list of tables.
         self.tables = tables
 
     def validate(self):

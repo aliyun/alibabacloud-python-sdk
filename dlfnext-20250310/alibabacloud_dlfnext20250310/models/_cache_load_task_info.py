@@ -29,7 +29,7 @@ class CacheLoadTaskInfo(DaraModel):
     ):
         # The data catalog ID.
         self.catalog_id = catalog_id
-        # The number of files with completed cache loading.
+        # The number of files for which cache loading is completed.
         self.completed_files = completed_files
         # The database name.
         self.database = database
@@ -39,9 +39,9 @@ class CacheLoadTaskInfo(DaraModel):
         self.enumeration_done = enumeration_done
         # The additional parameters.
         self.extra_options = extra_options
-        # The number of files with failed cache loading.
+        # The number of files for which cache loading failed.
         self.failed_files = failed_files
-        # The most recent error message, which is empty when the status is normal.
+        # The most recent error message, which is empty when the task runs normally.
         self.last_error = last_error
         # The number of bytes loaded into the cache.
         self.loaded_bytes = loaded_bytes
@@ -55,7 +55,7 @@ class CacheLoadTaskInfo(DaraModel):
         self.table = table
         # The task ID.
         self.task_id = task_id
-        # The task update time, in milliseconds.
+        # The time when the task was updated, in milliseconds.
         self.task_updated_at = task_updated_at
         # The total number of bytes.
         self.total_bytes = total_bytes

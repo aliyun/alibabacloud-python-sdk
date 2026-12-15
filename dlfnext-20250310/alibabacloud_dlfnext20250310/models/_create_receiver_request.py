@@ -13,9 +13,9 @@ class CreateReceiverRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The name of the receiver.
+        # The name of the recipient.
         self.receiver_name = receiver_name
-        # The ID of the receiver\\"s account.
+        # The account ID of the recipient.
         self.receiver_tenant_id = receiver_tenant_id
 
     def validate(self):

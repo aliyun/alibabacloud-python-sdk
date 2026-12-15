@@ -12,9 +12,9 @@ class ListDatabasesResponseBody(DaraModel):
         databases: List[str] = None,
         next_page_token: str = None,
     ):
-        # The databases.
+        # The list of databases.
         self.databases = databases
-        # The token for the next page of results. A null value indicates that this is the last page.
+        # The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
         self.next_page_token = next_page_token
 
     def validate(self):

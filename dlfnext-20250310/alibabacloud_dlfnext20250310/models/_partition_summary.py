@@ -26,23 +26,23 @@ class PartitionSummary(DaraModel):
         total_file_size_in_bytes: int = None,
         updated_at: int = None,
     ):
-        # The partition creation time.
+        # The creation time of the partition.
         self.created_at = created_at
-        # The database name.
+        # The name of the database.
         self.database_name = database_name
-        # The last data access time.
+        # The time when the data was last accessed.
         self.last_access_time = last_access_time
         # The last requester.
         self.last_requester = last_requester
-        # The partition name.
+        # The name of the partition.
         self.partition_name = partition_name
         # The storage action parameters.
         self.storage_action_params = storage_action_params
-        # The storage class transition time.
+        # The time when the storage class was changed.
         self.storage_action_timestamp = storage_action_timestamp
         # The storage class.
         self.storage_class = storage_class
-        # The table name.
+        # The name of the table.
         self.table_name = table_name
         # The top requester of the day.
         self.top_requester = top_requester

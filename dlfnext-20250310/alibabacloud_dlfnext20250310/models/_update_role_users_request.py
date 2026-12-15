@@ -12,9 +12,9 @@ class UpdateRoleUsersRequest(DaraModel):
         role_principal: str = None,
         user_principals: List[str] = None,
     ):
-        # The resource descriptor of the DLF role.
+        # The resource descriptor of a role.
         self.role_principal = role_principal
-        # The resource descriptors of the users.
+        # The list of resource descriptors for users.
         self.user_principals = user_principals
 
     def validate(self):

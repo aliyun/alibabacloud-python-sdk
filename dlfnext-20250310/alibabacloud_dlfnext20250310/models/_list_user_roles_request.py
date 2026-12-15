@@ -11,11 +11,11 @@ class ListUserRolesRequest(DaraModel):
         page_token: str = None,
         user_principal: str = None,
     ):
-        # The number of entries per page.
+        # The maximum number of results per page.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of data. If the response does not provide this token, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
-        # The resource descriptor for the user.
+        # The resource descriptor of the user.
         self.user_principal = user_principal
 
     def validate(self):

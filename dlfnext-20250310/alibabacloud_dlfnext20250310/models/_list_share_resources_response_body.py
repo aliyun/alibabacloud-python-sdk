@@ -14,11 +14,11 @@ class ListShareResourcesResponseBody(DaraModel):
         next_page_token: str = None,
         share_resources: List[main_models.ShareResource] = None,
     ):
-        # The ID of the catalog.
+        # The ID of the data catalog.
         self.catalog_id = catalog_id
-        # The token used to page through results. A null value indicates that this is the last page.
+        # The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.
         self.next_page_token = next_page_token
-        # The shared resources.
+        # The list of shared resources.
         self.share_resources = share_resources
 
     def validate(self):

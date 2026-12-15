@@ -12,7 +12,7 @@ class AlterReceiverRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The name of the sink.
+        # The name of the receiver.
         self.receiver_name = receiver_name
 
     def validate(self):

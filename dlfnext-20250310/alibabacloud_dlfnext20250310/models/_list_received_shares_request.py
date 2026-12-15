@@ -12,7 +12,7 @@ class ListReceivedSharesRequest(DaraModel):
     ):
         # The maximum number of records to return for this request.
         self.max_results = max_results
-        # The token to retrieve the next page of results. If the response does not include this token, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("").
         self.page_token = page_token
 
     def validate(self):

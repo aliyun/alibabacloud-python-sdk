@@ -13,9 +13,9 @@ class ListCatalogsRequest(DaraModel):
     ):
         # The catalog name pattern.
         self.catalog_name_pattern = catalog_name_pattern
-        # The maximum number of records to retrieve at a time.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\\"\\").
+        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
 
     def validate(self):

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_dlfnext20250310 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -21,6 +22,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'DlfNext'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('dlfnext', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -1880,6 +1884,74 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.drop_table_with_options_async(catalog_id, database, table, headers, runtime)
+
+    def get_access_control_settings_with_options(
+        self,
+        request: main_models.GetAccessControlSettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAccessControlSettingsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAccessControlSettings',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/auth/access-control-settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAccessControlSettingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_access_control_settings_with_options_async(
+        self,
+        request: main_models.GetAccessControlSettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAccessControlSettingsResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAccessControlSettings',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/auth/access-control-settings',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAccessControlSettingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_access_control_settings(
+        self,
+        request: main_models.GetAccessControlSettingsRequest,
+    ) -> main_models.GetAccessControlSettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_access_control_settings_with_options(request, headers, runtime)
+
+    async def get_access_control_settings_async(
+        self,
+        request: main_models.GetAccessControlSettingsRequest,
+    ) -> main_models.GetAccessControlSettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_access_control_settings_with_options_async(request, headers, runtime)
 
     def get_catalog_with_options(
         self,
@@ -6274,6 +6346,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.untag_resources_with_options_async(request, headers, runtime)
+
+    def update_access_control_settings_with_options(
+        self,
+        request: main_models.UpdateAccessControlSettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAccessControlSettingsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.catalog_visibility_enabled):
+            body['catalogVisibilityEnabled'] = request.catalog_visibility_enabled
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAccessControlSettings',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/auth/access-control-settings',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAccessControlSettingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_access_control_settings_with_options_async(
+        self,
+        request: main_models.UpdateAccessControlSettingsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAccessControlSettingsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.catalog_visibility_enabled):
+            body['catalogVisibilityEnabled'] = request.catalog_visibility_enabled
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAccessControlSettings',
+            version = '2025-03-10',
+            protocol = 'HTTPS',
+            pathname = f'/dlf/v1/auth/access-control-settings',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAccessControlSettingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_access_control_settings(
+        self,
+        request: main_models.UpdateAccessControlSettingsRequest,
+    ) -> main_models.UpdateAccessControlSettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_access_control_settings_with_options(request, headers, runtime)
+
+    async def update_access_control_settings_async(
+        self,
+        request: main_models.UpdateAccessControlSettingsRequest,
+    ) -> main_models.UpdateAccessControlSettingsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_access_control_settings_with_options_async(request, headers, runtime)
 
     def update_role_with_options(
         self,

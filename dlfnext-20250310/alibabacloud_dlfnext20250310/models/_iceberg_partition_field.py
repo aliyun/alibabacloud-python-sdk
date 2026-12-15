@@ -16,9 +16,9 @@ class IcebergPartitionField(DaraModel):
         self.field_id = field_id
         # The partition name.
         self.name = name
-        # The source ID.
+        # The ID of the corresponding column.
         self.source_id = source_id
-        # The transformation rule.
+        # The transform rule.
         self.transform = transform
 
     def validate(self):

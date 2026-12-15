@@ -12,9 +12,9 @@ class AlterDatabaseRequest(DaraModel):
         removals: List[str] = None,
         updates: Dict[str, str] = None,
     ):
-        # The items to delete.
+        # The list of removals.
         self.removals = removals
-        # The items to update.
+        # The list of updates.
         self.updates = updates
 
     def validate(self):

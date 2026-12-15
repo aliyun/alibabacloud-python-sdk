@@ -49,11 +49,11 @@ class TableSummary(DaraModel):
         self.last_requester = last_requester
         # The storage size of the latest snapshot, in bytes.
         self.latest_snapshot_data_size_in_bytes = latest_snapshot_data_size_in_bytes
-        # The storage size of archive data files.
+        # The storage size of archived data files.
         self.obj_type_archive_size = obj_type_archive_size
         # The storage size of cold archive data files.
         self.obj_type_cold_archive_size = obj_type_cold_archive_size
-        # The storage size of infrequent access data files.
+        # The storage size of infrequently accessed data files.
         self.obj_type_ia_size = obj_type_ia_size
         # The storage size of standard data files.
         self.obj_type_standard_size = obj_type_standard_size
@@ -63,7 +63,7 @@ class TableSummary(DaraModel):
         self.path = path
         # The storage action parameters.
         self.storage_action_params = storage_action_params
-        # The storage class transition time.
+        # The storage class conversion time.
         self.storage_action_timestamp = storage_action_timestamp
         # The storage class.
         self.storage_class = storage_class
@@ -79,13 +79,13 @@ class TableSummary(DaraModel):
         self.total_file_access_num_7d = total_file_access_num_7d
         # The total number of table files.
         self.total_file_count = total_file_count
-        # The table storage capacity, in bytes.
+        # The storage capacity of the table, in bytes.
         self.total_file_size_in_bytes = total_file_size_in_bytes
         # The number of metadata files.
         self.total_meta_file_count = total_meta_file_count
         # The storage size of metadata files.
         self.total_meta_size_in_bytes = total_meta_size_in_bytes
-        # The number of standard or infrequent access partitions that have not been accessed in the last 180 days.
+        # The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
         self.unaccessed_std_ia_partition_count_180d = unaccessed_std_ia_partition_count_180d
         # The number of standard storage partitions that have not been accessed in the last 30 days.
         self.unaccessed_std_partition_count_30d = unaccessed_std_partition_count_30d

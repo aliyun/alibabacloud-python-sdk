@@ -12,9 +12,9 @@ class AlterShareReceiversRequest(DaraModel):
         added_receivers: List[str] = None,
         removed_receivers: List[str] = None,
     ):
-        # The receivers to add.
+        # The list of added receivers.
         self.added_receivers = added_receivers
-        # The receivers to remove.
+        # The list of removed receivers.
         self.removed_receivers = removed_receivers
 
     def validate(self):

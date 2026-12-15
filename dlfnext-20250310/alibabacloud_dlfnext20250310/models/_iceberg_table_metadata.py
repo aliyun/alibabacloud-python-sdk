@@ -20,7 +20,7 @@ class IcebergTableMetadata(DaraModel):
         self.current_snapshot = current_snapshot
         # The column fields.
         self.fields = fields
-        # The list of field IDs for the Iceberg identifier fields. The array elements are the integer IDs of the identifier fields in the Iceberg schema.
+        # The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.
         self.identifier_field_ids = identifier_field_ids
         # The list of partition fields.
         self.partition_fields = partition_fields

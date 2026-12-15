@@ -12,7 +12,7 @@ class AlterTableRequest(DaraModel):
         self,
         changes: List[main_models.FullSchemaChange] = None,
     ):
-        # The changes made to the table.
+        # The list of table change information.
         self.changes = changes
 
     def validate(self):

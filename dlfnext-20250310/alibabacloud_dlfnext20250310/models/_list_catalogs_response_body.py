@@ -16,7 +16,7 @@ class ListCatalogsResponseBody(DaraModel):
     ):
         # The list of catalogs.
         self.catalogs = catalogs
-        # The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
+        # The pagination token used to retrieve the next page of results. A null value indicates that the last page of results has been reached.
         self.next_page_token = next_page_token
         # The list of subscription compute resources.
         self.prepay_resource = prepay_resource

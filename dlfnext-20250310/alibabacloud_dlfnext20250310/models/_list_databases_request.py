@@ -11,11 +11,11 @@ class ListDatabasesRequest(DaraModel):
         max_results: int = None,
         page_token: str = None,
     ):
-        # The database name pattern for fuzzy matching.
+        # The fuzzy match pattern for the database name.
         self.database_name_pattern = database_name_pattern
-        # The maximum number of records to return in a single request.
+        # The maximum number of records to retrieve at a time.
         self.max_results = max_results
-        # The token for the next page of results. If the response does not provide a token, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
 
     def validate(self):

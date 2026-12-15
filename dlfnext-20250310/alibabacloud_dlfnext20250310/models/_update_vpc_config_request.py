@@ -13,7 +13,7 @@ class UpdateVpcConfigRequest(DaraModel):
         removals: List[str] = None,
         updates: List[main_models.UpdateVpcConfigRequestUpdates] = None,
     ):
-        # The list of VPC IDs to delete.
+        # The list of VPC IDs to remove.
         self.removals = removals
         # The list of VPCs to update.
         self.updates = updates
@@ -60,7 +60,7 @@ class UpdateVpcConfigRequestUpdates(DaraModel):
     ):
         # The list of configuration items.
         self.extended_options = extended_options
-        # VPC ID。
+        # The VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):

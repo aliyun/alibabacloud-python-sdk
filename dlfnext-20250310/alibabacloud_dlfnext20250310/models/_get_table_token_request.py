@@ -9,7 +9,7 @@ class GetTableTokenRequest(DaraModel):
         self,
         is_internal: bool = None,
     ):
-        # Specifies whether the access is from a VPC.
+        # Specifies whether the access is over the internal network.
         self.is_internal = is_internal
 
     def validate(self):

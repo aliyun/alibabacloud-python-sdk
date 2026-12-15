@@ -13,11 +13,11 @@ class AlterDatabaseResponseBody(DaraModel):
         removed: List[str] = None,
         updated: List[str] = None,
     ):
-        # The items that remain unchanged.
+        # The list of missing items.
         self.missing = missing
-        # The deleted items.
+        # The list of removals.
         self.removed = removed
-        # The updated items.
+        # The list of updates.
         self.updated = updated
 
     def validate(self):

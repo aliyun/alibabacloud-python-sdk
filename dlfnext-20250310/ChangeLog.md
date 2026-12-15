@@ -1,3 +1,8 @@
+2026-12-15 Version: 3.11.0
+- Support API GetAccessControlSettings.
+- Support API UpdateAccessControlSettings.
+
+
 2026-10-20 Version: 3.10.1
 - Generated python 2025-03-10 for DlfNext.
 

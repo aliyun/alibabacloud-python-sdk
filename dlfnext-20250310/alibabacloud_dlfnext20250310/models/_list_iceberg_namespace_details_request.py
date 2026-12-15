@@ -11,13 +11,15 @@ class ListIcebergNamespaceDetailsRequest(DaraModel):
         namespace_name_pattern: str = None,
         page_token: str = None,
     ):
-        # The number of entries to return on each page.
-        # Default value: 1000.
-        # Maximum value: 1000.
+        # The page size.
+        # Default value:
+        # 	1000
+        # Maximum value:
+        # 	1000
         self.max_results = max_results
-        # The namespace name pattern. Supports right-hand fuzzy matching with the percent sign (%).
+        # The SQL-style right fuzzy match pattern for databases. The percent sign (%) is supported.
         self.namespace_name_pattern = namespace_name_pattern
-        # The token for the next page of results. If the response does not include this token, pass an empty string ("").
+        # The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
 
     def validate(self):

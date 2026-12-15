@@ -16,13 +16,13 @@ class ListPermissionsRequest(DaraModel):
         table: str = None,
         view: str = None,
     ):
-        # The database name.
+        # The name of the database.
         self.database = database
-        # The function name.
+        # The name of the function.
         self.function = function
-        # The number of entries per page.
+        # The maximum number of results per page.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of data. If the response does not include this token, pass an empty string ("") or an empty character (\\"\\").
+        # The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\"\").
         self.page_token = page_token
         # The user resource descriptor.
         self.principal = principal
@@ -30,9 +30,9 @@ class ListPermissionsRequest(DaraModel):
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The data table name.
+        # The name of the table.
         self.table = table
-        # The view name.
+        # The name of the view.
         self.view = view
 
     def validate(self):

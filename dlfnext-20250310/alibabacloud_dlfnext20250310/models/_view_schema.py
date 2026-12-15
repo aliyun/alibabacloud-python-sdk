@@ -18,11 +18,11 @@ class ViewSchema(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # Queries for different engines.
+        # The queries for different engines.
         self.dialects = dialects
         # The list of field definitions for the view.
         self.fields = fields
-        # The configuration parameters for the view.
+        # The list of configuration parameters for the view.
         self.options = options
         # The default query for the view.
         self.query = query

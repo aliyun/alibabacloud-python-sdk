@@ -25,17 +25,17 @@ class Database(DaraModel):
         self.created_at = created_at
         # The creator.
         self.created_by = created_by
-        # The UUID of the database.
+        # The database UUID.
         self.id = id
-        # The storage path of the database.
+        # The database storage path.
         self.location = location
-        # The name of the database.
+        # The database name.
         self.name = name
-        # The extension options.
+        # The extended options.
         self.options = options
-        # The owner of the database.
+        # The database owner.
         self.owner = owner
-        # The status of the database.
+        # The database status.
         self.status = status
         # The number of tables in the database.
         self.table_count = table_count

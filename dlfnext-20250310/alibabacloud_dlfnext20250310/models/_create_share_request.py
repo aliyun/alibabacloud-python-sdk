@@ -15,7 +15,7 @@ class CreateShareRequest(DaraModel):
         self.comment = comment
         # Specifies whether to enable write permissions for the share.
         self.enable_write = enable_write
-        # The share name.
+        # The name of the share.
         # 
         # This parameter is required.
         self.share_name = share_name

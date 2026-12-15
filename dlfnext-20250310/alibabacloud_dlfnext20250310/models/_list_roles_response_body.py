@@ -13,9 +13,9 @@ class ListRolesResponseBody(DaraModel):
         next_page_token: str = None,
         roles: List[main_models.Role] = None,
     ):
-        # The token used to retrieve the next page of results. If a null value is returned, the current page is the last page.
+        # The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
         self.next_page_token = next_page_token
-        # The roles.
+        # The list of role information.
         self.roles = roles
 
     def validate(self):

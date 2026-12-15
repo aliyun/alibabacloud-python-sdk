@@ -36,7 +36,7 @@ class Function(DaraModel):
         self.deterministic = deterministic
         # ID
         self.id = id
-        # The field input parameters.
+        # The input parameters.
         self.input_params = input_params
         # The function name.
         self.name = name
