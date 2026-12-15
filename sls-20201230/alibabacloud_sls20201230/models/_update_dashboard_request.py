@@ -18,7 +18,7 @@ class UpdateDashboardRequest(DaraModel):
     ):
         # The attribute values of the dashboard.
         self.attribute = attribute
-        # The charts on the dashboard.
+        # The charts included in the dashboard.
         # 
         # This parameter is required.
         self.charts = charts

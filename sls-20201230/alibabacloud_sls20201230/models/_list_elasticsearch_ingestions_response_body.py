@@ -14,11 +14,11 @@ class ListElasticsearchIngestionsResponseBody(DaraModel):
         results: List[main_models.ESIngestion] = None,
         total: int = None,
     ):
-        # The number of Elasticsearch/OpenSearch import jobs returned in the current request.
+        # The number of ES/OpenSearch import tasks listed.
         self.count = count
-        # The list of Elasticsearch/OpenSearch import jobs.
+        # The list of ES/OpenSearch import tasks.
         self.results = results
-        # The total number of Elasticsearch/OpenSearch import jobs in the project.
+        # The total number of ES/OpenSearch import tasks in the specified project.
         self.total = total
 
     def validate(self):

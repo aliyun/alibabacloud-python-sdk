@@ -13,7 +13,7 @@ class UpdateStoreViewRequest(DaraModel):
         store_type: str = None,
         stores: List[main_models.StoreViewStore] = None,
     ):
-        # The type of the storeview.
+        # The storeview type.
         # 
         # This parameter is required.
         self.store_type = store_type

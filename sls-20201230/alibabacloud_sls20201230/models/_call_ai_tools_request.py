@@ -15,8 +15,10 @@ class CallAiToolsRequest(DaraModel):
     ):
         # The tool parameters.
         self.params = params
-        # The target region.
+        # The target region ID.
         self.region_id = region_id
+        # The name of the tool. This parameter is required. It is used to identify and reference the tool and must be unique within the workspace.
+        # 
         # This parameter is required.
         self.tool_name = tool_name
 

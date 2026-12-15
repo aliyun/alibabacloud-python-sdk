@@ -15,9 +15,13 @@ class ShardingPolicy(DaraModel):
         shard_group: main_models.ShardingPolicyShardGroup = None,
         shard_hash: main_models.ShardingPolicyShardHash = None,
     ):
+        # The enablement status. Default value: true. If you set the value to false, the shardingPolicy feature is disabled.
         self.enabled = enabled
+        # The effective period of the query. The value is a UNIX timestamp.
         self.query_active_time = query_active_time
+        # The ShardGroup configuration. The hash range of the entire Logstore is evenly split into multiple ShardGroups of the same size. The system calculates the first-level hash of the data to be written and writes the data to the corresponding ShardGroup.
         self.shard_group = shard_group
+        # The ShardHash configuration. This configuration is the second-level hash and is used to select a shard within a ShardGroup for writing.
         self.shard_hash = shard_hash
 
     def validate(self):
@@ -69,8 +73,12 @@ class ShardingPolicyShardHash(DaraModel):
         keys: List[str] = None,
         max_hash_count: int = None,
     ):
+        # The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.
+        # 
         # This parameter is required.
         self.keys = keys
+        # The number of hash retries. If a write fails, the system switches to another hash value to retry the write. Valid values: 1, 2, and 4. The value 1 indicates no retry. The value 2 indicates a maximum of one retry. The value 4 indicates a maximum of three retries.
+        # 
         # This parameter is required.
         self.max_hash_count = max_hash_count
 
@@ -106,8 +114,12 @@ class ShardingPolicyShardGroup(DaraModel):
         group_count: int = None,
         keys: List[str] = None,
     ):
+        # The number of ShardGroups. The value must be a power of 2 and must be less than the number of shards. The value is typically in the range of 4 to 32.
+        # 
         # This parameter is required.
         self.group_count = group_count
+        # The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.
+        # 
         # This parameter is required.
         self.keys = keys
 

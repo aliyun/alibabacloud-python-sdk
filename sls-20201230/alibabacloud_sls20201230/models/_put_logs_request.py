@@ -10,7 +10,7 @@ class PutLogsRequest(DaraModel):
         self,
         body: main_models.LogGroup = None,
     ):
-        # The compressed log data in protobuf format.
+        # The compressed log data in PB format.
         self.body = body
 
     def validate(self):

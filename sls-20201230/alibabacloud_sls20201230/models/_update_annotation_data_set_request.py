@@ -10,7 +10,7 @@ class UpdateAnnotationDataSetRequest(DaraModel):
         self,
         body: main_models.MLDataSetParam = None,
     ):
-        # The request body.
+        # The request struct for the dataset.
         self.body = body
 
     def validate(self):

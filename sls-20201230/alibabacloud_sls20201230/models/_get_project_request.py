@@ -9,6 +9,7 @@ class GetProjectRequest(DaraModel):
         self,
         cross_region: bool = None,
     ):
+        # Specifies whether to search for the project across regions. Default value: false. If set to true, you can search for the project across regions. This feature is available only in specific regions.
         self.cross_region = cross_region
 
     def validate(self):

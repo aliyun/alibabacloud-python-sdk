@@ -36,15 +36,15 @@ class JobInstance(DaraModel):
         self.error_message = error_message
         # The instance ID.
         self.instance_id = instance_id
-        # The task name.
+        # The job name.
         self.job_name = job_name
-        # The scheduled task ID.
+        # The scheduled job ID.
         self.job_schedule_id = job_schedule_id
         # The returned result.
         self.result = result
         # The scheduled time.
         self.schedule_time_in_millis = schedule_time_in_millis
-        # The current execution status.
+        # The current execution state.
         self.state = state
         # The schedule title.
         self.summary = summary

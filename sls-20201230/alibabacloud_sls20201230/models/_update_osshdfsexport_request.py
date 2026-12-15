@@ -12,11 +12,11 @@ class UpdateOSSHDFSExportRequest(DaraModel):
         description: str = None,
         display_name: str = None,
     ):
-        # The configuration details of the job.
+        # The job configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the job.
+        # The job description.
         self.description = description
         # The display name of the job.
         # 

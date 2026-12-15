@@ -15,12 +15,13 @@ class ListLogtailPipelineConfigRequest(DaraModel):
     ):
         # The name of the pipeline configuration.
         self.config_name = config_name
+        # Specifies the type of configuration to query.
         self.config_type = config_type
         # The name of the Logstore.
         self.logstore_name = logstore_name
-        # The line from which to start the query.
+        # The offset.
         self.offset = offset
-        # The number of pipeline configurations to return on each page.
+        # The number of pipeline configurations per page.
         self.size = size
 
     def validate(self):

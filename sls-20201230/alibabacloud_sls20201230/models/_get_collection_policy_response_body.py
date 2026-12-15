@@ -12,7 +12,7 @@ class GetCollectionPolicyResponseBody(DaraModel):
         self,
         collection_policy: main_models.GetCollectionPolicyResponseBodyCollectionPolicy = None,
     ):
-        # The details of the rule.
+        # The collection policy.
         self.collection_policy = collection_policy
 
     def validate(self):
@@ -52,23 +52,27 @@ class GetCollectionPolicyResponseBodyCollectionPolicy(DaraModel):
         product_code: str = None,
         resource_directory: main_models.GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory = None,
     ):
-        # The configuration for centralized shipping.
+        # The centralized delivery configuration.
         self.centralize_config = centralize_config
         # Indicates whether centralized storage is enabled.
         self.centralize_enabled = centralize_enabled
-        # The code for the log type.
+        # The log type code.
         self.data_code = data_code
+        # The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.
         self.data_config = data_config
-        # Indicates whether the rule is enabled.
+        # Indicates whether the policy is enabled.
         self.enabled = enabled
+        # Indicates whether the policy is a built-in policy. Built-in policies cannot be modified or deleted.
         self.internal_policy = internal_policy
-        # The configuration of the collection rule.
+        # The collection policy configuration.
         self.policy_config = policy_config
-        # The name of the rule.
+        # The name of the policy.
         self.policy_name = policy_name
+        # The Alibaba Cloud account ID of the account to which the policy belongs. If the policy is created by a resource directory administrator or a resource directory delegated administrator, this parameter is set to the Alibaba Cloud account ID of that administrator.
         self.policy_uid = policy_uid
-        # The code of the product.
+        # The product code.
         self.product_code = product_code
+        # The resource directory configuration. This parameter is empty if no resource directory is configured.
         self.resource_directory = resource_directory
 
     def validate(self):
@@ -168,7 +172,11 @@ class GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory(DaraModel
         account_group_type: str = None,
         members: List[str] = None,
     ):
+        # The account group type in the resource directory. Valid values:
+        # - all: all accounts.
+        # - custom: custom accounts.
         self.account_group_type = account_group_type
+        # The list of member accounts when the resource directory configuration is set to custom mode.
         self.members = members
 
     def validate(self):
@@ -205,11 +213,11 @@ class GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig(DaraModel):
         resource_mode: str = None,
         resource_tags: Dict[str, Any] = None,
     ):
-        # The instance IDs.
+        # The list of instance IDs.
         self.instance_ids = instance_ids
-        # The regions where the instances reside. Wildcard characters are supported.
+        # The list of regions to which the instances belong. Wildcards are supported.
         self.regions = regions
-        # The collection pattern for resources.
+        # The resource collection mode.
         self.resource_mode = resource_mode
         # The resource tags.
         self.resource_tags = resource_tags
@@ -258,7 +266,9 @@ class GetCollectionPolicyResponseBodyCollectionPolicyDataConfig(DaraModel):
         data_project: str = None,
         data_region: str = None,
     ):
+        # This parameter is valid only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.
         self.data_project = data_project
+        # The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.
         self.data_region = data_region
 
     def validate(self):
@@ -295,13 +305,13 @@ class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig(DaraModel)
         dest_region: str = None,
         dest_ttl: int = None,
     ):
-        # The destination Logstore for centralized shipping.
+        # The destination Logstore for centralized delivery.
         self.dest_logstore = dest_logstore
-        # The destination project for centralized shipping.
+        # The destination project for centralized delivery.
         self.dest_project = dest_project
-        # The destination region for centralized shipping.
+        # The destination region for centralized delivery.
         self.dest_region = dest_region
-        # The retention period of the destination Logstore. Unit: days.
+        # The data retention period in days for centralized delivery.
         self.dest_ttl = dest_ttl
 
     def validate(self):

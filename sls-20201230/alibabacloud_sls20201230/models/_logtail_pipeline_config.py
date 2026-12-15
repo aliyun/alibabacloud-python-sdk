@@ -20,30 +20,31 @@ class LogtailPipelineConfig(DaraModel):
         processors: List[Dict[str, Any]] = None,
         task: Dict[str, Any] = None,
     ):
-        # The aggregation plug-ins.
+        # The aggregation plugins.
         self.aggregators = aggregators
-        # The name of the configuration.
+        # The configuration name.
         # 
         # This parameter is required.
         self.config_name = config_name
-        # The creation time. The value is a UNIX timestamp.
+        # The creation time, which is a UNIX timestamp.
         self.create_time = create_time
-        # The data output plug-ins.
+        # The output plugins.
         # 
         # This parameter is required.
         self.flushers = flushers
-        # The global configuration.
+        # The global information.
         self.global_ = global_
-        # The data source plug-ins.
+        # The input plugins.
         # 
         # This parameter is required.
         self.inputs = inputs
-        # The last modification time. The value is a UNIX timestamp.
+        # The last modification time, which is a UNIX timestamp.
         self.last_modify_time = last_modify_time
-        # The sample log.
+        # The log sample.
         self.log_sample = log_sample
-        # The processing plug-ins.
+        # The processor plugins.
         self.processors = processors
+        # The task configuration.
         self.task = task
 
     def validate(self):

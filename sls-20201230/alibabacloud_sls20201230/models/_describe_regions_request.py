@@ -9,7 +9,7 @@ class DescribeRegionsRequest(DaraModel):
         self,
         language: str = None,
     ):
-        # The language of the returned `localName` value.
+        # The language for the localName parameter in the response.
         self.language = language
 
     def validate(self):

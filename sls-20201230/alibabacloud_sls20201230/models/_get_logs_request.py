@@ -20,19 +20,49 @@ class GetLogsRequest(DaraModel):
         to: int = None,
         topic: str = None,
     ):
+        # Specifies whether to page forward or backward in a scan or phrase query.
         self.forward = forward
+        # The start time of the query. This time refers to the log time specified when the log data is written.
+        # 
+        # The time range defined by the from and to request parameters follows the left-closed and right-open principle, which means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid, and the function directly returns an error.
+        # The time is in the UNIX timestamp format, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+        # 
         # This parameter is required.
         self.from_ = from_
+        # Specifies whether to enable highlighting.
         self.highlight = highlight
+        # Specifies whether to enable nanosecond-level ordering.
         self.is_accurate = is_accurate
+        # The maximum number of logs to return. This parameter is valid only when the query parameter is a query statement. Minimum value: 0. Maximum value: 100. Default value: 100.
         self.line = line
+        # The starting line of the query. This parameter is valid only when the query parameter is a query statement. Default value: 0.
         self.offset = offset
+        # Specifies whether to enable Dedicated SQL. Default value: false.
         self.power_sql = power_sql
+        # The query statement or analytic statement. For more information, see Query overview and Analysis overview.
+        # 
+        # Add `set session parallel_sql=true;` to the analytic statement in the query parameter to use Dedicated SQL. Example: `* | set session parallel_sql=true; select count(*) as pv`.
+        # 
+        # Note: When the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this operation are invalid. Set them to 0 and use the LIMIT syntax in the SQL statement for pagination. For more information, see Pagination of query and analysis results.
         self.query = query
+        # Specifies whether to return logs in descending order of log UNIX timestamps. The precision is accurate to the minute.
+        # 
+        # true: Returns logs in descending order of log UNIX timestamps.
+        # false (default): Returns logs in ascending order of log UNIX timestamps.
+        # Note
+        # When the query parameter is a query statement, the reverse parameter is valid and specifies the sorting of the returned logs.
+        # When the query parameter is a query and analytic statement, the reverse parameter is invalid. The sorting is specified by the ORDER BY syntax in the SQL analytic statement. If ORDER BY is set to ASC (default), the sorting is ascending. If ORDER BY is set to DESC, the sorting is descending.
         self.reverse = reverse
+        # The query parameters.
         self.session = session
+        # The end time of the query. This time refers to the log time specified when the log data is written.
+        # 
+        # The time range defined by the from and to request parameters follows the left-closed and right-open principle, which means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid, and the function directly returns an error.
+        # The time is in the UNIX timestamp format, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+        # 
         # This parameter is required.
         self.to = to
+        # The log topic.
         self.topic = topic
 
     def validate(self):

@@ -14,9 +14,9 @@ class ListMachinesResponseBody(DaraModel):
         machines: List[main_models.Machine] = None,
         total: int = None,
     ):
-        # The number of machines that are returned on the current page.
+        # The number of machines returned on the current page.
         self.count = count
-        # The machines that are returned.
+        # The list of machine information returned.
         self.machines = machines
         # The total number of machines.
         self.total = total

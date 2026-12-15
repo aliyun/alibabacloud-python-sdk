@@ -20,37 +20,36 @@ class UpsertCollectionPolicyRequest(DaraModel):
         product_code: str = None,
         resource_directory: main_models.UpsertCollectionPolicyRequestResourceDirectory = None,
     ):
-        # The configurations of centralized storage.
+        # The centralized shipping configuration.
         self.centralize_config = centralize_config
-        # Specifies whether to enable centralized storage. Default value: false.
+        # Specifies whether to enable centralized shipping. Default value: false.
         self.centralize_enabled = centralize_enabled
-        # The code of the log type.
+        # The log type code.
         # 
         # This parameter is required.
         self.data_code = data_code
+        # The data configuration. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
         self.data_config = data_config
-        # Specifies whether to enable the policy.
+        # Specifies whether to enable the feature.
         # 
         # This parameter is required.
         self.enabled = enabled
-        # The configurations of the policy.
+        # The collection rule configuration.
         # 
         # This parameter is required.
         self.policy_config = policy_config
-        # The name must meet the following requirements:
-        # 
+        # The policy name. The name must meet the following rules:
         # - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # 
         # - The name must start with a letter.
-        # 
         # - The name must be 3 to 63 characters in length.
         # 
         # This parameter is required.
         self.policy_name = policy_name
-        # The code of the service.
+        # The product code.
         # 
         # This parameter is required.
         self.product_code = product_code
+        # The resource directory configuration. The account must have Resource Directory enabled and act as the management account or a delegated administrator.
         self.resource_directory = resource_directory
 
     def validate(self):
@@ -138,7 +137,9 @@ class UpsertCollectionPolicyRequestResourceDirectory(DaraModel):
         account_group_type: str = None,
         members: List[str] = None,
     ):
+        # The account group type in the resource directory. Supports the all mode and the custom mode.
         self.account_group_type = account_group_type
+        # The list of member accounts when the resource directory is configured in custom mode.
         self.members = members
 
     def validate(self):
@@ -175,15 +176,15 @@ class UpsertCollectionPolicyRequestPolicyConfig(DaraModel):
         resource_mode: str = None,
         resource_tags: Dict[str, Any] = None,
     ):
-        # The IDs of the instances. This parameter takes effect only when resourceMode is set to instanceMode. Logs are collected only from instances that use the specified IDs.
+        # The collection of instance IDs. This parameter takes effect only when resourceMode is set to instanceMode. Only instances whose IDs are in this collection are collected.
         self.instance_ids = instance_ids
-        # The regions of the instances. This parameter takes effect only when resourceMode is set to attributeMode. Wildcard characters are supported. If you leave this parameter empty, region-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that reside in the specified regions are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+        # The collection of regions to which the instances belong. This parameter takes effect only when resourceMode is set to attributeMode and supports wildcards. If this parameter is an empty array, no region-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances in the specified regions are collected. This parameter and resourceTags work together. An instance is collected only when it meets both conditions.
         self.regions = regions
-        # The resource collection mode. Valid values: all, attributeMode, and instanceMode. The value all specifies that logs of all instances within your account are collected to the default logstore. The value attributeMode specifies that logs are collected based on the regions of instances and resource tags. The value instanceMode specifies that logs are collected based on instance IDs.
+        # The resource collection mode. If this parameter is set to all, all instances under the account are collected to the default Logstore. If this parameter is set to attributeMode, filtering is performed based on the region property and resource tags of the instances. If this parameter is set to instanceMode, filtering is performed based on the instance IDs.
         # 
         # This parameter is required.
         self.resource_mode = resource_mode
-        # The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If you leave this parameter empty, resource tag-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that use the specified resource tags are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+        # The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If this parameter is empty, no tag-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances that match all the specified resource tags are collected. This parameter and regions work together. An instance is collected only when it meets both conditions.
         self.resource_tags = resource_tags
 
     def validate(self):
@@ -229,6 +230,7 @@ class UpsertCollectionPolicyRequestDataConfig(DaraModel):
         self,
         data_region: str = None,
     ):
+        # The region to which global logs are collected. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
         self.data_region = data_region
 
     def validate(self):
@@ -259,13 +261,13 @@ class UpsertCollectionPolicyRequestCentralizeConfig(DaraModel):
         dest_region: str = None,
         dest_ttl: int = None,
     ):
-        # The destination logstore for centralized storage. Make sure that the region of the destination logstore is consistent with the region specified by destRegion and the destination logstore belongs to the destination project specified by destProject.
+        # The destination Logstore for centralized shipping. The region of the Logstore must be the same as the value of destRegion, and the Logstore must belong to the destProject project.
         self.dest_logstore = dest_logstore
-        # The destination project for centralized storage. Make sure that the region of the destination project is consistent with the region specified by destRegion.
+        # The destination project for centralized shipping. The region of the project must be the same as the value of destRegion.
         self.dest_project = dest_project
-        # The destination region for centralized storage.
+        # The destination region for centralized shipping.
         self.dest_region = dest_region
-        # The data retention period for centralized storage. Unit: days. This parameter takes effect only when you use an existing logstore for centralized storage.
+        # The data retention period in days for the destination Logstore of centralized shipping. This parameter takes effect only when the destination Logstore does not exist and is created for the first time.
         self.dest_ttl = dest_ttl
 
     def validate(self):

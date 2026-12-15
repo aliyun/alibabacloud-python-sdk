@@ -17,16 +17,17 @@ class OSSExportConfiguration(DaraModel):
         source_secure_transport: bool = None,
         to_time: int = None,
     ):
-        # The start time for the export, specified as a Unix timestamp. Set to 1 to export from the earliest available data in the Logstore.
+        # The start time of the time range. If the value is set to 1, the shipping starts from the first entry of data in the Logstore.
         self.from_time = from_time
-        # The name of the source Logstore.
+        # The name of the Logstore.
         self.logstore = logstore
-        # The ARN of the Resource Access Management (RAM) role that Log Service assumes to read data from the Logstore. You must specify the ARN of your role.
+        # The ARN of the RAM role used to read Simple Log Service data. Specify the ARN of your RAM role.
         self.role_arn = role_arn
-        # The configuration of the destination OSS sink.
+        # The configuration for shipping data to OSS.
         self.sink = sink
+        # Specifies whether to use secure transport.
         self.source_secure_transport = source_secure_transport
-        # The end time for the export, specified as a Unix timestamp. Set to 0 to run the task continuously until it is stopped.
+        # The end time of the time range. If the value is set to 0, the task runs continuously until it is manually stopped.
         self.to_time = to_time
 
     def validate(self):
@@ -92,7 +93,9 @@ class OSSExportConfigurationSink(DaraModel):
         content_type: str = None,
         delay_sec: int = None,
         delay_seconds: int = None,
+        enable_dynamic_partition: bool = None,
         endpoint: str = None,
+        error_output_prefix: str = None,
         path_format: str = None,
         path_format_type: str = None,
         prefix: str = None,
@@ -100,49 +103,51 @@ class OSSExportConfigurationSink(DaraModel):
         suffix: str = None,
         time_zone: str = None,
     ):
-        # The name of the destination OSS bucket.
+        # OSS Bucket
         # 
         # This parameter is required.
         self.bucket = bucket
-        # The time in seconds to buffer data before exporting. The value must be an integer from 300 to 900.
+        # The shipping interval. Valid values: 300 to 900. Unit: seconds.
         self.buffer_interval = buffer_interval
-        # The amount of data in MB to buffer before exporting. The value must be an integer from 5 to 256.
+        # The size of the shipped object. Valid values: 5 to 256. Unit: MB.
         self.buffer_size = buffer_size
-        # The compression type for the exported files. Valid values: `snappy`, `gzip`, `zstd`, and `none` (no compression).
+        # The compression type. Four compression types are supported: snappy, gzip, zstd, and none.
         self.compression_type = compression_type
-        # Format-specific settings. The structure of this JSON object depends on the `contentType` value.
+        # The content details of the OSS object. Note: The value of this parameter is in JSON format and must be updated based on the value of the contentType parameter.
         self.content_detail = content_detail
-        # The format of the files stored in OSS. Valid values: `json`, `parquet`, `csv`, and `orc`.
+        # The storage format of the OSS object. Four formats are supported: json, parquet, csv, and orc.
         self.content_type = content_type
-        # The delivery delay.
-        # 
-        # > - This parameter is deprecated.
+        # The delayed shipping time.
+        # > - This field is deprecated.
         self.delay_sec = delay_sec
-        # The delivery delay, in seconds. This value cannot exceed the data retention period of the source Logstore.
+        # The delayed shipping time. The specified time cannot exceed the data retention period of the destination Logstore.
         self.delay_seconds = delay_seconds
-        # - For Object Storage Service (OSS): The OSS internal endpoint. You must use an endpoint in the same region as the Logstore. For more information, see [OSS access domains and data centers](https://help.aliyun.com/document_detail/31837.html). The endpoint must use the HTTPS protocol.
-        # 
-        # - For OSS-HDFS: The OSS-HDFS internal endpoint. You must use an endpoint in the same region as the Logstore.
+        # Specifies whether to enable dynamic partitioning. This parameter takes effect only for OSS data shipping.
+        self.enable_dynamic_partition = enable_dynamic_partition
+        # - The OSS endpoint. Only internal OSS endpoints in the same region are supported. For more information, see [OSS regions and endpoints](https://help.aliyun.com/document_detail/31837.html). The value format is `http://+OSS endpoint`.
+        # - The OSS-HDFS endpoint. Only internal OSS-HDFS endpoints in the same region are supported.
         # 
         # This parameter is required.
         self.endpoint = endpoint
-        # The path format for exported files. For more information, see [Path format](https://help.aliyun.com/document_detail/371934.html).
+        # The directory for failed data. This parameter takes effect only for OSS data shipping.
+        self.error_output_prefix = error_output_prefix
+        # The partition format. For more information, see [Partition format](https://help.aliyun.com/document_detail/371934.html).
         # 
         # This parameter is required.
         self.path_format = path_format
-        # The type of the path format.
+        # The type of the partition format.
         # 
         # This parameter is required.
         self.path_format_type = path_format_type
-        # The prefix for files exported to the OSS bucket.
+        # The prefix of the OSS object.
         self.prefix = prefix
-        # The ARN of the RAM role that Log Service assumes to write data to the OSS bucket. You must specify the ARN of your role.
+        # The ARN of the RAM role used to write data to OSS. Specify the ARN of your RAM role.
         # 
         # This parameter is required.
         self.role_arn = role_arn
-        # The suffix for the exported files.
+        # The suffix of the OSS object.
         self.suffix = suffix
-        # The time zone used for the path format. For more information, see [Time zones](https://help.aliyun.com/document_detail/375323.html).
+        # The time zone. For more information, see [Time zone list](https://help.aliyun.com/document_detail/375323.html).
         self.time_zone = time_zone
 
     def validate(self):
@@ -177,8 +182,14 @@ class OSSExportConfigurationSink(DaraModel):
         if self.delay_seconds is not None:
             result['delaySeconds'] = self.delay_seconds
 
+        if self.enable_dynamic_partition is not None:
+            result['enableDynamicPartition'] = self.enable_dynamic_partition
+
         if self.endpoint is not None:
             result['endpoint'] = self.endpoint
+
+        if self.error_output_prefix is not None:
+            result['errorOutputPrefix'] = self.error_output_prefix
 
         if self.path_format is not None:
             result['pathFormat'] = self.path_format
@@ -226,8 +237,14 @@ class OSSExportConfigurationSink(DaraModel):
         if m.get('delaySeconds') is not None:
             self.delay_seconds = m.get('delaySeconds')
 
+        if m.get('enableDynamicPartition') is not None:
+            self.enable_dynamic_partition = m.get('enableDynamicPartition')
+
         if m.get('endpoint') is not None:
             self.endpoint = m.get('endpoint')
+
+        if m.get('errorOutputPrefix') is not None:
+            self.error_output_prefix = m.get('errorOutputPrefix')
 
         if m.get('pathFormat') is not None:
             self.path_format = m.get('pathFormat')

@@ -19,6 +19,8 @@ class GetDownloadJobResponseBody(DaraModel):
         # The download configuration.
         self.configuration = configuration
         # The creation time.
+        # 
+        # The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
         # The description.
         self.description = description
@@ -26,9 +28,9 @@ class GetDownloadJobResponseBody(DaraModel):
         self.display_name = display_name
         # The execution details.
         self.execution_details = execution_details
-        # The name of the download task.
+        # The name of the download job.
         self.name = name
-        # The status of the download task.
+        # The status of the download job.
         self.status = status
 
     def validate(self):
@@ -108,9 +110,9 @@ class GetDownloadJobResponseBodyExecutionDetails(DaraModel):
         self.check_sum = check_sum
         # The error message of the download.
         self.error_message = error_message
-        # The execution time of the download.
+        # The execution time of the download, in milliseconds.
         self.execute_time = execute_time
-        # The download result link.
+        # The URL of the download result.
         self.file_path = file_path
         # The size of the downloaded file.
         self.file_size = file_size
@@ -194,9 +196,11 @@ class GetDownloadJobResponseBodyConfiguration(DaraModel):
         sink: main_models.GetDownloadJobResponseBodyConfigurationSink = None,
         to_time: int = None,
     ):
-        # Specifies whether to allow downloading incomplete data.
+        # Indicates whether incomplete data can be downloaded.
         self.allow_in_complete = allow_in_complete
-        # The start timestamp, in seconds.
+        # The start timestamp.
+        # 
+        # The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.from_time = from_time
         # The source Logstore.
         self.logstore = logstore
@@ -206,7 +210,9 @@ class GetDownloadJobResponseBodyConfiguration(DaraModel):
         self.query = query
         # The export configuration.
         self.sink = sink
-        # The end timestamp, in seconds.
+        # The end timestamp.
+        # 
+        # The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.to_time = to_time
 
     def validate(self):
@@ -283,11 +289,11 @@ class GetDownloadJobResponseBodyConfigurationSink(DaraModel):
         self.compression_type = compression_type
         # The format of the downloaded file.
         self.content_type = content_type
-        # The file prefix used when downloading logs to the user\\"s OSS bucket.
+        # The file prefix used when logs are downloaded to the user bucket.
         self.prefix = prefix
-        # The ARN of the RAM role used for the download.
+        # The ARN of the role used for the download.
         self.role_arn = role_arn
-        # Fixed value: AliyunOSS.
+        # The value is fixed to AliyunOSS.
         self.type = type
 
     def validate(self):

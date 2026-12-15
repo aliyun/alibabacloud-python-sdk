@@ -12,17 +12,17 @@ class GetHistogramsRequest(DaraModel):
         to: int = None,
         topic: str = None,
     ):
-        # The start time of the subinterval. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
         # This parameter is required.
         self.from_ = from_
-        # The query statement. Only query statements are supported. Analytic statements are not supported. For more information about the query syntax, see [Query syntax](https://help.aliyun.com/document_detail/43772.html).
+        # The query statement. Only query statements are supported. Analytic statements are not supported. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/43772.html).
         self.query = query
-        # The end time of the subinterval. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
         # This parameter is required.
         self.to = to
-        # The topic of the logs.
+        # The topic of the log.
         self.topic = topic
 
     def validate(self):

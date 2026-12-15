@@ -12,17 +12,17 @@ class PullLogsRequest(DaraModel):
         end_cursor: str = None,
         query: str = None,
     ):
-        # The number of LogGroups to return. The value must be an integer from 1 to 1000.
+        # The maximum number of log groups to return. Minimum value: 1. Maximum value: 1000.
         # 
         # This parameter is required.
         self.count = count
-        # The cursor that specifies the start position from which to read data.
+        # The cursor that indicates the start position from which to read data.
         # 
         # This parameter is required.
         self.cursor = cursor
-        # The cursor that specifies the end position at which to stop reading data.
+        # The end cursor that indicates the position at which to stop reading data. The data at this position is not included.
         self.end_cursor = end_cursor
-        # The filter statement in the Structured Process Language (SPL) syntax. For more information, see [SPL instructions](https://help.aliyun.com/document_detail/2536530.html).
+        # The filter statement in SPL syntax. For more information, see [SPL instructions](https://help.aliyun.com/document_detail/2536530.html).
         self.query = query
 
     def validate(self):

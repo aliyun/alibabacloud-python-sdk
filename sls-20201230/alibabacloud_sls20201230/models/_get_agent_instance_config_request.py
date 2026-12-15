@@ -11,7 +11,7 @@ class GetAgentInstanceConfigRequest(DaraModel):
         self,
         attributes: Dict[str, str] = None,
     ):
-        # The owner of the process-level configuration.
+        # The process-level configuration ownership.
         self.attributes = attributes
 
     def validate(self):

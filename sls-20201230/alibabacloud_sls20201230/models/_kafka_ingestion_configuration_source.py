@@ -31,59 +31,59 @@ class KafkaIngestionConfigurationSource(DaraModel):
         vpc_id: str = None,
         vswitch_id: str = None,
     ):
-        # A list of bootstrap servers for the Kafka cluster, formatted as `host1:port1,host2:port2`.
+        # The bootstrap servers.
         # 
         # This parameter is required.
         self.bootstrap_servers = bootstrap_servers
-        # The authentication and communication protocol settings in JSON format. For example, you can use this parameter to configure SASL authentication.
+        # The communication protocol.
         self.communication = communication
-        # The ID of the Kafka consumer group.
+        # The consumer group.
         self.consumer_group = consumer_group
-        # The default time source to use if timestamp extraction from the log data fails. Valid values are `system` (the time of the ingestion server) and `kafka` (the timestamp from the Kafka message).
+        # The default time source.
         self.default_time_source = default_time_source
-        # Specifies whether to add Simple Log Service (SLS) context fields, such as `__topic__` and `__partition__`, to each log entry.
+        # Specifies whether to enable the log context.
         self.enable_sls_context = enable_sls_context
-        # Specifies whether to enable NAT for VPC connections. Set this to `true` if your Kafka cluster is in a VPC and requires NAT for access.
+        # Specifies whether to use VPC NAT.
         self.enable_vpc_nat = enable_vpc_nat
-        # The character encoding of the message. This parameter applies only when `valueType` is `text`.
+        # The encoding format.
         # 
         # This parameter is required.
         self.encoding = encoding
-        # The data format configuration.
+        # The format.
         self.format = format
-        # The starting position for data consumption. Valid values: `earliest` and `latest`.
+        # The start position.
         # 
         # This parameter is required.
         self.from_position = from_position
-        # Custom DNS resolutions in JSON format. Use this parameter to map hostnames to IP addresses.
+        # The private domain resolution.
         self.name_resolutions = name_resolutions
-        # Specifies whether to parse a message as a JSON array. If `true`, each element in the array becomes a separate log entry. This parameter applies only when `valueType` is `json`.
+        # Specifies whether to parse array elements.
         # 
         # This parameter is required.
         self.parse_array = parse_array
-        # The ID of the ingestion processor.
+        # The write processor ID.
         self.processor_id = processor_id
-        # The ID of the security group to associate with the ingestion source. This parameter is required when connecting to a Kafka cluster in a VPC. Separate multiple IDs with a comma (`,`).
+        # The security groups.
         self.security_groups = security_groups
-        # The field that contains the log timestamp. This parameter applies only when `valueType` is `json`.
+        # The time field.
         self.time_field = time_field
-        # The format of the timestamp. For example, you can set this to `epoch` for a Unix timestamp.
+        # The time field format.
         self.time_format = time_format
-        # The regular expression for extracting the timestamp from the field specified by `timeField`.
+        # The regular expression for time extraction.
         self.time_pattern = time_pattern
-        # The time zone of the timestamp, such as `+0800`.
+        # The time zone.
         self.time_zone = time_zone
-        # The Kafka topics to subscribe to. Separate multiple topics with a comma (`,`).
+        # The topic list.
         # 
         # This parameter is required.
         self.topics = topics
-        # The format of the message value. Valid values: `text` and `json`.
+        # The data format.
         # 
         # This parameter is required.
         self.value_type = value_type
-        # The ID of the VPC that contains the Kafka cluster.
+        # vpcId
         self.vpc_id = vpc_id
-        # The ID of the VSwitch in the specified VPC. This parameter is required when connecting to a Kafka cluster in a VPC.
+        # Vswitch Id
         self.vswitch_id = vswitch_id
 
     def validate(self):

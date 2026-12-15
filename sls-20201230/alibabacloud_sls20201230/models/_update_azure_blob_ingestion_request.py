@@ -13,17 +13,17 @@ class UpdateAzureBlobIngestionRequest(DaraModel):
         display_name: str = None,
         schedule: main_models.Schedule = None,
     ):
-        # The updated configuration for the Azure Blob ingestion task.
+        # The Azure Blob ingestion configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The updated description for the Azure Blob ingestion task.
+        # The description of the task.
         self.description = description
-        # The updated display name for the Azure Blob ingestion task.
+        # The display name of the Azure Blob task.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The updated ingestion schedule.
+        # The scheduling type. This parameter is not required by default.
         self.schedule = schedule
 
     def validate(self):

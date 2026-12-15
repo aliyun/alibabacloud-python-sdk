@@ -14,11 +14,11 @@ class ListOSSIngestionsResponseBody(DaraModel):
         results: List[main_models.OSSIngestion] = None,
         total: int = None,
     ):
-        # The number of OSS import tasks returned in this response.
+        # The number of OSS import jobs returned.
         self.count = count
-        # A list of OSS import tasks.
+        # The list of OSS import jobs.
         self.results = results
-        # The total number of OSS import tasks in the Project.
+        # The total number of OSS import jobs in the specified project.
         self.total = total
 
     def validate(self):

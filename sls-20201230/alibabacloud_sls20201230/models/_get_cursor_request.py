@@ -9,7 +9,7 @@ class GetCursorRequest(DaraModel):
         self,
         from_: str = None,
     ):
-        # A point in time. This can be a UNIX timestamp or the string `begin` or `end`.
+        # The time point (UNIX timestamp) or the string `begin` or `end`.
         # 
         # This parameter is required.
         self.from_ = from_

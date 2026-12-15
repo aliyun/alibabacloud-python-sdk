@@ -10,9 +10,9 @@ class ListMachinesRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The line from which the query starts. Default value: 0.
+        # The start row of the query. Default value: 0.
         self.offset = offset
-        # The number of entries per page. Default value: 100. Maximum value: 500.
+        # The number of entries per page in a paged query. Default value: 100. Maximum value: 500.
         self.size = size
 
     def validate(self):

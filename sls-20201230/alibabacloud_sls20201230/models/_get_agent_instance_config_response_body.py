@@ -17,17 +17,21 @@ class GetAgentInstanceConfigResponseBody(DaraModel):
         gray_configs: List[main_models.AgentInstanceConfigGrayConfigs] = None,
         last_modify_time: int = None,
     ):
-        # The owner of the configuration for the process.
+        # The process-level configuration ownership.
         self.attributes = attributes
-        # The default configuration.
+        # The default configurations.
         self.config = config
-        # The type of the process-level configuration.
+        # The process-level configuration type.
         self.config_type = config_type
-        # The time when the configuration was created.
+        # The creation time.
+        # 
+        # The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
-        # The canary release configurations.
+        # The grayscale configuration.
         self.gray_configs = gray_configs
-        # The time when the configuration was last modified.
+        # The modification time.
+        # 
+        # The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
         self.last_modify_time = last_modify_time
 
     def validate(self):

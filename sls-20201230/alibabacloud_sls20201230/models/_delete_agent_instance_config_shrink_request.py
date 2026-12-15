@@ -9,7 +9,7 @@ class DeleteAgentInstanceConfigShrinkRequest(DaraModel):
         self,
         attributes_shrink: str = None,
     ):
-        # The process to which the configuration applies.
+        # The ownership of the process-level configuration.
         self.attributes_shrink = attributes_shrink
 
     def validate(self):

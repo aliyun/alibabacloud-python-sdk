@@ -12,13 +12,13 @@ class PutIngestProcessorRequest(DaraModel):
         description: str = None,
         display_name: str = None,
     ):
-        # The configuration of the ingest processor.
+        # The configuration details of the write processor.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the ingest processor.
+        # The description of the write processor.
         self.description = description
-        # The display name of the ingest processor.
+        # The display name of the write processor.
         # 
         # This parameter is required.
         self.display_name = display_name

@@ -14,9 +14,9 @@ class ListDownloadJobsResponseBody(DaraModel):
         results: List[main_models.ListDownloadJobsResponseBodyResults] = None,
         total: int = None,
     ):
-        # The number of log download tasks returned in the current request.
+        # The number of log download tasks listed in the current response.
         self.count = count
-        # The list of log download tasks.
+        # The array of returned log download tasks.
         self.results = results
         # The total number of records.
         self.total = total
@@ -74,7 +74,7 @@ class ListDownloadJobsResponseBodyResults(DaraModel):
     ):
         # The download configuration.
         self.configuration = configuration
-        # The creation time of the log download task.
+        # The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
         # The description of the log download task.
         self.description = description
@@ -84,7 +84,7 @@ class ListDownloadJobsResponseBodyResults(DaraModel):
         self.execution_details = execution_details
         # The name of the log download task.
         self.name = name
-        # The task status.
+        # The status of the task.
         self.status = status
 
     def validate(self):
@@ -160,19 +160,19 @@ class ListDownloadJobsResponseBodyResultsExecutionDetails(DaraModel):
         notice: str = None,
         progress: int = None,
     ):
-        # The file ETag.
+        # The ETag of the file.
         self.check_sum = check_sum
-        # The download error message.
+        # The error message of the download.
         self.error_message = error_message
-        # The download execution time.
+        # The execution time of the download. Unit: milliseconds.
         self.execute_time = execute_time
-        # The download result link.
+        # The URL of the download result.
         self.file_path = file_path
-        # The download file size.
+        # The size of the downloaded file.
         self.file_size = file_size
         # The number of downloaded log entries.
         self.log_count = log_count
-        # The notification information.
+        # The notification message.
         self.notice = notice
         # The download progress.
         self.progress = progress
@@ -252,17 +252,17 @@ class ListDownloadJobsResponseBodyResultsConfiguration(DaraModel):
     ):
         # Specifies whether to allow downloading incomplete results.
         self.allow_in_complete = allow_in_complete
-        # The start timestamp, in seconds.
+        # The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.from_time = from_time
         # The source Logstore.
         self.logstore = logstore
-        # Indicates whether PowerSQL is enabled.
+        # Specifies whether PowerSQL is enabled.
         self.power_sql = power_sql
         # The query statement.
         self.query = query
-        # The log download task configuration.
+        # The export configuration for the log download task.
         self.sink = sink
-        # The end timestamp, in seconds.
+        # The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.to_time = to_time
 
     def validate(self):
@@ -337,13 +337,13 @@ class ListDownloadJobsResponseBodyResultsConfigurationSink(DaraModel):
         self.bucket = bucket
         # The compression format.
         self.compression_type = compression_type
-        # The download file format.
+        # The format of the downloaded file.
         self.content_type = content_type
-        # The file prefix used when downloading to the user\\"s OSS bucket.
+        # The file prefix used when downloading files to the user\"s OSS bucket.
         self.prefix = prefix
-        # The ARN of the RAM role used for the download.
+        # The ARN of the role used for downloading.
         self.role_arn = role_arn
-        # Fixed value: AliyunOSS.
+        # The destination type. Fixed value: AliyunOSS.
         self.type = type
 
     def validate(self):

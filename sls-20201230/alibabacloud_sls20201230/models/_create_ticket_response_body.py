@@ -9,7 +9,7 @@ class CreateTicketResponseBody(DaraModel):
         self,
         ticket: str = None,
     ):
-        # The ticket that is used for logon-free access.
+        # The passwordless ticket.
         self.ticket = ticket
 
     def validate(self):

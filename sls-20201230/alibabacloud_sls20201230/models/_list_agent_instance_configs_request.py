@@ -11,9 +11,9 @@ class ListAgentInstanceConfigsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The type of the process-level configuration.
+        # The type of process-level configuration.
         self.config_type = config_type
-        # The start row of the query. Default value: 0.
+        # The starting row of the query. Default value: 0.
         self.offset = offset
         # The number of entries to return. Default value: 500.
         self.size = size

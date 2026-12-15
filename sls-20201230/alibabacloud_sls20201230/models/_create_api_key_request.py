@@ -13,9 +13,9 @@ class CreateApiKeyRequest(DaraModel):
         api_key_name: str = None,
         description: str = None,
     ):
-        # The list of Logstores that the API key is allowed to write to.
+        # The list of Logstores to which data can be written.
         self.allowed_stores = allowed_stores
-        # The API key name.
+        # The name of the API key.
         self.api_key_name = api_key_name
         # The description.
         self.description = description

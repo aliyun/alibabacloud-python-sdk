@@ -65,11 +65,11 @@ class ListAiToolsResponseBody(DaraModel):
         name: str = None,
         description: str = None,
     ):
-        # The fields of the tool.
+        # The tool fields.
         self.fields = fields
-        # The name of the tool.
+        # The tool name.
         self.name = name
-        # The description of the tool.
+        # The tool description.
         self.description = description
 
     def validate(self):
@@ -122,17 +122,17 @@ class ListAiToolsResponseBodyFields(DaraModel):
         example: str = None,
         description: str = None,
     ):
-        # The name of the field.
+        # The field name.
         self.name = name
-        # The valid values for the field.
+        # The optional values for the field.
         self.option = option
-        # Indicates whether the field is required.
+        # Specifies whether the field is required.
         self.required = required
-        # The type of the field.
+        # The field type.
         self.type = type
-        # An example of the field.
+        # Field sample
         self.example = example
-        # The description of the field.
+        # The field description.
         self.description = description
 
     def validate(self):

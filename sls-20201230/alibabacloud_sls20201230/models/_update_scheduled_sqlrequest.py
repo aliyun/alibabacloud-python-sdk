@@ -13,17 +13,17 @@ class UpdateScheduledSQLRequest(DaraModel):
         display_name: str = None,
         schedule: main_models.Schedule = None,
     ):
-        # The task configuration.
+        # The configuration of the job.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the task.
+        # The description of the job.
         self.description = description
-        # The display name of the task.
+        # The display name of the job.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The scheduling configuration of the task.
+        # The scheduling configuration of the job.
         # 
         # This parameter is required.
         self.schedule = schedule

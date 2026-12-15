@@ -25,30 +25,27 @@ class CreateLogStoreRequest(DaraModel):
         telemetry_type: str = None,
         ttl: int = None,
     ):
-        # Specifies whether to record the source **public IP address** and the **server reception time**. Default value: false.
+        # Specifies whether to record the **public IP address** and **log receiving time**. Default value: false.
         # 
-        # - true: Log Service automatically appends the public IP address of the source device and the server reception time to the Tag field of logs.
-        # 
-        # - false: Log Service does not append the source public IP address or the server reception time.
+        # - true: enables the feature to record the public IP address and log receiving time. After this feature is enabled, Simple Log Service automatically adds the public IP address of the device from which the logs originate and the time when the logs arrive at the server to the tag field of the logs.
+        # - false: disables the feature to record the public IP address and log receiving time.
         self.append_meta = append_meta
-        # Specifies whether to enable automatic shard splitting. If you set this parameter to true, Log Service automatically splits a shard to increase write throughput when the write traffic to the shard continuously exceeds the service limit. If you enable automatic shard splitting, you must also specify `maxSplitShard`.
+        # Specifies whether to enable automatic sharding. After this feature is enabled, if the log write traffic continuously exceeds the limit, automatic sharding is triggered to improve the write capacity. When you enable automatic sharding, you must configure the maxSplitShard parameter.
         self.auto_split = auto_split
+        # Specifies whether to enable log modification and deletion.
         self.enable_modify = enable_modify
-        # Specifies whether to enable WebTracking. The default value is false. This feature lets you collect and analyze user behavior data from browsers or mini programs, such as page views, purchase history, and dwell time.
+        # Specifies whether to enable the WebTracking feature. Default value: false. You can use the WebTracking feature to collect and analyze user behavior data in browsers or mini programs, such as page views, purchase records, and time on site.
         self.enable_tracking = enable_tracking
-        # The encryption configuration. This data structure includes the `enable`, `encrypt_type`, and `user_cmk_info` parameters. For more information, see [EncryptConf](https://help.aliyun.com/document_detail/409461.html).
+        # The encryption configuration structure, which includes the enable, encrypt_type, and user_cmk_info parameters. For more information, see [EncryptConf](https://help.aliyun.com/document_detail/409461.html).
         # 
-        # Example 1 (Enable default encryption):
-        # 
+        # Example 1 (Enable default encryption configuration):
         # ```
         # {
         #     "enable": true,
         #     "encrypt_conf": "default"
         # }
         # ```
-        # 
         # Example 2 (Enable BYOK encryption):
-        # 
         # ```
         # {
         #     "enable": true,
@@ -61,69 +58,59 @@ class CreateLogStoreRequest(DaraModel):
         # }
         # ```
         self.encrypt_conf = encrypt_conf
-        # The retention period of data in the hot storage tier of the Logstore, in days. The value must be an integer from 7 to the value of `ttl`. If you do not specify this parameter, data is stored in the hot storage tier for the entire data retention period specified by `ttl`.
+        # The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The maximum value cannot exceed the value of the ttl parameter. By default, all data is stored in the hot tier within the ttl period.
         # 
-        # After the hot storage retention period expires, data is moved to the Infrequent Access (IA) storage tier. To enable IA storage, you must set the hot storage retention period to at least 7 days. For more information, see [Smart Tiered Storage](https://help.aliyun.com/document_detail/308645.html).
+        # When the storage time of data exceeds the configured hot data retention period, the data is transitioned to the infrequent access (IA) tier. When you enable the IA tier, the hot data retention period must be at least 7 days. For more information, see [Intelligent tiering](https://help.aliyun.com/document_detail/308645.html).
         # 
         # Examples:
-        # 
-        # - Scenario 1 (Store data in the hot storage tier for 30 days): `{"ttl": 30}` or `{"ttl": 30, "hot_ttl": 30}`
-        # 
-        # - Scenario 2 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
+        # - Scenario 1 (Enable only the hot tier for 30 days): `{"ttl": 30}` or `{"ttl": 30, "hot_ttl": 30}`
+        # - Scenario 2 (Enable the hot tier for 7 days and the IA tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
         self.hot_ttl = hot_ttl
-        # The retention period for Infrequent Access (IA) storage, in days. While this parameter has no minimum value, data must remain in the IA storage tier for at least 30 days before it can be moved to archive storage.
+        # The IA tier. No minimum retention period is required, but data must be retained for at least 30 days before being transitioned to the archive tier.
         # 
-        # If the total retention period (`ttl`) is longer than the sum of the hot storage period (`hot_ttl`) and the IA storage period (`infrequentAccessTTL`), the remaining time is the archive storage period.
+        # When the log retention period is greater than the sum of the hot tier retention period and the IA tier retention period, the remaining retention period is applied to the archive tier.
         # 
         # Examples:
-        # 
-        # - Scenario 1 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
-        # 
-        # - Scenario 2 (Store data in the hot storage tier for 7 days, in the IA storage tier for 30 days, and in the archive storage tier for 60 days): `{"ttl": 97, "hot_ttl": 7, "infrequentAccessTTL": 30}`
-        # 
-        # - Scenario 3 (Store data in the hot storage tier for 60 days and in the archive storage tier for 60 days, with the IA storage period being 0 days): `{"ttl": 120, "hot_ttl": 60, "infrequentAccessTTL": 0}`
+        # - Scenario 1 (Enable the hot tier for 7 days and the IA tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
+        # - Scenario 2 (Enable the hot tier for 7 days, the IA tier for 30 days, and the archive tier for 60 days): `{"ttl": 97, "hot_ttl": 7, "infrequentAccessTTL": 30}`
+        # - Scenario 3 (Enable the hot tier for 60 days, the IA tier for 0 days, and the archive tier for 60 days): `{"ttl": 120, "hot_ttl": 60, "infrequentAccessTTL": 0}`
         self.infrequent_access_ttl = infrequent_access_ttl
-        # The name of the Logstore. The name must meet the following requirements:
+        # The name of the Logstore. The name must meet the following rules:
         # 
-        # - The name must be unique within a project.
-        # 
+        # - The Logstore name must be unique within the same project.
         # - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # 
         # - The name must start and end with a lowercase letter or a digit.
-        # 
-        # - The name must be 2 to 63 characters long.
+        # - The name must be 2 to 63 characters in length.
         # 
         # This parameter is required.
         self.logstore_name = logstore_name
-        # The maximum number of shards after an automatic split. The value must be an integer from 1 to 256.
+        # The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 256.
         # 
-        # > This parameter is required if you set `autoSplit` to true.
+        # > This parameter is required when the autoSplit parameter is set to true.
         self.max_split_shard = max_split_shard
-        # Log Service provides two types of Logstores: standard and query.
+        # Simple Log Service provides two types of Logstores: Standard and Query.
         # 
-        # - **standard**: Supports end-to-end data analytics. This mode is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.
-        # 
-        # - **query**: Supports high-performance queries. The index traffic cost is approximately half that of the standard mode, but SQL analysis is not supported. This mode is suitable for scenarios that involve large volumes of data, long retention periods such as weeks or months, and do not require SQL-based analysis.
+        # - **standard**: supports the all-in-one data analytics feature of Simple Log Service. It is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.
+        # - **query**: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long storage periods (weeks or months), and no log analysis requirements.
         self.mode = mode
-        # The ID of the IngestProcessor.
+        # The ID of the write processor.
         self.processor_id = processor_id
-        # The ID of the resource group to which the Logstore belongs.
+        # The ID of the resource group. After you specify this parameter, the Logstore is associated with the resource group.
         self.resource_group_id = resource_group_id
         # The number of shards.
         # 
-        # > You cannot update the shard count with this operation. To do so, call the SplitShard or MergeShards operation.
+        # > This operation does not support updating the number of shards. You can modify the number of shards only by calling the SplitShard or MergeShards operation.
         # 
         # This parameter is required.
         self.shard_count = shard_count
-        # The configuration for hash-based writes. When you write data, logs are stored in a shard that is selected based on the configured hash-based sharding policy. Before you configure this parameter, make sure that the hash ranges of the shards are evenly distributed. Improper configuration may affect write performance. Configure this parameter with caution.
+        # The hash write configuration. When data is written, logs are routed to shards based on the configured hash policy. Before configuration, ensure that the hash ranges of the shards are even. This may affect the write capacity, so configure it with caution.
         self.sharding_policy = sharding_policy
-        # The type of observable data. Default value: log data. Valid values:
+        # The observable data type. Default value: log data. Valid values:
         # 
         # - **None**: log data. This is the default value.
-        # 
-        # - **Metrics**: Metrics data.
+        # - **Metrics**: time series data.
         self.telemetry_type = telemetry_type
-        # The data retention period in days. Valid values: 1 to 3,650. If you set this parameter to 3,650, data is stored permanently.
+        # The data retention period. Unit: days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.
         # 
         # This parameter is required.
         self.ttl = ttl

@@ -66,21 +66,21 @@ class GetHistogramsResponseBody(DaraModel):
         count: int = None,
         progress: str = None,
     ):
-        # The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
-        # The time interval follows the left-closed, right-open principle. The interval includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
+        # The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
         self.from_ = from_
-        # The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
-        # The time interval follows the left-closed, right-open principle. The interval includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
+        # The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
         self.to = to
-        # The number of logs queried in the subinterval.
+        # The number of queried log entries in the subinterval.
         self.count = count
-        # Indicates whether the query results in the subinterval are complete.
+        # Indicates whether the query result in the subinterval is complete. Valid values:
         # 
-        # Complete: The query is complete and the returned results are complete.
+        # - Complete: The query is complete, and the returned result is complete.
         # 
-        # Incomplete: The query is complete but the returned results are incomplete. Repeat the request to obtain complete results.
+        # - Incomplete: The query is complete, but the returned result is incomplete. Repeat the request to obtain the complete result.
         self.progress = progress
 
     def validate(self):

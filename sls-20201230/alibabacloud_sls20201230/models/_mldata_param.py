@@ -23,23 +23,23 @@ class MLDataParam(DaraModel):
     ):
         # The unique identifier of the data.
         self.annotationdata_id = annotationdata_id
-        # The annotations of the data.
+        # The annotation information.
         self.annotations = annotations
-        # The configurations of the data.
+        # The configuration information of the data.
         self.config = config
         # The creation time.
         self.create_time = create_time
-        # The hash value of the data.
+        # The hash value of the data content.
         self.data_hash = data_hash
         # The ID of the associated dataset.
         self.dataset_id = dataset_id
         # The last modification time.
         self.last_modify_time = last_modify_time
-        # The model preview results.
+        # The model preview result information.
         self.predictions = predictions
         # The data source.
         self.value = value
-        # The type of the data source.
+        # The data source format.
         self.value_type = value_type
 
     def validate(self):

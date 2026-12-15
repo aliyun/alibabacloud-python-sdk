@@ -9,7 +9,7 @@ class GetMaterializedViewRequest(DaraModel):
         self,
         return_status: bool = None,
     ):
-        # Specifies whether to return the materialized view status information.
+        # Specifies whether to return the status information of the materialized view.
         self.return_status = return_status
 
     def validate(self):

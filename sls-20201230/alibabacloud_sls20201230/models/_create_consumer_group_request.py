@@ -19,7 +19,7 @@ class CreateConsumerGroupRequest(DaraModel):
         # 
         # - true
         # 
-        #   - In a shard, data is consumed in ascending order based on the value of the \\*\\*__tag__:__receive_time__\\*\\* field.
+        #   - In a shard, data is consumed in ascending order based on the value of the \*\*__tag__:__receive_time__\*\* field.
         # 
         #   - If a shard is split, data in the original shard is consumed first. Then, data in the new shards is consumed at the same time.
         # 

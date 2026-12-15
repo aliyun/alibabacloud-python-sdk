@@ -22,17 +22,17 @@ class ESIngestionConfigurationSource(DaraModel):
         username: str = None,
         vpc_id: str = None,
     ):
-        # The URL of the service instance.
+        # The service instance URL.
         # 
         # This parameter is required.
         self.bootstrap_servers = bootstrap_servers
-        # The import mode.
+        # The import mode. Valid values: historical and incremental.
         # 
         # This parameter is required.
         self.connector_mode = connector_mode
         # The end time.
         self.end_time = end_time
-        # The list of ES indexes.
+        # The Elasticsearch index list.
         # 
         # This parameter is required.
         self.index = index
@@ -40,13 +40,13 @@ class ESIngestionConfigurationSource(DaraModel):
         # 
         # This parameter is required.
         self.max_data_delay_sec = max_data_delay_sec
-        # The interval in seconds for checking new data.
+        # The interval for checking new data, in seconds.
         # 
         # This parameter is required.
         self.min_frag_range_sec = min_frag_range_sec
-        # The password for the ES user.
+        # The Elasticsearch password.
         self.password = password
-        # The ES query.
+        # The Elasticsearch query.
         # 
         # This parameter is required.
         self.query = query
@@ -54,13 +54,13 @@ class ESIngestionConfigurationSource(DaraModel):
         self.start_time = start_time
         # The time field.
         self.time_field_name = time_field_name
-        # The format of the time field.
+        # The time field format.
         self.time_format = time_format
         # The time zone of the time field.
         self.time_zone = time_zone
-        # The username for ES.
+        # The Elasticsearch username.
         self.username = username
-        # The ID of the VPC instance.
+        # The VPC-connected instance ID.
         self.vpc_id = vpc_id
 
     def validate(self):

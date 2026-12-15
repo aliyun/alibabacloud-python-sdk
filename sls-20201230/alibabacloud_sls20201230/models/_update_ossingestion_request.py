@@ -13,17 +13,17 @@ class UpdateOSSIngestionRequest(DaraModel):
         display_name: str = None,
         schedule: main_models.Schedule = None,
     ):
-        # The configuration of the OSS import task.
+        # The OSS import configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the OSS import task.
+        # The description of the OSS import job.
         self.description = description
-        # The display name of the OSS import task.
+        # The display name of the OSS import job.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The schedule of the task. This parameter is optional. To run the task at a fixed time, such as 08:00 every Monday, use a cron expression.
+        # The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.
         self.schedule = schedule
 
     def validate(self):

@@ -11,8 +11,11 @@ class ListMaterializedViewsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
+        # The name of the materialized view.
         self.name = name
+        # The starting row of the query.
         self.offset = offset
+        # Specifies the number of items to query.
         self.size = size
 
     def validate(self):

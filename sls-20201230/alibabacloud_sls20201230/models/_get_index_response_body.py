@@ -21,25 +21,25 @@ class GetIndexResponseBody(DaraModel):
         storage: str = None,
         ttl: int = None,
     ):
-        # The type of the index.
+        # The index type.
         self.index_mode = index_mode
-        # The configurations of field indexes. A field index is in the key-value format in which the key specifies the name of the field and the value specifies the index configuration of the field.
+        # The field index configurations. The key is the field name, and the value is the index configuration.
         self.keys = keys
-        # The time when the index configurations were last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The last time when the index was updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.last_modify_time = last_modify_time
-        # The configurations of full-text indexes.
+        # The full-text index configurations.
         self.line = line
-        # Indicates whether the log clustering feature is enabled.
+        # Specifies whether LogReduce is enabled.
         self.log_reduce = log_reduce
-        # The fields in the blacklist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+        # The blacklist of fields filtered out by LogReduce. This parameter takes effect only when LogReduce is enabled.
         self.log_reduce_black_list = log_reduce_black_list
-        # The fields in the whitelist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+        # The whitelist of fields filtered by LogReduce. This parameter takes effect only when LogReduce is enabled.
         self.log_reduce_white_list = log_reduce_white_list
-        # The maximum length of a field value that can be retained. Default value: 2048. Unit: bytes. The default value is equal to 2 KB. You can change the value of the max_text_len parameter. Valid values: 64 to 16384. Unit: bytes.
+        # The default maximum length of a field value in Simple Log Service is 2,048 bytes, which is 2 KB. To modify the maximum length of a field value, you can set the maximum length of a statistical field (text). Valid values: 64 to 16384. Unit: bytes.
         self.max_text_len = max_text_len
         # The storage type. The value is fixed as pg.
         self.storage = storage
-        # The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: day.
+        # The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: days.
         # 
         # This parameter is required.
         self.ttl = ttl
@@ -138,23 +138,19 @@ class GetIndexResponseBodyLine(DaraModel):
         include_keys: List[str] = None,
         token: List[str] = None,
     ):
-        # Indicates whether case sensitivity is enabled. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Specifies whether the index is case-sensitive. Valid values:
+        #   - true: The index is case-sensitive.
+        #   - false: The index is not case-sensitive.
         self.case_sensitive = case_sensitive
-        # Indicates whether Chinese characters are included. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Specifies whether the index contains Chinese characters. Valid values:
+        # - true: The index contains Chinese characters.
+        # - false: The index does not contain Chinese characters.
         self.chn = chn
-        # The excluded fields.
+        # The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
         self.exclude_keys = exclude_keys
-        # The included fields.
+        # The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
         self.include_keys = include_keys
-        # The delimiters.
+        # The list of delimiters.
         # 
         # This parameter is required.
         self.token = token

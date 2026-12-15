@@ -31,9 +31,11 @@ class Project(DaraModel):
         # 
         # This parameter is required.
         self.description = description
+        # The internal endpoint.
         self.internal_endpoint = internal_endpoint
+        # The public network access endpoint.
         self.internet_endpoint = internet_endpoint
-        # The time when the project was last modified.
+        # The time when the project was last updated.
         self.last_modify_time = last_modify_time
         # The Alibaba Cloud account to which the project belongs.
         self.owner = owner
@@ -41,18 +43,18 @@ class Project(DaraModel):
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The project quota.
+        # project quota
         self.quota = quota
-        # Indicates whether the recycle bin is enabled.
+        # Specifies whether the recycle bin is enabled.
         self.recycle_bin_enabled = recycle_bin_enabled
         # The region to which the project belongs.
         self.region = region
         # The ID of the resource group to which the project belongs.
         self.resource_group_id = resource_group_id
-        # The status of the project. Valid values:
+        # The status of the project.
         # 
-        # - Normal: Normal.
-        # - Disable: Disabled.
+        # - Normal: normal
+        # - Disable: disabled
         self.status = status
 
     def validate(self):

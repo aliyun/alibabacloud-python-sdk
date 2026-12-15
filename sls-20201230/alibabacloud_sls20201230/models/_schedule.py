@@ -14,17 +14,17 @@ class Schedule(DaraModel):
         time_zone: str = None,
         type: str = None,
     ):
-        # The cron expression.
+        # The cron expression when the scheduling type is Cron.
         self.cron_expression = cron_expression
-        # The delay before a scheduled task is executed, in seconds (s).
+        # The delayed execution time for scheduled tasks, in seconds.
         self.delay = delay
-        # The fixed interval.
+        # The fixed interval when the scheduling type is FixedRate.
         self.interval = interval
-        # Specifies whether to execute the scheduled task immediately.
+        # Specifies whether the scheduled task is executed immediately.
         self.run_immediately = run_immediately
-        # The time zone of the cron expression. If this parameter is left empty, the default time zone UTC+8 is used.
+        # The time zone of the cron expression. Default value: empty, which indicates UTC+8.
         self.time_zone = time_zone
-        # schedule type
+        # The scheduling type. Valid values: FixedRate and Cron.
         # 
         # This parameter is required.
         self.type = type

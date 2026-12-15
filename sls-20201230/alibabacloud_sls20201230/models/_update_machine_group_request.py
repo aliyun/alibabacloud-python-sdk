@@ -16,7 +16,7 @@ class UpdateMachineGroupRequest(DaraModel):
         machine_identify_type: str = None,
         machine_list: List[str] = None,
     ):
-        # The attribute of the machine group. This parameter is empty by default.
+        # The attributes of the machine group. Default value: empty.
         self.group_attribute = group_attribute
         # The name of the machine group.
         # 
@@ -26,17 +26,15 @@ class UpdateMachineGroupRequest(DaraModel):
         self.group_type = group_type
         # The identifier type of the machine group. Valid values:
         # 
-        # - ip: The machine group uses IP addresses as identifiers.
-        # 
-        # - userdefined: The machine group uses custom identifiers.
+        # - ip: IP-based machine group.
+        # - userdefined: custom identifier-based machine group.
         # 
         # This parameter is required.
         self.machine_identify_type = machine_identify_type
-        # The identifiers of the machines in the machine group.
+        # The identifier information of the machine group.
         # 
-        # - If you set machineIdentifyType to ip, enter the IP addresses of the machines.
-        # 
-        # - If you set machineIdentifyType to userdefined, enter a custom identifier.
+        # - If machineIdentifyType is set to ip, specify the IP addresses of the servers.
+        # - If machineIdentifyType is set to userdefined, specify the custom identifiers.
         # 
         # This parameter is required.
         self.machine_list = machine_list
@@ -93,9 +91,9 @@ class UpdateMachineGroupRequestGroupAttribute(DaraModel):
         external_name: str = None,
         group_topic: str = None,
     ):
-        # The identifier of the external management system on which the machine group depends. This parameter is empty by default.
+        # The identifier of the external management system on which the machine group depends. Default value: empty.
         self.external_name = external_name
-        # The topic of the machine group. This parameter is empty by default.
+        # The topic of the machine group. Default value: empty.
         self.group_topic = group_topic
 
     def validate(self):

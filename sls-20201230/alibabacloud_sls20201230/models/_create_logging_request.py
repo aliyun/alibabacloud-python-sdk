@@ -13,11 +13,11 @@ class CreateLoggingRequest(DaraModel):
         logging_details: List[main_models.CreateLoggingRequestLoggingDetails] = None,
         logging_project: str = None,
     ):
-        # The configurations of service logs.
+        # The list of service log configurations.
         # 
         # This parameter is required.
         self.logging_details = logging_details
-        # The name of the project to which service logs are stored.
+        # The name of the project to which service logs are saved.
         # 
         # This parameter is required.
         self.logging_project = logging_project
@@ -62,27 +62,20 @@ class CreateLoggingRequestLoggingDetails(DaraModel):
         logstore: str = None,
         type: str = None,
     ):
-        # The name of the Logstore to which service logs of the type are stored.
+        # The name of the Logstore to which this type of service log is saved.
         # 
         # This parameter is required.
         self.logstore = logstore
-        # The type of service logs. Valid values:
+        # The type of the service log. Valid values:
         # 
-        # - consumergroup_log: the consumption delay logs of consumer groups.
-        # 
-        # - logtail_alarm: the alert logs of Logtail.
-        # 
-        # - operation_log: the operation logs.
-        # 
-        # - logtail_profile: the collection logs of Logtail.
-        # 
-        # - metering: the metering logs.
-        # 
-        # - logtail_status: the status logs of Logtail.
-        # 
-        # - scheduledsqlalert: the run logs of Scheduled SQL jobs.
-        # 
-        # - etl_alert: the run logs of data transformation jobs.
+        # - consumergroup_log: consumer group latency log
+        # - logtail_alarm: consumer group latency log
+        # - operation_log: Operation logs
+        # - logtail_profile: Logtail collection log
+        # - metering: metering log
+        # - logtail_status: Logtail status log
+        # - scheduled_sql_alert: Scheduled SQL job operational log
+        # - etl_alert: data transformation job operational log
         # 
         # This parameter is required.
         self.type = type

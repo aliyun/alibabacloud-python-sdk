@@ -9,7 +9,7 @@ class UpdateMetricStoreProcessorRequest(DaraModel):
         self,
         processor_name: str = None,
     ):
-        # The identifier of the ingest processor.
+        # The ID of the write processor.
         # 
         # This parameter is required.
         self.processor_name = processor_name

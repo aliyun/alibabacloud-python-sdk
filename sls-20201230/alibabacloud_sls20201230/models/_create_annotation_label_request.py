@@ -10,7 +10,7 @@ class CreateAnnotationLabelRequest(DaraModel):
         self,
         body: main_models.MLLabelParam = None,
     ):
-        # The struct of the annotation label table.
+        # The request struct for the tag table.
         self.body = body
 
     def validate(self):

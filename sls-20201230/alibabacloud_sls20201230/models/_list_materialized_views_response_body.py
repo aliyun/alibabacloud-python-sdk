@@ -13,8 +13,11 @@ class ListMaterializedViewsResponseBody(DaraModel):
         materialized_views: List[str] = None,
         total: int = None,
     ):
+        # The number of items returned on the current page.
         self.count = count
+        # The list of materialized views.
         self.materialized_views = materialized_views
+        # The total number of items.
         self.total = total
 
     def validate(self):

@@ -11,9 +11,9 @@ class ListDownloadJobsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The Logstore name.
+        # The name of the Logstore.
         self.logstore = logstore
-        # The start row of the query. Default value: 0.
+        # The starting line number for the query. Default value: 0.
         self.offset = offset
         # The number of log download tasks to retrieve in a single query.
         self.size = size

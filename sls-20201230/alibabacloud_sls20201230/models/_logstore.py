@@ -28,64 +28,62 @@ class Logstore(DaraModel):
         telemetry_type: str = None,
         ttl: int = None,
     ):
-        # Specifies whether to include the client\\"s public IP address in the log data. The default is false.
+        # Specifies whether to record public IP addresses. Default value: false.
         # 
-        # - true: Records the public IP address.
-        # 
-        # - false: Does not record the public IP address.
+        # - true: records public IP addresses.
+        # - false: does not record public IP addresses.
         self.append_meta = append_meta
-        # Specifies whether to enable auto split.
+        # Specifies whether to enable automatic sharding.
         # 
-        # - true: Enables auto split.
-        # 
-        # - false: Disables auto split.
+        # - true: Enables automatic sharding.
+        # - false: Disables automatic sharding.
         self.auto_split = auto_split
-        # The creation time of the Logstore, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+        # The time when the Logstore was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
+        # Specifies whether to enable the log modification and deletion feature.
         self.enable_modify = enable_modify
-        # Specifies whether to enable WebTracking. The default value is false.
+        # Specifies whether to enable the WebTracking feature. Default value: false.
         # 
-        # - true: Enables WebTracking.
-        # 
-        # - false: Disables WebTracking.
+        # - true: enables WebTracking.
+        # - false: disables WebTracking.
         self.enable_tracking = enable_tracking
         # The data encryption configuration.
         self.encrypt_conf = encrypt_conf
-        # The number of days to retain data in the hot storage tier. The minimum value is 30.
+        # The retention period of data in the hot tier of the Logstore. Minimum value: 30. Unit: days.
         self.hot_ttl = hot_ttl
-        # The number of days to retain data in the infrequent access storage tier.
+        # The retention period of data in the infrequent access (IA) tier.
         self.infrequent_access_ttl = infrequent_access_ttl
-        # The time the Logstore was last modified, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+        # The time when the Logstore was last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.last_modify_time = last_modify_time
         # The name of the Logstore.
         # 
         # This parameter is required.
         self.logstore_name = logstore_name
-        # The maximum number of shards that an auto split can create. Valid values: 1 to 64.
+        # The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 64.
         self.max_split_shard = max_split_shard
-        # Log Service provides two types of Logstores: Standard and Query.
+        # Simple Log Service provides two types of Logstores: Standard and Query.
         # 
-        # - **Standard**: Supports the full suite of Log Service data analysis features. This mode is ideal for real-time monitoring, interactive analysis, and building complete observability solutions.
-        # 
-        # - **Query**: Optimized for high-performance queries with indexing traffic costs that are approximately half those of the Standard mode. This mode does not support SQL analysis and is best for use cases involving large data volumes and long retention periods, where complex log analysis is not a requirement.
+        # - **standard**: supports the all-in-one data analytics feature of Simple Log Service and is suitable for scenarios such as real-time monitoring, interactive analysis, and building full-stack observability systems.
+        # - **query**: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long retention periods (weeks or months), and no log analysis requirements.
         self.mode = mode
-        # The IngestProcessor ID.
+        # IngestProcessor ID
         self.processor_id = processor_id
-        # The product type of the logs.
+        # The product type to which the logs belong.
         self.product_type = product_type
+        # The resource group.
         self.resource_group_id = resource_group_id
-        # The number of shards in the Logstore.
+        # The number of shards.
         # 
         # This parameter is required.
         self.shard_count = shard_count
+        # The hash-based write configuration.
         self.sharding_policy = sharding_policy
-        # The type of log data. Valid values:
+        # The log type to query. Valid values:
         # 
-        # - Metrics: The Logstore is optimized for time-series storage.
-        # 
-        # - None: The Logstore uses standard storage for logs.
+        # - Metrics: time series storage.
+        # - None: non-time series storage.
         self.telemetry_type = telemetry_type
-        # The data retention period in days. Valid values: 1 to 3,650. A value of 3,650 indicates permanent storage.
+        # The data retention period, in days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.
         # 
         # This parameter is required.
         self.ttl = ttl

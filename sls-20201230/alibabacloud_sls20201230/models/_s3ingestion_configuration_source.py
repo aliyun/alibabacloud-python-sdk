@@ -36,72 +36,73 @@ class S3IngestionConfigurationSource(DaraModel):
         use_aws_sqsonly: bool = None,
         use_cloud_front: bool = None,
     ):
+        # The advanced parameter settings.
         self.advanced_parameters = advanced_parameters
-        # Amazon Web Services (AWS) access key ID
+        # aws access key
         # 
         # This parameter is required.
         self.aws_access_key = aws_access_key
-        # Amazon Web Services (AWS) secret access key
+        # aws access key secret
         # 
         # This parameter is required.
         self.aws_access_key_secret = aws_access_key_secret
-        # Amazon S3 region
+        # s3 region
         # 
         # This parameter is required.
         self.aws_region = aws_region
-        # Amazon SQS queue URL
+        # sqs queue url
         self.aws_sqsqueue_url = aws_sqsqueue_url
         # Specifies whether to use SQS.
         self.aws_use_sqs = aws_use_sqs
-        # Amazon S3 bucket name
+        # s3 bucket
         # 
         # This parameter is required.
         self.bucket = bucket
-        # The endpoint for the CloudFront distribution.
+        # cloudFront endpoint
         self.cloud_front_endpoint = cloud_front_endpoint
-        # The authentication token for accessing the CloudFront endpoint.
+        # token
         self.cloud_front_token = cloud_front_token
-        # Compression codec. Valid values: none, snappy, gzip
+        # The compression type. Valid values: none, snappy, and gzip.
         # 
         # This parameter is required.
         self.compression_codec = compression_codec
-        # Character encoding
+        # The encoding type.
         # 
         # This parameter is required.
         self.encoding = encoding
-        # Include only files modified before this Unix timestamp
+        # The files modified before a specific time.
         self.end_time = end_time
-        # Amazon S3 endpoint
+        # s3 endpoint
         self.endpoint = endpoint
-        # Format
+        # The format.
         # 
         # This parameter is required.
         self.format = format
-        # Polling interval for new files
+        # The interval for checking new files.
         # 
         # This parameter is required.
         self.interval = interval
-        # Regular expression to filter file paths
+        # The regex filter for file paths.
         self.pattern = pattern
-        # Prefix to filter file paths
+        # The prefix filter for file paths.
         self.prefix = prefix
-        # Ingest processor ID
+        # The ID of the write processor.
         self.processor_id = processor_id
-        # Include only files modified after this Unix timestamp
+        # The files modified after a specific time.
         self.start_time = start_time
-        # Enable context browsing
+        # Specifies whether contextual browsing is supported.
         self.tag_pack_id = tag_pack_id
-        # Name of the field that contains event timestamps
+        # The time field to extract.
         self.time_field = time_field
-        # Timestamp format in the time field
+        # The format of the time field.
         self.time_format = time_format
-        # Regular expression to extract timestamps from file names or content
+        # The regex used to extract the time.
         self.time_pattern = time_pattern
-        # Time zone for the time field
+        # The partition of the time field.
         self.time_zone = time_zone
-        # Use only Amazon SQS to detect new files
+        # Specifies whether to use only SQS to fetch new files.
         self.use_aws_sqsonly = use_aws_sqsonly
-        # Specifies whether to access S3 through a CloudFront distribution.
+        # Specifies whether to use CloudFront.
         self.use_cloud_front = use_cloud_front
 
     def validate(self):

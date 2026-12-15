@@ -28,7 +28,6 @@ class Client(OpenApiClient):
         self._spi = gateway_client
         self._endpoint_rule = 'central'
         self._endpoint_map = {
-            'ap-southeast-8': 'ap-southeast-8.log.aliyuncs.com',
             'cn-qingdao': 'cn-qingdao.log.aliyuncs.com',
             'cn-beijing': 'cn-beijing.log.aliyuncs.com',
             'cn-zhangjiakou': 'cn-zhangjiakou.log.aliyuncs.com',
@@ -36,8 +35,6 @@ class Client(OpenApiClient):
             'cn-wulanchabu': 'cn-wulanchabu.log.aliyuncs.com',
             'cn-hangzhou': 'cn-hangzhou.log.aliyuncs.com',
             'cn-shanghai': 'cn-shanghai.log.aliyuncs.com',
-            'cn-nanjing': 'cn-nanjing.log.aliyuncs.com',
-            'cn-fuzhou': 'cn-fuzhou.log.aliyuncs.com',
             'cn-shenzhen': 'cn-shenzhen.log.aliyuncs.com',
             'cn-heyuan': 'cn-heyuan.log.aliyuncs.com',
             'cn-guangzhou': 'cn-guangzhou.log.aliyuncs.com',
@@ -50,12 +47,13 @@ class Client(OpenApiClient):
             'ap-southeast-5': 'ap-southeast-5.log.aliyuncs.com',
             'ap-southeast-6': 'ap-southeast-6.log.aliyuncs.com',
             'ap-southeast-7': 'ap-southeast-7.log.aliyuncs.com',
+            'ap-southeast-8': 'ap-southeast-8.log.aliyuncs.com',
+            'sa-east-1': 'sa-east-1.log.aliyuncs.com',
             'us-east-1': 'us-east-1.log.aliyuncs.com',
             'us-west-1': 'us-west-1.log.aliyuncs.com',
             'eu-west-1': 'eu-west-1.log.aliyuncs.com',
             'eu-central-1': 'eu-central-1.log.aliyuncs.com',
             'us-southeast-1': 'us-southeast-1.log.aliyuncs.com',
-            'sa-east-1': 'sa-east-1.log.aliyuncs.com',
             'me-east-1': 'me-east-1.log.aliyuncs.com',
             'me-central-1': 'me-central-1.log.aliyuncs.com',
             'cn-hangzhou-finance': 'cn-hangzhou-finance.log.aliyuncs.com',
@@ -1063,6 +1061,278 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_azure_blob_ingestion_with_options_async(project, request, headers, runtime)
 
+    def create_chat_with_sse(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> Generator[main_models.CreateChatResponse, None, None]:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi(params, req, runtime)
+        for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.CreateChatResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    async def create_chat_with_sse_async(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> AsyncGenerator[main_models.CreateChatResponse, None, None]:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        sse_resp = self.call_sseapi_async(params, req, runtime)
+        async for resp in sse_resp:
+            if not DaraCore.is_null(resp.event) and not DaraCore.is_null(resp.event.data):
+                data = json.loads(resp.event.data)
+                yield  DaraCore.from_map(
+                    main_models.CreateChatResponse(),
+                    {
+                    'statusCode': resp.status_code,
+                    'headers': resp.headers,
+                    'id': resp.event.id,
+                    'event': resp.event.event,
+                    'body': data
+                })
+
+    def create_chat_with_options(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateChatResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_chat_with_options_async(
+        self,
+        request: main_models.CreateChatRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateChatResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.action):
+            body['action'] = request.action
+        if not DaraCore.is_null(request.messages):
+            body['messages'] = request.messages
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.thread_id):
+            body['threadId'] = request.thread_id
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateChat',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/chat',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateChatResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_chat(
+        self,
+        request: main_models.CreateChatRequest,
+    ) -> main_models.CreateChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_chat_with_options(request, headers, runtime)
+
+    async def create_chat_async(
+        self,
+        request: main_models.CreateChatRequest,
+    ) -> main_models.CreateChatResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_chat_with_options_async(request, headers, runtime)
+
+    def create_cname_token_with_options(
+        self,
+        project: str,
+        request: main_models.CreateCnameTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCnameTokenResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.cname):
+            body['cname'] = request.cname
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCnameToken',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname-tokens',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCnameTokenResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_cname_token_with_options_async(
+        self,
+        project: str,
+        request: main_models.CreateCnameTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCnameTokenResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.cname):
+            body['cname'] = request.cname
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCnameToken',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname-tokens',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCnameTokenResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_cname_token(
+        self,
+        project: str,
+        request: main_models.CreateCnameTokenRequest,
+    ) -> main_models.CreateCnameTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_cname_token_with_options(project, request, headers, runtime)
+
+    async def create_cname_token_async(
+        self,
+        project: str,
+        request: main_models.CreateCnameTokenRequest,
+    ) -> main_models.CreateCnameTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_cname_token_with_options_async(project, request, headers, runtime)
+
     def create_config_with_options(
         self,
         project: str,
@@ -1241,6 +1511,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_consumer_group_with_options_async(project, logstore, request, headers, runtime)
 
+    def create_context_model_with_options(
+        self,
+        request: main_models.CreateContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.sources):
+            body['sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_context_model_with_options_async(
+        self,
+        request: main_models.CreateContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.sources):
+            body['sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_context_model(
+        self,
+        request: main_models.CreateContextModelRequest,
+    ) -> main_models.CreateContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_context_model_with_options(request, headers, runtime)
+
+    async def create_context_model_async(
+        self,
+        request: main_models.CreateContextModelRequest,
+    ) -> main_models.CreateContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_context_model_with_options_async(request, headers, runtime)
+
     def create_dashboard_with_options(
         self,
         project: str,
@@ -1320,6 +1678,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_dashboard_with_options_async(project, request, headers, runtime)
+
+    def create_data_agent_with_options(
+        self,
+        request: main_models.CreateDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.context_models):
+            body['contextModels'] = request.context_models
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.system_prompt):
+            body['systemPrompt'] = request.system_prompt
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataAgentResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_data_agent_with_options_async(
+        self,
+        request: main_models.CreateDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.context_models):
+            body['contextModels'] = request.context_models
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.system_prompt):
+            body['systemPrompt'] = request.system_prompt
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataAgentResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_data_agent(
+        self,
+        request: main_models.CreateDataAgentRequest,
+    ) -> main_models.CreateDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_data_agent_with_options(request, headers, runtime)
+
+    async def create_data_agent_async(
+        self,
+        request: main_models.CreateDataAgentRequest,
+    ) -> main_models.CreateDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_data_agent_with_options_async(request, headers, runtime)
 
     def create_domain_with_options(
         self,
@@ -1886,6 +2340,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_index_with_options_async(project, logstore, request, headers, runtime)
+
+    def create_kafka_ingestion_with_options(
+        self,
+        project: str,
+        request: main_models.CreateKafkaIngestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateKafkaIngestionResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.schedule):
+            body['schedule'] = request.schedule
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateKafkaIngestion',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/kafkaingestions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'any'
+        )
+        return DaraCore.from_map(
+            main_models.CreateKafkaIngestionResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_kafka_ingestion_with_options_async(
+        self,
+        project: str,
+        request: main_models.CreateKafkaIngestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateKafkaIngestionResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.configuration):
+            body['configuration'] = request.configuration
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.name):
+            body['name'] = request.name
+        if not DaraCore.is_null(request.schedule):
+            body['schedule'] = request.schedule
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateKafkaIngestion',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/kafkaingestions',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'any'
+        )
+        return DaraCore.from_map(
+            main_models.CreateKafkaIngestionResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_kafka_ingestion(
+        self,
+        project: str,
+        request: main_models.CreateKafkaIngestionRequest,
+    ) -> main_models.CreateKafkaIngestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_kafka_ingestion_with_options(project, request, headers, runtime)
+
+    async def create_kafka_ingestion_async(
+        self,
+        project: str,
+        request: main_models.CreateKafkaIngestionRequest,
+    ) -> main_models.CreateKafkaIngestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_kafka_ingestion_with_options_async(project, request, headers, runtime)
 
     def create_log_store_with_options(
         self,
@@ -2562,6 +3118,8 @@ class Client(OpenApiClient):
             body['appendMeta'] = request.append_meta
         if not DaraCore.is_null(request.auto_split):
             body['autoSplit'] = request.auto_split
+        if not DaraCore.is_null(request.encrypt_conf):
+            body['encryptConf'] = request.encrypt_conf
         if not DaraCore.is_null(request.hot_ttl):
             body['hot_ttl'] = request.hot_ttl
         if not DaraCore.is_null(request.infrequent_access_ttl):
@@ -2616,6 +3174,8 @@ class Client(OpenApiClient):
             body['appendMeta'] = request.append_meta
         if not DaraCore.is_null(request.auto_split):
             body['autoSplit'] = request.auto_split
+        if not DaraCore.is_null(request.encrypt_conf):
+            body['encryptConf'] = request.encrypt_conf
         if not DaraCore.is_null(request.hot_ttl):
             body['hot_ttl'] = request.hot_ttl
         if not DaraCore.is_null(request.infrequent_access_ttl):
@@ -3443,6 +4003,96 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_scheduled_sqlwith_options_async(project, request, headers, runtime)
 
+    def create_source_model_with_options(
+        self,
+        project: str,
+        request: main_models.CreateSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.language):
+            body['language'] = request.language
+        if not DaraCore.is_null(request.logstores):
+            body['logstores'] = request.logstores
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSourceModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_source_model_with_options_async(
+        self,
+        project: str,
+        request: main_models.CreateSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.language):
+            body['language'] = request.language
+        if not DaraCore.is_null(request.logstores):
+            body['logstores'] = request.logstores
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateSourceModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_source_model(
+        self,
+        project: str,
+        request: main_models.CreateSourceModelRequest,
+    ) -> main_models.CreateSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_source_model_with_options(project, request, headers, runtime)
+
+    async def create_source_model_async(
+        self,
+        project: str,
+        request: main_models.CreateSourceModelRequest,
+    ) -> main_models.CreateSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_source_model_with_options_async(project, request, headers, runtime)
+
     def create_sql_instance_with_options(
         self,
         project: str,
@@ -3626,6 +4276,94 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.create_store_view_with_options_async(project, request, headers, runtime)
+
+    def create_thread_with_options(
+        self,
+        name: str,
+        request: main_models.CreateThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateThreadResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def create_thread_with_options_async(
+        self,
+        name: str,
+        request: main_models.CreateThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        if not DaraCore.is_null(request.variables):
+            body['variables'] = request.variables
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateThreadResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def create_thread(
+        self,
+        name: str,
+        request: main_models.CreateThreadRequest,
+    ) -> main_models.CreateThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_thread_with_options(name, request, headers, runtime)
+
+    async def create_thread_async(
+        self,
+        name: str,
+        request: main_models.CreateThreadRequest,
+    ) -> main_models.CreateThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_thread_with_options_async(name, request, headers, runtime)
 
     def create_ticket_with_options(
         self,
@@ -4231,6 +4969,88 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_azure_blob_ingestion_with_options_async(project, azure_blob_ingestion_name, headers, runtime)
 
+    def delete_cname_with_options(
+        self,
+        project: str,
+        domain: str,
+        request: main_models.DeleteCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname/{domain}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCnameResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_cname_with_options_async(
+        self,
+        project: str,
+        domain: str,
+        request: main_models.DeleteCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname/{domain}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'none'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteCnameResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_cname(
+        self,
+        project: str,
+        domain: str,
+        request: main_models.DeleteCnameRequest,
+    ) -> main_models.DeleteCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_cname_with_options(project, domain, request, headers, runtime)
+
+    async def delete_cname_async(
+        self,
+        project: str,
+        domain: str,
+        request: main_models.DeleteCnameRequest,
+    ) -> main_models.DeleteCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_cname_with_options_async(project, domain, request, headers, runtime)
+
     def delete_collection_policy_with_options(
         self,
         policy_name: str,
@@ -4547,6 +5367,162 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_consumer_group_with_options_async(project, logstore, consumer_group, headers, runtime)
 
+    def delete_context_model_with_options(
+        self,
+        name: str,
+        request: main_models.DeleteContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteContextModelResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_context_model_with_options_async(
+        self,
+        name: str,
+        request: main_models.DeleteContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteContextModelResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_context_model(
+        self,
+        name: str,
+        request: main_models.DeleteContextModelRequest,
+    ) -> main_models.DeleteContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_context_model_with_options(name, request, headers, runtime)
+
+    async def delete_context_model_async(
+        self,
+        name: str,
+        request: main_models.DeleteContextModelRequest,
+    ) -> main_models.DeleteContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_context_model_with_options_async(name, request, headers, runtime)
+
+    def delete_context_model_element_with_options(
+        self,
+        name: str,
+        domain: str,
+        kind: str,
+        element_name: str,
+        request: main_models.DeleteContextModelElementRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteContextModelElementResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteContextModelElement',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/elements/{domain}/{kind}/{element_name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteContextModelElementResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_context_model_element_with_options_async(
+        self,
+        name: str,
+        domain: str,
+        kind: str,
+        element_name: str,
+        request: main_models.DeleteContextModelElementRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteContextModelElementResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteContextModelElement',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/elements/{domain}/{kind}/{element_name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteContextModelElementResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_context_model_element(
+        self,
+        name: str,
+        domain: str,
+        kind: str,
+        element_name: str,
+        request: main_models.DeleteContextModelElementRequest,
+    ) -> main_models.DeleteContextModelElementResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_context_model_element_with_options(name, domain, kind, element_name, request, headers, runtime)
+
+    async def delete_context_model_element_async(
+        self,
+        name: str,
+        domain: str,
+        kind: str,
+        element_name: str,
+        request: main_models.DeleteContextModelElementRequest,
+    ) -> main_models.DeleteContextModelElementResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_context_model_element_with_options_async(name, domain, kind, element_name, request, headers, runtime)
+
     def delete_dashboard_with_options(
         self,
         project: str,
@@ -4622,6 +5598,78 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_dashboard_with_options_async(project, dashboard_name, headers, runtime)
+
+    def delete_data_agent_with_options(
+        self,
+        name: str,
+        request: main_models.DeleteDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataAgentResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_data_agent_with_options_async(
+        self,
+        name: str,
+        request: main_models.DeleteDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataAgentResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_data_agent(
+        self,
+        name: str,
+        request: main_models.DeleteDataAgentRequest,
+    ) -> main_models.DeleteDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_data_agent_with_options(name, request, headers, runtime)
+
+    async def delete_data_agent_async(
+        self,
+        name: str,
+        request: main_models.DeleteDataAgentRequest,
+    ) -> main_models.DeleteDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_data_agent_with_options_async(name, request, headers, runtime)
 
     def delete_domain_with_options(
         self,
@@ -5078,6 +6126,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_ingest_processor_with_options_async(project, processor_name, headers, runtime)
+
+    def delete_kafka_ingestion_with_options(
+        self,
+        project: str,
+        kafka_ingestion_name: str,
+        request: main_models.DeleteKafkaIngestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteKafkaIngestionResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteKafkaIngestion',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/kafkaingestions/{kafka_ingestion_name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'any'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteKafkaIngestionResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_kafka_ingestion_with_options_async(
+        self,
+        project: str,
+        kafka_ingestion_name: str,
+        request: main_models.DeleteKafkaIngestionRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteKafkaIngestionResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteKafkaIngestion',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/kafkaingestions/{kafka_ingestion_name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'any'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteKafkaIngestionResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_kafka_ingestion(
+        self,
+        project: str,
+        kafka_ingestion_name: str,
+        request: main_models.DeleteKafkaIngestionRequest,
+    ) -> main_models.DeleteKafkaIngestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_kafka_ingestion_with_options(project, kafka_ingestion_name, request, headers, runtime)
+
+    async def delete_kafka_ingestion_async(
+        self,
+        project: str,
+        kafka_ingestion_name: str,
+        request: main_models.DeleteKafkaIngestionRequest,
+    ) -> main_models.DeleteKafkaIngestionResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_kafka_ingestion_with_options_async(project, kafka_ingestion_name, request, headers, runtime)
 
     def delete_log_store_with_options(
         self,
@@ -5950,6 +7080,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.force_delete):
             query['forceDelete'] = request.force_delete
+        if not DaraCore.is_null(request.move_to_recycle_bin):
+            query['moveToRecycleBin'] = request.move_to_recycle_bin
         req = open_api_util_models.OpenApiRequest(
             host_map = host_map,
             headers = headers,
@@ -5984,6 +7116,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.force_delete):
             query['forceDelete'] = request.force_delete
+        if not DaraCore.is_null(request.move_to_recycle_bin):
+            query['moveToRecycleBin'] = request.move_to_recycle_bin
         req = open_api_util_models.OpenApiRequest(
             host_map = host_map,
             headers = headers,
@@ -6403,6 +7537,174 @@ class Client(OpenApiClient):
         headers = {}
         return await self.delete_scheduled_sqlwith_options_async(project, scheduled_sqlname, headers, runtime)
 
+    def delete_source_model_with_options(
+        self,
+        project: str,
+        request: main_models.DeleteSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSourceModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_source_model_with_options_async(
+        self,
+        project: str,
+        request: main_models.DeleteSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSourceModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_source_model(
+        self,
+        project: str,
+        request: main_models.DeleteSourceModelRequest,
+    ) -> main_models.DeleteSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_source_model_with_options(project, request, headers, runtime)
+
+    async def delete_source_model_async(
+        self,
+        project: str,
+        request: main_models.DeleteSourceModelRequest,
+    ) -> main_models.DeleteSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_source_model_with_options_async(project, request, headers, runtime)
+
+    def delete_source_model_element_with_options(
+        self,
+        project: str,
+        domain: str,
+        kind: str,
+        name: str,
+        request: main_models.DeleteSourceModelElementRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSourceModelElementResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSourceModelElement',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/elements/{domain}/{kind}/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSourceModelElementResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_source_model_element_with_options_async(
+        self,
+        project: str,
+        domain: str,
+        kind: str,
+        name: str,
+        request: main_models.DeleteSourceModelElementRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteSourceModelElementResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteSourceModelElement',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/elements/{domain}/{kind}/{name}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteSourceModelElementResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_source_model_element(
+        self,
+        project: str,
+        domain: str,
+        kind: str,
+        name: str,
+        request: main_models.DeleteSourceModelElementRequest,
+    ) -> main_models.DeleteSourceModelElementResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_source_model_element_with_options(project, domain, kind, name, request, headers, runtime)
+
+    async def delete_source_model_element_async(
+        self,
+        project: str,
+        domain: str,
+        kind: str,
+        name: str,
+        request: main_models.DeleteSourceModelElementRequest,
+    ) -> main_models.DeleteSourceModelElementResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_source_model_element_with_options_async(project, domain, kind, name, request, headers, runtime)
+
     def delete_store_view_with_options(
         self,
         project: str,
@@ -6478,6 +7780,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_store_view_with_options_async(project, name, headers, runtime)
+
+    def delete_thread_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.DeleteThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteThreadResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def delete_thread_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.DeleteThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteThreadResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def delete_thread(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.DeleteThreadRequest,
+    ) -> main_models.DeleteThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_thread_with_options(name, thread_id, request, headers, runtime)
+
+    async def delete_thread_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.DeleteThreadRequest,
+    ) -> main_models.DeleteThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_thread_with_options_async(name, thread_id, request, headers, runtime)
 
     def describe_regions_with_options(
         self,
@@ -7887,6 +9265,92 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_check_point_with_options_async(project, logstore, consumer_group, request, headers, runtime)
 
+    def get_cname_token_with_options(
+        self,
+        project: str,
+        request: main_models.GetCnameTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCnameTokenResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        query = {}
+        if not DaraCore.is_null(request.cname):
+            query['cname'] = request.cname
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCnameToken',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname-tokens',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCnameTokenResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_cname_token_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetCnameTokenRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCnameTokenResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        query = {}
+        if not DaraCore.is_null(request.cname):
+            query['cname'] = request.cname
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCnameToken',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname-tokens',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCnameTokenResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_cname_token(
+        self,
+        project: str,
+        request: main_models.GetCnameTokenRequest,
+    ) -> main_models.GetCnameTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_cname_token_with_options(project, request, headers, runtime)
+
+    async def get_cname_token_async(
+        self,
+        project: str,
+        request: main_models.GetCnameTokenRequest,
+    ) -> main_models.GetCnameTokenResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_cname_token_with_options_async(project, request, headers, runtime)
+
     def get_collection_policy_with_options(
         self,
         policy_name: str,
@@ -8225,6 +9689,78 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_context_logs_with_options_async(project, logstore, request, headers, runtime)
 
+    def get_context_model_with_options(
+        self,
+        name: str,
+        request: main_models.GetContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetContextModelResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_context_model_with_options_async(
+        self,
+        name: str,
+        request: main_models.GetContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetContextModelResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_context_model(
+        self,
+        name: str,
+        request: main_models.GetContextModelRequest,
+    ) -> main_models.GetContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_context_model_with_options(name, request, headers, runtime)
+
+    async def get_context_model_async(
+        self,
+        name: str,
+        request: main_models.GetContextModelRequest,
+    ) -> main_models.GetContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_context_model_with_options_async(name, request, headers, runtime)
+
     def get_cursor_with_options(
         self,
         project: str,
@@ -8488,6 +10024,78 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_dashboard_with_options_async(project, dashboard_name, headers, runtime)
+
+    def get_data_agent_with_options(
+        self,
+        name: str,
+        request: main_models.GetDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataAgentResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_data_agent_with_options_async(
+        self,
+        name: str,
+        request: main_models.GetDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataAgentResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataAgentResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_data_agent(
+        self,
+        name: str,
+        request: main_models.GetDataAgentRequest,
+    ) -> main_models.GetDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_data_agent_with_options(name, request, headers, runtime)
+
+    async def get_data_agent_async(
+        self,
+        name: str,
+        request: main_models.GetDataAgentRequest,
+    ) -> main_models.GetDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_data_agent_with_options_async(name, request, headers, runtime)
 
     def get_download_job_with_options(
         self,
@@ -11141,6 +12749,84 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_sls_service_with_options_async(headers, runtime)
 
+    def get_source_model_status_with_options(
+        self,
+        project: str,
+        request: main_models.GetSourceModelStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSourceModelStatusResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSourceModelStatus',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/status',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSourceModelStatusResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_source_model_status_with_options_async(
+        self,
+        project: str,
+        request: main_models.GetSourceModelStatusRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetSourceModelStatusResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetSourceModelStatus',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/status',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetSourceModelStatusResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_source_model_status(
+        self,
+        project: str,
+        request: main_models.GetSourceModelStatusRequest,
+    ) -> main_models.GetSourceModelStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_source_model_status_with_options(project, request, headers, runtime)
+
+    async def get_source_model_status_async(
+        self,
+        project: str,
+        request: main_models.GetSourceModelStatusRequest,
+    ) -> main_models.GetSourceModelStatusResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_source_model_status_with_options_async(project, request, headers, runtime)
+
     def get_sql_instance_with_options(
         self,
         project: str,
@@ -11364,6 +13050,170 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_store_view_index_with_options_async(project, name, headers, runtime)
+
+    def get_thread_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetThreadResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_thread_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetThreadResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetThreadResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_thread(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadRequest,
+    ) -> main_models.GetThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_thread_with_options(name, thread_id, request, headers, runtime)
+
+    async def get_thread_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadRequest,
+    ) -> main_models.GetThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_thread_with_options_async(name, thread_id, request, headers, runtime)
+
+    def get_thread_data_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadDataRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetThreadDataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetThreadData',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}/data',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetThreadDataResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def get_thread_data_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadDataRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetThreadDataResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetThreadData',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}/data',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetThreadDataResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def get_thread_data(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadDataRequest,
+    ) -> main_models.GetThreadDataResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_thread_data_with_options(name, thread_id, request, headers, runtime)
+
+    async def get_thread_data_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.GetThreadDataRequest,
+    ) -> main_models.GetThreadDataResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_thread_data_with_options_async(name, thread_id, request, headers, runtime)
 
     def list_agent_instance_configs_with_options(
         self,
@@ -12033,6 +13883,84 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_azure_blob_ingestion_with_options_async(project, request, headers, runtime)
 
+    def list_cname_with_options(
+        self,
+        project: str,
+        request: main_models.ListCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'array'
+        )
+        return DaraCore.from_map(
+            main_models.ListCnameResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_cname_with_options_async(
+        self,
+        project: str,
+        request: main_models.ListCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'array'
+        )
+        return DaraCore.from_map(
+            main_models.ListCnameResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_cname(
+        self,
+        project: str,
+        request: main_models.ListCnameRequest,
+    ) -> main_models.ListCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_cname_with_options(project, request, headers, runtime)
+
+    async def list_cname_async(
+        self,
+        project: str,
+        request: main_models.ListCnameRequest,
+    ) -> main_models.ListCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_cname_with_options_async(project, request, headers, runtime)
+
     def list_collection_policies_with_options(
         self,
         request: main_models.ListCollectionPoliciesRequest,
@@ -12405,6 +14333,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_consumer_group_with_options_async(project, logstore, headers, runtime)
 
+    def list_context_models_with_options(
+        self,
+        request: main_models.ListContextModelsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListContextModelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.page):
+            query['page'] = request.page
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.size):
+            query['size'] = request.size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListContextModels',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListContextModelsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_context_models_with_options_async(
+        self,
+        request: main_models.ListContextModelsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListContextModelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.name):
+            query['name'] = request.name
+        if not DaraCore.is_null(request.page):
+            query['page'] = request.page
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.size):
+            query['size'] = request.size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListContextModels',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListContextModelsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_context_models(
+        self,
+        request: main_models.ListContextModelsRequest,
+    ) -> main_models.ListContextModelsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_context_models_with_options(request, headers, runtime)
+
+    async def list_context_models_async(
+        self,
+        request: main_models.ListContextModelsRequest,
+    ) -> main_models.ListContextModelsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_context_models_with_options_async(request, headers, runtime)
+
     def list_dashboard_with_options(
         self,
         project: str,
@@ -12514,6 +14534,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_dashboard_with_options_async(project, request, headers, runtime)
+
+    def list_data_agents_with_options(
+        self,
+        request: main_models.ListDataAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataAgents',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataAgentsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_data_agents_with_options_async(
+        self,
+        request: main_models.ListDataAgentsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataAgentsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataAgents',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataAgentsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_data_agents(
+        self,
+        request: main_models.ListDataAgentsRequest,
+    ) -> main_models.ListDataAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_data_agents_with_options(request, headers, runtime)
+
+    async def list_data_agents_async(
+        self,
+        request: main_models.ListDataAgentsRequest,
+    ) -> main_models.ListDataAgentsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_data_agents_with_options_async(request, headers, runtime)
 
     def list_domains_with_options(
         self,
@@ -14839,6 +16943,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_shards_with_options_async(project, logstore, headers, runtime)
 
+    def list_source_models_with_options(
+        self,
+        request: main_models.ListSourceModelsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSourceModelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.offset):
+            query['offset'] = request.offset
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.size):
+            query['size'] = request.size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSourceModels',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSourceModelsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_source_models_with_options_async(
+        self,
+        request: main_models.ListSourceModelsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListSourceModelsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.offset):
+            query['offset'] = request.offset
+        if not DaraCore.is_null(request.project_name):
+            query['projectName'] = request.project_name
+        if not DaraCore.is_null(request.region_id):
+            query['regionId'] = request.region_id
+        if not DaraCore.is_null(request.size):
+            query['size'] = request.size
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListSourceModels',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListSourceModelsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_source_models(
+        self,
+        request: main_models.ListSourceModelsRequest,
+    ) -> main_models.ListSourceModelsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_source_models_with_options(request, headers, runtime)
+
+    async def list_source_models_async(
+        self,
+        request: main_models.ListSourceModelsRequest,
+    ) -> main_models.ListSourceModelsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_source_models_with_options_async(request, headers, runtime)
+
     def list_store_views_with_options(
         self,
         project: str,
@@ -15033,19 +17225,133 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_tag_resources_with_options_async(request, headers, runtime)
 
+    def list_threads_with_options(
+        self,
+        name: str,
+        tmp_req: main_models.ListThreadsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListThreadsResponse:
+        tmp_req.validate()
+        request = main_models.ListThreadsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.include_mission):
+            query['includeMission'] = request.include_mission
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.thread_id):
+            query['threadId'] = request.thread_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListThreads',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListThreadsResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def list_threads_with_options_async(
+        self,
+        name: str,
+        tmp_req: main_models.ListThreadsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListThreadsResponse:
+        tmp_req.validate()
+        request = main_models.ListThreadsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filter):
+            request.filter_shrink = Utils.array_to_string_with_specified_style(tmp_req.filter, 'filter', 'json')
+        query = {}
+        if not DaraCore.is_null(request.filter_shrink):
+            query['filter'] = request.filter_shrink
+        if not DaraCore.is_null(request.include_mission):
+            query['includeMission'] = request.include_mission
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        if not DaraCore.is_null(request.status):
+            query['status'] = request.status
+        if not DaraCore.is_null(request.thread_id):
+            query['threadId'] = request.thread_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListThreads',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListThreadsResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def list_threads(
+        self,
+        name: str,
+        request: main_models.ListThreadsRequest,
+    ) -> main_models.ListThreadsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_threads_with_options(name, request, headers, runtime)
+
+    async def list_threads_async(
+        self,
+        name: str,
+        request: main_models.ListThreadsRequest,
+    ) -> main_models.ListThreadsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_threads_with_options_async(name, request, headers, runtime)
+
     def merge_shard_with_options(
         self,
         project: str,
         logstore: str,
         shard: str,
+        request: main_models.MergeShardRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.MergeShardResponse:
+        request.validate()
         host_map = {}
         host_map['project'] = project
+        query = {}
+        if not DaraCore.is_null(request.shard_count):
+            query['shardCount'] = request.shard_count
         req = open_api_util_models.OpenApiRequest(
             host_map = host_map,
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'MergeShard',
@@ -15068,14 +17374,20 @@ class Client(OpenApiClient):
         project: str,
         logstore: str,
         shard: str,
+        request: main_models.MergeShardRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.MergeShardResponse:
+        request.validate()
         host_map = {}
         host_map['project'] = project
+        query = {}
+        if not DaraCore.is_null(request.shard_count):
+            query['shardCount'] = request.shard_count
         req = open_api_util_models.OpenApiRequest(
             host_map = host_map,
-            headers = headers
+            headers = headers,
+            query = Utils.query(query)
         )
         params = open_api_util_models.Params(
             action = 'MergeShard',
@@ -15098,20 +17410,22 @@ class Client(OpenApiClient):
         project: str,
         logstore: str,
         shard: str,
+        request: main_models.MergeShardRequest,
     ) -> main_models.MergeShardResponse:
         runtime = RuntimeOptions()
         headers = {}
-        return self.merge_shard_with_options(project, logstore, shard, headers, runtime)
+        return self.merge_shard_with_options(project, logstore, shard, request, headers, runtime)
 
     async def merge_shard_async(
         self,
         project: str,
         logstore: str,
         shard: str,
+        request: main_models.MergeShardRequest,
     ) -> main_models.MergeShardResponse:
         runtime = RuntimeOptions()
         headers = {}
-        return await self.merge_shard_with_options_async(project, logstore, shard, headers, runtime)
+        return await self.merge_shard_with_options_async(project, logstore, shard, request, headers, runtime)
 
     def open_sls_service_with_options(
         self,
@@ -15378,6 +17692,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.put_annotation_data_with_options_async(dataset_id, request, headers, runtime)
+
+    def put_cname_with_options(
+        self,
+        project: str,
+        request: main_models.PutCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PutCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.certificate_configuration):
+            body['certificateConfiguration'] = request.certificate_configuration
+        if not DaraCore.is_null(request.domain):
+            body['domain'] = request.domain
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutCnameResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def put_cname_with_options_async(
+        self,
+        project: str,
+        request: main_models.PutCnameRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.PutCnameResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.certificate_configuration):
+            body['certificateConfiguration'] = request.certificate_configuration
+        if not DaraCore.is_null(request.domain):
+            body['domain'] = request.domain
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PutCname',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/cname',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PutCnameResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def put_cname(
+        self,
+        project: str,
+        request: main_models.PutCnameRequest,
+    ) -> main_models.PutCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.put_cname_with_options(project, request, headers, runtime)
+
+    async def put_cname_async(
+        self,
+        project: str,
+        request: main_models.PutCnameRequest,
+    ) -> main_models.PutCnameResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.put_cname_with_options_async(project, request, headers, runtime)
 
     def put_consume_processor_with_options(
         self,
@@ -16027,6 +18431,172 @@ class Client(OpenApiClient):
         headers = {}
         return await self.put_webtracking_with_options_async(project, logstore_name, request, headers, runtime)
 
+    def query_context_model_with_options(
+        self,
+        name: str,
+        request: main_models.QueryContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_context_model_with_options_async(
+        self,
+        name: str,
+        request: main_models.QueryContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_context_model(
+        self,
+        name: str,
+        request: main_models.QueryContextModelRequest,
+    ) -> main_models.QueryContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_context_model_with_options(name, request, headers, runtime)
+
+    async def query_context_model_async(
+        self,
+        name: str,
+        request: main_models.QueryContextModelRequest,
+    ) -> main_models.QueryContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_context_model_with_options_async(name, request, headers, runtime)
+
+    def query_source_model_with_options(
+        self,
+        project: str,
+        request: main_models.QuerySourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QuerySourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QuerySourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QuerySourceModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def query_source_model_with_options_async(
+        self,
+        project: str,
+        request: main_models.QuerySourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.QuerySourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.query):
+            body['query'] = request.query
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'QuerySourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/query',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QuerySourceModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def query_source_model(
+        self,
+        project: str,
+        request: main_models.QuerySourceModelRequest,
+    ) -> main_models.QuerySourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.query_source_model_with_options(project, request, headers, runtime)
+
+    async def query_source_model_async(
+        self,
+        project: str,
+        request: main_models.QuerySourceModelRequest,
+    ) -> main_models.QuerySourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.query_source_model_with_options_async(project, request, headers, runtime)
+
     def refresh_token_with_options(
         self,
         request: main_models.RefreshTokenRequest,
@@ -16106,6 +18676,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.refresh_token_with_options_async(request, headers, runtime)
+
+    def regenerate_source_model_with_options(
+        self,
+        project: str,
+        request: main_models.RegenerateSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RegenerateSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.language):
+            body['language'] = request.language
+        if not DaraCore.is_null(request.logstores):
+            body['logstores'] = request.logstores
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RegenerateSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/regenerate',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RegenerateSourceModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def regenerate_source_model_with_options_async(
+        self,
+        project: str,
+        request: main_models.RegenerateSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.RegenerateSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.language):
+            body['language'] = request.language
+        if not DaraCore.is_null(request.logstores):
+            body['logstores'] = request.logstores
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RegenerateSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/regenerate',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RegenerateSourceModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def regenerate_source_model(
+        self,
+        project: str,
+        request: main_models.RegenerateSourceModelRequest,
+    ) -> main_models.RegenerateSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.regenerate_source_model_with_options(project, request, headers, runtime)
+
+    async def regenerate_source_model_async(
+        self,
+        project: str,
+        request: main_models.RegenerateSourceModelRequest,
+    ) -> main_models.RegenerateSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.regenerate_source_model_with_options_async(project, request, headers, runtime)
 
     def remove_config_from_machine_group_with_options(
         self,
@@ -18567,6 +21227,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_consumer_group_with_options_async(project, logstore, consumer_group, request, headers, runtime)
 
+    def update_context_model_with_options(
+        self,
+        name: str,
+        request: main_models.UpdateContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.sources):
+            body['sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_context_model_with_options_async(
+        self,
+        name: str,
+        request: main_models.UpdateContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.sources):
+            body['sources'] = request.sources
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_context_model(
+        self,
+        name: str,
+        request: main_models.UpdateContextModelRequest,
+    ) -> main_models.UpdateContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_context_model_with_options(name, request, headers, runtime)
+
+    async def update_context_model_async(
+        self,
+        name: str,
+        request: main_models.UpdateContextModelRequest,
+    ) -> main_models.UpdateContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_context_model_with_options_async(name, request, headers, runtime)
+
     def update_dashboard_with_options(
         self,
         project: str,
@@ -18672,6 +21420,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_dashboard_with_options_async(project, dashboard_name, request, headers, runtime)
+
+    def update_data_agent_with_options(
+        self,
+        name: str,
+        request: main_models.UpdateDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDataAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.context_models):
+            body['contextModels'] = request.context_models
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.system_prompt):
+            body['systemPrompt'] = request.system_prompt
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDataAgentResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_data_agent_with_options_async(
+        self,
+        name: str,
+        request: main_models.UpdateDataAgentRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDataAgentResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.context_models):
+            body['contextModels'] = request.context_models
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.role_arn):
+            body['roleArn'] = request.role_arn
+        if not DaraCore.is_null(request.system_prompt):
+            body['systemPrompt'] = request.system_prompt
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDataAgent',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDataAgentResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_data_agent(
+        self,
+        name: str,
+        request: main_models.UpdateDataAgentRequest,
+    ) -> main_models.UpdateDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_data_agent_with_options(name, request, headers, runtime)
+
+    async def update_data_agent_async(
+        self,
+        name: str,
+        request: main_models.UpdateDataAgentRequest,
+    ) -> main_models.UpdateDataAgentResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_data_agent_with_options_async(name, request, headers, runtime)
 
     def update_etlwith_options(
         self,
@@ -20203,6 +23047,8 @@ class Client(OpenApiClient):
             body['appendMeta'] = request.append_meta
         if not DaraCore.is_null(request.auto_split):
             body['autoSplit'] = request.auto_split
+        if not DaraCore.is_null(request.encrypt_conf):
+            body['encryptConf'] = request.encrypt_conf
         if not DaraCore.is_null(request.hot_ttl):
             body['hot_ttl'] = request.hot_ttl
         if not DaraCore.is_null(request.infrequent_access_ttl):
@@ -20252,6 +23098,8 @@ class Client(OpenApiClient):
             body['appendMeta'] = request.append_meta
         if not DaraCore.is_null(request.auto_split):
             body['autoSplit'] = request.auto_split
+        if not DaraCore.is_null(request.encrypt_conf):
+            body['encryptConf'] = request.encrypt_conf
         if not DaraCore.is_null(request.hot_ttl):
             body['hot_ttl'] = request.hot_ttl
         if not DaraCore.is_null(request.infrequent_access_ttl):
@@ -21343,6 +24191,98 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_store_view_with_options_async(project, name, request, headers, runtime)
 
+    def update_thread_with_options(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.UpdateThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateThreadResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def update_thread_with_options_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.UpdateThreadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateThreadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.attributes):
+            body['attributes'] = request.attributes
+        if not DaraCore.is_null(request.status):
+            body['status'] = request.status
+        if not DaraCore.is_null(request.title):
+            body['title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateThread',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/dataagents/{name}/threads/{thread_id}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateThreadResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def update_thread(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.UpdateThreadRequest,
+    ) -> main_models.UpdateThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_thread_with_options(name, thread_id, request, headers, runtime)
+
+    async def update_thread_async(
+        self,
+        name: str,
+        thread_id: str,
+        request: main_models.UpdateThreadRequest,
+    ) -> main_models.UpdateThreadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_thread_with_options_async(name, thread_id, request, headers, runtime)
+
     def upsert_collection_policy_with_options(
         self,
         request: main_models.UpsertCollectionPolicyRequest,
@@ -21451,6 +24391,86 @@ class Client(OpenApiClient):
         headers = {}
         return await self.upsert_collection_policy_with_options_async(request, headers, runtime)
 
+    def upsert_context_model_with_options(
+        self,
+        name: str,
+        request: main_models.UpsertContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.elements):
+            body['elements'] = request.elements
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/upsert',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertContextModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def upsert_context_model_with_options_async(
+        self,
+        name: str,
+        request: main_models.UpsertContextModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertContextModelResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.elements):
+            body['elements'] = request.elements
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertContextModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/context-models/{name}/upsert',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertContextModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def upsert_context_model(
+        self,
+        name: str,
+        request: main_models.UpsertContextModelRequest,
+    ) -> main_models.UpsertContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.upsert_context_model_with_options(name, request, headers, runtime)
+
+    async def upsert_context_model_async(
+        self,
+        name: str,
+        request: main_models.UpsertContextModelRequest,
+    ) -> main_models.UpsertContextModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.upsert_context_model_with_options_async(name, request, headers, runtime)
+
     def upsert_resource_record_with_options(
         self,
         resource_name: str,
@@ -21530,3 +24550,89 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.upsert_resource_record_with_options_async(resource_name, request, headers, runtime)
+
+    def upsert_source_model_with_options(
+        self,
+        project: str,
+        request: main_models.UpsertSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.elements):
+            body['elements'] = request.elements
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/upsert',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertSourceModelResponse(),
+            self.execute(params, req, runtime)
+        )
+
+    async def upsert_source_model_with_options_async(
+        self,
+        project: str,
+        request: main_models.UpsertSourceModelRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpsertSourceModelResponse:
+        request.validate()
+        host_map = {}
+        host_map['project'] = project
+        body = {}
+        if not DaraCore.is_null(request.elements):
+            body['elements'] = request.elements
+        req = open_api_util_models.OpenApiRequest(
+            host_map = host_map,
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpsertSourceModel',
+            version = '2020-12-30',
+            protocol = 'HTTPS',
+            pathname = f'/source-models/upsert',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpsertSourceModelResponse(),
+            await self.execute_async(params, req, runtime)
+        )
+
+    def upsert_source_model(
+        self,
+        project: str,
+        request: main_models.UpsertSourceModelRequest,
+    ) -> main_models.UpsertSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.upsert_source_model_with_options(project, request, headers, runtime)
+
+    async def upsert_source_model_async(
+        self,
+        project: str,
+        request: main_models.UpsertSourceModelRequest,
+    ) -> main_models.UpsertSourceModelResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.upsert_source_model_with_options_async(project, request, headers, runtime)

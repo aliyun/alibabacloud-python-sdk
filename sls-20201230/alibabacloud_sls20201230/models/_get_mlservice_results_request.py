@@ -12,12 +12,13 @@ class GetMLServiceResultsRequest(DaraModel):
         body: main_models.MLServiceAnalysisParam = None,
         version: str = None,
     ):
-        # - true: The request can use a built-in system service.
-        # 
-        # - false: The request cannot use a built-in system service.
+        # Specifies whether the request is allowed to use system built-in services. Valid values:
+        # + true: The request is allowed to use system built-in services.
+        # + false: The request is not allowed to use system built-in services.
         self.allow_builtin = allow_builtin
         # The request struct.
         self.body = body
+        # The version number of the algorithm. Different versions correspond to different algorithms.
         self.version = version
 
     def validate(self):

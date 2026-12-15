@@ -11,7 +11,9 @@ class AzureBlobIngestionConfiguration(DaraModel):
         logstore: str = None,
         source: main_models.AzureBlobIngestionConfigurationSource = None,
     ):
+        # logstore
         self.logstore = logstore
+        # The datasource config for the Azure Blob import node.
         self.source = source
 
     def validate(self):

@@ -13,28 +13,25 @@ class CreateProjectRequest(DaraModel):
         recycle_bin_enabled: bool = None,
         resource_group_id: str = None,
     ):
-        # The disaster recovery type. Valid values:
+        # The data redundancy type.
+        # - LRS: locally redundant storage.
         # 
-        # - LRS: locally redundant storage
-        # 
-        # - ZRS: zone-redundant storage
+        # - ZRS: zone-redundant storage.
         self.data_redundancy_type = data_redundancy_type
         # The description of the project.
         # 
         # This parameter is required.
         self.description = description
-        # The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:
+        # The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:
         # 
-        # - The name must be globally unique.
-        # 
+        # - The project name must be globally unique.
         # - The name can contain only lowercase letters, digits, and hyphens (-).
-        # 
         # - The name must start and end with a lowercase letter or a digit.
-        # 
         # - The name must be 3 to 63 characters in length.
         # 
         # This parameter is required.
         self.project_name = project_name
+        # Specifies whether to enable the recycle bin.
         self.recycle_bin_enabled = recycle_bin_enabled
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

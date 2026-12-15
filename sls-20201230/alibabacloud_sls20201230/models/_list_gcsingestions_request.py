@@ -11,11 +11,11 @@ class ListGCSIngestionsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The name of the Logstore.
+        # The Logstore name.
         self.logstore = logstore
-        # The position from which to start returning results. The default value is 0.
+        # The offset of the returned results in the entire centralized data storage. Default value: 0.
         self.offset = offset
-        # The number of results to return on each page.
+        # The number of rows per page in the Settings for paging during a paged query.
         self.size = size
 
     def validate(self):

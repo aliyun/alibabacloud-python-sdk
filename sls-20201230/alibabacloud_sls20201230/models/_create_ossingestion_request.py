@@ -18,25 +18,22 @@ class CreateOSSIngestionRequest(DaraModel):
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The job description.
+        # The description of the job.
         self.description = description
         # The display name.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The job name. The naming conventions are as follows:
+        # The name of the job. The name must meet the following requirements:
         # 
-        # The job name must be unique within the project.
-        # 
-        # - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # 
-        # - The name must start and end with a lowercase letter or a digit.
-        # 
-        # - The name must be 2 to 64 characters in length.
+        # * The name must be unique within the same project.
+        # * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+        # * The name must start and end with a lowercase letter or a digit.
+        # * The name must be 4 to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # The scheduling configuration. This parameter is optional. To meet specific timing requirements, such as importing data at 8:00 AM every Monday, use a cron expression.
+        # The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.
         self.schedule = schedule
 
     def validate(self):

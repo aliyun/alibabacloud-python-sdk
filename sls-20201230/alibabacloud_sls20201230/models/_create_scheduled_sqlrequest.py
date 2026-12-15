@@ -14,11 +14,11 @@ class CreateScheduledSQLRequest(DaraModel):
         name: str = None,
         schedule: main_models.Schedule = None,
     ):
-        # The configuration of the job.
+        # The job configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the job.
+        # The job description.
         self.description = description
         # The display name of the job.
         # 
@@ -26,10 +26,10 @@ class CreateScheduledSQLRequest(DaraModel):
         self.display_name = display_name
         # The name of the job. The naming rules are as follows:
         # 
-        # Job names must be unique within the same project.
+        # The job name must be unique within the same project.
         # * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # * The name must start and end with a lowercase letter or digit.
-        # * The name must be 2 to 64 characters in length.
+        # * The name must start and end with a lowercase letter or a digit.
+        # * The name must be 4 to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name

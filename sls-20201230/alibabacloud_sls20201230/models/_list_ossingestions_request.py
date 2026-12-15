@@ -11,10 +11,11 @@ class ListOSSIngestionsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
+        # The name of the Logstore.
         self.logstore = logstore
-        # The number of entries to skip for pagination. The default value is 0.
+        # The starting row of the query. Default value: 0.
         self.offset = offset
-        # The maximum number of OSS import tasks to return in a single request.
+        # The number of entries to return. Default value: 10.
         self.size = size
 
     def validate(self):

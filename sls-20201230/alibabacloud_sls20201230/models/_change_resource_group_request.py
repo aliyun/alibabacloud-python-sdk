@@ -11,11 +11,11 @@ class ChangeResourceGroupRequest(DaraModel):
         resource_id: str = None,
         resource_type: str = None,
     ):
-        # The ID of the resource group.
+        # The [resource group ID](https://help.aliyun.com/document_detail/151181.html).
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
-        # The ID of the resource.
+        # The name of the project.
         # 
         # This parameter is required.
         self.resource_id = resource_id

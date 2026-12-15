@@ -16,9 +16,9 @@ class Dashboard(DaraModel):
         description: str = None,
         display_name: str = None,
     ):
-        # The properties of the dashboard.
+        # The attribute values of the dashboard.
         self.attribute = attribute
-        # The charts in the dashboard.
+        # The charts included in the dashboard.
         # 
         # This parameter is required.
         self.charts = charts

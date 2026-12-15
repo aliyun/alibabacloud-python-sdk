@@ -13,9 +13,9 @@ class ListS3IngestionsRequest(DaraModel):
     ):
         # The name of the Logstore.
         self.logstore = logstore
-        # The starting position of the results to return. The default value is 0.
+        # The offset of the returned results in the entire centralized data storage. Default value: 0.
         self.offset = offset
-        # The number of rows per page for a paged query.
+        # The number of rows per page set in the Settings for paging during a paged query.
         self.size = size
 
     def validate(self):

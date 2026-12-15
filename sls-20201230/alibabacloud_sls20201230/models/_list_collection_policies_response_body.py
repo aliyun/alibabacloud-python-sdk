@@ -15,12 +15,13 @@ class ListCollectionPoliciesResponseBody(DaraModel):
         statistics: List[main_models.ListCollectionPoliciesResponseBodyStatistics] = None,
         total_count: int = None,
     ):
-        # The number of collection rules returned on the current page.
+        # The number of entries on the current page.
         self.current_count = current_count
-        # The collection rules that are returned on the current page.
+        # The rule data returned based on the pagination settings for the current query conditions.
         self.data = data
+        # The statistics returned for the current query conditions.
         self.statistics = statistics
-        # The total number of collection rules.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -84,7 +85,9 @@ class ListCollectionPoliciesResponseBodyStatistics(DaraModel):
         policy_source_list: List[main_models.ListCollectionPoliciesResponseBodyStatisticsPolicySourceList] = None,
         product_code: str = None,
     ):
+        # The list of rule sources.
         self.policy_source_list = policy_source_list
+        # The product code.
         self.product_code = product_code
 
     def validate(self):
@@ -127,7 +130,9 @@ class ListCollectionPoliciesResponseBodyStatisticsPolicySourceList(DaraModel):
         policy_name: str = None,
         policy_uid: str = None,
     ):
+        # The rule name.
         self.policy_name = policy_name
+        # The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.
         self.policy_uid = policy_uid
 
     def validate(self):
@@ -171,23 +176,27 @@ class ListCollectionPoliciesResponseBodyData(DaraModel):
         product_code: str = None,
         resource_directory: main_models.ListCollectionPoliciesResponseBodyDataResourceDirectory = None,
     ):
-        # The configuration for centralized data shipping.
+        # The centralized delivery configuration.
         self.centralize_config = centralize_config
-        # Indicates whether centralized data shipping is enabled.
+        # Indicates whether centralized delivery is enabled.
         self.centralize_enabled = centralize_enabled
-        # The code of the log type.
+        # The log type code.
         self.data_code = data_code
+        # The data configuration. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.
         self.data_config = data_config
-        # Indicates whether the collection rule is enabled.
+        # Indicates whether the rule is enabled.
         self.enabled = enabled
+        # Indicates whether the rule is a built-in policy. Built-in rules cannot be modified or deleted.
         self.internal_policy = internal_policy
-        # The configuration of the collection rule.
+        # The collection rule configuration.
         self.policy_config = policy_config
-        # The name of the collection rule.
+        # The rule name.
         self.policy_name = policy_name
+        # The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.
         self.policy_uid = policy_uid
-        # The code of the Alibaba Cloud service.
+        # The product code.
         self.product_code = product_code
+        # The resource directory configuration. This parameter is empty if no configuration exists.
         self.resource_directory = resource_directory
 
     def validate(self):
@@ -287,7 +296,9 @@ class ListCollectionPoliciesResponseBodyDataResourceDirectory(DaraModel):
         account_group_type: str = None,
         members: List[str] = None,
     ):
+        # The account group type in the resource directory. Valid values: all and custom.
         self.account_group_type = account_group_type
+        # The list of member accounts when the resource directory configuration is set to custom mode.
         self.members = members
 
     def validate(self):
@@ -324,9 +335,9 @@ class ListCollectionPoliciesResponseBodyDataPolicyConfig(DaraModel):
         resource_mode: str = None,
         resource_tags: Dict[str, Any] = None,
     ):
-        # The IDs of the instances.
+        # The list of instance IDs.
         self.instance_ids = instance_ids
-        # The regions to which the instances belong.
+        # The list of regions to which the instances belong.
         self.regions = regions
         # The resource collection mode.
         self.resource_mode = resource_mode
@@ -377,7 +388,9 @@ class ListCollectionPoliciesResponseBodyDataDataConfig(DaraModel):
         data_project: str = None,
         data_region: str = None,
     ):
+        # The data project. This parameter takes effect only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.
         self.data_project = data_project
+        # The data region. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.
         self.data_region = data_region
 
     def validate(self):
@@ -414,13 +427,13 @@ class ListCollectionPoliciesResponseBodyDataCentralizeConfig(DaraModel):
         dest_region: str = None,
         dest_ttl: int = None,
     ):
-        # The destination Logstore for centralized data shipping.
+        # The destination Logstore for centralized delivery.
         self.dest_logstore = dest_logstore
-        # The destination project for centralized data shipping.
+        # The destination project for centralized delivery.
         self.dest_project = dest_project
-        # The destination region for centralized data shipping.
+        # The destination region for centralized delivery.
         self.dest_region = dest_region
-        # The data retention period of the destination Logstore for centralized data shipping. Unit: days.
+        # The data retention period in days for the centralized delivery destination.
         self.dest_ttl = dest_ttl
 
     def validate(self):

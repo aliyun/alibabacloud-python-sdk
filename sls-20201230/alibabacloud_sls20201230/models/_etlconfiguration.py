@@ -21,34 +21,35 @@ class ETLConfiguration(DaraModel):
         sinks: List[main_models.ETLConfigurationSink] = None,
         to_time: int = None,
     ):
-        # The AccessKey ID that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+        # The AccessKey ID authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
         self.access_key_id = access_key_id
-        # The AccessKey secret that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+        # The AccessKey Secret authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
         self.access_key_secret = access_key_secret
-        # The start time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To start the data transformation from the earliest log in the source Logstore, set this parameter to 0.
+        # The start timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to start consumption from the earliest log received in the source Logstore.
         # 
         # This parameter is required.
         self.from_time = from_time
+        # The data transformation syntax type.
         self.lang = lang
         # The name of the source Logstore.
         # 
         # This parameter is required.
         self.logstore = logstore
-        # Advanced parameters.
+        # The advanced parameter settings.
         self.parameters = parameters
-        # The ARN of the RAM role that is authorized to read data from the source Logstore.
+        # The ARN of the role authorized to read the source Logstore.
         # 
         # This parameter is required.
         self.role_arn = role_arn
-        # The data transformation script.
+        # The transformation script.
         # 
         # This parameter is required.
         self.script = script
-        # The output destinations of the data transformation.
+        # The list of destinations for transformation results.
         # 
         # This parameter is required.
         self.sinks = sinks
-        # The end time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To continuously perform the data transformation until you manually stop it, set this parameter to 0.
+        # The end timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to continue consumption until it is manually stopped.
         # 
         # This parameter is required.
         self.to_time = to_time

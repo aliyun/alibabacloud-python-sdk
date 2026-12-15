@@ -10,7 +10,12 @@ class CreateTicketRequest(DaraModel):
         access_token_expiration_time: int = None,
         expiration_time: int = None,
     ):
+        # - The expiration time of the access token, in seconds. This specifies the period during which the user can access the page API. Default value: 86400 (one day). Valid values: 0 to 86400 (one day).
+        # - The actual expiration time of the access token is the minimum value of accessTokenExpirationTime and expirationTime.
+        # - If the API is called by using Security Token Service (STS), the actual expiration time of the access token is the minimum value of accessTokenExpirationTime, expirationTime, and the STS token expiration time.
         self.access_token_expiration_time = access_token_expiration_time
+        # - The service endpoint can only be China (Shanghai) or Singapore, but the obtained ticket can be used in all regions.
+        # - The expiration time of the embedded page URL, in seconds. Default value: 86400 (one day). Valid values: 0 to 2592000 (30 days).
         self.expiration_time = expiration_time
 
     def validate(self):

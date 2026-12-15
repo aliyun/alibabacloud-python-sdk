@@ -16,17 +16,17 @@ class IndexJsonKey(DaraModel):
         token: List[str] = None,
         type: str = None,
     ):
-        # The alias of the field.
+        # The alias.
         self.alias = alias
-        # Specifies whether queries on this field are case-sensitive.
+        # The case sensitivity.
         self.case_sensitive = case_sensitive
-        # Specifies whether to enable Chinese tokenization for the field.
+        # The inclusion of Chinese characters.
         self.chn = chn
-        # Specifies whether to enable doc_value for the field. This enables sorting, aggregation, and statistical analysis on the field.
+        # The statistics collection.
         self.doc_value = doc_value
-        # The delimiters used for tokenization.
+        # The delimiter.
         self.token = token
-        # Specifies the field type.
+        # The field type.
         # 
         # This parameter is required.
         self.type = type

@@ -13,15 +13,15 @@ class ResolveModelAmbiguity(DaraModel):
         question: str = None,
         type: str = None,
     ):
-        # The list of candidate options. **The shape is determined by `type`**. Both shapes include an `id` (such as `o1` or `o2`) for the caller to pass back the selection. When `type=semantic`, each item contains exactly four fields: `id` / `label` / `description` / `context`, where `context` has the same structure as the top-level `context` in the response (**note that the candidate item itself is not a context but a wrapper around it**). When `type=data_source`, each item contains exactly two fields: `id` / `dataSource`, with the physical coordinates embedded in `dataSource` (including `region` / `project` / `logstore`), **not flattened at the top level of the candidate item**. Each item is an **open object**. The server may add or remove fields as the semantic layer evolves. Callers should read fields as needed and tolerate unknown fields.
+        # The list of candidate options. The structure is **determined by the type field**. Both structures include an id field (such as o1 or o2) for the caller to return the selection. When type is semantic, each item contains exactly four fields: id, label, description, and context. The context field is isomorphic to the top-level context in the response (**note that the candidate option itself is not the context, but a wrapper around it**). When type is data_source, each item contains exactly two fields: id and dataSource. The physical coordinates are embedded in the dataSource field (including region, project, and logstore) and **are not placed directly at the top level of the candidate option**. Each item is an **open object**. The server may add or remove fields as the semantic layer evolves. Read the fields as needed and tolerate unknown fields.
         # 
         # This parameter is required.
         self.options = options
-        # A clarification question for the caller. You can display it directly to the user or a downstream agent to make a selection from `options`.
+        # The clarification question for the caller. You can display this question directly to users or downstream agents to make a selection from the options.
         # 
         # This parameter is required.
         self.question = question
-        # The ambiguity type. Valid values: `semantic` (the question semantically points to multiple candidate contexts) or `data_source` (the semantics are unique but map to multiple physical data source coordinates). Note that the value `data_source` of this field is not the same as the top-level `dataSource` field in the response.
+        # The ambiguity type. Valid values: semantic (the question semantically points to multiple candidate contexts) and data_source (the semantics are unique, but correspond to multiple physical data source coordinates). Note that the data_source value of this field is different from the dataSource field at the top level of the response.
         # 
         # This parameter is required.
         self.type = type

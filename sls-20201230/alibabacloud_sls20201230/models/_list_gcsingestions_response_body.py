@@ -14,11 +14,11 @@ class ListGCSIngestionsResponseBody(DaraModel):
         results: List[main_models.GCSIngestion] = None,
         total: int = None,
     ):
-        # The number of jobs returned on the current page.
+        # The number of tasks returned on the current page.
         self.count = count
-        # The details of the job configurations.
+        # The task configuration details.
         self.results = results
-        # The total number of entries that match the query.
+        # The total number of tasks that match the query conditions.
         self.total = total
 
     def validate(self):

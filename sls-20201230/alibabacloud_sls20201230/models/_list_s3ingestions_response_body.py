@@ -16,9 +16,9 @@ class ListS3IngestionsResponseBody(DaraModel):
     ):
         # The number of tasks returned on the current page.
         self.count = count
-        # The details of the task configurations.
+        # The detailed task configurations.
         self.results = results
-        # The total number of entries that match the query.
+        # The total number of tasks that meet the query conditions.
         self.total = total
 
     def validate(self):

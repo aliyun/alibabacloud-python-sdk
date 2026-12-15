@@ -21,25 +21,29 @@ class GetMaterializedViewResponseBody(DaraModel):
         status: main_models.GetMaterializedViewResponseBodyStatus = None,
         ttl: int = None,
     ):
-        # The aggregation interval of the materialized view results, in minutes.
+        # The result aggregation interval of the materialized view.
         self.agg_interval_mins = agg_interval_mins
         # The time when the materialized view was created.
+        # 
+        # The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
-        # Indicates whether the materialized view is enabled.
+        # Indicates whether the materialized view is activated.
         self.enabled = enabled
-        # The Logstore from which the materialized view sources its data.
+        # The Logstore that serves as the data source for the materialized view.
         self.logstore = logstore
         # Id of the request
         self.name = name
         # The original SQL statement executed by the materialized view.
         self.original_sql = original_sql
-        # The number of shards used by the Logstore that stores the materialized view data.
+        # The number of shards used by the Logstore that stores the materialized view.
         self.shard_count = shard_count
-        # The time from which the materialized view starts processing data.
+        # The time point from which the materialized view starts processing data.
+        # 
+        # The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.start_time = start_time
         # The status information of the materialized view.
         self.status = status
-        # The number of days that the materialized view results are retained.
+        # The retention period of the materialized view results, in days.
         self.ttl = ttl
 
     def validate(self):
@@ -126,11 +130,13 @@ class GetMaterializedViewResponseBodyStatus(DaraModel):
         max_cursor_time: int = None,
         stats: main_models.GetMaterializedViewResponseBodyStatusStats = None,
     ):
-        # The error message from the last execution of the materialized view.
+        # The last error that occurred during the execution of the materialized view.
         self.last_run_error = last_run_error
-        # The time when the materialized view was last executed.
+        # The last time the materialized view was executed.
+        # 
+        # The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.last_run_time = last_run_time
-        # The latest position up to which the materialized view has processed data.
+        # The latest position of the data processed by the materialized view.
         self.max_cursor_time = max_cursor_time
         # The execute statistics information of the materialized view.
         self.stats = stats
@@ -183,7 +189,7 @@ class GetMaterializedViewResponseBodyStatusStats(DaraModel):
     ):
         # The number of times the materialized view was used in the last day.
         self.hits = hits
-        # The top 3 most frequently accelerated SQL statements by the materialized view.
+        # The top three SQL statements that are most frequently accelerated by the materialized view.
         self.queries = queries
 
     def validate(self):

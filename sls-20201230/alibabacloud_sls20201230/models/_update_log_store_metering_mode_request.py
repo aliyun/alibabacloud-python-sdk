@@ -9,7 +9,7 @@ class UpdateLogStoreMeteringModeRequest(DaraModel):
         self,
         metering_mode: str = None,
     ):
-        # The billing mode. Valid values: ChargeByFunction and ChargeByDataIngest. Default value: ChargeByFunction. The value ChargeByFunction specifies the pay-by-feature billing mode. The value ChargeByDataIngest specifies the pay-by-ingested-data billing mode.
+        # The metering mode. ChargeByFunction is the default metering mode, and ChargeByDataIngest is the traffic mode.
         # 
         # This parameter is required.
         self.metering_mode = metering_mode

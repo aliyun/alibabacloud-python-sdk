@@ -13,7 +13,7 @@ class MLDataParamPredictionsValue(DaraModel):
         update_time: int = None,
         results: List[Dict[str, str]] = None,
     ):
-        # The annotator.
+        # The annotation.
         self.annotated_by = annotated_by
         # The update time.
         self.update_time = update_time

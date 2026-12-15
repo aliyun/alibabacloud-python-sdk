@@ -18,23 +18,50 @@ class Index(DaraModel):
         max_text_len: int = None,
         scan_index: bool = None,
     ):
-        # The field index configuration. The key is the field name and the value is the index configuration for the field. You must specify either this parameter or the \\`line\\` parameter.
+        # The field index configuration. The key is the field name, and the value is the field index configuration. At least one of the full-text index, field index, or scan index must be specified. Field index example:
+        # ```
+        # {
+        #     "region": {
+        #       "doc_value": true,
+        #       "alias": "",
+        #       "type": "text",
+        #       "caseSensitive": false,
+        #       "chn": false,
+        #       "token": [","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+        #     },
+        #     "end_time": {
+        #       "doc_value": true,
+        #       "alias": "",
+        #       "type": "long"
+        #     },
+        #     "request_time": {
+        #       "doc_value": true,
+        #       "alias": "",
+        #       "type": "double"
+        #     }
+        #   }
+        # ```
         self.keys = keys
-        # The full-text index configuration. You must specify either this parameter or the \\`keys\\` parameter.
+        # The full-text index configuration. At least one of the full-text index, field index, or scan index must be specified. Full-text index example:
+        # ```
+        # {
+        #     "chn": false,
+        #     "caseSensitive": false,
+        #     "token":[","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+        # }
+        # ```
         self.line = line
-        # Specifies whether to enable log clustering. If enabled, either the whitelist or the blacklist can be active, but not both.
-        # 
-        # - true: Enable log clustering.
-        # 
-        # - false (default): Do not enable log clustering.
+        # Specifies whether to enable LogReduce. After this feature is enabled, at most one of the whitelist and blacklist takes effect. Valid values:
+        # - true: enables LogReduce.
+        # - false: disables LogReduce. This is the default value.
         self.log_reduce = log_reduce
-        # The blacklist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+        # The blacklist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
         self.log_reduce_black_list = log_reduce_black_list
-        # The whitelist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+        # The whitelist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
         self.log_reduce_white_list = log_reduce_white_list
-        # The default maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To change this limit, set the maximum length for a text field. The value must be between 64 and 16,384 bytes.
+        # By default, the maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To modify the maximum length of a field value, you can set the maximum length of a text field for analytics. Valid values: 64 to 16384. Unit: bytes.
         self.max_text_len = max_text_len
-        # Specifies whether to enable the scan index.
+        # Specifies whether to enable the scan index. At least one of the full-text index, field index, or scan index must be specified.
         self.scan_index = scan_index
 
     def validate(self):
@@ -107,29 +134,27 @@ class Index(DaraModel):
 class IndexLine(DaraModel):
     def __init__(
         self,
+        auto_key_detect: bool = None,
+        auto_text_keys: List[str] = None,
         case_sensitive: bool = None,
         chn: bool = None,
         exclude_keys: List[str] = None,
         include_keys: List[str] = None,
         token: List[str] = None,
     ):
-        # Specifies whether the index is case-sensitive.
-        # 
-        # - true: The index is case-sensitive.
-        # 
-        # - false (default): The index is not case-sensitive.
+        # Specifies whether to enable automatic index discovery. After this feature is enabled, fields without indexes in logs are automatically discovered and added to auto_text_keys (automatically discovered indexed fields). The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index.
+        self.auto_key_detect = auto_key_detect
+        # The automatically discovered indexed fields. The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index. After automatic index discovery is disabled, the previously discovered indexes are retained unless this field is explicitly cleared.
+        self.auto_text_keys = auto_text_keys
+        # Specifies whether the index is case-sensitive. Default value: false.
         self.case_sensitive = case_sensitive
-        # Specifies whether the logs contain Chinese characters.
-        # 
-        # - true: The logs contain Chinese characters.
-        # 
-        # - false (default): The logs do not contain Chinese characters.
+        # Specifies whether logs contain Chinese characters. Default value: false. After this feature is enabled, the write performance may decrease.
         self.chn = chn
-        # The list of fields to exclude from the full-text index. This parameter cannot be specified at the same time as \\`include_keys\\`.
+        # The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
         self.exclude_keys = exclude_keys
-        # The list of fields to include in the full-text index. This parameter cannot be specified at the same time as \\`exclude_keys\\`.
+        # The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
         self.include_keys = include_keys
-        # The list of delimiters for tokenization. This parameter specifies how the field is tokenized.
+        # The list of tokens. You can configure a token to specify the tokenization method for the field.
         # 
         # This parameter is required.
         self.token = token
@@ -142,6 +167,12 @@ class IndexLine(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.auto_key_detect is not None:
+            result['auto_key_detect'] = self.auto_key_detect
+
+        if self.auto_text_keys is not None:
+            result['auto_text_keys'] = self.auto_text_keys
+
         if self.case_sensitive is not None:
             result['caseSensitive'] = self.case_sensitive
 
@@ -161,6 +192,12 @@ class IndexLine(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('auto_key_detect') is not None:
+            self.auto_key_detect = m.get('auto_key_detect')
+
+        if m.get('auto_text_keys') is not None:
+            self.auto_text_keys = m.get('auto_text_keys')
+
         if m.get('caseSensitive') is not None:
             self.case_sensitive = m.get('caseSensitive')
 

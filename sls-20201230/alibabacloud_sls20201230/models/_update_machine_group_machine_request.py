@@ -12,9 +12,9 @@ class UpdateMachineGroupMachineRequest(DaraModel):
         action: str = None,
         body: List[str] = None,
     ):
-        # The operation on the machine. Valid values: add and delete. A value of add specifies to add the machine to the machine group. A value of delete specifies to remove the machine from the machine group.
+        # The action to perform. Valid values:
         self.action = action
-        # The machines to be added or removed.
+        # The request struct. The list of machines to add or remove.
         # 
         # This parameter is required.
         self.body = body

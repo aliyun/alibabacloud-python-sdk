@@ -14,11 +14,11 @@ class ListMaxComputeExportsResponseBody(DaraModel):
         results: List[main_models.MaxComputeExport] = None,
         total: int = None,
     ):
-        # The number of MaxCompute delivery tasks that are returned.
+        # The number of MaxCompute data shipping jobs returned.
         self.count = count
-        # The list of MaxCompute delivery tasks.
+        # The list of MaxCompute data shipping jobs.
         self.results = results
-        # The total number of MaxCompute delivery tasks in the project.
+        # The total number of MaxCompute data shipping jobs in the specified project.
         self.total = total
 
     def validate(self):

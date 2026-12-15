@@ -12,13 +12,13 @@ class UpdateMaxComputeExportRequest(DaraModel):
         description: str = None,
         display_name: str = None,
     ):
-        # The setting of the MaxCompute data shipping job.
+        # The job configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the MaxCompute data shipping job.
+        # The job description.
         self.description = description
-        # The display name of the MaxCompute data shipping job.
+        # The display name of the job.
         # 
         # This parameter is required.
         self.display_name = display_name

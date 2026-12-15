@@ -17,7 +17,7 @@ class ETL(DaraModel):
         schedule_id: str = None,
         status: str = None,
     ):
-        # The configurations of the data transformation job.
+        # The data transformation configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
@@ -35,17 +35,16 @@ class ETL(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The ID of the scheduler.
+        # The schedule ID.
         self.schedule_id = schedule_id
         # The status of the data transformation job. Valid values:
-        # 
-        # 1.  RUNNING
-        # 2.  STOPPING
-        # 3.  STOPPED
-        # 4.  SUCCEEDED
-        # 5.  FAILED
-        # 6.  STARTING
-        # 7.  RESTARTING
+        # 1. RUNNING: Running.
+        # 2. STOPPING: Stopping.
+        # 3. STOPPED: Stopped.
+        # 4. SUCCEEDED: Succeeded.
+        # 5. FAILED: Failed.
+        # 6. STARTING: Starting.
+        # 7. RESTARTING: Restarting.
         self.status = status
 
     def validate(self):

@@ -13,7 +13,7 @@ class ListAnnotationLabelsResponseBody(DaraModel):
         data: List[main_models.MLLabelParam] = None,
         total: int = None,
     ):
-        # The list of annotation label table structs.
+        # The list of tag table structs returned.
         self.data = data
         # The total number of entries that meet the query conditions.
         self.total = total

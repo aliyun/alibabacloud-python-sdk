@@ -11,11 +11,11 @@ class ListApiKeysRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The Logstore that the API key is allowed to write to.
+        # The Logstore to which write access is allowed.
         self.allowed_store = allowed_store
-        # The number of the page to return.
+        # The offset.
         self.offset = offset
-        # The number of entries per page.
+        # The page size.
         self.size = size
 
     def validate(self):

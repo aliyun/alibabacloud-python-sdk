@@ -15,13 +15,21 @@ class CreateMaterializedViewRequest(DaraModel):
         start_time: int = None,
         ttl: int = None,
     ):
+        # The aggregation interval for the results of the materialized view.
         self.agg_interval_mins = agg_interval_mins
+        # The name of the Logstore.
         self.logstore = logstore
+        # The name of the materialized view.
         self.name = name
+        # The original SQL query statement executed by the materialized view.
         self.original_sql = original_sql
         # The number of shards.
         self.shard_count = shard_count
+        # The start time.
+        # 
+        # The value is a UNIX timestamp in seconds, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.start_time = start_time
+        # The retention period, in days.
         self.ttl = ttl
 
     def validate(self):

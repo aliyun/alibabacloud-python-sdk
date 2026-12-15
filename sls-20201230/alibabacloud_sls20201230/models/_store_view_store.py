@@ -7,17 +7,20 @@ from darabonba.model import DaraModel
 class StoreViewStore(DaraModel):
     def __init__(
         self,
+        account_id: str = None,
         project: str = None,
         query: str = None,
         store_name: str = None,
     ):
-        # The name of the project.
+        # The Alibaba Cloud account ID.
+        self.account_id = account_id
+        # The project name.
         # 
         # This parameter is required.
         self.project = project
-        # The query filter statement.
+        # The query and filter statement.
         self.query = query
-        # The name of the LogStore or MetricStore.
+        # The Logstore or Metricstore name.
         # 
         # This parameter is required.
         self.store_name = store_name
@@ -30,6 +33,9 @@ class StoreViewStore(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.account_id is not None:
+            result['accountId'] = self.account_id
+
         if self.project is not None:
             result['project'] = self.project
 
@@ -43,6 +49,9 @@ class StoreViewStore(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('accountId') is not None:
+            self.account_id = m.get('accountId')
+
         if m.get('project') is not None:
             self.project = m.get('project')
 

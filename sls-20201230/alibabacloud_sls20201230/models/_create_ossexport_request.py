@@ -23,15 +23,12 @@ class CreateOSSExportRequest(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The name of the job. The name must meet the following requirements:
+        # The name of the job. The naming rules are as follows:
         # 
-        # The job name must be unique within the project.
-        # 
-        # - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # 
-        # - The name must start and end with a lowercase letter or a digit.
-        # 
-        # - The name must be 2 to 64 characters in length.
+        # The name must be unique within the same project.
+        # * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+        # * The name must start and end with a lowercase letter or a digit.
+        # * The name must be 4 to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name

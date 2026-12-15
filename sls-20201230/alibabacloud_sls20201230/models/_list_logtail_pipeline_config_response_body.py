@@ -17,7 +17,7 @@ class ListLogtailPipelineConfigResponseBody(DaraModel):
         self.configs = configs
         # The number of Logtail pipeline configurations returned on the current page.
         self.count = count
-        # The total number of Logtail pipeline configurations in the project.
+        # The total number of Logtail pipeline configurations in the current project.
         self.total = total
 
     def validate(self):

@@ -10,7 +10,12 @@ class IngestProcessorConfiguration(DaraModel):
         parse_fail: str = None,
         spl: str = None,
     ):
+        # The behavior when SPL processing fails. Valid values:
+        # - drop: Discards the raw data.
+        # - keep: Retains the raw data.
         self.parse_fail = parse_fail
+        # The SPL statement.
+        # 
         # This parameter is required.
         self.spl = spl
 

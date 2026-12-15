@@ -13,7 +13,9 @@ class GetLogsResponseBody(DaraModel):
         data: List[Dict[str, str]] = None,
         meta: main_models.GetLogsResponseBodyMeta = None,
     ):
+        # The returned data.
         self.data = data
+        # The metadata.
         self.meta = meta
 
     def validate(self):
@@ -68,25 +70,49 @@ class GetLogsResponseBodyMeta(DaraModel):
         terms: List[Dict[str, Any]] = None,
         where_query: str = None,
     ):
+        # The SQL part after the vertical bar (|) in the query statement.
         self.agg_query = agg_query
+        # The meta.columnTypes field provides a mapping from column names to data types (string, long, double, or json).
         self.column_types = column_types
+        # The number of log lines returned by this query request.
         self.count = count
+        # The number of CPU cores used.
         self.cpu_cores = cpu_cores
+        # The core-hours consumed by Dedicated SQL.
         self.cpu_sec = cpu_sec
+        # The time consumed by this query, in milliseconds.
         self.elapsed_millisecond = elapsed_millisecond
+        # Indicates whether the query is an SQL query.
         self.has_sql = has_sql
+        # The highlighted content.
         self.highlights = highlights
+        # Specifies whether to enable nanosecond-level ordering.
         self.is_accurate = is_accurate
+        # The list of result column names.
         self.keys = keys
+        # The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.
         self.limited = limited
+        # The query mode enumeration. Valid values:
+        # 0: Standard query (including SQL)
+        # 1: Phrase query
+        # 2: SCAN
+        # 3: SCAN SQL
         self.mode = mode
+        # The phrase query information.
         self.phrase_query_info = phrase_query_info
+        # The volume of logs processed in the query.
         self.processed_bytes = processed_bytes
+        # The number of rows processed in this query.
         self.processed_rows = processed_rows
+        # Indicates whether the query results are complete.
         self.progress = progress
+        # The amount of scanned data returned during a scan, in bytes.
         self.scan_bytes = scan_bytes
+        # The observable data type.
         self.telementry_type = telementry_type
+        # The type and aggregation information of the columns.
         self.terms = terms
+        # The part before the vertical bar (|) in the query statement.
         self.where_query = where_query
 
     def validate(self):
@@ -233,9 +259,15 @@ class GetLogsResponseBodyMetaPhraseQueryInfo(DaraModel):
         end_time: int = None,
         scan_all: bool = None,
     ):
+        # The starting offset after index filtering for the current scan results.
         self.begin_offset = begin_offset
+        # The ending offset after index filtering for the current scan results.
         self.end_offset = end_offset
+        # The end time after index filtering for the current scan results.
+        # 
+        # The time is in the UNIX timestamp format, in milliseconds. It indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.end_time = end_time
+        # Indicates whether all logs have been scanned.
         self.scan_all = scan_all
 
     def validate(self):

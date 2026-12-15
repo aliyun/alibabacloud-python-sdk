@@ -1,3 +1,46 @@
+2026-12-15 Version: 5.16.0
+- Support API CreateChat.
+- Support API CreateCnameToken.
+- Support API CreateContextModel.
+- Support API CreateDataAgent.
+- Support API CreateKafkaIngestion.
+- Support API CreateSourceModel.
+- Support API CreateThread.
+- Support API DeleteCname.
+- Support API DeleteContextModel.
+- Support API DeleteContextModelElement.
+- Support API DeleteDataAgent.
+- Support API DeleteKafkaIngestion.
+- Support API DeleteSourceModel.
+- Support API DeleteSourceModelElement.
+- Support API DeleteThread.
+- Support API GetCnameToken.
+- Support API GetContextModel.
+- Support API GetDataAgent.
+- Support API GetSourceModelStatus.
+- Support API GetThread.
+- Support API GetThreadData.
+- Support API ListCname.
+- Support API ListContextModels.
+- Support API ListDataAgents.
+- Support API ListSourceModels.
+- Support API ListThreads.
+- Support API PutCname.
+- Support API QueryContextModel.
+- Support API QuerySourceModel.
+- Support API RegenerateSourceModel.
+- Support API UpdateContextModel.
+- Support API UpdateDataAgent.
+- Support API UpdateThread.
+- Support API UpsertContextModel.
+- Support API UpsertSourceModel.
+- Update API CreateMetricStore: add request parameters body.encryptConf.
+- Update API DeleteProject: add request parameters moveToRecycleBin.
+- Update API GetMetricStore: add response parameters Body.encryptConf.
+- Update API MergeShard: add request parameters shardCount.
+- Update API UpdateMetricStore: add request parameters body.encryptConf.
+
+
 2026-09-09 Version: 5.15.1
 - Generated python 2020-12-30 for Sls.
 

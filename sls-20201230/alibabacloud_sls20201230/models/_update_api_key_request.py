@@ -12,7 +12,7 @@ class UpdateApiKeyRequest(DaraModel):
         allowed_stores: List[str] = None,
         description: str = None,
     ):
-        # The list of Logstores to which data can be written.
+        # The list of Logstores that allow write operations.
         self.allowed_stores = allowed_stores
         # The description.
         self.description = description

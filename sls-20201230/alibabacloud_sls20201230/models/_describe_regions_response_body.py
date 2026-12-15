@@ -12,7 +12,7 @@ class DescribeRegionsResponseBody(DaraModel):
         self,
         regions: List[main_models.DescribeRegionsResponseBodyRegions] = None,
     ):
-        # A list of available regions and their details.
+        # The region ID.
         self.regions = regions
 
     def validate(self):
@@ -53,17 +53,17 @@ class DescribeRegionsResponseBodyRegions(DaraModel):
         local_name: str = None,
         region: str = None,
     ):
-        # The supported data redundancy types.
+        # The data redundancy type.
         self.data_redundancy_type = data_redundancy_type
-        # The accelerated endpoint of the region.
+        # The Simple Log Service VPC internal endpoint.
         self.internal_endpoint = internal_endpoint
-        # The public endpoint of the region.
+        # The Simple Log Service public endpoint.
         self.internet_endpoint = internet_endpoint
-        # The intranet endpoint of the region.
+        # The Simple Log Service internal endpoint.
         self.intranet_endpoint = intranet_endpoint
-        # The display name of the region.
+        # The Simple Log Service region name.
         self.local_name = local_name
-        # The ID of the region.
+        # SLS region
         self.region = region
 
     def validate(self):

@@ -9,10 +9,7 @@ class UpdateMetricStoreMeteringModeRequest(DaraModel):
         self,
         metering_mode: str = None,
     ):
-        # The billing mode to switch to. Valid values:
-        # 
-        # - ChargeByFunction: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html).
-        # - ChargeByDataIngest: [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+        # The billing method to switch to. ChargeByFunction indicates [pay-by-feature](https://help.aliyun.com/document_detail/48220.html), and ChargeByDataIngest indicates [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
         # 
         # This parameter is required.
         self.metering_mode = metering_mode

@@ -13,7 +13,7 @@ class ListAnnotationDataResponseBody(DaraModel):
         data: List[main_models.MLDataParam] = None,
         total: int = None,
     ):
-        # The list of data records.
+        # The list of returned data.
         self.data = data
         # The total number of records.
         self.total = total

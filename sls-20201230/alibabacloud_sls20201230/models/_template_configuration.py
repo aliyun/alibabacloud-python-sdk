@@ -16,21 +16,21 @@ class TemplateConfiguration(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The annotations of the template.
+        # The template annotations.
         self.aonotations = aonotations
-        # The ID of the template.
+        # The template ID.
         # 
         # This parameter is required.
         self.id = id
-        # The language of the template.
+        # The template language.
         self.lang = lang
-        # The tokens that are carried by the template.
+        # The tokens included in the template.
         self.tokens = tokens
-        # The type of the template.
+        # The templatetype.
         # 
         # This parameter is required.
         self.type = type
-        # The version of the template.
+        # The template version.
         self.version = version
 
     def validate(self):

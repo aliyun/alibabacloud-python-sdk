@@ -18,56 +18,45 @@ class UpdateLogtailPipelineConfigRequest(DaraModel):
         processors: List[Dict[str, Any]] = None,
         task: Dict[str, Any] = None,
     ):
-        # The list of aggregator plug-ins.
+        # The list of aggregator plugins.
         # 
-        # >Notice: 
-        # 
-        # This parameter is valid only when you use an extension processing plug-in. You can use a maximum of one aggregator plug-in.
+        # >Notice: Valid only when extended processing plugins are used. A maximum of one aggregator plugin is allowed.
         self.aggregators = aggregators
         # The name of the configuration.
         # 
-        # >Notice: 
-        # 
-        # The name must be the same as the value of the configName parameter in the request path.
+        # >Notice: Must be consistent with the outer configName parameter.
         # 
         # This parameter is required.
         self.config_name = config_name
-        # The list of output plug-ins.
+        # The list of output plugins.
         # 
-        # >Notice: 
-        # 
-        # Currently, you can add only one SLS output plug-in.
+        # >Notice: Currently, only one Simple Log Service output plugin is allowed.
         # 
         # This parameter is required.
         self.flushers = flushers
         # The global configuration.
         self.global_ = global_
-        # The list of input plug-ins.
+        # The list of input plugins.
         # 
-        # >Notice: 
-        # 
-        # Currently, you can configure only one input plug-in.
+        # >Notice: Currently, only one input plugin can be configured.
         # 
         # This parameter is required.
         self.inputs = inputs
-        # A sample log. Multiple logs are supported.
+        # The log sample. Multiple logs are supported.
         self.log_sample = log_sample
-        # The list of processing plug-ins.
+        # The list of processing plugins.
         # 
-        # > Processing plug-ins are classified into native processing plug-ins and extension processing plug-ins. For more information, see [Processing plug-ins](https://help.aliyun.com/document_detail/64957.html).
+        # > Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
         # 
         # >Notice: 
         # 
-        # > - Native plug-ins can be used only to collect text logs.
-        # >
-        # > - You cannot add native plug-ins and extension plug-ins at the same time.
-        # >
-        # > - When you use native plug-ins, the following requirements must be met:
-        # >
-        # >   - The first processing plug-in must be a regular expression-based parsing plug-in, a separator-based parsing plug-in, a JSON-based parsing plug-in, an NGINX-based parsing plug-in, an Apache-based parsing plug-in, or an IIS-based parsing plug-in.
-        # >
-        # >   - After the first processing plug-in, you can add only one time parsing plug-in, one filter plug-in, and multiple data masking plug-ins.
+        # > - Native plugins can only be used to collect text logs.
+        # > - Adding native plugins and extended plugins at the same time is not supported.
+        # > - When using native plugins, the following requirements must be met:
+        # >   - The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.
+        # >   - Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.
         self.processors = processors
+        # The task configuration.
         self.task = task
 
     def validate(self):

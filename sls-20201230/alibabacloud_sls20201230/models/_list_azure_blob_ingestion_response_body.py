@@ -14,11 +14,11 @@ class ListAzureBlobIngestionResponseBody(DaraModel):
         results: List[main_models.AzureBlobIngestion] = None,
         total: int = None,
     ):
-        # The number of tasks returned on the current page.
+        # The number of Azure Blob import jobs currently listed.
         self.count = count
-        # A list of Azure Blob ingestion tasks.
+        # The list of Azure Blob import jobs.
         self.results = results
-        # The total number of tasks that match the query.
+        # The total number of Azure Blob import jobs in the specified project.
         self.total = total
 
     def validate(self):

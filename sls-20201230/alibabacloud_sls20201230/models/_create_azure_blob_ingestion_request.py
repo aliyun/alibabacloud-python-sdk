@@ -14,13 +14,21 @@ class CreateAzureBlobIngestionRequest(DaraModel):
         name: str = None,
         schedule: main_models.Schedule = None,
     ):
+        # The Azure Blob import configuration.
+        # 
         # This parameter is required.
         self.configuration = configuration
+        # The description of the task.
         self.description = description
+        # The display name of the Azure Blob task.
+        # 
         # This parameter is required.
         self.display_name = display_name
+        # The name of the Azure Blob import task.
+        # 
         # This parameter is required.
         self.name = name
+        # The scheduling type. You do not need to specify this parameter in most cases.
         self.schedule = schedule
 
     def validate(self):

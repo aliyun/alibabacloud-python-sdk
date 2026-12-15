@@ -14,11 +14,11 @@ class ListOSSExportsResponseBody(DaraModel):
         results: List[main_models.OSSExport] = None,
         total: int = None,
     ):
-        # The number of OSS shipping jobs returned.
+        # The number of OSS data shipping jobs listed.
         self.count = count
-        # The list of OSS shipping jobs.
+        # The list of OSS data shipping jobs.
         self.results = results
-        # The total number of OSS shipping jobs in the project.
+        # The total number of OSS data shipping jobs under the specified project.
         self.total = total
 
     def validate(self):

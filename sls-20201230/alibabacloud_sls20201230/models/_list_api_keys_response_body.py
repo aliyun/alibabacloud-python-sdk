@@ -72,19 +72,23 @@ class ListApiKeysResponseBodyApiKeys(DaraModel):
         status: str = None,
         update_time: int = None,
     ):
-        # The list of Logstores that the API key is allowed to write to.
+        # The list of Logstores to which write access is allowed.
         self.allowed_stores = allowed_stores
         # The plaintext of the API key.
         self.api_key = api_key
         # The name of the API key.
         self.api_key_name = api_key_name
-        # The time when the API key was created.
+        # The creation time.
+        # 
+        # The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.create_time = create_time
-        # The description of the API key.
+        # The description.
         self.description = description
-        # The status of the API key.
+        # The status.
         self.status = status
-        # The time when the API key was last updated.
+        # The update time.
+        # 
+        # The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.update_time = update_time
 
     def validate(self):

@@ -11,7 +11,7 @@ class CreateAnnotationDataSetRequest(DaraModel):
         body: main_models.MLDataSetParam = None,
         dataset_id: str = None,
     ):
-        # The request struct for the dataset.
+        # The request parameters of the dataset struct.
         self.body = body
         # The unique identifier of the dataset.
         self.dataset_id = dataset_id

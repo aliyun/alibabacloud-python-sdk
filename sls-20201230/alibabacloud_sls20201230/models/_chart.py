@@ -15,23 +15,23 @@ class Chart(DaraModel):
         title: str = None,
         type: str = None,
     ):
-        # The action.
+        # action
         # 
         # This parameter is required.
         self.action = action
-        # The display configuration of the chart.
+        # The chart display configuration.
         # 
         # This parameter is required.
         self.display = display
-        # The query statement.
+        # The query configuration.
         # 
         # This parameter is required.
         self.search = search
-        # The title of the chart.
+        # The chart title.
         # 
         # This parameter is required.
         self.title = title
-        # The type of the chart.
+        # The chart type.
         # 
         # This parameter is required.
         self.type = type

@@ -11,7 +11,7 @@ class DeleteAgentInstanceConfigRequest(DaraModel):
         self,
         attributes: Dict[str, str] = None,
     ):
-        # The process to which the configuration applies.
+        # The ownership of the process-level configuration.
         self.attributes = attributes
 
     def validate(self):

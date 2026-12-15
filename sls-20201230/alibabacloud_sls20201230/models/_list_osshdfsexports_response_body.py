@@ -14,11 +14,11 @@ class ListOSSHDFSExportsResponseBody(DaraModel):
         results: List[main_models.OSSExport] = None,
         total: int = None,
     ):
-        # The number of OSS-HDFS export tasks returned in the current response.
+        # The number of OSS-HDFS data shipping jobs listed.
         self.count = count
-        # The list of OSS-HDFS export tasks.
+        # The list of OSS-HDFS data shipping jobs.
         self.results = results
-        # The total number of OSS-HDFS export tasks in the project.
+        # The total number of OSS-HDFS data shipping jobs in the specified project.
         self.total = total
 
     def validate(self):

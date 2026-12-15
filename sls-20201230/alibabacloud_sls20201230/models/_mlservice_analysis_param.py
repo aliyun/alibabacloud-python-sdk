@@ -12,9 +12,9 @@ class MLServiceAnalysisParam(DaraModel):
         input: List[Dict[str, str]] = None,
         parameter: Dict[str, str] = None,
     ):
-        # The input data.
+        # input
         self.input = input
-        # The parameter.
+        # parameter
         self.parameter = parameter
 
     def validate(self):

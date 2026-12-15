@@ -13,9 +13,9 @@ class GetLogsV2ResponseBody(DaraModel):
         data: List[Dict[str, str]] = None,
         meta: main_models.GetLogsV2ResponseBodyMeta = None,
     ):
-        # The returned results.
+        # The returned result.
         self.data = data
-        # The metadata of the response.
+        # The metadata of the response data.
         self.meta = meta
 
     def validate(self):
@@ -70,15 +70,15 @@ class GetLogsV2ResponseBodyMeta(DaraModel):
         terms: List[Dict[str, Any]] = None,
         where_query: str = None,
     ):
-        # The SQL part after the pipe (|) in the query statement.
+        # The SQL part after the vertical bar (|) in the query statement.
         self.agg_query = agg_query
         # The column types.
         self.column_types = column_types
-        # The number of log entries returned in this query request.
+        # The number of log lines returned by this query request.
         self.count = count
         # The number of CPU cores used.
         self.cpu_cores = cpu_cores
-        # The core-hour consumed by Dedicated SQL.
+        # The core-hours consumed by Dedicated SQL.
         self.cpu_sec = cpu_sec
         # The time consumed by this query, in milliseconds.
         self.elapsed_millisecond = elapsed_millisecond
@@ -86,36 +86,36 @@ class GetLogsV2ResponseBodyMeta(DaraModel):
         self.has_sql = has_sql
         # The highlighted content.
         self.highlights = highlights
-        # Specifies whether to enable nanosecond-precision ordering.
+        # Specifies whether to enable nanosecond-level ordering.
         self.is_accurate = is_accurate
-        # All keys in the query results.
+        # All keys in the query result.
         self.keys = keys
-        # The limit on the number of rows. Returned when the SQL statement does not contain a LIMIT clause.
+        # The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.
         self.limited = limited
         # The query mode. Valid values:
-        # - 0: standard query (including SQL)
-        # - 1: phrase query
-        # - 2: SCAN
-        # - 3: SCAN SQL
+        # - 0: Standard query, including SQL queries.
+        # - 1: Phrase query.
+        # - 2: Scan.
+        # - 3: Scan SQL.
         self.mode = mode
         # The phrase query information.
         self.phrase_query_info = phrase_query_info
-        # The volume of logs processed by the query, in bytes.
+        # The volume of logs processed by the query.
         self.processed_bytes = processed_bytes
         # The number of rows processed in this query.
         self.processed_rows = processed_rows
-        # Indicates whether the query results are complete. Valid values:
+        # Indicates whether the query result is complete. Valid values:
         # 
-        # - Complete: The query is complete and the results are complete.
-        # - Incomplete: The query is complete but the results are incomplete. Repeat the request to obtain complete results.
+        # - Complete: The query is complete and the returned result is complete.
+        # - Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.
         self.progress = progress
-        # The amount of data scanned during the scan, in bytes.
+        # The amount of scanned data returned during a scan, in bytes.
         self.scan_bytes = scan_bytes
         # The observable data type.
         self.telementry_type = telementry_type
         # All terms in the query statement.
         self.terms = terms
-        # The part before the pipe (|) in the query statement.
+        # The part before the vertical bar (|) in the query statement.
         self.where_query = where_query
 
     def validate(self):
@@ -262,11 +262,13 @@ class GetLogsV2ResponseBodyMetaPhraseQueryInfo(DaraModel):
         end_time: int = None,
         scan_all: bool = None,
     ):
-        # The start offset of the scan results after index filtering.
+        # The start offset after index filtering for the current scan result.
         self.begin_offset = begin_offset
-        # The end offset of the scan results after index filtering.
+        # The end offset after index filtering for the current scan result.
         self.end_offset = end_offset
-        # The end time of the scan results after index filtering.
+        # The end time after index filtering for the current scan result.
+        # 
+        # The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         self.end_time = end_time
         # Indicates whether all logs have been scanned.
         self.scan_all = scan_all

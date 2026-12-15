@@ -20,48 +20,48 @@ class GetLogsV2Request(DaraModel):
         to: int = None,
         topic: str = None,
     ):
-        # Specifies whether to page forward or backward for scan or phrase queries.
+        # Specifies whether to page forward or backward in a scan or phrase query.
         self.forward = forward
         # The start time of the query. This time refers to the log time specified when log data is written.
         # 
-        # The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
-        # The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+        # The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
         # This parameter is required.
         self.from_ = from_
         # Specifies whether to enable highlighting.
         self.highlight = highlight
-        # Specifies whether to enable nanosecond-precision ordering.
+        # Specifies whether to enable nanosecond-level ordering.
         self.is_accurate = is_accurate
-        # The maximum number of logs to return. This parameter is valid only when the query parameter is a query statement (not an analytic statement). Minimum value: 0. Maximum value: 100. Default value: 100.
+        # The maximum number of logs to return. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. Valid values: 0 to 100. Default value: 100.
         self.line = line
-        # The row from which the query starts. This parameter is valid only when the query parameter is a query statement (not an analytic statement). The value starts from 0. Default value: 0.
+        # The start line of the query. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. The value starts from 0. Default value: 0.
         self.offset = offset
-        # Specifies whether to enable Dedicated SQL. Disabled by default.
+        # Specifies whether to enable Dedicated SQL. By default, Dedicated SQL is disabled.
         self.power_sql = power_sql
-        # The query statement or analytic statement. For more information, see [query overview](https://help.aliyun.com/document_detail/43772.html) and [analysis overview](https://help.aliyun.com/document_detail/53608.html).
+        # The query statement or analytic statement. For more information, see [Query overview](https://help.aliyun.com/document_detail/43772.html) and [Analysis overview](https://help.aliyun.com/document_detail/53608.html).
         # 
-        # Add set session parallel_sql=true; to the analytic statement in the query parameter to use Dedicated SQL. Example: * | set session parallel_sql=true; select count(*) as pv.
+        # To use Dedicated SQL, add set session parallel_sql=true; to the analytic statement in the query parameter. Example: * | set session parallel_sql=true; select count(*) as pv.
         # 
-        # Note: When the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API are invalid. Set them to 0. Use the LIMIT syntax in the SQL statement for pagination. For more information, see Display query and analysis results by page.
+        # Note: If the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API operation are invalid. We recommend that you set them to 0 and use the LIMIT syntax in the SQL statement to paginate results. For more information, see Paginate query and analysis results.
         self.query = query
-        # Specifies whether to return logs in reverse chronological order of log timestamps, accurate to the minute level. This parameter is valid only when the query parameter is a query statement (not an analytic statement).
+        # Specifies whether to return logs in descending order of log timestamps, accurate to the minute. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement.
         # 
         # - true: Returns logs in descending order of log timestamps.
-        # - false (default): Returns logs in ascending order of log timestamps.
+        # - false: Returns logs in ascending order of log timestamps. This is the default value.
         # 
-        # To sort results in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to asc (default), logs are returned in ascending order. If ORDER BY is set to desc, logs are returned in descending order.
+        # To sort logs in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to ASC, logs are sorted in ascending order. This is the default value. If ORDER BY is set to DESC, logs are sorted in descending order.
         self.reverse = reverse
-        # The query parameter.
+        # The query parameters.
         self.session = session
         # The end time of the query. This time refers to the log time specified when log data is written.
         # 
-        # The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
-        # The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+        # The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
         # 
         # This parameter is required.
         self.to = to
-        # The topic. Default value: empty string.
+        # The log topic. Default value: empty.
         self.topic = topic
 
     def validate(self):

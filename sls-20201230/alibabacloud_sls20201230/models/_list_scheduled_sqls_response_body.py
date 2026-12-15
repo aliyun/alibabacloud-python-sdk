@@ -14,11 +14,11 @@ class ListScheduledSQLsResponseBody(DaraModel):
         results: List[main_models.ScheduledSQL] = None,
         total: int = None,
     ):
-        # The number of scheduled query jobs returned in the current response.
+        # The number of scheduled SQL jobs returned in the current response.
         self.count = count
-        # The list of scheduled query jobs.
+        # The list of scheduled SQL jobs.
         self.results = results
-        # The total number of scheduled query jobs in the project.
+        # The total number of scheduled SQL jobs in the project.
         self.total = total
 
     def validate(self):

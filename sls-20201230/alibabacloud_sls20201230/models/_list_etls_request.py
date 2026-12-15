@@ -11,10 +11,11 @@ class ListETLsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
+        # The name of the Logstore.
         self.logstore = logstore
-        # The line from which the query starts. The default value is 0.
+        # The starting row for the query. Default value: 0.
         self.offset = offset
-        # The number of data transformation jobs to return.
+        # Specifies the number of data transformation jobs to return.
         self.size = size
 
     def validate(self):

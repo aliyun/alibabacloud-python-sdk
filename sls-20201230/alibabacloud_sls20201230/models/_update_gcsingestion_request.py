@@ -12,13 +12,13 @@ class UpdateGCSIngestionRequest(DaraModel):
         description: str = None,
         display_name: str = None,
     ):
-        # The configuration of the ingestion task.
+        # The GCS ingestion configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The description of the ingestion task.
+        # The description of the GCS ingestion job.
         self.description = description
-        # The display name of the ingestion task.
+        # The display name of the GCS ingestion job.
         # 
         # This parameter is required.
         self.display_name = display_name

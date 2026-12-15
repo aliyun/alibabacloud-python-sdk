@@ -11,8 +11,12 @@ class KafkaIngestionConfiguration(DaraModel):
         logstore: str = None,
         source: main_models.KafkaIngestionConfigurationSource = None,
     ):
+        # logstore
+        # 
         # This parameter is required.
         self.logstore = logstore
+        # The datasource config for the Kafka import task.
+        # 
         # This parameter is required.
         self.source = source
 

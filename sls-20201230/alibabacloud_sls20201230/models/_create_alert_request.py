@@ -14,7 +14,7 @@ class CreateAlertRequest(DaraModel):
         name: str = None,
         schedule: main_models.Schedule = None,
     ):
-        # The detailed configurations of the alert rule.
+        # The detailed configuration of the alert rule.
         # 
         # This parameter is required.
         self.configuration = configuration
@@ -24,11 +24,11 @@ class CreateAlertRequest(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The name of the alert rule. Make sure that the name is unique in a project.
+        # The name of the alert rule. The name must be unique within the project.
         # 
         # This parameter is required.
         self.name = name
-        # The scheduling configurations of the alert rule.
+        # The scheduling configuration of the alert rule.
         # 
         # This parameter is required.
         self.schedule = schedule

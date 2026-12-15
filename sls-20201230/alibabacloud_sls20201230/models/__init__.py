@@ -119,12 +119,24 @@ from ._create_api_key_request import CreateApiKeyRequest
 from ._create_api_key_response import CreateApiKeyResponse
 from ._create_azure_blob_ingestion_request import CreateAzureBlobIngestionRequest
 from ._create_azure_blob_ingestion_response import CreateAzureBlobIngestionResponse
+from ._create_chat_request import CreateChatRequest
+from ._create_chat_response_body import CreateChatResponseBody
+from ._create_chat_response import CreateChatResponse
+from ._create_cname_token_request import CreateCnameTokenRequest
+from ._create_cname_token_response_body import CreateCnameTokenResponseBody
+from ._create_cname_token_response import CreateCnameTokenResponse
 from ._create_config_request import CreateConfigRequest
 from ._create_config_response import CreateConfigResponse
 from ._create_consumer_group_request import CreateConsumerGroupRequest
 from ._create_consumer_group_response import CreateConsumerGroupResponse
+from ._create_context_model_request import CreateContextModelRequest
+from ._create_context_model_response_body import CreateContextModelResponseBody
+from ._create_context_model_response import CreateContextModelResponse
 from ._create_dashboard_request import CreateDashboardRequest
 from ._create_dashboard_response import CreateDashboardResponse
+from ._create_data_agent_request import CreateDataAgentRequest
+from ._create_data_agent_response_body import CreateDataAgentResponseBody
+from ._create_data_agent_response import CreateDataAgentResponse
 from ._create_domain_request import CreateDomainRequest
 from ._create_domain_response import CreateDomainResponse
 from ._create_download_job_request import CreateDownloadJobRequest
@@ -137,6 +149,8 @@ from ._create_gcsingestion_request import CreateGCSIngestionRequest
 from ._create_gcsingestion_response import CreateGCSIngestionResponse
 from ._create_index_request import CreateIndexRequest
 from ._create_index_response import CreateIndexResponse
+from ._create_kafka_ingestion_request import CreateKafkaIngestionRequest
+from ._create_kafka_ingestion_response import CreateKafkaIngestionResponse
 from ._create_log_store_request import CreateLogStoreRequest
 from ._create_log_store_response import CreateLogStoreResponse
 from ._create_logging_request import CreateLoggingRequest
@@ -168,10 +182,16 @@ from ._create_saved_search_request import CreateSavedSearchRequest
 from ._create_saved_search_response import CreateSavedSearchResponse
 from ._create_scheduled_sqlrequest import CreateScheduledSQLRequest
 from ._create_scheduled_sqlresponse import CreateScheduledSQLResponse
+from ._create_source_model_request import CreateSourceModelRequest
+from ._create_source_model_response_body import CreateSourceModelResponseBody
+from ._create_source_model_response import CreateSourceModelResponse
 from ._create_sql_instance_request import CreateSqlInstanceRequest
 from ._create_sql_instance_response import CreateSqlInstanceResponse
 from ._create_store_view_request import CreateStoreViewRequest
 from ._create_store_view_response import CreateStoreViewResponse
+from ._create_thread_request import CreateThreadRequest
+from ._create_thread_response_body import CreateThreadResponseBody
+from ._create_thread_response import CreateThreadResponse
 from ._create_ticket_request import CreateTicketRequest
 from ._create_ticket_response_body import CreateTicketResponseBody
 from ._create_ticket_response import CreateTicketResponse
@@ -185,18 +205,30 @@ from ._delete_annotation_label_response import DeleteAnnotationLabelResponse
 from ._delete_api_key_request import DeleteApiKeyRequest
 from ._delete_api_key_response import DeleteApiKeyResponse
 from ._delete_azure_blob_ingestion_response import DeleteAzureBlobIngestionResponse
+from ._delete_cname_request import DeleteCnameRequest
+from ._delete_cname_response import DeleteCnameResponse
 from ._delete_collection_policy_request import DeleteCollectionPolicyRequest
 from ._delete_collection_policy_response import DeleteCollectionPolicyResponse
 from ._delete_config_response import DeleteConfigResponse
 from ._delete_consume_processor_response import DeleteConsumeProcessorResponse
 from ._delete_consumer_group_response import DeleteConsumerGroupResponse
+from ._delete_context_model_request import DeleteContextModelRequest
+from ._delete_context_model_response_body import DeleteContextModelResponseBody
+from ._delete_context_model_response import DeleteContextModelResponse
+from ._delete_context_model_element_request import DeleteContextModelElementRequest
+from ._delete_context_model_element_response_body import DeleteContextModelElementResponseBody
+from ._delete_context_model_element_response import DeleteContextModelElementResponse
 from ._delete_dashboard_response import DeleteDashboardResponse
+from ._delete_data_agent_request import DeleteDataAgentRequest
+from ._delete_data_agent_response import DeleteDataAgentResponse
 from ._delete_domain_response import DeleteDomainResponse
 from ._delete_download_job_response import DeleteDownloadJobResponse
 from ._delete_etlresponse import DeleteETLResponse
 from ._delete_elasticsearch_ingestion_response import DeleteElasticsearchIngestionResponse
 from ._delete_index_response import DeleteIndexResponse
 from ._delete_ingest_processor_response import DeleteIngestProcessorResponse
+from ._delete_kafka_ingestion_request import DeleteKafkaIngestionRequest
+from ._delete_kafka_ingestion_response import DeleteKafkaIngestionResponse
 from ._delete_log_store_response import DeleteLogStoreResponse
 from ._delete_logging_response import DeleteLoggingResponse
 from ._delete_logs_request import DeleteLogsRequest
@@ -218,7 +250,16 @@ from ._delete_resource_record_response import DeleteResourceRecordResponse
 from ._delete_s3ingestion_response import DeleteS3IngestionResponse
 from ._delete_saved_search_response import DeleteSavedSearchResponse
 from ._delete_scheduled_sqlresponse import DeleteScheduledSQLResponse
+from ._delete_source_model_request import DeleteSourceModelRequest
+from ._delete_source_model_response_body import DeleteSourceModelResponseBody
+from ._delete_source_model_response import DeleteSourceModelResponse
+from ._delete_source_model_element_request import DeleteSourceModelElementRequest
+from ._delete_source_model_element_response_body import DeleteSourceModelElementResponseBody
+from ._delete_source_model_element_response import DeleteSourceModelElementResponse
 from ._delete_store_view_response import DeleteStoreViewResponse
+from ._delete_thread_request import DeleteThreadRequest
+from ._delete_thread_response_body import DeleteThreadResponseBody
+from ._delete_thread_response import DeleteThreadResponse
 from ._describe_regions_request import DescribeRegionsRequest
 from ._describe_regions_response_body import DescribeRegionsResponseBody
 from ._describe_regions_response import DescribeRegionsResponse
@@ -250,6 +291,9 @@ from ._get_async_sql_response import GetAsyncSqlResponse
 from ._get_azure_blob_ingestion_response import GetAzureBlobIngestionResponse
 from ._get_check_point_request import GetCheckPointRequest
 from ._get_check_point_response import GetCheckPointResponse
+from ._get_cname_token_request import GetCnameTokenRequest
+from ._get_cname_token_response_body import GetCnameTokenResponseBody
+from ._get_cname_token_response import GetCnameTokenResponse
 from ._get_collection_policy_request import GetCollectionPolicyRequest
 from ._get_collection_policy_response_body import GetCollectionPolicyResponseBody
 from ._get_collection_policy_response import GetCollectionPolicyResponse
@@ -258,6 +302,9 @@ from ._get_consume_processor_response import GetConsumeProcessorResponse
 from ._get_context_logs_request import GetContextLogsRequest
 from ._get_context_logs_response_body import GetContextLogsResponseBody
 from ._get_context_logs_response import GetContextLogsResponse
+from ._get_context_model_request import GetContextModelRequest
+from ._get_context_model_response_body import GetContextModelResponseBody
+from ._get_context_model_response import GetContextModelResponse
 from ._get_cursor_request import GetCursorRequest
 from ._get_cursor_response_body import GetCursorResponseBody
 from ._get_cursor_response import GetCursorResponse
@@ -265,6 +312,9 @@ from ._get_cursor_time_request import GetCursorTimeRequest
 from ._get_cursor_time_response_body import GetCursorTimeResponseBody
 from ._get_cursor_time_response import GetCursorTimeResponse
 from ._get_dashboard_response import GetDashboardResponse
+from ._get_data_agent_request import GetDataAgentRequest
+from ._get_data_agent_response_body import GetDataAgentResponseBody
+from ._get_data_agent_response import GetDataAgentResponse
 from ._get_download_job_response_body import GetDownloadJobResponseBody
 from ._get_download_job_response import GetDownloadJobResponse
 from ._get_etlresponse import GetETLResponse
@@ -319,11 +369,20 @@ from ._get_s3ingestion_response import GetS3IngestionResponse
 from ._get_saved_search_response import GetSavedSearchResponse
 from ._get_scheduled_sqlresponse import GetScheduledSQLResponse
 from ._get_sls_service_response import GetSlsServiceResponse
+from ._get_source_model_status_request import GetSourceModelStatusRequest
+from ._get_source_model_status_response_body import GetSourceModelStatusResponseBody
+from ._get_source_model_status_response import GetSourceModelStatusResponse
 from ._get_sql_instance_response import GetSqlInstanceResponse
 from ._get_store_view_response_body import GetStoreViewResponseBody
 from ._get_store_view_response import GetStoreViewResponse
 from ._get_store_view_index_response_body import GetStoreViewIndexResponseBody
 from ._get_store_view_index_response import GetStoreViewIndexResponse
+from ._get_thread_request import GetThreadRequest
+from ._get_thread_response_body import GetThreadResponseBody
+from ._get_thread_response import GetThreadResponse
+from ._get_thread_data_request import GetThreadDataRequest
+from ._get_thread_data_response_body import GetThreadDataResponseBody
+from ._get_thread_data_response import GetThreadDataResponse
 from ._list_agent_instance_configs_request import ListAgentInstanceConfigsRequest
 from ._list_agent_instance_configs_response_body import ListAgentInstanceConfigsResponseBody
 from ._list_agent_instance_configs_response import ListAgentInstanceConfigsResponse
@@ -346,6 +405,8 @@ from ._list_api_keys_response import ListApiKeysResponse
 from ._list_azure_blob_ingestion_request import ListAzureBlobIngestionRequest
 from ._list_azure_blob_ingestion_response_body import ListAzureBlobIngestionResponseBody
 from ._list_azure_blob_ingestion_response import ListAzureBlobIngestionResponse
+from ._list_cname_request import ListCnameRequest
+from ._list_cname_response import ListCnameResponse
 from ._list_collection_policies_request import ListCollectionPoliciesRequest
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBody
 from ._list_collection_policies_response import ListCollectionPoliciesResponse
@@ -356,10 +417,16 @@ from ._list_consume_processors_request import ListConsumeProcessorsRequest
 from ._list_consume_processors_response_body import ListConsumeProcessorsResponseBody
 from ._list_consume_processors_response import ListConsumeProcessorsResponse
 from ._list_consumer_group_response import ListConsumerGroupResponse
+from ._list_context_models_request import ListContextModelsRequest
+from ._list_context_models_response_body import ListContextModelsResponseBody
+from ._list_context_models_response import ListContextModelsResponse
 from ._list_dashboard_request import ListDashboardRequest
 from ._list_dashboard_shrink_request import ListDashboardShrinkRequest
 from ._list_dashboard_response_body import ListDashboardResponseBody
 from ._list_dashboard_response import ListDashboardResponse
+from ._list_data_agents_request import ListDataAgentsRequest
+from ._list_data_agents_response_body import ListDataAgentsResponseBody
+from ._list_data_agents_response import ListDataAgentsResponse
 from ._list_domains_request import ListDomainsRequest
 from ._list_domains_response_body import ListDomainsResponseBody
 from ._list_domains_response import ListDomainsResponse
@@ -430,6 +497,9 @@ from ._list_scheduled_sqls_request import ListScheduledSQLsRequest
 from ._list_scheduled_sqls_response_body import ListScheduledSQLsResponseBody
 from ._list_scheduled_sqls_response import ListScheduledSQLsResponse
 from ._list_shards_response import ListShardsResponse
+from ._list_source_models_request import ListSourceModelsRequest
+from ._list_source_models_response_body import ListSourceModelsResponseBody
+from ._list_source_models_response import ListSourceModelsResponse
 from ._list_store_views_request import ListStoreViewsRequest
 from ._list_store_views_response_body import ListStoreViewsResponseBody
 from ._list_store_views_response import ListStoreViewsResponse
@@ -437,6 +507,11 @@ from ._list_tag_resources_request import ListTagResourcesRequest
 from ._list_tag_resources_shrink_request import ListTagResourcesShrinkRequest
 from ._list_tag_resources_response_body import ListTagResourcesResponseBody
 from ._list_tag_resources_response import ListTagResourcesResponse
+from ._list_threads_request import ListThreadsRequest
+from ._list_threads_shrink_request import ListThreadsShrinkRequest
+from ._list_threads_response_body import ListThreadsResponseBody
+from ._list_threads_response import ListThreadsResponse
+from ._merge_shard_request import MergeShardRequest
 from ._merge_shard_response import MergeShardResponse
 from ._open_sls_service_response import OpenSlsServiceResponse
 from ._pull_logs_headers import PullLogsHeaders
@@ -444,6 +519,9 @@ from ._pull_logs_request import PullLogsRequest
 from ._pull_logs_response import PullLogsResponse
 from ._put_annotation_data_request import PutAnnotationDataRequest
 from ._put_annotation_data_response import PutAnnotationDataResponse
+from ._put_cname_request import PutCnameRequest
+from ._put_cname_response_body import PutCnameResponseBody
+from ._put_cname_response import PutCnameResponse
 from ._put_consume_processor_request import PutConsumeProcessorRequest
 from ._put_consume_processor_response import PutConsumeProcessorResponse
 from ._put_ingest_processor_request import PutIngestProcessorRequest
@@ -459,9 +537,18 @@ from ._put_project_transfer_acceleration_request import PutProjectTransferAccele
 from ._put_project_transfer_acceleration_response import PutProjectTransferAccelerationResponse
 from ._put_webtracking_request import PutWebtrackingRequest
 from ._put_webtracking_response import PutWebtrackingResponse
+from ._query_context_model_request import QueryContextModelRequest
+from ._query_context_model_response_body import QueryContextModelResponseBody
+from ._query_context_model_response import QueryContextModelResponse
+from ._query_source_model_request import QuerySourceModelRequest
+from ._query_source_model_response_body import QuerySourceModelResponseBody
+from ._query_source_model_response import QuerySourceModelResponse
 from ._refresh_token_request import RefreshTokenRequest
 from ._refresh_token_response_body import RefreshTokenResponseBody
 from ._refresh_token_response import RefreshTokenResponse
+from ._regenerate_source_model_request import RegenerateSourceModelRequest
+from ._regenerate_source_model_response_body import RegenerateSourceModelResponseBody
+from ._regenerate_source_model_response import RegenerateSourceModelResponse
 from ._remove_config_from_machine_group_response import RemoveConfigFromMachineGroupResponse
 from ._split_shard_request import SplitShardRequest
 from ._split_shard_response import SplitShardResponse
@@ -505,8 +592,14 @@ from ._update_config_request import UpdateConfigRequest
 from ._update_config_response import UpdateConfigResponse
 from ._update_consumer_group_request import UpdateConsumerGroupRequest
 from ._update_consumer_group_response import UpdateConsumerGroupResponse
+from ._update_context_model_request import UpdateContextModelRequest
+from ._update_context_model_response_body import UpdateContextModelResponseBody
+from ._update_context_model_response import UpdateContextModelResponse
 from ._update_dashboard_request import UpdateDashboardRequest
 from ._update_dashboard_response import UpdateDashboardResponse
+from ._update_data_agent_request import UpdateDataAgentRequest
+from ._update_data_agent_response_body import UpdateDataAgentResponseBody
+from ._update_data_agent_response import UpdateDataAgentResponse
 from ._update_etlrequest import UpdateETLRequest
 from ._update_etlresponse import UpdateETLResponse
 from ._update_elasticsearch_ingestion_request import UpdateElasticsearchIngestionRequest
@@ -562,10 +655,19 @@ from ._update_sql_instance_request import UpdateSqlInstanceRequest
 from ._update_sql_instance_response import UpdateSqlInstanceResponse
 from ._update_store_view_request import UpdateStoreViewRequest
 from ._update_store_view_response import UpdateStoreViewResponse
+from ._update_thread_request import UpdateThreadRequest
+from ._update_thread_response_body import UpdateThreadResponseBody
+from ._update_thread_response import UpdateThreadResponse
 from ._upsert_collection_policy_request import UpsertCollectionPolicyRequest
 from ._upsert_collection_policy_response import UpsertCollectionPolicyResponse
+from ._upsert_context_model_request import UpsertContextModelRequest
+from ._upsert_context_model_response_body import UpsertContextModelResponseBody
+from ._upsert_context_model_response import UpsertContextModelResponse
 from ._upsert_resource_record_request import UpsertResourceRecordRequest
 from ._upsert_resource_record_response import UpsertResourceRecordResponse
+from ._upsert_source_model_request import UpsertSourceModelRequest
+from ._upsert_source_model_response_body import UpsertSourceModelResponseBody
+from ._upsert_source_model_response import UpsertSourceModelResponse
 from ._async_sql_response_data import AsyncSqlResponseDataAsyncSqlMetaPB
 from ._copilot_action import CopilotActionParameters
 from ._copilot_action import CopilotActionQueryTemplateParameters
@@ -581,10 +683,16 @@ from ._submit_async_sql_params import SubmitAsyncSqlParamsExtensions
 from ._index import IndexLine
 from ._logging import LoggingLoggingDetails
 from ._machine_group import MachineGroupGroupAttribute
+from ._create_chat_request import CreateChatRequestMessagesContents
+from ._create_chat_request import CreateChatRequestMessages
+from ._create_chat_response_body import CreateChatResponseBodyMessages
 from ._create_download_job_request import CreateDownloadJobRequestConfigurationSink
 from ._create_download_job_request import CreateDownloadJobRequestConfiguration
 from ._create_logging_request import CreateLoggingRequestLoggingDetails
 from ._create_machine_group_request import CreateMachineGroupRequestGroupAttribute
+from ._create_metric_store_request import CreateMetricStoreRequestEncryptConfUserCmkInfo
+from ._create_metric_store_request import CreateMetricStoreRequestEncryptConf
+from ._create_thread_request import CreateThreadRequestVariables
 from ._describe_regions_response_body import DescribeRegionsResponseBodyRegions
 from ._get_check_point_response import GetCheckPointResponseBody
 from ._get_collection_policy_response_body import GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig
@@ -603,12 +711,19 @@ from ._get_logs_v2response_body import GetLogsV2ResponseBodyMetaPhraseQueryInfo
 from ._get_logs_v2response_body import GetLogsV2ResponseBodyMeta
 from ._get_materialized_view_response_body import GetMaterializedViewResponseBodyStatusStats
 from ._get_materialized_view_response_body import GetMaterializedViewResponseBodyStatus
+from ._get_metric_store_response_body import GetMetricStoreResponseBodyEncryptConfUserCmkInfo
+from ._get_metric_store_response_body import GetMetricStoreResponseBodyEncryptConf
 from ._get_sql_instance_response import GetSqlInstanceResponseBody
 from ._get_store_view_index_response_body import GetStoreViewIndexResponseBodyIndexes
+from ._get_thread_response_body import GetThreadResponseBodyVariables
+from ._get_thread_data_response_body import GetThreadDataResponseBodyDataMessages
+from ._get_thread_data_response_body import GetThreadDataResponseBodyData
 from ._list_agent_instance_configs_response_body import ListAgentInstanceConfigsResponseBodyConfigs
 from ._list_ai_tools_response import ListAiToolsResponseBodyFields
 from ._list_ai_tools_response import ListAiToolsResponseBody
 from ._list_api_keys_response_body import ListApiKeysResponseBodyApiKeys
+from ._list_cname_response import ListCnameResponseBodyCertificate
+from ._list_cname_response import ListCnameResponseBody
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyDataCentralizeConfig
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyDataDataConfig
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyDataPolicyConfig
@@ -616,18 +731,28 @@ from ._list_collection_policies_response_body import ListCollectionPoliciesRespo
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyData
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyStatisticsPolicySourceList
 from ._list_collection_policies_response_body import ListCollectionPoliciesResponseBodyStatistics
+from ._list_context_models_response_body import ListContextModelsResponseBodyItems
 from ._list_dashboard_request import ListDashboardRequestTags
 from ._list_dashboard_response_body import ListDashboardResponseBodyDashboardItems
+from ._list_data_agents_response_body import ListDataAgentsResponseBodyItems
 from ._list_download_jobs_response_body import ListDownloadJobsResponseBodyResultsConfigurationSink
 from ._list_download_jobs_response_body import ListDownloadJobsResponseBodyResultsConfiguration
 from ._list_download_jobs_response_body import ListDownloadJobsResponseBodyResultsExecutionDetails
 from ._list_download_jobs_response_body import ListDownloadJobsResponseBodyResults
+from ._list_source_models_response_body import ListSourceModelsResponseBodySourceModelsProject
+from ._list_source_models_response_body import ListSourceModelsResponseBodySourceModels
 from ._list_tag_resources_request import ListTagResourcesRequestTags
 from ._list_tag_resources_response_body import ListTagResourcesResponseBodyTagResources
+from ._list_threads_request import ListThreadsRequestFilter
+from ._list_threads_response_body import ListThreadsResponseBodyThreadsVariables
+from ._list_threads_response_body import ListThreadsResponseBodyThreads
+from ._put_cname_request import PutCnameRequestCertificateConfiguration
 from ._tag_resources_request import TagResourcesRequestTags
 from ._update_log_store_encryption_request import UpdateLogStoreEncryptionRequestUserCmkInfo
 from ._update_logging_request import UpdateLoggingRequestLoggingDetails
 from ._update_machine_group_request import UpdateMachineGroupRequestGroupAttribute
+from ._update_metric_store_request import UpdateMetricStoreRequestEncryptConfUserCmkInfo
+from ._update_metric_store_request import UpdateMetricStoreRequestEncryptConf
 from ._upsert_collection_policy_request import UpsertCollectionPolicyRequestCentralizeConfig
 from ._upsert_collection_policy_request import UpsertCollectionPolicyRequestDataConfig
 from ._upsert_collection_policy_request import UpsertCollectionPolicyRequestPolicyConfig
@@ -751,12 +876,24 @@ __all__ = [
     CreateApiKeyResponse,
     CreateAzureBlobIngestionRequest,
     CreateAzureBlobIngestionResponse,
+    CreateChatRequest,
+    CreateChatResponseBody,
+    CreateChatResponse,
+    CreateCnameTokenRequest,
+    CreateCnameTokenResponseBody,
+    CreateCnameTokenResponse,
     CreateConfigRequest,
     CreateConfigResponse,
     CreateConsumerGroupRequest,
     CreateConsumerGroupResponse,
+    CreateContextModelRequest,
+    CreateContextModelResponseBody,
+    CreateContextModelResponse,
     CreateDashboardRequest,
     CreateDashboardResponse,
+    CreateDataAgentRequest,
+    CreateDataAgentResponseBody,
+    CreateDataAgentResponse,
     CreateDomainRequest,
     CreateDomainResponse,
     CreateDownloadJobRequest,
@@ -769,6 +906,8 @@ __all__ = [
     CreateGCSIngestionResponse,
     CreateIndexRequest,
     CreateIndexResponse,
+    CreateKafkaIngestionRequest,
+    CreateKafkaIngestionResponse,
     CreateLogStoreRequest,
     CreateLogStoreResponse,
     CreateLoggingRequest,
@@ -800,10 +939,16 @@ __all__ = [
     CreateSavedSearchResponse,
     CreateScheduledSQLRequest,
     CreateScheduledSQLResponse,
+    CreateSourceModelRequest,
+    CreateSourceModelResponseBody,
+    CreateSourceModelResponse,
     CreateSqlInstanceRequest,
     CreateSqlInstanceResponse,
     CreateStoreViewRequest,
     CreateStoreViewResponse,
+    CreateThreadRequest,
+    CreateThreadResponseBody,
+    CreateThreadResponse,
     CreateTicketRequest,
     CreateTicketResponseBody,
     CreateTicketResponse,
@@ -817,18 +962,30 @@ __all__ = [
     DeleteApiKeyRequest,
     DeleteApiKeyResponse,
     DeleteAzureBlobIngestionResponse,
+    DeleteCnameRequest,
+    DeleteCnameResponse,
     DeleteCollectionPolicyRequest,
     DeleteCollectionPolicyResponse,
     DeleteConfigResponse,
     DeleteConsumeProcessorResponse,
     DeleteConsumerGroupResponse,
+    DeleteContextModelRequest,
+    DeleteContextModelResponseBody,
+    DeleteContextModelResponse,
+    DeleteContextModelElementRequest,
+    DeleteContextModelElementResponseBody,
+    DeleteContextModelElementResponse,
     DeleteDashboardResponse,
+    DeleteDataAgentRequest,
+    DeleteDataAgentResponse,
     DeleteDomainResponse,
     DeleteDownloadJobResponse,
     DeleteETLResponse,
     DeleteElasticsearchIngestionResponse,
     DeleteIndexResponse,
     DeleteIngestProcessorResponse,
+    DeleteKafkaIngestionRequest,
+    DeleteKafkaIngestionResponse,
     DeleteLogStoreResponse,
     DeleteLoggingResponse,
     DeleteLogsRequest,
@@ -850,7 +1007,16 @@ __all__ = [
     DeleteS3IngestionResponse,
     DeleteSavedSearchResponse,
     DeleteScheduledSQLResponse,
+    DeleteSourceModelRequest,
+    DeleteSourceModelResponseBody,
+    DeleteSourceModelResponse,
+    DeleteSourceModelElementRequest,
+    DeleteSourceModelElementResponseBody,
+    DeleteSourceModelElementResponse,
     DeleteStoreViewResponse,
+    DeleteThreadRequest,
+    DeleteThreadResponseBody,
+    DeleteThreadResponse,
     DescribeRegionsRequest,
     DescribeRegionsResponseBody,
     DescribeRegionsResponse,
@@ -882,6 +1048,9 @@ __all__ = [
     GetAzureBlobIngestionResponse,
     GetCheckPointRequest,
     GetCheckPointResponse,
+    GetCnameTokenRequest,
+    GetCnameTokenResponseBody,
+    GetCnameTokenResponse,
     GetCollectionPolicyRequest,
     GetCollectionPolicyResponseBody,
     GetCollectionPolicyResponse,
@@ -890,6 +1059,9 @@ __all__ = [
     GetContextLogsRequest,
     GetContextLogsResponseBody,
     GetContextLogsResponse,
+    GetContextModelRequest,
+    GetContextModelResponseBody,
+    GetContextModelResponse,
     GetCursorRequest,
     GetCursorResponseBody,
     GetCursorResponse,
@@ -897,6 +1069,9 @@ __all__ = [
     GetCursorTimeResponseBody,
     GetCursorTimeResponse,
     GetDashboardResponse,
+    GetDataAgentRequest,
+    GetDataAgentResponseBody,
+    GetDataAgentResponse,
     GetDownloadJobResponseBody,
     GetDownloadJobResponse,
     GetETLResponse,
@@ -951,11 +1126,20 @@ __all__ = [
     GetSavedSearchResponse,
     GetScheduledSQLResponse,
     GetSlsServiceResponse,
+    GetSourceModelStatusRequest,
+    GetSourceModelStatusResponseBody,
+    GetSourceModelStatusResponse,
     GetSqlInstanceResponse,
     GetStoreViewResponseBody,
     GetStoreViewResponse,
     GetStoreViewIndexResponseBody,
     GetStoreViewIndexResponse,
+    GetThreadRequest,
+    GetThreadResponseBody,
+    GetThreadResponse,
+    GetThreadDataRequest,
+    GetThreadDataResponseBody,
+    GetThreadDataResponse,
     ListAgentInstanceConfigsRequest,
     ListAgentInstanceConfigsResponseBody,
     ListAgentInstanceConfigsResponse,
@@ -978,6 +1162,8 @@ __all__ = [
     ListAzureBlobIngestionRequest,
     ListAzureBlobIngestionResponseBody,
     ListAzureBlobIngestionResponse,
+    ListCnameRequest,
+    ListCnameResponse,
     ListCollectionPoliciesRequest,
     ListCollectionPoliciesResponseBody,
     ListCollectionPoliciesResponse,
@@ -988,10 +1174,16 @@ __all__ = [
     ListConsumeProcessorsResponseBody,
     ListConsumeProcessorsResponse,
     ListConsumerGroupResponse,
+    ListContextModelsRequest,
+    ListContextModelsResponseBody,
+    ListContextModelsResponse,
     ListDashboardRequest,
     ListDashboardShrinkRequest,
     ListDashboardResponseBody,
     ListDashboardResponse,
+    ListDataAgentsRequest,
+    ListDataAgentsResponseBody,
+    ListDataAgentsResponse,
     ListDomainsRequest,
     ListDomainsResponseBody,
     ListDomainsResponse,
@@ -1062,6 +1254,9 @@ __all__ = [
     ListScheduledSQLsResponseBody,
     ListScheduledSQLsResponse,
     ListShardsResponse,
+    ListSourceModelsRequest,
+    ListSourceModelsResponseBody,
+    ListSourceModelsResponse,
     ListStoreViewsRequest,
     ListStoreViewsResponseBody,
     ListStoreViewsResponse,
@@ -1069,6 +1264,11 @@ __all__ = [
     ListTagResourcesShrinkRequest,
     ListTagResourcesResponseBody,
     ListTagResourcesResponse,
+    ListThreadsRequest,
+    ListThreadsShrinkRequest,
+    ListThreadsResponseBody,
+    ListThreadsResponse,
+    MergeShardRequest,
     MergeShardResponse,
     OpenSlsServiceResponse,
     PullLogsHeaders,
@@ -1076,6 +1276,9 @@ __all__ = [
     PullLogsResponse,
     PutAnnotationDataRequest,
     PutAnnotationDataResponse,
+    PutCnameRequest,
+    PutCnameResponseBody,
+    PutCnameResponse,
     PutConsumeProcessorRequest,
     PutConsumeProcessorResponse,
     PutIngestProcessorRequest,
@@ -1091,9 +1294,18 @@ __all__ = [
     PutProjectTransferAccelerationResponse,
     PutWebtrackingRequest,
     PutWebtrackingResponse,
+    QueryContextModelRequest,
+    QueryContextModelResponseBody,
+    QueryContextModelResponse,
+    QuerySourceModelRequest,
+    QuerySourceModelResponseBody,
+    QuerySourceModelResponse,
     RefreshTokenRequest,
     RefreshTokenResponseBody,
     RefreshTokenResponse,
+    RegenerateSourceModelRequest,
+    RegenerateSourceModelResponseBody,
+    RegenerateSourceModelResponse,
     RemoveConfigFromMachineGroupResponse,
     SplitShardRequest,
     SplitShardResponse,
@@ -1137,8 +1349,14 @@ __all__ = [
     UpdateConfigResponse,
     UpdateConsumerGroupRequest,
     UpdateConsumerGroupResponse,
+    UpdateContextModelRequest,
+    UpdateContextModelResponseBody,
+    UpdateContextModelResponse,
     UpdateDashboardRequest,
     UpdateDashboardResponse,
+    UpdateDataAgentRequest,
+    UpdateDataAgentResponseBody,
+    UpdateDataAgentResponse,
     UpdateETLRequest,
     UpdateETLResponse,
     UpdateElasticsearchIngestionRequest,
@@ -1194,10 +1412,19 @@ __all__ = [
     UpdateSqlInstanceResponse,
     UpdateStoreViewRequest,
     UpdateStoreViewResponse,
+    UpdateThreadRequest,
+    UpdateThreadResponseBody,
+    UpdateThreadResponse,
     UpsertCollectionPolicyRequest,
     UpsertCollectionPolicyResponse,
+    UpsertContextModelRequest,
+    UpsertContextModelResponseBody,
+    UpsertContextModelResponse,
     UpsertResourceRecordRequest,
     UpsertResourceRecordResponse,
+    UpsertSourceModelRequest,
+    UpsertSourceModelResponseBody,
+    UpsertSourceModelResponse,
     AsyncSqlResponseDataAsyncSqlMetaPB,
     CopilotActionParameters,
     CopilotActionQueryTemplateParameters,
@@ -1213,10 +1440,16 @@ __all__ = [
     IndexLine,
     LoggingLoggingDetails,
     MachineGroupGroupAttribute,
+    CreateChatRequestMessagesContents,
+    CreateChatRequestMessages,
+    CreateChatResponseBodyMessages,
     CreateDownloadJobRequestConfigurationSink,
     CreateDownloadJobRequestConfiguration,
     CreateLoggingRequestLoggingDetails,
     CreateMachineGroupRequestGroupAttribute,
+    CreateMetricStoreRequestEncryptConfUserCmkInfo,
+    CreateMetricStoreRequestEncryptConf,
+    CreateThreadRequestVariables,
     DescribeRegionsResponseBodyRegions,
     GetCheckPointResponseBody,
     GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig,
@@ -1235,12 +1468,19 @@ __all__ = [
     GetLogsV2ResponseBodyMeta,
     GetMaterializedViewResponseBodyStatusStats,
     GetMaterializedViewResponseBodyStatus,
+    GetMetricStoreResponseBodyEncryptConfUserCmkInfo,
+    GetMetricStoreResponseBodyEncryptConf,
     GetSqlInstanceResponseBody,
     GetStoreViewIndexResponseBodyIndexes,
+    GetThreadResponseBodyVariables,
+    GetThreadDataResponseBodyDataMessages,
+    GetThreadDataResponseBodyData,
     ListAgentInstanceConfigsResponseBodyConfigs,
     ListAiToolsResponseBodyFields,
     ListAiToolsResponseBody,
     ListApiKeysResponseBodyApiKeys,
+    ListCnameResponseBodyCertificate,
+    ListCnameResponseBody,
     ListCollectionPoliciesResponseBodyDataCentralizeConfig,
     ListCollectionPoliciesResponseBodyDataDataConfig,
     ListCollectionPoliciesResponseBodyDataPolicyConfig,
@@ -1248,18 +1488,28 @@ __all__ = [
     ListCollectionPoliciesResponseBodyData,
     ListCollectionPoliciesResponseBodyStatisticsPolicySourceList,
     ListCollectionPoliciesResponseBodyStatistics,
+    ListContextModelsResponseBodyItems,
     ListDashboardRequestTags,
     ListDashboardResponseBodyDashboardItems,
+    ListDataAgentsResponseBodyItems,
     ListDownloadJobsResponseBodyResultsConfigurationSink,
     ListDownloadJobsResponseBodyResultsConfiguration,
     ListDownloadJobsResponseBodyResultsExecutionDetails,
     ListDownloadJobsResponseBodyResults,
+    ListSourceModelsResponseBodySourceModelsProject,
+    ListSourceModelsResponseBodySourceModels,
     ListTagResourcesRequestTags,
     ListTagResourcesResponseBodyTagResources,
+    ListThreadsRequestFilter,
+    ListThreadsResponseBodyThreadsVariables,
+    ListThreadsResponseBodyThreads,
+    PutCnameRequestCertificateConfiguration,
     TagResourcesRequestTags,
     UpdateLogStoreEncryptionRequestUserCmkInfo,
     UpdateLoggingRequestLoggingDetails,
     UpdateMachineGroupRequestGroupAttribute,
+    UpdateMetricStoreRequestEncryptConfUserCmkInfo,
+    UpdateMetricStoreRequestEncryptConf,
     UpsertCollectionPolicyRequestCentralizeConfig,
     UpsertCollectionPolicyRequestDataConfig,
     UpsertCollectionPolicyRequestPolicyConfig,

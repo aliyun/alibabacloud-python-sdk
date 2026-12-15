@@ -18,17 +18,17 @@ class MLServiceParam(DaraModel):
     ):
         # The microservice description.
         self.description = description
-        # The model configuration that the microservice depends on.
+        # The model configuration required by the microservice.
         self.model = model
         # The microservice name.
         self.name = name
-        # The microservice EPS resource configuration.
+        # The EPS resource configuration for the microservice.
         self.resource = resource
         # The microservice type.
         self.service_type = service_type
         # The microservice status.
         self.status = status
-        # The microservice update time.
+        # The update time of the microservice.
         self.update_timestamp = update_timestamp
 
     def validate(self):
@@ -100,13 +100,13 @@ class MLServiceParamResource(DaraModel):
         memory_limit: int = None,
         replica: int = None,
     ):
-        # The maximum CPU resource limit.
+        # The CPU resource limit.
         self.cpu_limit = cpu_limit
         # The required GPU memory size.
         self.gpu = gpu
-        # The maximum memory resources limit.
+        # The memory resources limit.
         self.memory_limit = memory_limit
-        # The number of microservice replicas.
+        # The number of replicas for the microservice.
         self.replica = replica
 
     def validate(self):

@@ -14,14 +14,15 @@ class LogItem(DaraModel):
         time: int = None,
         time_ns: int = None,
     ):
-        # A list of log fields.
+        # The list of log fields.
         # 
         # This parameter is required.
         self.contents = contents
-        # The time of the log, formatted as a Unix timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+        # The log time in UNIX timestamp format, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
         # 
         # This parameter is required.
         self.time = time
+        # The nanosecond part of the log time. Valid values: 0 to 999999999.
         self.time_ns = time_ns
 
     def validate(self):

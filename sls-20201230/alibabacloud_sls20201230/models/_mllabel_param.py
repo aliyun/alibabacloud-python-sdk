@@ -28,9 +28,9 @@ class MLLabelParam(DaraModel):
         self.last_modify_time = last_modify_time
         # The name of the tag table.
         self.name = name
-        # The configurations of the tag tables.
+        # The settings of the tag table.
         self.settings = settings
-        # The type of the tag table.
+        # The type of the tag table. Valid values: Log, Metric, Trace, and LLM.
         self.type = type
 
     def validate(self):
@@ -105,9 +105,9 @@ class MLLabelParamSettings(DaraModel):
         type: str = None,
         version: str = None,
     ):
-        # The details of the configuration.
+        # The configuration details.
         self.config = config
-        # The mode of the configuration.
+        # The configuration mode.
         self.mode = mode
         # The task type of the configuration.
         self.type = type

@@ -14,17 +14,17 @@ class ListProjectRequest(DaraModel):
         resource_group_id: str = None,
         size: int = None,
     ):
-        # The project description, used for filtering.
+        # The description of the project, used for filtering.
         self.description = description
-        # Specifies whether to retrieve the project quota information.
+        # Specifies whether to obtain the quota information of the project.
         self.fetch_quota = fetch_quota
-        # The line from which the query starts. Default value: 0.
+        # The starting row for the query. Default value: 0.
         self.offset = offset
         # The name of the project. Fuzzy match is supported.
         self.project_name = project_name
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The number of entries per page in a paged query. Default value: 100. A maximum of 500 project entries can be returned.
+        # The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.
         self.size = size
 
     def validate(self):

@@ -30,56 +30,57 @@ class OSSIngestionConfigurationSource(DaraModel):
         time_zone: str = None,
         use_meta_index: bool = None,
     ):
+        # The advanced parameter settings.
         self.advanced_parameters = advanced_parameters
-        # The name of the OSS bucket.
+        # oss bucket
         # 
         # This parameter is required.
         self.bucket = bucket
-        # The compression type of the source files.
+        # The compression type.
         # 
         # This parameter is required.
         self.compression_codec = compression_codec
-        # The encoding of the source files.
+        # The encoding type.
         # 
         # This parameter is required.
         self.encoding = encoding
-        # Imports only files modified before this time. The value is a Unix timestamp in seconds.
+        # The files modified before a specific time.
         self.end_time = end_time
-        # The OSS endpoint.
+        # oss endpoint
         # 
         # This parameter is required.
         self.endpoint = endpoint
-        # Defines the format of the source data.
+        # The format.
         # 
         # This parameter is required.
         self.format = format
-        # The check interval for new files.
+        # The interval for checking new files.
         # 
         # This parameter is required.
         self.interval = interval
-        # A regular expression to filter files by path.
+        # The regular expression filter for file paths.
         self.pattern = pattern
-        # The path prefix for filtering files.
+        # The file path prefix filter.
         self.prefix = prefix
-        # The ID of the writer processor.
+        # The ID of the write processor.
         self.processor_id = processor_id
         # Specifies whether to import archived files.
         self.restore_object_enabled = restore_object_enabled
-        # The Role ARN to use for accessing the OSS bucket.
+        # roleArn
         self.role_arn = role_arn
-        # Imports only files modified after this time. The value is a Unix timestamp in seconds.
+        # The files modified after a specific time.
         self.start_time = start_time
-        # Specifies whether to enable context retrieval.
+        # Specifies whether to enable contextual query.
         self.tag_pack_id = tag_pack_id
-        # The field containing the log time.
+        # The time field to extract.
         self.time_field = time_field
         # The format of the time field.
         self.time_format = time_format
-        # The regular expression to extract the time value from a log.
+        # The regular expression used to extract the time.
         self.time_pattern = time_pattern
-        # The time zone of the timestamp in the source data.
+        # The time zone used for partitioning the time field.
         self.time_zone = time_zone
-        # Specifies whether to use the OSS metadata index to accelerate file discovery.
+        # Specifies whether to use the OSS metadata index.
         # 
         # This parameter is required.
         self.use_meta_index = use_meta_index

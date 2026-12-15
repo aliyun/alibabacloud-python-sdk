@@ -21,47 +21,47 @@ class AlertQuery(DaraModel):
         time_span_type: str = None,
         ui: str = None,
     ):
-        # Chart name
+        # The chart title.
         self.chart_title = chart_title
-        # Dashboard ID
+        # The dashboard ID.
         self.dashboard_id = dashboard_id
-        # End time
+        # The end time.
         # 
         # This parameter is required.
         self.end = end
-        # Whether to enable Dedicated SQL
+        # Specifies whether Dedicated SQL is enabled.
         self.power_sql_mode = power_sql_mode
-        # Project name
+        # The project name.
         # 
         # This parameter is required.
         self.project = project
-        # Query and analysis statement
+        # The query and analysis statement.
         # 
         # This parameter is required.
         self.query = query
-        # Region
+        # The region.
         # 
         # This parameter is required.
         self.region = region
-        # Role ARN
+        # The role ARN.
         self.role_arn = role_arn
-        # Start time
+        # The start time.
         # 
         # This parameter is required.
         self.start = start
-        # Store name
+        # The store name.
         # 
         # This parameter is required.
         self.store = store
-        # Store type
+        # The store type.
         # 
         # This parameter is required.
         self.store_type = store_type
-        # Time span type
+        # The time slice type.
         # 
         # This parameter is required.
         self.time_span_type = time_span_type
-        # Used by the frontend for specific-scenario alerts
+        # The frontend configuration for scenario-specific alerts.
         self.ui = ui
 
     def validate(self):

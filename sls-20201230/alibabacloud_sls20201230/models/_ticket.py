@@ -20,21 +20,21 @@ class Ticket(DaraModel):
         used_number: int = None,
         valid: bool = None,
     ):
-        # The UID of the caller when the ticket was created.
+        # The UID at the time of ticket creation.
         self.caller_uid = caller_uid
-        # The time when the ticket was created.
+        # The ticket creation time.
         self.create_date = create_date
-        # The expiration time of the ticket, in seconds.
+        # The ticket expiration time in seconds.
         self.expiration_time = expiration_time
-        # The expiration time of the ticket.
+        # The ticket expiration time.
         self.expire_date = expire_date
         # The extension field.
         self.extra = extra
         # The name.
         self.name = name
-        # The maximum number of times the ticket can be used.
+        # The maximum ticket usage count.
         self.number = number
-        # The target to which the ticket is shared.
+        # The sharing target.
         self.sharing_to = sharing_to
         # ticket
         self.ticket = ticket
@@ -42,7 +42,7 @@ class Ticket(DaraModel):
         self.ticket_id = ticket_id
         # The number of times the ticket has been used.
         self.used_number = used_number
-        # Indicates whether the ticket is disabled.
+        # Indicates whether the ticket is prohibited.
         self.valid = valid
 
     def validate(self):

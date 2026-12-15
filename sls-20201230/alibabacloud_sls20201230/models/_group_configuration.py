@@ -12,9 +12,9 @@ class GroupConfiguration(DaraModel):
         fields: List[str] = None,
         type: str = None,
     ):
-        # The group evaluation fields.
+        # The evaluation by group fields.
         self.fields = fields
-        # The group evaluation type.
+        # The evaluation by group type.
         # 
         # This parameter is required.
         self.type = type

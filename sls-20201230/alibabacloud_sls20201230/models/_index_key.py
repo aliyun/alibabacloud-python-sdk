@@ -22,27 +22,29 @@ class IndexKey(DaraModel):
         type: str = None,
         vector_index: str = None,
     ):
-        # The alias of the field.
+        # The alias.
         self.alias = alias
         # Specifies whether the field is case-sensitive.
         self.case_sensitive = case_sensitive
         # Specifies whether the field contains Chinese characters.
         self.chn = chn
-        # Specifies whether to enable statistics for the field.
+        # Specifies whether statistics collection is enabled.
         self.doc_value = doc_value
+        # The name of the embedding model used.
         self.embedding = embedding
-        # Specifies whether to automatically create an index for all text fields in the JSON object.
+        # Specifies whether auto index is enabled for all text fields in the JSON object.
         self.index_all = index_all
-        # The JSON key.
+        # json key
         self.json_keys = json_keys
         # The maximum depth.
         self.max_depth = max_depth
-        # The delimiters used for tokenization.
+        # The delimiter.
         self.token = token
-        # The type of the field.
+        # The field type.
         # 
         # This parameter is required.
         self.type = type
+        # The vector index configuration.
         self.vector_index = vector_index
 
     def validate(self):

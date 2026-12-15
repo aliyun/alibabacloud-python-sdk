@@ -16,7 +16,7 @@ class ListETLsResponseBody(DaraModel):
     ):
         # The number of data transformation jobs returned in the current response.
         self.count = count
-        # A list of data transformation results.
+        # The list of data transformation results.
         self.results = results
         # The total number of data transformation jobs in the project.
         self.total = total

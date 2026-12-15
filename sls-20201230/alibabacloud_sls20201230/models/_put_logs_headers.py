@@ -13,7 +13,7 @@ class PutLogsHeaders(DaraModel):
         x_log_compresstype: str = None,
     ):
         self.common_headers = common_headers
-        # The compression type of the logs. Valid values: lz4 and gzip.
+        # The log compression type. Valid values: lz4 and gzip.
         # 
         # This parameter is required.
         self.x_log_compresstype = x_log_compresstype

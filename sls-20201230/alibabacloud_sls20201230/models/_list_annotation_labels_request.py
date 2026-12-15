@@ -10,9 +10,9 @@ class ListAnnotationLabelsRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The starting line of the query.
+        # The starting row for the query.
         self.offset = offset
-        # The number of entries to return on each page.
+        # The paging Settings for the number of rows per page in a paged query.
         self.size = size
 
     def validate(self):

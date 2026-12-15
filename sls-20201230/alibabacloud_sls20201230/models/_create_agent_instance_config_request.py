@@ -15,13 +15,13 @@ class CreateAgentInstanceConfigRequest(DaraModel):
         config_type: str = None,
         gray_configs: List[main_models.AgentInstanceConfigGrayConfigs] = None,
     ):
-        # The process that the configuration applies to.
+        # The ownership of the process-level configuration.
         self.attributes = attributes
         # The default configurations.
         # 
         # This parameter is required.
         self.config = config
-        # The type of the process-level configuration.
+        # The process-level configuration type.
         # 
         # This parameter is required.
         self.config_type = config_type

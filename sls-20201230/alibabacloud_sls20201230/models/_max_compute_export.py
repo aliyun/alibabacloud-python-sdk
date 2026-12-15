@@ -17,11 +17,11 @@ class MaxComputeExport(DaraModel):
         schedule_id: str = None,
         status: str = None,
     ):
-        # The setting of the MaxCompute data shipping job.
+        # The MaxCompute data shipping configuration.
         # 
         # This parameter is required.
         self.configuration = configuration
-        # The creation time.
+        # The time when the job was created.
         self.create_time = create_time
         # job description
         self.description = description
@@ -29,14 +29,15 @@ class MaxComputeExport(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The last modification time.
+        # The time when the job was last modified.
         self.last_modified_time = last_modified_time
         # job name
         # 
         # This parameter is required.
         self.name = name
+        # The job ID.
         self.schedule_id = schedule_id
-        # The status of the MaxCompute data shipping job.
+        # The status of the data shipping job.
         self.status = status
 
     def validate(self):

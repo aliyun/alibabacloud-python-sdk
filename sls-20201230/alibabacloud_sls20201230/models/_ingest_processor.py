@@ -15,14 +15,23 @@ class IngestProcessor(DaraModel):
         processor_name: str = None,
         update_time: int = None,
     ):
+        # The configuration details of the bulk writer.
+        # 
         # This parameter is required.
         self.configuration = configuration
+        # The time when the bulk writer was created.
         self.create_time = create_time
+        # The description of the bulk writer.
         self.description = description
+        # The display name of the bulk writer.
+        # 
         # This parameter is required.
         self.display_name = display_name
+        # The identifier of the bulk writer.
+        # 
         # This parameter is required.
         self.processor_name = processor_name
+        # The time when the bulk writer was last updated.
         self.update_time = update_time
 
     def validate(self):

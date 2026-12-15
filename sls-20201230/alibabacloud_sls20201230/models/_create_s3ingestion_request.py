@@ -16,18 +16,18 @@ class CreateS3IngestionRequest(DaraModel):
     ):
         # The configuration.
         self.configuration = configuration
-        # The task description.
+        # The description of the job.
         self.description = description
         # The display name.
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The job name. The naming rules are as follows:
+        # The name of the job. The naming rules are as follows:
         # 
-        # Job names must be unique within the same project.
-        # * Can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # * Must start and end with a lowercase letter or digit.
-        # * Must be 2 to 64 characters in length.
+        # The job name must be unique within the same project.
+        # * It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+        # * It must start and end with a lowercase letter or a digit.
+        # * It must be 4 to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name

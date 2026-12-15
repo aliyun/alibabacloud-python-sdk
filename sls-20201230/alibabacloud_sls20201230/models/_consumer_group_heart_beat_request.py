@@ -12,7 +12,7 @@ class ConsumerGroupHeartBeatRequest(DaraModel):
         body: List[int] = None,
         consumer: str = None,
     ):
-        # The list of shard IDs that are being consumed.
+        # The list of shard IDs being consumed.
         # 
         # This parameter is required.
         self.body = body

@@ -12,6 +12,8 @@ class LogGroupList(DaraModel):
         self,
         log_group_list: List[main_models.LogGroup] = None,
     ):
+        # The LogGroup list.
+        # 
         # This parameter is required.
         self.log_group_list = log_group_list
 

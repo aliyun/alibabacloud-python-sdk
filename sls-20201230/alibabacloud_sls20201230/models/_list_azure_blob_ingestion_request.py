@@ -11,11 +11,11 @@ class ListAzureBlobIngestionRequest(DaraModel):
         offset: int = None,
         size: int = None,
     ):
-        # The name of the logstore. If specified, the operation returns only tasks from this logstore.
+        # The name of the Logstore.
         self.logstore = logstore
-        # The number of tasks to skip before returning results. Default: 0.
+        # The starting row for the query. Default value: 0.
         self.offset = offset
-        # The number of tasks to return per page. Range: 0 to 500. Default: 100.
+        # Specifies the number of items to query. Default value: 100.
         self.size = size
 
     def validate(self):

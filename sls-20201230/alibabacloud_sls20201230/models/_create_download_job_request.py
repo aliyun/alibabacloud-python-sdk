@@ -23,11 +23,11 @@ class CreateDownloadJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The job name. The following naming rules apply:
+        # The name of the job. The naming rules are as follows:
         # 
-        # Job names must be unique within the same project.
+        # The job name must be unique within the same project.
         # * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-        # * The name must start and end with a lowercase letter or digit.
+        # * The name must start and end with a lowercase letter or a digit.
         # * The name must be 2 to 64 characters in length.
         # 
         # This parameter is required.
@@ -84,11 +84,11 @@ class CreateDownloadJobRequestConfiguration(DaraModel):
         sink: main_models.CreateDownloadJobRequestConfigurationSink = None,
         to_time: int = None,
     ):
-        # Specifies whether to allow downloading inexact results. Valid values: true, false.
+        # Specifies whether to allow downloading incomplete results. Valid values: true and false.
         # 
         # This parameter is required.
         self.allow_in_complete = allow_in_complete
-        # The start timestamp, in seconds.
+        # The start timestamp, accurate to seconds.
         # 
         # This parameter is required.
         self.from_time = from_time
@@ -96,7 +96,7 @@ class CreateDownloadJobRequestConfiguration(DaraModel):
         # 
         # This parameter is required.
         self.logstore = logstore
-        # Specifies whether to enable PowerSQL. Valid values: true, false.
+        # Specifies whether to enable PowerSQL. Valid values: true and false.
         self.power_sql = power_sql
         # The query statement.
         # 
@@ -106,7 +106,7 @@ class CreateDownloadJobRequestConfiguration(DaraModel):
         # 
         # This parameter is required.
         self.sink = sink
-        # The end timestamp, in seconds.
+        # The end timestamp, accurate to seconds.
         # 
         # This parameter is required.
         self.to_time = to_time
@@ -181,19 +181,19 @@ class CreateDownloadJobRequestConfigurationSink(DaraModel):
     ):
         # The OSS bucket.
         self.bucket = bucket
-        # The compression format. Valid values: zstd, lz4, gzip, none.
+        # The compression format. Valid values: zstd, lz4, gzip, and none.
         # 
         # This parameter is required.
         self.compression_type = compression_type
-        # The download file format. Valid values: csv, json.
+        # The format of the downloaded file. Valid values: csv and json.
         # 
         # This parameter is required.
         self.content_type = content_type
-        # The path prefix in the OSS bucket to which data is downloaded.
+        # The path prefix in the OSS bucket for the downloaded data.
         self.prefix = prefix
-        # The Alibaba Cloud Resource Name (ARN) of the RAM role used for the download.
+        # The role ARN used for downloading.
         self.role_arn = role_arn
-        # Fixed value: AliyunOSS.
+        # Set the value to AliyunOSS.
         # 
         # This parameter is required.
         self.type = type

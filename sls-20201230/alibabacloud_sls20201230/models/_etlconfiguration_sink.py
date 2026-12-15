@@ -18,26 +18,27 @@ class ETLConfigurationSink(DaraModel):
         project: str = None,
         role_arn: str = None,
     ):
-        # The AccessKey ID used to write to the destination Logstore.
+        # The AccessKey ID authorized to write to the destination logstore.
         self.access_key_id = access_key_id
-        # The AccessKey Secret used to write to the destination Logstore.
+        # The AccessKey Secret authorized to write to the destination logstore.
         self.access_key_secret = access_key_secret
+        # The result sets to write.
         self.datasets = datasets
-        # The endpoint of the destination Project\\"s region.
+        # The endpoint of the region where the destination project is located.
         self.endpoint = endpoint
-        # The destination Logstore name.
+        # The destination logstore name.
         # 
         # This parameter is required.
         self.logstore = logstore
-        # The sink name.
+        # The output destination name.
         # 
         # This parameter is required.
         self.name = name
-        # The destination Project name.
+        # The destination project name.
         # 
         # This parameter is required.
         self.project = project
-        # The role ARN used to write to the destination Logstore.
+        # The ARN of the role authorized to write to the destination logstore.
         # 
         # This parameter is required.
         self.role_arn = role_arn
