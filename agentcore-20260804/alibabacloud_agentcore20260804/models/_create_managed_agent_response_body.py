@@ -19,7 +19,7 @@ class CreateManagedAgentResponseBody(DaraModel):
     ):
         # The business status code. The value is SUCCESS if the request succeeds.
         self.code = code
-        # The information about the created managed Harness agent.
+        # The managed Harness agent information after creation.
         self.data = data
         # The HTTP status code. The value is 200 if the request succeeds.
         self.http_status_code = http_status_code
@@ -27,7 +27,7 @@ class CreateManagedAgentResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request succeeded.
         self.success = success
 
     def validate(self):
@@ -144,7 +144,7 @@ class CreateManagedAgentResponseBodyData(DaraModel):
         self.environment = environment
         # The agent runtime framework.
         self.harness = harness
-        # The saved Human-in-the-Loop (HITL) configuration of the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean the feature is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+        # The saved Human-in-the-Loop (HITL) configuration for the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
         self.hitl = hitl
         # The agent instruction, which is used to guide the behavior of the agent.
         self.instruction = instruction
@@ -166,7 +166,7 @@ class CreateManagedAgentResponseBodyData(DaraModel):
         self.region_id = region_id
         # The runtime configuration information.
         self.runtime = runtime
-        # The number of managed Harness Agent instances grouped by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed during runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+        # The instance counts of managed Harness agents by sandbox phase. Valid values for the current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
         self.sandbox_phase_counts = sandbox_phase_counts
         # The list of skill configurations.
         self.skills = skills
@@ -702,9 +702,9 @@ class CreateManagedAgentResponseBodyDataSkills(DaraModel):
         self.name = name
         # The current target version. This field is read-only.
         self.resolved_version = resolved_version
-        # The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+        # The source type of the skill.
         self.source_type = source_type
-        # The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+        # The current target version compatible with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
         self.version = version
         # The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
@@ -773,9 +773,9 @@ class CreateManagedAgentResponseBodyDataSkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+        # The type of the version selector.
         self.type = type
-        # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+        # The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):
@@ -910,7 +910,7 @@ class CreateManagedAgentResponseBodyDataRuntimeHpa(DaraModel):
         min_sandbox_count: int = None,
         session_ttl_seconds: int = None,
     ):
-        # Specifies whether elastic auto-scaling is enabled in the current configuration.
+        # Specifies whether elastic scaling is enabled in the current configuration.
         self.enabled = enabled
         # The maximum number of concurrent sessions per instance in the current configuration.
         self.max_concurrent_sessions_per_sandbox = max_concurrent_sessions_per_sandbox
@@ -1338,7 +1338,7 @@ class CreateManagedAgentResponseBodyDataHitl(DaraModel):
         self,
         ask_user: main_models.CreateManagedAgentResponseBodyDataHitlAskUser = None,
     ):
-        # The saved configuration for the agent to ask questions. If the object is missing, empty, or null, the enabled field must not be automatically treated as false.
+        # The saved agent questioning configuration. If the object is missing, empty, or null, the enabled field should not be automatically treated as false.
         self.ask_user = ask_user
 
     def validate(self):
@@ -1368,7 +1368,7 @@ class CreateManagedAgentResponseBodyDataHitlAskUser(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
+        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
         self.enabled = enabled
 
     def validate(self):
@@ -1786,9 +1786,9 @@ class CreateManagedAgentResponseBodyDataConfiguredSkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+        # The source type of the skill.
         self.source_type = source_type
-        # The legacy-compatible field. New requests use sourceType and versionSelector.
+        # The legacy compatibility field. New requests use sourceType and versionSelector.
         self.version = version
         # The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
@@ -1839,9 +1839,9 @@ class CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector(DaraMode
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+        # The type of the version selector.
         self.type = type
-        # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+        # The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):
@@ -1880,11 +1880,11 @@ class CreateManagedAgentResponseBodyDataAgenticFsMounts(DaraModel):
     ):
         # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.
+        # The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
         self.path = path
-        # Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.
+        # Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
         self.read_only = read_only
-        # The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+        # The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
         self.server = server
 
     def validate(self):

@@ -15,17 +15,17 @@ class GetSandboxRebuildOperationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The result code of this API request. SUCCESS is returned for successful requests. Query the asynchronous task result separately.
+        # The result code of the API request. A successful request returns SUCCESS. Query the asynchronous task result separately.
         self.code = code
         # The overall result of the rebuild task.
         self.data = data
-        # The HTTP status code corresponding to this API request.
+        # The HTTP status code corresponding to the API request.
         self.http_status_code = http_status_code
-        # The result description of this API request, which does not indicate that the asynchronous rebuild task is completed.
+        # The result message of the API request. This does not indicate that the asynchronous rebuild task is complete.
         self.message = message
-        # The request ID, which is used to locate this API call.
+        # The request ID, used to trace the API call.
         self.request_id = request_id
-        # Indicates whether this API request is successful. A value of true does not mean that the sandbox rebuild is completed.
+        # Indicates whether the API request is successful. A value of true does not indicate that the sandbox rebuild is complete.
         self.success = success
 
     def validate(self):
@@ -88,21 +88,13 @@ class GetSandboxRebuildOperationResponseBodyData(DaraModel):
         sandbox_id: str = None,
         status: str = None,
     ):
-        # The publicly displayable task error. Returned when the task fails, is canceled, or an override by subsequent operations occurs. This field can be empty in other states.
+        # The publicly displayable node error. This is returned when the node fails, is canceled, or is subject to override by What to do next. It can be empty in other states.
         self.error = error
-        # The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result subsequently, without switching to the ID of subsequent creation tasks.
+        # The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result. You do not need to switch to the ID of a subsequent creation task.
         self.operation_id = operation_id
         # The logical sandbox ID corresponding to this rebuild. The logical ID remains unchanged after the rebuild.
         self.sandbox_id = sandbox_id
-        # The overall rebuild status. Valid values:
-        # - PENDING: Waiting to be processed.
-        # - RUNNING: The task continues to execute.
-        # - SUCCEEDED: Overall success.
-        # - FAILED: Failed.
-        # - CANCELED: Canceled.
-        # - SUPERSEDED: A subsequent operation will override this task.
-        # - UNKNOWN: Unable to confirm.
-        # Only SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.
+        # The overall rebuild status. PENDING: waiting to be processed. RUNNING: execute. SUCCEEDED: overall success. FAILED: failed. CANCELED: canceled. SUPERSEDED: override by What to do next. UNKNOWN: unconfirmed. Only SUCCEEDED indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically recommit the rebuild.
         self.status = status
 
     def validate(self):
@@ -153,7 +145,7 @@ class GetSandboxRebuildOperationResponseBodyDataError(DaraModel):
     ):
         # The task error code, which is used to distinguish between rebuild failures, subsequent instance creation failures, cancellations, or supersessions.
         self.code = code
-        # The publicly displayable task error description. Retain the task ID for troubleshooting.
+        # The publicly displayable task error message. Keep the task ID for troubleshooting.
         self.message = message
 
     def validate(self):

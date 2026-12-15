@@ -12,7 +12,7 @@ class CreateManagedAgentShrinkRequest(DaraModel):
     ):
         # The request body.
         self.body_shrink = body_shrink
-        # The reserved query parameter. The backend currently does not provide idempotency guarantees such as deduplication based on this identifier or restoring the original submission result.
+        # The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
         self.client_token = client_token
 
     def validate(self):

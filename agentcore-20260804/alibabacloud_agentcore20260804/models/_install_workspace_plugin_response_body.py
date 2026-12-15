@@ -23,7 +23,7 @@ class InstallWorkspacePluginResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The response message. An error description is returned if the request fails.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -90,11 +90,11 @@ class InstallWorkspacePluginResponseBodyData(DaraModel):
     ):
         # Indicates whether the component is enabled.
         self.enabled = enabled
-        # The component name.
+        # The name of the component.
         self.plugin_name = plugin_name
-        # The component status. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
+        # The status of the component. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
         self.status = status
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
 
     def validate(self):

@@ -10,9 +10,9 @@ class ListKnowledgeBasesRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The maximum number of records to return per page. Valid values: 0 to 100. If you do not specify this parameter or set it to 0, the default value 20 is used.
+        # If this parameter is not specified or is set to 0, the default value of 20 is used. Valid values: 0 to 100.
         self.max_results = max_results
-        # The pagination token for the next page. Do not specify this parameter for the first query. For subsequent queries, set this parameter to the nextToken value returned in the previous response.
+        # Do not specify this parameter for the first query. For subsequent queries, specify the nextToken value returned in the previous response.
         self.next_token = next_token
 
     def validate(self):

@@ -15,13 +15,13 @@ class DeleteExternalAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. A value of SUCCESS indicates success.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
         # The summary information of the deleted managed agent.
         self.data = data
-        # The HTTP status code. A value of 200 indicates success.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request result message.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -101,7 +101,7 @@ class DeleteExternalAgentResponseBodyData(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The ID of the managed agent.
+        # The managed agent ID.
         self.agent_id = agent_id
         # The creation mode.
         self.create_mode = create_mode
@@ -111,7 +111,7 @@ class DeleteExternalAgentResponseBodyData(DaraModel):
         self.deploy_type = deploy_type
         # The description of the managed agent.
         self.description = description
-        # The latest specification version.
+        # The latest specification version number.
         self.latest_spec_version = latest_spec_version
         # The name of the managed agent.
         self.name = name

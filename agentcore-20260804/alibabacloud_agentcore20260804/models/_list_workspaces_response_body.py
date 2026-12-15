@@ -32,11 +32,11 @@ class ListWorkspacesResponseBody(DaraModel):
         self.message = message
         # The cursor for the next page. This parameter is empty if no next page exists.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of workspaces that match the query conditions.
+        # The total number of workspaces that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -127,20 +127,21 @@ class ListWorkspacesResponseBodyItems(DaraModel):
         tenant_id: str = None,
         workspace_id: str = None,
     ):
-        # The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+        # The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
         self.create_time = create_time
-        # The workspace name.
+        # The name of the workspace.
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The ID of the region where the workspace is located.
+        # The ID of the region where the workspace resides.
         self.region_id = region_id
+        # The ID of the resource group to which the workspace belongs.
         self.resource_group_id = resource_group_id
-        # The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+        # The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
         self.status = status
         # The ID of the tenant to which the workspace belongs.
         self.tenant_id = tenant_id
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -217,11 +218,11 @@ class ListWorkspacesResponseBodyItemsNetworkConfiguration(DaraModel):
     ):
         # The configuration value of the private ingress switch.
         self.private_ingress_enabled = private_ingress_enabled
-        # Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        # The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        # The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
         self.public_ingress_enabled = public_ingress_enabled
-        # The network configuration of the user VPC.
+        # The VPC network configuration of the user.
         self.vpc = vpc
 
     def validate(self):

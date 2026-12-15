@@ -49,12 +49,15 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
         self,
         channel_config: main_models.UpdateAgentIMChannelRequestBodyChannelConfig = None,
         enabled: bool = None,
+        protocol_type: str = None,
         service_endpoint_id: str = None,
     ):
-        # The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.
+        # The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
         self.channel_config = channel_config
         # Specifies whether to enable the IM channel. Default value: true.
         self.enabled = enabled
+        # Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+        self.protocol_type = protocol_type
         # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
 
@@ -73,6 +76,9 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
         if self.enabled is not None:
             result['enabled'] = self.enabled
 
+        if self.protocol_type is not None:
+            result['protocolType'] = self.protocol_type
+
         if self.service_endpoint_id is not None:
             result['serviceEndpointId'] = self.service_endpoint_id
 
@@ -86,6 +92,9 @@ class UpdateAgentIMChannelRequestBody(DaraModel):
 
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('protocolType') is not None:
+            self.protocol_type = m.get('protocolType')
 
         if m.get('serviceEndpointId') is not None:
             self.service_endpoint_id = m.get('serviceEndpointId')

@@ -15,7 +15,7 @@ class UpdateManagedAgentRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query parameter. The backend currently does not provide idempotency guarantees, such as deduplication or returning the original processing result, based on this token.
+        # The reserved query parameter. The backend does not provide idempotency guarantees such as deduplication or recovery of the original acceptance result based on this token.
         self.client_token = client_token
 
     def validate(self):
@@ -73,31 +73,31 @@ class UpdateManagedAgentRequestBody(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to Agent runtime instances. The AgenticFS directory mount list. The total number with ossMounts cannot exceed 10. Omitting this field or passing [] during creation indicates no mounts. Omitting it during an update retains the original configuration, and passing [] clears it. Null is not accepted.
+        # The NAS storage mount configuration. Currently, the AgenticFS type is supported and used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list. The total number with ossMounts cannot exceed 10. Omitting this field or passing [] during creation indicates no mounts. Omitting it during an update retains the original configuration, and passing [] clears it. Null is not accepted.
         self.agentic_fs_mounts = agentic_fs_mounts
-        # The optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled:true can reuse existing non-empty selections, and setting enabled:false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If it is [], it is cleared only in the final disabled state. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically filled.
+        # The optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled:true can reuse existing non-empty selections, while setting enabled:false only disables the feature and retains the selections. If bindings is a non-empty array, it is entirely replaced. If it is [], it is cleared only when the final state is disabled. To disable and clear, you can pass {enabled:false,bindings:[]}. Explicit null at any level is rejected. Default false or empty arrays must not be automatically filled.
         self.context_configuration = context_configuration
         # The description of the managed Harness agent.
         self.description = description
         # The environment configuration.
         self.environment = environment
-        # The runtime framework object. Omitting this field retains the original framework. When provided, the type must be the same as that during creation, and the account binding of the same type of framework can be updated.
+        # The runtime framework object. If omitted, the original framework is retained. If provided, the type must be the same as that specified during creation. You can update the account binding for the same type of framework.
         self.harness = harness
-        # The optional HITL configuration. Omitting the entire hitl field retains the original configuration. Setting hitl.askUser.enabled to true enables questioning, and setting it to false explicitly disables it. Explicitly passing hitl:null clears the configuration. Unpassed values must not be automatically filled with false.
+        # The optional HITL configuration. Omitting the entire hitl field retains the original configuration. If hitl.askUser.enabled is set to true, questioning is enabled. If it is set to false, questioning is explicitly disabled. Explicitly passing hitl:null clears the configuration. Unpassed values must not be automatically filled with false.
         self.hitl = hitl
-        # The agent instructions, used to guide the behavior of the agent.
+        # The agent instructions used to guide the behavior of the agent.
         self.instruction = instruction
         # The model configuration.
         self.model = model
         # The name of the managed Harness agent.
         self.name = name
-        # The runtime network configuration. If provided, both accessInternet.enabled and accessVpc.enabled must be included. Actual access is subject to workspace network restrictions.
+        # The runtime network configuration. If provided, it must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
         self.network = network
-        # The list of OSS directory mounts. A maximum of 10 items are allowed in total with agenticFsMounts. This list is completely replaced during updates. Pass an empty array to clear the list.
+        # The list of OSS directory mounts. The total number of OSS and AgenticFS mounts cannot exceed 10. When you update this parameter, the entire list is replaced. Pass an empty array to clear the list.
         self.oss_mounts = oss_mounts
         # The prompt variable declarations.
         self.prompt_variables = prompt_variables
-        # The runtime configuration. If the entire object is omitted, the original configuration is retained. If provided, both compute and sessionPolicy must be specified. Omitted fields in hpa use default values.
+        # The runtime configuration. If the entire object is omitted, the original configuration is retained. If provided, specify both compute and sessionPolicy. Omitted fields in hpa use default values.
         self.runtime = runtime
         # The list of skill configurations.
         self.skills = skills
@@ -530,7 +530,7 @@ class UpdateManagedAgentRequestBodySkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
+        # The source type of the skill.
         self.source_type = source_type
         # The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
         self.version = version
@@ -583,7 +583,7 @@ class UpdateManagedAgentRequestBodySkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+        # The type of the version selector. LABEL indicates selection by tag. VERSION indicates selection by specific version.
         self.type = type
         # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
         self.value = value
@@ -678,7 +678,7 @@ class UpdateManagedAgentRequestBodyRuntimeSessionPolicy(DaraModel):
         header_name: str = None,
         type: str = None,
     ):
-        # The name of the request header for session identification. Required when type is ISOLATED_HEADER_FIELD, and must be a valid HTTP request header name. Do not specify this field for other policies.
+        # The name of the request header for session identification. Required when type is set to ISOLATED_HEADER_FIELD. It must be a valid HTTP request header name. Do not specify this parameter for other policies.
         self.header_name = header_name
         # The type of the session policy.
         # 
@@ -724,9 +724,9 @@ class UpdateManagedAgentRequestBodyRuntimeHpa(DaraModel):
         self.enabled = enabled
         # The maximum number of concurrent sessions allowed per instance. Valid values: 1 to 20. Default value: 20.
         self.max_concurrent_sessions_per_sandbox = max_concurrent_sessions_per_sandbox
-        # The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
+        # The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
         self.max_sandbox_count = max_sandbox_count
-        # The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
+        # The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
         self.min_sandbox_count = min_sandbox_count
         # The maximum idle time for a session, in seconds. Valid values: 60 to 86400. Default value: 600.
         self.session_ttl_seconds = session_ttl_seconds
@@ -859,11 +859,11 @@ class UpdateManagedAgentRequestBodyOssMounts(DaraModel):
         path: str = None,
         read_only: bool = None,
     ):
-        # The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
+        # The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
         self.bucket_name = bucket_name
-        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform reserved directories.
         self.mount_path = mount_path
-        # The non-empty relative directory prefix of the object in the bucket. This parameter is required for each mount item.
+        # The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
         self.path = path
         # Specifies whether the mount is read-only. Default value: false.
         self.read_only = read_only
@@ -1020,7 +1020,7 @@ class UpdateManagedAgentRequestBodyModel(DaraModel):
         self.model_name = model_name
         # The model token quota configuration. If not passed, no quota is configured.
         self.quota = quota
-        # Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, it is passed to the runtime framework as is. The model support status is not validated, and no automatic downgrade is performed. If the model does not support it, adjust the level.
+        # Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it is restored to default. Except for off which is converted to none, the value is passed to the runtime framework as is. The model support status is not verified and no automatic downgrade is performed. If the model does not support the level, adjust the level.
         self.thinking_level = thinking_level
 
     def validate(self):
@@ -1071,13 +1071,13 @@ class UpdateManagedAgentRequestBodyModelQuota(DaraModel):
         period_type: str = None,
         usage_limit: int = None,
     ):
-        # Specifies whether to enable the token quota. The default value is true if not specified. Passing false indicates disabling and deleting existing quota rules.
+        # Specifies whether to enable the token quota. If not specified, the default value is true. Passing false indicates disabling the feature and deleting existing quota rules.
         self.enabled = enabled
-        # The quota limit type. Required and validated by the backend when quota is enabled. Fixed value: token.
+        # The quota limit type. This field is required and verified by the backend when the quota is enabled. Fixed value: token.
         self.limit_type = limit_type
-        # The quota statistical period. Required and validated by the backend when quota is enabled. Valid values: day (daily) and month (monthly).
+        # The quota statistical period. This field is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
         self.period_type = period_type
-        # The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when quota is enabled. Must be greater than 0.
+        # The maximum number of tokens allowed to be consumed in a single period. This field is required and verified by the backend when the quota is enabled. The value must be greater than 0.
         self.usage_limit = usage_limit
 
     def validate(self):
@@ -1153,7 +1153,7 @@ class UpdateManagedAgentRequestBodyHitlAskUser(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+        # Specifies whether to allow the agent to confirm details or collect required information through forms when executing tasks. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. Omitting the field or setting it to null indicates that the value is unspecified and cannot be automatically converted to false.
         self.enabled = enabled
 
     def validate(self):
@@ -1184,7 +1184,7 @@ class UpdateManagedAgentRequestBodyHarness(DaraModel):
     ):
         # The runtime framework configuration.
         self.configuration = configuration
-        # The runtime framework type. Required when harness is provided. It must be consistent with that during creation.
+        # The runtime framework type. This field is required when harness is provided and must be consistent with that specified during creation.
         self.type = type
 
     def validate(self):
@@ -1221,7 +1221,7 @@ class UpdateManagedAgentRequestBodyHarnessConfiguration(DaraModel):
         connector_service_account_key: str = None,
         connector_service_account_name: str = None,
     ):
-        # The account key record ID in the qodercli Connector. Queried through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
+        # The account key record ID in the qodercli Connector. You can query it through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
         self.connector_service_account_key = connector_service_account_key
         # The connector account name bound to qodercli. Do not specify this field for qwenpaw.
         self.connector_service_account_name = connector_service_account_name
@@ -1352,7 +1352,7 @@ class UpdateManagedAgentRequestBodyEnvironmentCredentialReferences(DaraModel):
         self,
         credential_id: str = None,
     ):
-        # The ID of the credential.
+        # The credential ID.
         # 
         # This parameter is required.
         self.credential_id = credential_id
@@ -1383,9 +1383,9 @@ class UpdateManagedAgentRequestBodyContextConfiguration(DaraModel):
         bindings: List[main_models.UpdateManagedAgentRequestBodyContextConfigurationBindings] = None,
         enabled: bool = None,
     ):
-        # The optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only be cleared when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
+        # The optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID cannot be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only be cleared when the merged enabled value is false. To disable and clear, you can pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections verify resource ownership and readiness status, including selections saved when disabled.
         self.bindings = bindings
-        # The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If it is omitted during an update, the current value is retained, and it cannot be automatically filled with false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.
+        # The optional Boolean value. Null is not accepted. If this field is omitted during creation, the default value is false. If it is omitted during an update, the current value is retained and cannot be automatically filled with false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, the feature is only disabled and the original resource selections are not cleared.
         self.enabled = enabled
 
     def validate(self):
@@ -1428,9 +1428,9 @@ class UpdateManagedAgentRequestBodyContextConfigurationBindings(DaraModel):
         resource_id: str = None,
         type: str = None,
     ):
-        # Required and validated by the backend for each binding item. Null, blank, or control characters are not accepted. The backend trims leading and trailing spaces first, and then validates that the length is 1 to 128 characters. The first character must be a letter or digit, and the remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.
+        # Each binding item is verified as required by the backend. Null, blank, or control characters are not accepted. The backend removes leading and trailing spaces first, and then verifies that the length is 1 to 128 characters. The first character must be a letter or digit, and the remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.
         self.resource_id = resource_id
-        # Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. Case-sensitive. Null or blank values are not accepted.
+        # Each binding item is verified as required by the backend. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. The value is case-sensitive. Null or blank values are not accepted.
         self.type = type
 
     def validate(self):
@@ -1467,13 +1467,13 @@ class UpdateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
         read_only: bool = None,
         server: str = None,
     ):
-        # The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+        # The existing non-empty relative directory under the AccessPoint. Each mount item is verified as required by the backend. Root directories, absolute paths, or parent directory segments are not allowed.
         self.path = path
-        # Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+        # Specifies whether to mount as read-only. If omitted, the default value is false. This is not a RAM role read-only policy.
         self.read_only = read_only
-        # The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
+        # The AccessPoint domain name. Each mount item is verified as required by the backend. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
         self.server = server
 
     def validate(self):

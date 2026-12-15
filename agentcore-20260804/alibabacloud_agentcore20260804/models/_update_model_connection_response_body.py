@@ -109,15 +109,15 @@ class UpdateModelConnectionResponseBodyData(DaraModel):
         self.description = description
         # The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
         self.endpoint = endpoint
-        # The name of the model connection. The length is 1 to 128 non-whitespace characters.
+        # The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
         self.name = name
-        # The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+        # The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
         self.protocol = protocol
-        # The model provider type.
+        # The type of the model provider.
         self.provider_type = provider_type
         # The resource status.
         self.status = status
-        # The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.
+        # The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
         self.status_reason = status_reason
         # The time when the resource was last updated. The time is in RFC 3339 UTC format.
         self.updated_at = updated_at

@@ -17,11 +17,11 @@ class BatchDeleteModelsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request succeeds.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
         # The batch deletion results.
         self.data = data
-        # The HTTP status code. The value is 200 if the request succeeds.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
         # The request processing result message.
         self.message = message

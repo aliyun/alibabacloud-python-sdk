@@ -101,7 +101,7 @@ class UpdateTeamResponseBodyData(DaraModel):
         self.created_at = created_at
         # The team description.
         self.description = description
-        # The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 128 characters in length.
+        # The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.
         self.name = name
         # The team status. Valid values: Creating, Active, Updating, Deleting, Failed, Deleted.
         self.status = status

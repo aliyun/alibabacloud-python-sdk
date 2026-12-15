@@ -17,13 +17,13 @@ class GetExternalAgentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS for a successful request.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
         # The details of the managed agent.
         self.data = data
-        # The HTTP status code. The value is 200 for a successful request.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message indicating the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -113,9 +113,9 @@ class GetExternalAgentResponseBodyData(DaraModel):
     ):
         # The runtime selected during adoption. This field may be omitted in historical records.
         self.adopt_runtime = adopt_runtime
-        # The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+        # The adoption mode, such as CONNECTED or COLLECTION_ONLY. This mode is determined by the server.
         self.adoption_mode = adoption_mode
-        # The managed agent ID.
+        # The ID of the managed agent.
         self.agent_id = agent_id
         # The explicitly configured skills.
         self.configured_skills = configured_skills
@@ -370,7 +370,7 @@ class GetExternalAgentResponseBodyDataTools(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The tool name.
+        # The name of the tool.
         # 
         # This parameter is required.
         self.name = name
@@ -410,7 +410,7 @@ class GetExternalAgentResponseBodyDataTemplate(DaraModel):
         self,
         ai_registry: main_models.GetExternalAgentResponseBodyDataTemplateAiRegistry = None,
     ):
-        # The AI Registry template configuration.
+        # The AI registry template configuration.
         self.ai_registry = ai_registry
 
     def validate(self):
@@ -441,11 +441,11 @@ class GetExternalAgentResponseBodyDataTemplateAiRegistry(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The name of the template in the AI Registry.
+        # The name of the template in the AI registry.
         # 
         # This parameter is required.
         self.name = name
-        # The version of the template in the AI Registry.
+        # The version of the template in the AI registry.
         # 
         # This parameter is required.
         self.version = version
@@ -487,17 +487,17 @@ class GetExternalAgentResponseBodyDataSkills(DaraModel):
         version: str = None,
         version_selector: main_models.GetExternalAgentResponseBodyDataSkillsVersionSelector = None,
     ):
-        # The effective version at runtime. This field is read-only.
+        # The version applied at runtime. This field is read-only.
         self.applied_version = applied_version
-        # Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.
+        # Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
         self.from_template = from_template
-        # The skill name.
+        # The name of the skill.
         self.name = name
         # The current target version. This field is read-only.
         self.resolved_version = resolved_version
-        # The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
+        # The skill source type. REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
         self.source_type = source_type
-        # The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+        # The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         self.version = version
         # The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
@@ -566,9 +566,9 @@ class GetExternalAgentResponseBodyDataSkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector.
+        # The version selector type. LABEL selects by tag, and VERSION selects by specific version.
         self.type = type
-        # The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
+        # The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
         self.value = value
 
     def validate(self):
@@ -606,7 +606,7 @@ class GetExternalAgentResponseBodyDataModel(DaraModel):
     ):
         # The model connection ID.
         self.model_connection_id = model_connection_id
-        # The upstream model name.
+        # The name of the upstream model.
         self.model_name = model_name
         # The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.
         self.quota = quota
@@ -662,7 +662,7 @@ class GetExternalAgentResponseBodyDataModelQuota(DaraModel):
         self.limit_type = limit_type
         # Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
         self.over_limit = over_limit
-        # The quota statistical period. Valid values: day and month.
+        # The quota statistical period. day indicates daily, and month indicates monthly.
         self.period_type = period_type
         # The gateway quota rule status. This field is read-only and returned by the backend.
         self.rule_status = rule_status
@@ -736,11 +736,11 @@ class GetExternalAgentResponseBodyDataExternalAgentStatus(DaraModel):
         local_ip: str = None,
         runtime: str = None,
     ):
-        # The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
+        # The heartbeat status. ONLINE indicates that the most recent heartbeat has not exceeded the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
         self.heartbeat_status = heartbeat_status
         # The time when the managed agent was last active, in RFC 3339 format.
         self.last_active_at = last_active_at
-        # The time of the last heartbeat from the managed agent, in RFC 3339 format.
+        # The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
         self.last_heartbeat = last_heartbeat
         # The local IP address reported by the managed agent.
         self.local_ip = local_ip
@@ -796,7 +796,7 @@ class GetExternalAgentResponseBodyDataEnvironment(DaraModel):
         self,
         credential_references: List[main_models.GetExternalAgentResponseBodyDataEnvironmentCredentialReferences] = None,
     ):
-        # This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.
+        # This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original bindings are retained. If an empty list is passed or environment is null, the bindings are cleared. Pass only the credential ID, not the actual secret.
         self.credential_references = credential_references
 
     def validate(self):
@@ -863,13 +863,13 @@ class GetExternalAgentResponseBodyDataConfiguredSkills(DaraModel):
         version: str = None,
         version_selector: main_models.GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector = None,
     ):
-        # The name of the skill in the Workspace AI Registry.
+        # The name of the skill in the workspace AI registry.
         # 
         # This parameter is required.
         self.name = name
-        # The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
+        # The skill source type. REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
         self.source_type = source_type
-        # A legacy compatibility field. For new requests, use sourceType and versionSelector.
+        # A legacy compatibility field. Use sourceType and versionSelector for new requests.
         self.version = version
         # The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
@@ -920,9 +920,9 @@ class GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector(DaraModel)
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector.
+        # The version selector type. LABEL selects by tag, and VERSION selects by specific version.
         self.type = type
-        # The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
+        # The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
         self.value = value
 
     def validate(self):

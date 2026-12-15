@@ -26,7 +26,7 @@ class ListPermissionRulesResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of permission rules.
         self.items = items
-        # The maximum number of results returned in this response.
+        # The maximum number of entries returned in the current request.
         self.max_results = max_results
         # The request processing result message.
         self.message = message
@@ -36,7 +36,7 @@ class ListPermissionRulesResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of rules that match the criteria.
+        # The total number of rules that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -153,7 +153,7 @@ class ListPermissionRulesResponseBodyItems(DaraModel):
         self.resource_type = resource_type
         # The rule source.
         self.source = source
-        # The rule source details.
+        # The details of the rule source.
         self.source_detail = source_detail
         # The target scope.
         self.target_scope = target_scope

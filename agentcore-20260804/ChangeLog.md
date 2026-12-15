@@ -1,3 +1,31 @@
+2026-12-15 Version: 3.11.0
+- Support API CompleteProtectedOriginalUpload.
+- Support API DownloadProtectedOriginal.
+- Support API DownloadProtectedOriginalPart.
+- Support API ListProtectedKnowledgeBaseAssets.
+- Support API ProcessProtectedOriginal.
+- Support API UploadProtectedOriginal.
+- Support API UploadProtectedOriginalPart.
+- Update API CreateCustomAgent: add request parameters body.workspaceStorageMountEnabled.
+- Update API CreateKnowledgeBase: add request parameters body.encryption.
+- Update API CreateKnowledgeBase: add response parameters Body.data.encryption.
+- Update API CreateMemoryStore: add request parameters body.encryption.
+- Update API CreateMemoryStore: add response parameters Body.data.encryption.
+- Update API DeleteKnowledgeBase: add response parameters Body.data.encryption.
+- Update API DeleteMemoryStore: add response parameters Body.data.encryption.
+- Update API GetKnowledgeBase: add response parameters Body.data.encryption.
+- Update API GetMemoryStore: add response parameters Body.data.encryption.
+- Update API GetMemoryTask: add response parameters Body.data.retryOf.
+- Update API ListKnowledgeBases: add response parameters Body.items.$.encryption.
+- Update API ListMemoryStores: add response parameters Body.customerManagedEncryptionAvailable.
+- Update API ListMemoryStores: add response parameters Body.items.$.encryption.
+- Update API ListMemoryTasks: add response parameters Body.items.$.retryOf.
+- Update API RetryMemoryTask: add response parameters Body.data.retryOf.
+- Update API UpdateAgentIMChannel: add request parameters body.protocolType.
+- Update API UpdateKnowledgeBase: add response parameters Body.data.encryption.
+- Update API UpdateMemoryStore: add response parameters Body.data.encryption.
+
+
 2026-12-14 Version: 3.10.3
 - Update API CreateWorkspace: add request parameters regionId.
 - Update API CreateWorkspace: add request parameters resourceGroupId.

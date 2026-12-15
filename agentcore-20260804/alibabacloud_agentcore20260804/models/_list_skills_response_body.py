@@ -17,7 +17,7 @@ class ListSkillsResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The maximum number of items to return per page.
+        # The maximum number of entries to return per page.
         self.max_results = max_results
         # The token for the next page.
         self.next_token = next_token
@@ -154,11 +154,11 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
         self.description = description
         # The total number of downloads.
         self.download_count = download_count
-        # The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.
+        # The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.
         self.draft_mode = draft_mode
         # Specifies whether the page item is editable.
         self.editable = editable
-        # The version being edited. The value is HEAD in HEAD draft mode.
+        # The version being edited. In HEAD draft mode, the value is HEAD.
         self.editing_version = editing_version
         # Specifies whether the skill is enabled.
         self.enable = enable
@@ -170,15 +170,15 @@ class ListSkillsResponseBodyDataPageItems(DaraModel):
         self.name = name
         # The number of online versions.
         self.online_cnt = online_cnt
-        # The resource owner.
+        # The owner of the resource.
         self.owner = owner
-        # The version under review. The value is HEAD in HEAD draft mode.
+        # The version under review. In HEAD draft mode, the value is HEAD.
         self.reviewing_version = reviewing_version
         # The visibility scope.
         self.scope = scope
         # The update time. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
-        # The workspace ID.
+        # The ID of the workspace.
         self.workspace_id = workspace_id
         # Specifies whether the current user has write permissions.
         self.writeable = writeable

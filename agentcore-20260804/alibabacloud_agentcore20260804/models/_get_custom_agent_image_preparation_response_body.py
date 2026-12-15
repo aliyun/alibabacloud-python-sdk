@@ -91,13 +91,13 @@ class GetCustomAgentImagePreparationResponseBodyData(DaraModel):
     ):
         # The target agent ID.
         self.agent_id = agent_id
-        # The error details. This parameter is returned only when the task fails. Otherwise, the value is null.
+        # The security error. This parameter is returned only when the task fails. Otherwise, the value is null.
         self.error = error
         # The phase where the failure occurred. This parameter is returned only when the phase is FAILED. Otherwise, the value is null.
         self.failed_phase = failed_phase
-        # The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.
+        # The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.
         self.phase = phase
-        # The console task ID for the current submission.
+        # The Console task ID of the current submission.
         self.preparation_id = preparation_id
 
     def validate(self):
@@ -154,7 +154,7 @@ class GetCustomAgentImagePreparationResponseBodyDataError(DaraModel):
     ):
         # The business error code for image preparation. It is used to identify the failure type. For the specific cause, see message.
         self.code = code
-        # The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
+        # The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
         self.message = message
 
     def validate(self):

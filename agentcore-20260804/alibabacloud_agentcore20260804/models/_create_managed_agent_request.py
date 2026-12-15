@@ -15,7 +15,7 @@ class CreateManagedAgentRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query parameter. The backend currently does not provide idempotency guarantees such as deduplication based on this identifier or restoring the original submission result.
+        # The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
         self.client_token = client_token
 
     def validate(self):
@@ -73,7 +73,7 @@ class CreateManagedAgentRequestBody(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is a list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. During an update, if this parameter is omitted, the existing configuration is retained. If it is set to [], the mounts are cleared. A value of null is not accepted.
+        # The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
         self.agentic_fs_mounts = agentic_fs_mounts
         # The context resource configuration.
         self.context_configuration = context_configuration
@@ -95,9 +95,9 @@ class CreateManagedAgentRequestBody(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The runtime network configuration. If provided, it must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
+        # The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
         self.network = network
-        # The list of OSS directory mounts. You can configure up to 10 items in total with agenticFsMounts. When updating, the entire list is replaced. Pass [] to clear the list.
+        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
         self.oss_mounts = oss_mounts
         # The prompt variable declarations.
         self.prompt_variables = prompt_variables
@@ -536,7 +536,7 @@ class CreateManagedAgentRequestBodySkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+        # The source type of the skill.
         self.source_type = source_type
         # The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
         self.version = version
@@ -589,9 +589,9 @@ class CreateManagedAgentRequestBodySkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+        # The type of the version selector.
         self.type = type
-        # The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+        # The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):
@@ -1079,11 +1079,11 @@ class CreateManagedAgentRequestBodyModelQuota(DaraModel):
     ):
         # Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
         self.enabled = enabled
-        # The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
+        # The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
         self.limit_type = limit_type
-        # The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+        # The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
         self.period_type = period_type
-        # The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
+        # The maximum number of tokens that can be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.
         self.usage_limit = usage_limit
 
     def validate(self):
@@ -1159,7 +1159,7 @@ class CreateManagedAgentRequestBodyHitlAskUser(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
+        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
         self.enabled = enabled
 
     def validate(self):
@@ -1227,7 +1227,7 @@ class CreateManagedAgentRequestBodyHarnessConfiguration(DaraModel):
         connector_service_account_key: str = None,
         connector_service_account_name: str = None,
     ):
-        # The account key record ID in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. This parameter can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this parameter for qwenpaw.
+        # The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
         self.connector_service_account_key = connector_service_account_key
         # The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.
         self.connector_service_account_name = connector_service_account_name
@@ -1475,11 +1475,11 @@ class CreateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
     ):
         # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.
+        # The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
         self.path = path
-        # Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.
+        # Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
         self.read_only = read_only
-        # The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+        # The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
         self.server = server
 
     def validate(self):

@@ -25,7 +25,7 @@ class GetAgentVersionResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The response message. The value is success if the request is successful, or an error message if the request fails.
         self.message = message
-        # The request ID, which is used to locate and troubleshoot the request.
+        # The request ID, which is used to locate and troubleshoot requests.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -96,25 +96,25 @@ class GetAgentVersionResponseBodyData(DaraModel):
         version_name: str = None,
         workspace_id: str = None,
     ):
-        # The ID of the managed or custom agent to which the version belongs.
+        # The ID of the managed or custom agent that owns the version.
         self.agent_id = agent_id
-        # The system-generated version number that increments for the agent, such as v1 and v2. This is used when querying or deleting versions, and when server endpoints reference the version.
+        # The system-generated version number that increments for each agent, such as v1 and v2. This is used when querying or deleting versions, and when referencing versions in service endpoints.
         self.agent_version = agent_version
-        # Indicates only whether the version template and artifact archive are complete, and does not represent the deployment or running status. Valid values: READY indicates that the archive is complete. INVALID indicates that the archive is missing or inconsistent.
+        # Indicates only whether the version template and artifact archiving are complete, and does not represent the deployment or runtime status. A value of READY indicates that the archiving is complete. A value of INVALID indicates that the archiving is missing or inconsistent.
         self.artifact_status = artifact_status
         # For managed agents, the structure is consistent with the data structure of GetManagedAgent. For custom agents, the structure is consistent with the data structure of GetCustomAgent. The data masking rules are the same.
         self.configuration = configuration
         # The time when the version was saved, in ISO 8601 UTC format.
         self.created_at = created_at
-        # The UID of the Alibaba Cloud account of the caller who saved the version. If the API is called by a RAM user, this is the UID of the Alibaba Cloud account to which the RAM user belongs.
+        # The UID of the Alibaba Cloud account of the caller who saved the version. If a RAM user makes the call, this is the UID of the Alibaba Cloud account to which the RAM user belongs.
         self.created_by = created_by
-        # The version description provided when the version was saved. It can be up to 1,024 characters in length. If no description was provided when the version was saved, this field is empty.
+        # The version description provided when the version was saved. It can contain up to 1,024 characters. If no description was provided, this field is empty.
         self.description = description
-        # The effective release sequence number of the agent when the version was saved, which is the effectiveSpecVersion at that time. This value does not change after the version is saved.
+        # The effective release serial number of the agent when the version was saved, which is the effectiveSpecVersion at that time. This value does not change after the version is saved.
         self.target_spec_version = target_spec_version
-        # The display name specified by the user when the version was saved. For earlier saved versions where no name was recorded, the agentVersion is returned.
+        # The display name specified by the user when the version was saved. For earlier saved versions that did not record a name, the agentVersion is returned.
         self.version_name = version_name
-        # The ID of the AgentCore workspace where the agent that owns this version resides.
+        # The ID of the AgentCore workspace where the agent that owns the version resides.
         self.workspace_id = workspace_id
 
     def validate(self):

@@ -85,6 +85,7 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         self,
         created_at: str = None,
         description: str = None,
+        encryption: main_models.UpdateMemoryStoreResponseBodyDataEncryption = None,
         event_count: int = None,
         extract_instructions: str = None,
         memory_count: int = None,
@@ -98,17 +99,19 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         self.created_at = created_at
         # The description of the memory store.
         self.description = description
-        # The number of events. You can query this value by calling the GetMemoryStore operation.
+        # The encryption mode and verified coverage of the current memory store.
+        self.encryption = encryption
+        # The number of events. You can query this by calling the GetMemoryStore operation.
         self.event_count = event_count
-        # The custom extraction instructions.
+        # Custom extraction instructions.
         self.extract_instructions = extract_instructions
-        # The number of valid memories. You can query this value by calling the GetMemoryStore operation.
+        # The number of valid memories. You can query this by calling the GetMemoryStore operation.
         self.memory_count = memory_count
-        # The memory store ID.
+        # The ID of the memory store.
         self.memory_store_id = memory_store_id
         # The name of the memory store. It cannot be modified after creation.
         self.memory_store_name = memory_store_name
-        # The lifecycle state of the memory store.
+        # The lifecycle status of the memory store.
         self.status = status
         # The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
         self.updated_at = updated_at
@@ -116,7 +119,8 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         self.workspace_id = workspace_id
 
     def validate(self):
-        pass
+        if self.encryption:
+            self.encryption.validate()
 
     def to_map(self):
         result = dict()
@@ -128,6 +132,9 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
 
         if self.description is not None:
             result['description'] = self.description
+
+        if self.encryption is not None:
+            result['encryption'] = self.encryption.to_map()
 
         if self.event_count is not None:
             result['eventCount'] = self.event_count
@@ -163,6 +170,10 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         if m.get('description') is not None:
             self.description = m.get('description')
 
+        if m.get('encryption') is not None:
+            temp_model = main_models.UpdateMemoryStoreResponseBodyDataEncryption()
+            self.encryption = temp_model.from_map(m.get('encryption'))
+
         if m.get('eventCount') is not None:
             self.event_count = m.get('eventCount')
 
@@ -186,6 +197,70 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
 
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')
+
+        return self
+
+class UpdateMemoryStoreResponseBodyDataEncryption(DaraModel):
+    def __init__(
+        self,
+        coverage_version: str = None,
+        key_status: str = None,
+        masked_key_id: str = None,
+        mode: str = None,
+        scope: str = None,
+    ):
+        # The version of the verified coverage list.
+        self.coverage_version = coverage_version
+        # The authorization and availability status of the customer key. Refer to the details for the real-time status.
+        self.key_status = key_status
+        # The masked ID of the customer-managed key.
+        self.masked_key_id = masked_key_id
+        # The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+        self.mode = mode
+        # The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
+        self.scope = scope
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.coverage_version is not None:
+            result['coverageVersion'] = self.coverage_version
+
+        if self.key_status is not None:
+            result['keyStatus'] = self.key_status
+
+        if self.masked_key_id is not None:
+            result['maskedKeyId'] = self.masked_key_id
+
+        if self.mode is not None:
+            result['mode'] = self.mode
+
+        if self.scope is not None:
+            result['scope'] = self.scope
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('coverageVersion') is not None:
+            self.coverage_version = m.get('coverageVersion')
+
+        if m.get('keyStatus') is not None:
+            self.key_status = m.get('keyStatus')
+
+        if m.get('maskedKeyId') is not None:
+            self.masked_key_id = m.get('maskedKeyId')
+
+        if m.get('mode') is not None:
+            self.mode = m.get('mode')
+
+        if m.get('scope') is not None:
+            self.scope = m.get('scope')
 
         return self
 

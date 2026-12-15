@@ -125,6 +125,7 @@ class ListMemoryTasksResponseBodyItems(DaraModel):
         input_message_count: int = None,
         input_token_count: int = None,
         memories: List[main_models.ListMemoryTasksResponseBodyItemsMemories] = None,
+        retry_of: str = None,
         started_at: str = None,
         status: str = None,
         strategy_config: main_models.ListMemoryTasksResponseBodyItemsStrategyConfig = None,
@@ -153,6 +154,8 @@ class ListMemoryTasksResponseBodyItems(DaraModel):
         # 
         # This parameter is required.
         self.memories = memories
+        # When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+        self.retry_of = retry_of
         # startedAt
         self.started_at = started_at
         # status
@@ -216,6 +219,9 @@ class ListMemoryTasksResponseBodyItems(DaraModel):
             for k1 in self.memories:
                 result['memories'].append(k1.to_map() if k1 else None)
 
+        if self.retry_of is not None:
+            result['retryOf'] = self.retry_of
+
         if self.started_at is not None:
             result['startedAt'] = self.started_at
 
@@ -263,6 +269,9 @@ class ListMemoryTasksResponseBodyItems(DaraModel):
                 temp_model = main_models.ListMemoryTasksResponseBodyItemsMemories()
                 self.memories.append(temp_model.from_map(k1))
 
+        if m.get('retryOf') is not None:
+            self.retry_of = m.get('retryOf')
+
         if m.get('startedAt') is not None:
             self.started_at = m.get('startedAt')
 
@@ -287,7 +296,7 @@ class ListMemoryTasksResponseBodyItemsStrategyConfig(DaraModel):
         instruction: str = None,
         type: str = None,
     ):
-        # The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+        # Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.
         self.instruction = instruction
         # type
         # 

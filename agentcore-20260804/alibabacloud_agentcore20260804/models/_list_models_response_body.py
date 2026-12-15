@@ -26,11 +26,11 @@ class ListModelsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of models.
         self.items = items
-        # The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.
+        # The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.
         self.max_results = max_results
         # The message about the request processing result.
         self.message = message
-        # The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.
+        # The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -146,7 +146,7 @@ class ListModelsResponseBodyItems(DaraModel):
         self.model_id = model_id
         # The upstream model name.
         self.model_name = model_name
-        # The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. If this field is omitted, no level information is available.
+        # The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. A missing field indicates that no level information is available.
         self.supported_thinking_levels = supported_thinking_levels
         # The time when the resource was last updated. The time is in RFC 3339 UTC format.
         self.updated_at = updated_at
@@ -255,7 +255,7 @@ class ListModelsResponseBodyItemsCapabilities(DaraModel):
         self.multi_tool_call = multi_tool_call
         # Specifies whether the model supports reasoning capabilities.
         self.reasoning = reasoning
-        # Specifies whether the model is able to invoke tool calling in a streaming manner.
+        # Specifies whether the model is able to invoke streaming tool calling.
         self.stream_tool_call = stream_tool_call
         # Specifies whether the model supports tool calling.
         self.tool_call = tool_call

@@ -20,17 +20,17 @@ class ListModelConnectionsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The business status code. A value of SUCCESS indicates success.
+        # The business status code. The value is SUCCESS if the request is successful.
         self.code = code
-        # The HTTP status code. A value of 200 indicates success.
+        # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
         # The list of model connections.
         self.items = items
-        # The maximum number of entries to return per page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
+        # The maximum number of entries to return on a single page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
         self.max_results = max_results
         # The message about the request processing result.
         self.message = message
-        # The pagination token. Pass the token returned in the previous response to query the next page. If the response is empty, no more pages are available.
+        # The pagination token. Pass the token returned in the previous request to retrieve the next page. An empty response indicates that no more pages are available.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -145,17 +145,17 @@ class ListModelConnectionsResponseBodyItems(DaraModel):
         self.description = description
         # The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
         self.endpoint = endpoint
-        # The list of model summaries associated with the model connection.
+        # The list of summaries of models associated with the model connection.
         self.models = models
-        # The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+        # The name of the model connection. The name must be 1 to 128 characters in length and cannot contain whitespace characters.
         self.name = name
-        # The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when you create a model connection, this default value is used.
+        # The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
         self.protocol = protocol
         # The model provider type.
         self.provider_type = provider_type
         # The resource status.
         self.status = status
-        # The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. This field is empty for other statuses.
+        # The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
         self.status_reason = status_reason
         # The time when the resource was last updated. The time is in RFC 3339 UTC format.
         self.updated_at = updated_at

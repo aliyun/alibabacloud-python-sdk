@@ -228,7 +228,7 @@ class ListMemoryRulesResponseBodyItemsStrategy(DaraModel):
         instruction: str = None,
         type: str = None,
     ):
-        # The strategy-level instruction. It takes effect together with the store-level instruction. This field takes precedence in case of conflicts.
+        # The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
         self.instruction = instruction
         # type
         # 

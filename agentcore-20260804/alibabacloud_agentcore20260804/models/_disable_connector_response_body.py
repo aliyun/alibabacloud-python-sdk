@@ -23,9 +23,9 @@ class DisableConnectorResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The response message.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -93,9 +93,9 @@ class DisableConnectorResponseBodyData(DaraModel):
         self.bound_agent_count = bound_agent_count
         # The time when the connector was enabled.
         self.enabled_at = enabled_at
-        # The JSON string of the connector configuration before it was disabled. This is sensitive information.
+        # The JSON string of the connector configuration before disabling. This is sensitive information.
         self.metadata = metadata
-        # The name of the connector. Currently, the value is qodercli.
+        # The name of the connector. The current value is qodercli.
         self.name = name
         # The status of the connector.
         self.status = status

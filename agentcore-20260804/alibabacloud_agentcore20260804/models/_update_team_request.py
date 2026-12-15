@@ -13,7 +13,7 @@ class UpdateTeamRequest(DaraModel):
         body: main_models.UpdateTeamRequestBody = None,
         client_token: str = None,
     ):
-        # The request body for updating a team.
+        # The request body for updating the team.
         self.body = body
         # Not supported.
         self.client_token = client_token

@@ -19,7 +19,7 @@ class UpdateChunkResponseBody(DaraModel):
     ):
         # The stable result code.
         self.code = code
-        # For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation is complete. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. Polling is not required. When content is included, poll the current status of GetAsset until it reaches COMPLETED or FAILED. For failure reasons, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.
+        # For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation has ended. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. No polling is required. When content is included, poll the current status of GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.
         self.data = data
         # The actual HTTP status code.
         self.http_status_code = http_status_code
@@ -27,7 +27,7 @@ class UpdateChunkResponseBody(DaraModel):
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
-        # Indicates whether the request was successfully processed or accepted. Valid values: true: The request was successfully processed or accepted. For pure enable or disable operations, check the final result of each item. For content editing, wait for the asynchronous final state. false: The request was rejected due to token expiration, authentication failure, or resource status issues.
+        # Indicates whether the request was successfully processed or accepted. A value of true indicates success. For pure enable or disable operations, check the final result of each item. For content editing, you must wait for the asynchronous final state. A value of false indicates that the entire request was rejected due to token expiration, authentication failure, or resource status issues.
         self.success = success
 
     def validate(self):
@@ -96,15 +96,15 @@ class UpdateChunkResponseBodyData(DaraModel):
     ):
         # The target asset for processing.
         self.asset_id = asset_id
-        # The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. Query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the API operation.
+        # The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the API operation.
         self.chunk_update = chunk_update
         # The target knowledge base.
         self.knowledge_base_id = knowledge_base_id
         # The desensitized error summary of the current processing.
         self.last_error = last_error
-        # The availability of published results after considering disabled and tombstoned states.
+        # The availability of the published result after considering disabled states and tombstones.
         self.published_result_available = published_result_available
-        # The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enable or disable response only indicates that the current write operation is complete and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. Query the document status by calling GetAsset.
+        # The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enable or disable response only indicates that the current write operation has ended, and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.
         self.status = status
         # The update time in ISO 8601 UTC format.
         self.updated_at = updated_at
@@ -184,7 +184,7 @@ class UpdateChunkResponseBodyDataLastError(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The stable product error code. This does not return internal task identifiers, stack traces, or storage addresses.
+        # The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.
         self.code = code
         # The desensitized error summary that can be displayed to users.
         self.message = message
@@ -224,13 +224,13 @@ class UpdateChunkResponseBodyDataChunkUpdate(DaraModel):
         results: List[main_models.UpdateChunkResponseBodyDataChunkUpdateResults] = None,
         total_count: int = None,
     ):
-        # The clientToken of the original UpdateChunk operation. This is returned only for asynchronous content editing and is used for idempotent retries. GetAsset does not accept or return clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.
+        # Only asynchronous content editing returns the clientToken of the original UpdateChunk for idempotent retries. GetAsset does not accept or return the clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.
         self.client_token = client_token
         # The reserved expiration time for idempotent result retention. This field is not currently output and is not used as a basis for document status queries or automatic retries.
         self.expires_at = expires_at
-        # The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 does not indicate that the modification was successful.
+        # The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 cannot be considered a successful modification.
         self.failed_count = failed_count
-        # The itemized results of the current UpdateChunk or UpdateChunks operation. Synchronous enable or disable operations return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. Determine whether the current document is complete by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.
+        # The itemized results of the current UpdateChunk or UpdateChunks request. Pure enable or disable operations synchronously return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. You can determine whether the current document is completed by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.
         self.results = results
         # The number of chunks submitted in this request. The value is 1 for UpdateChunk, and 1 to 100 for UpdateChunks.
         self.total_count = total_count
@@ -297,11 +297,11 @@ class UpdateChunkResponseBodyDataChunkUpdateResults(DaraModel):
     ):
         # The target sequence number for this modification.
         self.chunk_seq = chunk_seq
-        # The desensitized reason for the failure. This does not include internal task, execution, or physical storage identifiers.
+        # The desensitized reason for the failure. It does not contain internal task, execution, or physical storage identifiers.
         self.failure_reason = failure_reason
-        # The status of the item. ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that the pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results will inherit the enable or disable operations. FAILED indicates that the item was not completed.
+        # ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that the pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results will inherit the enable or disable operations. FAILED indicates that the item was not completed.
         self.status = status
-        # Indicates whether the item was executed successfully. This is returned only in the final state: true for SUCCEEDED, and false for FAILED. This is not returned for ACCEPTED. An accepted state cannot be treated as a successful write. This parameter is independent of the top-level success parameter, which indicates whether the request was accepted or queried successfully.
+        # Returned only in the final state. A value of true is returned for SUCCEEDED, and a value of false is returned for FAILED. This field is not returned for ACCEPTED, and an accepted state cannot be considered a successful write. This field is independent of the top-level success parameter that indicates whether the request was accepted or queried successfully.
         self.success = success
 
     def validate(self):

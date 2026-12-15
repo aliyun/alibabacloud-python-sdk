@@ -99,7 +99,7 @@ class GetUserResponseBodyData(DaraModel):
         self.agent_core_user_id = agent_core_user_id
         # The authentication method of the user. A value of password indicates that local password authentication in the workspace is used. A value of dingtalk or feishu indicates that the user is synchronized and authenticated by the corresponding external identity provider.
         self.auth_method = auth_method
-        # The creation time in UTC format based on RFC 3339.
+        # The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
         self.created_at = created_at
         # The display name of the user. It must be 1 to 32 characters in length.
         self.display_name = display_name
@@ -107,13 +107,13 @@ class GetUserResponseBodyData(DaraModel):
         self.email = email
         # The username. It must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.
         self.name = name
-        # The note for the user. It can be up to 1,024 characters in length.
+        # The remarks for the user. It can be up to 1,024 characters in length.
         self.note = note
         # The region ID of the resource.
         self.region_id = region_id
         # The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
         self.status = status
-        # The last update time in UTC format based on RFC 3339.
+        # The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id

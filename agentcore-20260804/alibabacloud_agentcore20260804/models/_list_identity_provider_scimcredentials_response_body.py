@@ -17,17 +17,17 @@ class ListIdentityProviderSCIMCredentialsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business result code. If the call fails, use this code in combination with the HTTP status code and message for troubleshooting.
+        # The business result code. Use this code in combination with the HTTP status code and message to handle failures.
         self.code = code
-        # The operation result. For the result structure, see the response fields of this operation. The response of an asynchronous write operation indicates that the request is accepted, but does not guarantee that the background task is completed.
+        # The operation result. For the result structure, refer to the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted and does not guarantee that the background task is completed.
         self.data = data
-        # The processing status of the current request, which does not equate to the final result of the background task.
+        # The processing status of the current request. This does not indicate the final result of the background task.
         self.http_status_code = http_status_code
-        # The request acceptance or error message. For asynchronous task results, check the corresponding query operation.
+        # The message indicating request acceptance or an error. Verify the asynchronous node result by calling the corresponding query operation.
         self.message = message
-        # The request ID used to correlate the current call for troubleshooting. Retain this ID if the call fails.
+        # The request ID used to correlate this call for troubleshooting. Retain this ID if the request fails.
         self.request_id = request_id
-        # Indicates whether the current request is processed successfully. For asynchronous writes, you must continue to query the task result even if this value is true.
+        # Indicates whether the current request was processed successfully. A value of true indicates that the request was successful. For asynchronous write operations, you must continue to query the task results.
         self.success = success
 
     def validate(self):
@@ -100,9 +100,9 @@ class ListIdentityProviderSCIMCredentialsResponseBodyData(DaraModel):
         self.create_time = create_time
         # The credential ID. This field is required and cannot be empty when deleting a credential. Use the ID returned in the credential list, not the plaintext token.
         self.credential_id = credential_id
-        # The expiration time returned by AgentIdentity. Only credentials with the `Enabled` status that have not expired are considered available.
+        # The expiration time returned by AgentIdentity. Only credentials with the Enabled status that have not expired are considered available.
         self.expire_time = expire_time
-        # The credential status. Only credentials with the `Enabled` status that have not expired are considered available. This field is not the operationStatus of a SCIM task.
+        # The AgentIdentity credential status. Only credentials with the Enabled status that have not expired are considered available. This field is not the operationStatus of a SCIM task.
         self.status = status
 
     def validate(self):

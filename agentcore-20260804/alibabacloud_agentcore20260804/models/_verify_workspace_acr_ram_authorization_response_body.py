@@ -116,11 +116,11 @@ class VerifyWorkspaceAcrRamAuthorizationResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.eligibility_status = eligibility_status
-        # The stable reason code for unauthorized or ineligible status. This field is omitted when there is no reason.
+        # The stable reason code for unauthorized or unmet conditions. Omitted when there is no reason.
         self.reason_code = reason_code
-        # The user-readable reason. This field is omitted when there is no reason.
+        # The user-readable reason. Omitted when there is no reason.
         self.reason_message = reason_message
-        # The shared role name selected by the backend. This field is not editable on the frontend.
+        # The name of the shared role selected by the backend. This field is not editable on the frontend.
         # 
         # This parameter is required.
         self.role_name = role_name

@@ -65,7 +65,7 @@ class CreateUserRequestBody(DaraModel):
         self.name = name
         # The remarks for the user. The remarks can be up to 1,024 characters in length.
         self.note = note
-        # The initial password of the user. The password must be 8 to 32 characters in length and must contain uppercase letters, lowercase letters, digits, and special characters. It cannot contain the username. If this parameter is not specified, the server generates a random password and returns it in the initialPassword field of the response.
+        # The initial password of the user. The password must be 8 to 32 characters in length, and must contain uppercase letters, lowercase letters, digits, and special characters. It cannot contain the username. If this parameter is not specified, the server generates a random password and returns it in the initialPassword field of the response.
         self.password = password
 
     def validate(self):

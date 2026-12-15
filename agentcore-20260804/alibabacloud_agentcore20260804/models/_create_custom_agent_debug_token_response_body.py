@@ -15,17 +15,17 @@ class CreateCustomAgentDebugTokenResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. SUCCESS is returned if the call succeeds.
+        # The business status code. SUCCESS is returned if the call is successful.
         self.code = code
         # The debugging token, token fingerprint, and the corresponding resource and network information issued in this request.
         self.data = data
         # The HTTP status code of the request.
         self.http_status_code = http_status_code
-        # The description of the request result.
+        # The description of the request processing result.
         self.message = message
-        # The unique identifier of the request. You can use the ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -95,7 +95,7 @@ class CreateCustomAgentDebugTokenResponseBodyData(DaraModel):
         self.bootstrap_token = bootstrap_token
         # The network type used by the token, which is the same as the networkType parameter in the request.
         self.network_type = network_type
-        # The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.
+        # The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.
         self.token_fingerprint = token_fingerprint
         # The ID of the workspace corresponding to the token.
         self.workspace_id = workspace_id

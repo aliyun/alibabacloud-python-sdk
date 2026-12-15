@@ -23,7 +23,7 @@ class GetCredentialResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message. An error description is returned if the request fails.
+        # The response message. An error description is returned when the request fails.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -100,25 +100,25 @@ class GetCredentialResponseBodyData(DaraModel):
     ):
         # The list of agents bound to the credential.
         self.bound_agents = bound_agents
-        # The creation time in UTC format based on RFC 3339.
+        # The creation time. The time is in UTC and follows the RFC 3339 format.
         self.created_at = created_at
         # The credential ID.
         self.credential_id = credential_id
-        # The masked credential content. For the apiKey type, the masked key is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+        # The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
         self.credential_metadata = credential_metadata
         # The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
         self.credential_type = credential_type
-        # The credential description. It can be up to 256 characters in length.
+        # The credential description. The length cannot exceed 256 characters.
         self.description = description
-        # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+        # The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
         self.name = name
         # The region ID of the resource.
         self.region_id = region_id
-        # The list of MCP services applicable to the credential.
+        # The list of MCP services to which the credential applies.
         self.resource_refs = resource_refs
-        # The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specific MCP services.
+        # The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
         self.resource_scope = resource_scope
-        # The last modification time in UTC format based on RFC 3339.
+        # The time of the last modification. The time is in UTC and follows the RFC 3339 format.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -237,7 +237,7 @@ class GetCredentialResponseBodyDataResourceRefs(DaraModel):
         self.resource_id = resource_id
         # The resource name. This field is empty if the resource has been deleted.
         self.resource_name = resource_name
-        # The resource type. Currently, the value is mcpServer, which indicates an MCP service.
+        # The resource type. The current value is mcpServer, which indicates an MCP service.
         self.resource_type = resource_type
 
     def validate(self):

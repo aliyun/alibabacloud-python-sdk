@@ -15,17 +15,17 @@ class PrepareIdentityProviderSCIMResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.
+        # The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.
         self.code = code
-        # The operation result. For the result structure, see the response parameters of this operation. For asynchronous write operations, the response indicates that the request is accepted and does not guarantee that the background task is completed.
+        # The operation result. For the result structure, see the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted, which does not guarantee that the background task is completed.
         self.data = data
-        # The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.
+        # The HTTP status code of the current request. This status code does not indicate the final result of the background task.
         self.http_status_code = http_status_code
-        # The message returned when the request is accepted or a fault occurs. Verify the asynchronous node result by calling the corresponding query operation.
+        # The request acceptance or error message. For asynchronous task results, verify them by calling the corresponding query operation.
         self.message = message
-        # The request ID. Retain this ID for troubleshooting if the request fails.
+        # The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.
         self.request_id = request_id
-        # Indicates whether the request was successful. A value of true indicates that the request was successful. For asynchronous write operations, you must continue to query the task results.
+        # Indicates whether the current request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task results.
         self.success = success
 
     def validate(self):
@@ -87,11 +87,11 @@ class PrepareIdentityProviderSCIMResponseBodyData(DaraModel):
         credential: main_models.PrepareIdentityProviderSCIMResponseBodyDataCredential = None,
         token: str = None,
     ):
-        # The AgentIdentity receiving configuration. The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.
+        # The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.
         self.configuration = configuration
-        # The summary of the current credential, including credentialId, status, createTime, and expireTime. It does not include the token.
+        # The summary of the current credential, including the credential ID, status, creation time, and expiration time. It does not include the repeatedly retrievable token.
         self.credential = credential
-        # The plaintext of the newly issued SCIM token, which is returned only in the current response. If an existing valid credential is reused, an empty string ("") is returned. In this case, use the saved token.
+        # The plaintext of the newly issued SCIM token. It is returned only in the current response when the token is issued. If an existing valid credential is reused, an empty string ("") is returned. In this case, use the saved token.
         self.token = token
 
     def validate(self):
@@ -143,9 +143,9 @@ class PrepareIdentityProviderSCIMResponseBodyDataCredential(DaraModel):
         self.create_time = create_time
         # The credential ID. This parameter is required and cannot be empty when you delete a credential. Use the ID returned in the credential list, not the plaintext of the token.
         self.credential_id = credential_id
-        # The expiration time returned by AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available.
+        # The expiration time returned by AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available.
         self.expire_time = expire_time
-        # The credential status of AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available. This field is not the operationStatus of the SCIM task.
+        # The credential status of AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available. This field is not the operationStatus of the SCIM task.
         self.status = status
 
     def validate(self):

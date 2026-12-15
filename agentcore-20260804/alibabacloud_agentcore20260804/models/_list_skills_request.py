@@ -17,23 +17,23 @@ class ListSkillsRequest(DaraModel):
         search: str = None,
         skill_name: str = None,
     ):
-        # The maximum number of items to return per page.
+        # The maximum number of entries to return per page.
         self.max_results = max_results
         # The token for the next page.
         self.next_token = next_token
-        # The field used for sorting. Supported value: download_count. Default value: gmt_modified.
+        # The field used to sort the results. Valid value: download_count. Default value: gmt_modified.
         self.order_by = order_by
-        # The owner used to filter results.
+        # The owner used to filter skills.
         self.owner = owner
         # The page number. Default value: 1.
         self.page_no = page_no
-        # The number of items per page. Default value: 10. Maximum value: 50.
+        # The number of entries per page. Default value: 10. Maximum value: 50.
         self.page_size = page_size
-        # The visibility used to filter results. Valid values: PUBLIC and PRIVATE.
+        # The visibility used to filter skills. Valid values: PUBLIC and PRIVATE.
         self.scope = scope
         # The search mode. Valid values: accurate (exact match) and blur (fuzzy match).
         self.search = search
-        # The filter keyword.
+        # The keyword used to filter skills.
         self.skill_name = skill_name
 
     def validate(self):

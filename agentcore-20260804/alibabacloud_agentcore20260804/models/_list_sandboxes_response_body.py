@@ -140,7 +140,7 @@ class ListSandboxesResponseBodyItems(DaraModel):
         self.last_active_at = last_active_at
         # The time of the last heartbeat of the sandbox, in RFC 3339 UTC format.
         self.last_heartbeat_at = last_heartbeat_at
-        # Used to continue calling GetSandboxRebuildOperation to query the overall result after a page refresh. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
+        # Used to continue calling GetSandboxRebuildOperation to query the overall result after the page is refreshed. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
         self.last_rebuild_operation_id = last_rebuild_operation_id
         # The maximum number of concurrent sessions allowed for the sandbox, which is obtained from the effective auto-scaling configuration at runtime. This parameter is empty if auto-scaling is disabled or the configuration is unavailable.
         self.max_concurrent_sessions = max_concurrent_sessions

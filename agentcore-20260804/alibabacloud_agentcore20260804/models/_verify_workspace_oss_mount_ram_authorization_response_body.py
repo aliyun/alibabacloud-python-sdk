@@ -85,7 +85,7 @@ class VerifyWorkspaceOssMountRamAuthorizationResponseBodyData(DaraModel):
         self,
         authorization_status: str = None,
     ):
-        # The OSS storage authorization status.
+        # The authorization status of the OSS storage.
         self.authorization_status = authorization_status
 
     def validate(self):

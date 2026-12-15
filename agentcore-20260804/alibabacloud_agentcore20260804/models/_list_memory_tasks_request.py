@@ -12,9 +12,9 @@ class ListMemoryTasksRequest(DaraModel):
         rule_id: str = None,
         status: str = None,
     ):
-        # The maximum number of results per page.
+        # The page size.
         self.max_results = max_results
-        # The pagination token returned for the same resource and filter conditions.
+        # The cursor returned for the same resource and filter conditions.
         self.next_token = next_token
         # ruleId
         # 

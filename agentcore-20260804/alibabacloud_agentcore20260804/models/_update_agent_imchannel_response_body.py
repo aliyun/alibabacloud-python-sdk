@@ -120,7 +120,7 @@ class UpdateAgentIMChannelResponseBodyData(DaraModel):
         self.im_channel_id = im_channel_id
         # The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
         self.service_endpoint_id = service_endpoint_id
-        # The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
+        # The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
         self.status = status
         # The reason for the current status of the IM channel.
         self.status_reason = status_reason

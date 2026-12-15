@@ -907,6 +907,102 @@ class Client(OpenApiClient):
         headers = {}
         return await self.complete_asset_upload_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
 
+    def complete_protected_original_upload_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.CompleteProtectedOriginalUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CompleteProtectedOriginalUploadResponse:
+        tmp_req.validate()
+        request = main_models.CompleteProtectedOriginalUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CompleteProtectedOriginalUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/complete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CompleteProtectedOriginalUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def complete_protected_original_upload_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.CompleteProtectedOriginalUploadRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CompleteProtectedOriginalUploadResponse:
+        tmp_req.validate()
+        request = main_models.CompleteProtectedOriginalUploadShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CompleteProtectedOriginalUpload',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/complete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CompleteProtectedOriginalUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def complete_protected_original_upload(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.CompleteProtectedOriginalUploadRequest,
+    ) -> main_models.CompleteProtectedOriginalUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.complete_protected_original_upload_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def complete_protected_original_upload_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.CompleteProtectedOriginalUploadRequest,
+    ) -> main_models.CompleteProtectedOriginalUploadResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.complete_protected_original_upload_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
     def convert_mcp_to_free_edit_with_options(
         self,
         workspace_id: str,
@@ -6608,6 +6704,170 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.download_agent_spec_via_oss_with_options_async(workspace_id, agent_spec_name, request, headers, runtime)
+
+    def download_protected_original_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DownloadProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DownloadProtectedOriginalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DownloadProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/content',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DownloadProtectedOriginalResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def download_protected_original_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DownloadProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DownloadProtectedOriginalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DownloadProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/content',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DownloadProtectedOriginalResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def download_protected_original(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DownloadProtectedOriginalRequest,
+    ) -> main_models.DownloadProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.download_protected_original_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def download_protected_original_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.DownloadProtectedOriginalRequest,
+    ) -> main_models.DownloadProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.download_protected_original_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    def download_protected_original_part_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        part_number: str,
+        request: main_models.DownloadProtectedOriginalPartRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DownloadProtectedOriginalPartResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DownloadProtectedOriginalPart',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/parts/{DaraURL.percent_encode(part_number)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DownloadProtectedOriginalPartResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def download_protected_original_part_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        part_number: str,
+        request: main_models.DownloadProtectedOriginalPartRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DownloadProtectedOriginalPartResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'DownloadProtectedOriginalPart',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/parts/{DaraURL.percent_encode(part_number)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DownloadProtectedOriginalPartResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def download_protected_original_part(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        part_number: str,
+        request: main_models.DownloadProtectedOriginalPartRequest,
+    ) -> main_models.DownloadProtectedOriginalPartResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.download_protected_original_part_with_options(workspace_id, knowledge_base_id, asset_id, part_number, request, headers, runtime)
+
+    async def download_protected_original_part_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        part_number: str,
+        request: main_models.DownloadProtectedOriginalPartRequest,
+    ) -> main_models.DownloadProtectedOriginalPartResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.download_protected_original_part_with_options_async(workspace_id, knowledge_base_id, asset_id, part_number, request, headers, runtime)
 
     def download_skill_version_via_oss_with_options(
         self,
@@ -14485,6 +14745,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_predefined_models_with_options_async(provider_type, request, headers, runtime)
 
+    def list_protected_knowledge_base_assets_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListProtectedKnowledgeBaseAssetsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListProtectedKnowledgeBaseAssetsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListProtectedKnowledgeBaseAssets',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/protected-assets',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListProtectedKnowledgeBaseAssetsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_protected_knowledge_base_assets_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListProtectedKnowledgeBaseAssetsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListProtectedKnowledgeBaseAssetsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListProtectedKnowledgeBaseAssets',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/protected-assets',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListProtectedKnowledgeBaseAssetsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_protected_knowledge_base_assets(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListProtectedKnowledgeBaseAssetsRequest,
+    ) -> main_models.ListProtectedKnowledgeBaseAssetsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_protected_knowledge_base_assets_with_options(workspace_id, knowledge_base_id, request, headers, runtime)
+
+    async def list_protected_knowledge_base_assets_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        request: main_models.ListProtectedKnowledgeBaseAssetsRequest,
+    ) -> main_models.ListProtectedKnowledgeBaseAssetsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_protected_knowledge_base_assets_with_options_async(workspace_id, knowledge_base_id, request, headers, runtime)
+
     def list_sandbox_sessions_with_options(
         self,
         workspace_id: str,
@@ -15884,6 +16232,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.probe_mcp_origin_with_options_async(workspace_id, request, headers, runtime)
+
+    def process_protected_original_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.ProcessProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ProcessProtectedOriginalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ProcessProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/process',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ProcessProtectedOriginalResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def process_protected_original_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.ProcessProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ProcessProtectedOriginalResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'ProcessProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/process',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ProcessProtectedOriginalResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def process_protected_original(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.ProcessProtectedOriginalRequest,
+    ) -> main_models.ProcessProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.process_protected_original_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def process_protected_original_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.ProcessProtectedOriginalRequest,
+    ) -> main_models.ProcessProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.process_protected_original_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
 
     def publish_skill_version_with_options(
         self,
@@ -19992,6 +20420,198 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.upload_agent_spec_via_oss_with_options_async(workspace_id, request, headers, runtime)
+
+    def upload_protected_original_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UploadProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadProtectedOriginalResponse:
+        tmp_req.validate()
+        request = main_models.UploadProtectedOriginalShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/content',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadProtectedOriginalResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def upload_protected_original_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UploadProtectedOriginalRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadProtectedOriginalResponse:
+        tmp_req.validate()
+        request = main_models.UploadProtectedOriginalShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadProtectedOriginal',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/content',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadProtectedOriginalResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def upload_protected_original(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UploadProtectedOriginalRequest,
+    ) -> main_models.UploadProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.upload_protected_original_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def upload_protected_original_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UploadProtectedOriginalRequest,
+    ) -> main_models.UploadProtectedOriginalResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.upload_protected_original_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    def upload_protected_original_part_with_options(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UploadProtectedOriginalPartRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadProtectedOriginalPartResponse:
+        tmp_req.validate()
+        request = main_models.UploadProtectedOriginalPartShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadProtectedOriginalPart',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/parts',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadProtectedOriginalPartResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def upload_protected_original_part_with_options_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        tmp_req: main_models.UploadProtectedOriginalPartRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UploadProtectedOriginalPartResponse:
+        tmp_req.validate()
+        request = main_models.UploadProtectedOriginalPartShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.body):
+            request.body_shrink = Utils.array_to_string_with_specified_style(tmp_req.body, 'body', 'json')
+        body = {}
+        if not DaraCore.is_null(request.body_shrink):
+            body['body'] = request.body_shrink
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UploadProtectedOriginalPart',
+            version = '2026-08-04',
+            protocol = 'HTTPS',
+            pathname = f'/workspaces/{DaraURL.percent_encode(workspace_id)}/knowledge-bases/{DaraURL.percent_encode(knowledge_base_id)}/assets/{DaraURL.percent_encode(asset_id)}/original/parts',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UploadProtectedOriginalPartResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def upload_protected_original_part(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UploadProtectedOriginalPartRequest,
+    ) -> main_models.UploadProtectedOriginalPartResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.upload_protected_original_part_with_options(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
+
+    async def upload_protected_original_part_async(
+        self,
+        workspace_id: str,
+        knowledge_base_id: str,
+        asset_id: str,
+        request: main_models.UploadProtectedOriginalPartRequest,
+    ) -> main_models.UploadProtectedOriginalPartResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.upload_protected_original_part_with_options_async(workspace_id, knowledge_base_id, asset_id, request, headers, runtime)
 
     def upload_skill_via_oss_with_options(
         self,

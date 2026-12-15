@@ -35,7 +35,7 @@ class CreateImageCacheResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.request_id = request_id
-        # Indicates whether the request is successful. This does not mean that the cache creation is complete.
+        # Indicates whether the request is successful. A successful request does not mean that the cache creation is complete.
         # 
         # This parameter is required.
         self.success = success
@@ -150,7 +150,7 @@ class CreateImageCacheResponseBodyData(DaraModel):
         # 
         # This parameter is required.
         self.registry = registry
-        # The path of the source image repository.
+        # The repository path of the source image.
         # 
         # This parameter is required.
         self.repository = repository

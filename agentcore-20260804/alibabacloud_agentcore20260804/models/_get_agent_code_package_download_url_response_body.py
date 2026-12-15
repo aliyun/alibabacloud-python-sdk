@@ -94,7 +94,7 @@ class GetAgentCodePackageDownloadUrlResponseBodyData(DaraModel):
     ):
         # The CRC64 value of the code package object.
         self.crc_64 = crc_64
-        # The time-limited read-only download URL for the code package.
+        # The time-limited read-only download URL of the code package.
         self.download_url = download_url
         # The ETag of the code package object.
         self.etag = etag
@@ -106,7 +106,7 @@ class GetAgentCodePackageDownloadUrlResponseBodyData(DaraModel):
         self.file_size = file_size
         # The format of the code package.
         self.format = format
-        # The resource version ID corresponding to the currently saved configuration.
+        # The resource version ID that corresponds to the currently saved configuration.
         self.resource_version_id = resource_version_id
 
     def validate(self):

@@ -15,11 +15,11 @@ class UpdateModelResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
         # The updated model information.
         self.data = data
-        # The HTTP status code. The value is 200 if the request is successful.
+        # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
         # The message about the request processing result.
         self.message = message
@@ -94,7 +94,7 @@ class UpdateModelResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The model capability configurations.
+        # The model capability configuration.
         self.capabilities = capabilities
         # The model connection ID.
         self.connection_id = connection_id

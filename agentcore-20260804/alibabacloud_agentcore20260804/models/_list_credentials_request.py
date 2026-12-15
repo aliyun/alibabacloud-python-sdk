@@ -13,15 +13,15 @@ class ListCredentialsRequest(DaraModel):
         name_like: str = None,
         next_token: str = None,
     ):
-        # The credential type used for filtering. Valid values: apiKey and mcpHeader.
+        # Filters credentials by type. Valid values: apiKey and mcpHeader.
         self.credential_type = credential_type
         # The maximum number of records to return per page. Valid values: 1 to 100. If this parameter is not specified, 10 records are returned by default.
         self.max_results = max_results
-        # The credential name used for filtering.
+        # Filters credentials by name.
         self.name = name
-        # The keyword used to perform fuzzy matching on credential names.
+        # The fuzzy match condition for filtering credentials by name.
         self.name_like = name_like
-        # The cursor used to query the next page. Leave this parameter empty in the first call. In subsequent calls, specify the nextToken value returned in the previous response.
+        # The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.
         self.next_token = next_token
 
     def validate(self):

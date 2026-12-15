@@ -14,11 +14,11 @@ class InstallMcpMarketItemRequest(DaraModel):
         client_token: str = None,
         template_version: str = None,
     ):
-        # The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.
+        # The MCP configuration submitted when you install the template. The configuration must comply with the input schema of the template.
         self.body = body
-        # The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.
+        # The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees such as deduplication or restoration of the original processing result based on this identifier.
         self.client_token = client_token
-        # The version of the template to install. You can query available versions by calling GetMcpMarketItem.
+        # The template version to install. You can query the version by calling GetMcpMarketItem.
         # 
         # This parameter is required.
         self.template_version = template_version
@@ -72,9 +72,9 @@ class InstallMcpMarketItemRequestBody(DaraModel):
     ):
         # The list of remote MCP service addresses.
         self.addresses = addresses
-        # The authentication configuration for the MCP service.
+        # The authentication configuration of the MCP service.
         self.auth = auth
-        # The custom tags. Multiple tags are supported and are merged and deduplicated with the fixed tags of the template.
+        # The custom tags. Multiple tags are supported. The custom tags are merged and deduplicated with the fixed tags of the template.
         self.custom_tags = custom_tags
         # The deployment configuration for code-deployed MCP.
         self.deployment_config = deployment_config
@@ -84,9 +84,9 @@ class InstallMcpMarketItemRequestBody(DaraModel):
         self.name = name
         # The MCP protocol.
         self.protocol = protocol
-        # The OpenAPI configuration used for HTTP to MCP, represented as a JSON string.
+        # The OpenAPI configuration used for HTTP-to-MCP, represented as a JSON string.
         self.swagger_config = swagger_config
-        # The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
+        # The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP-to-MCP), and CODE_PACKAGE (code deployment).
         self.type = type
 
     def validate(self):
@@ -180,9 +180,9 @@ class InstallMcpMarketItemRequestBodyDeploymentConfig(DaraModel):
         proxy_configuration: main_models.InstallMcpMarketItemRequestBodyDeploymentConfigProxyConfiguration = None,
         runtime_configuration: main_models.InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration = None,
     ):
-        # The MCP ingress access control.
+        # The MCP entry access control.
         self.access_control = access_control
-        # The Agent Identity configuration.
+        # The agent identity configuration.
         self.agent_identity_configuration = agent_identity_configuration
         # The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
         self.artifact_type = artifact_type
@@ -357,21 +357,21 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration(DaraMo
         port: int = None,
         timeout: int = None,
     ):
-        # The CPU specifications. Unit: cores. Default value: 0.25.
+        # The CPU specification, in cores. Default value: 0.25.
         self.cpu = cpu
-        # The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.
+        # The size of the temporary disk, in MB. Valid values: 512 and 10240.
         self.disk_size = disk_size
         # The environment variables.
         self.environment_variables = environment_variables
-        # The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
+        # The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
         self.execution_role_arn = execution_role_arn
         # The maximum number of concurrent requests per instance. Default value: 200.
         self.instance_concurrency = instance_concurrency
-        # The memory specifications. Unit: MB. Default value: 512.
+        # The memory size, in MB. Default value: 512.
         self.memory = memory
         # Default value: 9000.
         self.port = port
-        # The timeout period of the function. Unit: seconds. Default value: 300.
+        # The function timeout period, in seconds. Default value: 300.
         self.timeout = timeout
 
     def validate(self):
@@ -473,9 +473,9 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigParameterTransformConfigura
     ):
         # Specifies whether to enable parameter transformation and result enhancement.
         self.enabled = enabled
-        # The reserved reference for the parameter transformation and result enhancement rule set.
+        # The reserved reference to the parameter transformation and result enhancement rule set.
         self.rule_set_id = rule_set_id
-        # The transformation rule version.
+        # The version of the transformation rule.
         self.version = version
 
     def validate(self):
@@ -559,7 +559,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigOssMountConfigurationMountP
         self.bucket_name = bucket_name
         # The path in the OSS bucket.
         self.bucket_path = bucket_path
-        # The OSS endpoint.
+        # The OSS service endpoint.
         self.endpoint = endpoint
         # The local mount directory.
         self.mount_dir = mount_dir
@@ -620,11 +620,11 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigNetworkConfiguration(DaraMo
     ):
         # The network mode.
         self.network_mode = network_mode
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -774,15 +774,15 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigMcpConfiguration(DaraModel)
         session_max_lifetime_seconds: int = None,
         session_mode: str = None,
     ):
-        # The endpoint path, such as /mcp or /sse.
+        # For example, /mcp or /sse.
         self.endpoint_path = endpoint_path
-        # The session concurrency per instance. Currently fixed at 1.
+        # Currently fixed at 1.
         self.session_concurrency_per_instance = session_concurrency_per_instance
-        # The session idle timeout in seconds. Default value: 1800.
+        # Unit: seconds. Default value: 1800.
         self.session_idle_timeout_seconds = session_idle_timeout_seconds
-        # The maximum session lifetime in seconds. Default value: 21600.
+        # Unit: seconds. Default value: 21600.
         self.session_max_lifetime_seconds = session_max_lifetime_seconds
-        # Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
+        # Only applicable to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
         self.session_mode = session_mode
 
     def validate(self):
@@ -842,7 +842,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigLogConfiguration(DaraModel)
         self.enable_instance_metrics = enable_instance_metrics
         # Specifies whether to collect request metrics.
         self.enable_request_metrics = enable_request_metrics
-        # The Function Compute log splitting start rule.
+        # The start rule for Function Compute log splitting.
         self.log_begin_rule = log_begin_rule
         # The name of the Logstore.
         self.logstore = logstore
@@ -940,19 +940,19 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigHookConfigurationHooks(Dara
         timeout: int = None,
         url: str = None,
     ):
-        # The hook API version.
+        # The API version of the hook.
         self.api_version = api_version
-        # The hook description.
+        # The description of the hook.
         self.description = description
         # Specifies whether to enable the hook.
         self.enabled = enabled
         # The hook event.
         self.event = event
-        # The hook request headers.
+        # The request headers of the hook.
         self.headers = headers
         # The timeout period in milliseconds.
         self.timeout = timeout
-        # The hook callback URL.
+        # The callback URL of the hook.
         self.url = url
 
     def validate(self):
@@ -1027,17 +1027,17 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration(Dara
         self.acr_instance_id = acr_instance_id
         # The startup command.
         self.command = command
-        # The entrypoint parameters of the container.
+        # The entrypoint arguments for the container.
         self.entrypoint = entrypoint
         # The URL of the container image.
         self.image = image
         # The type of the image registry.
         self.image_registry_type = image_registry_type
-        # The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
+        # The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
         self.mcp_runtime_mode = mcp_runtime_mode
-        # The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
+        # The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
         self.registry_config = registry_config
-        # The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.
+        # The container source type. Currently, this parameter is fixed to CONTAINER_IMAGE.
         self.source_type = source_type
 
     def validate(self):
@@ -1115,7 +1115,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegis
         self.auth_config = auth_config
         # The TLS certificate verification configuration for the image registry.
         self.cert_config = cert_config
-        # The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
+        # The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
         self.network_config = network_config
 
     def validate(self):
@@ -1169,7 +1169,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegis
         self.security_group_id = security_group_id
         # The ID of the vSwitch used to pull images.
         self.v_switch_id = v_switch_id
-        # The ID of the VPC where the image registry is located.
+        # The ID of the VPC where the image registry resides.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1211,8 +1211,8 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegis
         root_ca_cert_base_64: str = None,
     ):
         # Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:
-        # - true: Skips the verification.
-        # - false: Verifies the certificate.
+        # - true: The verification is skipped.
+        # - false: The verification is performed.
         # Default value: false.
         self.insecure = insecure
         # The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.
@@ -1250,7 +1250,7 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegis
         password: str = None,
         user_name: str = None,
     ):
-        # The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.
+        # The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.
         self.password = password
         # The username for the image registry.
         self.user_name = user_name
@@ -1346,11 +1346,11 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigAgentIdentityConfiguration(
     ):
         # Specifies whether to enable authorization.
         self.authorization_enabled = authorization_enabled
-        # The credential provider ARN.
+        # The ARN of the credential provider.
         self.credential_provider_arn = credential_provider_arn
-        # The credential provider type.
+        # The type of the credential provider.
         self.credential_provider_type = credential_provider_type
-        # Specifies whether to enable Agent Identity.
+        # Specifies whether to enable agent identity.
         self.enabled = enabled
 
     def validate(self):
@@ -1398,9 +1398,9 @@ class InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl(DaraModel):
         enabled: bool = None,
         mode: str = None,
     ):
-        # References an AgentCore credential when mode is set to CREDENTIAL.
+        # References an AgentCore credential when the mode is CREDENTIAL.
         self.credential_id = credential_id
-        # Specifies whether to enable ingress access control.
+        # Specifies whether to enable entry access control.
         self.enabled = enabled
         # ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
         self.mode = mode
@@ -1448,7 +1448,7 @@ class InstallMcpMarketItemRequestBodyAuth(DaraModel):
         self.direct_proxy = direct_proxy
         # Specifies whether to enable the configuration.
         self.enabled = enabled
-        # The list of backend authentication configurations for HTTP to MCP.
+        # The list of backend authentication configurations for HTTP-to-MCP.
         self.http_to_mcp = http_to_mcp
 
     def validate(self):

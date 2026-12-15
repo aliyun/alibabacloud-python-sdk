@@ -20,9 +20,9 @@ class ListManagedAgentsResponseBody(DaraModel):
         success: bool = None,
         total_count: int = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
-        # The HTTP status code. The value is 200 if the request is successful.
+        # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
         # The list of managed Harness agents.
         self.items = items
@@ -30,7 +30,7 @@ class ListManagedAgentsResponseBody(DaraModel):
         self.max_results = max_results
         # The message about the request processing result.
         self.message = message
-        # The token for the next page. An empty value indicates that the last page is reached.
+        # The token for the next page. An empty value indicates that the end of the list is reached.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -133,7 +133,7 @@ class ListManagedAgentsResponseBodyItems(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The inbound access method.
+        # The inbound access mode.
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
@@ -325,7 +325,7 @@ class ListManagedAgentsResponseBodyItemsHarnessConfiguration(DaraModel):
         connector_service_account_key: str = None,
         connector_service_account_name: str = None,
     ):
-        # The ID of the connector account key record bound to qodercli, which is not the original service account key.
+        # The ID of the connector account key record bound to qodercli, not the original service account key.
         self.connector_service_account_key = connector_service_account_key
         # The name of the connector account bound to qodercli.
         self.connector_service_account_name = connector_service_account_name

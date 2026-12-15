@@ -51,7 +51,7 @@ class UpdateMemoryRuleRequestBody(DaraModel):
         self.enabled = enabled
         # name
         self.name = name
-        # The extraction strategy. Uses partial merging, where omitted fields retain their original values.
+        # Performs a partial merge. Omitted fields retain their original values.
         self.strategy = strategy
 
     def validate(self):
@@ -100,7 +100,7 @@ class UpdateMemoryRuleRequestBodyStrategy(DaraModel):
         instruction: str = None,
         type: str = None,
     ):
-        # The custom extraction instruction. If omitted, the original value is retained. An empty string clears the value.
+        # If omitted, the original value is retained. An empty string clears the value.
         self.instruction = instruction
         # type
         self.type = type

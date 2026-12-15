@@ -28,7 +28,7 @@ class ListExternalAgentsResponseBody(DaraModel):
         self.items = items
         # The maximum number of entries returned per page for the current request.
         self.max_results = max_results
-        # The message about the request processing result.
+        # The request processing result message.
         self.message = message
         # The token for the next page. An empty value indicates that the last page is reached.
         self.next_token = next_token
@@ -134,7 +134,7 @@ class ListExternalAgentsResponseBodyItems(DaraModel):
     ):
         # The runtime selected during adoption. This field may be omitted in historical records.
         self.adopt_runtime = adopt_runtime
-        # The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+        # The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.
         self.adoption_mode = adoption_mode
         # The ID of the managed agent.
         self.agent_id = agent_id

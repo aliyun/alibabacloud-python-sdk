@@ -16,7 +16,7 @@ class ListWorkspacesRequest(DaraModel):
         self.max_results = max_results
         # The cursor used to query the next page.
         self.next_token = next_token
-        # 指定时仅返回属于该资源组的工作空间。
+        # The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.
         self.resource_group_id = resource_group_id
         # The number of workspaces to skip.
         self.skip = skip

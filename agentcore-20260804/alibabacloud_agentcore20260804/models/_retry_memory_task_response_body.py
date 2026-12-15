@@ -83,9 +83,12 @@ class RetryMemoryTaskResponseBody(DaraModel):
 class RetryMemoryTaskResponseBodyData(DaraModel):
     def __init__(
         self,
+        retry_of: str = None,
         status: str = None,
         task_id: str = None,
     ):
+        # During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+        self.retry_of = retry_of
         # status
         # 
         # This parameter is required.
@@ -103,6 +106,9 @@ class RetryMemoryTaskResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.retry_of is not None:
+            result['retryOf'] = self.retry_of
+
         if self.status is not None:
             result['status'] = self.status
 
@@ -113,6 +119,9 @@ class RetryMemoryTaskResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('retryOf') is not None:
+            self.retry_of = m.get('retryOf')
+
         if m.get('status') is not None:
             self.status = m.get('status')
 

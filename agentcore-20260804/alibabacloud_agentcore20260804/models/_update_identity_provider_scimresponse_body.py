@@ -17,15 +17,15 @@ class UpdateIdentityProviderSCIMResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business result code. If the request fails, use this code in combination with the HTTP status code and the result message for troubleshooting.
+        # The business result code. If the call fails, use this code in combination with the HTTP status code and the message to handle the error.
         self.code = code
-        # The data object. Retains the original fields and the meaning of the status field. The new scimStatus field corresponds to the data.status field in the query API operation, and the operationStatus field retains the status of the most recent SCIM task.
+        # The original binding details and the new System for Cross-domain Identity Management (SCIM) status. The original fields and the meaning of the status field are retained. The new scimStatus field corresponds to the data.status field in the query operation response. The operationStatus field retains the status of the most recent SCIM task.
         self.data = data
-        # The HTTP status code. Indicates the processing status of the current request, which does not necessarily reflect the final result of the background task.
+        # The processing status of the current request. This status does not indicate the final result of the background task.
         self.http_status_code = http_status_code
-        # The result message. Indicates whether the request is accepted or returns an error message. For an asynchronous task, check the task result by calling the corresponding query API operation.
+        # The request acceptance or error message. Verify the result of the asynchronous task by calling the corresponding query operation.
         self.message = message
-        # The request ID. Retain this ID to correlate the current call and troubleshoot failures.
+        # The request ID. Retain this ID to correlate the current call and troubleshoot issues if the call fails.
         self.request_id = request_id
         # Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task result.
         self.success = success
@@ -102,37 +102,37 @@ class UpdateIdentityProviderSCIMResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The actual upstream configuration. The actual SAML configuration is read back on demand only by the GetIdentityProvider API operation. The SCIM query and preparation operations return the actual receiving status and URL.
+        # The actual upstream configuration. The actual SAML configuration is read back on demand only by the GetIdentityProvider operation. The SCIM query and preparation operations return the actual receiving status and URL.
         self.configuration = configuration
-        # The time when the record was created on the server.
+        # The creation time recorded on the server.
         self.created_at = created_at
-        # The SAML vendor event callback URL. For CustomSSO, an empty string is returned. To obtain the SCIM receiving URL, call the SCIM query or preparation API operation. The example shows a JSON empty string "", but the actual value does not include double quotation marks.
+        # The event subscription callback URL. CustomSSO returns an empty string. You must obtain the SCIM receiving URL by calling the SCIM query or preparation operation. The example shows a JSON empty string "". The actual value does not include double quotation marks.
         self.event_subscription_callback_url = event_subscription_callback_url
-        # The identity provider type. General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
+        # The identity provider type. General create, read, update, and delete (CRUD) operations support DingTalk, Feishu, and CustomSSO. Service provider (SP) queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
         self.identity_provider_type = identity_provider_type
-        # The SAML vendor callback URL. For CustomSSO, an empty string is returned. To obtain the Assertion Consumer Service (ACS) URL for SAML, call the SP query API operation. The example shows a JSON empty string "", but the actual value does not include double quotation marks.
+        # The logon callback URL. CustomSSO returns an empty string. You must obtain the Assertion Consumer Service (ACS) URL for SAML by calling the SP query operation. The example shows a JSON empty string "". The actual value does not include double quotation marks.
         self.login_callback_url = login_callback_url
-        # Specifies whether logon is enabled. Do not set this parameter to true during CustomSSO initialization. You must save a valid SAML configuration before enabling logon. Disabling logon does not delete the configuration. If an asynchronous task fails, this expected value does not indicate that the change has taken effect on the upstream server.
+        # Specifies whether logon is enabled. Do not set this parameter to true during CustomSSO initialization. You must save a valid Security Assertion Markup Language (SAML) configuration before enabling logon. Disabling logon does not delete the configuration. If an asynchronous task fails, this expected value does not indicate that the change has taken effect on the upstream server.
         self.login_enabled = login_enabled
-        # The standard identity provider (IdP) metadata. Vendor parameters are used for DingTalk and Feishu. To update CustomSSO, use the protocol and saml fields. This field is not accepted for CustomSSO updates. The return value does not include vendor keys.
+        # The standard identity provider (IdP) metadata. Vendor parameters are used for DingTalk and Feishu. For CustomSSO updates, use the protocol and saml fields. This field is not accepted for CustomSSO. The response does not include vendor keys.
         self.metadata = metadata
         # The security summary of the expected OIDC configuration. This summary does not include credentials. The original SAML fields and their meanings are retained.
         self.oidc = oidc
         # The original status of the most recent independent SCIM operation task. If no historical tasks exist, an empty string ("") is returned.
         self.operation_status = operation_status
-        # The logon protocol. Only SAML is supported. This field may not be returned if no valid configuration is saved. You cannot use OIDC as a placeholder for initialization.
+        # The logon protocol. Only SAML is supported. This field may not be returned if no valid configuration is saved. You cannot use OpenID Connect (OIDC) as a placeholder for initialization.
         self.protocol = protocol
-        # The SAML logon configuration. You can provide the input by using XML or by manually entering all fields. The query returns the standardized configuration and does not echo the original XML. This field can be omitted if it is not configured.
+        # The SAML logon configuration. You can provide the configuration by using XML or by manually entering all fields. The query operation returns the standardized configuration and does not return the original XML. This field can be omitted if SAML is not configured.
         self.saml = saml
-        # The independent SCIM status. This field does not change the meaning of the original status field for shared resources and logon configurations. It corresponds to the data.status field in the query API operation.
+        # The independent SCIM status. This status does not change the meaning of the original status field for shared resources and logon configurations. This field corresponds to the data.status field in the query operation response.
         self.scim_status = scim_status
-        # The operation status of the CustomSSO user pool lifecycle and logon configuration tasks. This status does not indicate the result of SCIM operations. To query the result of the SCIM switch, use the GetIdentityProviderSCIM.operationStatus field. You cannot use this field to determine whether all protocols are configured.
+        # The user pool lifecycle and logon configuration task status for CustomSSO. This status does not indicate the result of SCIM operations. You can query the SCIM switch result by using the GetIdentityProviderSCIM.operationStatus field. You cannot use this status to determine whether all protocols are configured.
         self.status = status
-        # Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on the operationStatus field.
+        # Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on operationStatus.
         self.sync_enabled = sync_enabled
-        # The time when the record was last updated on the server.
+        # The most recent update time recorded on the server.
         self.updated_at = updated_at
-        # Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
+        # Required. The ID of the target workspace. The region of the request must match the region of the target workspace.
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -264,13 +264,13 @@ class UpdateIdentityProviderSCIMResponseBodyDataSaml(DaraModel):
         login_url: str = None,
         x_509certificates: List[str] = None,
     ):
-        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query returns the short name.
+        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query operation returns the short name.
         self.binding_type = binding_type
-        # The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+        # The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
         self.entity_id = entity_id
-        # The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # The list of IdP signing certificates. When you manually enter the configuration, this field is required and must be a non-empty array of PEM X.509 certificate texts. The system verifies the current validity period. A maximum of two certificates are retained after deduplication.
+        # The list of IdP signing certificates. When you manually enter the configuration, you must provide a non-empty array of PEM X.509 certificate texts. The system verifies the current validity period. A maximum of two unique certificates are allowed after deduplication.
         self.x_509certificates = x_509certificates
 
     def validate(self):
@@ -332,21 +332,21 @@ class UpdateIdentityProviderSCIMResponseBodyDataOidc(DaraModel):
         self.client_auth_method = client_auth_method
         # The client ID registered in the external IdP. This ID is different from the Matrix client ID. You cannot change the client ID in place after it is configured.
         self.client_id = client_id
-        # The absolute HTTPS OIDC discovery endpoint. This field is mutually exclusive with manually entered endpoints.
+        # The absolute HTTPS OIDC discovery endpoint URL. This field is mutually exclusive with manually entered endpoints.
         self.discovery_endpoint = discovery_endpoint
-        # The absolute HTTPS issuer of the external IdP. You cannot change the issuer in place after it is configured.
+        # The absolute HTTPS issuer URL of the external IdP. You cannot change the issuer URL in place after it is configured.
         self.issuer = issuer
         # The authorization endpoint. This field is required in manual mode and must be an absolute HTTPS URL. Do not specify this field in discovery mode.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+        # Default value: true. This field must be set to true when client authentication is not used.
         self.pkce_required = pkce_required
-        # The array of strings that must contain openid. Default values: openid, profile, and email.
+        # An array of strings that must include openid. Default values: openid, profile, and email.
         self.scopes = scopes
-        # The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When querying oidc, the saved value is returned. When querying oidcConfiguration, the actual upstream value is returned, which may be empty.
+        # The name of the claim in the ID token used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.
         self.sso_mapping_claim = sso_mapping_claim
         # The authorization endpoint. This field is required in manual mode and must be an absolute HTTPS URL. Do not specify this field in discovery mode.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL for manual mode. Leave this field empty in discovery mode.
+        # An optional absolute HTTPS URL used in manual mode. Leave this field empty in discovery mode.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -437,13 +437,13 @@ class UpdateIdentityProviderSCIMResponseBodyDataMetadata(DaraModel):
         entity_id: str = None,
         login_url: str = None,
     ):
-        # The SAML binding URI in the historical metadata snapshot. To update CustomSSO, use the saml.bindingType field.
+        # The SAML binding URI in the historical metadata snapshot. For CustomSSO updates, use the saml.bindingType field.
         self.binding = binding
-        # The certificate string in the historical metadata snapshot. To edit the configuration, use the saml.x509Certificates field instead of submitting the old metadata.
+        # The certificate string in the historical metadata snapshot. To edit the configuration, use the saml.x509Certificates field and do not submit the old metadata.
         self.certificates = certificates
-        # The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+        # The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
         self.entity_id = entity_id
-        # The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
 
     def validate(self):
@@ -492,13 +492,13 @@ class UpdateIdentityProviderSCIMResponseBodyDataConfiguration(DaraModel):
         login_url: str = None,
         sso_status: str = None,
     ):
-        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query returns the short name.
+        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query operation returns the short name.
         self.binding_type = binding_type
-        # The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+        # The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
         self.entity_id = entity_id
-        # The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled, which is not equivalent to the expected value of loginEnabled saved in the access configuration.
+        # The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled. This value is not equivalent to the expected value of loginEnabled saved in the access configuration.
         self.sso_status = sso_status
 
     def validate(self):

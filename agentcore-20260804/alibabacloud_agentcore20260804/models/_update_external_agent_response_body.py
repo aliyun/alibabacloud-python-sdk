@@ -111,7 +111,7 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The runtime selected during onboarding. This field may be omitted in historical records.
+        # The runtime selected during adoption. This field may be omitted in historical records.
         self.adopt_runtime = adopt_runtime
         # The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.
         self.adoption_mode = adoption_mode
@@ -129,7 +129,7 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         self.description = description
         # The credential binding configuration.
         self.environment = environment
-        # The runtime status information reported by the managed agent.
+        # The running status information reported by the managed agent.
         self.external_agent_status = external_agent_status
         # The agent instruction, which is used to guide the behavior of the agent.
         self.instruction = instruction
@@ -143,7 +143,7 @@ class UpdateExternalAgentResponseBodyData(DaraModel):
         self.model_source = model_source
         # The name of the managed agent.
         self.name = name
-        # The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+        # The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
         self.operating_system = operating_system
         # The region ID.
         self.region_id = region_id
@@ -487,7 +487,7 @@ class UpdateExternalAgentResponseBodyDataSkills(DaraModel):
         version: str = None,
         version_selector: main_models.UpdateExternalAgentResponseBodyDataSkillsVersionSelector = None,
     ):
-        # The effective runtime version. This field is read-only.
+        # The effective version in the runtime. This field is read-only.
         self.applied_version = applied_version
         # Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
         self.from_template = from_template
@@ -499,7 +499,7 @@ class UpdateExternalAgentResponseBodyDataSkills(DaraModel):
         self.source_type = source_type
         # The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
         self.version = version
-        # The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):
@@ -608,7 +608,7 @@ class UpdateExternalAgentResponseBodyDataModel(DaraModel):
         self.model_connection_id = model_connection_id
         # The upstream model name.
         self.model_name = model_name
-        # The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
+        # The model token quota configuration and the quota usage status for the current cycle. This field is empty if no quota is configured.
         self.quota = quota
 
     def validate(self):
@@ -656,19 +656,19 @@ class UpdateExternalAgentResponseBodyDataModelQuota(DaraModel):
         usage_limit: int = None,
         used_amount: int = None,
     ):
-        # Indicates whether the quota is enabled. This field is not returned if no quota is configured.
+        # Specifies whether the quota is enabled. This field is not returned if no quota is configured.
         self.enabled = enabled
         # The quota limit type. Currently, only token is supported.
         self.limit_type = limit_type
-        # Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+        # Specifies whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
         self.over_limit = over_limit
         # The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.
         self.period_type = period_type
         # The gateway quota rule status. This field is read-only and returned by the backend.
         self.rule_status = rule_status
-        # The maximum number of tokens allowed to be consumed in a single period.
+        # The maximum number of tokens allowed to be consumed in a single cycle.
         self.usage_limit = usage_limit
-        # The number of tokens consumed in the current period. This field is read-only and returned by the backend.
+        # The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
         self.used_amount = used_amount
 
     def validate(self):
@@ -736,10 +736,7 @@ class UpdateExternalAgentResponseBodyDataExternalAgentStatus(DaraModel):
         local_ip: str = None,
         runtime: str = None,
     ):
-        # The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-        # - ONLINE: Online.
-        # - STALE: Heartbeat expired.
-        # - UNKNOWN: Unknown.
+        # The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (Online), STALE (Heartbeat expired), and UNKNOWN (Unknown).
         self.heartbeat_status = heartbeat_status
         # The time when the managed agent was last active, in RFC 3339 format.
         self.last_active_at = last_active_at
@@ -799,7 +796,7 @@ class UpdateExternalAgentResponseBodyDataEnvironment(DaraModel):
         self,
         credential_references: List[main_models.UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences] = None,
     ):
-        # When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
+        # This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.
         self.credential_references = credential_references
 
     def validate(self):
@@ -872,9 +869,9 @@ class UpdateExternalAgentResponseBodyDataConfiguredSkills(DaraModel):
         self.name = name
         # The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
         self.source_type = source_type
-        # The legacy compatibility field. Use sourceType and versionSelector for new requests.
+        # The legacy compatibility field. Use sourceType and versionSelector in new requests.
         self.version = version
-        # The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+        # The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
 
     def validate(self):

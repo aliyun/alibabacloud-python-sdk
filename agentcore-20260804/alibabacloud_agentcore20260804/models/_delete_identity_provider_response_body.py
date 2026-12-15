@@ -99,20 +99,20 @@ class DeleteIdentityProviderResponseBodyData(DaraModel):
         self.identity_provider_type = identity_provider_type
         # The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
         self.oidc = oidc
-        # Currently, only SAML is supported. This field is not returned when no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
+        # Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
         self.protocol = protocol
-        # The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted when not configured.
+        # The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.
         self.saml = saml
         # The status. Valid values:
-        # - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
+        # - CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.
         # - SYNCING: Organization members are being synchronized.
         # - SYNCED: The synchronization of organization members is complete.
         # - READY: The binding is in effect.
         # - SYNC_FAILED: The synchronization of organization members failed.
         # - UPDATING: The configuration is being updated.
         # - UPDATE_FAILED: The configuration update failed.
-        # - DISCONNECTING: The binding is being disconnected.
-        # - DISCONNECT_FAILED: The disconnection failed.
+        # - DISCONNECTING: The unbinding is in progress.
+        # - DISCONNECT_FAILED: The unbinding failed.
         self.status = status
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -195,7 +195,7 @@ class DeleteIdentityProviderResponseBodyDataSaml(DaraModel):
         self.entity_id = entity_id
         # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # Required for manual entry as a non-empty array. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+        # Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
         self.x_509certificates = x_509certificates
 
     def validate(self):
@@ -251,9 +251,9 @@ class DeleteIdentityProviderResponseBodyDataOidc(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         self.authorization_endpoint = authorization_endpoint
-        # The default value is client_secret_post. If none is selected, PKCE must be enabled.
+        # The default value is client_secret_post. If the value is none, PKCE must be enabled.
         self.client_auth_method = client_auth_method
         # The client ID registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         self.client_id = client_id
@@ -261,17 +261,17 @@ class DeleteIdentityProviderResponseBodyDataOidc(DaraModel):
         self.discovery_endpoint = discovery_endpoint
         # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         self.issuer = issuer
-        # The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is enabled. Default value: true. It must be true when client authentication is not used.
+        # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
         self.pkce_required = pkce_required
-        # The string array. It must contain openid. The default values are openid, profile, and email.
+        # The string array, which must contain openid. Default values: openid, profile, and email.
         self.scopes = scopes
-        # The claim name in the ID token used to match the SCIM externalId. If omitted during the first creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and contain no whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+        # The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
         self.sso_mapping_claim = sso_mapping_claim
-        # The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+        # The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL in manual entry mode. Do not enter this in discovery mode.
+        # The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -368,7 +368,7 @@ class DeleteIdentityProviderResponseBodyDataConfiguration(DaraModel):
         self.entity_id = entity_id
         # Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # The actual switch value is Enabled or Disabled, which differs from the expected loginEnabled value saved in the AC.
+        # The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
         self.sso_status = sso_status
 
     def validate(self):

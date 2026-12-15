@@ -17,7 +17,7 @@ class CreateKnowledgeBaseRequest(DaraModel):
         # 
         # This parameter is required.
         self.body = body
-        # The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and the same request return the original result, while different requests return IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.
+        # The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and identical request return the original result, while a different request returns IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.
         self.client_token = client_token
 
     def validate(self):
@@ -55,30 +55,35 @@ class CreateKnowledgeBaseRequestBody(DaraModel):
         description: str = None,
         embedding_dimension: int = None,
         embedding_model: str = None,
+        encryption: main_models.CreateKnowledgeBaseRequestBodyEncryption = None,
         metadata_schema: List[main_models.CreateKnowledgeBaseRequestBodyMetadataSchema] = None,
         name: str = None,
         search_configuration: main_models.CreateKnowledgeBaseRequestBodySearchConfiguration = None,
     ):
-        # The valid configuration with parsed default values. It only affects subsequently newly uploaded or explicitly reprocessed assets.
+        # The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.
         self.chunk_configuration = chunk_configuration
         # The description of the knowledge base.
         self.description = description
-        # If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.
+        # The embedding vector dimensions. If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.
         self.embedding_dimension = embedding_dimension
-        # Only the listed Model Studio Qwen series models are supported. If omitted, the default is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.
+        # The embedding model. Only the listed Model Studio Qwen models are supported. If omitted, the default value is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.
         self.embedding_model = embedding_model
+        # The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, which means KMS encryption is not enabled for the knowledge base. The customer-managed key must belong to the same account and region as the workspace.
+        self.encryption = encryption
         # Declares the metadata fields that can be used by assets. This cannot be modified after creation. If omitted, user metadata is not used.
         self.metadata_schema = metadata_schema
         # The name of the knowledge base within the workspace.
         # 
         # This parameter is required.
         self.name = name
-        # The default search configuration at the knowledge base level. It takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.
+        # The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.
         self.search_configuration = search_configuration
 
     def validate(self):
         if self.chunk_configuration:
             self.chunk_configuration.validate()
+        if self.encryption:
+            self.encryption.validate()
         if self.metadata_schema:
             for v1 in self.metadata_schema:
                  if v1:
@@ -102,6 +107,9 @@ class CreateKnowledgeBaseRequestBody(DaraModel):
 
         if self.embedding_model is not None:
             result['embeddingModel'] = self.embedding_model
+
+        if self.encryption is not None:
+            result['encryption'] = self.encryption.to_map()
 
         result['metadataSchema'] = []
         if self.metadata_schema is not None:
@@ -131,6 +139,10 @@ class CreateKnowledgeBaseRequestBody(DaraModel):
         if m.get('embeddingModel') is not None:
             self.embedding_model = m.get('embeddingModel')
 
+        if m.get('encryption') is not None:
+            temp_model = main_models.CreateKnowledgeBaseRequestBodyEncryption()
+            self.encryption = temp_model.from_map(m.get('encryption'))
+
         self.metadata_schema = []
         if m.get('metadataSchema') is not None:
             for k1 in m.get('metadataSchema'):
@@ -157,17 +169,17 @@ class CreateKnowledgeBaseRequestBodySearchConfiguration(DaraModel):
         top_k: int = None,
         vector_weight: float = None,
     ):
-        # The retrieve mode. Valid values: KEYWORD for keyword retrieve, VECTOR for AISearch retrieve, and HYBRID for hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.
+        # KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.
         self.mode = mode
-        # The fusion algorithm. Valid values: RRF for reciprocal rank fusion and WEIGHTED for weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
+        # The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
         self.rank_algorithm = rank_algorithm
-        # Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is specified, the default value is false.
+        # Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.
         self.rerank_enabled = rerank_enabled
-        # The reranking model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
+        # The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
         self.rerank_model = rerank_model
         # The k parameter for RRF. The default value is 60. The value must be greater than 0.
         self.rrf_k = rrf_k
-        # The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.
+        # The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.
         self.top_k = top_k
         # The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.
         self.vector_weight = vector_weight
@@ -236,17 +248,17 @@ class CreateKnowledgeBaseRequestBodyMetadataSchema(DaraModel):
         value: str = None,
         value_mode: str = None,
     ):
-        # The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
+        # The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
         # 
         # This parameter is required.
         self.name = name
-        # STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
+        # The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
         # 
         # This parameter is required.
         self.type = type
-        # The fixed value or system variable name. Retains DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names retain EB compatibility.
+        # The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.
         self.value = value
-        # CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. You cannot modify the schema after creation.
+        # The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.
         # 
         # This parameter is required.
         self.value_mode = value_mode
@@ -289,6 +301,52 @@ class CreateKnowledgeBaseRequestBodyMetadataSchema(DaraModel):
 
         return self
 
+class CreateKnowledgeBaseRequestBodyEncryption(DaraModel):
+    def __init__(
+        self,
+        kms_instance_ref: str = None,
+        kms_key_id: str = None,
+        mode: str = None,
+    ):
+        # The KMS instance ID. Provide this parameter only when the KMS instance to which the bound key belongs needs to be explicitly located.
+        self.kms_instance_ref = kms_instance_ref
+        # The customer key ID. This parameter is required when you select a customer-managed key. The value must be the ID or ARN of an immutable KMS key in the same account and region.
+        self.kms_key_id = kms_key_id
+        # NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the customer-managed mode.
+        self.mode = mode
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.kms_instance_ref is not None:
+            result['kmsInstanceRef'] = self.kms_instance_ref
+
+        if self.kms_key_id is not None:
+            result['kmsKeyId'] = self.kms_key_id
+
+        if self.mode is not None:
+            result['mode'] = self.mode
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('kmsInstanceRef') is not None:
+            self.kms_instance_ref = m.get('kmsInstanceRef')
+
+        if m.get('kmsKeyId') is not None:
+            self.kms_key_id = m.get('kmsKeyId')
+
+        if m.get('mode') is not None:
+            self.mode = m.get('mode')
+
+        return self
+
 class CreateKnowledgeBaseRequestBodyChunkConfiguration(DaraModel):
     def __init__(
         self,
@@ -299,17 +357,17 @@ class CreateKnowledgeBaseRequestBodyChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # Required under BY_HEADING, with a range of 1 to 6. Headings less than or equal to this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. Ignored for other strategies and verified by the backend according to the strategy.
+        # The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
         self.heading_level = heading_level
-        # 1 to 6000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.
+        # The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.
         self.max_chunk_size = max_chunk_size
-        # Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk size. Ignored for other strategies and verified by the backend according to the strategy.
+        # The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
         self.overlap_size = overlap_size
         # The text preprocessing rules before chunking.
         self.preprocess_rules = preprocess_rules
-        # Required and non-empty under BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. Ignored for other strategies.
+        # The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.
         self.separator = separator
-        # Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for historical configuration compatibility. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
+        # The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
         # 
         # This parameter is required.
         self.strategy = strategy

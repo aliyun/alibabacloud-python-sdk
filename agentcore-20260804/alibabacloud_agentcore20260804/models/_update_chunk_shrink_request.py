@@ -10,11 +10,11 @@ class UpdateChunkShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The chunkToken must be provided, and at least one of content or enabled must be specified.
+        # You must provide the chunkToken and at least one of the content or enabled parameters.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink
-        # Required when modifying the content. Used for idempotent retries of asynchronous editing. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.
+        # Required when modifying the content. Used for idempotent retries of asynchronous editing. Not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. Can be omitted when only modifying the enabled status, and no asynchronous receipt is created.
         self.client_token = client_token
 
     def validate(self):

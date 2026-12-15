@@ -97,7 +97,7 @@ class UpdateCredentialResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The creation time in UTC format compliant with RFC 3339.
+        # The creation time, in UTC format compliant with RFC 3339.
         self.created_at = created_at
         # The credential ID.
         self.credential_id = credential_id
@@ -115,7 +115,7 @@ class UpdateCredentialResponseBodyData(DaraModel):
         self.resource_refs = resource_refs
         # The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates the specified MCP services.
         self.resource_scope = resource_scope
-        # The time of the last modification in UTC format compliant with RFC 3339.
+        # The time of the last modification, in UTC format compliant with RFC 3339.
         self.updated_at = updated_at
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -217,9 +217,9 @@ class UpdateCredentialResponseBodyDataResourceRefs(DaraModel):
     ):
         # The ID of the applicable MCP service.
         self.resource_id = resource_id
-        # The resource name. This field is empty if the resource is deleted.
+        # The resource name. This field is empty if the resource has been deleted.
         self.resource_name = resource_name
-        # The resource type. The current value is mcpServer, which indicates an MCP service.
+        # The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
         self.resource_type = resource_type
 
     def validate(self):

@@ -23,7 +23,7 @@ class GetWorkspacePluginResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message. An error description is returned if the request fails.
+        # The response message. Returns an error description when the request fails.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -239,7 +239,7 @@ class GetWorkspacePluginResponseBodyDataConfigNetworkVpc(DaraModel):
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # Indicates whether the VPC network is currently enabled for the collaboration component.
+        # Indicates whether VPC network access is enabled for the collaboration component.
         self.enabled = enabled
         # The list of vSwitch IDs used for component deployment.
         self.v_switch_ids = v_switch_ids

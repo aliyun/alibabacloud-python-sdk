@@ -15,17 +15,17 @@ class CreateExternalAgentBootstrapTokenResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
-        # The bootstrap token and CMS configuration required for the managed agent to access the service.
+        # The bootstrap token and CMS configuration required for managed agent onboarding.
         self.data = data
-        # The HTTP status code. The value is 200 if the request is successful.
+        # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
-        # The message about the request processing result.
+        # The result message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -92,9 +92,9 @@ class CreateExternalAgentBootstrapTokenResponseBodyData(DaraModel):
     ):
         # The managed agent ID.
         self.agent_id = agent_id
-        # The bootstrap token used for the managed agent to access the service.
+        # The bootstrap token used for managed agent onboarding.
         self.bootstrap_token = bootstrap_token
-        # The CMS configuration used for the managed agent to access the service.
+        # The CMS configuration used for managed agent onboarding.
         self.cms = cms
         # The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).
         self.network_type = network_type
@@ -166,7 +166,7 @@ class CreateExternalAgentBootstrapTokenResponseBodyDataCms(DaraModel):
         self.endpoint = endpoint
         # The license key used for CMS access.
         self.license_key = license_key
-        # The CMS workspace name.
+        # The name of the CMS workspace.
         self.workspace = workspace
 
     def validate(self):

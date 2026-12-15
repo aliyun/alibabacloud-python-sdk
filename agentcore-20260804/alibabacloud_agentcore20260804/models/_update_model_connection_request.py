@@ -57,19 +57,19 @@ class UpdateModelConnectionRequestBody(DaraModel):
         protocol: str = None,
         provider_type: str = None,
     ):
-        # The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.
+        # The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.
         self.api_keys = api_keys
         # The description of the model connection. The maximum length is 255 characters.
         self.description = description
         # The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
         self.endpoint = endpoint
-        # The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.
+        # The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.
         self.governance = governance
-        # The name of the model connection. The length is 1 to 128 non-whitespace characters.
+        # The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
         self.name = name
-        # The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+        # The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
         self.protocol = protocol
-        # The model provider type. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). Custom, anthropic, and gemini are also supported.
+        # The type of the model provider. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
         self.provider_type = provider_type
 
     def validate(self):
@@ -192,7 +192,7 @@ class UpdateModelConnectionRequestBodyGovernanceTimeout(DaraModel):
     ):
         # The request timeout parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
         self.config = config
-        # Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+        # The switch. If this parameter is missing, the original value is retained.
         self.enabled = enabled
 
     def validate(self):
@@ -228,7 +228,7 @@ class UpdateModelConnectionRequestBodyGovernanceTimeoutConfig(DaraModel):
         self,
         seconds: int = None,
     ):
-        # The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+        # The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
         self.seconds = seconds
 
     def validate(self):
@@ -259,7 +259,7 @@ class UpdateModelConnectionRequestBodyGovernanceRetry(DaraModel):
     ):
         # The basic retry parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
         self.config = config
-        # Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+        # The switch. If this parameter is missing, the original value is retained.
         self.enabled = enabled
 
     def validate(self):
@@ -295,7 +295,7 @@ class UpdateModelConnectionRequestBodyGovernanceRetryConfig(DaraModel):
         self,
         max_retries: int = None,
     ):
-        # The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.
+        # The number of retries. Valid values: 1 to 10. This number does not include the initial call.
         self.max_retries = max_retries
 
     def validate(self):
@@ -326,7 +326,7 @@ class UpdateModelConnectionRequestBodyGovernanceFallback(DaraModel):
     ):
         # The fallback parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.
         self.config = config
-        # Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
+        # The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
         self.enabled = enabled
 
     def validate(self):
@@ -363,7 +363,7 @@ class UpdateModelConnectionRequestBodyGovernanceFallbackConfig(DaraModel):
         target: main_models.UpdateModelConnectionRequestBodyGovernanceFallbackConfigTarget = None,
         trigger_scope: str = None,
     ):
-        # The fallback target. A value of null clears the target but retains the switch status.
+        # The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
         self.target = target
         # The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.
         self.trigger_scope = trigger_scope
@@ -404,7 +404,7 @@ class UpdateModelConnectionRequestBodyGovernanceFallbackConfigTarget(DaraModel):
     ):
         # The ID of the fallback connection in the same workspace.
         self.connection_id = connection_id
-        # The model ID in the fallback connection.
+        # The ID of the model in the fallback connection.
         self.model_id = model_id
 
     def validate(self):

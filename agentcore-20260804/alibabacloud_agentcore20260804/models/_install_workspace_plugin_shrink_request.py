@@ -12,7 +12,7 @@ class InstallWorkspacePluginShrinkRequest(DaraModel):
     ):
         # The request body for installing the component.
         self.body_shrink = body_shrink
-        # The client idempotency token.
+        # The client token.
         self.client_token = client_token
 
     def validate(self):

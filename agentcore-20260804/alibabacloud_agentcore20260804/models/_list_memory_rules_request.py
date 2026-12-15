@@ -12,9 +12,9 @@ class ListMemoryRulesRequest(DaraModel):
         name_like: str = None,
         next_token: str = None,
     ):
-        # Filters by the enabled status.
+        # Filters the rules by enabled status.
         self.enabled = enabled
-        # The maximum number of entries per page.
+        # The maximum number of records per page.
         self.max_results = max_results
         # nameLike
         self.name_like = name_like

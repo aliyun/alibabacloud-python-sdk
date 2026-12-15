@@ -41,6 +41,10 @@ from ._complete_asset_upload_request import CompleteAssetUploadRequest
 from ._complete_asset_upload_shrink_request import CompleteAssetUploadShrinkRequest
 from ._complete_asset_upload_response_body import CompleteAssetUploadResponseBody
 from ._complete_asset_upload_response import CompleteAssetUploadResponse
+from ._complete_protected_original_upload_request import CompleteProtectedOriginalUploadRequest
+from ._complete_protected_original_upload_shrink_request import CompleteProtectedOriginalUploadShrinkRequest
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBody
+from ._complete_protected_original_upload_response import CompleteProtectedOriginalUploadResponse
 from ._convert_mcp_to_free_edit_request import ConvertMcpToFreeEditRequest
 from ._convert_mcp_to_free_edit_response_body import ConvertMcpToFreeEditResponseBody
 from ._convert_mcp_to_free_edit_response import ConvertMcpToFreeEditResponse
@@ -269,6 +273,12 @@ from ._disable_connector_response import DisableConnectorResponse
 from ._download_agent_spec_via_oss_request import DownloadAgentSpecViaOssRequest
 from ._download_agent_spec_via_oss_response_body import DownloadAgentSpecViaOssResponseBody
 from ._download_agent_spec_via_oss_response import DownloadAgentSpecViaOssResponse
+from ._download_protected_original_request import DownloadProtectedOriginalRequest
+from ._download_protected_original_response_body import DownloadProtectedOriginalResponseBody
+from ._download_protected_original_response import DownloadProtectedOriginalResponse
+from ._download_protected_original_part_request import DownloadProtectedOriginalPartRequest
+from ._download_protected_original_part_response_body import DownloadProtectedOriginalPartResponseBody
+from ._download_protected_original_part_response import DownloadProtectedOriginalPartResponse
 from ._download_skill_version_via_oss_request import DownloadSkillVersionViaOssRequest
 from ._download_skill_version_via_oss_response_body import DownloadSkillVersionViaOssResponseBody
 from ._download_skill_version_via_oss_response import DownloadSkillVersionViaOssResponse
@@ -552,6 +562,9 @@ from ._list_predefined_model_providers_response import ListPredefinedModelProvid
 from ._list_predefined_models_request import ListPredefinedModelsRequest
 from ._list_predefined_models_response_body import ListPredefinedModelsResponseBody
 from ._list_predefined_models_response import ListPredefinedModelsResponse
+from ._list_protected_knowledge_base_assets_request import ListProtectedKnowledgeBaseAssetsRequest
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBody
+from ._list_protected_knowledge_base_assets_response import ListProtectedKnowledgeBaseAssetsResponse
 from ._list_sandbox_sessions_request import ListSandboxSessionsRequest
 from ._list_sandbox_sessions_response_body import ListSandboxSessionsResponseBody
 from ._list_sandbox_sessions_response import ListSandboxSessionsResponse
@@ -601,6 +614,9 @@ from ._probe_mcp_origin_request import ProbeMcpOriginRequest
 from ._probe_mcp_origin_shrink_request import ProbeMcpOriginShrinkRequest
 from ._probe_mcp_origin_response_body import ProbeMcpOriginResponseBody
 from ._probe_mcp_origin_response import ProbeMcpOriginResponse
+from ._process_protected_original_request import ProcessProtectedOriginalRequest
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBody
+from ._process_protected_original_response import ProcessProtectedOriginalResponse
 from ._publish_skill_version_request import PublishSkillVersionRequest
 from ._publish_skill_version_shrink_request import PublishSkillVersionShrinkRequest
 from ._publish_skill_version_response_body import PublishSkillVersionResponseBody
@@ -769,6 +785,14 @@ from ._upload_agent_spec_via_oss_request import UploadAgentSpecViaOssRequest
 from ._upload_agent_spec_via_oss_shrink_request import UploadAgentSpecViaOssShrinkRequest
 from ._upload_agent_spec_via_oss_response_body import UploadAgentSpecViaOssResponseBody
 from ._upload_agent_spec_via_oss_response import UploadAgentSpecViaOssResponse
+from ._upload_protected_original_request import UploadProtectedOriginalRequest
+from ._upload_protected_original_shrink_request import UploadProtectedOriginalShrinkRequest
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBody
+from ._upload_protected_original_response import UploadProtectedOriginalResponse
+from ._upload_protected_original_part_request import UploadProtectedOriginalPartRequest
+from ._upload_protected_original_part_shrink_request import UploadProtectedOriginalPartShrinkRequest
+from ._upload_protected_original_part_response_body import UploadProtectedOriginalPartResponseBody
+from ._upload_protected_original_part_response import UploadProtectedOriginalPartResponse
 from ._upload_skill_via_oss_request import UploadSkillViaOssRequest
 from ._upload_skill_via_oss_shrink_request import UploadSkillViaOssShrinkRequest
 from ._upload_skill_via_oss_response_body import UploadSkillViaOssResponseBody
@@ -828,6 +852,12 @@ from ._complete_asset_upload_response_body import CompleteAssetUploadResponseBod
 from ._complete_asset_upload_response_body import CompleteAssetUploadResponseBodyDataLastError
 from ._complete_asset_upload_response_body import CompleteAssetUploadResponseBodyDataMetadata
 from ._complete_asset_upload_response_body import CompleteAssetUploadResponseBodyData
+from ._complete_protected_original_upload_request import CompleteProtectedOriginalUploadRequestBody
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBodyDataChunkConfigurationPreprocessRules
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBodyDataChunkConfiguration
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBodyDataLastError
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBodyDataMetadata
+from ._complete_protected_original_upload_response_body import CompleteProtectedOriginalUploadResponseBodyData
 from ._convert_mcp_to_free_edit_response_body import ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl
 from ._convert_mcp_to_free_edit_response_body import ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration
 from ._convert_mcp_to_free_edit_response_body import ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration
@@ -981,11 +1011,13 @@ from ._create_image_cache_response_body import CreateImageCacheResponseBodyDataE
 from ._create_image_cache_response_body import CreateImageCacheResponseBodyData
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyChunkConfiguration
+from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyEncryption
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodyMetadataSchema
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBodySearchConfiguration
 from ._create_knowledge_base_request import CreateKnowledgeBaseRequestBody
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataChunkConfiguration
+from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataEncryption
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataLastError
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataMetadataSchema
 from ._create_knowledge_base_response_body import CreateKnowledgeBaseResponseBodyDataSearchConfiguration
@@ -1125,7 +1157,9 @@ from ._create_memory_rule_request import CreateMemoryRuleRequestBodyStrategy
 from ._create_memory_rule_request import CreateMemoryRuleRequestBody
 from ._create_memory_rule_response_body import CreateMemoryRuleResponseBodyDataStrategy
 from ._create_memory_rule_response_body import CreateMemoryRuleResponseBodyData
+from ._create_memory_store_request import CreateMemoryStoreRequestBodyEncryption
 from ._create_memory_store_request import CreateMemoryStoreRequestBody
+from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyDataEncryption
 from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyData
 from ._create_model_request import CreateModelRequestBodyCapabilities
 from ._create_model_request import CreateModelRequestBody
@@ -1204,11 +1238,13 @@ from ._delete_identity_provider_response_body import DeleteIdentityProviderRespo
 from ._delete_image_cache_response_body import DeleteImageCacheResponseBodyData
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataChunkConfiguration
+from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataEncryption
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataLastError
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataMetadataSchema
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyDataSearchConfiguration
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyData
 from ._delete_managed_agent_response_body import DeleteManagedAgentResponseBodyData
+from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyDataEncryption
 from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyData
 from ._delete_model_response_body import DeleteModelResponseBodyData
 from ._delete_model_connection_response_body import DeleteModelConnectionResponseBodyData
@@ -1216,6 +1252,8 @@ from ._delete_team_response_body import DeleteTeamResponseBodyData
 from ._delete_user_response_body import DeleteUserResponseBodyData
 from ._delete_workspace_response_body import DeleteWorkspaceResponseBodyData
 from ._disable_connector_response_body import DisableConnectorResponseBodyData
+from ._download_protected_original_response_body import DownloadProtectedOriginalResponseBodyData
+from ._download_protected_original_part_response_body import DownloadProtectedOriginalPartResponseBodyData
 from ._enable_connector_request import EnableConnectorRequestBody
 from ._enable_connector_response_body import EnableConnectorResponseBodyData
 from ._find_custom_agent_image_preparation_response_body import FindCustomAgentImagePreparationResponseBodyDataError
@@ -1316,6 +1354,7 @@ from ._get_image_cache_response_body import GetImageCacheResponseBodyDataError
 from ._get_image_cache_response_body import GetImageCacheResponseBodyData
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataChunkConfiguration
+from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataEncryption
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataLastError
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataMetadataSchema
 from ._get_knowledge_base_response_body import GetKnowledgeBaseResponseBodyDataSearchConfiguration
@@ -1406,6 +1445,7 @@ from ._get_memory_response_body import GetMemoryResponseBodyDataScope
 from ._get_memory_response_body import GetMemoryResponseBodyData
 from ._get_memory_rule_response_body import GetMemoryRuleResponseBodyDataStrategy
 from ._get_memory_rule_response_body import GetMemoryRuleResponseBodyData
+from ._get_memory_store_response_body import GetMemoryStoreResponseBodyDataEncryption
 from ._get_memory_store_response_body import GetMemoryStoreResponseBodyData
 from ._get_memory_task_response_body import GetMemoryTaskResponseBodyDataChanges
 from ._get_memory_task_response_body import GetMemoryTaskResponseBodyDataError
@@ -1568,6 +1608,7 @@ from ._list_image_caches_response_body import ListImageCachesResponseBodyItemsEr
 from ._list_image_caches_response_body import ListImageCachesResponseBodyItems
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRules
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsChunkConfiguration
+from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsEncryption
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsLastError
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsMetadataSchema
 from ._list_knowledge_bases_response_body import ListKnowledgeBasesResponseBodyItemsSearchConfiguration
@@ -1624,6 +1665,7 @@ from ._list_memory_rules_response_body import ListMemoryRulesResponseBodyItemsSt
 from ._list_memory_rules_response_body import ListMemoryRulesResponseBodyItems
 from ._list_memory_session_messages_response_body import ListMemorySessionMessagesResponseBodyItems
 from ._list_memory_sessions_response_body import ListMemorySessionsResponseBodyItems
+from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItemsEncryption
 from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItems
 from ._list_memory_tasks_response_body import ListMemoryTasksResponseBodyItemsChanges
 from ._list_memory_tasks_response_body import ListMemoryTasksResponseBodyItemsError
@@ -1638,6 +1680,11 @@ from ._list_permission_rules_response_body import ListPermissionRulesResponseBod
 from ._list_predefined_model_providers_response_body import ListPredefinedModelProvidersResponseBodyData
 from ._list_predefined_models_response_body import ListPredefinedModelsResponseBodyDataCapabilities
 from ._list_predefined_models_response_body import ListPredefinedModelsResponseBodyData
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfigurationPreprocessRules
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfiguration
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBodyItemsLastError
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBodyItemsMetadata
+from ._list_protected_knowledge_base_assets_response_body import ListProtectedKnowledgeBaseAssetsResponseBodyItems
 from ._list_sandbox_sessions_response_body import ListSandboxSessionsResponseBodyItems
 from ._list_sandboxes_response_body import ListSandboxesResponseBodyItems
 from ._list_service_endpoints_response_body import ListServiceEndpointsResponseBodyItemsAccessUrls
@@ -1681,6 +1728,11 @@ from ._probe_mcp_origin_response_body import ProbeMcpOriginResponseBodyDataSelec
 from ._probe_mcp_origin_response_body import ProbeMcpOriginResponseBodyDataTools
 from ._probe_mcp_origin_response_body import ProbeMcpOriginResponseBodyDataWarnings
 from ._probe_mcp_origin_response_body import ProbeMcpOriginResponseBodyData
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBodyDataChunkConfiguration
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBodyDataLastError
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBodyDataMetadata
+from ._process_protected_original_response_body import ProcessProtectedOriginalResponseBodyData
 from ._publish_skill_version_request import PublishSkillVersionRequestBody
 from ._rebuild_sandbox_response_body import RebuildSandboxResponseBodyData
 from ._redraft_skill_version_request import RedraftSkillVersionRequestBody
@@ -1837,6 +1889,7 @@ from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBodySearch
 from ._update_knowledge_base_request import UpdateKnowledgeBaseRequestBody
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataChunkConfiguration
+from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataEncryption
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataLastError
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataMetadataSchema
 from ._update_knowledge_base_response_body import UpdateKnowledgeBaseResponseBodyDataSearchConfiguration
@@ -1991,6 +2044,7 @@ from ._update_memory_rule_request import UpdateMemoryRuleRequestBody
 from ._update_memory_rule_response_body import UpdateMemoryRuleResponseBodyDataStrategy
 from ._update_memory_rule_response_body import UpdateMemoryRuleResponseBodyData
 from ._update_memory_store_request import UpdateMemoryStoreRequestBody
+from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyDataEncryption
 from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyData
 from ._update_model_request import UpdateModelRequestBodyCapabilities
 from ._update_model_request import UpdateModelRequestBody
@@ -2040,6 +2094,14 @@ from ._update_workspace_response_body import UpdateWorkspaceResponseBodyData
 from ._update_workspace_cross_account_acr_config_request import UpdateWorkspaceCrossAccountAcrConfigRequestBody
 from ._update_workspace_cross_account_acr_config_response_body import UpdateWorkspaceCrossAccountAcrConfigResponseBodyData
 from ._upload_agent_spec_via_oss_request import UploadAgentSpecViaOssRequestBody
+from ._upload_protected_original_request import UploadProtectedOriginalRequestBody
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBodyDataChunkConfiguration
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBodyDataLastError
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBodyDataMetadata
+from ._upload_protected_original_response_body import UploadProtectedOriginalResponseBodyData
+from ._upload_protected_original_part_request import UploadProtectedOriginalPartRequestBody
+from ._upload_protected_original_part_response_body import UploadProtectedOriginalPartResponseBodyData
 from ._upload_skill_via_oss_request import UploadSkillViaOssRequestBody
 from ._validate_agent_code_package_from_oss_request import ValidateAgentCodePackageFromOssRequestBody
 from ._validate_agent_code_package_from_oss_response_body import ValidateAgentCodePackageFromOssResponseBodyData
@@ -2090,6 +2152,10 @@ __all__ = [
     CompleteAssetUploadShrinkRequest,
     CompleteAssetUploadResponseBody,
     CompleteAssetUploadResponse,
+    CompleteProtectedOriginalUploadRequest,
+    CompleteProtectedOriginalUploadShrinkRequest,
+    CompleteProtectedOriginalUploadResponseBody,
+    CompleteProtectedOriginalUploadResponse,
     ConvertMcpToFreeEditRequest,
     ConvertMcpToFreeEditResponseBody,
     ConvertMcpToFreeEditResponse,
@@ -2318,6 +2384,12 @@ __all__ = [
     DownloadAgentSpecViaOssRequest,
     DownloadAgentSpecViaOssResponseBody,
     DownloadAgentSpecViaOssResponse,
+    DownloadProtectedOriginalRequest,
+    DownloadProtectedOriginalResponseBody,
+    DownloadProtectedOriginalResponse,
+    DownloadProtectedOriginalPartRequest,
+    DownloadProtectedOriginalPartResponseBody,
+    DownloadProtectedOriginalPartResponse,
     DownloadSkillVersionViaOssRequest,
     DownloadSkillVersionViaOssResponseBody,
     DownloadSkillVersionViaOssResponse,
@@ -2601,6 +2673,9 @@ __all__ = [
     ListPredefinedModelsRequest,
     ListPredefinedModelsResponseBody,
     ListPredefinedModelsResponse,
+    ListProtectedKnowledgeBaseAssetsRequest,
+    ListProtectedKnowledgeBaseAssetsResponseBody,
+    ListProtectedKnowledgeBaseAssetsResponse,
     ListSandboxSessionsRequest,
     ListSandboxSessionsResponseBody,
     ListSandboxSessionsResponse,
@@ -2650,6 +2725,9 @@ __all__ = [
     ProbeMcpOriginShrinkRequest,
     ProbeMcpOriginResponseBody,
     ProbeMcpOriginResponse,
+    ProcessProtectedOriginalRequest,
+    ProcessProtectedOriginalResponseBody,
+    ProcessProtectedOriginalResponse,
     PublishSkillVersionRequest,
     PublishSkillVersionShrinkRequest,
     PublishSkillVersionResponseBody,
@@ -2818,6 +2896,14 @@ __all__ = [
     UploadAgentSpecViaOssShrinkRequest,
     UploadAgentSpecViaOssResponseBody,
     UploadAgentSpecViaOssResponse,
+    UploadProtectedOriginalRequest,
+    UploadProtectedOriginalShrinkRequest,
+    UploadProtectedOriginalResponseBody,
+    UploadProtectedOriginalResponse,
+    UploadProtectedOriginalPartRequest,
+    UploadProtectedOriginalPartShrinkRequest,
+    UploadProtectedOriginalPartResponseBody,
+    UploadProtectedOriginalPartResponse,
     UploadSkillViaOssRequest,
     UploadSkillViaOssShrinkRequest,
     UploadSkillViaOssResponseBody,
@@ -2877,6 +2963,12 @@ __all__ = [
     CompleteAssetUploadResponseBodyDataLastError,
     CompleteAssetUploadResponseBodyDataMetadata,
     CompleteAssetUploadResponseBodyData,
+    CompleteProtectedOriginalUploadRequestBody,
+    CompleteProtectedOriginalUploadResponseBodyDataChunkConfigurationPreprocessRules,
+    CompleteProtectedOriginalUploadResponseBodyDataChunkConfiguration,
+    CompleteProtectedOriginalUploadResponseBodyDataLastError,
+    CompleteProtectedOriginalUploadResponseBodyDataMetadata,
+    CompleteProtectedOriginalUploadResponseBodyData,
     ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl,
     ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration,
     ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration,
@@ -3030,11 +3122,13 @@ __all__ = [
     CreateImageCacheResponseBodyData,
     CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules,
     CreateKnowledgeBaseRequestBodyChunkConfiguration,
+    CreateKnowledgeBaseRequestBodyEncryption,
     CreateKnowledgeBaseRequestBodyMetadataSchema,
     CreateKnowledgeBaseRequestBodySearchConfiguration,
     CreateKnowledgeBaseRequestBody,
     CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
     CreateKnowledgeBaseResponseBodyDataChunkConfiguration,
+    CreateKnowledgeBaseResponseBodyDataEncryption,
     CreateKnowledgeBaseResponseBodyDataLastError,
     CreateKnowledgeBaseResponseBodyDataMetadataSchema,
     CreateKnowledgeBaseResponseBodyDataSearchConfiguration,
@@ -3174,7 +3268,9 @@ __all__ = [
     CreateMemoryRuleRequestBody,
     CreateMemoryRuleResponseBodyDataStrategy,
     CreateMemoryRuleResponseBodyData,
+    CreateMemoryStoreRequestBodyEncryption,
     CreateMemoryStoreRequestBody,
+    CreateMemoryStoreResponseBodyDataEncryption,
     CreateMemoryStoreResponseBodyData,
     CreateModelRequestBodyCapabilities,
     CreateModelRequestBody,
@@ -3253,11 +3349,13 @@ __all__ = [
     DeleteImageCacheResponseBodyData,
     DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
     DeleteKnowledgeBaseResponseBodyDataChunkConfiguration,
+    DeleteKnowledgeBaseResponseBodyDataEncryption,
     DeleteKnowledgeBaseResponseBodyDataLastError,
     DeleteKnowledgeBaseResponseBodyDataMetadataSchema,
     DeleteKnowledgeBaseResponseBodyDataSearchConfiguration,
     DeleteKnowledgeBaseResponseBodyData,
     DeleteManagedAgentResponseBodyData,
+    DeleteMemoryStoreResponseBodyDataEncryption,
     DeleteMemoryStoreResponseBodyData,
     DeleteModelResponseBodyData,
     DeleteModelConnectionResponseBodyData,
@@ -3265,6 +3363,8 @@ __all__ = [
     DeleteUserResponseBodyData,
     DeleteWorkspaceResponseBodyData,
     DisableConnectorResponseBodyData,
+    DownloadProtectedOriginalResponseBodyData,
+    DownloadProtectedOriginalPartResponseBodyData,
     EnableConnectorRequestBody,
     EnableConnectorResponseBodyData,
     FindCustomAgentImagePreparationResponseBodyDataError,
@@ -3365,6 +3465,7 @@ __all__ = [
     GetImageCacheResponseBodyData,
     GetKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
     GetKnowledgeBaseResponseBodyDataChunkConfiguration,
+    GetKnowledgeBaseResponseBodyDataEncryption,
     GetKnowledgeBaseResponseBodyDataLastError,
     GetKnowledgeBaseResponseBodyDataMetadataSchema,
     GetKnowledgeBaseResponseBodyDataSearchConfiguration,
@@ -3455,6 +3556,7 @@ __all__ = [
     GetMemoryResponseBodyData,
     GetMemoryRuleResponseBodyDataStrategy,
     GetMemoryRuleResponseBodyData,
+    GetMemoryStoreResponseBodyDataEncryption,
     GetMemoryStoreResponseBodyData,
     GetMemoryTaskResponseBodyDataChanges,
     GetMemoryTaskResponseBodyDataError,
@@ -3617,6 +3719,7 @@ __all__ = [
     ListImageCachesResponseBodyItems,
     ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRules,
     ListKnowledgeBasesResponseBodyItemsChunkConfiguration,
+    ListKnowledgeBasesResponseBodyItemsEncryption,
     ListKnowledgeBasesResponseBodyItemsLastError,
     ListKnowledgeBasesResponseBodyItemsMetadataSchema,
     ListKnowledgeBasesResponseBodyItemsSearchConfiguration,
@@ -3673,6 +3776,7 @@ __all__ = [
     ListMemoryRulesResponseBodyItems,
     ListMemorySessionMessagesResponseBodyItems,
     ListMemorySessionsResponseBodyItems,
+    ListMemoryStoresResponseBodyItemsEncryption,
     ListMemoryStoresResponseBodyItems,
     ListMemoryTasksResponseBodyItemsChanges,
     ListMemoryTasksResponseBodyItemsError,
@@ -3687,6 +3791,11 @@ __all__ = [
     ListPredefinedModelProvidersResponseBodyData,
     ListPredefinedModelsResponseBodyDataCapabilities,
     ListPredefinedModelsResponseBodyData,
+    ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfigurationPreprocessRules,
+    ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfiguration,
+    ListProtectedKnowledgeBaseAssetsResponseBodyItemsLastError,
+    ListProtectedKnowledgeBaseAssetsResponseBodyItemsMetadata,
+    ListProtectedKnowledgeBaseAssetsResponseBodyItems,
     ListSandboxSessionsResponseBodyItems,
     ListSandboxesResponseBodyItems,
     ListServiceEndpointsResponseBodyItemsAccessUrls,
@@ -3730,6 +3839,11 @@ __all__ = [
     ProbeMcpOriginResponseBodyDataTools,
     ProbeMcpOriginResponseBodyDataWarnings,
     ProbeMcpOriginResponseBodyData,
+    ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules,
+    ProcessProtectedOriginalResponseBodyDataChunkConfiguration,
+    ProcessProtectedOriginalResponseBodyDataLastError,
+    ProcessProtectedOriginalResponseBodyDataMetadata,
+    ProcessProtectedOriginalResponseBodyData,
     PublishSkillVersionRequestBody,
     RebuildSandboxResponseBodyData,
     RedraftSkillVersionRequestBody,
@@ -3886,6 +4000,7 @@ __all__ = [
     UpdateKnowledgeBaseRequestBody,
     UpdateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules,
     UpdateKnowledgeBaseResponseBodyDataChunkConfiguration,
+    UpdateKnowledgeBaseResponseBodyDataEncryption,
     UpdateKnowledgeBaseResponseBodyDataLastError,
     UpdateKnowledgeBaseResponseBodyDataMetadataSchema,
     UpdateKnowledgeBaseResponseBodyDataSearchConfiguration,
@@ -4040,6 +4155,7 @@ __all__ = [
     UpdateMemoryRuleResponseBodyDataStrategy,
     UpdateMemoryRuleResponseBodyData,
     UpdateMemoryStoreRequestBody,
+    UpdateMemoryStoreResponseBodyDataEncryption,
     UpdateMemoryStoreResponseBodyData,
     UpdateModelRequestBodyCapabilities,
     UpdateModelRequestBody,
@@ -4089,6 +4205,14 @@ __all__ = [
     UpdateWorkspaceCrossAccountAcrConfigRequestBody,
     UpdateWorkspaceCrossAccountAcrConfigResponseBodyData,
     UploadAgentSpecViaOssRequestBody,
+    UploadProtectedOriginalRequestBody,
+    UploadProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules,
+    UploadProtectedOriginalResponseBodyDataChunkConfiguration,
+    UploadProtectedOriginalResponseBodyDataLastError,
+    UploadProtectedOriginalResponseBodyDataMetadata,
+    UploadProtectedOriginalResponseBodyData,
+    UploadProtectedOriginalPartRequestBody,
+    UploadProtectedOriginalPartResponseBodyData,
     UploadSkillViaOssRequestBody,
     ValidateAgentCodePackageFromOssRequestBody,
     ValidateAgentCodePackageFromOssResponseBodyData,

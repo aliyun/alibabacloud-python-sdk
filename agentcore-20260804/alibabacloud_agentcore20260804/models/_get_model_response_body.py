@@ -17,7 +17,7 @@ class GetModelResponseBody(DaraModel):
     ):
         # The business status code. A value of SUCCESS indicates success.
         self.code = code
-        # The detailed information about the model.
+        # The detailed information of the model.
         self.data = data
         # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
@@ -95,15 +95,15 @@ class GetModelResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The capability configurations of the model.
+        # The model capability configurations.
         self.capabilities = capabilities
         # The model connection ID.
         self.connection_id = connection_id
-        # The context window size of the model, in tokens. The value must be a positive integer.
+        # The context window size of the model, in tokens. It must be a positive integer.
         self.context_size = context_size
         # The time when the resource was created, in RFC 3339 UTC format.
         self.created_at = created_at
-        # The model description, which can be up to 255 characters in length.
+        # The model description, up to 255 characters in length.
         self.description = description
         # The maximum number of output tokens supported by the model in a single generation.
         self.max_tokens = max_tokens
@@ -216,7 +216,7 @@ class GetModelResponseBodyDataCapabilities(DaraModel):
         self.audio = audio
         # Indicates whether the model supports document input.
         self.document = document
-        # Specifies whether the model is able to invoke multiple tool calling operations in a single response.
+        # Indicates whether the model supports multiple tool calling operations in a single response.
         self.multi_tool_call = multi_tool_call
         # Indicates whether the model supports reasoning capabilities.
         self.reasoning = reasoning

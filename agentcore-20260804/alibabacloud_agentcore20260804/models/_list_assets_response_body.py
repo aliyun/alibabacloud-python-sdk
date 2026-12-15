@@ -24,9 +24,9 @@ class ListAssetsResponseBody(DaraModel):
         self.code = code
         # The actual HTTP status code.
         self.http_status_code = http_status_code
-        # The asset details on the current page, sorted in descending order by the most recent upload acceptance time and assetId. Asynchronous index updates may cause a brief delay in sorting after new uploads or overwrites.
+        # The asset details on the current page, sorted in descending order by the most recent upload acceptance time and assetId. Asynchronous index updates may cause brief sorting delays after new uploads or overwrites.
         self.items = items
-        # The pagination size used for the current request.
+        # The page size used for this request.
         self.max_results = max_results
         # The description of the masked result.
         self.message = message
@@ -36,7 +36,7 @@ class ListAssetsResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The number of undeleted assets that meet the file name prefix and status filter conditions of the current request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration triggers a synchronous scan to count assets. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page. This value cannot be used for quota verification or to determine the next page.
+        # The number of undeleted assets that meet the file name prefix and status filter conditions for this request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration synchronously scans the count. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page, and cannot be used for quota validation or determining the next page.
         self.total_count = total_count
 
     def validate(self):
@@ -140,13 +140,13 @@ class ListAssetsResponseBodyItems(DaraModel):
     ):
         # The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.
         self.asset_id = asset_id
-        # The effective chunk configuration used for processing this asset. Explicitly uploaded configurations take precedence over the default knowledge base configurations. Subsequent modifications to the knowledge base configuration do not change this snapshot.
+        # The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.
         self.chunk_configuration = chunk_configuration
-        # The total number of chunks in the currently published result. This value is 0 before the first publication. During rechunking or editing, this value still reflects the published result.
+        # The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.
         self.chunk_count = chunk_count
         # The MIME type of the uploaded original file for this asset.
         self.content_type = content_type
-        # The time in ISO 8601 UTC format.
+        # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
         # If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
         self.enabled = enabled
@@ -154,13 +154,13 @@ class ListAssetsResponseBodyItems(DaraModel):
         self.file_name = file_name
         # The knowledge base to which the asset belongs.
         self.knowledge_base_id = knowledge_base_id
-        # The masked error for the current upload or processing. It does not contain internal credentials, paths, or run IDs.
+        # The masked error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
         self.last_error = last_error
-        # The complete list of effective metadata key-value pairs, including constants and system variables. Patches involving retrieval projections do not overwrite previous effective values until new results are published.
+        # The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.
         self.metadata = metadata
         # The default name is the uploaded file name. You can modify the display name by calling UpdateAsset.
         self.name = name
-        # Indicates whether a published version exists and the asset is neither disabled nor deleted. This value may still be true if rechunking or editing fails, and is false if the first processing fails.
+        # Indicates whether a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
         self.published_result_available = published_result_available
         # The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
         self.size_bytes = size_bytes
@@ -168,11 +168,11 @@ class ListAssetsResponseBodyItems(DaraModel):
         self.source_modified_time = source_modified_time
         # The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.
         self.source_type = source_type
-        # The URI of the original source. This value is used only for tracing. It does not authorize downloads or trigger server-side fetching.
+        # The URI of the original file source. This value is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.
         self.source_uri = source_uri
-        # The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates successful publication, and FAILED indicates final failure with lastError returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deletion statuses allow it.
+        # The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing is in progress, COMPLETED indicates the result is published, and FAILED indicates a final failure with lastError returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deletion statuses allow it.
         self.status = status
-        # The time in ISO 8601 UTC format.
+        # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at
         # The workspace to which the asset belongs.
         self.workspace_id = workspace_id
@@ -325,11 +325,11 @@ class ListAssetsResponseBodyItemsMetadata(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The name of the field declared in metadataSchema. It must not be duplicated within the same request. Fixed values and system variable fields are generated by the server and cannot be overwritten by clients.
+        # The field name declared in the metadataSchema. It must not be duplicated within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by clients.
         # 
         # This parameter is required.
         self.key = key
-        # The string parsed based on the schema type. Omitting this field or providing an empty value during upload indicates that no value is assigned, and the schema provides the default value. In UpdateAsset, omitting this field, setting it to null, or providing an empty string deletes the key, while unsubmitted keys remain unchanged. For the DATETIME type, ISO 8601 format with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+        # The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the value is populated by the schema. In UpdateAsset, omitting the field, setting it to null, or providing an empty string deletes the key, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
         self.value = value
 
     def validate(self):
@@ -364,7 +364,7 @@ class ListAssetsResponseBodyItemsLastError(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The stable product error code. It does not return internal task IDs, stack traces, or storage addresses.
+        # The stable product error code. This code does not return internal task IDs, stack traces, or storage addresses.
         self.code = code
         # The masked error summary that can be displayed to users.
         self.message = message
@@ -405,17 +405,17 @@ class ListAssetsResponseBodyItemsChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are kept in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+        # This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
         self.heading_level = heading_level
-        # The value ranges from 1 to 6000 characters, following the character length standard of EB, not the number of tokens. If omitted, the server default value is used.
+        # The value ranges from 1 to 6,000 characters, following the character length standard of EB, not the number of tokens. If omitted, the server-side default value is used.
         self.max_chunk_size = max_chunk_size
-        # This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+        # This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
         self.overlap_size = overlap_size
         # The text preprocessing rules applied before splitting.
         self.preprocess_rules = preprocess_rules
         # This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
         self.separator = separator
-        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
+        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
         # 
         # This parameter is required.
         self.strategy = strategy

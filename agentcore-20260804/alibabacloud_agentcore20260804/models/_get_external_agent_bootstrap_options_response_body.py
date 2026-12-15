@@ -23,7 +23,7 @@ class GetExternalAgentBootstrapOptionsResponseBody(DaraModel):
         self.data = data
         # The HTTP status code. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The message about the request result.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -145,7 +145,7 @@ class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions(DaraModel):
     ):
         # Indicates whether the access network is available.
         self.available = available
-        # The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
+        # The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
         self.network_type = network_type
         # The CMS reason code when the network is unavailable.
         self.unavailable_reason_code = unavailable_reason_code

@@ -21,7 +21,7 @@ class GetChunkResponseBody(DaraModel):
         self.data = data
         # The actual HTTP status code.
         self.http_status_code = http_status_code
-        # The description of the data masking result.
+        # The description of the desensitization result.
         self.message = message
         # The request tracking ID.
         self.request_id = request_id
@@ -99,23 +99,23 @@ class GetChunkResponseBodyData(DaraModel):
         self.asset_id = asset_id
         # The 1-based logical sequence number within the published asset. Re-chunking may change the sequence number. You must pass back the chunkToken of this item when editing.
         self.chunk_seq = chunk_seq
-        # The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+        # The number of UTF-16 code units in the chunk content, following the ChunkSize metric of EB.
         self.chunk_size = chunk_size
-        # The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if the token has expired. After a pure enable or disable operation starts, the token does not follow new results of concurrent publishing. Do not parse or generate the token manually.
+        # The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.
         self.chunk_token = chunk_token
         # The content of the currently published chunk.
         self.content = content
-        # The creation time in ISO 8601 UTC format.
+        # The time in ISO 8601 UTC format.
         self.created_at = created_at
-        # Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+        # Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
         self.enabled = enabled
         # The name of the original file corresponding to the published chunk.
         self.file_name = file_name
-        # The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The previous location is not returned when manual editing invalidates the mapping.
+        # The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.
         self.source_location = source_location
-        # The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+        # The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.
         self.title_path = title_path
-        # The creation time in ISO 8601 UTC format.
+        # The time in ISO 8601 UTC format.
         self.updated_at = updated_at
 
     def validate(self):

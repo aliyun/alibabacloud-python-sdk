@@ -24,17 +24,17 @@ class ListCustomAgentsResponseBody(DaraModel):
         self.code = code
         # The HTTP status code of the request. The value is 200 if the request is successful.
         self.http_status_code = http_status_code
-        # The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.
+        # The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.
         self.items = items
         # The maximum number of entries returned per page for this query.
         self.max_results = max_results
-        # The message that describes the processing result of the request. The value is success when the request succeeds.
+        # The message that describes the processing result of the request. The value is success if the request is successful.
         self.message = message
         # The opaque token used to query the next page. An empty value indicates that no more pages exist. Pass this token as-is in subsequent requests.
         self.next_token = next_token
-        # The unique identifier of the request, used to locate and troubleshoot issues.
+        # The unique identifier of the request.
         self.request_id = request_id
-        # Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.
+        # Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.
         self.success = success
         # The total number of custom code or image agents that meet the query conditions in the specified workspace.
         self.total_count = total_count
@@ -135,23 +135,23 @@ class ListCustomAgentsResponseBodyItems(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The inbound access method.
+        # The inbound access mode.
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
+        # The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.
         self.agent_id = agent_id
         # The agent artifact.
         self.artifact = artifact
         # The current saved code package information.
         self.code_package_info = code_package_info
-        # The agent creation method. CUSTOM is returned for custom code or image agents.
+        # The creation method of the agent. Returns CUSTOM for custom code or image agents.
         self.create_mode = create_mode
-        # The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+        # The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
         self.created_at = created_at
-        # The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.
+        # The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.
         self.deploy_type = deploy_type
-        # The description of the agent\"s purpose.
+        # The description of the agent.
         self.description = description
         # The latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
         self.latest_spec_version = latest_spec_version
@@ -168,9 +168,9 @@ class ListCustomAgentsResponseBodyItems(DaraModel):
         # - Updating: The agent is being updated.
         # - Deleting: The agent is being deleted.
         # - Deleted: The agent is deleted.
-        # To query the execution progress of the latest configuration, call GetCustomAgent.
+        # To query the execution progress of the latest configuration, call the GetCustomAgent operation.
         self.status = status
-        # The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+        # The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
         self.updated_at = updated_at
         # The ID of the workspace to which the custom code or image agent belongs.
         self.workspace_id = workspace_id
@@ -306,14 +306,14 @@ class ListCustomAgentsResponseBodyItemsProtocol(DaraModel):
         paths: List[main_models.ListCustomAgentsResponseBodyItemsProtocolPaths] = None,
         type: str = None,
     ):
-        # The request header configuration for the current protocol. The key is the header name and the value is a string.
+        # The request header configuration for the current protocol, where the key is the header name and the value is a string.
         self.headers = headers
         # The list of API paths corresponding to the current protocol.
         self.paths = paths
         # The invoke Protocol Type. Valid values:
-        # - agui: AG-UI protocol.
-        # - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-        # - custom: Custom protocol.
+        # - agui: The AG-UI protocol.
+        # - openai-chat-completion: The OpenAI Chat Completions compatible protocol.
+        # - custom: A custom protocol.
         # 
         # This parameter is required.
         self.type = type
@@ -364,7 +364,7 @@ class ListCustomAgentsResponseBodyItemsProtocolPaths(DaraModel):
         description: str = None,
         name: str = None,
     ):
-        # The purpose description of the current API path.
+        # The description of the purpose of the current API path.
         self.description = description
         # The API path corresponding to the current protocol.
         # 
@@ -410,7 +410,7 @@ class ListCustomAgentsResponseBodyItemsCodePackageInfo(DaraModel):
         self.crc_64 = crc_64
         # The ETag of the code package object.
         self.etag = etag
-        # The original code package file name.
+        # The name of the original code package file.
         self.file_name = file_name
         # The compressed size of the code package.
         self.file_size = file_size
@@ -468,7 +468,7 @@ class ListCustomAgentsResponseBodyItemsArtifact(DaraModel):
         container: main_models.ListCustomAgentsResponseBodyItemsArtifactContainer = None,
         port: int = None,
     ):
-        # The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
+        # The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
         self.code = code
         # The container image deployment configuration.
         self.container = container
@@ -528,9 +528,9 @@ class ListCustomAgentsResponseBodyItemsArtifactContainer(DaraModel):
     ):
         # The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.
         self.account_type = account_type
-        # The custom container startup command and parameters. If not specified, the default startup method of the image is used.
+        # The custom container startup command and parameters. If not configured, the default startup method of the image is used.
         self.entrypoint = entrypoint
-        # The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pulling and caching.
+        # The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal> format, omitting the protocol prefix. Both address formats support direct pulling and caching.
         self.image = image
         # The ACR Enterprise instance ID.
         self.instance_id = instance_id
@@ -540,10 +540,7 @@ class ListCustomAgentsResponseBodyItemsArtifactContainer(DaraModel):
         self.repo = repo
         # The image tag.
         self.tag = tag
-        # The source type of the image. Valid values:
-        # - acr: ACR image.
-        # - custom: Custom image source.
-        # For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+        # The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
         # 
         # This parameter is required.
         self.type = type
@@ -617,15 +614,15 @@ class ListCustomAgentsResponseBodyItemsArtifactCode(DaraModel):
         language_runtime: str = None,
         source_uri: str = None,
     ):
-        # The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+        # The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
         # 
         # This parameter is required.
         self.entrypoint = entrypoint
-        # The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
+        # The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
         # 
         # This parameter is required.
         self.language_runtime = language_runtime
-        # The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
+        # The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.
         # 
         # This parameter is required.
         self.source_uri = source_uri
