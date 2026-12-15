@@ -2123,6 +2123,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_app_token_service_with_options_async(request, runtime)
 
+    def create_design_login_ticket_for_partner_with_options(
+        self,
+        request: main_models.CreateDesignLoginTicketForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDesignLoginTicketForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delivery_flow_id):
+            query['DeliveryFlowId'] = request.delivery_flow_id
+        if not DaraCore.is_null(request.designer_id):
+            query['DesignerId'] = request.designer_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.service_biz_id):
+            query['ServiceBizId'] = request.service_biz_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDesignLoginTicketForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDesignLoginTicketForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_design_login_ticket_for_partner_with_options_async(
+        self,
+        request: main_models.CreateDesignLoginTicketForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDesignLoginTicketForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.delivery_flow_id):
+            query['DeliveryFlowId'] = request.delivery_flow_id
+        if not DaraCore.is_null(request.designer_id):
+            query['DesignerId'] = request.designer_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        if not DaraCore.is_null(request.service_biz_id):
+            query['ServiceBizId'] = request.service_biz_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDesignLoginTicketForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDesignLoginTicketForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_design_login_ticket_for_partner(
+        self,
+        request: main_models.CreateDesignLoginTicketForPartnerRequest,
+    ) -> main_models.CreateDesignLoginTicketForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.create_design_login_ticket_for_partner_with_options(request, runtime)
+
+    async def create_design_login_ticket_for_partner_async(
+        self,
+        request: main_models.CreateDesignLoginTicketForPartnerRequest,
+    ) -> main_models.CreateDesignLoginTicketForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.create_design_login_ticket_for_partner_with_options_async(request, runtime)
+
     def create_distribution_with_options(
         self,
         tmp_req: main_models.CreateDistributionRequest,
@@ -5603,6 +5685,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_app_seo_trends_with_options_async(request, runtime)
 
+    def get_app_service_for_partner_with_options(
+        self,
+        request: main_models.GetAppServiceForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppServiceForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppServiceForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppServiceForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_app_service_for_partner_with_options_async(
+        self,
+        request: main_models.GetAppServiceForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppServiceForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppServiceForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppServiceForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_app_service_for_partner(
+        self,
+        request: main_models.GetAppServiceForPartnerRequest,
+    ) -> main_models.GetAppServiceForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.get_app_service_for_partner_with_options(request, runtime)
+
+    async def get_app_service_for_partner_async(
+        self,
+        request: main_models.GetAppServiceForPartnerRequest,
+    ) -> main_models.GetAppServiceForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.get_app_service_for_partner_with_options_async(request, runtime)
+
     def get_app_sitemap_with_options(
         self,
         request: main_models.GetAppSitemapRequest,
@@ -6018,6 +6174,76 @@ class Client(OpenApiClient):
     async def get_app_token_service_async(self) -> main_models.GetAppTokenServiceResponse:
         runtime = RuntimeOptions()
         return await self.get_app_token_service_with_options_async(runtime)
+
+    def get_app_website_requirement_analysis_for_partner_with_options(
+        self,
+        request: main_models.GetAppWebsiteRequirementAnalysisForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppWebsiteRequirementAnalysisForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_app_website_requirement_analysis_for_partner_with_options_async(
+        self,
+        request: main_models.GetAppWebsiteRequirementAnalysisForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppWebsiteRequirementAnalysisForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_app_website_requirement_analysis_for_partner(
+        self,
+        request: main_models.GetAppWebsiteRequirementAnalysisForPartnerRequest,
+    ) -> main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.get_app_website_requirement_analysis_for_partner_with_options(request, runtime)
+
+    async def get_app_website_requirement_analysis_for_partner_async(
+        self,
+        request: main_models.GetAppWebsiteRequirementAnalysisForPartnerRequest,
+    ) -> main_models.GetAppWebsiteRequirementAnalysisForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.get_app_website_requirement_analysis_for_partner_with_options_async(request, runtime)
 
     def get_app_workspace_directory_with_options(
         self,

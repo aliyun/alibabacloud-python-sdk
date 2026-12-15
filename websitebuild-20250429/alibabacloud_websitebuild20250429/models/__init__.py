@@ -128,6 +128,9 @@ from ._create_app_plugin_response import CreateAppPluginResponse
 from ._create_app_token_service_request import CreateAppTokenServiceRequest
 from ._create_app_token_service_response_body import CreateAppTokenServiceResponseBody
 from ._create_app_token_service_response import CreateAppTokenServiceResponse
+from ._create_design_login_ticket_for_partner_request import CreateDesignLoginTicketForPartnerRequest
+from ._create_design_login_ticket_for_partner_response_body import CreateDesignLoginTicketForPartnerResponseBody
+from ._create_design_login_ticket_for_partner_response import CreateDesignLoginTicketForPartnerResponse
 from ._create_distribution_request import CreateDistributionRequest
 from ._create_distribution_shrink_request import CreateDistributionShrinkRequest
 from ._create_distribution_response_body import CreateDistributionResponseBody
@@ -269,6 +272,9 @@ from ._get_app_seo_status_response import GetAppSeoStatusResponse
 from ._get_app_seo_trends_request import GetAppSeoTrendsRequest
 from ._get_app_seo_trends_response_body import GetAppSeoTrendsResponseBody
 from ._get_app_seo_trends_response import GetAppSeoTrendsResponse
+from ._get_app_service_for_partner_request import GetAppServiceForPartnerRequest
+from ._get_app_service_for_partner_response_body import GetAppServiceForPartnerResponseBody
+from ._get_app_service_for_partner_response import GetAppServiceForPartnerResponse
 from ._get_app_sitemap_request import GetAppSitemapRequest
 from ._get_app_sitemap_response_body import GetAppSitemapResponseBody
 from ._get_app_sitemap_response import GetAppSitemapResponse
@@ -286,6 +292,9 @@ from ._get_app_template_response_body import GetAppTemplateResponseBody
 from ._get_app_template_response import GetAppTemplateResponse
 from ._get_app_token_service_response_body import GetAppTokenServiceResponseBody
 from ._get_app_token_service_response import GetAppTokenServiceResponse
+from ._get_app_website_requirement_analysis_for_partner_request import GetAppWebsiteRequirementAnalysisForPartnerRequest
+from ._get_app_website_requirement_analysis_for_partner_response_body import GetAppWebsiteRequirementAnalysisForPartnerResponseBody
+from ._get_app_website_requirement_analysis_for_partner_response import GetAppWebsiteRequirementAnalysisForPartnerResponse
 from ._get_app_workspace_directory_request import GetAppWorkspaceDirectoryRequest
 from ._get_app_workspace_directory_response_body import GetAppWorkspaceDirectoryResponseBody
 from ._get_app_workspace_directory_response import GetAppWorkspaceDirectoryResponse
@@ -706,6 +715,7 @@ from ._create_app_llm_api_key_for_partner_response_body import CreateAppLlmApiKe
 from ._create_app_notification_scene_response_body import CreateAppNotificationSceneResponseBodyModule
 from ._create_app_plugin_response_body import CreateAppPluginResponseBodyModule
 from ._create_app_token_service_response_body import CreateAppTokenServiceResponseBodyModule
+from ._create_design_login_ticket_for_partner_response_body import CreateDesignLoginTicketForPartnerResponseBodyModule
 from ._create_distribution_response_body import CreateDistributionResponseBodyModuleDraftsCoverImages
 from ._create_distribution_response_body import CreateDistributionResponseBodyModuleDrafts
 from ._create_distribution_response_body import CreateDistributionResponseBodyModule
@@ -754,12 +764,15 @@ from ._get_app_recommended_commodities_response_body import GetAppRecommendedCom
 from ._get_app_requirement_response_body import GetAppRequirementResponseBodyModule
 from ._get_app_seo_status_response_body import GetAppSeoStatusResponseBodyModule
 from ._get_app_seo_trends_response_body import GetAppSeoTrendsResponseBodyModule
+from ._get_app_service_for_partner_response_body import GetAppServiceForPartnerResponseBodyModuleProfile
+from ._get_app_service_for_partner_response_body import GetAppServiceForPartnerResponseBodyModule
 from ._get_app_supabase_auth_config_response_body import GetAppSupabaseAuthConfigResponseBodyModule
 from ._get_app_supabase_instance_response_body import GetAppSupabaseInstanceResponseBodyModule
 from ._get_app_supabase_secrets_response_body import GetAppSupabaseSecretsResponseBodyModuleSecrets
 from ._get_app_supabase_secrets_response_body import GetAppSupabaseSecretsResponseBodyModule
 from ._get_app_template_response_body import GetAppTemplateResponseBodyModule
 from ._get_app_token_service_response_body import GetAppTokenServiceResponseBodyModule
+from ._get_app_website_requirement_analysis_for_partner_response_body import GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule
 from ._get_app_workspace_directory_response_body import GetAppWorkspaceDirectoryResponseBodyModuleDirectoryList
 from ._get_app_workspace_directory_response_body import GetAppWorkspaceDirectoryResponseBodyModule
 from ._get_create_logo_task_response_body import GetCreateLogoTaskResponseBodyTask
@@ -1050,6 +1063,9 @@ __all__ = [
     CreateAppTokenServiceRequest,
     CreateAppTokenServiceResponseBody,
     CreateAppTokenServiceResponse,
+    CreateDesignLoginTicketForPartnerRequest,
+    CreateDesignLoginTicketForPartnerResponseBody,
+    CreateDesignLoginTicketForPartnerResponse,
     CreateDistributionRequest,
     CreateDistributionShrinkRequest,
     CreateDistributionResponseBody,
@@ -1191,6 +1207,9 @@ __all__ = [
     GetAppSeoTrendsRequest,
     GetAppSeoTrendsResponseBody,
     GetAppSeoTrendsResponse,
+    GetAppServiceForPartnerRequest,
+    GetAppServiceForPartnerResponseBody,
+    GetAppServiceForPartnerResponse,
     GetAppSitemapRequest,
     GetAppSitemapResponseBody,
     GetAppSitemapResponse,
@@ -1208,6 +1227,9 @@ __all__ = [
     GetAppTemplateResponse,
     GetAppTokenServiceResponseBody,
     GetAppTokenServiceResponse,
+    GetAppWebsiteRequirementAnalysisForPartnerRequest,
+    GetAppWebsiteRequirementAnalysisForPartnerResponseBody,
+    GetAppWebsiteRequirementAnalysisForPartnerResponse,
     GetAppWorkspaceDirectoryRequest,
     GetAppWorkspaceDirectoryResponseBody,
     GetAppWorkspaceDirectoryResponse,
@@ -1628,6 +1650,7 @@ __all__ = [
     CreateAppNotificationSceneResponseBodyModule,
     CreateAppPluginResponseBodyModule,
     CreateAppTokenServiceResponseBodyModule,
+    CreateDesignLoginTicketForPartnerResponseBodyModule,
     CreateDistributionResponseBodyModuleDraftsCoverImages,
     CreateDistributionResponseBodyModuleDrafts,
     CreateDistributionResponseBodyModule,
@@ -1676,12 +1699,15 @@ __all__ = [
     GetAppRequirementResponseBodyModule,
     GetAppSeoStatusResponseBodyModule,
     GetAppSeoTrendsResponseBodyModule,
+    GetAppServiceForPartnerResponseBodyModuleProfile,
+    GetAppServiceForPartnerResponseBodyModule,
     GetAppSupabaseAuthConfigResponseBodyModule,
     GetAppSupabaseInstanceResponseBodyModule,
     GetAppSupabaseSecretsResponseBodyModuleSecrets,
     GetAppSupabaseSecretsResponseBodyModule,
     GetAppTemplateResponseBodyModule,
     GetAppTokenServiceResponseBodyModule,
+    GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule,
     GetAppWorkspaceDirectoryResponseBodyModuleDirectoryList,
     GetAppWorkspaceDirectoryResponseBodyModule,
     GetCreateLogoTaskResponseBodyTask,

@@ -8,6 +8,7 @@ class AppServiceProfile(DaraModel):
     def __init__(
         self,
         biz_id: str = None,
+        design_delivery_version: str = None,
         design_type: str = None,
         design_type_text: str = None,
         instance_id: str = None,
@@ -17,6 +18,8 @@ class AppServiceProfile(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
+        # The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.
+        self.design_delivery_version = design_delivery_version
         # The design type.
         self.design_type = design_type
         # The design type description.
@@ -40,6 +43,9 @@ class AppServiceProfile(DaraModel):
             result = _map
         if self.biz_id is not None:
             result['BizId'] = self.biz_id
+
+        if self.design_delivery_version is not None:
+            result['DesignDeliveryVersion'] = self.design_delivery_version
 
         if self.design_type is not None:
             result['DesignType'] = self.design_type
@@ -65,6 +71,9 @@ class AppServiceProfile(DaraModel):
         m = m or dict()
         if m.get('BizId') is not None:
             self.biz_id = m.get('BizId')
+
+        if m.get('DesignDeliveryVersion') is not None:
+            self.design_delivery_version = m.get('DesignDeliveryVersion')
 
         if m.get('DesignType') is not None:
             self.design_type = m.get('DesignType')

@@ -30,8 +30,8 @@ class GetAppInstanceForPartnerResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
@@ -169,9 +169,9 @@ class GetAppInstanceForPartnerResponseBodyModule(DaraModel):
     ):
         # The list of AI staff associated with the application.
         self.ai_staff_list = ai_staff_list
-        # The design specification associated with the application.
+        # The design sheet associated with the application.
         self.app_design_spec = app_design_spec
-        # The application operation URL.
+        # The application operation address.
         self.app_operation_address = app_operation_address
         # The list of service instances associated with the application.
         self.app_service_list = app_service_list
@@ -183,7 +183,7 @@ class GetAppInstanceForPartnerResponseBodyModule(DaraModel):
         self.biz_id = biz_id
         # The build type.
         self.build_type = build_type
-        # Indicates whether the instance is deleted.
+        # Specifies whether the instance is deleted.
         self.deleted = deleted
         # The application description.
         self.description = description
@@ -193,7 +193,7 @@ class GetAppInstanceForPartnerResponseBodyModule(DaraModel):
         self.design_spec_id = design_spec_id
         # The primary domain name.
         self.domain = domain
-        # The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+        # The end time in ISO 8601 format in the UTC time zone.
         self.end_time = end_time
         # The environment.
         self.env = env
@@ -223,7 +223,7 @@ class GetAppInstanceForPartnerResponseBodyModule(DaraModel):
         self.site_host = site_host
         # The application identifier.
         self.slug = slug
-        # The source type. Valid value: MARKET_CLOUD_DREAM.
+        # The source type, such as MARKET_CLOUD_DREAM.
         self.source_type = source_type
         # The start time in ISO 8601 format in the UTC time zone (Z).
         self.start_time = start_time
@@ -541,7 +541,7 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList(DaraModel):
         self.biz_id = biz_id
         # The build type.
         self.build_type = build_type
-        # Indicates whether the instance is deleted.
+        # Specifies whether the instance is deleted.
         self.deleted = deleted
         # The application description.
         self.description = description
@@ -551,7 +551,7 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList(DaraModel):
         self.design_spec_id = design_spec_id
         # The primary domain name.
         self.domain = domain
-        # The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+        # The end time in ISO 8601 format in the UTC time zone.
         self.end_time = end_time
         # The environment.
         self.env = env
@@ -577,7 +577,7 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList(DaraModel):
         self.site_host = site_host
         # The application identifier.
         self.slug = slug
-        # The source type. Valid value: MARKET_CLOUD_DREAM.
+        # The source type, such as MARKET_CLOUD_DREAM.
         self.source_type = source_type
         # The start time in ISO 8601 format in the UTC time zone (Z).
         self.start_time = start_time
@@ -833,7 +833,7 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfile(DaraM
         self.customer_service = customer_service
         # The deployment region.
         self.deploy_area = deploy_area
-        # The domain name list.
+        # The list of domain names.
         self.domain_list = domain_list
         # The editor URL.
         self.editor_url = editor_url
@@ -843,11 +843,11 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfile(DaraM
         self.gmt_modified = gmt_modified
         # The ICP filing number.
         self.icpba_no = icpba_no
-        # The image list.
+        # The list of images.
         self.image_list = image_list
-        # The Lx instance ID.
+        # The associated instance ID.
         self.lx_instance_id = lx_instance_id
-        # The order placement time in the yyyy-MM-dd HH:mm:ss format.
+        # The order time in the yyyy-MM-dd HH:mm:ss format.
         self.ord_time = ord_time
         # The order ID.
         self.order_id = order_id
@@ -873,7 +873,7 @@ class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfile(DaraM
         self.template_etag = template_etag
         # The template ID.
         self.template_id = template_id
-        # The text list.
+        # The list of text entries.
         self.text_list = text_list
         # The thumbnail.
         self.thumbnail = thumbnail
@@ -1133,7 +1133,7 @@ class GetAppInstanceForPartnerResponseBodyModuleProfile(DaraModel):
         self.customer_service = customer_service
         # The deployment region.
         self.deploy_area = deploy_area
-        # The domain name list.
+        # The list of domain names.
         self.domain_list = domain_list
         # The editor URL.
         self.editor_url = editor_url
@@ -1143,11 +1143,11 @@ class GetAppInstanceForPartnerResponseBodyModuleProfile(DaraModel):
         self.gmt_modified = gmt_modified
         # The ICP filing number.
         self.icpba_no = icpba_no
-        # The image list.
+        # The list of images.
         self.image_list = image_list
-        # The Lx instance ID.
+        # The associated instance ID.
         self.lx_instance_id = lx_instance_id
-        # The order placement time in the yyyy-MM-dd HH:mm:ss format.
+        # The order time in the yyyy-MM-dd HH:mm:ss format.
         self.ord_time = ord_time
         # The order ID.
         self.order_id = order_id
@@ -1159,7 +1159,7 @@ class GetAppInstanceForPartnerResponseBodyModuleProfile(DaraModel):
         self.pay_time = pay_time
         # The preview URL.
         self.preview_url = preview_url
-        # The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.
+        # The current product edition. Valid values: YUNQI_NATIVE and WXZ_1_0.
         self.product_edition = product_edition
         # The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.
         self.product_edition_revision = product_edition_revision
@@ -1177,7 +1177,7 @@ class GetAppInstanceForPartnerResponseBodyModuleProfile(DaraModel):
         self.template_etag = template_etag
         # The template ID.
         self.template_id = template_id
-        # The text list.
+        # The list of text entries.
         self.text_list = text_list
         # The thumbnail.
         self.thumbnail = thumbnail
@@ -1407,7 +1407,7 @@ class GetAppInstanceForPartnerResponseBodyModulePartnerDetail(DaraModel):
         self.bind_data = bind_data
         # The partner ID, which is an extended parameter.
         self.partner_id = partner_id
-        # Valid values: unknown, init, testing, and online.
+        # Valid values: unknown, init, testing, online.
         self.status = status
 
     def validate(self):
@@ -1465,9 +1465,9 @@ class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData(DaraModel)
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The user to whom the ICP filing service code belongs.
+        # The owner of the ICP filing service code.
         self.grant_aliyun_pk = grant_aliyun_pk
-        # The phone number.
+        # The mobile phone number.
         self.mobile = mobile
         # The parent account ID in the binding record.
         self.parent_pk = parent_pk
@@ -1571,7 +1571,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceList(DaraModel):
         self.biz_id = biz_id
         # The deletion flag.
         self.deleted = deleted
-        # The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+        # The end time in ISO 8601 format in the UTC time zone.
         self.end_time = end_time
         # The business ID of the associated delivery order.
         self.esp_biz_id = esp_biz_id
@@ -1579,7 +1579,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceList(DaraModel):
         self.gmt_create = gmt_create
         # The modification time.
         self.gmt_modified = gmt_modified
-        # The application operation URL.
+        # The application operation address.
         self.group = group
         # The associated business ID.
         self.instance_biz_id = instance_biz_id
@@ -1591,7 +1591,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceList(DaraModel):
         self.operation_address = operation_address
         # The order ID.
         self.order_id = order_id
-        # The service configuration of the instance.
+        # The instance service configuration.
         self.profile = profile
         # The service type.
         self.service_type = service_type
@@ -1599,7 +1599,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceList(DaraModel):
         self.service_type_text = service_type_text
         # The application identifier.
         self.slug = slug
-        # The start time. The value is a UNIX timestamp in milliseconds.
+        # The start time. It is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # The status.
         self.status = status
@@ -1755,6 +1755,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile(DaraModel)
     def __init__(
         self,
         biz_id: str = None,
+        design_delivery_version: str = None,
         design_type: str = None,
         design_type_text: str = None,
         gmt_create: str = None,
@@ -1768,6 +1769,8 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile(DaraModel)
     ):
         # The business ID.
         self.biz_id = biz_id
+        # The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. This field may not be returned for existing service orders that do not have this field recorded.
+        self.design_delivery_version = design_delivery_version
         # The design type.
         self.design_type = design_type
         # The description of the design type.
@@ -1799,6 +1802,9 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile(DaraModel)
             result = _map
         if self.biz_id is not None:
             result['BizId'] = self.biz_id
+
+        if self.design_delivery_version is not None:
+            result['DesignDeliveryVersion'] = self.design_delivery_version
 
         if self.design_type is not None:
             result['DesignType'] = self.design_type
@@ -1836,6 +1842,9 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile(DaraModel)
         m = m or dict()
         if m.get('BizId') is not None:
             self.biz_id = m.get('BizId')
+
+        if m.get('DesignDeliveryVersion') is not None:
+            self.design_delivery_version = m.get('DesignDeliveryVersion')
 
         if m.get('DesignType') is not None:
             self.design_type = m.get('DesignType')
@@ -1889,13 +1898,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress(D
         self.ai_customer_config_url = ai_customer_config_url
         # The AI design URL.
         self.ai_design_url = ai_design_url
-        # The application publishing URL.
+        # The application publish URL.
         self.app_publish_url = app_publish_url
         # The list of action buttons on the dashboard.
         self.dashboard_actions = dashboard_actions
         # The professional design URL.
         self.design_url = design_url
-        # The application instance logon URL.
+        # The logon URL of the application instance.
         self.instance_login_url = instance_login_url
         # The renewal purchase URL.
         self.renew_buy_url = renew_buy_url
@@ -2003,13 +2012,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDa
         enable: bool = None,
         href: str = None,
     ):
-        # The action key, which uniquely identifies an operation.
+        # The action key used to uniquely identify an operation.
         self.action_key = action_key
-        # The action display text used to show the action name in the user interface.
+        # The action display text used to show the operation name in the user interface.
         self.action_text = action_text
-        # The enabled status, which indicates whether the action is available.
+        # Indicates whether the operation is available.
         self.enable = enable
-        # The URL to which the user is redirected when the action is clicked.
+        # The URL to which you are redirected when you click the operation.
         self.href = href
 
     def validate(self):
@@ -2058,13 +2067,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressAc
         enable: bool = None,
         href: str = None,
     ):
-        # The action key, which uniquely identifies an operation.
+        # The action key used to uniquely identify an operation.
         self.action_key = action_key
-        # The action display text used to show the action name in the user interface.
+        # The action display text used to show the operation name in the user interface.
         self.action_text = action_text
-        # The enabled status, which indicates whether the action is available.
+        # Indicates whether the operation is available.
         self.enable = enable
-        # The URL to which the user is redirected when the action is clicked.
+        # The URL to which you are redirected when you click the operation.
         self.href = href
 
     def validate(self):
@@ -2123,11 +2132,11 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList(DaraModel
         self.children = children
         # The sequence number of the last node.
         self.final_step_no = final_step_no
-        # The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.
+        # The completion time of the delivery node. It is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
         # Indicates whether the node is a container node.
         self.is_container_node = is_container_node
-        # The ID of the OBServer node where the resource node is located.
+        # The ID of the OBServer node where the resource node resides.
         self.node_id = node_id
         # <props="china">The name of the matrix.
         # <props="intl">This parameter is not publicly available.
@@ -2135,9 +2144,9 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList(DaraModel
         # The running status of the node. Valid values:
         # 
         # - **UP**: The node is running.
-        # - **DOWN**: The node has failed.
+        # - **DOWN**: The node is faulty.
         self.node_status = node_status
-        # The operator role.
+        # The role of the operator.
         self.operator_role = operator_role
         # The ID of the parent node.
         self.parent_node_id = parent_node_id
@@ -2233,7 +2242,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListGroup(DaraModel):
         self.name = name
         # The QR code of the delivery service group.
         self.qr_code = qr_code
-        # The delivery service group type, such as DingTalk `dingtalk` or WeChat `wx`.
+        # The delivery service group type, such as DingTalk (`dingtalk`) or WeChat (`wx`).
         self.type = type
         # The temporary access URL for the image.
         self.url = url
@@ -2302,13 +2311,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress(DaraModel):
         self.ai_customer_config_url = ai_customer_config_url
         # The AI design URL.
         self.ai_design_url = ai_design_url
-        # The application publishing URL.
+        # The application publish URL.
         self.app_publish_url = app_publish_url
         # The list of action buttons on the dashboard.
         self.dashboard_actions = dashboard_actions
         # The professional design URL.
         self.design_url = design_url
-        # The application instance logon URL.
+        # The logon URL of the application instance.
         self.instance_login_url = instance_login_url
         # The renewal purchase URL.
         self.renew_buy_url = renew_buy_url
@@ -2416,13 +2425,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActi
         enable: bool = None,
         href: str = None,
     ):
-        # The action key, which uniquely identifies an operation.
+        # The action key used to uniquely identify an operation.
         self.action_key = action_key
-        # The action display text used to show the action name in the user interface.
+        # The action display text used to show the operation name in the user interface.
         self.action_text = action_text
-        # The enabled status, which indicates whether the action is available.
+        # Indicates whether the operation is available.
         self.enable = enable
-        # The URL to which the user is redirected when the action is clicked.
+        # The URL to which you are redirected when you click the operation.
         self.href = href
 
     def validate(self):
@@ -2471,13 +2480,13 @@ class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressActions(DaraM
         enable: bool = None,
         href: str = None,
     ):
-        # The action key, which uniquely identifies an operation.
+        # The action key used to uniquely identify an operation.
         self.action_key = action_key
-        # The action display text used to show the action name in the user interface.
+        # The action display text used to show the operation name in the user interface.
         self.action_text = action_text
-        # The enabled status, which indicates whether the action is available.
+        # Indicates whether the operation is available.
         self.enable = enable
-        # The URL to which the user is redirected when the action is clicked.
+        # The URL to which you are redirected when you click the operation.
         self.href = href
 
     def validate(self):
@@ -2541,13 +2550,17 @@ class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec(DaraModel):
         site_type: str = None,
         user_id: str = None,
     ):
-        # Specifies whether bilingual support is enabled.
+        # Specifies whether to use bilingual mode.
         self.bilingual = bilingual
         # The customer business ID.
         self.biz_id = biz_id
         # The business scope of the enterprise to which the website belongs.
         self.business_scope = business_scope
-        # The specified color. Valid values: - **black**: black - **white**: white - **red**: red - **blue**: blue.
+        # The specified color. Valid values:
+        # - **black**: Black.
+        # - **white**: White.
+        # - **red**: Red.
+        # - **blue**: Blue.
         self.color_style = color_style
         # The enterprise name.
         self.company_name = company_name

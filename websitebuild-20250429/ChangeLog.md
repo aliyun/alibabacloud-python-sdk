@@ -1,3 +1,10 @@
+2026-12-15 Version: 2.42.0
+- Support API CreateDesignLoginTicketForPartner.
+- Support API GetAppServiceForPartner.
+- Support API GetAppWebsiteRequirementAnalysisForPartner.
+- Update API GetAppInstanceForPartner: add response parameters Body.Module.AppServiceList.$.Profile.DesignDeliveryVersion.
+
+
 2026-12-15 Version: 2.41.0
 - Support API GetImageGenerationTaskForPartner.
 - Support API SubmitImageGenerationTaskForPartner.
