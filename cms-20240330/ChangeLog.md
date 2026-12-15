@@ -1,3 +1,26 @@
+2026-12-15 Version: 10.14.0
+- Support API CreateDigitalEmployeeSkill.
+- Support API CreateNotifyStrategy.
+- Support API CreateTransformer.
+- Support API DeleteDigitalEmployee.
+- Support API DeleteDigitalEmployeeSkill.
+- Support API DeleteThread.
+- Support API DeleteTransformer.
+- Support API DisableAlertEventIntegrationPolicy.
+- Support API DisableNotifyStrategy.
+- Support API DisableTransformer.
+- Support API EnableAlertEventIntegrationPolicy.
+- Support API EnableNotifyStrategy.
+- Support API GetAlertEventIntegrationPolicy.
+- Support API GetNotifyStrategy.
+- Support API ListDigitalEmployeeSkillVersions.
+- Support API ResolveIncident.
+- Support API UpdateAlertEventIntegrationPolicy.
+- Support API UpdateAlertEventIntegrationPolicyToken.
+- Support API UpdateDigitalEmployeeSkill.
+- Support API UpdateTransformer.
+
+
 2026-12-14 Version: 10.13.0
 - Support API ListWorkspaceAddonReleases.
 

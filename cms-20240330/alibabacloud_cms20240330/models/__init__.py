@@ -287,6 +287,9 @@ from ._create_dataset_response import CreateDatasetResponse
 from ._create_delivery_task_request import CreateDeliveryTaskRequest
 from ._create_delivery_task_response_body import CreateDeliveryTaskResponseBody
 from ._create_delivery_task_response import CreateDeliveryTaskResponse
+from ._create_digital_employee_skill_request import CreateDigitalEmployeeSkillRequest
+from ._create_digital_employee_skill_response_body import CreateDigitalEmployeeSkillResponseBody
+from ._create_digital_employee_skill_response import CreateDigitalEmployeeSkillResponse
 from ._create_entity_store_request import CreateEntityStoreRequest
 from ._create_entity_store_response_body import CreateEntityStoreResponseBody
 from ._create_entity_store_response import CreateEntityStoreResponse
@@ -305,6 +308,9 @@ from ._create_memory_store_response import CreateMemoryStoreResponse
 from ._create_notify_policy_request import CreateNotifyPolicyRequest
 from ._create_notify_policy_response_body import CreateNotifyPolicyResponseBody
 from ._create_notify_policy_response import CreateNotifyPolicyResponse
+from ._create_notify_strategy_request import CreateNotifyStrategyRequest
+from ._create_notify_strategy_response_body import CreateNotifyStrategyResponseBody
+from ._create_notify_strategy_response import CreateNotifyStrategyResponse
 from ._create_oncall_schedule_request import CreateOncallScheduleRequest
 from ._create_oncall_schedule_response_body import CreateOncallScheduleResponseBody
 from ._create_oncall_schedule_response import CreateOncallScheduleResponse
@@ -338,6 +344,9 @@ from ._create_subscription_response import CreateSubscriptionResponse
 from ._create_ticket_request import CreateTicketRequest
 from ._create_ticket_response_body import CreateTicketResponseBody
 from ._create_ticket_response import CreateTicketResponse
+from ._create_transformer_request import CreateTransformerRequest
+from ._create_transformer_response_body import CreateTransformerResponseBody
+from ._create_transformer_response import CreateTransformerResponse
 from ._create_umodel_request import CreateUmodelRequest
 from ._create_umodel_response_body import CreateUmodelResponseBody
 from ._create_umodel_response import CreateUmodelResponse
@@ -400,6 +409,12 @@ from ._delete_dataset_response import DeleteDatasetResponse
 from ._delete_delivery_task_request import DeleteDeliveryTaskRequest
 from ._delete_delivery_task_response_body import DeleteDeliveryTaskResponseBody
 from ._delete_delivery_task_response import DeleteDeliveryTaskResponse
+from ._delete_digital_employee_request import DeleteDigitalEmployeeRequest
+from ._delete_digital_employee_response_body import DeleteDigitalEmployeeResponseBody
+from ._delete_digital_employee_response import DeleteDigitalEmployeeResponse
+from ._delete_digital_employee_skill_request import DeleteDigitalEmployeeSkillRequest
+from ._delete_digital_employee_skill_response_body import DeleteDigitalEmployeeSkillResponseBody
+from ._delete_digital_employee_skill_response import DeleteDigitalEmployeeSkillResponse
 from ._delete_entity_portrait_request import DeleteEntityPortraitRequest
 from ._delete_entity_portrait_response_body import DeleteEntityPortraitResponseBody
 from ._delete_entity_portrait_response import DeleteEntityPortraitResponse
@@ -458,6 +473,12 @@ from ._delete_service_task_response import DeleteServiceTaskResponse
 from ._delete_subscription_request import DeleteSubscriptionRequest
 from ._delete_subscription_response_body import DeleteSubscriptionResponseBody
 from ._delete_subscription_response import DeleteSubscriptionResponse
+from ._delete_thread_request import DeleteThreadRequest
+from ._delete_thread_response_body import DeleteThreadResponseBody
+from ._delete_thread_response import DeleteThreadResponse
+from ._delete_transformer_request import DeleteTransformerRequest
+from ._delete_transformer_response_body import DeleteTransformerResponseBody
+from ._delete_transformer_response import DeleteTransformerResponse
 from ._delete_umodel_request import DeleteUmodelRequest
 from ._delete_umodel_response_body import DeleteUmodelResponseBody
 from ._delete_umodel_response import DeleteUmodelResponse
@@ -477,21 +498,36 @@ from ._describe_metric_meta_list_response import DescribeMetricMetaListResponse
 from ._describe_regions_request import DescribeRegionsRequest
 from ._describe_regions_response_body import DescribeRegionsResponseBody
 from ._describe_regions_response import DescribeRegionsResponse
+from ._disable_alert_event_integration_policy_request import DisableAlertEventIntegrationPolicyRequest
+from ._disable_alert_event_integration_policy_response_body import DisableAlertEventIntegrationPolicyResponseBody
+from ._disable_alert_event_integration_policy_response import DisableAlertEventIntegrationPolicyResponse
 from ._disable_maintain_window_request import DisableMaintainWindowRequest
 from ._disable_maintain_window_response_body import DisableMaintainWindowResponseBody
 from ._disable_maintain_window_response import DisableMaintainWindowResponse
 from ._disable_notify_policy_request import DisableNotifyPolicyRequest
 from ._disable_notify_policy_response_body import DisableNotifyPolicyResponseBody
 from ._disable_notify_policy_response import DisableNotifyPolicyResponse
+from ._disable_notify_strategy_request import DisableNotifyStrategyRequest
+from ._disable_notify_strategy_response_body import DisableNotifyStrategyResponseBody
+from ._disable_notify_strategy_response import DisableNotifyStrategyResponse
 from ._disable_subscription_request import DisableSubscriptionRequest
 from ._disable_subscription_response_body import DisableSubscriptionResponseBody
 from ._disable_subscription_response import DisableSubscriptionResponse
+from ._disable_transformer_request import DisableTransformerRequest
+from ._disable_transformer_response_body import DisableTransformerResponseBody
+from ._disable_transformer_response import DisableTransformerResponse
+from ._enable_alert_event_integration_policy_request import EnableAlertEventIntegrationPolicyRequest
+from ._enable_alert_event_integration_policy_response_body import EnableAlertEventIntegrationPolicyResponseBody
+from ._enable_alert_event_integration_policy_response import EnableAlertEventIntegrationPolicyResponse
 from ._enable_maintain_window_request import EnableMaintainWindowRequest
 from ._enable_maintain_window_response_body import EnableMaintainWindowResponseBody
 from ._enable_maintain_window_response import EnableMaintainWindowResponse
 from ._enable_notify_policy_request import EnableNotifyPolicyRequest
 from ._enable_notify_policy_response_body import EnableNotifyPolicyResponseBody
 from ._enable_notify_policy_response import EnableNotifyPolicyResponse
+from ._enable_notify_strategy_request import EnableNotifyStrategyRequest
+from ._enable_notify_strategy_response_body import EnableNotifyStrategyResponseBody
+from ._enable_notify_strategy_response import EnableNotifyStrategyResponse
 from ._enable_subscription_request import EnableSubscriptionRequest
 from ._enable_subscription_response_body import EnableSubscriptionResponseBody
 from ._enable_subscription_response import EnableSubscriptionResponse
@@ -519,6 +555,9 @@ from ._get_agg_task_group_response import GetAggTaskGroupResponse
 from ._get_alert_action_request import GetAlertActionRequest
 from ._get_alert_action_response_body import GetAlertActionResponseBody
 from ._get_alert_action_response import GetAlertActionResponse
+from ._get_alert_event_integration_policy_request import GetAlertEventIntegrationPolicyRequest
+from ._get_alert_event_integration_policy_response_body import GetAlertEventIntegrationPolicyResponseBody
+from ._get_alert_event_integration_policy_response import GetAlertEventIntegrationPolicyResponse
 from ._get_biz_trace_request import GetBizTraceRequest
 from ._get_biz_trace_response_body import GetBizTraceResponseBody
 from ._get_biz_trace_response import GetBizTraceResponse
@@ -593,6 +632,9 @@ from ._get_memory_store_response import GetMemoryStoreResponse
 from ._get_notify_policy_request import GetNotifyPolicyRequest
 from ._get_notify_policy_response_body import GetNotifyPolicyResponseBody
 from ._get_notify_policy_response import GetNotifyPolicyResponse
+from ._get_notify_strategy_request import GetNotifyStrategyRequest
+from ._get_notify_strategy_response_body import GetNotifyStrategyResponseBody
+from ._get_notify_strategy_response import GetNotifyStrategyResponse
 from ._get_oncall_schedule_request import GetOncallScheduleRequest
 from ._get_oncall_schedule_response_body import GetOncallScheduleResponseBody
 from ._get_oncall_schedule_response import GetOncallScheduleResponse
@@ -707,6 +749,9 @@ from ._list_delivery_tasks_request import ListDeliveryTasksRequest
 from ._list_delivery_tasks_shrink_request import ListDeliveryTasksShrinkRequest
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBody
 from ._list_delivery_tasks_response import ListDeliveryTasksResponse
+from ._list_digital_employee_skill_versions_request import ListDigitalEmployeeSkillVersionsRequest
+from ._list_digital_employee_skill_versions_response_body import ListDigitalEmployeeSkillVersionsResponseBody
+from ._list_digital_employee_skill_versions_response import ListDigitalEmployeeSkillVersionsResponse
 from ._list_digital_employee_skills_request import ListDigitalEmployeeSkillsRequest
 from ._list_digital_employee_skills_response_body import ListDigitalEmployeeSkillsResponseBody
 from ._list_digital_employee_skills_response import ListDigitalEmployeeSkillsResponse
@@ -845,6 +890,9 @@ from ._render_alert_metric_response import RenderAlertMetricResponse
 from ._resend_verify_activate_request import ResendVerifyActivateRequest
 from ._resend_verify_activate_response_body import ResendVerifyActivateResponseBody
 from ._resend_verify_activate_response import ResendVerifyActivateResponse
+from ._resolve_incident_request import ResolveIncidentRequest
+from ._resolve_incident_response_body import ResolveIncidentResponseBody
+from ._resolve_incident_response import ResolveIncidentResponse
 from ._search_context_request import SearchContextRequest
 from ._search_context_response_body import SearchContextResponseBody
 from ._search_context_response import SearchContextResponse
@@ -870,6 +918,12 @@ from ._update_agg_task_group_status_response import UpdateAggTaskGroupStatusResp
 from ._update_alert_action_request import UpdateAlertActionRequest
 from ._update_alert_action_response_body import UpdateAlertActionResponseBody
 from ._update_alert_action_response import UpdateAlertActionResponse
+from ._update_alert_event_integration_policy_request import UpdateAlertEventIntegrationPolicyRequest
+from ._update_alert_event_integration_policy_response_body import UpdateAlertEventIntegrationPolicyResponseBody
+from ._update_alert_event_integration_policy_response import UpdateAlertEventIntegrationPolicyResponse
+from ._update_alert_event_integration_policy_token_request import UpdateAlertEventIntegrationPolicyTokenRequest
+from ._update_alert_event_integration_policy_token_response_body import UpdateAlertEventIntegrationPolicyTokenResponseBody
+from ._update_alert_event_integration_policy_token_response import UpdateAlertEventIntegrationPolicyTokenResponse
 from ._update_alert_notify_template_request import UpdateAlertNotifyTemplateRequest
 from ._update_alert_notify_template_response_body import UpdateAlertNotifyTemplateResponseBody
 from ._update_alert_notify_template_response import UpdateAlertNotifyTemplateResponse
@@ -902,6 +956,9 @@ from ._update_dataset_response import UpdateDatasetResponse
 from ._update_delivery_task_request import UpdateDeliveryTaskRequest
 from ._update_delivery_task_response_body import UpdateDeliveryTaskResponseBody
 from ._update_delivery_task_response import UpdateDeliveryTaskResponse
+from ._update_digital_employee_skill_request import UpdateDigitalEmployeeSkillRequest
+from ._update_digital_employee_skill_response_body import UpdateDigitalEmployeeSkillResponseBody
+from ._update_digital_employee_skill_response import UpdateDigitalEmployeeSkillResponse
 from ._update_integration_policy_request import UpdateIntegrationPolicyRequest
 from ._update_integration_policy_response_body import UpdateIntegrationPolicyResponseBody
 from ._update_integration_policy_response import UpdateIntegrationPolicyResponse
@@ -947,6 +1004,9 @@ from ._update_service_record_response import UpdateServiceRecordResponse
 from ._update_subscription_request import UpdateSubscriptionRequest
 from ._update_subscription_response_body import UpdateSubscriptionResponseBody
 from ._update_subscription_response import UpdateSubscriptionResponse
+from ._update_transformer_request import UpdateTransformerRequest
+from ._update_transformer_response_body import UpdateTransformerResponseBody
+from ._update_transformer_response import UpdateTransformerResponse
 from ._update_umodel_request import UpdateUmodelRequest
 from ._update_umodel_response_body import UpdateUmodelResponseBody
 from ._update_umodel_response import UpdateUmodelResponse
@@ -1151,6 +1211,7 @@ from ._create_data_pipeline_response_body import CreateDataPipelineResponseBodyP
 from ._create_data_pipeline_response_body import CreateDataPipelineResponseBodyPipeline
 from ._create_delivery_task_request import CreateDeliveryTaskRequestSinkList
 from ._create_delivery_task_request import CreateDeliveryTaskRequestTags
+from ._create_digital_employee_skill_request import CreateDigitalEmployeeSkillRequestFiles
 from ._create_integration_policy_request import CreateIntegrationPolicyRequestEntityGroup
 from ._create_integration_policy_request import CreateIntegrationPolicyRequestTags
 from ._create_integration_policy_response_body import CreateIntegrationPolicyResponseBodyPolicy
@@ -1374,6 +1435,7 @@ from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDel
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasksSinkList
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasksTags
 from ._list_delivery_tasks_response_body import ListDeliveryTasksResponseBodyDeliveryTasks
+from ._list_digital_employee_skill_versions_response_body import ListDigitalEmployeeSkillVersionsResponseBodyData
 from ._list_digital_employee_skills_response_body import ListDigitalEmployeeSkillsResponseBodySkills
 from ._list_integration_policies_request import ListIntegrationPoliciesRequestTag
 from ._list_integration_policies_response_body import ListIntegrationPoliciesResponseBodyPoliciesBindResource
@@ -1552,6 +1614,7 @@ from ._update_data_pipeline_response_body import UpdateDataPipelineResponseBodyP
 from ._update_data_pipeline_response_body import UpdateDataPipelineResponseBodyPipelineSource
 from ._update_data_pipeline_response_body import UpdateDataPipelineResponseBodyPipeline
 from ._update_delivery_task_request import UpdateDeliveryTaskRequestSinkList
+from ._update_digital_employee_skill_request import UpdateDigitalEmployeeSkillRequestFiles
 from ._update_integration_policy_request import UpdateIntegrationPolicyRequestTags
 from ._update_managed_collector_request import UpdateManagedCollectorRequestTelemetry
 from ._update_managed_collector_response_body import UpdateManagedCollectorResponseBodyValidation
@@ -1854,6 +1917,9 @@ __all__ = [
     CreateDeliveryTaskRequest,
     CreateDeliveryTaskResponseBody,
     CreateDeliveryTaskResponse,
+    CreateDigitalEmployeeSkillRequest,
+    CreateDigitalEmployeeSkillResponseBody,
+    CreateDigitalEmployeeSkillResponse,
     CreateEntityStoreRequest,
     CreateEntityStoreResponseBody,
     CreateEntityStoreResponse,
@@ -1872,6 +1938,9 @@ __all__ = [
     CreateNotifyPolicyRequest,
     CreateNotifyPolicyResponseBody,
     CreateNotifyPolicyResponse,
+    CreateNotifyStrategyRequest,
+    CreateNotifyStrategyResponseBody,
+    CreateNotifyStrategyResponse,
     CreateOncallScheduleRequest,
     CreateOncallScheduleResponseBody,
     CreateOncallScheduleResponse,
@@ -1905,6 +1974,9 @@ __all__ = [
     CreateTicketRequest,
     CreateTicketResponseBody,
     CreateTicketResponse,
+    CreateTransformerRequest,
+    CreateTransformerResponseBody,
+    CreateTransformerResponse,
     CreateUmodelRequest,
     CreateUmodelResponseBody,
     CreateUmodelResponse,
@@ -1967,6 +2039,12 @@ __all__ = [
     DeleteDeliveryTaskRequest,
     DeleteDeliveryTaskResponseBody,
     DeleteDeliveryTaskResponse,
+    DeleteDigitalEmployeeRequest,
+    DeleteDigitalEmployeeResponseBody,
+    DeleteDigitalEmployeeResponse,
+    DeleteDigitalEmployeeSkillRequest,
+    DeleteDigitalEmployeeSkillResponseBody,
+    DeleteDigitalEmployeeSkillResponse,
     DeleteEntityPortraitRequest,
     DeleteEntityPortraitResponseBody,
     DeleteEntityPortraitResponse,
@@ -2025,6 +2103,12 @@ __all__ = [
     DeleteSubscriptionRequest,
     DeleteSubscriptionResponseBody,
     DeleteSubscriptionResponse,
+    DeleteThreadRequest,
+    DeleteThreadResponseBody,
+    DeleteThreadResponse,
+    DeleteTransformerRequest,
+    DeleteTransformerResponseBody,
+    DeleteTransformerResponse,
     DeleteUmodelRequest,
     DeleteUmodelResponseBody,
     DeleteUmodelResponse,
@@ -2044,21 +2128,36 @@ __all__ = [
     DescribeRegionsRequest,
     DescribeRegionsResponseBody,
     DescribeRegionsResponse,
+    DisableAlertEventIntegrationPolicyRequest,
+    DisableAlertEventIntegrationPolicyResponseBody,
+    DisableAlertEventIntegrationPolicyResponse,
     DisableMaintainWindowRequest,
     DisableMaintainWindowResponseBody,
     DisableMaintainWindowResponse,
     DisableNotifyPolicyRequest,
     DisableNotifyPolicyResponseBody,
     DisableNotifyPolicyResponse,
+    DisableNotifyStrategyRequest,
+    DisableNotifyStrategyResponseBody,
+    DisableNotifyStrategyResponse,
     DisableSubscriptionRequest,
     DisableSubscriptionResponseBody,
     DisableSubscriptionResponse,
+    DisableTransformerRequest,
+    DisableTransformerResponseBody,
+    DisableTransformerResponse,
+    EnableAlertEventIntegrationPolicyRequest,
+    EnableAlertEventIntegrationPolicyResponseBody,
+    EnableAlertEventIntegrationPolicyResponse,
     EnableMaintainWindowRequest,
     EnableMaintainWindowResponseBody,
     EnableMaintainWindowResponse,
     EnableNotifyPolicyRequest,
     EnableNotifyPolicyResponseBody,
     EnableNotifyPolicyResponse,
+    EnableNotifyStrategyRequest,
+    EnableNotifyStrategyResponseBody,
+    EnableNotifyStrategyResponse,
     EnableSubscriptionRequest,
     EnableSubscriptionResponseBody,
     EnableSubscriptionResponse,
@@ -2086,6 +2185,9 @@ __all__ = [
     GetAlertActionRequest,
     GetAlertActionResponseBody,
     GetAlertActionResponse,
+    GetAlertEventIntegrationPolicyRequest,
+    GetAlertEventIntegrationPolicyResponseBody,
+    GetAlertEventIntegrationPolicyResponse,
     GetBizTraceRequest,
     GetBizTraceResponseBody,
     GetBizTraceResponse,
@@ -2160,6 +2262,9 @@ __all__ = [
     GetNotifyPolicyRequest,
     GetNotifyPolicyResponseBody,
     GetNotifyPolicyResponse,
+    GetNotifyStrategyRequest,
+    GetNotifyStrategyResponseBody,
+    GetNotifyStrategyResponse,
     GetOncallScheduleRequest,
     GetOncallScheduleResponseBody,
     GetOncallScheduleResponse,
@@ -2274,6 +2379,9 @@ __all__ = [
     ListDeliveryTasksShrinkRequest,
     ListDeliveryTasksResponseBody,
     ListDeliveryTasksResponse,
+    ListDigitalEmployeeSkillVersionsRequest,
+    ListDigitalEmployeeSkillVersionsResponseBody,
+    ListDigitalEmployeeSkillVersionsResponse,
     ListDigitalEmployeeSkillsRequest,
     ListDigitalEmployeeSkillsResponseBody,
     ListDigitalEmployeeSkillsResponse,
@@ -2412,6 +2520,9 @@ __all__ = [
     ResendVerifyActivateRequest,
     ResendVerifyActivateResponseBody,
     ResendVerifyActivateResponse,
+    ResolveIncidentRequest,
+    ResolveIncidentResponseBody,
+    ResolveIncidentResponse,
     SearchContextRequest,
     SearchContextResponseBody,
     SearchContextResponse,
@@ -2437,6 +2548,12 @@ __all__ = [
     UpdateAlertActionRequest,
     UpdateAlertActionResponseBody,
     UpdateAlertActionResponse,
+    UpdateAlertEventIntegrationPolicyRequest,
+    UpdateAlertEventIntegrationPolicyResponseBody,
+    UpdateAlertEventIntegrationPolicyResponse,
+    UpdateAlertEventIntegrationPolicyTokenRequest,
+    UpdateAlertEventIntegrationPolicyTokenResponseBody,
+    UpdateAlertEventIntegrationPolicyTokenResponse,
     UpdateAlertNotifyTemplateRequest,
     UpdateAlertNotifyTemplateResponseBody,
     UpdateAlertNotifyTemplateResponse,
@@ -2469,6 +2586,9 @@ __all__ = [
     UpdateDeliveryTaskRequest,
     UpdateDeliveryTaskResponseBody,
     UpdateDeliveryTaskResponse,
+    UpdateDigitalEmployeeSkillRequest,
+    UpdateDigitalEmployeeSkillResponseBody,
+    UpdateDigitalEmployeeSkillResponse,
     UpdateIntegrationPolicyRequest,
     UpdateIntegrationPolicyResponseBody,
     UpdateIntegrationPolicyResponse,
@@ -2514,6 +2634,9 @@ __all__ = [
     UpdateSubscriptionRequest,
     UpdateSubscriptionResponseBody,
     UpdateSubscriptionResponse,
+    UpdateTransformerRequest,
+    UpdateTransformerResponseBody,
+    UpdateTransformerResponse,
     UpdateUmodelRequest,
     UpdateUmodelResponseBody,
     UpdateUmodelResponse,
@@ -2718,6 +2841,7 @@ __all__ = [
     CreateDataPipelineResponseBodyPipeline,
     CreateDeliveryTaskRequestSinkList,
     CreateDeliveryTaskRequestTags,
+    CreateDigitalEmployeeSkillRequestFiles,
     CreateIntegrationPolicyRequestEntityGroup,
     CreateIntegrationPolicyRequestTags,
     CreateIntegrationPolicyResponseBodyPolicy,
@@ -2941,6 +3065,7 @@ __all__ = [
     ListDeliveryTasksResponseBodyDeliveryTasksSinkList,
     ListDeliveryTasksResponseBodyDeliveryTasksTags,
     ListDeliveryTasksResponseBodyDeliveryTasks,
+    ListDigitalEmployeeSkillVersionsResponseBodyData,
     ListDigitalEmployeeSkillsResponseBodySkills,
     ListIntegrationPoliciesRequestTag,
     ListIntegrationPoliciesResponseBodyPoliciesBindResource,
@@ -3119,6 +3244,7 @@ __all__ = [
     UpdateDataPipelineResponseBodyPipelineSource,
     UpdateDataPipelineResponseBodyPipeline,
     UpdateDeliveryTaskRequestSinkList,
+    UpdateDigitalEmployeeSkillRequestFiles,
     UpdateIntegrationPolicyRequestTags,
     UpdateManagedCollectorRequestTelemetry,
     UpdateManagedCollectorResponseBodyValidation,
