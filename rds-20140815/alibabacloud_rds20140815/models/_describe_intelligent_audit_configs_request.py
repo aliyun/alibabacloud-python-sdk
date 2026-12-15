@@ -13,13 +13,13 @@ class DescribeIntelligentAuditConfigsRequest(DaraModel):
         next_token: str = None,
         region_id: str = None,
     ):
-        # The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE.
+        # The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE by default.
         self.audit_status = audit_status
-        # The list of instance IDs. Separate multiple IDs with commas. A maximum of 100 instances can be specified. If this parameter is left empty, the system discovers instances that have SQL assets enabled for the current account in the specified region.
+        # The list of instance IDs. Separate multiple IDs with commas. You can specify up to 100 instance IDs. If this parameter is left empty, the system discovers the instances for which SQL analysis is enabled in the current region under the current account.
         self.dbinstance_names = dbinstance_names
-        # The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100. The maximum value is 500.
+        # The maximum number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100 by default. The maximum value is 500.
         self.max_results = max_results
-        # The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response.
+        # The pagination cursor for discovery mode. Do not specify this parameter in the first request. For subsequent requests, pass the NextToken value returned in the response.
         self.next_token = next_token
         # The region ID. This parameter is required in discovery mode and recommended in specified instance mode.
         self.region_id = region_id

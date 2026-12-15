@@ -32,9 +32,9 @@ class QueryAuditLogsRequest(DaraModel):
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The list of returned fields.
+        # The list of fields to return.
         self.fields = fields
-        # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+        # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
         self.filter = filter
         # The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
         self.max_results = max_results
@@ -44,7 +44,7 @@ class QueryAuditLogsRequest(DaraModel):
         self.node_id = node_id
         # The list of sorting rules.
         self.order_by = order_by
-        # The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+        # The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -152,7 +152,7 @@ class QueryAuditLogsRequestOrderBy(DaraModel):
     ):
         # The sort direction. Valid values: asc and desc.
         self.direction = direction
-        # The sort field.
+        # The field by which to sort.
         self.field = field
 
     def validate(self):
@@ -260,11 +260,11 @@ class QueryAuditLogsRequestFilterFilters(DaraModel):
         operator: str = None,
         value: str = None,
     ):
-        # The field name allowed by the current schema. This field is not used by logical filter operators.
+        # The field name allowed by the current schema. This field is not used by logical Filter operators.
         self.field = field
-        # The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.
+        # The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions support only one level of scalar subconditions.
         self.operator = operator
-        # The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.
+        # The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.
         self.value = value
 
     def validate(self):

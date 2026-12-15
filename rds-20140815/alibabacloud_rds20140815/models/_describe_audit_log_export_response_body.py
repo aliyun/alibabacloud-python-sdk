@@ -33,7 +33,7 @@ class DescribeAuditLogExportResponseBody(DaraModel):
         self.exported_rows = exported_rows
         # The name of the exported file.
         self.file_name = file_name
-        # The size of the exported file. Unit: bytes.
+        # The size of the exported file, in bytes.
         self.file_size = file_size
         # The progress of the task. Valid values: 0 to 100.
         self.progress = progress

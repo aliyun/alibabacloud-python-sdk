@@ -15,9 +15,9 @@ class DescribeAuditDataFreshnessResponseBody(DaraModel):
     ):
         # The data integrity information.
         self.data_completeness = data_completeness
-        # The last check time.
+        # The time of the last check.
         self.last_checked_time = last_checked_time
-        # The last successful data lake ingestion time.
+        # The time of the last successful data lake ingestion.
         self.last_successful_ingestion_time = last_successful_ingestion_time
         # Id of the request
         self.request_id = request_id

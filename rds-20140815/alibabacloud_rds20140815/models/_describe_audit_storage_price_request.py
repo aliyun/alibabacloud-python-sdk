@@ -11,13 +11,13 @@ class DescribeAuditStoragePriceRequest(DaraModel):
         dbinstance_id: str = None,
         estimate_hours: int = None,
     ):
-        # The assumed storage capacity for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not specified, the latest billable usage sample is used. If no sample is available, the estimated cost is not returned.
+        # The assumed storage capacity used for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not passed, the most recent billable usage sample is used. If no sample is available, the estimated amount is not returned.
         self.assumed_storage_gb = assumed_storage_gb
-        # The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.
+        # The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The estimation duration, in hours. Valid values: 1 to 8760. Default value: 24. This parameter specifies the estimation interval when the capacity remains constant, not the actual billing cycle.
+        # The estimation duration, in hours. Valid values: 1 to 8760. Default value: 24. This parameter specifies the estimation interval assuming constant capacity, not the actual billing cycle.
         self.estimate_hours = estimate_hours
 
     def validate(self):

@@ -30,21 +30,21 @@ class DescribeAuditLogSchemaResponseBody(DaraModel):
         supports_dry_run: bool = None,
         supports_node_id: bool = None,
     ):
-        # The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
+        # The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.
         self.capability_version = capability_version
         # The list of audit fields.
         self.columns = columns
-        # The logical table name of SQL asset details.
+        # The logical table name for SQL analysis details.
         self.logical_table = logical_table
-        # The maximum number of aggregate metrics.
+        # The maximum number of aggregate measures.
         self.max_aggregate_measures = max_aggregate_measures
-        # The maximum number of aggregate results.
+        # The maximum number of aggregate result rows.
         self.max_aggregate_rows = max_aggregate_rows
         # The maximum depth of the filter tree.
         self.max_filter_depth = max_filter_depth
         # The maximum number of nodes in the filter tree.
         self.max_filter_nodes = max_filter_nodes
-        # The maximum total number of list filter values in the entire request.
+        # The maximum total number of filter values in the IN list for the entire request.
         self.max_in_values = max_in_values
         # The maximum page size.
         self.max_page_size = max_page_size
@@ -60,13 +60,13 @@ class DescribeAuditLogSchemaResponseBody(DaraModel):
         self.schema_version = schema_version
         # The list of supported aggregate functions.
         self.supported_aggregate_functions = supported_aggregate_functions
-        # The aggregate functions that allow attached filters.
+        # The aggregate functions that allow an attached filter.
         self.supported_filtered_aggregate_functions = supported_filtered_aggregate_functions
         # The list of supported time bucket granularities.
         self.supported_time_buckets = supported_time_buckets
-        # Indicates whether dry-run queries are supported.
+        # Indicates whether dry-run query estimation is supported.
         self.supports_dry_run = supports_dry_run
-        # Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+        # Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
         self.supports_node_id = supports_node_id
 
     def validate(self):
@@ -229,7 +229,7 @@ class DescribeAuditLogSchemaResponseBodyColumns(DaraModel):
         self.description = description
         # Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
         self.filterable = filterable
-        # Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+        # Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.
         self.groupable = groupable
         # The maximum number of UTF-8 bytes for a single text keyword.
         self.max_keyword_bytes = max_keyword_bytes
@@ -243,9 +243,9 @@ class DescribeAuditLogSchemaResponseBodyColumns(DaraModel):
         self.sensitive = sensitive
         # Indicates whether the column can be used as an OrderBy field.
         self.sortable = sortable
-        # The aggregate functions allowed for the field. This cannot be inferred from the global function list.
+        # The aggregate functions allowed for the field. You cannot infer this from the global function list.
         self.supported_aggregate_functions = supported_aggregate_functions
-        # The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
+        # The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
         self.supported_operators = supported_operators
         # The text match semantics.
         self.text_match_mode = text_match_mode

@@ -19,17 +19,17 @@ class DescribeIntelligentAuditConfigsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of instances that have SQL assets enabled.
+        # The number of instances for which SQL analysis is enabled.
         self.enabled_count = enabled_count
         # The number of instances that failed to be queried or configured.
         self.failed_count = failed_count
-        # The list of SQL asset configurations for instances.
+        # The list of SQL analysis configurations for instances.
         self.items = items
         # The cursor for the next page. An empty value indicates that the last page is reached.
         self.next_token = next_token
         # The number of instances returned on the current page.
         self.page_count = page_count
-        # The number of instances with configuration changes in progress.
+        # The number of instances whose configurations are being changed.
         self.pending_count = pending_count
         # The request ID.
         self.request_id = request_id
@@ -124,33 +124,33 @@ class DescribeIntelligentAuditConfigsResponseBodyItems(DaraModel):
         region_id: str = None,
         retention_cleanup_enabled: bool = None,
     ):
-        # The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
+        # The SQL analysis switch flag. This field is read separately from AuditStatus. Do not infer that SQL analysis is enabled based solely on a successful request.
         self.audit_enabled = audit_enabled
-        # The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
+        # The retention period of SQL analysis details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
         self.audit_retention_days = audit_retention_days
-        # The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
+        # The current status of SQL analysis. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the configuration is not complete.
         self.audit_status = audit_status
-        # The configuration update time. The value is a UNIX timestamp in milliseconds.
+        # The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
         self.config_updated_at = config_updated_at
         # The ID of the ApsaraDB RDS instance. The instance must belong to the current caller account.
         self.dbinstance_name = dbinstance_name
-        # The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
+        # The SQL analysis delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the name.
         self.delivery_mode = delivery_mode
-        # The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
+        # The database DPI engine identifier, such as mysql. Do not infer the availability of a specific DPI engine version based on this field.
         self.engine = engine
         # The error code of the current failed item or task. The actual returned value prevails.
         self.error_code = error_code
         # The error message of the current failed item or task. Retain the RequestId for troubleshooting.
         self.error_message = error_message
-        # Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
+        # Specifies whether to retain the original audit log delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
         self.keep_old_audit = keep_old_audit
-        # The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
+        # The ID of the most recent SQL analysis change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
         self.last_task_id = last_task_id
-        # The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
+        # The current pending or exception reason. An empty value does not independently prove that the task is complete.
         self.pending_reason = pending_reason
         # The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
         self.region_id = region_id
-        # The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
+        # The retention period cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
         self.retention_cleanup_enabled = retention_cleanup_enabled
 
     def validate(self):

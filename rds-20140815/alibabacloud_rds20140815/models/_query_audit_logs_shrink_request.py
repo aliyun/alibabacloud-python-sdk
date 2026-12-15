@@ -29,9 +29,9 @@ class QueryAuditLogsShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The list of returned fields.
+        # The list of fields to return.
         self.fields_shrink = fields_shrink
-        # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+        # The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
         self.filter_shrink = filter_shrink
         # The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
         self.max_results = max_results
@@ -41,7 +41,7 @@ class QueryAuditLogsShrinkRequest(DaraModel):
         self.node_id = node_id
         # The list of sorting rules.
         self.order_by_shrink = order_by_shrink
-        # The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+        # The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
         # 
         # This parameter is required.
         self.region_id = region_id
