@@ -20,7 +20,7 @@ class DescribeElasticityAssuranceAutoRenewAttributeRequest(DaraModel):
         self.private_pool_options = private_pool_options
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the elasticity assurance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID of the elasticity assurance service. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id

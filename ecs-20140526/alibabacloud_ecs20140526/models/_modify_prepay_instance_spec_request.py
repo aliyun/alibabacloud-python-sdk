@@ -32,12 +32,12 @@ class ModifyPrepayInstanceSpecRequest(DaraModel):
         # Specifies whether to enable automatic payment when you upgrade the instance type. Valid values:
         # 
         # - true: enables automatic payment.
-        # - false: generates the order without deducting fees.
+        # - false: generates an order without deducting fees.
         # 
         # Default value: true.
-        # > - When automatic payment is enabled, you must ensure that your payment method balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
-        # > - If your payment method balance is insufficient, you can set `AutoPay` to `false` to generate an unpaid order. Then, you can log on to the ECS console to complete the payment.
-        # > - If the `OperatorType` parameter is set to `downgrade`, the `AutoPay` parameter is ignored.
+        # > - If you set this parameter to true, make sure that the balance of your payment method is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+        # > - If the balance of your payment method is insufficient, set `AutoPay` to `false`. An unpaid order is generated, and you can log on to the ECS console to pay for the order.
+        # > - If `OperatorType` is set to `downgrade`, the `AutoPay` parameter is ignored.
         self.auto_pay = auto_pay
         # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
@@ -54,13 +54,13 @@ class ModifyPrepayInstanceSpecRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_type = instance_type
-        # Specifies whether to allow cross-cluster instance type upgrade. Valid values:
+        # Specifies whether to allow cross-cluster instance type upgrades. Valid values:
         # - true: yes.
         # - false: no.
         # 
         # Default value: false.
         # 
-        # If the `MigrateAcrossZone` parameter is set to `true` and you upgrade the ECS instance based on the returned information, take note of the following items:
+        # When the `MigrateAcrossZone` parameter is set to `true` and you upgrade the ECS instance based on the returned information, take note of the following items:
         # 
         # VPC-connected instances: For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when you upgrade a non-I/O optimized instance to an I/O optimized instance, the disk device names and software authorization codes of the ECS instance change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.
         self.migrate_across_zone = migrate_across_zone
@@ -69,11 +69,11 @@ class ModifyPrepayInstanceSpecRequest(DaraModel):
         # The operation type. Valid values:
         # >You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you specify this parameter, follow these rules:
         # 
-        # - upgrade: upgrades the instance type. Make sure that your payment method balance is sufficient.
+        # - upgrade: upgrades the instance type. Make sure that the balance of your payment method is sufficient.
         # 
-        # - downgrade: downgrades the instance type. If the instance type specified by `InstanceType` is lower than the current instance type, set `OperatorType` to `downgrade`.
+        # - downgrade: downgrades the instance type. When the instance type specified in `InstanceType` is lower than the current instance type, set `OperatorType` to `downgrade`.
         # 
-        # >For precautions about upgrading or downgrading instance types, see the preceding operation description section.
+        # >For precautions on upgrading or downgrading the instance type, see the preceding operation description section.
         self.operator_type = operator_type
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -87,7 +87,7 @@ class ModifyPrepayInstanceSpecRequest(DaraModel):
         # 
         # Default value: false.
         # 
-        # > If the instance is in the **Stopped** state, it remains in the Stopped state and no action is performed even if you set `RebootWhenFinished` to `true`.
+        # > If the instance is in the **Stopped** state, it remains in this state and no operations are performed even if you set RebootWhenFinished to true.
         self.reboot_when_finished = reboot_when_finished
         # The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
@@ -278,7 +278,7 @@ class ModifyPrepayInstanceSpecRequestSystemDisk(DaraModel):
         # 
         # - cloud_efficiency: ultra disk.
         # - cloud_ssd: standard SSD.
-        # >This parameter is valid only when you upgrade from a [retired instance type](https://help.aliyun.com/document_detail/55263.html) to a [normally sold instance family](https://help.aliyun.com/document_detail/25378.html) and upgrade a non-I/O optimized instance type to an I/O optimized instance type.
+        # >This parameter is valid only when you upgrade from a [retired instance type](https://help.aliyun.com/document_detail/55263.html) to an [instance family that is normally sold](https://help.aliyun.com/document_detail/25378.html) and change a non-I/O optimized instance type to an I/O optimized instance type.
         self.category = category
 
     def validate(self):

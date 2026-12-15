@@ -18,17 +18,17 @@ class UnassignIpv6AddressesRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IPv6 addresses to be revoked. Valid values of N: 1 to 10.
+        # The IPv6 addresses to be unassigned. Valid values of N: 1 to 10.
         self.ipv_6address = ipv_6address
-        # The IPv6 prefixes to be revoked. Valid values of N: 1 to 10.
+        # The IPv6 prefixes to be reclaimed. Valid values of N: 1 to 10.
         self.ipv_6prefix = ipv_6prefix
-        # The ID of the elastic network interface controller (NIC).
+        # The ID of the network interface controller (NIC).
         # 
         # This parameter is required.
         self.network_interface_id = network_interface_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the elastic network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID of the network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id

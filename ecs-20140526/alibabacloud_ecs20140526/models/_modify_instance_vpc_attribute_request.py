@@ -21,7 +21,7 @@ class ModifyInstanceVpcAttributeRequest(DaraModel):
     ):
         # The instance ID.
         # 
-        # > When you call this operation, the ECS instance must be in the **Stopped** (`Stopped`) state. For other restrictions on the instance, read the **Operation description** section carefully.
+        # > When you call this operation, the ECS instance must be in the **Stopped** (`Stopped`) state. For other limits on the instance, read the **Operation description** section carefully.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -29,29 +29,29 @@ class ModifyInstanceVpcAttributeRequest(DaraModel):
         self.owner_id = owner_id
         # The new private IP address.
         # 
-        # > The PrivateIpAddress parameter depends on VSwitchId. The specified IP address must be within the CIDR block of the vSwitch.
+        # > The PrivateIpAddress parameter depends on the VSwitchId parameter. The specified IP address must fall within the CIDR block of the vSwitch.
         # 
-        # Default value: If this parameter is not specified, an IP address is randomly assigned from the CIDR block of the vSwitch.
+        # Default value: If you do not specify this parameter, an IP address is randomly assigned from the CIDR block of the vSwitch.
         self.private_ip_address = private_ip_address
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The list of security group IDs that the instance joins after the VPC is modified. This parameter is required only when the VpcId parameter is specified.
+        # The list of security group IDs to which the instance is added after its VPC is modified. This parameter is required only when the VpcId parameter is specified.
         # 
-        # - The VPC of the security group must match the target VPC.
-        # - Specifies the list of security groups that the instance joins after the modification. You can specify one or more security groups. The number of security groups is subject to the limit on the number of security groups that an instance can join. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
-        # - All security groups in the list must be of the same type.
-        # - Switching between security group types is supported.
-        #           When an ECS instance switches between security group types, make sure that you understand the differences in the security group rule configurations of the two security group types to avoid affecting the instance network. For more information, see [Security group overview](https://help.aliyun.com/document_detail/25387.html).
+        # - The VPC to which the security groups belong must be the same as the destination VPC.
+        # - You can specify one or more security groups to which the instance is added after the modification. The number of security groups is subject to the limits on the number of security groups to which an instance can be added. For more information about the limits, see [Limits](~~25412#SecurityGroupQuota1~~).
+        # - The security groups in the list must be of the same type.
+        # - You can switch the type of the security groups.
+        #           When you switch the security group type for an ECS instance, you must fully understand the differences in the configuration of the security group rules for the two types of security groups to avoid affecting the network of the instance. For more information, see [Overview of security groups](https://help.aliyun.com/document_detail/25387.html).
         self.security_group_id = security_group_id
         # The vSwitch ID.
         # 
         # - If the specified ID is the current vSwitch of the instance, the vSwitch of the instance remains unchanged.
-        # - If the specified ID is a new vSwitch and the VpcId parameter is not specified, the new and original vSwitches must belong to the same zone and the same VPC.
-        # - If the VpcId parameter is specified, the vSwitch ID specified in this parameter must belong to the VpcId and must be in the same zone as the original vSwitch.
+        # - If the specified ID is a new vSwitch and the VpcId parameter is empty, the old and new vSwitches must belong to the same zone and the same VPC.
+        # - If the VpcId parameter is not empty, the specified vSwitch ID must belong to the VPC specified by VpcId and be in the same zone as the original vSwitch.
         # 
         # This parameter is required.
         self.v_switch_id = v_switch_id
-        # The target VPC ID.
+        # The destination VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):

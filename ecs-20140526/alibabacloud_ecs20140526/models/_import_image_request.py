@@ -33,61 +33,62 @@ class ImportImageRequest(DaraModel):
     ):
         # The system architecture. Valid values: 
         # 
-        # - i386.
-        # - x86_64.
-        # - arm64.
+        # - i386
+        # - x86_64
+        # - arm64
         # 
         # Default value: x86_64.
         self.architecture = architecture
         # The boot mode of the image. Valid values:
         # 
-        # - BIOS: Basic Input/Output System (BIOS) boot mode.
-        # - UEFI: Unified Extensible Firmware Interface (UEFI) boot mode.
+        # - BIOS: BIOS boot mode.
+        # - UEFI: UEFI boot mode.
         # 
-        # Default value: BIOS. If `Architecture=arm64`, the default value is UEFI, and only UEFI can be specified.
+        # Default value: BIOS. If Architecture is set to `arm64`, the default value is UEFI, and only UEFI is supported.
         # 
         # <notice>
         # 
-        # To prevent instances from failing to start due to an unsupported boot mode, make sure that you understand the boot mode supported by the target image before you specify this parameter. For more information about image boot modes, see [Image boot modes](~~2244655#b9caa9b8bb1wf~~).
+        # To prevent instances from failing to start due to an unsupported boot mode, make sure that you understand the boot modes supported by the target image before you specify this parameter. For more information about image boot modes, see [Image boot modes](~~2244655#b9caa9b8bb1wf~~).
         # 
         # </notice>
         self.boot_mode = boot_mode
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The description of the image. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         self.description = description
         # The image detection strategy. If this parameter is not specified, detection is not triggered. Only the Standard detection mode is supported.
         # 
-        # >Most Linux/Windows versions are supported. For more information about image detection items and operating system limitations, see [Overview of image detection](https://help.aliyun.com/document_detail/439819.html) and [Operating system limitations for image detection](https://help.aliyun.com/document_detail/475800.html).
+        # > Most Linux and Windows versions are currently supported. For more information about image detection items and operating system limits, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html) and [Operating system limits for image detection](https://help.aliyun.com/document_detail/475800.html).
         self.detection_strategy = detection_strategy
-        # The information list of the custom image to create.
+        # The disk mapping information of the custom image.
         self.disk_device_mapping = disk_device_mapping
-        # Specifies whether to perform only a dry run. Valid values:
+        # Specifies whether to perform a dry run on the request. Valid values:
         # 
-        # - true: performs only a dry run. The system checks the request for potential issues, including the AccessKey validity, the authorization of the Resource Access Management (RAM) user, and required parameters. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
-        # - false: performs a dry run and sends the Normal request. If the check succeeds, a 2XX HTTP status code is returned and the operation is performed.
+        # - true: The system sends a check request without querying the resource status. The check items include whether the AccessKey pair is valid, whether the authorization of the Resource Access Management (RAM) user is valid, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # - false: The system sends a normal request. After the check succeeds, the system returns a 2XX HTTP status code and directly queries the resource status.
         # 
         # Default value: false.
         self.dry_run = dry_run
-        # The image feature-related properties.
+        # The feature-related properties of the image.
         self.features = features
-        # The image name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), or hyphens (-).
+        # The image name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
         self.image_name = image_name
-        # The license type. This parameter specifies the authorization mode when instances are created by calling [RunInstances](https://help.aliyun.com/document_detail/2679677.html) with this image. This value takes effect only for Windows Server images. Valid values:
-        # - Aliyun: Uses the Alibaba Cloud official license. After the instance starts, the system attempts to automatically connect to the Alibaba Cloud KMS server for activation. The billing for the instance includes the Windows Server license fee.
-        # - BYOL: Bring Your Own License. After the instance starts, Alibaba Cloud does not automatically activate it. You must manually activate it by using your own valid license key. The billing for the instance does not include the Windows Server license fee.
+        # The license type, which specifies the licensing mode when an instance is created from the image by calling the RunInstances operation. This parameter is valid only for Windows Server images. Valid values:
+        # - Aliyun: Alibaba Cloud official license. After the instance is started, the system automatically connects to the Alibaba Cloud KMS server for activation. The billing of the instance includes the Windows Server license fee.
+        # - BYOL: Bring Your Own License. After the instance is started, Alibaba Cloud does not automatically activate it. You must manually activate it by using your own valid license key. The billing of the instance does not include the Windows Server license fee.
         # 
         # Default value: Aliyun.
+        # [RunInstances](https://help.aliyun.com/document_detail/2679677.html)
         self.license_type = license_type
         # The operating system type. Valid values: 
         # 
-        # - windows. You must also set `LicenseType`.
-        # - linux.
+        # - windows: You must also specify the LicenseType parameter.
+        # - linux
         # 
         # Default value: linux.
         self.ostype = ostype
         self.owner_id = owner_id
-        # The operating system distribution. Valid values: 
+        # The operating system version. Valid values: 
         # - Aliyun
         # - Anolis
         # - CentOS
@@ -118,23 +119,24 @@ class ImportImageRequest(DaraModel):
         # 
         # Default value: Others Linux.
         self.platform = platform
-        # The region ID of the source custom image. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID of the source custom image. You can call the DescribeRegions operation to query the most recent region list.
+        # [DescribeRegions](https://help.aliyun.com/document_detail/25609.html)
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the enterprise resource group to which the imported image belongs.
+        # The ID of the resource group to which the imported image belongs.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The name of the RAM role used to import the image.
         self.role_name = role_name
-        # The Alibaba Cloud Resource Name (ARN) of the CloudBox, which uniquely identifies the cloud storage location.
+        # The Alibaba Cloud Resource Name (ARN) of the CloudBox resource, which is used to uniquely identify the cloud storage location.
         # 
-        # >You need to specify this parameter only when you import an image file from OSS on CloudBox. If you are not using OSS on CloudBox, do not set this parameter. For more information, see [What is OSS on CloudBox](https://help.aliyun.com/document_detail/430190.html).
+        # > You only need to specify this parameter when you import an image file from OSS on CloudBox. If you do not use OSS on CloudBox, you do not need to specify this parameter. For more information, see [What is OSS on CloudBox?](https://help.aliyun.com/document_detail/430190.html).
         # 
-        # The correct ARN format is: `arn:acs:cloudbox:{RegionId}:{AliUid}:cloudbox/{CloudBoxId}`, where `{RegionId}` is the region ID where the CloudBox resides, `{AliUid}` is the Alibaba Cloud account ID, and `{CloudBoxId}` is the CloudBox ID.
+        # The correct ARN format is `arn:acs:cloudbox:{RegionId}:{AliUid}:cloudbox/{CloudBoxId}`, where `{RegionId}` is the region ID of the CloudBox, `{AliUid}` is the Alibaba Cloud account ID, and `{CloudBoxId}` is the CloudBox ID.
         self.storage_location_arn = storage_location_arn
-        # The tag list of the image.
+        # The list of tags for the image.
         self.tag = tag
 
     def validate(self):
@@ -297,9 +299,9 @@ class ImportImageRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the image. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key of the image. N ranges from 1 to 20. If this parameter is specified, it cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the image. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot start with `acs:`. It cannot contain `http://` or `https://`.
+        # The tag value of the image. N ranges from 1 to 20. If this parameter is specified, it can be an empty string. It can be up to 128 characters in length and cannot start with `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):
@@ -335,17 +337,23 @@ class ImportImageRequestFeatures(DaraModel):
         nvme_support: str = None,
     ):
         # The metadata access mode of the image. Valid values:
-        # - v1: When you create an ECS instance from this image, you cannot set the metadata access mode to "hardened mode only".
-        # - v2: When you create an ECS instance from this image, you can set the metadata access mode to "hardened mode only".
+        # - v1: When you create an ECS instance from this image, you cannot set the metadata access mode to "Reinforced mode only".
+        # - v2: When you create an ECS instance from this image, you can set the metadata access mode to "Reinforced mode only".
         # 
         # Default value: v1.
         self.imds_support = imds_support
-        # Specifies whether the image supports NVMe.
+        # Specifies whether the image supports NVMe. Valid values:
         # 
-        # - supported: The image has the NVMe driver installed.
-        # - unsupported: The image does not have the NVMe driver installed.
-        # - If this parameter is not specified or the value is empty, the default value is unsupported.
-        # > By default, imported images are considered as not supporting the NVMe protocol. If you plan to run the image on instance types that support NVMe (such as c8i and r9i), make sure that the image has a built-in NVMe driver and explicitly set this parameter to supported.
+        # - supported: The NVMe driver is installed in the image.
+        # - unsupported: The NVMe driver is not installed in the image.
+        # - If this parameter is not specified or is empty, the default value is unsupported.
+        # > By default, imported images are considered not to support the NVMe protocol. If you plan to run the image on NVMe-supported instance types (such as c8i and r9i), make sure that the NVMe driver is built into the image and explicitly set this parameter to supported.
+        # 
+        # <notice>
+        # 
+        # Windows 8.1 and Windows Server 2012 R2 and later versions have built-in NVMe drivers, and the feature completeness continues to evolve with newer versions. When you import a Windows image, if the NVMe driver is installed in the image, we recommend that you explicitly set this parameter to supported.
+        # 
+        # </notice>
         self.nvme_support = nvme_support
 
     def validate(self):
@@ -386,42 +394,42 @@ class ImportImageRequestDiskDeviceMapping(DaraModel):
     ):
         # The device name of DiskDeviceMapping.N.Device in the custom image.
         # 
-        # > This parameter will be deprecated. For better code compatibility, do not use this parameter.
+        # > This parameter will be deprecated. To improve code compatibility, we recommend that you do not use this parameter.
         self.device = device
         # The size of the custom image. Unit: GiB.
         # 
-        # The space consists of the system disk and data disks. Make sure that the system disk space is greater than or equal to the size of the imported image file. Valid values:
+        # The storage space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:
         # 
-        # - When N=1, the value indicates the system disk. Valid values: 1 GiB to 2048 GiB.
-        # - When N=2 to 17, the value indicates a data disk. Valid values: 1 GiB to 2048 GiB.
+        # - When N is 1, it indicates the system disk. Valid values: 1 to 2048.
+        # - When N ranges from 2 to 17, it indicates a data disk. Valid values: 1 to 2048.
         # 
-        # After you upload the source image file to OSS, you can view the image file size in the OSS bucket.
+        # After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.
         # 
-        # >This parameter will be deprecated. For better compatibility, use `DiskDeviceMapping.N.DiskImageSize` instead.
+        # > This parameter will be deprecated. To improve compatibility, use the DiskDeviceMapping.N.DiskImageSize parameter.
         self.disk_im_size = disk_im_size
-        # The space size of the custom image after the image is imported.
+        # The size of the custom image after the image is imported.
         # 
-        # The space consists of the system disk and data disks. Make sure that the system disk space is greater than or equal to the size of the imported image file. Valid values:
+        # The storage space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:
         # 
-        # - When N=1, the value indicates the system disk. Valid values: 1 GiB to 2048 GiB.
-        # - When N=2 to 17, the value indicates a data disk. Valid values: 1 GiB to 2048 GiB.
+        # - When N is 1, it indicates the system disk. Valid values: 1 to 2048.
+        # - When N ranges from 2 to 17, it indicates a data disk. Valid values: 1 to 2048.
         # 
-        # After you upload the source image file to OSS, you can view the image file size in the OSS bucket.
+        # After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.
         self.disk_image_size = disk_image_size
         # The image format. Valid values:
         # 
-        # - RAW.
-        # - VHD.
-        # - QCOW2.
-        # - VMDK (in invitational preview).
+        # - RAW
+        # - VHD
+        # - QCOW2
+        # - VMDK (in invitational preview)
         # 
-        # Default value: empty, which indicates that Alibaba Cloud automatically detects the image format and uses the detected format.
+        # Default value: none. This indicates that Alibaba Cloud automatically detects the image format, and the detected format prevails.
         self.format = format
         # The OSS bucket where the image file is stored.
         # 
-        # > Before importing an image to this OSS bucket for the first time, add the RAM authorization policy as described in the **Operation description** section of this topic. Otherwise, the `NoSetRoletoECSServiceAccount` error is reported.
+        # > Before you import an image to this OSS bucket for the first time, add the RAM authorization policy as described in the **Operation description** section of this topic. Otherwise, the `NoSetRoletoECSServiceAccount` error is returned.
         self.ossbucket = ossbucket
-        # The name (key) of the image file stored in the OSS bucket after the image is uploaded to OSS.
+        # The name (key) of the image file saved in the OSS bucket after the image is uploaded.
         self.ossobject = ossobject
 
     def validate(self):

@@ -17,9 +17,9 @@ class ModifyDiskSpecResponseBody(DaraModel):
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id
-        # The ID of the disk specification change task.
+        # The task ID of the disk specification change.
         # 
-        # > This parameter is not returned if you only modify the performance level (PL) of an ESSD.
+        # > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).
         self.task_id = task_id
 
     def validate(self):

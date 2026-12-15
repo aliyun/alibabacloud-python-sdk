@@ -19,16 +19,16 @@ class DescribeSnapshotsResponseBody(DaraModel):
     ):
         # The pagination token for the next query.
         self.next_token = next_token
-        # > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+        # > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
         self.page_number = page_number
-        # > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+        # > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         self.snapshots = snapshots
         # The total number of snapshots.
         # 
-        # > When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.
+        # > When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.
         self.total_count = total_count
 
     def validate(self):

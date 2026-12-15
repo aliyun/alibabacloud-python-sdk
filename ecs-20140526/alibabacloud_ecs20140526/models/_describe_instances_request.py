@@ -54,14 +54,14 @@ class DescribeInstancesRequest(DaraModel):
         zone_id: str = None,
     ):
         self.filter = filter
-        # The list of additional attributes of the instance.
+        # The additional attributes of the instance.
         self.additional_attributes = additional_attributes
         # > This parameter is in invitational preview and is not supported.
         self.device_available = device_available
         # Specifies whether to perform only a dry run on the request. Valid values:
         # 
-        # - true: performs a dry run and does not query resources. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  
-        # - false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and resources are queried. 
+        # - true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, the authorization status of the RAM user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  
+        # - false: sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are directly queried. 
         # 
         # Default value: false.
         self.dry_run = dry_run
@@ -78,18 +78,18 @@ class DescribeInstancesRequest(DaraModel):
         self.http_endpoint = http_endpoint
         # > This parameter is not available.
         self.http_put_response_hop_limit = http_put_response_hop_limit
-        # Specifies whether to forcibly use the security access mode (IMDSv2) to access instance metadata. Valid values:
-        # - optional: does not forcibly use the security access mode.
-        # - required: forcibly uses the security access mode. After you set this value, you cannot access instance metadata in normal mode.
+        # Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
+        # - optional: does not forcibly use the security hardening mode.
+        # - required: forcibly uses the security hardening mode. After you set this parameter to required, you cannot access instance metadata in normal mode.
         # 
         # Default value: optional.
-        # > For more information about the modes of accessing instance metadata, see [Modes of accessing instance metadata](https://help.aliyun.com/document_detail/150575.html).
+        # > For more information about the modes of accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
         self.http_tokens = http_tokens
         # The image ID.
         self.image_id = image_id
-        # The internal IP addresses of instances in the classic network. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
+        # The internal IP addresses of classic network-connected instances. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
         # 
-        # > - The classic network feature is retired. For more information, see [retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+        # > - The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
         self.inner_ip_addresses = inner_ip_addresses
         # The billing method of the instance. Valid values: 
         #          
@@ -103,7 +103,7 @@ class DescribeInstancesRequest(DaraModel):
         # The network type of the instance. Valid values:
         # 
         # - vpc: VPC.
-        # - classic: classic network. The classic network feature is retired. For more information, see [retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+        # - classic: classic network. The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
         self.instance_network_type = instance_network_type
         # The instance type.
         self.instance_type = instance_type
@@ -114,12 +114,12 @@ class DescribeInstancesRequest(DaraModel):
         # - PayByBandwidth: pay-by-bandwidth.
         # - PayByTraffic: pay-by-traffic.
         # 
-        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
         self.internet_charge_type = internet_charge_type
         # Specifies whether the instance is I/O optimized. Valid values:
         # 
-        # - true: yes.
-        # - false: no.
+        # - true: Yes.
+        # - false: No.
         self.io_optimized = io_optimized
         # The IPv6 address specified for the Elastic Network Interface (ENI).
         self.ipv_6address = ipv_6address
@@ -129,7 +129,7 @@ class DescribeInstancesRequest(DaraModel):
         # 
         # - financial: The resource is locked due to overdue payments.
         # 
-        # - security: The resource is locked due to security reasons.
+        # - security: The resource is locked for security reasons.
         # 
         # - Recycling: The spot instance is locked and pending release.
         # 
@@ -137,7 +137,7 @@ class DescribeInstancesRequest(DaraModel):
         # 
         # - refunded: The resource is locked due to a refund.
         self.lock_reason = lock_reason
-        # The number of entries per page for a paged query. Maximum value: 100.
+        # The number of entries per page in a paged query. Maximum value: 100.
         # 
         # Default values:
         # 
@@ -146,15 +146,15 @@ class DescribeInstancesRequest(DaraModel):
         self.max_results = max_results
         # > This parameter is in invitational preview and is not supported.
         self.need_sale_cycle = need_sale_cycle
-        # The query token. The value is the `NextToken` parameter value returned by the previous API call.
+        # The pagination token. The value is the `NextToken` parameter value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # > This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.
+        # > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
         self.page_number = page_number
-        # > This parameter will be retired soon. We recommend that you use NextToken and MaxResults to perform paged query operations.
+        # > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
         self.page_size = page_size
-        # The private IP addresses of instances in a VPC. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
+        # The private IP addresses of VPC-connected instances. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
         self.private_ip_addresses = private_ip_addresses
         # The public IP addresses of the instance. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
         self.public_ip_addresses = public_ip_addresses
@@ -164,7 +164,7 @@ class DescribeInstancesRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the enterprise resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+        # The ID of the resource group to which the instance belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
         # 
         # > Filtering by the default resource group is not supported.
         self.resource_group_id = resource_group_id
@@ -174,17 +174,17 @@ class DescribeInstancesRequest(DaraModel):
         self.security_group_id = security_group_id
         # The instance status. Valid values: 
         # 
-        # - Pending: creating.
-        # - Running: running.
-        # - Starting: starting.
-        # - Stopping: stopping.
-        # - Stopped: stopped.
+        # - Pending: The instance is being created.
+        # - Running: The instance is running.
+        # - Starting: The instance is starting.
+        # - Stopping: The instance is being stopped.
+        # - Stopped: The instance is stopped.
         self.status = status
         # The tags.
         self.tag = tag
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the virtual private cloud (VPC).
         self.vpc_id = vpc_id
         # The zone ID.
         self.zone_id = zone_id
@@ -480,7 +480,7 @@ class DescribeInstancesRequestTag(DaraModel):
     ):
         # The tag key of the instance. Valid values of N: 1 to 20.
         # 
-        # When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+        # If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached with all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
         self.key = key
         # The tag value of the instance. Valid values of N: 1 to 20.
         self.value = value
@@ -517,9 +517,9 @@ class DescribeInstancesRequestFilter(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The filter key used when querying resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
+        # The filter key used to query resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
         self.key = key
-        # The filter value used when querying resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
+        # The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
         self.value = value
 
     def validate(self):

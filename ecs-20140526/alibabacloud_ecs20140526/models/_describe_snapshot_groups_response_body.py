@@ -14,7 +14,7 @@ class DescribeSnapshotGroupsResponseBody(DaraModel):
         request_id: str = None,
         snapshot_groups: main_models.DescribeSnapshotGroupsResponseBodySnapshotGroups = None,
     ):
-        # The pagination token for the next query.
+        # The token for the next query.
         # 
         # > If this value is empty, no more data is returned.
         self.next_token = next_token

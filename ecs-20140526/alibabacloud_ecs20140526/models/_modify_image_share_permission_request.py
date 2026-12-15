@@ -21,25 +21,25 @@ class ModifyImageSharePermissionRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The Alibaba Cloud account ID for shared image authorization. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud account IDs at a time, the system processes only the first 10 account IDs and ignores the rest.
+        # The Alibaba Cloud account ID for the shared image authorization. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud accounts at a time, the system processes only the first 10 accounts and ignores the rest.
         self.add_account = add_account
-        # Specifies whether to only precheck the request. Valid values:
+        # Specifies whether to perform only a dry run on the request. Valid values:
         # 
-        # - true: sends a precheck request without modifying the image sharing permissions. If the check passes, the DryRunOperation error code is returned.
-        # - false: sends a regular request and modifies the image sharing permissions if the check passes.
+        # - true: Performs a dry run without modifying the image sharing permissions. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # - false: Performs a regular request. If the request passes the check, the image sharing permissions are modified.
         # 
         # Default value: false.
         self.dry_run = dry_run
         # The ID of the custom image to be shared.
         # 
-        # >Notice: Images with service key encryption can no longer be shared. Only images encrypted by using a customer master key (CMK) can be shared. An error is reported if you attempt to share an image with service key encryption.
+        # >Notice: Images encrypted by using a service key are no longer supported for sharing. Only images encrypted by using a customer master key (CMK) can be shared. An error is reported if you attempt to share an image encrypted by using a service key.
         # 
         # This parameter is required.
         self.image_id = image_id
-        # Specifies whether to publish or unpublish the community image. Valid values:
+        # Specifies whether to publish or unpublish the image as a community image. Valid values:
         # 
-        # - true: publishes the image as a community image.
-        # - false: unpublishes the image and changes it to a regular image. If the image is already a regular image, no changes are made.
+        # - true: Publishes the image as a community image.
+        # - false: Unpublishes the image and reverts it to a regular image. If the image is already a regular image, no changes are made.
         # 
         # Default value: false.
         self.is_public = is_public
@@ -51,7 +51,7 @@ class ModifyImageSharePermissionRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The Alibaba Cloud account ID to delete from image sharing. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud account IDs at a time, the system processes only the first 10 account IDs and ignores the rest.
+        # The Alibaba Cloud account ID from which you want to delete the image sharing. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud accounts at a time, the system processes only the first 10 accounts and ignores the rest.
         self.remove_account = remove_account
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

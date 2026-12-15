@@ -24,7 +24,7 @@ class ModifyDiskSpecRequest(DaraModel):
         self.destination_zone_id = destination_zone_id
         # The new category of the disk. Valid values:
         # 
-        # - cloud_essd: ESSD.
+        # - cloud_essd: enterprise SSD.
         # - cloud_auto: ESSD AutoPL disk.
         # - cloud_ssd: standard SSD.
         # <props="china">
@@ -34,43 +34,43 @@ class ModifyDiskSpecRequest(DaraModel):
         # 
         # Default value: null, which indicates that no specification change is performed on the disk.
         # 
-        # > - The preceding valid values are listed in descending order of disk performance. If the specified disk is a subscription disk, you cannot downgrade the disk.
+        # > - The preceding valid values are listed in descending order of disk performance. If the specified disk is a subscription disk, you cannot downgrade the disk category.
         # 
         # <props="china">
-        # - ESSD Entry disks can only be changed to ESSDs and ESSD AutoPL disks. For more information, see [Change the category of a disk](https://help.aliyun.com/document_detail/161980.html).
+        # - ESSD Entry disks support specification changes only to enterprise SSDs and ESSD AutoPL disks. For more information, see [Change the category of a disk](https://help.aliyun.com/document_detail/161980.html).
         self.disk_category = disk_category
         # The ID of the disk.
         # 
         # This parameter is required.
         self.disk_id = disk_id
-        # Specifies whether to perform a dry run on the request. Valid values:
+        # Specifies whether to only precheck the request. Valid values:
         # 
-        # * true: performs a dry run. The system checks whether required parameters are specified, the request format is valid, and the business limits and ECS inventory are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # * true: The request is prechecked but not executed. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
         # 
-        # * false: performs a dry run and sends the request. If the request passes the dry run, a 2xx HTTP status code is returned and the disk specifications are changed or the ESSD performance level is modified.
+        # * false: The request is prechecked and executed. If the request passes the precheck, a 2xx HTTP status code is returned and the disk specifications are changed or the ESSD performance level is modified.
         # 
         # Default value: false.
         self.dry_run = dry_run
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The disk performance control parameters.
+        # The performance control parameters of the disk.
         self.performance_control_options = performance_control_options
-        # The performance level (PL) of an ESSD. Valid values:
+        # The performance level (PL) of an enterprise SSD disk (not a standard SSD). Valid values:
         # 
-        # - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
-        # - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
-        # - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
-        # - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
+        # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+        # - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+        # - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
+        # - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
         # 
         # Default value: PL1.
         self.performance_level = performance_level
-        # The provisioned read/write IOPS of the ESSD AutoPL disk.
+        # Specifies the provisioned read and write IOPS for the ESSD AutoPL disk.
         # 
-        # Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
+        # Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}.
         # 
-        # Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
+        # Baseline performance = min{1,800 + 50 × capacity, 50,000}.
         # 
-        # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+        # > This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned configurations of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
         self.provisioned_iops = provisioned_iops
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -164,7 +164,7 @@ class ModifyDiskSpecRequestPerformanceControlOptions(DaraModel):
         recover: str = None,
         throughput: int = None,
     ):
-        # The target IOPS of the disk. You can modify the IOPS only for disks in dedicated block storage clusters.
+        # The target IOPS of the disk. You can only modify the IOPS of disks in dedicated block storage clusters.
         # 
         # Valid values: 900 to the maximum IOPS of a single disk. Step: 100.
         # 
@@ -172,11 +172,11 @@ class ModifyDiskSpecRequestPerformanceControlOptions(DaraModel):
         self.iops = iops
         # Resets the disk performance. This parameter is supported only for disks in dedicated block storage clusters.
         # 
-        # After this parameter is specified, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.
+        # If you specify this parameter, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.
         # 
         # Currently, you can only set this parameter to All, which resets the disk IOPS and throughput to their initial values.
         self.recover = recover
-        # The target throughput of the disk. You can modify the throughput only for disks in dedicated block storage clusters. Unit: MB/s.
+        # The target throughput of the disk. Unit: MB/s. You can only modify the throughput of disks in dedicated block storage clusters.
         # 
         # Valid values: 60 to the maximum throughput of a single disk.
         # 

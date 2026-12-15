@@ -22,31 +22,31 @@ class DescribeDeploymentSetsRequest(DaraModel):
         strategy: str = None,
         type: str = None,
     ):
-        # The IDs of deployment sets. The value can be a JSON array that consists of multiple deployment set IDs in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. A maximum of 100 IDs are supported. Separate multiple IDs with commas (,).
+        # The IDs of the deployment sets. The value can be a JSON array that consists of multiple deployment set IDs, in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. You can specify up to 100 IDs. Separate multiple IDs with commas (,).
         self.deployment_set_ids = deployment_set_ids
-        # The name of the deployment set. The name must be 2 to 128 characters in length and can contain characters that are categorized as letter in Unicode, including English letters, Chinese characters, and digits. The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+        # The name of the deployment set. The name must be 2 to 128 characters in length and can contain letters in the Unicode Letter category, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.deployment_set_name = deployment_set_name
-        # > This parameter is deprecated.
+        # > **[Deprecated]** This parameter is deprecated.
         self.domain = domain
-        # > This parameter is deprecated.
+        # > **[Deprecated]** This parameter is deprecated.
         self.granularity = granularity
-        # > This parameter is deprecated.
+        # > **[Deprecated]** This parameter is deprecated.
         self.network_type = network_type
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The page number of the deployment set list.
         # 
-        # Minimum value: 1.
+        # Pages start from 1.
         # 
         # Default value: 1.
         self.page_number = page_number
-        # The number of entries per page for the paged query.
+        # The Settings for the number of entries per page during paging in a paged query.
         # 
         # Maximum value: 50.
         # 
         # Default value: 10.
         self.page_size = page_size
-        # The region ID of the deployment set. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID of the deployment set. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -55,13 +55,13 @@ class DescribeDeploymentSetsRequest(DaraModel):
         # The deployment strategy. Valid values:
         # 
         # - Availability: high availability strategy.
-        # - AvailabilityGroup: high availability group strategy.
+        # - AvailabilityGroup: high availability strategy for deployment set groups.
         # - LowLatency: low network latency strategy.
         self.strategy = strategy
         # The deployment type. Valid values:
-        # - host: physical machine
-        # - sw: vSwitch
-        # - rack: rack
+        # - host: physical host.
+        # - sw: switch.
+        # - rack: rack.
         # 
         # Default value: host.
         self.type = type

@@ -18,9 +18,9 @@ class DeleteVscRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # Specifies whether to perform only a dry run on the request. Valid values:
-        # - true: performs a dry run and does not query the resource status. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-        # - false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
+        # Specifies whether to only perform a dry run for the request. Valid values:
+        # - true: sends a dry run request and does not query the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - false: sends a normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the resource status is queried.
         # Default value: false.
         self.dry_run = dry_run
         self.owner_account = owner_account

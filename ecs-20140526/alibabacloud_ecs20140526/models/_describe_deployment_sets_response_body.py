@@ -26,7 +26,7 @@ class DescribeDeploymentSetsResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The total number of queried deployment sets.
+        # The total number of deployment sets returned.
         self.total_count = total_count
 
     def validate(self):

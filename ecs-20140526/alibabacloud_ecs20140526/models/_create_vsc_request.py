@@ -24,13 +24,13 @@ class CreateVscRequest(DaraModel):
         vsc_name: str = None,
         vsc_type: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+        # The client token that is used to ensure the idempotence of the request. You can generate the token from your client and ensure that the token is unique across different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
         self.client_token = client_token
         # The description of the virtual storage channel.
         self.description = description
         # Specifies whether to perform only a dry run on the request. Valid values:
-        # - true: performs only a dry run and does not query the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-        # - false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
+        # - true: sends a check request and does not query the resource status. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+        # - false: sends a Normal request. If the check succeeds, the system returns a 2xx HTTP status code and directly queries the resource status.
         # Default value: false.
         self.dry_run = dry_run
         # Instance ID
@@ -43,7 +43,7 @@ class CreateVscRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the resource belongs.
+        # The ID of the enterprise resource group to which the resource belongs.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -160,11 +160,11 @@ class CreateVscRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the instance, disk, and primary ENI created by using this template version. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key of the instance, cloud disk, and primary ENI created by using this template version. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         self.key = key
-        # The tag value of the command. Valid values of N: 1 to 20. The tag value can be an empty string.
+        # The tag value of the command. N ranges from 1 to 20. The value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # The value can be up to 128 characters in length and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

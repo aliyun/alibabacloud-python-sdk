@@ -18,11 +18,11 @@ class DescribeDedicatedHostsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.dedicated_hosts = dedicated_hosts
-        # The pagination token returned by the current call. If you use MaxResults and NextToken for pagination and this value is empty, no more data is available.
+        # The query token returned when you invoke the operation. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty, no more data is returned.
         self.next_token = next_token
-        # The page number of the dedicated host list.
+        # The page number of the dedicated hosts.
         self.page_number = page_number
-        # The number of entries per page specified in the request.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

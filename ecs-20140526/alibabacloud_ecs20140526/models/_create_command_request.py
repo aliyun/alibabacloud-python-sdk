@@ -109,7 +109,7 @@ class CreateCommandRequest(DaraModel):
         # 
         # Default value: 
         # - Linux instances: the home directory of the root user, which is `/root`.  
-        # - Windows instances: the directory where the Cloud Assistant Agent process is located, such as `C:\\Windows\\System32`.
+        # - Windows instances: the directory where the Cloud Assistant Agent process is located, such as `C:\Windows\System32`.
         # 
         # >If you set this parameter to a different directory, make sure that the directory exists on the instance.
         self.working_dir = working_dir

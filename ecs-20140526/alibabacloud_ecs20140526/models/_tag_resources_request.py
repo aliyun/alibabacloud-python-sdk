@@ -20,7 +20,7 @@ class TagResourcesRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest list of Alibaba Cloud regions.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -38,7 +38,7 @@ class TagResourcesRequest(DaraModel):
         # - securitygroup: security group.
         # - volume: storage volume.
         # - eni: Elastic Network Interface (ENI).
-        # - ddh: ECS dedicated host.
+        # - ddh: dedicated host.
         # - ddhcluster: dedicated host cluster.
         # - keypair: SSH key pair.
         # - launchtemplate: launch template.
@@ -48,7 +48,7 @@ class TagResourcesRequest(DaraModel):
         # - capacityreservation: capacity reservation.
         # - command: Cloud Assistant command.
         # - invocation: Cloud Assistant command execution or file delivery result.
-        # - activation: Cloud Assistant managed instance activation code.
+        # - activation: activation code for a Cloud Assistant managed instance.
         # - managedinstance: Cloud Assistant managed instance.
         # 
         # This parameter is required.
@@ -128,7 +128,7 @@ class TagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
         # 
         # This parameter is required.
         self.key = key

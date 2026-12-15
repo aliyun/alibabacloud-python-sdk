@@ -15,7 +15,7 @@ class DescribeAutoSnapshotPolicyAssociationsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.auto_snapshot_policy_associations = auto_snapshot_policy_associations
-        # The query token returned by the current call.
+        # The pagination token returned from this call.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

@@ -46,11 +46,11 @@ class DescribeManagedInstancesRequest(DaraModel):
         # The value of the MachineId parameter specified when the managed instance was registered. The value can be up to 36 characters in length.
         # Sample registration script:
         # ```
-        # aliyun-service --register \\
-        #   --RegionId=cn-hangznou \\
-        #   --ActivationId=xxxxxxxxxxx \\
-        #   --ActivationCode=xxxxxxxxx \\
-        #   --MachineId=xxxxxx \\ # Optional parameter. The unique identifier of the machine.
+        # aliyun-service --register \
+        #   --RegionId=cn-hangznou \
+        #   --ActivationId=xxxxxxxxxxx \
+        #   --ActivationCode=xxxxxxxxx \
+        #   --MachineId=xxxxxx \ # Optional parameter. The unique identifier of the machine.
         #   --ForceResue                 
         # ```
         # 

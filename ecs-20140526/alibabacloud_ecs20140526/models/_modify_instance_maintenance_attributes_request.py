@@ -22,18 +22,18 @@ class ModifyInstanceMaintenanceAttributesRequest(DaraModel):
     ):
         # The maintenance action. Valid values:
         # 
-        # - Stop: The instance is stopped (that is, the instance goes down).
-        # - AutoRecover: The instance is automatically recovered.
-        # - AutoRedeploy: The instance is redeployed upon downtime, with possible data disk loss.
+        # - Stop: stops the instance, which simulates a downtime event.
+        # - AutoRecover: automatically recovers the instance.
+        # - AutoRedeploy: redeploys the instance upon downtime. Data on data disks is lost.
         self.action_on_maintenance = action_on_maintenance
         # The instance ID. Valid values of N: 1 to 100.
         self.instance_id = instance_id
         # The list of maintenance time windows.
         self.maintenance_window = maintenance_window
-        # Specifies whether to send an event notification before instance downtime maintenance. Valid values:
+        # Specifies whether to send event notifications before O&M operations for instance downtime. Valid values:
         # 
-        # - true: An event notification is sent.
-        # - false: No event notification is sent.
+        # - true: sends event notifications.
+        # - false: does not send event notifications.
         # 
         # Default value: false.
         self.notify_on_maintenance = notify_on_maintenance
@@ -128,9 +128,9 @@ class ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow(DaraModel):
         end_time: str = None,
         start_time: str = None,
     ):
-        # The end time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window can be specified.
+        # The end time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window is supported.
         self.end_time = end_time
-        # The start time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window can be specified.
+        # The start time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window is supported.
         self.start_time = start_time
 
     def validate(self):

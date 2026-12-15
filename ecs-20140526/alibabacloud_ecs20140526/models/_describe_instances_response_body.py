@@ -18,7 +18,7 @@ class DescribeInstancesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.instances = instances
-        # The pagination token returned by this call.
+        # The query token returned by the current call.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -26,9 +26,9 @@ class DescribeInstancesResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of instances returned.
+        # The total number of instances queried.
         # 
-        # > When you use the `MaxResults` and `NextToken` parameters for paging in a paged query, the returned value of the `TotalCount` parameter is meaningless.
+        # > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
         self.total_count = total_count
 
     def validate(self):

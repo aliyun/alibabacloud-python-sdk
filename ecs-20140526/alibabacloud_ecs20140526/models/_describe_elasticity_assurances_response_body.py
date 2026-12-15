@@ -17,13 +17,13 @@ class DescribeElasticityAssurancesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.elasticity_assurance_set = elasticity_assurance_set
-        # The maximum number of entries per page for the elasticity assurance.
+        # The number of entries returned per page for the elasticity assurance query.
         self.max_results = max_results
-        # The pagination token for the next query.
+        # The pagination token for the next query of elasticity assurances.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries that match the query conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):

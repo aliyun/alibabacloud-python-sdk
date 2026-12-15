@@ -5452,6 +5452,8 @@ class Client(OpenApiClient):
             query['ImportImageOptions'] = request.import_image_options
         if not DaraCore.is_null(request.instance_type):
             query['InstanceType'] = request.instance_type
+        if not DaraCore.is_null(request.instance_type_family_options):
+            query['InstanceTypeFamilyOptions'] = request.instance_type_family_options
         if not DaraCore.is_null(request.internet_max_bandwidth_out):
             query['InternetMaxBandwidthOut'] = request.internet_max_bandwidth_out
         if not DaraCore.is_null(request.name):
@@ -5478,6 +5480,10 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.resource_retention_options):
+            query['ResourceRetentionOptions'] = request.resource_retention_options
+        if not DaraCore.is_null(request.security_group_id):
+            query['SecurityGroupId'] = request.security_group_id
         if not DaraCore.is_null(request.system_disk_size):
             query['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.tag):
@@ -5542,6 +5548,8 @@ class Client(OpenApiClient):
             query['ImportImageOptions'] = request.import_image_options
         if not DaraCore.is_null(request.instance_type):
             query['InstanceType'] = request.instance_type
+        if not DaraCore.is_null(request.instance_type_family_options):
+            query['InstanceTypeFamilyOptions'] = request.instance_type_family_options
         if not DaraCore.is_null(request.internet_max_bandwidth_out):
             query['InternetMaxBandwidthOut'] = request.internet_max_bandwidth_out
         if not DaraCore.is_null(request.name):
@@ -5568,6 +5576,10 @@ class Client(OpenApiClient):
             query['ResourceOwnerAccount'] = request.resource_owner_account
         if not DaraCore.is_null(request.resource_owner_id):
             query['ResourceOwnerId'] = request.resource_owner_id
+        if not DaraCore.is_null(request.resource_retention_options):
+            query['ResourceRetentionOptions'] = request.resource_retention_options
+        if not DaraCore.is_null(request.security_group_id):
+            query['SecurityGroupId'] = request.security_group_id
         if not DaraCore.is_null(request.system_disk_size):
             query['SystemDiskSize'] = request.system_disk_size
         if not DaraCore.is_null(request.tag):

@@ -34,29 +34,29 @@ class AuthorizeSecurityGroupRequest(DaraModel):
         source_port_range: str = None,
         source_prefix_list_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # **[Deprecated]** Use Permissions.N.Description to specify the description of the security group rule.
+        # **[Deprecated]** Use `Permissions.N.Description` to specify the description of the security group rule.
         self.description = description
-        # **[Deprecated]** Use Permissions.N.DestCidrIp to specify the destination IPv4 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.DestCidrIp` to specify the destination IPv4 CIDR block.
         self.dest_cidr_ip = dest_cidr_ip
-        # **[Deprecated]** Use Permissions.N.IpProtocol to specify the protocol type.
+        # **[Deprecated]** Use `Permissions.N.IpProtocol` to specify the protocol type.
         self.ip_protocol = ip_protocol
-        # **[Deprecated]** Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.Ipv6DestCidrIp` to specify the destination IPv6 CIDR block.
         self.ipv_6dest_cidr_ip = ipv_6dest_cidr_ip
-        # **[Deprecated]** Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.Ipv6SourceCidrIp` to specify the source IPv6 CIDR block.
         self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
-        # **[Deprecated]** Use Permissions.N.NicType to specify the NIC type.
+        # **[Deprecated]** Use `Permissions.N.NicType` to specify the NIC type.
         self.nic_type = nic_type
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The array of security group rules. Valid values for the array length: 1 to 100.
+        # The array of security group rules. Array length: 1 to 100.
         self.permissions = permissions
-        # **[Deprecated]** Use Permissions.N.Policy for access permission settings.
+        # **[Deprecated]** Use `Permissions.N.Policy` for the access permissions settings.
         self.policy = policy
-        # **[Deprecated]** Use Permissions.N.PortRange to specify the port range.
+        # **[Deprecated]** Use `Permissions.N.PortRange` to specify the port range.
         self.port_range = port_range
-        # **[Deprecated]** Use Permissions.N.Priority to specify the priority of the security group rule.
+        # **[Deprecated]** Use `Permissions.N.Priority` to specify the priority of the security group rule.
         self.priority = priority
         # The region ID of the security group. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
@@ -68,17 +68,17 @@ class AuthorizeSecurityGroupRequest(DaraModel):
         # 
         # This parameter is required.
         self.security_group_id = security_group_id
-        # **[Deprecated]** Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.SourceCidrIp` to specify the source IPv4 CIDR block.
         self.source_cidr_ip = source_cidr_ip
-        # **[Deprecated]** Use Permissions.N.SourceGroupId to specify the source security group ID.
+        # **[Deprecated]** Use `Permissions.N.SourceGroupId` to specify the source security group ID.
         self.source_group_id = source_group_id
-        # **[Deprecated]** Use Permissions.N.SourceGroupOwnerAccount to specify the Alibaba Cloud account that owns the source security group.
+        # **[Deprecated]** Use `Permissions.N.SourceGroupOwnerAccount` to specify the Alibaba Cloud account that owns the source security group.
         self.source_group_owner_account = source_group_owner_account
-        # **[Deprecated]** Use Permissions.N.SourceGroupOwnerId to specify the ID of the Alibaba Cloud account that owns the source security group.
+        # **[Deprecated]** Use `Permissions.N.SourceGroupOwnerId` to specify the ID of the Alibaba Cloud account that owns the source security group.
         self.source_group_owner_id = source_group_owner_id
-        # **[Deprecated]** Use Permissions.N.SourcePortRange to specify the source port range.
+        # **[Deprecated]** Use `Permissions.N.SourcePortRange` to specify the source port range.
         self.source_port_range = source_port_range
-        # **[Deprecated]** Use Permissions.N.SourcePrefixListId to specify the source prefix list ID.
+        # **[Deprecated]** Use `Permissions.N.SourcePrefixListId` to specify the source prefix list ID.
         self.source_prefix_list_id = source_prefix_list_id
 
     def validate(self):
@@ -263,7 +263,7 @@ class AuthorizeSecurityGroupRequestPermissions(DaraModel):
     ):
         # The description of the security group rule. The description must be 1 to 512 characters in length.
         self.description = description
-        # The destination IPv4 CIDR block. Both CIDR format and IPv4 format address ranges are supported.
+        # The destination IPv4 CIDR block. Both CIDR blocks and IPv4 address ranges are supported.
         # 
         # This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
         self.dest_cidr_ip = dest_cidr_ip
@@ -274,7 +274,7 @@ class AuthorizeSecurityGroupRequestPermissions(DaraModel):
         # - TCP
         # - UDP
         # - ALL: all protocols.
-        # 2. IANA-standard protocol numbers, which are integers from 0 to 255. This is available in the following regions:
+        # 2. IANA-standard protocol numbers, which are integers from 0 to 255. Supported regions:
         # - Philippines
         # - UK
         # - Malaysia
@@ -283,77 +283,77 @@ class AuthorizeSecurityGroupRequestPermissions(DaraModel):
         # - US (Silicon Valley)
         # - Singapore
         self.ip_protocol = ip_protocol
-        # The destination IPv6 CIDR block. Both CIDR format and IPv6 format address ranges are supported.
+        # The destination IPv6 CIDR block. Both CIDR blocks and IPv6 address ranges are supported.
         # 
         # This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
         # 
-        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter in the same settings.
+        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the `DestCidrIp` parameter.
         self.ipv_6dest_cidr_ip = ipv_6dest_cidr_ip
-        # The source IPv6 CIDR block for access permission settings. Both CIDR format and IPv6 format address ranges are supported.
+        # The source IPv6 CIDR block for the access permissions settings. Supports the CIDR format and IPv6 format IP address ranges.
         # 
-        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the SourceCidrIp parameter in the same settings.
+        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the `SourceCidrIp` parameter.
         self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
-        # The NIC type for security group rules in the classic network. Valid values:
+        # The network interface controller (NIC) type for security group rules in the classic network type. Valid values:
         # 
         # - internet: public NIC.
         # 
-        # - intranet: internal NIC.
+        # - intranet: internal network NIC.
         # 
-        # No NIC type settings are required for security group rules in a VPC. The default value is intranet, and it can only be set to intranet.
+        # You do not need to specify the NIC type for security group rules in a VPC. The default value is intranet, and it can only be intranet.
         # 
-        # When you configure mutual access between security groups, which means only the DestGroupId parameter is specified, this parameter can only be set to intranet.
+        # When you configure the mutual access settings between security groups, which means only the DestGroupId parameter is specified, the value can only be intranet.
         # 
         # Default value: internet.
         self.nic_type = nic_type
-        # The access permission settings. Valid values:
+        # The access permissions settings. Valid values:
         # 
         # - accept: allows access.
         # 
-        # - drop: denies access without returning a rejection message. The initiator experiences a request timeout or a connection failure.
+        # - drop: deny access without returning a rejection message. The initiator experiences a request timeout or a connection failure.
         # 
         # Default value: accept.
         self.policy = policy
-        # The destination port range for the specified protocol opened in the security group. Valid values:
+        # The destination port range for the protocol specified in the security group rule. Valid values:
         # 
         # - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the stop port. Example: 1/200.
         # - ICMP: -1/-1.
         # - GRE: -1/-1.
         # - ALL: -1/-1.
         # 
-        # For more information about common scenarios, see [Common ports used by typical applications](https://help.aliyun.com/document_detail/40724.html).
+        # For more information about common scenarios for ports, see [Common ports used by typical applications](https://help.aliyun.com/document_detail/40724.html).
         self.port_range = port_range
         # The ID of the port list.
-        # You can call the DescribePortRangeLists operation to query available port list IDs.
-        # - If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
+        # You can call the `DescribePortRangeLists` operation to query available port list IDs.
+        # - If you specify the `Permissions.N.PortRange` parameter, this parameter is ignored.
         # - Port lists are not supported when the network type of the security group is classic network. For more information about the limits on security groups and port lists, see [Security group limits](~~25412#SecurityGroupQuota1~~).
         self.port_range_list_id = port_range_list_id
         # The priority of the security group rule. A smaller value indicates a higher priority. Valid values: 1 to 100.
         # 
         # Default value: 1.
         self.priority = priority
-        # The source IPv4 CIDR block for access permission settings. Both CIDR format and IPv4 format address ranges are supported.
+        # The source IPv4 CIDR block for the access permissions settings. Supports the CIDR format and IPv4 format IP address ranges.
         self.source_cidr_ip = source_cidr_ip
-        # The ID of the source security group for access permission settings.
+        # The ID of the source security group for the access permissions settings.
         # 
-        # - You must specify at least one of the following parameters: SourceGroupId, SourceCidrIp, Ipv6SourceCidrIp, and SourcePrefixListId.
+        # - You must specify at least one of the following parameters: `SourceGroupId`, `SourceCidrIp`, `Ipv6SourceCidrIp`, and `SourcePrefixListId`.
         # 
-        # - If you specify SourceGroupId but do not specify SourceCidrIp or Ipv6SourceCidrIp, you must set NicType to intranet.
+        # - If you specify `SourceGroupId` but do not specify `SourceCidrIp` or `Ipv6SourceCidrIp`, you must set `NicType` to `intranet`.
         # 
-        # - If you specify both SourceGroupId and SourceCidrIp, SourceCidrIp takes precedence by default.
+        # - If you specify both `SourceGroupId` and `SourceCidrIp`, `SourceCidrIp` takes precedence by default.
         self.source_group_id = source_group_id
-        # The Alibaba Cloud account that owns the source security group for cross-account security group rule settings.
+        # The Alibaba Cloud account that owns the source security group when you configure security group rules across accounts.
         # 
-        # - If neither SourceGroupOwnerAccount nor SourceGroupOwnerId is specified, the rule applies to the access permission settings for your other security groups.
+        # - If neither `SourceGroupOwnerAccount` nor `SourceGroupOwnerId` is specified, the rule is considered to configure the access permissions settings for your other security groups to access.
         # 
-        # - If SourceCidrIp is specified, the SourceGroupOwnerAccount parameter is invalid.
+        # - If the `SourceCidrIp` parameter is specified, `SourceGroupOwnerAccount` is invalid.
         self.source_group_owner_account = source_group_owner_account
-        # The ID of the Alibaba Cloud account that owns the source security group for cross-account security group rule settings.
+        # The ID of the Alibaba Cloud account that owns the source security group when you configure security group rules across accounts.
         # 
-        # - If neither SourceGroupOwnerAccount nor SourceGroupOwnerId is specified, the rule applies to the access permission settings for your other security groups.
+        # - If neither `SourceGroupOwnerAccount` nor `SourceGroupOwnerId` is specified, the rule is considered to configure the access permissions settings for your other security groups to access.
         # 
-        # - If SourceCidrIp is specified, the SourceGroupOwnerAccount parameter is invalid.
+        # - If the `SourceCidrIp` parameter is specified, `SourceGroupOwnerAccount` is invalid.
         self.source_group_owner_id = source_group_owner_id
-        # The source port range for the specified protocol. Valid values:
+        # The source port range for the protocol specified in the security group rule. Valid values:
         # 
         # - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
         # - ICMP: -1/-1.
@@ -362,11 +362,11 @@ class AuthorizeSecurityGroupRequestPermissions(DaraModel):
         # 
         # This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
         self.source_port_range = source_port_range
-        # The ID of the source prefix list for access permission settings. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query available prefix list IDs.
+        # The ID of the source prefix list for the access permissions settings. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query available prefix list IDs.
         # 
         # Precautions:
         # 
-        # If you specify SourceCidrIp, Ipv6SourceCidrIp, or SourceGroupId, this parameter is ignored.
+        # If you specify `SourceCidrIp`, `Ipv6SourceCidrIp`, or `SourceGroupId`, this parameter is ignored.
         # 
         # For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
         self.source_prefix_list_id = source_prefix_list_id

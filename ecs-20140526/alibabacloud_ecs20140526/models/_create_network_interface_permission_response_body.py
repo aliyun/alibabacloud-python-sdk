@@ -11,7 +11,7 @@ class CreateNetworkInterfacePermissionResponseBody(DaraModel):
         network_interface_permission: main_models.CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermission = None,
         request_id: str = None,
     ):
-        # The collection of elastic network interface controller (NIC) permissions.
+        # The collection of information consisting of the Elastic Network Interface (ENI) authorization list.
         self.network_interface_permission = network_interface_permission
         # The request ID.
         self.request_id = request_id
@@ -58,14 +58,14 @@ class CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermission(Dar
         self.account_id = account_id
         # The ID of the Elastic Network Interface (ENI).
         self.network_interface_id = network_interface_id
-        # The ID of the elastic network interface controller (NIC) permission.
+        # The ID of the Elastic Network Interface (ENI) authorization.
         self.network_interface_permission_id = network_interface_permission_id
-        # The elastic network interface controller (NIC) permission.
+        # The Elastic Network Interface (ENI) authorization.
         self.permission = permission
-        # The state of the elastic network interface controller (NIC) permission. Valid values:
+        # The state of the Elastic Network Interface (ENI) authorization. Valid values:
         # 
         # - Pending: The authorization is in progress.
-        # - Granted: The authorization is granted.
+        # - Granted: Authorized.
         # - Revoking: The authorization is being revoked.
         # - Revoked: The authorization is revoked.
         self.permission_state = permission_state

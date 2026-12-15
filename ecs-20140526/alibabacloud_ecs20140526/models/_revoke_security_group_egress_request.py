@@ -35,37 +35,37 @@ class RevokeSecurityGroupEgressRequest(DaraModel):
         source_cidr_ip: str = None,
         source_port_range: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # **[Deprecated]** Use Permissions.N.Description to specify the rule description.
+        # **[Deprecated]** Use `Permissions.N.Description` to specify the description of the rule.
         self.description = description
-        # **[Deprecated]** Use Permissions.N.DestCidrIp to specify the destination IPv4 Classless Inter-Domain Routing.
+        # **[Deprecated]** Use `Permissions.N.DestCidrIp` to specify the destination IPv4 Classless Inter-Domain Routing.
         self.dest_cidr_ip = dest_cidr_ip
-        # **[Deprecated]** Use Permissions.N.DestGroupId to specify the destination security group ID.
+        # **[Deprecated]** Use `Permissions.N.DestGroupId` to specify the destination security group ID.
         self.dest_group_id = dest_group_id
-        # **[Deprecated]** Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.
+        # **[Deprecated]** Use `Permissions.N.DestGroupOwnerAccount` to specify the Alibaba Cloud account to which the destination security group belongs.
         self.dest_group_owner_account = dest_group_owner_account
-        # **[Deprecated]** Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
+        # **[Deprecated]** Use `Permissions.N.DestGroupOwnerId` to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
         self.dest_group_owner_id = dest_group_owner_id
-        # **[Deprecated]** Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.
+        # **[Deprecated]** Use `Permissions.N.DestPrefixListId` to specify the destination prefix list ID.
         self.dest_prefix_list_id = dest_prefix_list_id
-        # **[Deprecated]** Use Permissions.N.IpProtocol to specify the protocol type.
+        # **[Deprecated]** Use `Permissions.N.IpProtocol` to specify the protocol type.
         self.ip_protocol = ip_protocol
-        # **[Deprecated]** Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 Classless Inter-Domain Routing.
+        # **[Deprecated]** Use `Permissions.N.Ipv6DestCidrIp` to specify the destination IPv6 Classless Inter-Domain Routing.
         self.ipv_6dest_cidr_ip = ipv_6dest_cidr_ip
-        # **[Deprecated]** Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.Ipv6SourceCidrIp` to specify the source IPv6 CIDR block.
         self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
-        # **[Deprecated]** Use Permissions.N.NicType to specify the NIC type.
+        # **[Deprecated]** Use `Permissions.N.NicType` to specify the NIC type.
         self.nic_type = nic_type
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The array of security group rules. Array length: 0 to 100.
         self.permissions = permissions
-        # **[Deprecated]** Use Permissions.N.Policy to configure the Settings for access permissions.
+        # **[Deprecated]** Use `Permissions.N.Policy` to configure the Settings for access permissions.
         self.policy = policy
-        # **[Deprecated]** Use Permissions.N.PortRange to specify the port range.
+        # **[Deprecated]** Use `Permissions.N.PortRange` to specify the port range.
         self.port_range = port_range
-        # **[Deprecated]** Use Permissions.N.Priority to specify the rule priority.
+        # **[Deprecated]** Use `Permissions.N.Priority` to specify the rule priority.
         self.priority = priority
         # The region ID of the security group. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
@@ -73,15 +73,15 @@ class RevokeSecurityGroupEgressRequest(DaraModel):
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the security group.
+        # The security group ID.
         # 
         # This parameter is required.
         self.security_group_id = security_group_id
         # The array of security group rule IDs. Array length: 0 to 100.
         self.security_group_rule_id = security_group_rule_id
-        # **[Deprecated]** Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.
+        # **[Deprecated]** Use `Permissions.N.SourceCidrIp` to specify the source IPv4 CIDR block.
         self.source_cidr_ip = source_cidr_ip
-        # **[Deprecated]** Use Permissions.N.SourcePortRange to specify the source port range.
+        # **[Deprecated]** Use `Permissions.N.SourcePortRange` to specify the source port range.
         self.source_port_range = source_port_range
 
     def validate(self):
@@ -272,34 +272,34 @@ class RevokeSecurityGroupEgressRequestPermissions(DaraModel):
     ):
         # The description of the security group rule. The description must be 1 to 512 characters in length.
         self.description = description
-        # The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv4 format IP address ranges.
+        # The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv4 format IP address range are supported.
         self.dest_cidr_ip = dest_cidr_ip
         # The ID of the destination security group for which you want to revoke access permissions.
         # 
-        # - You must configure the Settings for at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.
-        # - If you specify DestGroupId but do not specify DestCidrIp, you must set NicType to intranet.
-        # - If you specify both DestGroupId and DestCidrIp, DestCidrIp takes precedence by default.
+        # - You must specify at least one of the following parameters: `DestGroupId`, `DestCidrIp`, `Ipv6DestCidrIp`, and `DestPrefixListId`.
+        # - If you specify `DestGroupId` but do not specify `DestCidrIp`, you must set the `NicType` parameter to intranet.
+        # - If you specify both `DestGroupId` and `DestCidrIp`, `DestCidrIp` takes precedence by default.
         # 
         # Take note of the following items:
         # 
         # - Advanced security groups do not support authorization between security groups.
         # - A basic security group can be authorized to access up to 20 other security groups.
         self.dest_group_id = dest_group_id
-        # The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+        # The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
         # 
-        # - If the Settings for neither DestGroupOwnerAccount nor DestGroupOwnerId are configured, it is considered as revoking the access permissions of your other security groups. 
-        # - If the Settings for the DestCidrIp parameter are configured, the DestGroupOwnerAccount parameter is invalid.
+        # - If neither `DestGroupOwnerAccount` nor `DestGroupOwnerId` is specified, the operation revokes access permissions from your other security groups. 
+        # - If `DestCidrIp` is specified, the `DestGroupOwnerAccount` parameter is invalid.
         self.dest_group_owner_account = dest_group_owner_account
-        # The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+        # The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
         # 
-        # - If the Settings for neither DestGroupOwnerId nor DestGroupOwnerAccount are configured, it is considered as revoking the access permissions of your other security groups.  
-        # - If you have configured the Settings for the DestCidrIp parameter, the DestGroupOwnerId parameter is invalid.
+        # - If neither `DestGroupOwnerId` nor `DestGroupOwnerAccount` is specified, the operation revokes access permissions from your other security groups.  
+        # - If `DestCidrIp` is specified, the `DestGroupOwnerId` parameter is invalid.
         self.dest_group_owner_id = dest_group_owner_id
-        # The destination prefix list for which you want to revoke access permissions. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
+        # The destination prefix list for which you want to revoke access permissions. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
         # 
         # Precautions:
         # 
-        # If you specify one of the DestCidrIp, Ipv6DestCidrIp, and DestGroupId parameters, this parameter is ignored.
+        # If you specify one of the `DestCidrIp`, `Ipv6DestCidrIp`, and `DestGroupId` parameters, this parameter is ignored.
         # 
         # For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
         self.dest_prefix_list_id = dest_prefix_list_id
@@ -312,40 +312,41 @@ class RevokeSecurityGroupEgressRequestPermissions(DaraModel):
         # - GRE
         # - ALL: all protocols.
         self.ip_protocol = ip_protocol
-        # The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv6 format IP address ranges.
+        # The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv6 format IP address range are supported.
         # 
-        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure the Settings for both this parameter and the DestCidrIp parameter at the same time.
+        # > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
         self.ipv_6dest_cidr_ip = ipv_6dest_cidr_ip
-        # The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported.
+        # The source IPv6 CIDR block. The CIDR format and IPv6 format IP address range are supported.
         # 
         # This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html). 
         # 
-        # > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.
-        self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
-        # The network interface controller (NIC) type of the security group rule. You do not need to configure the Settings for the NIC type for security group rules in a VPC. The default value is intranet, and only intranet is supported.
         # 
-        # > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for classic network type security group rules. Valid values:
+        # > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
+        self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
+        # The network interface controller (NIC) type of the security group rule. For security group rules in a VPC, no Settings for the NIC type are required. The default value is intranet, and only intranet is supported.
+        # 
+        # > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for security group rules in the classic network type. Valid values:
         # > - internet: public NIC.
         # > - intranet: internal network NIC.
         self.nic_type = nic_type
         # The access permissions. Valid values: 
         #          
-        # - accept: allows access.
-        # - drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.
+        # - accept: Allows access.
+        # - drop: Denies access without returning a denial message. This manifests as a request timeout or connection failure on the initiator side.
         # 
         # Default value: accept.
         self.policy = policy
-        # The destination port range for the protocols opened in the security group. Valid values: 
+        # The destination port range for the protocols enabled in the security group. Valid values: 
         #          
-        # - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+        # - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
         # - ICMP: -1/-1.
         # - GRE: -1/-1.
         # - ALL: -1/-1.
         self.port_range = port_range
-        # The ID of the port list.
-        # You can call the DescribePortRangeLists operation to query the IDs of available port lists.
+        # The port range list ID.
+        # You can call the `DescribePortRangeLists` operation to query the IDs of available port range lists.
         # 
-        # If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
+        # If you specify the `Permissions.N.PortRange` parameter, this parameter is ignored.
         # 
         # For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
         self.port_range_list_id = port_range_list_id
@@ -353,13 +354,13 @@ class RevokeSecurityGroupEgressRequestPermissions(DaraModel):
         # 
         # Default value: 1.
         self.priority = priority
-        # The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.
+        # The source IPv4 CIDR block. The CIDR format and IPv4 format IP address range are supported.
         # 
         # This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
         self.source_cidr_ip = source_cidr_ip
-        # The source port range for the protocols opened in the security group. Valid values:
+        # The source port range for the protocols enabled in the security group. Valid values:
         #          
-        # - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+        # - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
         # - ICMP: -1/-1.
         # - GRE: -1/-1.
         # - ALL: -1/-1.

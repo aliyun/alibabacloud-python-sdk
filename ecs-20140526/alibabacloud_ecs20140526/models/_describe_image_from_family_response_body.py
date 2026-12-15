@@ -73,11 +73,11 @@ class DescribeImageFromFamilyResponseBodyImage(DaraModel):
         tags: main_models.DescribeImageFromFamilyResponseBodyImageTags = None,
         usage: str = None,
     ):
-        # The system architecture type of the image. Valid values:
+        # The system architecture of the image. Valid values:
         # - i386
         # - x86_64
         self.architecture = architecture
-        # The time when the image was created. The time follows the ISO 8601 standard in UTC.
+        # The time when the image was created. The time follows the ISO 8601 standard and is displayed in UTC.
         self.creation_time = creation_time
         # The description of the image.
         self.description = description
@@ -89,26 +89,26 @@ class DescribeImageFromFamilyResponseBodyImage(DaraModel):
         # The name of the image.
         self.image_name = image_name
         # The alias of the image owner. Valid values:
-        # - system: public image.
-        # - self: your custom image.
-        # - others: public image of another user.
-        # - marketplace: Alibaba Cloud Marketplace image.
+        # - system: public images.
+        # - self: your custom images.
+        # - others: images shared by other users.
+        # - marketplace: Alibaba Cloud Marketplace images.
         self.image_owner_alias = image_owner_alias
         # The image version.
         self.image_version = image_version
-        # Indicates whether the image is a copy of another image.
+        # Indicates whether the image is a copied image.
         self.is_copied = is_copied
-        # Indicates whether the custom image has been shared with other users.
+        # Indicates whether the custom image was shared with other users.
         self.is_self_shared = is_self_shared
-        # Indicates whether you have subscribed to the Terms of Service for the image product that corresponds to the product code.
+        # Indicates whether you have subscribed to the terms of service for the image product associated with the product code.
         self.is_subscribed = is_subscribed
-        # Indicates whether cloud-init is supported.
+        # Indicates whether the image supports cloud-init.
         self.is_support_cloudinit = is_support_cloudinit
-        # Indicates whether the image can be used on I/O optimized instances.
+        # Indicates whether the image can run on I/O optimized instances.
         self.is_support_io_optimized = is_support_io_optimized
-        # The China-locale display name of the operating system.
+        # The Chinese display name of the operating system.
         self.osname = osname
-        # The type of the operating system. Valid values:
+        # The operating system type. Valid values:
         # - windows
         # - linux
         self.ostype = ostype
@@ -116,20 +116,20 @@ class DescribeImageFromFamilyResponseBodyImage(DaraModel):
         self.platform = platform
         # The product code of the Alibaba Cloud Marketplace image.
         self.product_code = product_code
-        # The image creation progress, in percent.
+        # The image creation progress, in percentage.
         self.progress = progress
         # The size of the image. Unit: GiB.
         self.size = size
         # The status of the image. Valid values:
-        # - UnAvailable: unavailable
-        # - Available: available
-        # - Creating: being created
-        # - CreateFailed: failed to be created
+        # - UnAvailable: The image is unavailable.
+        # - Available: The image is available.
+        # - Creating: The image is being created.
+        # - CreateFailed: The image failed to be created.
         self.status = status
         self.tags = tags
-        # The type of resource to which the image is associated. Valid values:
-        # - instance: one or more ECS instances have been created from the image.
-        # - none: no ECS instances have been created from the image.
+        # The type of the resource that references the image. Valid values:
+        # - instance: One or more ECS instances were created from the image.
+        # - none: No ECS instances were created from the image.
         self.usage = usage
 
     def validate(self):

@@ -25,9 +25,7 @@ class CreateDeploymentSetRequest(DaraModel):
     ):
         # The affinity level of the deployment set. Instances in the deployment set are distributed based on this affinity level. Valid values: 1 to 10. Default value: 1.
         self.affinity = affinity
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.
-        # 
-        # The **ClientToken** parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The name of the deployment set. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
         self.deployment_set_name = deployment_set_name
@@ -37,16 +35,16 @@ class CreateDeploymentSetRequest(DaraModel):
         self.domain = domain
         # > **[Deprecated]** This parameter is deprecated.
         self.granularity = granularity
-        # The number of groups for the high availability strategy of deployment set groups. Valid values: 1 to 7.
+        # The number of groups for the high availability strategy for deployment set groups. Valid values: 1 to 7.
         # 
         # Default value: 3.
         # 
-        # > This parameter takes effect only when `Strategy` is set to `AvailabilityGroup`.
+        # > This parameter takes effect only when Strategy is set to AvailabilityGroup.
         self.group_count = group_count
-        # The emergency plan used when an instance in the deployment set is migrated due to a host failure and there is insufficient instance inventory for dispersion. Valid values: 
+        # The emergency response plan when instance inventory is insufficient for distribution after an instance in the deployment set undergoes downtime migration. Valid values: 
         #          
-        # - CancelMembershipAndStart: Removes the instance from the deployment set and starts the instance immediately after the migration.
-        # - KeepStopped: Retains the deployment set attributes of the instance and keeps the instance in the stopped state.
+        # - CancelMembershipAndStart: removes the instance from the deployment set and starts the instance immediately after the downtime migration.
+        # - KeepStopped: retains the deployment set attributes of the instance and keeps the instance in the stopped state.
         # 
         # Default value: CancelMembershipAndStart.
         self.on_unable_to_redeploy_failed_instance = on_unable_to_redeploy_failed_instance
@@ -59,16 +57,16 @@ class CreateDeploymentSetRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The deployment strategy. Valid values:
-        # - Availability: high availability strategy
-        # - AvailabilityGroup: high availability strategy for deployment set groups
-        # - LowLatency: low network latency strategy
+        # - Availability: the high availability strategy.
+        # - AvailabilityGroup: the high availability strategy for deployment set groups.
+        # - LowLatency: the low network latency strategy.
         # 
         # Default value: Availability.
         self.strategy = strategy
         # The deployment type. Valid values:
-        # - host: physical machine
-        # - sw: vSwitch
-        # - rack: rack
+        # - host: physical machine.
+        # - sw: vSwitch.
+        # - rack: rack.
         # 
         # Default value: host.
         self.type = type

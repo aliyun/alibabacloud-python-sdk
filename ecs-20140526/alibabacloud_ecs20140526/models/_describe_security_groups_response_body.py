@@ -18,22 +18,22 @@ class DescribeSecurityGroupsResponseBody(DaraModel):
         security_groups: main_models.DescribeSecurityGroupsResponseBodySecurityGroups = None,
         total_count: int = None,
     ):
-        # The pagination token returned in this invoke. If this value is empty when you use MaxResults and NextToken for paged query with paging, no more data is available.
+        # The pagination token returned by the current call. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty in the response, no more data is returned.
         self.next_token = next_token
         # The current page number.
         # 
-        # > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+        # > **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
         self.page_number = page_number
         # The number of entries per page.
         # 
-        # > This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.
+        # > **[Deprecated]** This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.
         self.page_size = page_size
         # The region ID of the security group.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
         self.security_groups = security_groups
-        # The total number of security groups. This parameter is not returned when you use `MaxResults` and `NextToken` parameter query.
+        # The total number of security groups. This parameter is not returned when you use the `MaxResults` and `NextToken` parameter query.
         self.total_count = total_count
 
     def validate(self):

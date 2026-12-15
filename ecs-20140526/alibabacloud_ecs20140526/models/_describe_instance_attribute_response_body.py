@@ -48,35 +48,35 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         zone_id: str = None,
     ):
         # The ID of the cluster to which the instance belongs.
-        # > This parameter will be deprecated. To improve compatibility, use other parameters.
+        # > This parameter will be deprecated. To improve compatibility, use other parameters instead.
         self.cluster_id = cluster_id
         # The number of vCPU cores.
         self.cpu = cpu
         # The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
         self.creation_time = creation_time
-        # The running mode of the burstable instance. Valid values:
+        # The operating pattern of the burstable instance. Valid values:
         # 
-        # - Standard: standard mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~). 
-        # - Unlimited: unlimited mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~).
+        # - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~). 
+        # - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
         self.credit_specification = credit_specification
         # The dedicated host attributes, which include the dedicated host cluster ID (DedicatedHostClusterId), dedicated host ID (DedicatedHostId), and dedicated host name (DedicatedHostName).
         self.dedicated_host_attribute = dedicated_host_attribute
         # The description of the instance.
         self.description = description
-        # The Elastic IP Address (EIP) information.
+        # The Elastic IP Address (EIP) binding information.
         self.eip_address = eip_address
-        # Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+        # Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
         # 
-        # - true: The feature is enabled.
+        # - true: Enabled.
         # 
-        # - false: The feature is disabled.
+        # - false: Disabled.
         # 
         # For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
-        # Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+        # Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
         # 
-        # - true: The feature is enabled.
-        # - false: The feature is disabled.
+        # - true: Enabled.
+        # - false: Disabled.
         # > This parameter is in invitational preview and is not available for public use.
         self.enable_network_encryption = enable_network_encryption
         # The expiration time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
@@ -87,8 +87,8 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         self.image_id = image_id
         self.inner_ip_address = inner_ip_address
         # The billing method of the instance. Valid values:
-        # - PrePaid: subscription.
-        # - PostPaid: pay-as-you-go.
+        # - PrePaid: Subscription.
+        # - PostPaid: Pay-as-you-go.
         self.instance_charge_type = instance_charge_type
         # The instance ID.
         self.instance_id = instance_id
@@ -97,22 +97,22 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # The network type of the instance. Valid values: 
         #          
         # - vpc: Virtual Private Cloud (VPC).
-        # - classic: classic network. The classic network is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
+        # - classic: Classic network. The classic network feature is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
         self.instance_network_type = instance_network_type
         # The instance type.
         self.instance_type = instance_type
         # The billing method for public bandwidth. Valid values:
         # 
-        # - PayByBandwidth: pay-by-bandwidth.
-        # - PayByTraffic: pay-by-traffic.
+        # - PayByBandwidth: Pay-by-bandwidth.
+        # - PayByTraffic: Pay-by-traffic.
         # 
-        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+        # > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
         self.internet_charge_type = internet_charge_type
         # The maximum inbound public bandwidth. Unit: Mbit/s.
         self.internet_max_bandwidth_in = internet_max_bandwidth_in
         # The maximum outbound public bandwidth. Unit: Mbit/s.
         self.internet_max_bandwidth_out = internet_max_bandwidth_out
-        # Indicates whether the instance is I/O optimized. Valid values:
+        # Specifies whether the instance is I/O optimized. Valid values:
         # 
         # - optimized: The instance is I/O optimized.
         # 
@@ -129,6 +129,7 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         self.security_group_ids = security_group_ids
+        # The security configuration options of the instance.
         self.security_options = security_options
         # The serial number of the instance.
         self.serial_number = serial_number
@@ -137,21 +138,21 @@ class DescribeInstanceAttributeResponseBody(DaraModel):
         # - Pending: The instance is being created.
         # - Running: The instance is running.
         # - Starting: The instance is starting.
-        # - Stopping: The instance is being stopped.
+        # - Stopping: The instance is stopping.
         # - Stopped: The instance is stopped.
         self.status = status
-        # Indicates whether the instance continues to be billed after it is stopped. Valid values:
+        # Specifies whether the instance continues to be billed after it is stopped. Valid values:
         # 
-        # - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved.
-        # - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be restarted depends on the availability of resources in the current region.
+        # - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
+        # - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
         # - Not-applicable: The instance does not support the economical mode.
         self.stopped_mode = stopped_mode
         # The VLAN ID of the instance.
-        # > This parameter will be deprecated. To improve compatibility, use other parameters.
+        # > This parameter will be deprecated. To improve compatibility, use other parameters instead.
         self.vlan_id = vlan_id
         # The VPC attributes.
         self.vpc_attributes = vpc_attributes
-        # The zone of the instance.
+        # The zone to which the instance belongs.
         self.zone_id = zone_id
 
     def validate(self):
@@ -418,7 +419,7 @@ class DescribeInstanceAttributeResponseBodyVpcAttributes(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The IP address of the cloud service, which is used for network communication between cloud services in the VPC.
+        # The IP address of the cloud service, which is used for network connectivity between cloud services in the VPC.
         self.nat_ip_address = nat_ip_address
         self.private_ip_address = private_ip_address
         # The vSwitch ID.
@@ -498,7 +499,7 @@ class DescribeInstanceAttributeResponseBodySecurityOptions(DaraModel):
         self,
         enable_secure_boot: bool = None,
     ):
-        # Indicates whether UEFI Secure Boot is enabled.
+        # Specifies whether UEFI Secure Boot is enabled.
         self.enable_secure_boot = enable_secure_boot
 
     def validate(self):
@@ -646,20 +647,20 @@ class DescribeInstanceAttributeResponseBodyNetworkOptions(DaraModel):
     ):
         # The bandwidth weight.
         # 
-        # The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
+        # The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
         self.bandwidth_weighting = bandwidth_weighting
-        # Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
+        # Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
         # 
-        # - true: The feature is enabled.
+        # - true: Enabled.
         # 
-        # - false: The feature is disabled.
+        # - false: Disabled.
         # 
         # For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
-        # Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+        # Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
         # 
-        # - true: The feature is enabled.
-        # - false: The feature is disabled.
+        # - true: Enabled.
+        # - false: Disabled.
         self.enable_network_encryption = enable_network_encryption
 
     def validate(self):
@@ -729,16 +730,16 @@ class DescribeInstanceAttributeResponseBodyEipAddress(DaraModel):
         internet_charge_type: str = None,
         ip_address: str = None,
     ):
-        # The ID of the EIP.
+        # The EIP ID.
         self.allocation_id = allocation_id
-        # The Internet bandwidth limit of the EIP. Unit: Mbit/s.
+        # The public bandwidth limit of the EIP. Unit: Mbit/s.
         self.bandwidth = bandwidth
         # The billing method for public bandwidth. Valid values:
         # 
-        # - PayByBandwidth: pay-by-bandwidth.
-        # - PayByTraffic: pay-by-traffic.
+        # - PayByBandwidth: Pay-by-bandwidth.
+        # - PayByTraffic: Pay-by-traffic.
         # 
-        # > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+        # > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
         self.internet_charge_type = internet_charge_type
         # The EIP.
         self.ip_address = ip_address
@@ -787,7 +788,7 @@ class DescribeInstanceAttributeResponseBodyDedicatedHostAttribute(DaraModel):
         dedicated_host_id: str = None,
         dedicated_host_name: str = None,
     ):
-        # The ID of the dedicated host.
+        # The dedicated host ID.
         self.dedicated_host_id = dedicated_host_id
         # The name of the dedicated host.
         self.dedicated_host_name = dedicated_host_name

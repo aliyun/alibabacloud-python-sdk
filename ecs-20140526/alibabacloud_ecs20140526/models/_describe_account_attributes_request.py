@@ -16,30 +16,30 @@ class DescribeAccountAttributesRequest(DaraModel):
         resource_owner_id: int = None,
         zone_id: str = None,
     ):
-        # The type of resource quota to query in the specified region. Valid values of N: 1 to 8. Valid values:
+        # The attribute name of the resource quota to query in the specified region. Valid values of N: 1 to 8. Valid values:
         # 
-        # - instance-network-type: available network types.
+        # - instance-network-type: the available network types.
         # - max-security-groups: the maximum number of security groups.
-        # - max-elastic-network-interfaces: the maximum number of Elastic Network Interfaces (ENIs).
+        # - max-elastic-network-interfaces: the maximum number of elastic network interface controllers (NICs).
         # - max-postpaid-instance-vcpu-count: the maximum number of vCPUs for pay-as-you-go instances.
         # - max-spot-instance-vcpu-count: the maximum number of vCPUs for spot instances.
-        # - used-postpaid-instance-vcpu-count: the number of vCPUs that have been used by pay-as-you-go instances.
-        # - used-spot-instance-vcpu-count: the number of vCPUs that have been used by spot instances.
-        # - max-postpaid-yundisk-capacity: the maximum total capacity of pay-as-you-go cloud disks used as data disks. (This parameter value is deprecated.)
-        # - used-postpaid-yundisk-capacity: the capacity of pay-as-you-go cloud disks that have been used as data disks. (This parameter value is deprecated.)
+        # - used-postpaid-instance-vcpu-count: the number of vCPUs used by pay-as-you-go instances.
+        # - used-spot-instance-vcpu-count: the number of vCPUs used by spot instances.
+        # - max-postpaid-yundisk-capacity: the maximum total capacity of pay-as-you-go disks used as data disks. (This parameter is deprecated.)
+        # - used-postpaid-yundisk-capacity: the used capacity of pay-as-you-go disks used as data disks. (This parameter is deprecated.)
         # - max-dedicated-hosts: the maximum number of dedicated hosts.
-        # - supported-postpaid-instance-types: the instance types of pay-as-you-go I/O optimized instances.
+        # - supported-postpaid-instance-types: the supported pay-as-you-go I/O optimization instance types.
         # - max-axt-command-count: the maximum number of Cloud Assistant commands.
-        # - max-axt-invocation-daily: the maximum number of Cloud Assistant commands that can be executed per day.
+        # - max-axt-invocation-daily: the maximum number of Cloud Assistant commands that you can execute per day.
         # - real-name-authentication: whether the account has completed real-name registration.
         # 
-        #     > You must complete real-name registration before you can create ECS instances in regions in the Chinese mainland.
-        # - max-cloud-assistant-activation-count: the maximum number of Cloud Assistant managed instance dynamic codes that can be created.
+        #     > You can create ECS instances in regions in the Chinese mainland only after you complete real-name registration.
+        # - max-cloud-assistant-activation-count: the maximum number of activation codes for Cloud Assistant managed instances.
         # 
         # Default value: null.
         self.attribute_name = attribute_name
         self.owner_id = owner_id
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id

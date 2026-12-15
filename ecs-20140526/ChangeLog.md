@@ -1,3 +1,14 @@
+2026-12-15 Version: 7.12.1
+- Update API CreateImagePipeline: add request parameters InstanceTypeFamilyOptions.
+- Update API CreateImagePipeline: add request parameters ResourceRetentionOptions.
+- Update API CreateImagePipeline: add request parameters SecurityGroupId.
+- Update API CreateImagePipeline: add request parameters AdvancedOptions.CompleteOnImageInstantAccess.
+- Update API DescribeImagePipelines: add response parameters Body.ImagePipeline.$.InstanceTypeFamilyOptions.
+- Update API DescribeImagePipelines: add response parameters Body.ImagePipeline.$.ResourceRetentionOptions.
+- Update API DescribeImagePipelines: add response parameters Body.ImagePipeline.$.SecurityGroupId.
+- Update API DescribeImagePipelines: add response parameters Body.ImagePipeline.$.AdvancedOptions.CompleteOnImageInstantAccess.
+
+
 2026-11-25 Version: 7.12.0
 - Generated python 2014-05-26 for Ecs.
 

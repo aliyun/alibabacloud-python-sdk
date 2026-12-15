@@ -42,7 +42,7 @@ class DescribeInstancesFullStatusRequest(DaraModel):
         self.event_type = event_type
         # The health status of the instance. Valid values: 
         # 
-        # - Impaired: The service is damaged. 
+        # - Impaired: The service is impaired. 
         # - Warning: A warning is issued. Instance performance may be degraded due to maintenance.
         # - Maintaining: The instance is being maintained.
         # - Initializing: The instance is being initialized. 
@@ -192,11 +192,9 @@ class DescribeInstancesFullStatusRequestNotBefore(DaraModel):
         end: str = None,
         start: str = None,
     ):
-        # The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+        # The end time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end = end
-        # The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+        # The start time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start = start
 
     def validate(self):
@@ -231,11 +229,9 @@ class DescribeInstancesFullStatusRequestEventPublishTime(DaraModel):
         end: str = None,
         start: str = None,
     ):
-        # The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+        # The end time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end = end
-        # The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+        # The start time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start = start
 
     def validate(self):

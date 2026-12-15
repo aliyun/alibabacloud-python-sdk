@@ -14,7 +14,7 @@ class DescribeLockedSnapshotsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The locked snapshots information.
+        # The collection of locked snapshot information.
         self.locked_snapshots_info = locked_snapshots_info
         # The query token returned by the current call.
         self.next_token = next_token
@@ -74,24 +74,24 @@ class DescribeLockedSnapshotsResponseBodyLockedSnapshotsInfo(DaraModel):
         lock_status: str = None,
         snapshot_id: str = None,
     ):
-        # The cool-off period in compliance mode. Unit: hours.
+        # The cooling-off period in compliance mode. Unit: hours.
         self.cool_off_period = cool_off_period
-        # The time when the cool-off period in compliance mode ends. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. UTC+0 is used.
+        # The expiration time of the cooling-off period in compliance mode. The time follows the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard in the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.cool_off_period_expired_time = cool_off_period_expired_time
-        # The time when the snapshot was locked. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. UTC+0 is used.
+        # The time when the snapshot was locked. The time follows the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard in the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.lock_creation_time = lock_creation_time
-        # The lock duration. The snapshot lock automatically expires after the lock duration ends. Unit: days.
+        # The lock duration. After the lock duration ends, the snapshot lock automatically expires. Unit: days.
         self.lock_duration = lock_duration
-        # The time when the lock duration starts. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. UTC+0 is used. If you lock a snapshot that is in the progressing state, the lock duration is calculated only after the snapshot enters the accomplished state.
+        # The start time of the lock duration. The time follows the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard in the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC. If you lock a snapshot that is in the progressing state, the lock duration is calculated only after the snapshot enters the accomplished state.
         self.lock_duration_start_time = lock_duration_start_time
-        # The time when the lock expires. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. UTC+0 is used.
+        # The lock expiration time. The time follows the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard in the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
         self.lock_expired_time = lock_expired_time
         # The lock mode. Valid values: 
-        # - compliance: The snapshot is locked in compliance mode. A snapshot locked in compliance mode cannot be unlocked by any user and can be deleted only after the lock duration expires. Users cannot shorten the lock duration, but users with the required RAM permissions can extend the lock duration at any time. When you lock a snapshot in compliance mode, you can optionally specify a cool-off period.
+        # - compliance: The snapshot is locked in compliance mode. Snapshots locked in compliance mode cannot be unlocked by any user and can only be deleted after the lock duration expires. Users cannot shorten the lock duration, but users with the required RAM permissions can extend the lock duration at any time. When locking a snapshot in compliance mode, you can optionally specify a cooling-off period.
         self.lock_mode = lock_mode
         # The lock status. Valid values: 
-        # - compliance-cooloff: The snapshot is locked in compliance mode but is still in the cool-off period. The snapshot cannot be deleted, but users with the required RAM permissions can unlock the snapshot, extend or shorten the cool-off period, and extend or shorten the lock duration. 
-        # - compliance: The snapshot is locked in compliance mode and the cool-off period has ended. The snapshot cannot be unlocked or deleted, but users with the required RAM permissions can extend the lock duration. 
+        # - compliance-cooloff: The snapshot is locked in compliance mode but is still in the cooling-off period. The snapshot cannot be deleted, but users with the required RAM permissions can unlock the snapshot, extend or shorten the cooling-off period, and extend or shorten the lock duration. 
+        # - compliance: The snapshot is locked in compliance mode and the cooling-off period has ended. The snapshot cannot be unlocked or deleted, but users with the required RAM permissions can extend the lock duration. 
         # - expired: The snapshot was locked, but the lock duration has ended and the lock has expired. The snapshot is currently unlocked and can be deleted.
         self.lock_status = lock_status
         # The snapshot ID.

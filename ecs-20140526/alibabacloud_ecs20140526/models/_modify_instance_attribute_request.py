@@ -32,96 +32,95 @@ class ModifyInstanceAttributeRequest(DaraModel):
         user_data: str = None,
     ):
         self.cpu_options = cpu_options
-        # The running mode of the burstable instance. Valid values:
+        # The performance mode of the burstable instance. Valid values:
         # 
         # - Standard: standard mode.
         # - Unlimited: unlimited mode.
         # 
-        # For more information about the running modes of burstable instances, see [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+        # For more information about the performance modes of burstable instances, see [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
         self.credit_specification = credit_specification
-        # The release protection attribute of the instance. Specifies whether the instance can be released from the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
+        # The release protection property of the instance. Specifies whether the instance can be released from the ECS console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
         # 
-        # > This attribute is applicable only to pay-as-you-go instances. It can only prevent manual release, not system-initiated release.
+        # > This property applies only to pay-as-you-go instances. It only restricts manual release operations and does not take effect on system release operations.
         self.deletion_protection = deletion_protection
-        # The description of the instance. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description of the instance. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.
         self.description = description
-        # Specifies whether to enable the Jumbo Frame feature for the instance MTU. Valid values:
+        # Specifies whether to enable the Jumbo Frame communication mode for the MTU of the instance. Valid values:
         # 
-        # - true: enables the feature.
-        # - false: does not enable the feature.
+        # - true: enables the Jumbo Frame communication mode.
+        # - false: disables the Jumbo Frame communication mode.
         # 
-        # Take note of the following items:
-        # - The instance must be in the Running (`Running`) or Stopped (`Stopped`) state.
-        # - The instance must be a VPC-connected instance.
-        # - After the Jumbo Frame feature is enabled, the MTU value of the instance is changed to 8500. After the feature is disabled, the MTU value is reverted to 1500.
-        # Only some instance types support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
+        # When you use this parameter, take note of the following items:
+        # - The instance must be in the Running or Stopped state.
+        # - The instance must be an ECS instance in a virtual private cloud (VPC).
+        # - After the Jumbo Frame feature is enabled, the MTU value of the instance is changed to 8500. After the feature is disabled, the MTU value is rolled back to 1500.
+        # Only specific instance types support the Jumbo Frame feature. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
         self.enable_jumbo_frame = enable_jumbo_frame
-        # Specifies whether to enable VPC network traffic encryption. Valid values:
+        # Specifies whether to enable or disable VPC network traffic encryption. Valid values:
         # 
-        # - true: enables the encryption.
-        # - false: disables the encryption.
-        # > This parameter is in invitational preview and is not publicly available.
+        # - true: enables VPC network traffic encryption.
+        # - false: disables VPC network traffic encryption.
+        # > This parameter is in invitational preview and is not available.
         self.enable_network_encryption = enable_network_encryption
-        # The hostname of the operating system. Take note of the following items:
+        # The hostname of the operating system. When you use this parameter, take note of the following items:
         # 
-        # - The instance cannot be in the Pending (`Pending`) or Starting (`Starting`) state. Otherwise, the hostname and `/etc/hosts` configuration may not take effect. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the current status of the instance.
+        # - The instance cannot be in the Pending or Starting state. Otherwise, the hostname and the /etc/hosts configuration may become invalid. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the current state of the instance.
         # 
         # - The new hostname takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see [Restart an instance](https://help.aliyun.com/document_detail/25440.html)) or by calling the [RebootInstance](https://help.aliyun.com/document_detail/25502.html) operation. Restarting the instance from within the operating system does not take effect.
         # 
         # 
-        # The hostname has the following limits for different operating systems:
+        # The hostname has the following limits based on the operating system:
         # 
         # - Windows Server: The hostname must be 2 to 15 characters in length and can contain uppercase letters, lowercase letters, digits, and hyphens (-). It cannot start or end with a hyphen (-), contain consecutive hyphens (-), or contain only digits.
         # 
-        # - Other instances (such as Linux): The hostname must be 2 to 64 characters in length. You can use periods (.) to separate a hostname into multiple segments. Each segment can contain uppercase letters, lowercase letters, digits, and hyphens (-). Consecutive periods (.) or hyphens (-) are not allowed. The hostname cannot start or end with a period (.) or a hyphen (-).
+        # - Other operating systems such as Linux: The hostname must be 2 to 64 characters in length. You can use periods (.) to separate the hostname into multiple segments. Each segment can contain uppercase letters, lowercase letters, digits, and hyphens (-). Consecutive periods (.) or hyphens (-) are not allowed. The hostname cannot start or end with a period (.) or a hyphen (-).
         self.host_name = host_name
         # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The name of the instance. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with `http://` or `https://`. The name can contain digits, colons (:), underscores (_), and hyphens (-).
+        # The name of the instance. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
         self.instance_name = instance_name
-        # The number of queues for the primary Elastic Network Interface (ENI). Take note of the following items:
-        # - The instance must be in the Stopped (`Stopped`) state.
-        # - The value cannot exceed the maximum number of queues per network interface controller (NIC) allowed by the instance type. The total number of queues for all NICs on the instance cannot exceed the queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per NIC and the total queue quota for an instance type.
-        # - If you set this parameter to -1, the number of queues for the primary ENI is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues per ENI for an instance type.
+        # The number of queues for the primary ENI. When you use this parameter, take note of the following items:
+        # - The instance must be in the Stopped state.
+        # - The number cannot exceed the maximum number of queues per ENI allowed for the instance type. The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per ENI and the total queue quota for the instance type.
+        # - If you set this parameter to -1, the number of queues for the primary ENI is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.
         self.network_interface_queue_number = network_interface_queue_number
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: **()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/**
-        # . For Windows instances, the password cannot start with a forward slash (/). Take note of the following items:
+        # The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: **()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/**. For Windows instances, the password cannot start with a forward slash (/). When you use this parameter, take note of the following items:
         # 
-        # - The instance cannot be in the Starting (`Starting`) state.
+        # - The instance cannot be in the Starting state.
         # - The new password takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see [Restart an instance](https://help.aliyun.com/document_detail/25440.html)) or by calling the [RebootInstance](https://help.aliyun.com/document_detail/25502.html) operation. Restarting the instance from within the operating system does not take effect.
         # 
-        # > If you specify the `Password` parameter, use HTTPS to send the request to avoid password leaks.
+        # > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
         self.password = password
-        # The private domain name configuration of the instance.
+        # The private domain name configuration set of the instance.
         # 
         # 
-        # For more information about private private domain resolution, see [ECS private private domain resolution](https://help.aliyun.com/document_detail/2844797.html).
+        # For more information about private private domain resolution, see [Private private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
         self.private_dns_name_options = private_dns_name_options
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.recyclable = recyclable
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.remote_connection_options = remote_connection_options
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The IDs of the security groups to which the instance is reassigned. Take note of the following items:
+        # The IDs of the security groups to which the instance is to be added. When you use this parameter, take note of the following items:
         # 
-        # - The security group IDs in the array must be unique. The maximum length of the array depends on the maximum number of security groups to which the instance can belong. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
-        # - The instance is removed from the current security groups. To retain the current security groups, add their IDs to the array.
-        # - You can switch the security group type, but the list cannot contain both basic security groups and advanced security groups at the same time.
-        # - The security groups must belong to the same VPC as the instance.
+        # - The security group IDs in the array cannot be duplicate. The length of the array is subject to the quota of security groups to which the instance can be added. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
+        # - The instance is removed from its current security groups. To retain the current settings, you must add the current security group IDs to the array.
+        # - You can change the security group type, but the specified security group list cannot contain both basic security groups and advanced security groups.
+        # - The security groups and the instance must belong to the same VPC.
         # 
-        # > The changes take effect on the instance shortly after the modification, but a slight delay may occur.
+        # > Changes to security groups take effect on the instance shortly after, but a slight delay may occur.
         self.security_group_ids = security_group_ids
-        # The instance user data. We recommend that you Base64-encode the data before you pass it in. Take note of the following items:
+        # The user data of the instance. Encode the user data in Base64 before you pass it in. When you use this parameter, take note of the following items:
         # 
-        # - The instance must meet the limits on instance user data. For more information, see [Create instance user data](https://help.aliyun.com/document_detail/49121.html).
-        # - After you restart the instance, the new user data is displayed on the instance but is not run.
+        # - The instance must meet the limits on user data. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
+        # - After you restart the instance, the new user data is displayed on the instance, but the data is not executed.
         # 
-        # > Before Base64 encoding, the raw data cannot exceed 32 KB. Do not pass in sensitive information such as passwords and private keys in plaintext. If you must pass in sensitive information, encrypt the information, Base64-encode it, and then decrypt it in the same way within the instance.
+        # > Before encoding, the size of the raw data cannot exceed 32 KB. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode it in Base64, and then pass it in. Decrypt the data in the same way within the instance.
         self.user_data = user_data
 
     def validate(self):
@@ -272,9 +271,9 @@ class ModifyInstanceAttributeRequestRemoteConnectionOptions(DaraModel):
         password: str = None,
         type: str = None,
     ):
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.password = password
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.type = type
 
     def validate(self):
@@ -312,27 +311,27 @@ class ModifyInstanceAttributeRequestPrivateDnsNameOptions(DaraModel):
         enable_ip_dns_ptr_record: bool = None,
         hostname_type: str = None,
     ):
-        # Specifies whether to enable DNS AAAA record resolution from the instance ID-based domain name to the IPv6 address. Valid values:
+        # Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:
         #  
         # - true: enables the resolution.
         # - false: disables the resolution.
         # 
         # Default value: false.
         self.enable_instance_id_dns_aaaarecord = enable_instance_id_dns_aaaarecord
-        # Specifies whether to enable DNS A record resolution from the instance ID-based domain name to the IPv4 address. Valid values:
+        # Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:
         #  
         # - true: enables the resolution.
         # - false: disables the resolution.
         # 
         # Default value: false.
         self.enable_instance_id_dns_arecord = enable_instance_id_dns_arecord
-        # Specifies whether to enable DNS A record resolution from the IP-based domain name to the IPv4 address. Valid values:
+        # Specifies whether to enable or disable the resolution of IP-based domain names to IPv4 addresses. Valid values:
         # - true: enables the resolution.
         # - false: disables the resolution.
         # 
         # Default value: false.
         self.enable_ip_dns_arecord = enable_ip_dns_arecord
-        # Specifies whether to enable reverse DNS PTR record resolution from the IPv4 address to the IP-based domain name. Valid values:
+        # Specifies whether to enable or disable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
         # - true: enables the resolution.
         # - false: disables the resolution.
         # 
@@ -340,7 +339,7 @@ class ModifyInstanceAttributeRequestPrivateDnsNameOptions(DaraModel):
         self.enable_ip_dns_ptr_record = enable_ip_dns_ptr_record
         # The hostname type. Valid values:
         # 
-        # - Custom: custom hostname.
+        # - Custom: custom.
         # - IpBased: IP-based hostname.
         # - InstanceIdBased: instance ID-based hostname.
         # 
@@ -399,31 +398,31 @@ class ModifyInstanceAttributeRequestCpuOptions(DaraModel):
         topology_type: str = None,
         nested_virtualization: str = None,
     ):
-        # The number of CPU cores. This parameter does not support custom values and can only use the default value.
+        # The number of CPU cores. This parameter does not support custom settings and can only use the default value.
         # 
-        # <props="china">Default value: see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
+        # <props="china">Default value: See [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
         self.core = core
-        # The number of threads per CPU core. The number of vCPUs of the ECS instance = `CpuOptions.Core` value × `CpuOptions.ThreadsPerCore` value.
+        # The number of CPU threads. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.
         # 
-        # - `CpuOptions.ThreadsPerCore=1` indicates that hyper-threading is disabled.
+        # - If CpuOptions.ThreadsPerCore is set to 1, CPU hyper-threading is disabled.
         # 
-        # - Only some instance types support custom thread counts.
+        # - Only specific instance types support the configuration of the number of CPU threads.
         # 
-        # <props="china">For the valid values and default value, see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
+        # <props="china">Valid values and default value: See [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
         self.threads_per_core = threads_per_core
         # The CPU topology type of the instance. Valid values:
         # 
-        # - ContinuousCoreToHTMapping: The hyper-threads (HTs) within the same core of the instance CPU topology are continuous.
-        # - DiscreteCoreToHTMapping: The HTs within the same core are discrete.
+        # - ContinuousCoreToHTMapping: The hyper-threads (HTs) of the same core in the CPU topology of the instance are contiguous.
+        # - DiscreteCoreToHTMapping: The HTs of the same core in the CPU topology of the instance are discrete.
         # 
         # Default value: none.
         # 
-        # Take note of the following items:
-        # - The instance must be in the Stopped (`Stopped`) state.
+        # When you use this parameter, take note of the following items:
+        # - The instance must be in the Stopped state.
         # 
-        # > Only some instance families support this parameter. For information about the supported instance families, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
+        # > Only a specific instance family supports this parameter. For more information about the supported instance family, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
         self.topology_type = topology_type
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.nested_virtualization = nested_virtualization
 
     def validate(self):

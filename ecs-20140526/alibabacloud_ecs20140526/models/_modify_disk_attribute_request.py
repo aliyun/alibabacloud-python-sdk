@@ -25,48 +25,48 @@ class ModifyDiskAttributeRequest(DaraModel):
     ):
         # Specifies whether to enable the performance burst feature for a disk that supports this feature. Valid values:
         # 
-        # - true: Yes.
-        # - false: No.
+        # - true: yes.
+        # - false: no.
         # 
-        # > An error is returned if you specify this parameter for a disk that does not support the performance burst feature.
+        # > An error is returned if you specify any value for a disk that does not support the performance burst feature.
         self.bursting_enabled = bursting_enabled
         # Specifies whether to delete the automatic snapshots of the disk when the disk is deleted. Valid values:
         # 
-        # - true: Yes.
+        # - true: Deletes the automatic snapshots.
         # 
-        # - false: No.
+        # - false: Retains the automatic snapshots.
         # 
-        # Default value: null. A null value indicates that the current value is not changed.
+        # Default value: null. A value of null indicates that the current value is not changed.
         self.delete_auto_snapshot = delete_auto_snapshot
-        # Specifies whether the disk is released along with the instance. Default value: null. A value of null indicates that the current value remains unchanged.
+        # Specifies whether to release the disk when the instance is released. Default value: null. A value of null indicates that the current value is not changed.
         # 
         # <props="china">This parameter is not supported for disks that have the multi-attach feature enabled.
         # 
-        # An error is returned if you set the `DeleteWithInstance` parameter to `false` in either of the following scenarios: 
+        # An error is returned if you set the DeleteWithInstance parameter to false in the following scenarios: 
         #          
         # - The disk category is local disk (ephemeral).  
-        # - The disk category is basic disk (cloud) and the disk is not detachable (Portable=false).  
+        # - The disk category is basic disk (cloud) and the disk is not removable (Portable=false).  
         # 
-        # >Warning: If you configure the disk not to be released with the instance (DeleteWithInstance=false), the disk is still released along with the instance if the ECS instance to which the disk is attached is locked for security reasons and the OperationLocks parameter indicates a lock status of "LockReason":"security". In this case, the DeleteWithInstance attribute of the disk is ignored.
+        # >Warning: If you set this parameter to false, the disk is still released when the attached ECS instance is released due to security locks (with "LockReason" : "security" in OperationLocks), regardless of the DeleteWithInstance setting.
         self.delete_with_instance = delete_with_instance
-        # The description of the disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The disk description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
         # The ID of the disk whose attributes you want to modify.
-        # > You cannot specify both the DiskId and DiskIds.N parameters. Specify one of them based on your requirements.
+        # > You cannot specify both DiskId and DiskIds.N at the same time. Specify one of them based on your needs.
         self.disk_id = disk_id
         # The IDs of the disks whose attributes you want to modify. Valid values of N: 0 to 100.
-        # > You cannot specify both the DiskId and DiskIds.N parameters. Specify one of them based on your requirements.
+        # > You cannot specify both DiskId and DiskIds.N at the same time. Specify one of them based on your needs.
         self.disk_ids = disk_ids
-        # The name of the disk. The name must be 2 to 128 characters in length and can contain letters and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+        # The disk name. The name must be 2 to 128 characters in length and can contain letters and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.disk_name = disk_name
         # Specifies whether to enable the automatic snapshot policy feature for the disk. Valid values:
         # 
-        # - true: Yes.
-        # - false: No.
+        # - true: Enables the feature.
+        # - false: Disables the feature.
         # 
-        # Default value: null. A null value indicates that the current value is not changed.
+        # Default value: null. A value of null indicates that the current value is not changed.
         # 
-        # > **[Deprecated]** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created disks. You only need to apply an automatic snapshot policy to the disk.
+        # > **[Deprecated]** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created disks. You only need to apply an automatic snapshot policy to the disk to use this feature.
         self.enable_auto_snapshot = enable_auto_snapshot
         self.owner_account = owner_account
         self.owner_id = owner_id

@@ -27,7 +27,7 @@ class PurchaseStorageCapacityUnitRequest(DaraModel):
         start_time: str = None,
         tag: List[main_models.PurchaseStorageCapacityUnitRequestTag] = None,
     ):
-        # The number of SCUs that you want to purchase. Valid values: 1 to 20.
+        # The number of SCUs to purchase. Valid values: 1 to 20.
         # 
         # Default value: 1.
         self.amount = amount
@@ -39,9 +39,9 @@ class PurchaseStorageCapacityUnitRequest(DaraModel):
         self.client_token = client_token
         # The description of the SCU. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
         self.description = description
-        # The source of the request. Default value: OpenAPI. You do not need to specify this parameter.
+        # The source of the request. Default value: OpenAPI. You do not need to manually set this parameter.
         self.from_app = from_app
-        # The name of the SCU. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
+        # The name of the storage capacity unit (SCU). The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
         self.name = name
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -69,7 +69,7 @@ class PurchaseStorageCapacityUnitRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The effective period of the SCU. The effective period cannot be more than 180 days after the creation time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHHZ format. The time must be in UTC.
         # 
-        # Default value: none, which indicates that the SCU takes effect from the creation time.
+        # Default value: none, which indicates that the effective period of the SCU starts from the creation time.
         self.start_time = start_time
         # The tags. Array length: 1 to 20.
         self.tag = tag

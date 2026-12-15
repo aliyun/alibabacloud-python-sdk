@@ -13,7 +13,7 @@ class DescribePriceResponseBody(DaraModel):
         price_info: main_models.DescribePriceResponseBodyPriceInfo = None,
         request_id: str = None,
     ):
-        # The price information, including the price and discount rules.
+        # The price information, including prices and discount rules.
         self.price_info = price_info
         # The request ID.
         self.request_id = request_id
@@ -174,7 +174,7 @@ class DescribePriceResponseBodyPriceInfoRelatedPrice(DaraModel):
         self,
         marketplace_image_price: main_models.DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice = None,
     ):
-        # The Alibaba Cloud Marketplace image price.
+        # The price of the Alibaba Cloud Marketplace image.
         self.marketplace_image_price = marketplace_image_price
 
     def validate(self):
@@ -209,7 +209,7 @@ class DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice(DaraMo
     ):
         # The currency unit.
         # 
-        # China site: CNY.
+        # Chinese site: CNY.
         # 
         # International site: USD.
         self.currency = currency
@@ -270,7 +270,7 @@ class DescribePriceResponseBodyPriceInfoPrice(DaraModel):
     ):
         # The currency unit.
         # 
-        # China site: CNY.
+        # Chinese site: CNY.
         # 
         # International site: USD.
         self.currency = currency

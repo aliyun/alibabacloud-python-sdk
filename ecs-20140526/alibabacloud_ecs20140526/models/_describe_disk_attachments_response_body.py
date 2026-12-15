@@ -15,9 +15,9 @@ class DescribeDiskAttachmentsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of disk attachments.
+        # The list of attachments for the cloud disk.
         self.disk_attachments = disk_attachments
-        # The maximum number of attachments returned in a single request.
+        # The maximum number of attachments returned per request.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that all attachments have been returned.
         self.next_token = next_token
@@ -78,13 +78,13 @@ class DescribeDiskAttachmentsResponseBodyDiskAttachments(DaraModel):
         disk_id: str = None,
         instance_id: str = None,
     ):
-        # The time when the disk was successfully attached, in ISO 8601 format (UTC).
+        # The time when the cloud disk was successfully attached, in ISO 8601 UTC format.
         self.attached_time = attached_time
         # The device name on the instance.
         self.device = device
-        # The disk ID.
+        # The cloud disk ID.
         self.disk_id = disk_id
-        # The ID of the instance to which the disk is attached.
+        # The ID of the instance to which the cloud disk is attached.
         self.instance_id = instance_id
 
     def validate(self):

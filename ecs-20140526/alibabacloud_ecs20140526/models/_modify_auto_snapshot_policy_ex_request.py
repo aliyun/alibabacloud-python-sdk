@@ -25,19 +25,19 @@ class ModifyAutoSnapshotPolicyExRequest(DaraModel):
         retention_days: int = None,
         time_points: str = None,
     ):
-        # The retention period of cross-region replicated snapshots. Unit: days. Valid values:
+        # The retention period of the cross-region replicated snapshots. Unit: days. Valid values:
         # 
         # - -1: The snapshots are permanently retained.
-        # - 1 to 65535: The specified number of days for which the snapshots are retained.
+        # - 1 to 65535: The snapshots are retained for the specified number of days.
         # 
         # Default value: -1.
         self.copied_snapshots_retention_days = copied_snapshots_retention_days
-        # The encryption parameters for cross-region snapshot replication.
+        # The encryption configuration for cross-region snapshot replication.
         self.copy_encryption_configuration = copy_encryption_configuration
         # Specifies whether to enable cross-region replication for automatic snapshots. Valid values:
         # 
-        # - true: Enabled.
-        # - false: Disabled.
+        # - true: Cross-region replication is enabled.
+        # - false: Cross-region replication is disabled.
         self.enable_cross_region_copy = enable_cross_region_copy
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
@@ -56,17 +56,17 @@ class ModifyAutoSnapshotPolicyExRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The days of the week on which automatic snapshots are created. Valid values: 1 to 7, which represent Monday to Sunday. For example, 1 indicates Monday.
+        # The days of the week on which automatic snapshots are created. Valid values: 1 to 7, which correspond to Monday to Sunday. For example, 1 indicates Monday.
         # 
-        # If you want to create automatic snapshots multiple times a week, you can specify multiple days:
+        # If you want to create automatic snapshots on multiple days within a week, you can specify multiple days:
         # 
         # - You can specify up to 7 days.
-        # - Specify multiple days in a JSON array format such as `"1", "2", … "7"`. Separate the days with commas (,).
+        # - Specify multiple days in a JSON array format, such as `"1", "2", … "7"`. Separate the days with commas (,).
         self.repeat_weekdays = repeat_weekdays
         # The retention period of automatic snapshots. Unit: days. Valid values:
         # 
         # - -1: The snapshots are permanently retained.
-        # - 1 to 65536: The specified number of days for which the snapshots are retained.
+        # - 1 to 65536: The snapshots are retained for the specified number of days.
         # 
         # Default value: -1.
         self.retention_days = retention_days
@@ -75,7 +75,7 @@ class ModifyAutoSnapshotPolicyExRequest(DaraModel):
         # If you want to create multiple automatic snapshots within a day, you can specify multiple points in time:
         # 
         # - You can specify up to 24 points in time.
-        # - Specify multiple points in time in a JSON array format such as `"0", "1", … "23"`. Separate the points in time with commas (,).
+        # - Specify multiple points in time in a JSON array format, such as `"0", "1", … "23"`. Separate the points in time with commas (,).
         self.time_points = time_points
 
     def validate(self):
@@ -197,7 +197,7 @@ class ModifyAutoSnapshotPolicyExRequestTargetTags(DaraModel):
         # 
         # Valid values of N: 1 to 5.
         # 
-        # The value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs: or contain http:// or https://.
         self.key = key
         # The tag value.
         # 
@@ -205,7 +205,7 @@ class ModifyAutoSnapshotPolicyExRequestTargetTags(DaraModel):
         # 
         # It can be up to 128 characters in length and cannot contain `http://` or `https://`.
         # 
-        # > If you leave this parameter empty or specify an empty string, it indicates any value.
+        # > If this parameter is left empty or set to an empty string, it indicates any value.
         self.value = value
 
     def validate(self):
@@ -245,8 +245,8 @@ class ModifyAutoSnapshotPolicyExRequestCopyEncryptionConfiguration(DaraModel):
         self.arn = arn
         # Specifies whether to enable encryption for cross-region snapshot replication. Valid values:
         # 
-        # - true: Yes. 
-        # - false: No. 
+        # - true: Encryption is enabled. 
+        # - false: Encryption is disabled. 
         # 
         # Default value: false.
         self.encrypted = encrypted

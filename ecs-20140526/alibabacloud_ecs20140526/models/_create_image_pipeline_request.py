@@ -24,6 +24,7 @@ class CreateImagePipelineRequest(DaraModel):
         image_security_options: main_models.CreateImagePipelineRequestImageSecurityOptions = None,
         import_image_options: main_models.CreateImagePipelineRequestImportImageOptions = None,
         instance_type: str = None,
+        instance_type_family_options: main_models.CreateImagePipelineRequestInstanceTypeFamilyOptions = None,
         internet_max_bandwidth_out: int = None,
         name: str = None,
         nvme_support: str = None,
@@ -35,6 +36,8 @@ class CreateImagePipelineRequest(DaraModel):
         resource_group_id: str = None,
         resource_owner_account: str = None,
         resource_owner_id: int = None,
+        resource_retention_options: main_models.CreateImagePipelineRequestResourceRetentionOptions = None,
+        security_group_id: str = None,
         system_disk_size: int = None,
         tag: List[main_models.CreateImagePipelineRequestTag] = None,
         test_content: str = None,
@@ -60,7 +63,7 @@ class CreateImagePipelineRequest(DaraModel):
         self.base_image_type = base_image_type
         # The content of the image build template. The content size cannot exceed 16 KB. For more information about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
         self.build_content = build_content
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # Specifies whether to release the intermediate instance if the image build fails. Valid values:
         # 
@@ -85,23 +88,25 @@ class CreateImagePipelineRequest(DaraModel):
         self.image_name = image_name
         # The properties of the destination image.
         self.image_options = image_options
-        # The security-related properties and settings of the image.
+        # The properties and settings related to image security.
         self.image_security_options = image_security_options
         # The properties and settings of the imported image. This parameter is required when BaseImageType is set to OSS.
         self.import_image_options = import_image_options
         # The instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query available instance types.
         # 
-        # If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on resource availability. For example, the system selects the ecs.g6.large instance type by default. If ecs.g6.large is out of stock, the system selects ecs.g6.xlarge.
+        # If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on inventory availability. For example, the system selects the ecs.g6.large instance type by default. If the inventory is insufficient, the ecs.g6.xlarge instance type is selected.
         self.instance_type = instance_type
+        # The instance family configuration for the build.
+        self.instance_type_family_options = instance_type_family_options
         # The outbound public bandwidth of the intermediate instance. Unit: Mbit/s. Valid values: 0 to 100.
         # 
         # Default value: 0.
         self.internet_max_bandwidth_out = internet_max_bandwidth_out
-        # The name of the template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
+        # The name of the template. It must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
         # 
-        # > If `Name` is not specified, the return value of `ImagePipelineId` is used by default.
+        # > If you do not specify `Name`, the return value of `ImagePipelineId` is used by default.
         self.name = name
-        # Specifies whether the destination image to be built supports NVMe.
+        # Specifies whether the built destination image supports NVMe.
         # <notice>
         # This parameter is deprecated. Use ImageOptions.ImageFeatures.NvmeSupport instead.
         # </notice>
@@ -115,34 +120,34 @@ class CreateImagePipelineRequest(DaraModel):
         # The image repair items.
         # 
         # - Repair items supported by Linux:
-        #    - fstab: repairs disk attach configuration issues.
-        #    - grub: repairs GRUB boot configuration issues.
-        #    - dhcp: repairs network DHCP issues.
-        #    - selinux: repairs Security-Enhanced Linux (SELinux) issues.
-        #    - growpart: repairs online automatic scale-out issues of the root partition.
+        #    - fstab: fixes disk attach configuration issues.
+        #    - grub: fixes GRUB boot configuration issues.
+        #    - dhcp: fixes network DHCP issues.
+        #    - selinux: fixes Security-Enhanced Linux (SELinux) issues.
+        #    - growpart: fixes online automatic scale-out issues of the root partition.
         #    - cloudinit: installs the cloud-init initialization service.
         #    - aegis: installs the Security Center agent.
-        #    - nvme: repairs NVMe driver issues.
-        #    - virtio: repairs virtio driver issues.
-        #    - standardizedtimezone: repairs standard time zone issues.
+        #    - nvme: fixes NVMe driver issues.
+        #    - virtio: fixes virtio driver issues.
+        #    - standardizedtimezone: fixes standard time zone issues.
         # - Repair items supported by Windows:
-        #    - bcd: repairs boot configuration data file issues.
-        #    - hotfix: repairs Windows patch issues.
-        #    - disk: repairs disk Settings issues.
-        #    - update: repairs Windows Update process issues.
-        #    - server: repairs service configuration issues.
-        #    - bootmgr: repairs Windows Boot Manager issues.
-        #    - vminit: repairs Windows initialization agent issues.
-        #    - osloader: repairs Windows OS Loader issues.
-        #    - virtio: repairs virtio driver issues.
-        #    - standardizedtimezone: repairs standard time zone issues.
+        #    - bcd: fixes boot configuration data file issues.
+        #    - hotfix: fixes Windows patch issues.
+        #    - disk: fixes disk Settings issues.
+        #    - update: fixes Windows Update process issues.
+        #    - server: fixes service configuration issues.
+        #    - bootmgr: fixes Windows Boot Manager issues.
+        #    - vminit: fixes Windows initialization agent issues.
+        #    - osloader: fixes Windows OS Loader issues.
+        #    - virtio: fixes virtio driver issues.
+        #    - standardizedtimezone: fixes standard time zone issues.
         self.repair_item = repair_item
-        # The repair mode in the image template.
+        # The repair option in the image template.
         # 
         # Valid values:
         # - Standard: standard repair mode.
         # 
-        #   The standard repair package for Linux includes the following items:
+        #   The standard repair package for Linux includes:
         #   - GUESTOS.CloudInit
         #   - GUESTOS.Dhcp
         #   - GUESTOS.Virtio
@@ -151,7 +156,7 @@ class CreateImagePipelineRequest(DaraModel):
         #   - GUESTOS.Fstab
         #   - GUESTOS.Nvme
         # 
-        #   The standard repair package for Windows includes the following items:
+        #   The standard repair package for Windows includes:
         #   - GUESTOS.Virtio
         #   - GUESTOS.Update
         #   - GUESTOS.Hotfix
@@ -164,21 +169,25 @@ class CreateImagePipelineRequest(DaraModel):
         # 
         # - All: full repair mode.
         # 
-        #   The full repair package for Linux includes the following items in addition to those in the standard repair package:
+        #   The full repair package for Linux adds the following items to the standard repair package:
         #   - GUESTOS.Selinux
         #   - GUESTOS.SecurityCenterAgent
         # 
-        #   The full repair package for Windows includes the following items in addition to those in the standard repair package:
+        #   The full repair package for Windows adds the following item to the standard repair package:
         #   - GUESTOS.Server
         # 
         # - Customized: custom repair mode. In this mode, the repair items in the repair package are specified by the RepairItem parameter.
         # 
-        # > As detection and repair capabilities improve, the included repair items may increase. For more information about the specific meanings of repair items, see [Image check overview](https://help.aliyun.com/document_detail/439819.html).
+        # > As detection and repair capabilities continue to improve, the included repair items may increase. For more information about the specific meanings of repair items, see [Image check overview](https://help.aliyun.com/document_detail/439819.html).
         self.repair_mode = repair_mode
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
+        # The resource data retention policy.
+        self.resource_retention_options = resource_retention_options
+        # The security group.
+        self.security_group_id = security_group_id
         # The system disk size of the intermediate instance. Unit: GiB. Valid values: 20 to 500.
         # 
         # Default value: 40.
@@ -187,7 +196,7 @@ class CreateImagePipelineRequest(DaraModel):
         self.tag = tag
         # The content of the image test template. The content size cannot exceed 16 KB. For more information about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
         self.test_content = test_content
-        # The list of regions to which the destination image is distributed. Valid values of N: 1 to 20.
+        # The list of regions to which the destination image is to be distributed. Valid values of N: 1 to 20.
         # 
         # If you do not specify this parameter, the image is created only in the current region by default.
         self.to_region_id = to_region_id
@@ -205,6 +214,10 @@ class CreateImagePipelineRequest(DaraModel):
             self.image_security_options.validate()
         if self.import_image_options:
             self.import_image_options.validate()
+        if self.instance_type_family_options:
+            self.instance_type_family_options.validate()
+        if self.resource_retention_options:
+            self.resource_retention_options.validate()
         if self.tag:
             for v1 in self.tag:
                  if v1:
@@ -257,6 +270,9 @@ class CreateImagePipelineRequest(DaraModel):
         if self.instance_type is not None:
             result['InstanceType'] = self.instance_type
 
+        if self.instance_type_family_options is not None:
+            result['InstanceTypeFamilyOptions'] = self.instance_type_family_options.to_map()
+
         if self.internet_max_bandwidth_out is not None:
             result['InternetMaxBandwidthOut'] = self.internet_max_bandwidth_out
 
@@ -289,6 +305,12 @@ class CreateImagePipelineRequest(DaraModel):
 
         if self.resource_owner_id is not None:
             result['ResourceOwnerId'] = self.resource_owner_id
+
+        if self.resource_retention_options is not None:
+            result['ResourceRetentionOptions'] = self.resource_retention_options.to_map()
+
+        if self.security_group_id is not None:
+            result['SecurityGroupId'] = self.security_group_id
 
         if self.system_disk_size is not None:
             result['SystemDiskSize'] = self.system_disk_size
@@ -357,6 +379,10 @@ class CreateImagePipelineRequest(DaraModel):
         if m.get('InstanceType') is not None:
             self.instance_type = m.get('InstanceType')
 
+        if m.get('InstanceTypeFamilyOptions') is not None:
+            temp_model = main_models.CreateImagePipelineRequestInstanceTypeFamilyOptions()
+            self.instance_type_family_options = temp_model.from_map(m.get('InstanceTypeFamilyOptions'))
+
         if m.get('InternetMaxBandwidthOut') is not None:
             self.internet_max_bandwidth_out = m.get('InternetMaxBandwidthOut')
 
@@ -390,6 +416,13 @@ class CreateImagePipelineRequest(DaraModel):
         if m.get('ResourceOwnerId') is not None:
             self.resource_owner_id = m.get('ResourceOwnerId')
 
+        if m.get('ResourceRetentionOptions') is not None:
+            temp_model = main_models.CreateImagePipelineRequestResourceRetentionOptions()
+            self.resource_retention_options = temp_model.from_map(m.get('ResourceRetentionOptions'))
+
+        if m.get('SecurityGroupId') is not None:
+            self.security_group_id = m.get('SecurityGroupId')
+
         if m.get('SystemDiskSize') is not None:
             self.system_disk_size = m.get('SystemDiskSize')
 
@@ -416,9 +449,9 @@ class CreateImagePipelineRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
-        # The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.
+        # The tag value. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):
@@ -447,6 +480,80 @@ class CreateImagePipelineRequestTag(DaraModel):
 
         return self
 
+class CreateImagePipelineRequestResourceRetentionOptions(DaraModel):
+    def __init__(
+        self,
+        import_image_retention_strategy: str = None,
+    ):
+        # The data retention policy for the imported image.
+        self.import_image_retention_strategy = import_image_retention_strategy
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.import_image_retention_strategy is not None:
+            result['ImportImageRetentionStrategy'] = self.import_image_retention_strategy
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ImportImageRetentionStrategy') is not None:
+            self.import_image_retention_strategy = m.get('ImportImageRetentionStrategy')
+
+        return self
+
+class CreateImagePipelineRequestInstanceTypeFamilyOptions(DaraModel):
+    def __init__(
+        self,
+        cpu_cores: List[int] = None,
+        instance_type_families: List[str] = None,
+        memory_sizes: List[float] = None,
+    ):
+        # The list of vCPU core counts for the instance types used in the build.
+        self.cpu_cores = cpu_cores
+        # The list of instance families used for the build.
+        self.instance_type_families = instance_type_families
+        # The list of memory sizes for the instance types used in the build. Unit: GiB.
+        self.memory_sizes = memory_sizes
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cpu_cores is not None:
+            result['CpuCores'] = self.cpu_cores
+
+        if self.instance_type_families is not None:
+            result['InstanceTypeFamilies'] = self.instance_type_families
+
+        if self.memory_sizes is not None:
+            result['MemorySizes'] = self.memory_sizes
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CpuCores') is not None:
+            self.cpu_cores = m.get('CpuCores')
+
+        if m.get('InstanceTypeFamilies') is not None:
+            self.instance_type_families = m.get('InstanceTypeFamilies')
+
+        if m.get('MemorySizes') is not None:
+            self.memory_sizes = m.get('MemorySizes')
+
+        return self
+
 class CreateImagePipelineRequestImportImageOptions(DaraModel):
     def __init__(
         self,
@@ -464,7 +571,7 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         retention_strategy: str = None,
         role_name: str = None,
     ):
-        # The system architecture of the system disk. This parameter is required when you specify a data disk snapshot as the system disk of the image. Valid values:
+        # The system architecture of the system disk. After you specify a data disk snapshot to create a system disk, you must use Architecture to determine the system architecture of the system disk. Valid values:
         # 
         # - x86_64
         # - arm64
@@ -476,7 +583,7 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         # - BIOS: BIOS boot mode.
         # - UEFI: UEFI boot mode.
         # 
-        # Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI is supported.
+        # Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI can be set.
         # 
         # <notice>
         # 
@@ -486,9 +593,9 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         self.boot_mode = boot_mode
         # The description of the imported image.
         self.description = description
-        # The list of custom image information.
-        # - If N is set to 1, the disk is a system disk.
-        # - If N ranges from 2 to 17, the disk is a data disk.
+        # The list of custom image information to be created.
+        # - If N is set to 1, it indicates the system disk.
+        # - If N is set to 2 to 17, it indicates data disks.
         self.disk_device_mappings = disk_device_mappings
         # The properties related to image features.
         self.features = features
@@ -498,9 +605,9 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         self.import_image_tags = import_image_tags
         # The license type used to activate the operating system after the image is imported. Valid values:
         # 
-        # - Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from Alibaba Cloud official channels and assigns it to the imported image. If no such license is available, the system switches to the Bring Your Own License (BYOL) mode.
-        # - Aliyun: uses a license from Alibaba Cloud official channels based on the Platform you specified.
-        # - BYOL: uses the license provided by the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.
+        # - Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from an official Alibaba Cloud channel and assigns it to the imported image. If such a license is unavailable, the system switches to the BYOL (Bring Your Own License) mode.
+        # - Aliyun: uses a license from an official Alibaba Cloud channel based on the Platform you specified.
+        # - BYOL: uses the license provided with the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.
         # 
         # Default value: Auto.
         self.license_type = license_type
@@ -540,7 +647,7 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         # - Windows Server 2003
         # - Other Windows
         # 
-        # Default value: Others Linux if the operating system type is Linux, or Other Windows if the operating system type is Windows.
+        # Default value: Others Linux if the operating system type is Linux, or Other Windows otherwise.
         self.platform = platform
         # <notice>
         # This parameter is deprecated. Use ImportImageOptions.RetentionStrategy instead.
@@ -549,13 +656,16 @@ class CreateImagePipelineRequestImportImageOptions(DaraModel):
         # The data retention policy for the imported image. Valid values:
         # 
         # - RetainOnlySuccessful: retains the image only if the build succeeds.
+        # 
         # - RetainOnlyFailed: retains the image only if the build fails.
+        # 
         # - RetainAlways: always retains the image regardless of the build result.
+        # 
         # - RetainNever: never retains the image regardless of the build result.
         # 
         # Default value: RetainNever.
         self.retention_strategy = retention_strategy
-        # The name of the RAM role used to import the image.
+        # The name of the RAM role used when importing the image.
         self.role_name = role_name
 
     def validate(self):
@@ -715,15 +825,15 @@ class CreateImagePipelineRequestImportImageOptionsFeatures(DaraModel):
     ):
         # The metadata access mode of the image. Valid values:
         # 
-        # - v1: When you create an ECS instance by using this image, you cannot set the metadata access mode to "Reinforced mode only".
+        # - v1: When you create an ECS instance from this image, you cannot set the metadata access mode to "Enforced".
         # 
-        # - v2: When you create an ECS instance by using this image, you can set the metadata access mode to "Reinforced mode only".
+        # - v2: When you create an ECS instance from this image, you can set the metadata access mode to "Enforced".
         # 
         # Default value: v1.
         self.imds_support = imds_support
         # Specifies whether the imported original image supports NVMe. Valid values:
-        # - supported: supported. This indicates that instances created by using this image support the NVMe protocol.
-        # - unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.
+        # - supported: supported. This indicates that instances created from this image support the NVMe protocol.
+        # - unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.
         # 
         # Default value: unsupported.
         self.nvme_support = nvme_support
@@ -766,8 +876,8 @@ class CreateImagePipelineRequestImportImageOptionsDiskDeviceMappings(DaraModel):
         # 
         # The space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:
         # 
-        # - If N is set to 1, the disk is a system disk. Valid values: 1 to 2048. Unit: GiB.
-        # - If N ranges from 2 to 17, the disk is a data disk. Valid values: 1 to 2048. Unit: GiB.
+        # - If N is set to 1, it indicates the system disk. Valid values: 1 to 2048. Unit: GiB.
+        # - If N is set to 2 to 17, it indicates data disks. Valid values: 1 to 2048. Unit: GiB.
         # 
         # After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.
         self.disk_image_size = disk_image_size
@@ -867,9 +977,9 @@ class CreateImagePipelineRequestImageOptions(DaraModel):
         self.image_family = image_family
         # The properties related to destination image features.
         self.image_features = image_features
-        # The prefix of the target image name. It must be 2 to 64 characters in length, start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
+        # The prefix of the target image name. The prefix must be 2 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
         # 
-        # The final image name is automatically generated by the system by concatenating the prefix and the build task ID (`ExecutionId`) in the format of `{ImageName}_{ExecutionId}`.
+        # The system automatically generates the final image name by concatenating the prefix and the build task ID (`ExecutionId`) in the `{ImageName}_{ExecutionId}` format.
         self.image_name = image_name
         # The tags of the destination image.
         self.image_tags = image_tags
@@ -935,9 +1045,9 @@ class CreateImagePipelineRequestImageOptionsImageTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.key = key
-        # The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.
+        # The tag value of the resource. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):
@@ -971,10 +1081,10 @@ class CreateImagePipelineRequestImageOptionsImageFeatures(DaraModel):
         self,
         nvme_support: str = None,
     ):
-        # Specifies whether the destination image to be built supports NVMe. Valid values:
-        # - supported: supported. This indicates that instances created by using this image support the NVMe protocol.
-        # - unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.
-        # - auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the detection result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.
+        # Specifies whether the built destination image supports NVMe. Valid values:
+        # - supported: supported. This indicates that instances created from this image support the NVMe protocol.
+        # - unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.
+        # - auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.
         self.nvme_support = nvme_support
 
     def validate(self):
@@ -1000,13 +1110,16 @@ class CreateImagePipelineRequestImageOptionsImageFeatures(DaraModel):
 class CreateImagePipelineRequestAdvancedOptions(DaraModel):
     def __init__(
         self,
+        complete_on_image_instant_access: bool = None,
         image_name_suffix: str = None,
         retain_cloud_assistant: bool = None,
     ):
+        # Specifies whether to complete the build when the image is instantly accessible.
+        self.complete_on_image_instant_access = complete_on_image_instant_access
         # Specifies whether to disable the automatic addition of a suffix to the destination image name. Valid values:
         # - disable: disables the automatic addition.
         self.image_name_suffix = image_name_suffix
-        # Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the destination image. Valid values:
+        # Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the built destination image. Valid values:
         # - true: retains Cloud Assistant.
         # - false: does not retain Cloud Assistant.
         # 
@@ -1022,6 +1135,9 @@ class CreateImagePipelineRequestAdvancedOptions(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.complete_on_image_instant_access is not None:
+            result['CompleteOnImageInstantAccess'] = self.complete_on_image_instant_access
+
         if self.image_name_suffix is not None:
             result['ImageNameSuffix'] = self.image_name_suffix
 
@@ -1032,6 +1148,9 @@ class CreateImagePipelineRequestAdvancedOptions(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CompleteOnImageInstantAccess') is not None:
+            self.complete_on_image_instant_access = m.get('CompleteOnImageInstantAccess')
+
         if m.get('ImageNameSuffix') is not None:
             self.image_name_suffix = m.get('ImageNameSuffix')
 

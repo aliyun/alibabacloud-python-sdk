@@ -15,11 +15,11 @@ class ModifyEipAddressAttributeRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the EIP.
+        # The ID of the EIP that you want to modify.
         # 
         # This parameter is required.
         self.allocation_id = allocation_id
-        # The maximum bandwidth of the EIP. Unit: Mbit/s.
+        # The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.
         # 
         # This parameter is required.
         self.bandwidth = bandwidth

@@ -17,9 +17,9 @@ class DescribeImagePipelinesResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.image_pipeline = image_pipeline
-        # The number of rows returned per page during paging in a paged query.
+        # The number of entries returned per page in a paging query.
         self.max_results = max_results
-        # The pagination token returned by the current request. For more information, see the operation description.
+        # The query token returned by this call. For more information, see the operation description.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -125,12 +125,15 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
         image_security_options: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSecurityOptions = None,
         import_image_options: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions = None,
         instance_type: str = None,
+        instance_type_family_options: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions = None,
         internet_max_bandwidth_out: int = None,
         name: str = None,
         nvme_support: str = None,
         repair_items: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems = None,
         repair_mode: str = None,
         resource_group_id: str = None,
+        resource_retention_options: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions = None,
+        security_group_id: str = None,
         system_disk_size: int = None,
         tags: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTags = None,
         test_content: str = None,
@@ -152,12 +155,15 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
         self.image_security_options = image_security_options
         self.import_image_options = import_image_options
         self.instance_type = instance_type
+        self.instance_type_family_options = instance_type_family_options
         self.internet_max_bandwidth_out = internet_max_bandwidth_out
         self.name = name
         self.nvme_support = nvme_support
         self.repair_items = repair_items
         self.repair_mode = repair_mode
         self.resource_group_id = resource_group_id
+        self.resource_retention_options = resource_retention_options
+        self.security_group_id = security_group_id
         self.system_disk_size = system_disk_size
         self.tags = tags
         self.test_content = test_content
@@ -175,8 +181,12 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
             self.image_security_options.validate()
         if self.import_image_options:
             self.import_image_options.validate()
+        if self.instance_type_family_options:
+            self.instance_type_family_options.validate()
         if self.repair_items:
             self.repair_items.validate()
+        if self.resource_retention_options:
+            self.resource_retention_options.validate()
         if self.tags:
             self.tags.validate()
         if self.to_region_ids:
@@ -232,6 +242,9 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
         if self.instance_type is not None:
             result['InstanceType'] = self.instance_type
 
+        if self.instance_type_family_options is not None:
+            result['InstanceTypeFamilyOptions'] = self.instance_type_family_options.to_map()
+
         if self.internet_max_bandwidth_out is not None:
             result['InternetMaxBandwidthOut'] = self.internet_max_bandwidth_out
 
@@ -249,6 +262,12 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
 
         if self.resource_group_id is not None:
             result['ResourceGroupId'] = self.resource_group_id
+
+        if self.resource_retention_options is not None:
+            result['ResourceRetentionOptions'] = self.resource_retention_options.to_map()
+
+        if self.security_group_id is not None:
+            result['SecurityGroupId'] = self.security_group_id
 
         if self.system_disk_size is not None:
             result['SystemDiskSize'] = self.system_disk_size
@@ -319,6 +338,10 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
         if m.get('InstanceType') is not None:
             self.instance_type = m.get('InstanceType')
 
+        if m.get('InstanceTypeFamilyOptions') is not None:
+            temp_model = main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions()
+            self.instance_type_family_options = temp_model.from_map(m.get('InstanceTypeFamilyOptions'))
+
         if m.get('InternetMaxBandwidthOut') is not None:
             self.internet_max_bandwidth_out = m.get('InternetMaxBandwidthOut')
 
@@ -337,6 +360,13 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet(DaraModel)
 
         if m.get('ResourceGroupId') is not None:
             self.resource_group_id = m.get('ResourceGroupId')
+
+        if m.get('ResourceRetentionOptions') is not None:
+            temp_model = main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions()
+            self.resource_retention_options = temp_model.from_map(m.get('ResourceRetentionOptions'))
+
+        if m.get('SecurityGroupId') is not None:
+            self.security_group_id = m.get('SecurityGroupId')
 
         if m.get('SystemDiskSize') is not None:
             self.system_disk_size = m.get('SystemDiskSize')
@@ -454,6 +484,33 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTagsTag(Dar
 
         return self
 
+class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions(DaraModel):
+    def __init__(
+        self,
+        import_image_retention_strategy: str = None,
+    ):
+        self.import_image_retention_strategy = import_image_retention_strategy
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.import_image_retention_strategy is not None:
+            result['ImportImageRetentionStrategy'] = self.import_image_retention_strategy
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('ImportImageRetentionStrategy') is not None:
+            self.import_image_retention_strategy = m.get('ImportImageRetentionStrategy')
+
+        return self
+
 class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems(DaraModel):
     def __init__(
         self,
@@ -478,6 +535,138 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems
         m = m or dict()
         if m.get('RepairItem') is not None:
             self.repair_item = m.get('RepairItem')
+
+        return self
+
+class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions(DaraModel):
+    def __init__(
+        self,
+        cpu_cores: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores = None,
+        instance_type_families: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies = None,
+        memory_sizes: main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes = None,
+    ):
+        self.cpu_cores = cpu_cores
+        self.instance_type_families = instance_type_families
+        self.memory_sizes = memory_sizes
+
+    def validate(self):
+        if self.cpu_cores:
+            self.cpu_cores.validate()
+        if self.instance_type_families:
+            self.instance_type_families.validate()
+        if self.memory_sizes:
+            self.memory_sizes.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cpu_cores is not None:
+            result['CpuCores'] = self.cpu_cores.to_map()
+
+        if self.instance_type_families is not None:
+            result['InstanceTypeFamilies'] = self.instance_type_families.to_map()
+
+        if self.memory_sizes is not None:
+            result['MemorySizes'] = self.memory_sizes.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CpuCores') is not None:
+            temp_model = main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores()
+            self.cpu_cores = temp_model.from_map(m.get('CpuCores'))
+
+        if m.get('InstanceTypeFamilies') is not None:
+            temp_model = main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies()
+            self.instance_type_families = temp_model.from_map(m.get('InstanceTypeFamilies'))
+
+        if m.get('MemorySizes') is not None:
+            temp_model = main_models.DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes()
+            self.memory_sizes = temp_model.from_map(m.get('MemorySizes'))
+
+        return self
+
+class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes(DaraModel):
+    def __init__(
+        self,
+        memory_size: List[float] = None,
+    ):
+        self.memory_size = memory_size
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.memory_size is not None:
+            result['MemorySize'] = self.memory_size
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('MemorySize') is not None:
+            self.memory_size = m.get('MemorySize')
+
+        return self
+
+class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies(DaraModel):
+    def __init__(
+        self,
+        instance_type_family: List[str] = None,
+    ):
+        self.instance_type_family = instance_type_family
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.instance_type_family is not None:
+            result['InstanceTypeFamily'] = self.instance_type_family
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('InstanceTypeFamily') is not None:
+            self.instance_type_family = m.get('InstanceTypeFamily')
+
+        return self
+
+class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores(DaraModel):
+    def __init__(
+        self,
+        cpu_core: List[int] = None,
+    ):
+        self.cpu_core = cpu_core
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.cpu_core is not None:
+            result['CpuCore'] = self.cpu_core
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CpuCore') is not None:
+            self.cpu_core = m.get('CpuCore')
 
         return self
 
@@ -994,9 +1183,11 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageOption
 class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions(DaraModel):
     def __init__(
         self,
+        complete_on_image_instant_access: bool = None,
         image_name_suffix: str = None,
         retain_cloud_assistant: bool = None,
     ):
+        self.complete_on_image_instant_access = complete_on_image_instant_access
         self.image_name_suffix = image_name_suffix
         self.retain_cloud_assistant = retain_cloud_assistant
 
@@ -1008,6 +1199,9 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOpt
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.complete_on_image_instant_access is not None:
+            result['CompleteOnImageInstantAccess'] = self.complete_on_image_instant_access
+
         if self.image_name_suffix is not None:
             result['ImageNameSuffix'] = self.image_name_suffix
 
@@ -1018,6 +1212,9 @@ class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOpt
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('CompleteOnImageInstantAccess') is not None:
+            self.complete_on_image_instant_access = m.get('CompleteOnImageInstantAccess')
+
         if m.get('ImageNameSuffix') is not None:
             self.image_name_suffix = m.get('ImageNameSuffix')
 

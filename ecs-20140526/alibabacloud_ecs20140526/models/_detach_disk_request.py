@@ -15,18 +15,18 @@ class DetachDiskRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The Settings for the automatic release property when uninstalling a system disk or data disk. Specifies whether the system disk or data disk is released when the ECS instance is released.
+        # Specifies the Settings of the automatic release property when uninstalling a system disk or data disk. This parameter indicates whether the system disk or data disk is released when the ECS instance is released.
         # 
         # - true: The disk is released.
-        # - false: The disk is not released. The disk is retained and transformed to a pay-as-you-go data disk.
+        # - false: The disk is not released. The cloud disk is retained and transformed to a pay-as-you-go data disk.
         # 
         # Default value: true.
         # 
         # Take note of the following items:
         # 
-        # - This parameter cannot be configured for disks that have the multi-attach attribute enabled.
-        # - If you uninstall a data disk, the default value is `false`.
-        # - If the disk to be uninstalled is an elastic ephemeral disk, you must set the `DeleteWithInstance` parameter to `true`.
+        # - This parameter is not supported for cloud disks that have the multi-attach attribute enabled.
+        # - If the disk to be uninstalled is a data disk, the default value is `false`.
+        # - If the target disk to be uninstalled is an `elastic ephemeral disk`, you must set the `DeleteWithInstance` parameter to `true`.
         self.delete_with_instance = delete_with_instance
         # The ID of the disk to be detached.
         # 
@@ -38,7 +38,7 @@ class DetachDiskRequest(DaraModel):
         # 
         # This parameter is required.
         self.disk_id = disk_id
-        # The ECS instance ID to which the disk to be uninstalled is attached.
+        # The instance ID of the ECS instance to which the disk to be uninstalled is attached.
         # 
         # This parameter is required.
         self.instance_id = instance_id

@@ -17,15 +17,15 @@ class ApplyAutoSnapshotPolicyRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the target automatic snapshot policy.
+        # The ID of the automatic snapshot policy.
         # 
         # This parameter is required.
         self.auto_snapshot_policy_id = auto_snapshot_policy_id
-        # The IDs of one or more cloud disks. The value is a JSON array. Separate multiple cloud disk IDs with commas (,).
+        # The IDs of one or more disks. Specify the value as a JSON array. Separate multiple disk IDs with commas (,).
         # 
         # This parameter is required.
         self.disk_ids = disk_ids
-        # The region ID of the automatic snapshot policy and the cloud disks. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+        # The region ID of the automatic snapshot policy and the disk. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id

@@ -47,148 +47,163 @@ class DescribeDisksRequest(DaraModel):
         zone_id: str = None,
     ):
         self.filter = filter
-        # The list of additional attributes. Only `Placement` is supported, which indicates the data storage location of the disk.
+        # The list of additional attributes. Currently, you can only set the value to `Placement` to query the data storage location of the disk.
         # 
-        # > Only regional disks have data storage locations.
+        # > Only regional disks have a data storage location.
         self.additional_attributes = additional_attributes
-        # The ID of the automatic snapshot policy based on which disks are queried.
+        # The ID of the automatic snapshot policy used to query the cloud disk.
         self.auto_snapshot_policy_id = auto_snapshot_policy_id
-        # The category of the disk. Valid values:
-        # - all: all disks, local disks, and elastic ephemeral disks
-        # - cloud: basic disk
-        # - cloud_efficiency: ultra disk
-        # - cloud_ssd: standard SSD
-        # - cloud_essd: enterprise SSD
-        # - cloud_auto: ESSD AutoPL disk
-        # - cloud_regional_disk_auto: regional Enterprise SSD (ESSD)
-        # - cloud_essd_entry: ESSD Entry disk
-        # - elastic_ephemeral_disk_standard: standard elastic ephemeral disk
-        # - elastic_ephemeral_disk_premium: premium elastic ephemeral disk
-        # - local_ssd_pro: I/O-intensive local disk
-        # - local_hdd_pro: throughput-intensive local disk
-        # - ephemeral: (retired) local disk
-        # - ephemeral_ssd: (retired) local SSD
+        # The category of the disk. Valid values: 
+        #          
+        # - all: all disks, local disks, and elastic ephemeral disks.
+        # - cloud: basic disk.
+        # - cloud_efficiency: ultra disk.
+        # - cloud_ssd: standard SSD.
+        # - cloud_essd: enterprise SSD.
+        # - cloud_auto: ESSD AutoPL disk.
+        # - cloud_regional_disk_auto: regional ESSD.
+        # - cloud_essd_entry: ESSD Entry disk.
+        # - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
+        # - elastic_ephemeral_disk_premium: elastic ephemeral disk - Premium Edition.
+        # - local_ssd_pro: I/O-intensive local disk.
+        # - local_hdd_pro: throughput-intensive local disk.
+        # - ephemeral: (retired) local disk.
+        # - ephemeral_ssd: (retired) local SSD.
         # 
         # Default value: all.
         self.category = category
-        # Specifies whether automatic snapshots are released together with the disk. Valid values:
-        # - true: Automatic snapshots are released together with the disk.
-        # - false: Automatic snapshots are not released together with the disk.
+        # Specifies whether automatic snapshots are released when the cloud disk is released. Valid values:
+        # 
+        # - true: Automatic snapshots are released.
+        # 
+        # - false: Automatic snapshots are not released.
         # 
         # Default value: false.
         self.delete_auto_snapshot = delete_auto_snapshot
         # Specifies whether the disk is released together with the instance. Valid values:
-        # - true: The disk is released together with the instance.
-        # - false: The disk is retained and not released. It is converted to a pay-as-you-go data disk and retained.
+        # 
+        # -   true: The disk is released together with the instance.
+        # -   false: The disk is retained and not released. It is converted to a pay-as-you-go data disk.
         # 
         # Default value: false.
         self.delete_with_instance = delete_with_instance
         # The billing method of the disk. Valid values:
-        # - PrePaid: subscription
-        # - PostPaid: pay-as-you-go
+        # 
+        # - PrePaid: subscription.
+        # - PostPaid: pay-as-you-go.
         self.disk_charge_type = disk_charge_type
-        # The IDs of the disks, local disks, or elastic ephemeral disks. The value is a JSON array that supports up to 100 IDs, which are separated by commas (,).
+        # The IDs of the cloud disks, local disks, or elastic ephemeral disks. The value is a JSON array that contains up to 100 IDs. Separate multiple IDs with commas (,).
         self.disk_ids = disk_ids
         # The name of the disk. The name must be 2 to 128 characters in length and can contain letters and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
         self.disk_name = disk_name
-        # The type of the disk, local disk, or elastic ephemeral disk to query. Valid values:
-        # - all: Queries both system disks and data disks.
-        # - system: Queries only system disks.
-        # - data: Queries only data disks.
+        # The type of the cloud disk, local disk, or elastic ephemeral disk to query. Valid values: 
+        #          
+        # - all: queries both system disks and data disks.
+        # - system: queries only system disks.
+        # - data: queries only data disks.
         # 
         # Default value: all.
         # > Elastic ephemeral disks cannot be used as system disks.
         self.disk_type = disk_type
-        # Specifies whether to perform a dry run on this request. Valid values:
-        # - true: Sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, whether the RAM user is authorized, and whether required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-        # - false: Sends a normal request. After the check succeeds, the 2xx HTTP status code is returned and resources are queried.
+        # Specifies whether to only perform a dry run for this request. Valid values:
+        # 
+        # -   true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+        # -   false: sends a Normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are queried.
         # 
         # Default value: false.
         self.dry_run = dry_run
-        # Specifies whether the automatic snapshot policy feature is enabled for the disk. Valid values:
+        # Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values:
+        # 
         # - true: The feature is enabled.
         # - false: The feature is disabled.
         # 
-        # > **[Deprecated]** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created disks. You only need to apply an automatic snapshot policy to the disk to use the feature.
+        # > This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created cloud disks. You only need to apply an automatic snapshot policy to the cloud disk to use the feature.
         self.enable_auto_snapshot = enable_auto_snapshot
-        # Specifies whether an automatic snapshot policy is applied to the disk. Valid values:
+        # Specifies whether an automatic snapshot policy is applied to the cloud disk. Valid values:
         # - true: An automatic snapshot policy is applied.
         # - false: No automatic snapshot policy is applied.
         # 
         # Default value: false.
         self.enable_automated_snapshot_policy = enable_automated_snapshot_policy
-        # Specifies whether the disk is Shared Block Storage.
+        # Specifies whether it is Shared Block Storage.
         self.enable_shared = enable_shared
-        # Specifies whether to query only encrypted disks. Valid values:
-        # - true: Yes.
-        # - false: No.
+        # Specifies whether to query only encrypted cloud disks. Valid values:
+        # 
+        # - true: Queries only encrypted cloud disks.
+        # 
+        # - false: Queries all cloud disks.
         # 
         # Default value: false.
         self.encrypted = encrypted
-        # The ID of the instance to which the disk, local disk, or elastic ephemeral disk is attached.
+        # The instance ID to which the disk, local disk, or elastic ephemeral disk is attached.
         self.instance_id = instance_id
-        # The ID of the Key Management Service (KMS) key used by the disk.
+        # The ID of the Key Management Service (KMS) key used by the cloud disk.
         self.kmskey_id = kmskey_id
         # The reason why the disk is locked. Valid values:
+        # 
         # - financial: The disk is locked due to overdue payments.
         # - security: The disk is locked for security reasons.
         self.lock_reason = lock_reason
         # The maximum number of entries to return. Valid values: 10 to 500.
         # 
         # Default value:
-        # - If this parameter is not specified or is set to a value less than 10, the default value is 10.
-        # - If this parameter is set to a value greater than 500, the default value is 500.
+        # - If this parameter is not specified or the specified value is less than 10, the default value is 10.
+        # - If the specified value is greater than 500, the default value is 500.
         self.max_results = max_results
         # Specifies whether the multi-attach feature is enabled. Valid values:
+        # 
         # - Disabled: The feature is disabled.
         # - Enabled: The feature is enabled.
-        # - LegacyShared: used to query shared block storage devices
+        # - LegacyShared: Used to query Shared Block Storage devices.
         self.multi_attach = multi_attach
-        # The query token. The value is the `NextToken` value returned from the previous API call.
+        # The query token. Set the value to the `NextToken` value returned from the previous API call.
         # 
         # For more information about how to configure the returned data for this operation, see the operation description section above.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # > This parameter will be deprecated soon. Use the NextToken and MaxResults parameters for paging.
+        # > This parameter will be taken offline. We recommend that you use the `NextToken` and `MaxResults` parameters to complete the paging query.
         self.page_number = page_number
-        # > This parameter will be deprecated soon. Use the NextToken and MaxResults parameters for paging.
+        # > This parameter will be taken offline. We recommend that you use the `NextToken` and `MaxResults` parameters to complete the paging query.
         self.page_size = page_size
-        # The performance level of the enterprise SSD. Valid values: PL0, PL1, PL2, and PL3.
+        # The performance level of the ESSD. Valid values: PL0, PL1, PL2, and PL3.
         self.performance_level = performance_level
         # Specifies whether the disk can be detached. Valid values:
-        # - true: The disk can be detached. It can exist independently and can be attached and detached freely within a zone.
-        # - false: The disk cannot be detached. It cannot exist independently and cannot be attached or detached freely within a zone.
+        # 
+        # -   true: The disk can be detached. It can exist independently and can be attached and detached freely within a zone.
+        # 
+        # -   false: The disk cannot be detached. It cannot exist independently and cannot be attached or detached freely within a zone.
         # 
         # The `Portable` attribute of the following types of block storage devices is `false`, and their lifecycles are the same as those of the instances:
-        # - Local disks.
-        # - Local SSDs.
-        # - Subscription data disks.
+        # 
+        # -   Local disks.
+        # -   Local SSDs.
+        # -   Subscription data disks.
         self.portable = portable
         # The region ID of the block storage device. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the enterprise resource group to which the disk belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+        # The ID of the resource group to which the disk belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
         # 
         # > Filtering by the default resource group is not supported.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the snapshot used to create the disk.
+        # The ID of the snapshot used to create the cloud disk.
         self.snapshot_id = snapshot_id
-        # The disk status. For more information, see [Disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
-        # - In_use: The disk is in use.
-        # - Available: The disk is available for attachment.
-        # - Attaching: The disk is being attached.
-        # - Detaching: The disk is being detached.
-        # - Creating: The disk is being created.
-        # - ReIniting: The disk is being initialized.
-        # - All: all statuses
+        # The status of the disk. For more information, see [Disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
+        # -   In_use: The disk is in use.
+        # -   Available: The disk is unattached.
+        # -   Attaching: The disk is being attached.
+        # -   Detaching: The disk is being detached.
+        # -   Creating: The disk is being created.
+        # -   ReIniting: The disk is being initialized.
+        # -   All: all statuses.
         # 
         # Default value: All.
         self.status = status
-        # The tags of the disk.
+        # The list of tags of the disk.
         self.tag = tag
         # The zone ID.
         self.zone_id = zone_id
@@ -442,7 +457,7 @@ class DescribeDisksRequestTag(DaraModel):
     ):
         # The tag key of the disk. Valid values of N: 1 to 20.
         # 
-        # If you use a single tag to filter resources, the number of returned resources cannot exceed 1,000. If you use multiple tags to filter resources, the number of returned resources that are bound to multiple tags cannot exceed 1,000. If the number of resources exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+        # If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all the specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
         self.key = key
         # The tag value of the disk. Valid values of N: 1 to 20.
         self.value = value
@@ -479,9 +494,9 @@ class DescribeDisksRequestFilter(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The filter key used to query resources. Set the value to `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
+        # The filter key used to query resources. Set the value to `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after the specified time.
         self.key = key
-        # The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
+        # The filter value used to query resources. When you specify this parameter, you must also specify the `Filter.1.Key` parameter. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
         self.value = value
 
     def validate(self):

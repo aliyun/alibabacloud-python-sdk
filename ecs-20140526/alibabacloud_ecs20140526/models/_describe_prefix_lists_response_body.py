@@ -14,7 +14,7 @@ class DescribePrefixListsResponseBody(DaraModel):
         prefix_lists: main_models.DescribePrefixListsResponseBodyPrefixLists = None,
         request_id: str = None,
     ):
-        # The pagination token returned in this call. If the return value is empty, no more data is available.
+        # The query token returned by the current call. If the return value is empty, it indicates that no more data is returned.
         self.next_token = next_token
         self.prefix_lists = prefix_lists
         # The request ID.

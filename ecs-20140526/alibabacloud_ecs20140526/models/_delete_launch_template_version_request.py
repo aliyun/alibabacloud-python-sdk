@@ -18,7 +18,7 @@ class DeleteLaunchTemplateVersionRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The version numbers of the template to be deleted.
+        # The version numbers of the launch template to delete.
         # 
         # This parameter is required.
         self.delete_version = delete_version

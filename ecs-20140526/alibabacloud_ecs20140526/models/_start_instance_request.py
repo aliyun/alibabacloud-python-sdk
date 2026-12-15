@@ -15,23 +15,23 @@ class StartInstanceRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+        # Specifies whether to only perform a dry run for this request. Valid values:
         # 
-        # - true: performs only a dry run. The instance is not started. The system checks whether the request parameters are valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-        # - false: sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the instance is started.
+        # - true: performs a dry run without starting the instance. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
+        # - false: sends a Normal request. If the request passes the check, an HTTP status code of 2xx is returned and the instance is started.
         # 
         # Default value: false.
         self.dry_run = dry_run
-        # Specifies whether to recover the instance to its initial health state when a local disk fails. This parameter is applicable to instances that use local disks, such as instances in the d1, i1, or i2 instance families. Valid values:
+        # Specifies whether to recover the instance to its initial healthy state when you start the instance if a local disk fails. This parameter is applicable to instances with local disks, such as instance types in the d1, i1, or i2 instance family. Valid values:
         # 
-        # - true: Recovers the instance to its initial health state.
-        # >Warning: All data stored on the local disks of the instance is lost.
+        # - true: recovers the instance to its initial healthy state.
+        # >Warning: Data on the original local disks of the instance will be lost.
         # 
-        # - false: Does not perform any action and maintains the current state.
+        # - false: does not perform any operations and maintains the current state.
         # 
         # Default value: false.
         self.init_local_disk = init_local_disk
-        # The ID of the instance that you want to start.
+        # The instance ID of the instance to start.
         # 
         # This parameter is required.
         self.instance_id = instance_id

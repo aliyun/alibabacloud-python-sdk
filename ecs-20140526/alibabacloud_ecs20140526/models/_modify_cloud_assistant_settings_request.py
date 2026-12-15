@@ -343,7 +343,7 @@ class ModifyCloudAssistantSettingsRequestOssDeliveryConfig(DaraModel):
         self.encryption_type = encryption_type
         # The directory prefix of the OSS bucket. Constraints:
         # - The length cannot exceed 254 characters.
-        # - It cannot start with a forward slash (/) or a backslash (\\).
+        # - It cannot start with a forward slash (/) or a backslash (\).
         # 
         # Note: Pass an empty string ("") if no directory prefix is required. If a directory prefix was previously set and is no longer needed, pass an empty string ("") to clear it.
         self.prefix = prefix

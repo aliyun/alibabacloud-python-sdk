@@ -16,7 +16,7 @@ class DeleteSnapshotRequest(DaraModel):
     ):
         # Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:
         # 
-        # - true: Force deletes the snapshot. After the snapshot is forcibly deleted, the disk cannot be reinitialized.
+        # - true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.
         # 
         # - false: Does not force delete the snapshot.
         # 

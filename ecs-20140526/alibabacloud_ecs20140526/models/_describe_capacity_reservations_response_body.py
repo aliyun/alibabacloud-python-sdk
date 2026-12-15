@@ -19,7 +19,7 @@ class DescribeCapacityReservationsResponseBody(DaraModel):
         self.capacity_reservation_set = capacity_reservation_set
         # The number of entries returned per page.
         self.max_results = max_results
-        # The pagination token for the next capacity reservation query.
+        # The pagination token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

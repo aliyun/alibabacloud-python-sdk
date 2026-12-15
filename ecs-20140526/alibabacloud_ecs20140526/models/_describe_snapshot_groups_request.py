@@ -29,7 +29,7 @@ class DescribeSnapshotGroupsRequest(DaraModel):
         self.additional_attributes = additional_attributes
         # The instance ID.
         self.instance_id = instance_id
-        # The number of entries to return per page in a paging query.
+        # The number of entries to return per page for paging in a paged query.
         # 
         # Maximum value: 100.
         # 
@@ -37,7 +37,7 @@ class DescribeSnapshotGroupsRequest(DaraModel):
         self.max_results = max_results
         # The name of the snapshot-consistent group.
         self.name = name
-        # The query token. The value is the NextToken value returned from the previous API call.
+        # The query token. Set the value to the NextToken value returned in the last API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -57,7 +57,7 @@ class DescribeSnapshotGroupsRequest(DaraModel):
         # 
         # - accomplished: The snapshot-consistent group is created.
         # 
-        # - failed: The snapshot-consistent group fails to be created.
+        # - failed: The snapshot-consistent group failed to be created.
         self.status = status
         # The tags of the snapshot-consistent group.
         self.tag = tag

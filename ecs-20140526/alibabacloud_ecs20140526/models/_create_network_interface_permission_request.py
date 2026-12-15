@@ -26,13 +26,13 @@ class CreateNetworkInterfacePermissionRequest(DaraModel):
         self.network_interface_id = network_interface_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The action permitted by the elastic network interface controller (NIC) permission. Valid values:
+        # The action permitted by the Elastic Network Interface (ENI) authorization. Valid values:
         # 
-        # - InstanceAttach: Allows the authorized user to attach your elastic network interface controller (NIC) to their ECS instance. The ECS instance and the elastic network interface controller (NIC) must reside in the same active zone.
+        # InstanceAttach: allows the authorized user to attach your Elastic Network Interface (ENI) to their ECS instance. The ECS instance must be in the same active zone as the Elastic Network Interface (ENI).
         # 
         # This parameter is required.
         self.permission = permission
-        # The region of the elastic network interface controller (NIC) permission. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud region list.
+        # The region ID of the Elastic Network Interface (ENI) authorization. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id

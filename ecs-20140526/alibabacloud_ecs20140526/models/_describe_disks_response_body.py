@@ -20,14 +20,14 @@ class DescribeDisksResponseBody(DaraModel):
         self.disks = disks
         # The pagination token returned by this call.
         self.next_token = next_token
-        # > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+        # > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
         self.page_number = page_number
-        # > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+        # > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         # The total number of queried entries.
-        # > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is invalid.
+        # > When you use the `MaxResults` and `NextToken` parameters for paged queries, the returned value of the `TotalCount` parameter is invalid.
         self.total_count = total_count
 
     def validate(self):

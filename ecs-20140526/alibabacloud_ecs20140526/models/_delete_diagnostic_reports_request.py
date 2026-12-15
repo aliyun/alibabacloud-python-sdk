@@ -12,11 +12,11 @@ class DeleteDiagnosticReportsRequest(DaraModel):
         region_id: str = None,
         report_ids: List[str] = None,
     ):
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud regions.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest Alibaba Cloud region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The IDs of the diagnostic reports. A maximum of 100 IDs are supported.
+        # The IDs of the diagnostic reports. You can specify up to 100 IDs.
         # 
         # This parameter is required.
         self.report_ids = report_ids

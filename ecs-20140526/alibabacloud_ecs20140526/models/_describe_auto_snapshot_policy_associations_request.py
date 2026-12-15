@@ -18,18 +18,18 @@ class DescribeAutoSnapshotPolicyAssociationsRequest(DaraModel):
         resource_owner_id: int = None,
     ):
         # The ID of the automatic snapshot policy.
-        # - You can specify only one of the AutoSnapshotPolicyId and DiskId parameters.
+        # - You can specify only one of AutoSnapshotPolicyId and DiskId.
         self.auto_snapshot_policy_id = auto_snapshot_policy_id
         # The ID of the cloud disk.
-        # - You can specify only one of the AutoSnapshotPolicyId and DiskId parameters.
+        # - You can specify only one of AutoSnapshotPolicyId and DiskId.
         self.disk_id = disk_id
-        # The number of entries per page for a paged query. The maximum paging value is 100.
+        # The number of entries to return per page for paging in a paged query. Maximum value: 100.
         # 
-        # Default value:
-        # - If you do not specify Settings or the Settings value is less than 10, the default value is 10.
-        # - If the Settings value is greater than 100, the default value is 100.
+        # Default Settings:
+        # - If you do not specify a value or the specified value is less than 10, the default value is 10.
+        # - If you specify a value greater than 100, the default value is 100.
         self.max_results = max_results
-        # The query token. The value is the `NextToken` parameter value returned by the previous API call.
+        # The pagination token. Set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id

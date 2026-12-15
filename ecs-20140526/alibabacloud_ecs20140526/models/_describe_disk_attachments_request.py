@@ -14,16 +14,16 @@ class DescribeDiskAttachmentsRequest(DaraModel):
         region_id: str = None,
         resource_owner_id: int = None,
     ):
-        # The disk ID.
+        # The cloud disk ID.
         # 
         # This parameter is required.
         self.disk_id = disk_id
         # The maximum number of attachments to return in a single request. Valid values: 10 to 500.
         self.max_results = max_results
-        # The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.
+        # The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.
         self.next_token = next_token
         self.owner_id = owner_id
-        # The region ID.
+        # The region ID of the cloud disk.
         # 
         # This parameter is required.
         self.region_id = region_id

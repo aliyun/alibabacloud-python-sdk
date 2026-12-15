@@ -36,7 +36,7 @@ class ListTagResourcesRequest(DaraModel):
         # The resource type. Valid values:
         # 
         # - instance: ECS instance
-        # - disk: cloud disk
+        # - disk: disk
         # - snapshot: snapshot
         # - image: image
         # - securitygroup: security group
@@ -62,7 +62,7 @@ class ListTagResourcesRequest(DaraModel):
         # The tag filtering rules.
         # 
         # 
-        # > This parameter is in invitational preview and is not publicly available.
+        # > This parameter is in invitational preview and is not available.
         self.tag_filter = tag_filter
 
     def validate(self):
@@ -162,21 +162,21 @@ class ListTagResourcesRequestTagFilter(DaraModel):
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The tag key used for fuzzy match when querying ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 5.
+        # The tag key used for fuzzy match when you query ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 5.
         # 
-        # TagFilter.N is used to fuzzy query ECS resources bound to specific tags. It consists of a key and one or more values. Fuzzy queries may have a delay of 2 seconds and only support scenarios where the number of resources after fuzzy filtering is less than or equal to 5,000.
+        #  TagFilter.N is used to fuzzy query ECS resources bound to specific tags. It consists of one key and one or more values. Fuzzy queries may have a latency of 2 seconds and only support scenarios where the number of resources after fuzzy filtering is less than or equal to 5,000.
         # 
-        # - When you fuzzy query ECS resources by tag key (TagFilter.N.TagKey), the tag value (TagFilter.N.TagValues.N) must be empty. For example, to fuzzy search for ECS resources with the tag key environment, you can set TagFilter.1.TagKey to env* (prefix match), *env* (infix match), or env (exact match), and TagFilter.1.TagValues must be empty.
+        # - When you fuzzy query ECS resources by tag key (TagFilter.N.TagKey), the tag value (TagFilter.N.TagValues.N) must be empty. For example, to fuzzy search for ECS resources whose tag key is `environment`, you can set TagFilter.1.TagKey to `env*` (prefix match), `*env*` (infix match), or `env` (exact match), and TagFilter.1.TagValues must be empty.
         # 
-        # - When you fuzzy query ECS resources by tag value (TagFilter.N.TagValues.N), the tag key (TagFilter.N.TagKey) must be set to an exact value. For example, to fuzzy search for ECS resources with the tag key env and the tag value product, you must set TagFilter.1.TagKey exactly to env, and you can set TagFilter.1.TagValues.1 to proc* (prefix match), *proc* (infix match), or proc (exact match). You can use only one search method under the same TagKey. If multiple different search methods are set, the first method prevails.
+        # - When you fuzzy query ECS resources by tag value (TagFilter.N.TagValues.N), the tag key (TagFilter.N.TagKey) must be set to an exact value. For example, to fuzzy search for ECS resources whose tag key is `env` and tag value is `product`, TagFilter.1.TagKey must be exactly set to `env`, and TagFilter.1.TagValues.1 can be set to `proc*` (prefix match), `*proc*` (infix match), or `proc` (exact match). You can use only one search method under the same TagKey. If multiple different search methods are set, the first method prevails.
         # 
-        # - Tag keys have an intersection relationship. Only ECS resources that meet all the specified tag keys are returned.
+        # - Tag keys have an intersection relationship. Only ECS resources that meet all the specified tag keys are queried.
         # 
-        # - Tag values under the same tag key have a union relationship. ECS resources that meet any of the specified tag values for the tag key are returned.
+        # - Tag values under the same tag key have a union relationship. ECS resources that meet any of the tag values specified for the tag key are queried.
         # 
         # > You cannot use TagFilter.N and Tag.N at the same time. Otherwise, an error message is returned.
         self.tag_key = tag_key
-        # The tag value used for fuzzy match when querying ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 5. For the specific metric description, see the description of the TagFilter.N.TagKey parameter.
+        # The tag values used for fuzzy match when you query ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 5. For more information, see the metric description of the TagFilter.N.TagKey parameter.
         self.tag_values = tag_values
 
     def validate(self):
@@ -211,25 +211,25 @@ class ListTagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key used for exact match when querying ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.
+        # The tag key used for exact match when you query ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.
         # 
         # Usage notes for the Tag.N parameter:
         # 
         # - Method 1: Used to exactly query ECS resources bound to specific tags. It consists of a key-value pair.
         # 
-        #     - If only Tag.N.Key is specified, all resources associated with the tag key are returned.
+        #     - If you specify only Tag.N.Key, all resources associated with the tag key are returned.
         # 
-        #     - If only Tag.N.Value is specified, the InvalidParameter.TagValue error is returned.
+        #     - If you specify only Tag.N.Value, the InvalidParameter.TagValue error is returned.
         # 
-        #     - If multiple tag key-value pairs are specified, only ECS resources that meet all the tag key-value pairs are returned.
+        #     - If you specify multiple tag key-value pairs, only ECS resources that meet all the tag key-value pairs are queried.
         # 
-        # - Method 2: Used to query resources in non-default resource groups. The Key is fixed as acs:rm:rgId, and the corresponding Value is the resource group ID.
+        # - Method 2: Used to query resource information in non-default resource groups. The Key is fixed to acs:rm:rgId, and the corresponding Value is the resource group ID.
         # 
         #     - If Key is set to acs:rm:rgId, Value can only be a non-default resource group ID. If the specified resource group ID is the default resource group, an error message is returned.
         # 
         #     - If Key is set to acs:rm:rgId, you cannot specify other tag key-value pairs. If you query resources corresponding to both resource groups and tags by using multiple Tag.N parameters at the same time, an error message is returned.
         self.key = key
-        # The tag value used for exact match when querying ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.
+        # The tag value used for exact match when you query ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.
         # 
         # > When Key is set to acs:rm:rgId, this parameter can only be set to a resource group ID, and the resource group ID cannot be the default resource group.
         self.value = value

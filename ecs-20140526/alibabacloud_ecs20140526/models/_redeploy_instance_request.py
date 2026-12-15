@@ -14,13 +14,15 @@ class RedeployInstanceRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Specifies whether to forcefully stop the instance that is in the Running state.
+        # Specifies whether to forcibly stop the instance that is in the Running state.
         # 
         # Default value: false.
         # 
-        # > A forced stop is equivalent to a typical server power-off. Data in the instance operating system that has not been written to storage devices is lost. Redeploy instances that are in the Stopped state whenever possible.
+        # > Forcibly stopping an instance is equivalent to a power outage. Data that is not written to the storage devices in the operating system of the instance is lost. Redeploy instances that are already in the Stopped state whenever possible.
         self.force_stop = force_stop
         # The instance ID. The instance must be in the Running or Stopped state.
+        # 
+        # This operation provides a response only to actual system events on the instance and does not provide a response to impersonation events created by invoking CreateSimulatedSystemEvents. For the system event types and states to which this operation can provide a response, see the table in the operation description. You can also invoke DescribeInstanceHistoryEvents to query the system event information of the instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id

@@ -28,23 +28,23 @@ class DescribePrefixListsRequest(DaraModel):
         # - IPv4
         # - IPv6
         # 
-        # Default value: empty, which indicates that information about all prefix lists is queried.
+        # Default value: empty. If this parameter is left empty, all prefix lists are queried.
         self.address_family = address_family
-        # The number of entries per page for a paged query.
+        # The number of entries to return per page in a paging query.
         # 
         # Maximum value: 100.
         # 
         # Default value: 10.
         self.max_results = max_results
-        # The pagination token. Set this parameter to the `NextToken` value returned in the previous call. You do not need to set this parameter for the first request.
+        # The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The prefix list ID. Valid values of N: 0 to 100.
+        # The ID of the prefix list. Valid values of N: 0 to 100.
         self.prefix_list_id = prefix_list_id
         # The name of the prefix list.
         self.prefix_list_name = prefix_list_name
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the latest list of Alibaba Cloud regions.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -52,7 +52,7 @@ class DescribePrefixListsRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tags.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -155,11 +155,11 @@ class DescribePrefixListsRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the prefix list. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+        # The tag key of the prefix list. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.
         self.key = key
-        # The tag value of the prefix list. Valid values of N: 1 to 20. The tag value can be an empty string.
+        # The tag value of the prefix list. Valid values of N: 1 to 20. This parameter can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

@@ -19,19 +19,19 @@ class DescribeSnapshotMonitorDataRequest(DaraModel):
     ):
         # The snapshot type. Valid values:
         # 
-        # - Standard: standard snapshot.
-        # - Flash: local snapshot.
-        # - Archive: archive snapshot.
+        # - Standard: standard snapshot
+        # - Flash: local snapshot
+        # - Archive: archive snapshot
         # 
         # Default value: Standard.
         self.category = category
-        # The end of the time range to query snapshot size change data. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the value of seconds (ss) is not 00, the time is automatically rounded up to the next minute.
+        # The end time to retrieve snapshot size change data. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the specified seconds (ss) are not 00, the time is automatically rounded up to the next minute.
         # 
         # This parameter is required.
         self.end_time = end_time
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The interval at which to query snapshot size change data. Unit: seconds. Valid values:
+        # The interval at which snapshot size change data is retrieved. Unit: seconds. Valid values:
         # 
         # - 60
         # - 600
@@ -39,13 +39,13 @@ class DescribeSnapshotMonitorDataRequest(DaraModel):
         # 
         # Default value: 60.
         self.period = period
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The beginning of the time range to query snapshot size change data. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the value of seconds (ss) is not 00, the time is automatically rounded up to the next minute.
+        # The start time to retrieve snapshot size change data. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the specified seconds (ss) are not 00, the time is automatically rounded up to the next minute.
         # 
         # This parameter is required.
         self.start_time = start_time

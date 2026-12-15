@@ -19,11 +19,11 @@ class DescribeLaunchTemplatesResponseBody(DaraModel):
         self.launch_template_sets = launch_template_sets
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page set for the paged query. This is the paging settings value.
+        # The Settings for the number of entries returned per page during paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of launch templates.
+        # The total number of instance launch templates.
         self.total_count = total_count
 
     def validate(self):

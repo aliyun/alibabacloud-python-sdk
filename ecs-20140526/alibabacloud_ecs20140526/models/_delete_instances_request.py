@@ -21,28 +21,28 @@ class DeleteInstancesRequest(DaraModel):
         resource_owner_id: int = None,
         terminate_subscription: bool = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # Ensures the idempotence of the request. You can generate a value for this parameter on the client to ensure that the value is unique across different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # Specifies whether to perform only a dry run, without performing the actual request.
+        # Specifies whether to perform a dry run for this request.
         # 
-        # - true: sends a check request without querying resource status. The check items include whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user is granted the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check passes, the error code DRYRUN.SUCCESS is returned.
-        # - false: sends a Normal request. After the check passes, a 2xx HTTP status code is returned and the resource status is queried.
+        # - true: Sends a check request and does not query resource status. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DRYRUN.SUCCESS is returned.
+        # - false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the resource status is directly queried.
         # 
         # Default value: false.
         self.dry_run = dry_run
-        # Specifies whether to forcefully release ECS instance that is in the **Running** state.
+        # Specifies whether to forcibly release an Elastic Compute Service (ECS) instance that is in the **Running** (`Running`) state.
         # 
-        # - true: forcefully releases ECS instance in the **Running** state.
-        # - false: releases ECS instance only when it is in the **Stopped** state.
+        # - true: Forcibly releases ECS instance that is in the **Running** (`Running`) state.
+        # - false: Releases ECS instance normally. In this case, ECS instance must be in the **Stopped** (`Stopped`) state.
         # 
         # Default value: false.
-        # >Warning: Forceful release is equivalent to powering off the instance. All in-memory data and temporary storage data of the instance is erased and cannot be recovered.
+        # >Warning: A forced release is equivalent to a power outage. Temporary data in the memory and storage of ECS instance is erased and cannot be recovered.
         self.force = force
-        # Specifies whether to forcefully stop an instance in the **Running** state before release. This parameter takes effect only when `Force=true`. Valid values:
+        # Specifies whether to forcibly shut down an instance that is in the **Running** (`Running`) state before releasing it. This parameter takes effect only when `Force` is set to `true`. Valid values:
         # 
-        # - true: forcefully stops and releases the instance. This is equivalent to a power-off operation. The instance directly enters the resource release process.
-        # >Warning: Forceful release is equivalent to powering off the instance. All in-memory data and temporary storage data of the instance is erased and cannot be recovered.
-        # - false: performs a graceful shutdown before releasing the instance. This mode causes the release operation to take several minutes. You can configure service draining actions during the operating system shutdown to reduce noise in your business systems.
+        # - true: Forcibly shuts down and releases the instance. This is equivalent to a typical power outage, and the instance directly enters the resource release process.
+        # >Warning: A forced release is equivalent to a power outage. Temporary data in the memory and storage of the instance is erased and cannot be recovered.
+        # - false: The system preferentially performs a standard shutdown process before releasing the instance. This mode causes the instance release process to last for a few minutes. You can configure business draining operations during the operating system shutdown to reduce noise in the business system.
         # 
         # Default value: true.
         self.force_stop = force_stop
@@ -52,16 +52,16 @@ class DeleteInstancesRequest(DaraModel):
         self.instance_id = instance_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the instances. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Specifies whether to release an expired subscription instance.
+        # Specifies whether to release expired subscription instances.
         # 
-        # - true: releases the instance.
-        # - false: does not release the instance.
+        # - true: Releases the instances.
+        # - false: Does not release the instances.
         # 
         # Default value: false.
         self.terminate_subscription = terminate_subscription
