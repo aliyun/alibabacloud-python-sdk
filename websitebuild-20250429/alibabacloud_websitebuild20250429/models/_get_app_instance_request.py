@@ -12,7 +12,7 @@ class GetAppInstanceRequest(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # Optional. Default value: false. If you explicitly set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for a passwordless logon entry to the console.
+        # Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for logon-free access to the console.
         self.include_instance_login_url = include_instance_login_url
 
     def validate(self):

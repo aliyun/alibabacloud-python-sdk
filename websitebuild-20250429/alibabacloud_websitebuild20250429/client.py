@@ -6319,6 +6319,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_icp_filing_info_for_partner_with_options_async(request, runtime)
 
+    def get_image_generation_task_for_partner_with_options(
+        self,
+        request: main_models.GetImageGenerationTaskForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageGenerationTaskForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImageGenerationTaskForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageGenerationTaskForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_image_generation_task_for_partner_with_options_async(
+        self,
+        request: main_models.GetImageGenerationTaskForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetImageGenerationTaskForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetImageGenerationTaskForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetImageGenerationTaskForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_image_generation_task_for_partner(
+        self,
+        request: main_models.GetImageGenerationTaskForPartnerRequest,
+    ) -> main_models.GetImageGenerationTaskForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.get_image_generation_task_for_partner_with_options(request, runtime)
+
+    async def get_image_generation_task_for_partner_async(
+        self,
+        request: main_models.GetImageGenerationTaskForPartnerRequest,
+    ) -> main_models.GetImageGenerationTaskForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.get_image_generation_task_for_partner_with_options_async(request, runtime)
+
     def get_llm_proxy_config_for_admin_with_options(
         self,
         request: main_models.GetLlmProxyConfigForAdminRequest,
@@ -14488,6 +14558,88 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitAppSeoIndexResponse:
         runtime = RuntimeOptions()
         return await self.submit_app_seo_index_with_options_async(request, runtime)
+
+    def submit_image_generation_task_for_partner_with_options(
+        self,
+        request: main_models.SubmitImageGenerationTaskForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitImageGenerationTaskForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.items):
+            query['Items'] = request.items
+        if not DaraCore.is_null(request.measure):
+            query['Measure'] = request.measure
+        if not DaraCore.is_null(request.site_id):
+            query['SiteId'] = request.site_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitImageGenerationTaskForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitImageGenerationTaskForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_image_generation_task_for_partner_with_options_async(
+        self,
+        request: main_models.SubmitImageGenerationTaskForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitImageGenerationTaskForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.items):
+            query['Items'] = request.items
+        if not DaraCore.is_null(request.measure):
+            query['Measure'] = request.measure
+        if not DaraCore.is_null(request.site_id):
+            query['SiteId'] = request.site_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitImageGenerationTaskForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitImageGenerationTaskForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_image_generation_task_for_partner(
+        self,
+        request: main_models.SubmitImageGenerationTaskForPartnerRequest,
+    ) -> main_models.SubmitImageGenerationTaskForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.submit_image_generation_task_for_partner_with_options(request, runtime)
+
+    async def submit_image_generation_task_for_partner_async(
+        self,
+        request: main_models.SubmitImageGenerationTaskForPartnerRequest,
+    ) -> main_models.SubmitImageGenerationTaskForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_image_generation_task_for_partner_with_options_async(request, runtime)
 
     def submit_material_task_with_options(
         self,

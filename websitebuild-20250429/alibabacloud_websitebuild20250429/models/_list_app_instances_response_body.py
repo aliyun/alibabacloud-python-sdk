@@ -31,35 +31,33 @@ class ListAppInstancesResponseBody(DaraModel):
         synchro: bool = None,
         total_page_num: int = None,
     ):
-        # The detailed reason for access denial.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # Indicates whether retries are allowed.
         self.allow_retry = allow_retry
-        # The app name.
+        # The application name.
         self.app_name = app_name
         # The current page number.
         self.current_page_num = current_page_num
-        # The request result.
+        # The request results. When QueryMode is set to CONTENT_CREATION, only BizId, Name, Domain, and Version are guaranteed to be valid. Version returns V2.0 only for 2.0 sites, and is empty for 1.0 sites.
         self.data = data
         # The dynamic error code.
         self.dynamic_code = dynamic_code
         # The dynamic message. This parameter is not used and can be ignored.
         self.dynamic_message = dynamic_message
-        # The returned error arguments.
+        # The returned error parameters.
         self.error_args = error_args
-        # The maximum number of results per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of results per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # Indicates whether a next page exists.
         self.next_page = next_page
-        # The token for the next query. This parameter is empty if no next query exists.
+        # The token used to start the next query. This parameter is empty if no subsequent query is required.
         self.next_token = next_token
         # The page size.
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # Id of the request
+        # The unique identifier of the request.
         self.request_id = request_id
         # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
@@ -67,7 +65,7 @@ class ListAppInstancesResponseBody(DaraModel):
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # The start position.
+        # The starting offset.
         self.start_position = start_position
         # The reserved parameter.
         self.synchro = synchro

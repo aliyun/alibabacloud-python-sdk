@@ -1,3 +1,8 @@
+2026-12-15 Version: 2.41.0
+- Support API GetImageGenerationTaskForPartner.
+- Support API SubmitImageGenerationTaskForPartner.
+
+
 2026-12-06 Version: 2.40.0
 - Support API AddAppLoginMethod.
 - Support API ListAppLoginMethods.

@@ -24,25 +24,25 @@ class ReportGenerationTargetResponseBody(DaraModel):
     ):
         # The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+        # Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
         self.allow_retry = allow_retry
-        # The application name returned in the response, used to locate the service that generated the response.
+        # The application name returned in the response. Used to identify the service that generated the response.
         self.app_name = app_name
-        # The dynamic error code returned in the response, used to supplement error diagnostics.
+        # The dynamic error code returned in the response. Used to supplement error diagnostics.
         self.dynamic_code = dynamic_code
-        # The dynamic error message returned in the response, used to supplement the error context.
+        # The dynamic error message returned in the response. Used to supplement the error context.
         self.dynamic_message = dynamic_message
-        # The list of parameters for the error message. Returned only when the error response carries parameters.
+        # The list of parameters for the error message. Returned only when the error response contains parameters.
         self.error_args = error_args
-        # The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.
+        # The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.
         self.module = module
-        # The unique identifier of the API request, used to associate request logs and troubleshoot issues.
+        # The unique identifier of the API request. Used to associate request logs and troubleshoot issues.
         self.request_id = request_id
-        # The root cause error code returned in the response for issue troubleshooting.
+        # The root cause error code returned in the response. Used for troubleshooting.
         self.root_error_code = root_error_code
-        # The root cause error description returned in the response for issue troubleshooting.
+        # The root cause error message returned in the response. Used for troubleshooting.
         self.root_error_msg = root_error_msg
-        # The synchronous execution flag in the general response. Check Module for business processing results.
+        # The synchronous execution flag in the common response. For the business processing result, see Module.
         self.synchro = synchro
 
     def validate(self):
@@ -132,7 +132,7 @@ class ReportGenerationTargetResponseBodyModule(DaraModel):
         self,
         result: str = None,
     ):
-        # RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.
+        # The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.
         self.result = result
 
     def validate(self):

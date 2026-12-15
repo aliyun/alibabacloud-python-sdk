@@ -64,7 +64,7 @@ class AppInstanceAggregate(DaraModel):
         self.brand_knowledge_domain_type = brand_knowledge_domain_type
         # The build type.
         self.build_type = build_type
-        # The associated session information. The value is null if no session is associated.
+        # The value is null when no conversation is associated.
         self.conversation_info = conversation_info
         # The creation time.
         self.create_time = create_time
@@ -84,7 +84,7 @@ class AppInstanceAggregate(DaraModel):
         self.esp_biz_id = esp_biz_id
         # The deletion time.
         self.gmt_delete = gmt_delete
-        # The update time.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The publish time.
         self.gmt_publish = gmt_publish
@@ -92,7 +92,7 @@ class AppInstanceAggregate(DaraModel):
         self.icon_url = icon_url
         # The application name.
         self.name = name
-        # The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
+        # The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.
         self.offline = offline
         # The partner details.
         self.partner_detail = partner_detail
@@ -406,13 +406,13 @@ class AppInstanceAggregateTags(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
+        # The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
         # 
-        # The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.tag_key = tag_key
-        # The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
+        # The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
         # 
-        # The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.tag_value = tag_value
 
     def validate(self):
@@ -505,7 +505,7 @@ class AppInstanceAggregatePartnerDetailBindData(DaraModel):
         self.biz_id = biz_id
         # The creation time.
         self.gmt_create = gmt_create
-        # The update time.
+        # The modification time.
         self.gmt_modified = gmt_modified
         # The record ID.
         self.id = id
@@ -587,7 +587,7 @@ class AppInstanceAggregateConversationInfo(DaraModel):
         self,
         chat_num: int = None,
     ):
-        # 0 indicates that an empty session exists.
+        # A value of 0 indicates an empty conversation.
         self.chat_num = chat_num
 
     def validate(self):

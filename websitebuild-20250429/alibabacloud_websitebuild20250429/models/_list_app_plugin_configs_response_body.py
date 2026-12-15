@@ -24,34 +24,34 @@ class ListAppPluginConfigsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The details about the access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retry is allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
-        # The application name. The application with this name is queried.
+        # The application name. This field is used to query the application with the specified name.
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` variable in the **ErrMessage** return parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace the `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # The number of entries per query.
+        # The maximum number of entries to return for a single query.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
         # The task object.
         self.module = module
-        # The token for the next query. This parameter is empty if no more results exist.
+        # The token that is used to start the next query. If no next query is available, this parameter is empty.
         self.next_token = next_token
-        # Id of the request
+        # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
         # The exception message.
         self.root_error_msg = root_error_msg
-        # Indicates whether the request is synchronously processed.
+        # Specifies whether the request is processed synchronously.
         self.synchro = synchro
 
     def validate(self):
@@ -173,33 +173,29 @@ class ListAppPluginConfigsResponseBodyModule(DaraModel):
     ):
         # The business ID.
         self.biz_id = biz_id
-        # Indicates whether the item is displayed.
+        # Specifies whether the plugin is displayed. A value of 1 indicates that the plugin is displayed. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
         self.display = display
-        # Specifies whether scheduled delivery of resource snapshots is enabled.
-        # 
-        # Valid values:
-        # - true: Enabled.
-        # - false: Disabled.
+        # Specifies whether the plugin is enabled. A value of 1 indicates that the plugin is enabled. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
         self.enabled = enabled
-        # The extension information.
+        # The extended information.
         self.extend = extend
-        # The creation time. The time is in ISO 8601 format in UTC (Z).
+        # The creation time. The time is in ISO 8601 format and the time zone is UTC (Z).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_create_time = gmt_create_time
-        # The modification time. The time is in ISO 8601 format in UTC (Z).
+        # The update time. The time is in ISO 8601 format and the time zone is UTC (Z).
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
         self.gmt_modified_time = gmt_modified_time
         # The primary key.
         self.id = id
-        # The plug-in configuration.
+        # The plugin configuration.
         self.plugin_config = plugin_config
-        # The plug-in description.
+        # The plugin description.
         self.plugin_desc = plugin_desc
-        # The plug-in ID.
+        # The plugin ID.
         self.plugin_id = plugin_id
-        # The plug-in name.
+        # The plugin name.
         self.plugin_name = plugin_name
         # The site name.
         self.site_name = site_name

@@ -24,13 +24,13 @@ class ListAppInstancesShrinkRequest(DaraModel):
         query_mode: str = None,
         status_list_shrink: str = None,
     ):
-        # The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+        # The application type. Valid values: PC_WebSite for web applications and Mini_Program for mini programs. If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are treated as PC_WebSite.
         self.application_type = application_type
         # The business ID.
         self.biz_id = biz_id
-        # The list of business IDs for application instances.
+        # The list of business IDs for the application instances.
         self.biz_ids_shrink = biz_ids_shrink
-        # Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
+        # The attached domain name. Used only in the CONTENT_CREATION pattern. This parameter requires an exact match for the fully attached domain name, and is mutually exclusive with Query. It does not include the protocol, port, or path.
         self.domain = domain
         # The expiration start time.
         self.end_time_begin = end_time_begin
@@ -38,25 +38,23 @@ class ListAppInstancesShrinkRequest(DaraModel):
         self.end_time_end = end_time_end
         # The extended information.
         self.extend = extend
-        # The maximum number of results per query.
-        # 
-        # Valid values: 10 to 100. Default value: 20.
+        # The number of results per query. Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. This parameter is empty if no next query exists.
+        # The token used to start the next query. This parameter is empty if no subsequent query is required.
         self.next_token = next_token
         # The sort field.
         self.order_column = order_column
-        # The sort order. Valid values: ASC, DESC.
+        # The sort order. Valid values: ASC and DESC.
         self.order_type = order_type
         # The page number. Default value: 1.
         self.page_num = page_num
-        # The number of entries per page. Default value: 10.
+        # The page size. Default value: 10.
         self.page_size = page_size
-        # The query parameter.
+        # The query parameter. In CONTENT_CREATION mode, this parameter matches the application name or keywords of valid bound domain names, and is mutually exclusive with Domain.
         self.query = query
-        # The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
+        # The query mode. CONTENT_CREATION is used for SEO and content creation site selection. BRAND_KNOWLEDGE is used for brand knowledge base site selection and returns the preferred public domain name and its type. Both modes are lightweight queries that only query published sites and do not load aggregated information such as profiles, services, and AI staff.
         self.query_mode = query_mode
-        # The status scope.
+        # The status range.
         self.status_list_shrink = status_list_shrink
 
     def validate(self):

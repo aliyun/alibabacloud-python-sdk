@@ -22,7 +22,7 @@ class CreateAppAssistantAgentSsoLoginResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed reasons for the access denial.
+        # The details of the access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
@@ -30,14 +30,14 @@ class CreateAppAssistantAgentSsoLoginResponseBody(DaraModel):
         self.app_name = app_name
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The invalid parameters.
         self.error_args = error_args
         # The response data.
         self.module = module
-        # Id of the request
+        # The unique identifier of the request.
         self.request_id = request_id
         # The error code.
         self.root_error_code = root_error_code
@@ -136,13 +136,13 @@ class CreateAppAssistantAgentSsoLoginResponseBodyModule(DaraModel):
         platform_type: str = None,
         sso_url: str = None,
     ):
-        # The expiration timestamp.
+        # The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.
         self.expire_time = expire_time
-        # The platform-specific extension fields.
+        # The platform-specific extension field.
         self.extra = extra
         # The platform type identifier.
         self.platform_type = platform_type
-        # The SSO logon-free URL.
+        # The single sign-on URL.
         self.sso_url = sso_url
 
     def validate(self):

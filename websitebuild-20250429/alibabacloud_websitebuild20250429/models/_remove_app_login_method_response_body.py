@@ -22,25 +22,25 @@ class RemoveAppLoginMethodResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
+        # The details of the access denial returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+        # Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
         self.allow_retry = allow_retry
-        # The application name returned in the response, used to locate the service that generated the response.
+        # The application name returned in the response, which is used to locate the service that generated the response.
         self.app_name = app_name
-        # The dynamic error code returned in the response, used to supplement error diagnostics.
+        # The dynamic error code returned in the response, which is used to supplement error diagnostics.
         self.dynamic_code = dynamic_code
-        # The dynamic error message returned in the response, used to supplement the error context.
+        # The dynamic error message returned in the response, which is used to supplement the error context.
         self.dynamic_message = dynamic_message
-        # The list of parameters for the error message. Returned only when the error response carries parameters.
+        # The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
         self.error_args = error_args
-        # The logon method removal result, including the operated logon method ID and the removal status.
+        # The logon method removal result, which includes the ID of the operated logon method and the removal status.
         self.module = module
-        # The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
+        # The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
         self.request_id = request_id
-        # The root cause error code returned in the response for issue troubleshooting.
+        # The root cause error code returned in the response for troubleshooting.
         self.root_error_code = root_error_code
-        # The root cause error description returned in the response for issue troubleshooting.
+        # The root cause error message returned in the response for troubleshooting.
         self.root_error_msg = root_error_msg
         # The synchronous execution flag in the common response. For the business processing result, see Module.
         self.synchro = synchro
@@ -133,9 +133,9 @@ class RemoveAppLoginMethodResponseBodyModule(DaraModel):
         login_method_id: str = None,
         removed: bool = None,
     ):
-        # The logon method ID in lowercase UUID format. You can obtain the ID from the registration result or list.
+        # The ID of the logon method in lowercase UUID format. You can obtain the ID from the registration result or the list.
         self.login_method_id = login_method_id
-        # true indicates that a valid record is removed, and false indicates that the instance does not have the valid record. Retrying the same request returns the original response.
+        # Indicates whether a valid record was removed. A value of true indicates that a valid record was removed. A value of false indicates that the instance does not have the valid record. If you retry the same request, the original receipt is returned.
         self.removed = removed
 
     def validate(self):

@@ -22,9 +22,9 @@ class AddAppLoginMethodResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The access denial details returned by the gateway, which is typically a JSON string. This is used only when authentication fails and the gateway provides details.
+        # The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+        # Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
         self.allow_retry = allow_retry
         # The application name returned in the response, which is used to locate the service that generated the response.
         self.app_name = app_name
@@ -32,11 +32,11 @@ class AddAppLoginMethodResponseBody(DaraModel):
         self.dynamic_code = dynamic_code
         # The dynamic error message returned in the response, which is used to supplement the error context.
         self.dynamic_message = dynamic_message
-        # The list of parameters for the error message. This is returned only when the error response contains parameters.
+        # The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
         self.error_args = error_args
-        # The registered login method, which includes the login method ID, type, masked login identifier, and registration time.
+        # The registered logon method, which includes the logon method ID, type, masked logon identifier, and registration time.
         self.module = module
-        # The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.
+        # The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
         self.request_id = request_id
         # The root cause error code returned in the response for issue troubleshooting.
         self.root_error_code = root_error_code
@@ -135,13 +135,13 @@ class AddAppLoginMethodResponseBodyModule(DaraModel):
         masked_identifier: str = None,
         type: str = None,
     ):
-        # The time when the login method was added, in ISO 8601 format.
+        # The registration time in ISO 8601 format.
         self.created_at = created_at
-        # The application login method ID.
+        # The application logon method ID.
         self.login_method_id = login_method_id
-        # The masked login identifier. For mobile phone numbers, only the first three and last four digits are displayed.
+        # The masked logon identifier. For a mobile phone number, only the first three digits and the last four digits are displayed.
         self.masked_identifier = masked_identifier
-        # The login method type. The initial version supports PHONE_OTP.
+        # The logon method type. The initial version supports PHONE_OTP.
         self.type = type
 
     def validate(self):

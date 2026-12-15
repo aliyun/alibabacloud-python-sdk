@@ -13,11 +13,11 @@ class ListAppPluginConfigsRequest(DaraModel):
     ):
         # The business ID of the application instance.
         self.biz_id = biz_id
-        # The number of entries per query.
+        # The maximum number of entries to return for a single query.
         # 
         # Valid values: 10 to 100. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. This parameter is empty if no more results exist.
+        # The token that is used to start the next query. If no next query is available, this parameter is empty.
         self.next_token = next_token
 
     def validate(self):

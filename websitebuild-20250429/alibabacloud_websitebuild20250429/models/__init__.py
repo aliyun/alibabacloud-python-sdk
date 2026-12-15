@@ -298,6 +298,9 @@ from ._get_domain_info_for_partner_response import GetDomainInfoForPartnerRespon
 from ._get_icp_filing_info_for_partner_request import GetIcpFilingInfoForPartnerRequest
 from ._get_icp_filing_info_for_partner_response_body import GetIcpFilingInfoForPartnerResponseBody
 from ._get_icp_filing_info_for_partner_response import GetIcpFilingInfoForPartnerResponse
+from ._get_image_generation_task_for_partner_request import GetImageGenerationTaskForPartnerRequest
+from ._get_image_generation_task_for_partner_response_body import GetImageGenerationTaskForPartnerResponseBody
+from ._get_image_generation_task_for_partner_response import GetImageGenerationTaskForPartnerResponse
 from ._get_llm_proxy_config_for_admin_request import GetLlmProxyConfigForAdminRequest
 from ._get_llm_proxy_config_for_admin_response_body import GetLlmProxyConfigForAdminResponseBody
 from ._get_llm_proxy_config_for_admin_response import GetLlmProxyConfigForAdminResponse
@@ -587,6 +590,9 @@ from ._start_app_instance_login_for_partner_response import StartAppInstanceLogi
 from ._submit_app_seo_index_request import SubmitAppSeoIndexRequest
 from ._submit_app_seo_index_response_body import SubmitAppSeoIndexResponseBody
 from ._submit_app_seo_index_response import SubmitAppSeoIndexResponse
+from ._submit_image_generation_task_for_partner_request import SubmitImageGenerationTaskForPartnerRequest
+from ._submit_image_generation_task_for_partner_response_body import SubmitImageGenerationTaskForPartnerResponseBody
+from ._submit_image_generation_task_for_partner_response import SubmitImageGenerationTaskForPartnerResponse
 from ._submit_material_task_request import SubmitMaterialTaskRequest
 from ._submit_material_task_response_body import SubmitMaterialTaskResponseBody
 from ._submit_material_task_response import SubmitMaterialTaskResponse
@@ -760,6 +766,8 @@ from ._get_create_logo_task_response_body import GetCreateLogoTaskResponseBodyTa
 from ._get_domain_info_for_partner_response_body import GetDomainInfoForPartnerResponseBodyDataOwnership
 from ._get_domain_info_for_partner_response_body import GetDomainInfoForPartnerResponseBodyData
 from ._get_icp_filing_info_for_partner_response_body import GetIcpFilingInfoForPartnerResponseBodyData
+from ._get_image_generation_task_for_partner_response_body import GetImageGenerationTaskForPartnerResponseBodyModuleResults
+from ._get_image_generation_task_for_partner_response_body import GetImageGenerationTaskForPartnerResponseBodyModule
 from ._get_llm_proxy_config_for_admin_response_body import GetLlmProxyConfigForAdminResponseBodyModule
 from ._get_mini_app_auth_url_response_body import GetMiniAppAuthUrlResponseBodyData
 from ._get_mini_app_binding_response_body import GetMiniAppBindingResponseBodyData
@@ -895,6 +903,7 @@ from ._search_image_response_body import SearchImageResponseBodyImageResponse
 from ._set_app_domain_certificate_response_body import SetAppDomainCertificateResponseBodyModule
 from ._start_app_instance_login_for_partner_response_body import StartAppInstanceLoginForPartnerResponseBodyModuleChallenge
 from ._start_app_instance_login_for_partner_response_body import StartAppInstanceLoginForPartnerResponseBodyModule
+from ._submit_image_generation_task_for_partner_response_body import SubmitImageGenerationTaskForPartnerResponseBodyModule
 from ._submit_material_task_response_body import SubmitMaterialTaskResponseBodyModule
 from ._switch_app_conversation_response_body import SwitchAppConversationResponseBodyModule
 from ._sync_app_instance_for_partner_request import SyncAppInstanceForPartnerRequestAppInstanceProfile
@@ -1211,6 +1220,9 @@ __all__ = [
     GetIcpFilingInfoForPartnerRequest,
     GetIcpFilingInfoForPartnerResponseBody,
     GetIcpFilingInfoForPartnerResponse,
+    GetImageGenerationTaskForPartnerRequest,
+    GetImageGenerationTaskForPartnerResponseBody,
+    GetImageGenerationTaskForPartnerResponse,
     GetLlmProxyConfigForAdminRequest,
     GetLlmProxyConfigForAdminResponseBody,
     GetLlmProxyConfigForAdminResponse,
@@ -1500,6 +1512,9 @@ __all__ = [
     SubmitAppSeoIndexRequest,
     SubmitAppSeoIndexResponseBody,
     SubmitAppSeoIndexResponse,
+    SubmitImageGenerationTaskForPartnerRequest,
+    SubmitImageGenerationTaskForPartnerResponseBody,
+    SubmitImageGenerationTaskForPartnerResponse,
     SubmitMaterialTaskRequest,
     SubmitMaterialTaskResponseBody,
     SubmitMaterialTaskResponse,
@@ -1673,6 +1688,8 @@ __all__ = [
     GetDomainInfoForPartnerResponseBodyDataOwnership,
     GetDomainInfoForPartnerResponseBodyData,
     GetIcpFilingInfoForPartnerResponseBodyData,
+    GetImageGenerationTaskForPartnerResponseBodyModuleResults,
+    GetImageGenerationTaskForPartnerResponseBodyModule,
     GetLlmProxyConfigForAdminResponseBodyModule,
     GetMiniAppAuthUrlResponseBodyData,
     GetMiniAppBindingResponseBodyData,
@@ -1808,6 +1825,7 @@ __all__ = [
     SetAppDomainCertificateResponseBodyModule,
     StartAppInstanceLoginForPartnerResponseBodyModuleChallenge,
     StartAppInstanceLoginForPartnerResponseBodyModule,
+    SubmitImageGenerationTaskForPartnerResponseBodyModule,
     SubmitMaterialTaskResponseBodyModule,
     SwitchAppConversationResponseBodyModule,
     SyncAppInstanceForPartnerRequestAppInstanceProfile,

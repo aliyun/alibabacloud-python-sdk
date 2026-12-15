@@ -24,25 +24,25 @@ class StartAppInstanceLoginForPartnerResponseBody(DaraModel):
     ):
         # The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
         self.access_denied_detail = access_denied_detail
-        # Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
+        # Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.
         self.allow_retry = allow_retry
-        # The application name carried in the response, used to locate the service that generated the response.
+        # The application name returned in the response, used to locate the service that generated the response.
         self.app_name = app_name
-        # The dynamic error code carried in the response, used to supplement error diagnostics.
+        # The dynamic error code returned in the response, used to supplement error diagnostics.
         self.dynamic_code = dynamic_code
-        # The dynamic error message carried in the response, used to supplement the error context.
+        # The dynamic error message returned in the response, used to supplement error context.
         self.dynamic_message = dynamic_message
-        # The list of parameters for the error message. Returned only when the error response carries parameters.
+        # The parameter list of the error message. Returned only when the error response carries parameters.
         self.error_args = error_args
-        # The logon initiation result, which returns a flow or a challenge based on the selected mode.
+        # The logon initiation result. Returns a flow or a challenge based on the selected mode.
         self.module = module
         # The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
         self.request_id = request_id
-        # The root cause error code carried in the response for issue troubleshooting.
+        # The root cause error code returned in the response for issue troubleshooting.
         self.root_error_code = root_error_code
-        # The root cause error description carried in the response for issue troubleshooting.
+        # The root cause error description returned in the response for issue troubleshooting.
         self.root_error_msg = root_error_msg
-        # The synchronous execution flag in the common response. Refer to Module for the business processing result.
+        # The synchronous execution flag in the common response. Check Module for the business processing result.
         self.synchro = synchro
 
     def validate(self):
@@ -138,7 +138,7 @@ class StartAppInstanceLoginForPartnerResponseBodyModule(DaraModel):
         self.challenge = challenge
         # The logon flow returned when the v2 status is CONTINUE.
         self.flow = flow
-        # Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.
+        # The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.
         self.status = status
 
     def validate(self):
@@ -188,11 +188,11 @@ class StartAppInstanceLoginForPartnerResponseBodyModuleChallenge(DaraModel):
     ):
         # The logon challenge ID.
         self.challenge_id = challenge_id
-        # The validity period of the challenge in seconds.
+        # The challenge validity period in seconds.
         self.expires_in = expires_in
-        # The number of seconds to wait before resending the verification code.
+        # The wait time in seconds before the verification code can be resent.
         self.resend_after_seconds = resend_after_seconds
-        # The logon method type. The initial version supports PHONE_OTP.
+        # The logon method type. The first version supports PHONE_OTP.
         self.type = type
 
     def validate(self):

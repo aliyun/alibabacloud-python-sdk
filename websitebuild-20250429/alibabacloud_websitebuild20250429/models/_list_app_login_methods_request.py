@@ -15,9 +15,9 @@ class ListAppLoginMethodsRequest(DaraModel):
         # 
         # This parameter is required.
         self.biz_id = biz_id
-        # The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when you call this operation.
+        # The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when calling this operation.
         self.max_results = max_results
-        # The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when you call this operation.
+        # The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when calling this operation.
         self.next_token = next_token
 
     def validate(self):

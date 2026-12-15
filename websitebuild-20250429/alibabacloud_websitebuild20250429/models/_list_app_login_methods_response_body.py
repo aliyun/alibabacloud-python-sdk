@@ -38,7 +38,7 @@ class ListAppLoginMethodsResponseBody(DaraModel):
         self.error_args = error_args
         # The reserved pagination field. The current implementation does not return results by page, so this field is typically not returned.
         self.max_results = max_results
-        # The list of currently valid logon methods and the allowed registration types for the instance.
+        # The list of currently valid logon methods and allowed registration types for the instance.
         self.module = module
         # The reserved pagination cursor field. The current implementation does not have subsequent pages, so this field is typically not returned.
         self.next_token = next_token
@@ -151,9 +151,9 @@ class ListAppLoginMethodsResponseBodyModule(DaraModel):
         login_methods: List[main_models.ListAppLoginMethodsResponseBodyModuleLoginMethods] = None,
         supported_types: List[str] = None,
     ):
-        # The list of valid logon methods. An empty array is returned if no methods are available.
+        # The list of valid logon methods. An empty array is returned if no methods are currently available.
         self.login_methods = login_methods
-        # The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.
+        # The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.
         self.supported_types = supported_types
 
     def validate(self):
