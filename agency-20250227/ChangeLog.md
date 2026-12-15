@@ -1,3 +1,7 @@
+2026-12-15 Version: 1.4.0
+- Support API OutboundQueryRecordList.
+
+
 2026-12-11 Version: 1.3.0
 - Support API VisitDetail.
 - Support API VisitList.

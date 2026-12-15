@@ -1152,6 +1152,132 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_sub_partner_order_list_with_options_async(request, runtime)
 
+    def outbound_query_record_list_with_options(
+        self,
+        request: main_models.OutboundQueryRecordListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OutboundQueryRecordListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.call_status):
+            query['CallStatus'] = request.call_status
+        if not DaraCore.is_null(request.call_time_end):
+            query['CallTimeEnd'] = request.call_time_end
+        if not DaraCore.is_null(request.call_time_start):
+            query['CallTimeStart'] = request.call_time_start
+        if not DaraCore.is_null(request.caller_name):
+            query['CallerName'] = request.caller_name
+        if not DaraCore.is_null(request.customer_name):
+            query['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.lead_name):
+            query['LeadName'] = request.lead_name
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_last_4):
+            query['PhoneLast4'] = request.phone_last_4
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        body = {}
+        if not DaraCore.is_null(request.view_partner_uid):
+            body['ViewPartnerUid'] = request.view_partner_uid
+        if not DaraCore.is_null(request.view_ram_uid):
+            body['ViewRamUid'] = request.view_ram_uid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OutboundQueryRecordList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OutboundQueryRecordListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def outbound_query_record_list_with_options_async(
+        self,
+        request: main_models.OutboundQueryRecordListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.OutboundQueryRecordListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.call_status):
+            query['CallStatus'] = request.call_status
+        if not DaraCore.is_null(request.call_time_end):
+            query['CallTimeEnd'] = request.call_time_end
+        if not DaraCore.is_null(request.call_time_start):
+            query['CallTimeStart'] = request.call_time_start
+        if not DaraCore.is_null(request.caller_name):
+            query['CallerName'] = request.caller_name
+        if not DaraCore.is_null(request.customer_name):
+            query['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.language):
+            query['Language'] = request.language
+        if not DaraCore.is_null(request.lead_name):
+            query['LeadName'] = request.lead_name
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.phone_last_4):
+            query['PhoneLast4'] = request.phone_last_4
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
+        body = {}
+        if not DaraCore.is_null(request.view_partner_uid):
+            body['ViewPartnerUid'] = request.view_partner_uid
+        if not DaraCore.is_null(request.view_ram_uid):
+            body['ViewRamUid'] = request.view_ram_uid
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'OutboundQueryRecordList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.OutboundQueryRecordListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def outbound_query_record_list(
+        self,
+        request: main_models.OutboundQueryRecordListRequest,
+    ) -> main_models.OutboundQueryRecordListResponse:
+        runtime = RuntimeOptions()
+        return self.outbound_query_record_list_with_options(request, runtime)
+
+    async def outbound_query_record_list_async(
+        self,
+        request: main_models.OutboundQueryRecordListRequest,
+    ) -> main_models.OutboundQueryRecordListResponse:
+        runtime = RuntimeOptions()
+        return await self.outbound_query_record_list_with_options_async(request, runtime)
+
     def visit_detail_with_options(
         self,
         request: main_models.VisitDetailRequest,
