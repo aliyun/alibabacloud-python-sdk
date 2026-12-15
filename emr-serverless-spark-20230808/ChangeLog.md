@@ -1,3 +1,7 @@
+2026-12-15 Version: 2.5.3
+- Update API ListRayCluster: add response parameters Body.totalCount.
+
+
 2026-12-09 Version: 2.5.2
 - Update API CreateWorkspaceQueue: add request parameters body.resourceSpec.exclusive.
 - Update API CreateWorkspaceQueue: add request parameters body.resourceSpec.minCu.

@@ -12,11 +12,14 @@ class ListRayClusterResponseBody(DaraModel):
         self,
         ray_clusters: List[main_models.ListRayClusterResponseBodyRayClusters] = None,
         request_id: str = None,
+        total_count: int = None,
     ):
         # The Ray clusters.
         self.ray_clusters = ray_clusters
         # The request ID.
         self.request_id = request_id
+        # The total count.
+        self.total_count = total_count
 
     def validate(self):
         if self.ray_clusters:
@@ -37,6 +40,9 @@ class ListRayClusterResponseBody(DaraModel):
         if self.request_id is not None:
             result['requestId'] = self.request_id
 
+        if self.total_count is not None:
+            result['totalCount'] = self.total_count
+
         return result
 
     def from_map(self, m: dict = None):
@@ -49,6 +55,9 @@ class ListRayClusterResponseBody(DaraModel):
 
         if m.get('requestId') is not None:
             self.request_id = m.get('requestId')
+
+        if m.get('totalCount') is not None:
+            self.total_count = m.get('totalCount')
 
         return self
 
@@ -91,21 +100,21 @@ class ListRayClusterResponseBodyRayClusters(DaraModel):
         self.description = description
         # The Ray engine version.
         self.display_release_version = display_release_version
-        # The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.
+        # The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.
         self.grpc_endpoint = grpc_endpoint
         # The head node information of the Ray cluster.
         self.head_spec = head_spec
-        # The instance ID of the Ray cluster.
+        # The Ray cluster instance ID.
         self.instance_id = instance_id
         # The error message.
         self.message = message
         # Specifies whether the configuration has been modified.
         self.modified = modified
-        # The modification time. The value is a UNIX timestamp in milliseconds.
+        # The update time. The value is a UNIX timestamp in milliseconds.
         self.modified_time = modified_time
         # The UID of the last updater.
         self.modifier = modifier
-        # The nickname of the modifier.
+        # The nickname of the updater.
         self.modifier_name = modifier_name
         # The name of the Ray cluster.
         self.name = name
@@ -295,17 +304,17 @@ class ListRayClusterResponseBodyRayClustersWorkerSpec(DaraModel):
         self.gpu_spec = gpu_spec
         # The name of the worker group.
         self.group_name = group_name
-        # The maximum number of worker nodes when auto-scaling is enabled.
+        # The maximum number of worker nodes when auto scaling is enabled.
         self.max_replica = max_replica
-        # The memory size. Unit: Gi.
+        # The memory size in GiB.
         self.memory = memory
-        # The minimum number of worker nodes when auto-scaling is enabled.
+        # The minimum number of worker nodes when auto scaling is enabled.
         self.min_replica = min_replica
-        # The queue name.
+        # The name of the queue.
         self.queue_name = queue_name
         # The number of nodes.
         self.replica = replica
-        # The worker type.
+        # The type of the worker node.
         self.worker_type = worker_type
 
     def validate(self):
@@ -389,15 +398,15 @@ class ListRayClusterResponseBodyRayClustersHeadSpec(DaraModel):
     ):
         # The number of CPU cores.
         self.cpu = cpu
-        # Specifies whether auto-scaling is enabled for worker nodes.
+        # Specifies whether auto scaling is enabled for worker nodes.
         self.enable_auto_scaling = enable_auto_scaling
         # The GPU instance type.
         self.gpu_spec = gpu_spec
-        # The idle timeout for worker nodes.
+        # The idle timeout period for worker nodes.
         self.idle_timeout_seconds = idle_timeout_seconds
-        # The memory size. Unit: Gi.
+        # The memory size in GiB.
         self.memory = memory
-        # The queue name.
+        # The name of the queue.
         self.queue_name = queue_name
         # The number of nodes.
         self.replica = replica

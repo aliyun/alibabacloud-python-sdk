@@ -17,21 +17,13 @@ class TaskInstance(DaraModel):
         task_status: str = None,
         workspace_biz_id: str = None,
     ):
-        # The folder business ID.
         self.biz_id = biz_id
-        # The creator UID.
         self.creator = creator
-        # The node run ID.
         self.fenix_run_id = fenix_run_id
-        # The creation time.
         self.gmt_created = gmt_created
-        # The data development node ID.
         self.task_biz_id = task_biz_id
-        # The node details.
         self.task_info = task_info
-        # The node instance status.
         self.task_status = task_status
-        # The workspace ID.
         self.workspace_biz_id = workspace_biz_id
 
     def validate(self):
