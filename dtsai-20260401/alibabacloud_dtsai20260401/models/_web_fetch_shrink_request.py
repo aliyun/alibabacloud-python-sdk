@@ -8,6 +8,7 @@ class WebFetchShrinkRequest(DaraModel):
     def __init__(
         self,
         agent_name: str = None,
+        include_screenshot: bool = None,
         output_format: str = None,
         region_id: str = None,
         reserved_shrink: str = None,
@@ -15,19 +16,21 @@ class WebFetchShrinkRequest(DaraModel):
     ):
         # The name of the agent.
         self.agent_name = agent_name
+        # Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.
+        self.include_screenshot = include_screenshot
         # The output format. Valid values:
         # 
-        # - **markdown**: Markdown format.
+        # - **markdown**: Markdown format
         # 
-        # - **html**: HTML format.
+        # - **html**: HTML format
         # 
-        # - **text**: Plain text format.
+        # - **text**: plain text format
         self.output_format = output_format
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Reserved for system use. You do not need to specify this parameter.
+        # Reserved. You do not need to specify this parameter.
         self.reserved_shrink = reserved_shrink
         # The URL of the target web page to fetch.
         # 
@@ -44,6 +47,9 @@ class WebFetchShrinkRequest(DaraModel):
             result = _map
         if self.agent_name is not None:
             result['AgentName'] = self.agent_name
+
+        if self.include_screenshot is not None:
+            result['IncludeScreenshot'] = self.include_screenshot
 
         if self.output_format is not None:
             result['OutputFormat'] = self.output_format
@@ -63,6 +69,9 @@ class WebFetchShrinkRequest(DaraModel):
         m = m or dict()
         if m.get('AgentName') is not None:
             self.agent_name = m.get('AgentName')
+
+        if m.get('IncludeScreenshot') is not None:
+            self.include_screenshot = m.get('IncludeScreenshot')
 
         if m.get('OutputFormat') is not None:
             self.output_format = m.get('OutputFormat')

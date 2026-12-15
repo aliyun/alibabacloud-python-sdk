@@ -1,3 +1,17 @@
+2026-12-15 Version: 1.1.6
+- Update API WebFetch: add request parameters IncludeScreenshot.
+- Update API WebFetch: add response parameters Body.ImageBase64.
+- Update API WebFetch: add response parameters Body.ImageContentType.
+- Update API WebFetch: add response parameters Body.ScreenshotBase64.
+- Update API WebFetch: add response parameters Body.ScreenshotContentType.
+- Update API WebSearch: add request parameters IncludeOriginalUrl.
+- Update API WebSearch: add request parameters IncludeScreenshot.
+- Update API WebSearch: add response parameters Body.SearchPageScreenshots.
+- Update API WebSearch: add response parameters Body.SearchResult.$.OriginalUrl.
+- Update API WebSearch: add response parameters Body.SearchResult.$.SearchEngine.
+- Update API WebSearch: add response parameters Body.SearchResult.$.SearchEngineUrl.
+
+
 2026-12-03 Version: 1.1.5
 - Update API WebSearch: add request parameters SearchEngine.
 

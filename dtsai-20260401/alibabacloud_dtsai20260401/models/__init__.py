@@ -25,6 +25,7 @@ from ._web_search_shrink_request import WebSearchShrinkRequest
 from ._web_search_response_body import WebSearchResponseBody
 from ._web_search_response import WebSearchResponse
 from ._authorize_file_upload_response_body import AuthorizeFileUploadResponseBodyAuthorizations
+from ._web_search_response_body import WebSearchResponseBodySearchPageScreenshots
 from ._web_search_response_body import WebSearchResponseBodySearchResult
 
 __all__ = [
@@ -51,5 +52,6 @@ __all__ = [
     WebSearchResponseBody,
     WebSearchResponse,
     AuthorizeFileUploadResponseBodyAuthorizations,
+    WebSearchResponseBodySearchPageScreenshots,
     WebSearchResponseBodySearchResult
 ]

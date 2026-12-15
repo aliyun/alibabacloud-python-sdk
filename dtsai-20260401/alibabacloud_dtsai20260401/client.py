@@ -804,6 +804,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
+        if not DaraCore.is_null(request.include_screenshot):
+            query['IncludeScreenshot'] = request.include_screenshot
         if not DaraCore.is_null(request.output_format):
             query['OutputFormat'] = request.output_format
         if not DaraCore.is_null(request.region_id):
@@ -844,6 +846,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
+        if not DaraCore.is_null(request.include_screenshot):
+            query['IncludeScreenshot'] = request.include_screenshot
         if not DaraCore.is_null(request.output_format):
             query['OutputFormat'] = request.output_format
         if not DaraCore.is_null(request.region_id):
@@ -898,6 +902,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
+        if not DaraCore.is_null(request.include_original_url):
+            query['IncludeOriginalUrl'] = request.include_original_url
+        if not DaraCore.is_null(request.include_screenshot):
+            query['IncludeScreenshot'] = request.include_screenshot
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.query):
@@ -944,6 +952,10 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.agent_name):
             query['AgentName'] = request.agent_name
+        if not DaraCore.is_null(request.include_original_url):
+            query['IncludeOriginalUrl'] = request.include_original_url
+        if not DaraCore.is_null(request.include_screenshot):
+            query['IncludeScreenshot'] = request.include_screenshot
         if not DaraCore.is_null(request.max_results):
             query['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.query):
