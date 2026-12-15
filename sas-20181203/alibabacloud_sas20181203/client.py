@@ -25652,6 +25652,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.criteria_scene):
+            query['CriteriaScene'] = request.criteria_scene
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -25680,6 +25682,8 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeImageCriteriaResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.criteria_scene):
+            query['CriteriaScene'] = request.criteria_scene
         if not DaraCore.is_null(request.value):
             query['Value'] = request.value
         req = open_api_util_models.OpenApiRequest(
@@ -26296,6 +26300,10 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.scanned):
             query['Scanned'] = request.scanned
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -26332,6 +26340,10 @@ class Client(OpenApiClient):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.scanned):
             query['Scanned'] = request.scanned
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -26870,6 +26882,10 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -26904,6 +26920,10 @@ class Client(OpenApiClient):
             query['LogicalExp'] = request.logical_exp
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.sort_field):
+            query['SortField'] = request.sort_field
+        if not DaraCore.is_null(request.sort_order):
+            query['SortOrder'] = request.sort_order
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45728,6 +45748,8 @@ class Client(OpenApiClient):
             query['Condition'] = request.condition
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -45758,6 +45780,8 @@ class Client(OpenApiClient):
             query['Condition'] = request.condition
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.resource_directory_account_id):
+            query['ResourceDirectoryAccountId'] = request.resource_directory_account_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )

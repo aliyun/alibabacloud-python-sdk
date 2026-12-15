@@ -1,3 +1,15 @@
+2026-12-15 Version: 12.1.5
+- Update API DescribeImageCriteria: add request parameters CriteriaScene.
+- Update API DescribeImageInstances: add request parameters SortField.
+- Update API DescribeImageInstances: add request parameters SortOrder.
+- Update API DescribeImageInstances: add response parameters Body.ImageInstanceList.$.LastSuccessfulScanTime.
+- Update API DescribeImageRepoDetailList: add request parameters SortField.
+- Update API DescribeImageRepoDetailList: add request parameters SortOrder.
+- Update API GetConsoleFuncGrayStatus: add request parameters ResourceDirectoryAccountId.
+- Update API ListAccountsInResourceDirectory: add response parameters Body.Accounts.$.PostPaidInstanceId.
+- Update API ListPluginForUuid: add response parameters Body.AegisUuidTargetPluginConfigList.$.IsEbpf.
+
+
 2026-12-11 Version: 12.1.4
 - Update API DescribeImageInfoList: add response parameters Body.ImageInfos.$.InstanceName.
 

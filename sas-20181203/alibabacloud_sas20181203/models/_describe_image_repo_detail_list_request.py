@@ -11,24 +11,30 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         current_page: int = None,
         logical_exp: str = None,
         page_size: int = None,
+        sort_field: str = None,
+        sort_order: str = None,
     ):
-        # The search conditions for assets. This parameter is in JSON format and contains the following fields:
-        # - **name**: the search item.
-        # - **value**: the value of the search item.
-        # - **logicalExp**: the logical relationship among multiple search item values. Valid values:
-        #     - **OR**: The search item values are evaluated by using a logical OR.
-        #     - **AND**: The search item values are evaluated by using a logical AND.
-        # > Call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
+        # Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+        # - **name**: The search field.
+        # - **value**: The value of the search field.
+        # - **logicalExp**: The logical relationship among multiple search field values. Valid values:
+        #     - **OR**: Indicates an OR relationship among multiple search field values.
+        #     - **AND**: Indicates an AND relationship among multiple search field values.
+        # > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
         self.criteria = criteria
-        # The page number of the first page to return. Default value: **1**.
+        # The page number of the page to return. Default value: **1**.
         self.current_page = current_page
-        # The logical relationship among multiple search conditions. Valid values:
-        # - **OR**: The conditions are evaluated by using a logical OR.
-        # - **AND**: The conditions are evaluated by using a logical AND.
+        # Specifies the logical relationship among multiple search conditions. Valid values:
+        # - **OR**: Indicates an OR relationship among multiple search conditions.
+        # - **AND**: Indicates an AND relationship among multiple search conditions.
         self.logical_exp = logical_exp
-        # The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        # > Do not leave PageSize empty.
+        # The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
+        # > Specify a value for this parameter.
         self.page_size = page_size
+        # The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
+        self.sort_field = sort_field
+        # The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+        self.sort_order = sort_order
 
     def validate(self):
         pass
@@ -50,6 +56,12 @@ class DescribeImageRepoDetailListRequest(DaraModel):
         if self.page_size is not None:
             result['PageSize'] = self.page_size
 
+        if self.sort_field is not None:
+            result['SortField'] = self.sort_field
+
+        if self.sort_order is not None:
+            result['SortOrder'] = self.sort_order
+
         return result
 
     def from_map(self, m: dict = None):
@@ -65,6 +77,12 @@ class DescribeImageRepoDetailListRequest(DaraModel):
 
         if m.get('PageSize') is not None:
             self.page_size = m.get('PageSize')
+
+        if m.get('SortField') is not None:
+            self.sort_field = m.get('SortField')
+
+        if m.get('SortOrder') is not None:
+            self.sort_order = m.get('SortOrder')
 
         return self
 

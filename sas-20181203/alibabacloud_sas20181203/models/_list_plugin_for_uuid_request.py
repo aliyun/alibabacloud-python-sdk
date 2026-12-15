@@ -12,10 +12,10 @@ class ListPluginForUuidRequest(DaraModel):
         types: List[str] = None,
         uuid: str = None,
     ):
-        # The list of plugin types.
+        # The list of plug-in types.
         self.types = types
         # The UUID of the server.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuid = uuid

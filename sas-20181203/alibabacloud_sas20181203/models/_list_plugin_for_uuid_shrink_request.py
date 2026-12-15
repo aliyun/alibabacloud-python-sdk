@@ -10,10 +10,10 @@ class ListPluginForUuidShrinkRequest(DaraModel):
         types_shrink: str = None,
         uuid: str = None,
     ):
-        # The list of plugin types.
+        # The list of plug-in types.
         self.types_shrink = types_shrink
         # The UUID of the server.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuid = uuid

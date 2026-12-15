@@ -12,29 +12,34 @@ class DescribeImageInstancesRequest(DaraModel):
         logical_exp: str = None,
         page_size: int = None,
         scanned: bool = None,
+        sort_field: str = None,
+        sort_order: str = None,
     ):
-        # Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:
-        # - **name**: The search criterion.
-        # - **value**: The value of the search criterion.
-        # - **logicalExp**: The logical relationship among multiple search criterion values. Valid values:
-        #     - **OR**: indicates that the logical relationship among multiple search criterion values is **OR**.
-        #     - **AND**: indicates that the logical relationship among multiple search criterion values is **AND**.
-        # > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search criteria.
+        # Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+        # - **name**: The search field.
+        # - **value**: The value of the search field.
+        # - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+        #     - **OR**: The logical relationship between multiple values is OR.
+        #     - **AND**: The logical relationship between multiple values is AND.
+        # > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search conditions.
         self.criteria = criteria
-        # Specifies the page number of the page to return. Pages start from page **1**. Default value: **1**.
+        # The page number of the page to return. Pages start from page **1**. Default value: **1**.
         self.current_page = current_page
-        # Specifies the logical relationship among multiple search criteria. Valid values:
+        # Sets the logical relationship between multiple search conditions. Valid values:
         # 
-        # - **OR**: indicates that the logical relationship among multiple search criteria is **OR**.
-        # - **AND**: indicates that the logical relationship among multiple search criteria is **AND**.
+        # - **OR**: The logical relationship between multiple search conditions is OR.
+        # - **AND**: The logical relationship between multiple search conditions is AND.
         self.logical_exp = logical_exp
-        # Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-        # > Specify a value for this parameter.
+        # The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
         self.page_size = page_size
         # Specifies whether the image has been scanned. Valid values:
-        # - **true**: The image has been scanned.
-        # - **false**: The image has not been scanned.
+        # - **true**: Scanned.
+        # - **false**: Not scanned.
         self.scanned = scanned
+        # The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.
+        self.sort_field = sort_field
+        # The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.
+        self.sort_order = sort_order
 
     def validate(self):
         pass
@@ -59,6 +64,12 @@ class DescribeImageInstancesRequest(DaraModel):
         if self.scanned is not None:
             result['Scanned'] = self.scanned
 
+        if self.sort_field is not None:
+            result['SortField'] = self.sort_field
+
+        if self.sort_order is not None:
+            result['SortOrder'] = self.sort_order
+
         return result
 
     def from_map(self, m: dict = None):
@@ -77,6 +88,12 @@ class DescribeImageInstancesRequest(DaraModel):
 
         if m.get('Scanned') is not None:
             self.scanned = m.get('Scanned')
+
+        if m.get('SortField') is not None:
+            self.sort_field = m.get('SortField')
+
+        if m.get('SortOrder') is not None:
+            self.sort_order = m.get('SortOrder')
 
         return self
 
