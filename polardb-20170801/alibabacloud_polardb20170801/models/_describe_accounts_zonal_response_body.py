@@ -21,11 +21,11 @@ class DescribeAccountsZonalResponseBody(DaraModel):
         self.accounts = accounts
         # The maximum number of entries to return for this request.
         self.max_results = max_results
-        # The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.
+        # The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
-        # The number of entries on the current page.
+        # The number of entries returned on the current page.
         self.page_record_count = page_record_count
         # The request ID.
         self.request_id = request_id
@@ -103,21 +103,21 @@ class DescribeAccountsZonalResponseBodyAccounts(DaraModel):
         self.account_description = account_description
         # The lock status of the account. Valid values:
         # 
-        # - UnLock: The account is not locked.
+        # - UnLock: The account is unlocked.
         # 
         # - Lock: The account is locked.
         self.account_lock_state = account_lock_state
         # The name of the account.
         self.account_name = account_name
-        # The expiration time of the password.
+        # The password validity period of the account. A value of `undefined` indicates that no validity period is set, `infinity` indicates that the password never expires, and `-infinity` indicates that the password has expired. If a specific expiration time is set, a UTC time string in ISO 8601 format (`YYYY-MM-DDThh:mm:ssZ`) is returned instead of a timestamp.
         self.account_password_valid_time = account_password_valid_time
         # The status of the account. Valid values:
         # 
-        # - Creating: The account is being created.
+        # Creating: The account is being created.
         # 
-        # - Available: The account is available.
+        # Available: The account is available.
         # 
-        # - Deleting: The account is being deleted.
+        # Deleting: The account is being deleted.
         self.account_status = account_status
         # The type of the account. Valid values:
         # 

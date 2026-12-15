@@ -12,17 +12,16 @@ class DeleteEncryptionDBRolePrivilegeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The cluster ID.
+        # The ID of the cluster.
         self.dbcluster_id = dbcluster_id
         # The message returned for the request.
-        # 
-        # > If the request is successful, `Successful` is returned. If the request fails, an error message is returned, such as an error code.
+        # > If the request succeeds, this parameter returns `Successful`. If the request fails, an error message is returned, such as an error code.
         self.message = message
-        # The request ID.
+        # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request succeeded. Valid values:
         # 
-        # - **true**: The request was successful.
+        # - **true**: The request succeeded.
         # 
         # - **false**: The request failed.
         self.success = success

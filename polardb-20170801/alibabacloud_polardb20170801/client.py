@@ -22177,6 +22177,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_dbcluster_available_resources_with_options_async(request, runtime)
 
+    def describe_dbcluster_branches_with_options(
+        self,
+        request: main_models.DescribeDBClusterBranchesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeDBClusterBranchesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status_only):
+            query['StatusOnly'] = request.status_only
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeDBClusterBranches',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeDBClusterBranchesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_dbcluster_branches_with_options_async(
+        self,
+        request: main_models.DescribeDBClusterBranchesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeDBClusterBranchesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbcluster_id):
+            query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status_only):
+            query['StatusOnly'] = request.status_only
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeDBClusterBranches',
+            version = '2017-08-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeDBClusterBranchesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_dbcluster_branches(
+        self,
+        request: main_models.DescribeDBClusterBranchesRequest,
+    ) -> main_models.DescribeDBClusterBranchesResponse:
+        runtime = RuntimeOptions()
+        return self.describe_dbcluster_branches_with_options(request, runtime)
+
+    async def describe_dbcluster_branches_async(
+        self,
+        request: main_models.DescribeDBClusterBranchesRequest,
+    ) -> main_models.DescribeDBClusterBranchesResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_dbcluster_branches_with_options_async(request, runtime)
+
     def describe_dbcluster_connectivity_with_options(
         self,
         request: main_models.DescribeDBClusterConnectivityRequest,
