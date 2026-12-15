@@ -50,7 +50,7 @@ class CreateDetectionRuleRequest(DaraModel):
         self.alert_att_ck = alert_att_ck
         # The MITRE ATT&CK technique mapping.
         self.alert_att_ck_mapping = alert_att_ck_mapping
-        # The alert description. You can use $$ to reference query output fields.
+        # The description of the alert. You can use $$ to reference query output fields.
         self.alert_description = alert_description
         # The threat level of the alert. Valid values:
         # - 5: critical
@@ -61,7 +61,7 @@ class CreateDetectionRuleRequest(DaraModel):
         self.alert_level = alert_level
         # The alert level mapping.
         self.alert_level_mapping = alert_level_mapping
-        # The alert name. You can use $$ to reference query output fields.
+        # The name of the alert. You can use $$ to reference query output fields.
         self.alert_name = alert_name
         # The ID of the alert template for the detection rule. Valid values:
         # - ALERT_ACTIVITY: other alerts
@@ -73,7 +73,7 @@ class CreateDetectionRuleRequest(DaraModel):
         self.alert_tactic_id = alert_tactic_id
         # The alert threshold count.
         self.alert_threshold_count = alert_threshold_count
-        # The list of alert threshold fields, separated by commas.
+        # The list of alert threshold fields. The value is a JSON string array.
         self.alert_threshold_group = alert_threshold_group
         # The length of the alert threshold period.
         self.alert_threshold_period = alert_threshold_period
@@ -81,9 +81,9 @@ class CreateDetectionRuleRequest(DaraModel):
         self.alert_type = alert_type
         # The alerting type mapping.
         self.alert_type_mapping = alert_type_mapping
-        # The expression content of the detection rule.
+        # The content of the detection rule expression.
         self.detection_expression_content = detection_expression_content
-        # The expression type of the detection rule. Valid values:
+        # The type of the detection rule expression. Valid values:
         # - sql: SQL
         # - playbook: playbook
         self.detection_expression_type = detection_expression_type
@@ -109,7 +109,7 @@ class CreateDetectionRuleRequest(DaraModel):
         # The configuration of the event aggregation period.
         self.incident_aggregation_expression = incident_aggregation_expression
         # The event aggregation type. Valid values:
-        # - none: No events are generated.
+        # - none: no events are generated
         # - graph_compute: graph computing, supported by predefined rules
         # - expert: expert rules
         # - passthrough: alerting pass-through, one-to-one mapping
@@ -129,7 +129,7 @@ class CreateDetectionRuleRequest(DaraModel):
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: The assets are located in the Chinese mainland.
         # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
@@ -139,15 +139,15 @@ class CreateDetectionRuleRequest(DaraModel):
         self.schedule_begin_time = schedule_begin_time
         # The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
         self.schedule_expression = schedule_expression
-        # The maximum number of retries upon timeout. Valid values: 1 to 100.
+        # The maximum number of retries after a timeout. Valid values: 1 to 100.
         self.schedule_max_retries = schedule_max_retries
-        # The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
+        # The maximum timeout period in seconds. Valid values: 60 to 1800.
         self.schedule_max_timeout = schedule_max_timeout
-        # The scheduling type. Valid values:
+        # The schedule type. Valid values:
         # - fixed_rate: fixed interval
         # - cron: cron expression
         self.schedule_type = schedule_type
-        # The length of the scheduling window.
+        # The length of the schedule window.
         self.schedule_window = schedule_window
 
     def validate(self):

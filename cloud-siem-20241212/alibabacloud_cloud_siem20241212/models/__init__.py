@@ -17,6 +17,9 @@ from ._create_copilot_chat_response import CreateCopilotChatResponse
 from ._create_copilot_conversation_request import CreateCopilotConversationRequest
 from ._create_copilot_conversation_response_body import CreateCopilotConversationResponseBody
 from ._create_copilot_conversation_response import CreateCopilotConversationResponse
+from ._create_data_connector_request import CreateDataConnectorRequest
+from ._create_data_connector_response_body import CreateDataConnectorResponseBody
+from ._create_data_connector_response import CreateDataConnectorResponse
 from ._create_data_ingestion_request import CreateDataIngestionRequest
 from ._create_data_ingestion_response_body import CreateDataIngestionResponseBody
 from ._create_data_ingestion_response import CreateDataIngestionResponse
@@ -55,6 +58,9 @@ from ._create_response_rule_response import CreateResponseRuleResponse
 from ._create_vendor_request import CreateVendorRequest
 from ._create_vendor_response_body import CreateVendorResponseBody
 from ._create_vendor_response import CreateVendorResponse
+from ._delete_data_connector_request import DeleteDataConnectorRequest
+from ._delete_data_connector_response_body import DeleteDataConnectorResponseBody
+from ._delete_data_connector_response import DeleteDataConnectorResponse
 from ._delete_data_ingestion_request import DeleteDataIngestionRequest
 from ._delete_data_ingestion_response_body import DeleteDataIngestionResponseBody
 from ._delete_data_ingestion_response import DeleteDataIngestionResponse
@@ -124,6 +130,12 @@ from ._get_copilot_turn_by_client_message_id_response import GetCopilotTurnByCli
 from ._get_data_batch_ingestion_request import GetDataBatchIngestionRequest
 from ._get_data_batch_ingestion_response_body import GetDataBatchIngestionResponseBody
 from ._get_data_batch_ingestion_response import GetDataBatchIngestionResponse
+from ._get_data_connector_request import GetDataConnectorRequest
+from ._get_data_connector_response_body import GetDataConnectorResponseBody
+from ._get_data_connector_response import GetDataConnectorResponse
+from ._get_data_ingestion_request import GetDataIngestionRequest
+from ._get_data_ingestion_response_body import GetDataIngestionResponseBody
+from ._get_data_ingestion_response import GetDataIngestionResponse
 from ._get_data_storage_request import GetDataStorageRequest
 from ._get_data_storage_response_body import GetDataStorageResponseBody
 from ._get_data_storage_response import GetDataStorageResponse
@@ -365,6 +377,8 @@ from ._get_copilot_turn_response_body import GetCopilotTurnResponseBodyTurn
 from ._get_copilot_turn_by_client_message_id_response_body import GetCopilotTurnByClientMessageIdResponseBodyTurn
 from ._get_data_batch_ingestion_response_body import GetDataBatchIngestionResponseBodyDataBatchIngestionDataIngestions
 from ._get_data_batch_ingestion_response_body import GetDataBatchIngestionResponseBodyDataBatchIngestion
+from ._get_data_connector_response_body import GetDataConnectorResponseBodyDataConnector
+from ._get_data_ingestion_response_body import GetDataIngestionResponseBodyDataIngestion
 from ._get_data_storage_response_body import GetDataStorageResponseBodyDataDeliverySettingsAccounts
 from ._get_data_storage_response_body import GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions
 from ._get_data_storage_response_body import GetDataStorageResponseBodyDataDeliverySettingsTypes
@@ -453,6 +467,9 @@ __all__ = [
     CreateCopilotConversationRequest,
     CreateCopilotConversationResponseBody,
     CreateCopilotConversationResponse,
+    CreateDataConnectorRequest,
+    CreateDataConnectorResponseBody,
+    CreateDataConnectorResponse,
     CreateDataIngestionRequest,
     CreateDataIngestionResponseBody,
     CreateDataIngestionResponse,
@@ -491,6 +508,9 @@ __all__ = [
     CreateVendorRequest,
     CreateVendorResponseBody,
     CreateVendorResponse,
+    DeleteDataConnectorRequest,
+    DeleteDataConnectorResponseBody,
+    DeleteDataConnectorResponse,
     DeleteDataIngestionRequest,
     DeleteDataIngestionResponseBody,
     DeleteDataIngestionResponse,
@@ -560,6 +580,12 @@ __all__ = [
     GetDataBatchIngestionRequest,
     GetDataBatchIngestionResponseBody,
     GetDataBatchIngestionResponse,
+    GetDataConnectorRequest,
+    GetDataConnectorResponseBody,
+    GetDataConnectorResponse,
+    GetDataIngestionRequest,
+    GetDataIngestionResponseBody,
+    GetDataIngestionResponse,
     GetDataStorageRequest,
     GetDataStorageResponseBody,
     GetDataStorageResponse,
@@ -801,6 +827,8 @@ __all__ = [
     GetCopilotTurnByClientMessageIdResponseBodyTurn,
     GetDataBatchIngestionResponseBodyDataBatchIngestionDataIngestions,
     GetDataBatchIngestionResponseBodyDataBatchIngestion,
+    GetDataConnectorResponseBodyDataConnector,
+    GetDataIngestionResponseBodyDataIngestion,
     GetDataStorageResponseBodyDataDeliverySettingsAccounts,
     GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions,
     GetDataStorageResponseBodyDataDeliverySettingsTypes,

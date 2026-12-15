@@ -15,7 +15,7 @@ class ListDataIngestionsResponseBody(DaraModel):
     ):
         # The list of data ingestions.
         self.data_ingestions = data_ingestions
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -70,6 +70,7 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         data_source_id: str = None,
         normalization_rule_editable: bool = None,
         normalization_rule_id: str = None,
+        product_id: str = None,
         realtime_data_source_id: str = None,
         scan_data_source_id: str = None,
         stream_job_id: str = None,
@@ -81,7 +82,7 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         self.capacity_count = capacity_count
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The data ingestion ID.
+        # The ID of the data ingestion.
         self.data_ingestion_id = data_ingestion_id
         # The data ingestion mode. Valid values:
         # - realtime
@@ -94,13 +95,13 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         # - uningested
         # - abnormal
         self.data_ingestion_state = data_ingestion_state
-        # The data ingestion exception status code.
+        # The status code for the abnormal data ingestion state.
         self.data_ingestion_state_code = data_ingestion_state_code
         # The data accessed state. Valid values:
         # - enabled: Enabled.
         # - disabled: Disabled.
         self.data_ingestion_status = data_ingestion_status
-        # The data ingestion template ID.
+        # The ID of the data ingestion template.
         self.data_ingestion_template_id = data_ingestion_template_id
         # The data ingestion type. Valid values:
         # - preset
@@ -108,15 +109,17 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
         self.data_ingestion_type = data_ingestion_type
         # Indicates whether the data source can be edited.
         self.data_source_editable = data_source_editable
-        # The data source ID.
+        # The ID of the data source.
         self.data_source_id = data_source_id
         # Indicates whether the normalization rule can be edited.
         self.normalization_rule_editable = normalization_rule_editable
-        # The normalization rule ID.
+        # The ID of the normalization rule.
         self.normalization_rule_id = normalization_rule_id
-        # The data source ID in real-time mode.
+        # The product ID.
+        self.product_id = product_id
+        # The ID of the data source in real-time mode.
         self.realtime_data_source_id = realtime_data_source_id
-        # The data source ID in scan mode.
+        # The ID of the data source in scan mode.
         self.scan_data_source_id = scan_data_source_id
         # The stream job ID.
         self.stream_job_id = stream_job_id
@@ -175,6 +178,9 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
 
         if self.normalization_rule_id is not None:
             result['NormalizationRuleId'] = self.normalization_rule_id
+
+        if self.product_id is not None:
+            result['ProductId'] = self.product_id
 
         if self.realtime_data_source_id is not None:
             result['RealtimeDataSourceId'] = self.realtime_data_source_id
@@ -236,6 +242,9 @@ class ListDataIngestionsResponseBodyDataIngestions(DaraModel):
 
         if m.get('NormalizationRuleId') is not None:
             self.normalization_rule_id = m.get('NormalizationRuleId')
+
+        if m.get('ProductId') is not None:
+            self.product_id = m.get('ProductId')
 
         if m.get('RealtimeDataSourceId') is not None:
             self.realtime_data_source_id = m.get('RealtimeDataSourceId')

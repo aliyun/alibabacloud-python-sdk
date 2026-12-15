@@ -53,11 +53,11 @@ class UpdateDetectionRuleRequest(DaraModel):
         # The description of the alert. You can use $$ to reference query output fields.
         self.alert_description = alert_description
         # The threat level of the alert. Valid values:
-        # - 5: critical
-        # - 4: high
-        # - 3: medium
-        # - 2: low
-        # - 1: informational
+        # - 5: Critical.
+        # - 4: High.
+        # - 3: Medium.
+        # - 2: Low.
+        # - 1: Informational.
         self.alert_level = alert_level
         # The alert level mapping.
         self.alert_level_mapping = alert_level_mapping
@@ -69,13 +69,13 @@ class UpdateDetectionRuleRequest(DaraModel):
         self.alert_tactic_id = alert_tactic_id
         # The alert threshold count.
         self.alert_threshold_count = alert_threshold_count
-        # The list of alert threshold fields, separated by commas (,).
+        # The list of alert threshold fields. The value is a JSON string array.
         self.alert_threshold_group = alert_threshold_group
         # The length of the alert threshold period.
         self.alert_threshold_period = alert_threshold_period
-        # The alerting type.
+        # The alert type.
         self.alert_type = alert_type
-        # The alerting type mapping.
+        # The alert type mapping.
         self.alert_type_mapping = alert_type_mapping
         # The expression content of the detection rule.
         self.detection_expression_content = detection_expression_content
@@ -96,22 +96,22 @@ class UpdateDetectionRuleRequest(DaraModel):
         # The version of the detection rule template.
         self.detection_rule_template_version = detection_rule_template_version
         # The type of the detection rule. Valid values:
-        # - preset: preset detection rule
-        # - custom: custom detection rule
-        # - custom_template: rule template
+        # - preset: Preset detection rule.
+        # - custom: Custom detection rule.
+        # - custom_template: Rule template.
         # 
         # This parameter is required.
         self.detection_rule_type = detection_rule_type
         # The entity mapping configuration.
         self.entity_mappings = entity_mappings
-        # The event aggregation period configuration.
+        # The event aggregation epoch configuration.
         self.incident_aggregation_expression = incident_aggregation_expression
-        # The event summaries type. Valid values:
+        # The event aggregation type. Valid values:
         # - none: No events are generated.
-        # - graph_compute: graph computing (supported by preset rules)
-        # - expert: expert rule
-        # - passthrough: alerting pass-through (one-to-one)
-        # - window: homogeneous aggregation (window)
+        # - graph_compute: Graph computing. Supported by preset rules.
+        # - expert: Expert rules.
+        # - passthrough: Alert pass-through (one-to-one).
+        # - window: Similar aggregation (window).
         self.incident_aggregation_type = incident_aggregation_type
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
@@ -125,23 +125,23 @@ class UpdateDetectionRuleRequest(DaraModel):
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
-        # - cn-hangzhou: Assets are deployed in the Chinese mainland.
-        # - ap-southeast-1: Assets are deployed outside the Chinese mainland.
+        # The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region based on where your assets are deployed. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose view the administrator switches to.
         self.role_for = role_for
         # The start time of the schedule. The value is a 13-digit timestamp.
         self.schedule_begin_time = schedule_begin_time
-        # The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+        # The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
         self.schedule_expression = schedule_expression
         # The maximum number of retries after a timeout. Valid values: 1 to 100.
         self.schedule_max_retries = schedule_max_retries
         # The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
         self.schedule_max_timeout = schedule_max_timeout
         # The scheduling type. Valid values:
-        # - fixed_rate: fixed interval
-        # - cron: cron expression
+        # - fixed_rate: Fixed interval.
+        # - cron: Cron expression.
         self.schedule_type = schedule_type
         # The length of the scheduling window.
         self.schedule_window = schedule_window

@@ -61,10 +61,10 @@ class ListDetectionRulesShrinkRequest(DaraModel):
         self.detection_rule_type = detection_rule_type
         # The event summaries type. Valid values:
         # - none: No events are generated.
-        # - graph_compute: Graph computing. Supported by preset rules.
+        # - graph_compute: Graph computing (supported by preset rules).
         # - expert: Expert rules.
         # - passthrough: alerting pass-through (one-to-one).
-        # - window: Similar event aggregation (window).
+        # - window: Similar aggregation (window).
         self.incident_aggregation_type = incident_aggregation_type
         # The language of the returned message. Valid values:
         # - **zh** (default): Chinese.
@@ -78,12 +78,11 @@ class ListDetectionRulesShrinkRequest(DaraModel):
         self.log_schema_id = log_schema_id
         # Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
         self.log_schema_ids_shrink = log_schema_ids_shrink
-        # The maximum number of entries to return in the current request.
+        # The maximum number of data entries to return in this request.
         self.max_results = max_results
         # The token used to start the next query.
         self.next_token = next_token
         # The sort order. Valid values:
-        # 
         # - **asc**: Ascending order. This is the default value.
         # - **desc**: Descending order.
         self.order_direction = order_direction
@@ -95,11 +94,11 @@ class ListDetectionRulesShrinkRequest(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page.
         self.page_size = page_size
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
-        # - cn-hangzhou: Assets reside in the Chinese mainland.
-        # - ap-southeast-1: Assets reside outside the Chinese mainland.
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the user whose perspective the administrator assumes.
+        # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
 
     def validate(self):

@@ -1,3 +1,11 @@
+2026-12-15 Version: 2.10.0
+- Support API CreateDataConnector.
+- Support API DeleteDataConnector.
+- Support API GetDataConnector.
+- Support API GetDataIngestion.
+- Update API ListDataIngestions: add response parameters Body.DataIngestions.$.ProductId.
+
+
 2026-12-10 Version: 2.9.0
 - Support API CreateDataSetRecord.
 - Update API CreateDataSet: add request parameters DataSetFieldNames.

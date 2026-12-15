@@ -20,7 +20,7 @@ class ListDetectionRulesResponseBody(DaraModel):
     ):
         # The list of detection rules.
         self.detection_rules = detection_rules
-        # The maximum number of entries to return in the current request.
+        # The maximum number of data entries to return in this request.
         self.max_results = max_results
         # The token used to start the next query.
         self.next_token = next_token
@@ -157,16 +157,16 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         # The alert name. You can use $$ to reference query output fields.
         self.alert_name = alert_name
         # The ID of the alert template for the detection rule. Valid values:
-        # - ALERT_ACTIVITY: Other alerts.
-        # - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
-        # - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
-        # - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+        # - ALERT_ACTIVITY: other alerts
+        # - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
+        # - FIREWALL_ALERT_ACTIVITY: firewall alerts
+        # - WAF_ALERT_ACTIVITY: Web Application Firewall alerts
         self.alert_schema_id = alert_schema_id
         # The tactic phase of the alert.
         self.alert_tactic_id = alert_tactic_id
         # The alert threshold count.
         self.alert_threshold_count = alert_threshold_count
-        # The list of alert threshold fields, separated by commas.
+        # The list of alert threshold fields. The value is a JSON string array.
         self.alert_threshold_group = alert_threshold_group
         # The length of the alert threshold period.
         self.alert_threshold_period = alert_threshold_period
@@ -187,29 +187,29 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         # The name of the detection rule.
         self.detection_rule_name = detection_rule_name
         # The status of the detection rule. Valid values:
-        # - enabled: Enabled.
-        # - disabled: Disabled.
-        # - testing: Testing.
+        # - enabled: enabled
+        # - disabled: disabled
+        # - testing: testing
         self.detection_rule_status = detection_rule_status
         # The ID of the detection rule template.
         self.detection_rule_template_id = detection_rule_template_id
         # The version of the detection rule template.
         self.detection_rule_template_version = detection_rule_template_version
         # The type of the detection rule. Valid values:
-        # - preset: Preset detection rule.
-        # - custom: Custom detection rule.
-        # - custom_template: Rule template.
+        # - preset: preset detection rule
+        # - custom: custom detection rule
+        # - custom_template: rule template
         self.detection_rule_type = detection_rule_type
         # The entity mapping configuration.
         self.entity_mappings = entity_mappings
         # The event aggregation period configuration.
         self.incident_aggregation_expression = incident_aggregation_expression
         # The event aggregation type. Valid values:
-        # - none: No events are generated.
-        # - graph_compute: Graph computing (supported by predefined rules).
-        # - expert: Expert rule.
-        # - passthrough: Alerting pass-through (one-to-one).
-        # - window: Same-type aggregation (window).
+        # - none: no event generated
+        # - graph_compute: graph computing (supported by predefined rules)
+        # - expert: expert rules
+        # - passthrough: alerting pass-through (one-to-one)
+        # - window: similar aggregation (window)
         self.incident_aggregation_type = incident_aggregation_type
         # The ID of the log normalization category.
         self.log_category_id = log_category_id
@@ -221,17 +221,17 @@ class ListDetectionRulesResponseBodyDetectionRules(DaraModel):
         self.playbook_parameters = playbook_parameters
         # The UUID of the playbook.
         self.playbook_uuid = playbook_uuid
-        # The start time of the scheduling. The value is a 13-digit UNIX timestamp.
+        # The start time of the schedule. The value is a 13-digit UNIX timestamp.
         self.schedule_begin_time = schedule_begin_time
-        # The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+        # The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
         self.schedule_expression = schedule_expression
         # The maximum number of retries after a timeout. Valid values: 1 to 100.
         self.schedule_max_retries = schedule_max_retries
         # The maximum timeout period in seconds. Valid values: 60 to 1800.
         self.schedule_max_timeout = schedule_max_timeout
         # The scheduling type. Valid values:
-        # - fixed_rate: Fixed interval.
-        # - cron: Cron expression.
+        # - fixed_rate: fixed interval
+        # - cron: cron expression
         self.schedule_type = schedule_type
         # The length of the scheduling window.
         self.schedule_window = schedule_window
@@ -497,7 +497,7 @@ class ListDetectionRulesResponseBodyDetectionRulesPlaybook(DaraModel):
         config: str = None,
         flow: str = None,
     ):
-        # The input parameter configuration for calling the playbook.
+        # The input parameter configuration for invoking the playbook.
         self.config = config
         # The flow configuration of the playbook.
         self.flow = flow

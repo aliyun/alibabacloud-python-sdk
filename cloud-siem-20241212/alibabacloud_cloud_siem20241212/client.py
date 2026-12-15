@@ -677,6 +677,128 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_copilot_conversation_with_options_async(request, runtime)
 
+    def create_data_connector_with_options(
+        self,
+        request: main_models.CreateDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.auth_config_id):
+            body['AuthConfigId'] = request.auth_config_id
+        if not DaraCore.is_null(request.auth_config_product):
+            body['AuthConfigProduct'] = request.auth_config_product
+        if not DaraCore.is_null(request.auth_config_vendor):
+            body['AuthConfigVendor'] = request.auth_config_vendor
+        if not DaraCore.is_null(request.data_connector_config):
+            body['DataConnectorConfig'] = request.data_connector_config
+        if not DaraCore.is_null(request.data_connector_status):
+            body['DataConnectorStatus'] = request.data_connector_status
+        if not DaraCore.is_null(request.data_connector_type):
+            body['DataConnectorType'] = request.data_connector_type
+        if not DaraCore.is_null(request.dest_data_source_id):
+            body['DestDataSourceId'] = request.dest_data_source_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.log_project_name):
+            body['LogProjectName'] = request.log_project_name
+        if not DaraCore.is_null(request.log_region_id):
+            body['LogRegionId'] = request.log_region_id
+        if not DaraCore.is_null(request.log_store_name):
+            body['LogStoreName'] = request.log_store_name
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.src_data_type):
+            body['SrcDataType'] = request.src_data_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataConnectorResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_data_connector_with_options_async(
+        self,
+        request: main_models.CreateDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.auth_config_id):
+            body['AuthConfigId'] = request.auth_config_id
+        if not DaraCore.is_null(request.auth_config_product):
+            body['AuthConfigProduct'] = request.auth_config_product
+        if not DaraCore.is_null(request.auth_config_vendor):
+            body['AuthConfigVendor'] = request.auth_config_vendor
+        if not DaraCore.is_null(request.data_connector_config):
+            body['DataConnectorConfig'] = request.data_connector_config
+        if not DaraCore.is_null(request.data_connector_status):
+            body['DataConnectorStatus'] = request.data_connector_status
+        if not DaraCore.is_null(request.data_connector_type):
+            body['DataConnectorType'] = request.data_connector_type
+        if not DaraCore.is_null(request.dest_data_source_id):
+            body['DestDataSourceId'] = request.dest_data_source_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.log_project_name):
+            body['LogProjectName'] = request.log_project_name
+        if not DaraCore.is_null(request.log_region_id):
+            body['LogRegionId'] = request.log_region_id
+        if not DaraCore.is_null(request.log_store_name):
+            body['LogStoreName'] = request.log_store_name
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        if not DaraCore.is_null(request.src_data_type):
+            body['SrcDataType'] = request.src_data_type
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataConnectorResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_data_connector(
+        self,
+        request: main_models.CreateDataConnectorRequest,
+    ) -> main_models.CreateDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return self.create_data_connector_with_options(request, runtime)
+
+    async def create_data_connector_async(
+        self,
+        request: main_models.CreateDataConnectorRequest,
+    ) -> main_models.CreateDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return await self.create_data_connector_with_options_async(request, runtime)
+
     def create_data_ingestion_with_options(
         self,
         request: main_models.CreateDataIngestionRequest,
@@ -2104,6 +2226,88 @@ class Client(OpenApiClient):
     ) -> main_models.CreateVendorResponse:
         runtime = RuntimeOptions()
         return await self.create_vendor_with_options_async(request, runtime)
+
+    def delete_data_connector_with_options(
+        self,
+        request: main_models.DeleteDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_connector_id):
+            body['DataConnectorId'] = request.data_connector_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataConnectorResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_data_connector_with_options_async(
+        self,
+        request: main_models.DeleteDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_connector_id):
+            body['DataConnectorId'] = request.data_connector_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDataConnectorResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_data_connector(
+        self,
+        request: main_models.DeleteDataConnectorRequest,
+    ) -> main_models.DeleteDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return self.delete_data_connector_with_options(request, runtime)
+
+    async def delete_data_connector_async(
+        self,
+        request: main_models.DeleteDataConnectorRequest,
+    ) -> main_models.DeleteDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_data_connector_with_options_async(request, runtime)
 
     def delete_data_ingestion_with_options(
         self,
@@ -4058,6 +4262,174 @@ class Client(OpenApiClient):
     ) -> main_models.GetDataBatchIngestionResponse:
         runtime = RuntimeOptions()
         return await self.get_data_batch_ingestion_with_options_async(request, runtime)
+
+    def get_data_connector_with_options(
+        self,
+        request: main_models.GetDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_connector_id):
+            body['DataConnectorId'] = request.data_connector_id
+        if not DaraCore.is_null(request.data_connector_name):
+            body['DataConnectorName'] = request.data_connector_name
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataConnectorResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_data_connector_with_options_async(
+        self,
+        request: main_models.GetDataConnectorRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataConnectorResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_connector_id):
+            body['DataConnectorId'] = request.data_connector_id
+        if not DaraCore.is_null(request.data_connector_name):
+            body['DataConnectorName'] = request.data_connector_name
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataConnector',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataConnectorResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_data_connector(
+        self,
+        request: main_models.GetDataConnectorRequest,
+    ) -> main_models.GetDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return self.get_data_connector_with_options(request, runtime)
+
+    async def get_data_connector_async(
+        self,
+        request: main_models.GetDataConnectorRequest,
+    ) -> main_models.GetDataConnectorResponse:
+        runtime = RuntimeOptions()
+        return await self.get_data_connector_with_options_async(request, runtime)
+
+    def get_data_ingestion_with_options(
+        self,
+        request: main_models.GetDataIngestionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataIngestionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_ingestion_id):
+            body['DataIngestionId'] = request.data_ingestion_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataIngestion',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataIngestionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_data_ingestion_with_options_async(
+        self,
+        request: main_models.GetDataIngestionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDataIngestionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_ingestion_id):
+            body['DataIngestionId'] = request.data_ingestion_id
+        if not DaraCore.is_null(request.lang):
+            body['Lang'] = request.lang
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.role_for):
+            body['RoleFor'] = request.role_for
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDataIngestion',
+            version = '2024-12-12',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDataIngestionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_data_ingestion(
+        self,
+        request: main_models.GetDataIngestionRequest,
+    ) -> main_models.GetDataIngestionResponse:
+        runtime = RuntimeOptions()
+        return self.get_data_ingestion_with_options(request, runtime)
+
+    async def get_data_ingestion_async(
+        self,
+        request: main_models.GetDataIngestionRequest,
+    ) -> main_models.GetDataIngestionResponse:
+        runtime = RuntimeOptions()
+        return await self.get_data_ingestion_with_options_async(request, runtime)
 
     def get_data_storage_with_options(
         self,
