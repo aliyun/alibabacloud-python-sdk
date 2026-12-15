@@ -14,23 +14,23 @@ class ListConsumeSummaryShrinkRequest(DaraModel):
         next_token: str = None,
         period_shrink: str = None,
     ):
-        # The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
+        # The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.
         self.common_filters_shrink = common_filters_shrink
-        # The summary dimension. Valid values:
+        # The aggregation dimension. Valid values:
         # 
-        # `BILLING_ITEM`: Summarizes by billing item. This is the default value.
+        # `BILLING_ITEM`: aggregates data by billing item. This is the default value.
         # 
-        # `RESOURCE`: Summarizes by resource.
+        # `RESOURCE`: aggregates data by resource.
         # 
-        # `PRODUCT`: Summarizes by product.
+        # `PRODUCT`: aggregates data by product.
         # 
-        # `ACCOUNT`: Summarizes by account.
+        # `ACCOUNT`: aggregates data by account.
         self.dimension_type = dimension_type
-        # The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
+        # The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.
         self.ec_id_account_ids_shrink = ec_id_account_ids_shrink
-        # The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+        # The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
         self.max_results = max_results
-        # The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
+        # The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
         self.next_token = next_token
         # The query time range, which specifies the time granularity, start time, and end time.
         self.period_shrink = period_shrink

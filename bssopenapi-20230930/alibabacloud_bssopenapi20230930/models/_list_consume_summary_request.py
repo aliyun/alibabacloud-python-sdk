@@ -17,23 +17,23 @@ class ListConsumeSummaryRequest(DaraModel):
         next_token: str = None,
         period: main_models.ListConsumeSummaryRequestPeriod = None,
     ):
-        # The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
+        # The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.
         self.common_filters = common_filters
-        # The summary dimension. Valid values:
+        # The aggregation dimension. Valid values:
         # 
-        # `BILLING_ITEM`: Summarizes by billing item. This is the default value.
+        # `BILLING_ITEM`: aggregates data by billing item. This is the default value.
         # 
-        # `RESOURCE`: Summarizes by resource.
+        # `RESOURCE`: aggregates data by resource.
         # 
-        # `PRODUCT`: Summarizes by product.
+        # `PRODUCT`: aggregates data by product.
         # 
-        # `ACCOUNT`: Summarizes by account.
+        # `ACCOUNT`: aggregates data by account.
         self.dimension_type = dimension_type
-        # The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
+        # The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.
         self.ec_id_account_ids = ec_id_account_ids
-        # The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+        # The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
         self.max_results = max_results
-        # The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
+        # The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
         self.next_token = next_token
         # The query time range, which specifies the time granularity, start time, and end time.
         self.period = period
@@ -115,15 +115,15 @@ class ListConsumeSummaryRequestPeriod(DaraModel):
         granularity: str = None,
         start_time: str = None,
     ):
-        # The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`.
+        # If you query data by month, only one month is supported per query. The value must be the same as the start month, and the format is `yyyy-MM`.
         # 
-        # For a daily query, this parameter is required and formatted as `yyyy-MM-dd`. It cannot be earlier than the start date, and the start and end dates must be in the same month.
+        # If you query data by day, this parameter is required, and the format is `yyyy-MM-dd`. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.
         self.end_time = end_time
-        # The time granularity. Valid values: `MONTHLY`: Summarizes by month. `DAILY`: Summarizes by day.
+        # Valid values: `MONTHLY`: aggregates data by month. `DAILY`: aggregates data by day.
         self.granularity = granularity
-        # The start time. Format for monthly query: `yyyy-MM`.
+        # If you query data by month, the format is `yyyy-MM`.
         # 
-        # Format for daily query: `yyyy-MM-dd`.
+        # If you query data by day, the format is `yyyy-MM-dd`.
         self.start_time = start_time
 
     def validate(self):
@@ -164,7 +164,7 @@ class ListConsumeSummaryRequestEcIdAccountIds(DaraModel):
         account_ids: List[int] = None,
         ec_id: str = None,
     ):
-        # The list of account IDs to query. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.
+        # The list of account IDs to be queried. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.
         self.account_ids = account_ids
         # The ID of the enterprise entity.
         self.ec_id = ec_id
@@ -202,11 +202,11 @@ class ListConsumeSummaryRequestCommonFilters(DaraModel):
         operation: str = None,
         values: List[str] = None,
     ):
-        # The name of the filter field. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
+        # The name of the filter field. For supported fields and operations, see Common filtering in the supplementary description of request parameters.
         self.filter_field = filter_field
-        # The operator. Default value: `IN`. `IN` indicates inclusion or exact match. `NOT` indicates exclusion. `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
+        # The operator. Default value: `IN`. `IN` indicates inclusion or exact match, `NOT` indicates exclusion, and `PREFIX` indicates prefix match. For the specific support scope, see Common filtering in the supplementary description of request parameters.
         self.operation = operation
-        # The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.
+        # The filter values always use a string array, even for single values, Boolean values, and account IDs.
         self.values = values
 
     def validate(self):

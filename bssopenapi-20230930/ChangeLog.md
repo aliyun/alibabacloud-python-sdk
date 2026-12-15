@@ -1,3 +1,10 @@
+2026-12-15 Version: 3.1.2
+- Update API ListConsumeSummary: add response parameters Body.Data.$.AmountAfterSubscriptionDeduction.
+- Update API ListConsumeSummary: add response parameters Body.Data.$.SubscriptionDeductGrossAmount.
+- Update API ListSplitSummary: add response parameters Body.Data.$.AmountAfterSubscriptionDeduction.
+- Update API ListSplitSummary: add response parameters Body.Data.$.SubscriptionDeductGrossAmount.
+
+
 2026-12-09 Version: 3.1.1
 - Generated python 2023-09-30 for BssOpenApi.
 
