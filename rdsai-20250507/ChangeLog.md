@@ -1,3 +1,10 @@
+2026-12-15 Version: 3.13.2
+- Update API DescribeAppInstanceAttribute: add response parameters Body.Archived.
+- Update API ListAgentUsageConversations: add response parameters Body.Data.TotalCount.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.LinkHop.
+- Update API ListContextDatabaseSyncRunItems: add response parameters Body.Data.Items.$.LinkParentProviderDocumentId.
+
+
 2026-12-08 Version: 3.13.1
 - Update API GetContextDatabaseSyncRun: add response parameters Body.Data.Force.
 - Update API ListContextDatabaseSyncRuns: add response parameters Body.Data.Runs.$.Force.

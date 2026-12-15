@@ -12,6 +12,7 @@ class DescribeAppInstanceAttributeResponseBody(DaraModel):
         self,
         app_name: str = None,
         app_type: str = None,
+        archived: bool = None,
         branch_name: str = None,
         branching_enabled: str = None,
         components: List[main_models.DescribeAppInstanceAttributeResponseBodyComponents] = None,
@@ -45,14 +46,16 @@ class DescribeAppInstanceAttributeResponseBody(DaraModel):
         # The application type. Currently, only **supabase** is supported, which indicates [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html).
         self.app_type = app_type
         # The reserved parameter.
+        self.archived = archived
+        # The reserved parameter.
         self.branch_name = branch_name
         # The reserved parameter.
         self.branching_enabled = branching_enabled
         # The component list.
         self.components = components
-        # The instance ID of the RDS PostgreSQL database instance associated with the AI application.
+        # The instance ID of the RDS PostgreSQL database connected to the AI application.
         self.dbinstance_name = dbinstance_name
-        # The EIP instance ID.
+        # The instance ID of the EIP.
         self.eip_id = eip_id
         # The activation status of the EIP.
         self.eip_status = eip_status
@@ -119,6 +122,9 @@ class DescribeAppInstanceAttributeResponseBody(DaraModel):
 
         if self.app_type is not None:
             result['AppType'] = self.app_type
+
+        if self.archived is not None:
+            result['Archived'] = self.archived
 
         if self.branch_name is not None:
             result['BranchName'] = self.branch_name
@@ -214,6 +220,9 @@ class DescribeAppInstanceAttributeResponseBody(DaraModel):
 
         if m.get('AppType') is not None:
             self.app_type = m.get('AppType')
+
+        if m.get('Archived') is not None:
+            self.archived = m.get('Archived')
 
         if m.get('BranchName') is not None:
             self.branch_name = m.get('BranchName')

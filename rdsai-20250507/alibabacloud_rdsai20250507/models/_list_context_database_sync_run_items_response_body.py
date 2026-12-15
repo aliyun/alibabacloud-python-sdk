@@ -27,7 +27,7 @@ class ListContextDatabaseSyncRunItemsResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -92,7 +92,7 @@ class ListContextDatabaseSyncRunItemsResponseBodyData(DaraModel):
     ):
         # The data list.
         self.items = items
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page = page
         # The number of entries per page.
         self.page_size = page_size
@@ -152,6 +152,8 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         ctxdb_document_id: str = None,
         decision: str = None,
         decision_category: str = None,
+        link_hop: int = None,
+        link_parent_provider_document_id: str = None,
         provider_document_id: str = None,
         reason: str = None,
         size_bytes: int = None,
@@ -164,10 +166,14 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
         self.artifact_index = artifact_index
         # The ContextDB document ID.
         self.ctxdb_document_id = ctxdb_document_id
-        # The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
+        # The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
         self.decision = decision
         # The aggregated display status of the current synchronization item. Known mappings include success, failure, processing, and skipped. Unknown Decision values are passed through as-is.
         self.decision_category = decision_category
+        # The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+        self.link_hop = link_hop
+        # The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+        self.link_parent_provider_document_id = link_parent_provider_document_id
         # The source document ID.
         self.provider_document_id = provider_document_id
         # The processing reason or failure reason.
@@ -202,6 +208,12 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
 
         if self.decision_category is not None:
             result['DecisionCategory'] = self.decision_category
+
+        if self.link_hop is not None:
+            result['LinkHop'] = self.link_hop
+
+        if self.link_parent_provider_document_id is not None:
+            result['LinkParentProviderDocumentId'] = self.link_parent_provider_document_id
 
         if self.provider_document_id is not None:
             result['ProviderDocumentId'] = self.provider_document_id
@@ -239,6 +251,12 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems(DaraModel):
 
         if m.get('DecisionCategory') is not None:
             self.decision_category = m.get('DecisionCategory')
+
+        if m.get('LinkHop') is not None:
+            self.link_hop = m.get('LinkHop')
+
+        if m.get('LinkParentProviderDocumentId') is not None:
+            self.link_parent_provider_document_id = m.get('LinkParentProviderDocumentId')
 
         if m.get('ProviderDocumentId') is not None:
             self.provider_document_id = m.get('ProviderDocumentId')
