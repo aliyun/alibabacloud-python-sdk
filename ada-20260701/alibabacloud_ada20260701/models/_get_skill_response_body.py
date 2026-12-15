@@ -13,6 +13,7 @@ class GetSkillResponseBody(DaraModel):
         can_modify: bool = None,
         created_at: int = None,
         description: str = None,
+        display_name: str = None,
         download_url: str = None,
         download_url_network: str = None,
         icon_url: str = None,
@@ -25,15 +26,17 @@ class GetSkillResponseBody(DaraModel):
         updated_at: int = None,
         visibility: str = None,
     ):
-        # Indicates whether the current caller can delete the skill.
+        # Specifies whether the current caller can delete the skill.
         self.can_delete = can_delete
-        # Indicates whether the current caller can modify the skill.
+        # Specifies whether the current caller can modify the skill.
         self.can_modify = can_modify
-        # The creation time of the skill. The value is a UNIX timestamp in milliseconds.
+        # The time when the skill was created. The value is a UNIX timestamp in milliseconds.
         self.created_at = created_at
         # The description in the current primary record of the skill.
         self.description = description
-        # The download URL of the bundle. This field is returned when the network is specified, an accessible artifact exists, and presigning is successful.
+        # The display name.
+        self.display_name = display_name
+        # The download URL of the bundle. Returned when the network is specified, an accessible artifact exists, and presigning succeeds.
         self.download_url = download_url
         # The network type actually used to generate the download URL.
         self.download_url_network = download_url_network
@@ -43,7 +46,7 @@ class GetSkillResponseBody(DaraModel):
         self.metadata = metadata
         # The name of the skill.
         self.name = name
-        # Indicates whether the skill is an official skill.
+        # Specifies whether the skill is an official skill.
         self.official = official
         # The request ID, which is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
@@ -51,7 +54,7 @@ class GetSkillResponseBody(DaraModel):
         self.skill_id = skill_id
         # The current status of the skill. Common values are DRAFT and PUBLISHED.
         self.status = status
-        # The update time of the skill. The value is a UNIX timestamp in milliseconds.
+        # The time when the skill was updated. The value is a UNIX timestamp in milliseconds.
         self.updated_at = updated_at
         # The visibility of the current skill. Common values are user and tenant.
         self.visibility = visibility
@@ -75,6 +78,9 @@ class GetSkillResponseBody(DaraModel):
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.display_name is not None:
+            result['DisplayName'] = self.display_name
 
         if self.download_url is not None:
             result['DownloadUrl'] = self.download_url
@@ -124,6 +130,9 @@ class GetSkillResponseBody(DaraModel):
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DisplayName') is not None:
+            self.display_name = m.get('DisplayName')
 
         if m.get('DownloadUrl') is not None:
             self.download_url = m.get('DownloadUrl')

@@ -15,7 +15,7 @@ class SaveWorkflowGlobalEnvResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.request_id = request_id
-        # The number of UTF-8 bytes in the configuration content.
+        # The size of the configuration content in UTF-8 bytes.
         # 
         # This parameter is required.
         self.size = size

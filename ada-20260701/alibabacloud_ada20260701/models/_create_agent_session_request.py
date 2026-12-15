@@ -17,7 +17,7 @@ class CreateAgentSessionRequest(DaraModel):
         self.id = id
         # The JSON-RPC protocol version. Set the value to `2.0`.
         self.jsonrpc = jsonrpc
-        # The business parameter object. For nested fields, see the supplementary description of request parameters.
+        # The business parameter object. For nested fields, refer to the supplementary description of request parameters.
         # 
         # This parameter is required.
         self.params = params

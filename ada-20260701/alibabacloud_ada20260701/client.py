@@ -325,6 +325,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.metadata):
             body['Metadata'] = request.metadata
         if not DaraCore.is_null(request.name):
@@ -359,6 +361,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.metadata):
             body['Metadata'] = request.metadata
         if not DaraCore.is_null(request.name):
@@ -2252,6 +2256,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.expected_version):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.metadata):
@@ -2290,6 +2296,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.description):
             body['Description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.expected_version):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.metadata):

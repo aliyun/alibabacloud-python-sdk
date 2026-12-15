@@ -10,6 +10,7 @@ class CreateSkillRequest(DaraModel):
     def __init__(
         self,
         description: str = None,
+        display_name: str = None,
         metadata: Any = None,
         name: str = None,
         visibility: str = None,
@@ -18,11 +19,13 @@ class CreateSkillRequest(DaraModel):
         # 
         # This parameter is required.
         self.description = description
-        # The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.
+        # The display name.
+        self.display_name = display_name
+        # The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.
         # 
         # This parameter is required.
         self.metadata = metadata
-        # The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
+        # The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
         # 
         # This parameter is required.
         self.name = name
@@ -40,6 +43,9 @@ class CreateSkillRequest(DaraModel):
         if self.description is not None:
             result['Description'] = self.description
 
+        if self.display_name is not None:
+            result['DisplayName'] = self.display_name
+
         if self.metadata is not None:
             result['Metadata'] = self.metadata
 
@@ -55,6 +61,9 @@ class CreateSkillRequest(DaraModel):
         m = m or dict()
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DisplayName') is not None:
+            self.display_name = m.get('DisplayName')
 
         if m.get('Metadata') is not None:
             self.metadata = m.get('Metadata')

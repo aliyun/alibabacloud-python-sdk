@@ -1,3 +1,9 @@
+2026-12-15 Version: 1.2.1
+- Update API CreateSkill: add request parameters DisplayName.
+- Update API GetSkill: add response parameters Body.DisplayName.
+- Update API UpdateSkill: add request parameters DisplayName.
+
+
 2026-11-18 Version: 1.2.0
 - Support API GetWorkflowGlobalEnv.
 - Support API SaveWorkflowGlobalEnv.

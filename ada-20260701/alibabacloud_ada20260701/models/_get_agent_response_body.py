@@ -47,7 +47,7 @@ class GetAgentResponseBody(DaraModel):
         self.knowledge_bases = knowledge_bases
         # The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
         self.metadata = metadata
-        # The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \\]. Object arrays retain the original order, duplicate names, and object fields.
+        # The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
         self.model = model
         # The name of the agent.
         self.name = name
