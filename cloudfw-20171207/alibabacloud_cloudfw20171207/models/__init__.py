@@ -74,6 +74,9 @@ from ._create_security_proxy_response import CreateSecurityProxyResponse
 from ._create_sls_log_dispatch_request import CreateSlsLogDispatchRequest
 from ._create_sls_log_dispatch_response_body import CreateSlsLogDispatchResponseBody
 from ._create_sls_log_dispatch_response import CreateSlsLogDispatchResponse
+from ._create_tls_inspect_rule_request import CreateTlsInspectRuleRequest
+from ._create_tls_inspect_rule_response_body import CreateTlsInspectRuleResponseBody
+from ._create_tls_inspect_rule_response import CreateTlsInspectRuleResponse
 from ._create_tr_firewall_v2request import CreateTrFirewallV2Request
 from ._create_tr_firewall_v2response_body import CreateTrFirewallV2ResponseBody
 from ._create_tr_firewall_v2response import CreateTrFirewallV2Response
@@ -161,6 +164,9 @@ from ._delete_private_dns_endpoint_response import DeletePrivateDnsEndpointRespo
 from ._delete_security_proxy_request import DeleteSecurityProxyRequest
 from ._delete_security_proxy_response_body import DeleteSecurityProxyResponseBody
 from ._delete_security_proxy_response import DeleteSecurityProxyResponse
+from ._delete_tls_inspect_rule_request import DeleteTlsInspectRuleRequest
+from ._delete_tls_inspect_rule_response_body import DeleteTlsInspectRuleResponseBody
+from ._delete_tls_inspect_rule_response import DeleteTlsInspectRuleResponse
 from ._delete_tr_firewall_v2request import DeleteTrFirewallV2Request
 from ._delete_tr_firewall_v2response_body import DeleteTrFirewallV2ResponseBody
 from ._delete_tr_firewall_v2response import DeleteTrFirewallV2Response
@@ -736,6 +742,9 @@ from ._list_applications_response import ListApplicationsResponse
 from ._list_tls_inspect_cacertificates_request import ListTlsInspectCACertificatesRequest
 from ._list_tls_inspect_cacertificates_response_body import ListTlsInspectCACertificatesResponseBody
 from ._list_tls_inspect_cacertificates_response import ListTlsInspectCACertificatesResponse
+from ._list_tls_inspect_rules_request import ListTlsInspectRulesRequest
+from ._list_tls_inspect_rules_response_body import ListTlsInspectRulesResponseBody
+from ._list_tls_inspect_rules_response import ListTlsInspectRulesResponse
 from ._list_web_filter_rules_request import ListWebFilterRulesRequest
 from ._list_web_filter_rules_response_body import ListWebFilterRulesResponseBody
 from ._list_web_filter_rules_response import ListWebFilterRulesResponse
@@ -915,6 +924,9 @@ from ._update_postpay_user_vpc_status_response import UpdatePostpayUserVpcStatus
 from ._update_security_proxy_request import UpdateSecurityProxyRequest
 from ._update_security_proxy_response_body import UpdateSecurityProxyResponseBody
 from ._update_security_proxy_response import UpdateSecurityProxyResponse
+from ._update_tls_inspect_rule_request import UpdateTlsInspectRuleRequest
+from ._update_tls_inspect_rule_response_body import UpdateTlsInspectRuleResponseBody
+from ._update_tls_inspect_rule_response import UpdateTlsInspectRuleResponse
 from ._update_web_filter_rules_request import UpdateWebFilterRulesRequest
 from ._update_web_filter_rules_shrink_request import UpdateWebFilterRulesShrinkRequest
 from ._update_web_filter_rules_response_body import UpdateWebFilterRulesResponseBody
@@ -1195,6 +1207,8 @@ from ._list_application_update_dynamics_response_body import ListApplicationUpda
 from ._list_application_update_dynamics_response_body import ListApplicationUpdateDynamicsResponseBodyDynamics
 from ._list_applications_response_body import ListApplicationsResponseBodyApplications
 from ._list_tls_inspect_cacertificates_response_body import ListTlsInspectCACertificatesResponseBodyCertificates
+from ._list_tls_inspect_rules_response_body import ListTlsInspectRulesResponseBodyTlsInspectRulesAssociationFirewalls
+from ._list_tls_inspect_rules_response_body import ListTlsInspectRulesResponseBodyTlsInspectRules
 from ._list_web_filter_rules_response_body import ListWebFilterRulesResponseBodyRulesConditions
 from ._list_web_filter_rules_response_body import ListWebFilterRulesResponseBodyRules
 from ._list_web_filter_templates_response_body import ListWebFilterTemplatesResponseBodyWebFilterTemplatesRuleActionStatistics
@@ -1301,6 +1315,9 @@ __all__ = [
     CreateSlsLogDispatchRequest,
     CreateSlsLogDispatchResponseBody,
     CreateSlsLogDispatchResponse,
+    CreateTlsInspectRuleRequest,
+    CreateTlsInspectRuleResponseBody,
+    CreateTlsInspectRuleResponse,
     CreateTrFirewallV2Request,
     CreateTrFirewallV2ResponseBody,
     CreateTrFirewallV2Response,
@@ -1388,6 +1405,9 @@ __all__ = [
     DeleteSecurityProxyRequest,
     DeleteSecurityProxyResponseBody,
     DeleteSecurityProxyResponse,
+    DeleteTlsInspectRuleRequest,
+    DeleteTlsInspectRuleResponseBody,
+    DeleteTlsInspectRuleResponse,
     DeleteTrFirewallV2Request,
     DeleteTrFirewallV2ResponseBody,
     DeleteTrFirewallV2Response,
@@ -1963,6 +1983,9 @@ __all__ = [
     ListTlsInspectCACertificatesRequest,
     ListTlsInspectCACertificatesResponseBody,
     ListTlsInspectCACertificatesResponse,
+    ListTlsInspectRulesRequest,
+    ListTlsInspectRulesResponseBody,
+    ListTlsInspectRulesResponse,
     ListWebFilterRulesRequest,
     ListWebFilterRulesResponseBody,
     ListWebFilterRulesResponse,
@@ -2142,6 +2165,9 @@ __all__ = [
     UpdateSecurityProxyRequest,
     UpdateSecurityProxyResponseBody,
     UpdateSecurityProxyResponse,
+    UpdateTlsInspectRuleRequest,
+    UpdateTlsInspectRuleResponseBody,
+    UpdateTlsInspectRuleResponse,
     UpdateWebFilterRulesRequest,
     UpdateWebFilterRulesShrinkRequest,
     UpdateWebFilterRulesResponseBody,
@@ -2422,6 +2448,8 @@ __all__ = [
     ListApplicationUpdateDynamicsResponseBodyDynamics,
     ListApplicationsResponseBodyApplications,
     ListTlsInspectCACertificatesResponseBodyCertificates,
+    ListTlsInspectRulesResponseBodyTlsInspectRulesAssociationFirewalls,
+    ListTlsInspectRulesResponseBodyTlsInspectRules,
     ListWebFilterRulesResponseBodyRulesConditions,
     ListWebFilterRulesResponseBodyRules,
     ListWebFilterTemplatesResponseBodyWebFilterTemplatesRuleActionStatistics,

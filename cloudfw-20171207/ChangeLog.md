@@ -1,3 +1,10 @@
+2026-12-15 Version: 10.1.0
+- Support API CreateTlsInspectRule.
+- Support API DeleteTlsInspectRule.
+- Support API ListTlsInspectRules.
+- Support API UpdateTlsInspectRule.
+
+
 2026-12-14 Version: 10.0.3
 - Generated python 2017-12-07 for Cloudfw.
 

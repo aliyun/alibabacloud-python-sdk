@@ -2271,6 +2271,112 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_sls_log_dispatch_with_options_async(request, runtime)
 
+    def create_tls_inspect_rule_with_options(
+        self,
+        request: main_models.CreateTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ca_cert_id):
+            query['CaCertId'] = request.ca_cert_id
+        if not DaraCore.is_null(request.cert_verify_mode):
+            query['CertVerifyMode'] = request.cert_verify_mode
+        if not DaraCore.is_null(request.domain_match_mode):
+            query['DomainMatchMode'] = request.domain_match_mode
+        if not DaraCore.is_null(request.domains):
+            query['Domains'] = request.domains
+        if not DaraCore.is_null(request.exclude_built_in_domains):
+            query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
+        if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
+            query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
+        if not DaraCore.is_null(request.handshake_fail_policy):
+            query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.sni_verify_mode):
+            query['SniVerifyMode'] = request.sni_verify_mode
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTlsInspectRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_tls_inspect_rule_with_options_async(
+        self,
+        request: main_models.CreateTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ca_cert_id):
+            query['CaCertId'] = request.ca_cert_id
+        if not DaraCore.is_null(request.cert_verify_mode):
+            query['CertVerifyMode'] = request.cert_verify_mode
+        if not DaraCore.is_null(request.domain_match_mode):
+            query['DomainMatchMode'] = request.domain_match_mode
+        if not DaraCore.is_null(request.domains):
+            query['Domains'] = request.domains
+        if not DaraCore.is_null(request.exclude_built_in_domains):
+            query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
+        if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
+            query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
+        if not DaraCore.is_null(request.handshake_fail_policy):
+            query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.sni_verify_mode):
+            query['SniVerifyMode'] = request.sni_verify_mode
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateTlsInspectRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_tls_inspect_rule(
+        self,
+        request: main_models.CreateTlsInspectRuleRequest,
+    ) -> main_models.CreateTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return self.create_tls_inspect_rule_with_options(request, runtime)
+
+    async def create_tls_inspect_rule_async(
+        self,
+        request: main_models.CreateTlsInspectRuleRequest,
+    ) -> main_models.CreateTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.create_tls_inspect_rule_with_options_async(request, runtime)
+
     def create_tr_firewall_v2with_options(
         self,
         request: main_models.CreateTrFirewallV2Request,
@@ -4714,6 +4820,76 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSecurityProxyResponse:
         runtime = RuntimeOptions()
         return await self.delete_security_proxy_with_options_async(request, runtime)
+
+    def delete_tls_inspect_rule_with_options(
+        self,
+        request: main_models.DeleteTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTlsInspectRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_tls_inspect_rule_with_options_async(
+        self,
+        request: main_models.DeleteTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteTlsInspectRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_tls_inspect_rule(
+        self,
+        request: main_models.DeleteTlsInspectRuleRequest,
+    ) -> main_models.DeleteTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return self.delete_tls_inspect_rule_with_options(request, runtime)
+
+    async def delete_tls_inspect_rule_async(
+        self,
+        request: main_models.DeleteTlsInspectRuleRequest,
+    ) -> main_models.DeleteTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_tls_inspect_rule_with_options_async(request, runtime)
 
     def delete_tr_firewall_v2with_options(
         self,
@@ -21803,6 +21979,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_tls_inspect_cacertificates_with_options_async(request, runtime)
 
+    def list_tls_inspect_rules_with_options(
+        self,
+        request: main_models.ListTlsInspectRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTlsInspectRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.association_status):
+            query['AssociationStatus'] = request.association_status
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        if not DaraCore.is_null(request.tls_inspect_rule_status):
+            query['TlsInspectRuleStatus'] = request.tls_inspect_rule_status
+        if not DaraCore.is_null(request.tls_inspect_scope_id):
+            query['TlsInspectScopeId'] = request.tls_inspect_scope_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTlsInspectRules',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTlsInspectRulesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_tls_inspect_rules_with_options_async(
+        self,
+        request: main_models.ListTlsInspectRulesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListTlsInspectRulesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.association_status):
+            query['AssociationStatus'] = request.association_status
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        if not DaraCore.is_null(request.tls_inspect_rule_status):
+            query['TlsInspectRuleStatus'] = request.tls_inspect_rule_status
+        if not DaraCore.is_null(request.tls_inspect_scope_id):
+            query['TlsInspectScopeId'] = request.tls_inspect_scope_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListTlsInspectRules',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListTlsInspectRulesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_tls_inspect_rules(
+        self,
+        request: main_models.ListTlsInspectRulesRequest,
+    ) -> main_models.ListTlsInspectRulesResponse:
+        runtime = RuntimeOptions()
+        return self.list_tls_inspect_rules_with_options(request, runtime)
+
+    async def list_tls_inspect_rules_async(
+        self,
+        request: main_models.ListTlsInspectRulesRequest,
+    ) -> main_models.ListTlsInspectRulesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_tls_inspect_rules_with_options_async(request, runtime)
+
     def list_web_filter_rules_with_options(
         self,
         request: main_models.ListWebFilterRulesRequest,
@@ -26978,6 +27256,124 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateSecurityProxyResponse:
         runtime = RuntimeOptions()
         return await self.update_security_proxy_with_options_async(request, runtime)
+
+    def update_tls_inspect_rule_with_options(
+        self,
+        request: main_models.UpdateTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ca_cert_id):
+            query['CaCertId'] = request.ca_cert_id
+        if not DaraCore.is_null(request.cert_verify_mode):
+            query['CertVerifyMode'] = request.cert_verify_mode
+        if not DaraCore.is_null(request.clear_domains):
+            query['ClearDomains'] = request.clear_domains
+        if not DaraCore.is_null(request.domain_match_mode):
+            query['DomainMatchMode'] = request.domain_match_mode
+        if not DaraCore.is_null(request.domains):
+            query['Domains'] = request.domains
+        if not DaraCore.is_null(request.exclude_built_in_domains):
+            query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
+        if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
+            query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
+        if not DaraCore.is_null(request.handshake_fail_policy):
+            query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.sni_verify_mode):
+            query['SniVerifyMode'] = request.sni_verify_mode
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        if not DaraCore.is_null(request.tls_inspect_rule_status):
+            query['TlsInspectRuleStatus'] = request.tls_inspect_rule_status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTlsInspectRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_tls_inspect_rule_with_options_async(
+        self,
+        request: main_models.UpdateTlsInspectRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateTlsInspectRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ca_cert_id):
+            query['CaCertId'] = request.ca_cert_id
+        if not DaraCore.is_null(request.cert_verify_mode):
+            query['CertVerifyMode'] = request.cert_verify_mode
+        if not DaraCore.is_null(request.clear_domains):
+            query['ClearDomains'] = request.clear_domains
+        if not DaraCore.is_null(request.domain_match_mode):
+            query['DomainMatchMode'] = request.domain_match_mode
+        if not DaraCore.is_null(request.domains):
+            query['Domains'] = request.domains
+        if not DaraCore.is_null(request.exclude_built_in_domains):
+            query['ExcludeBuiltInDomains'] = request.exclude_built_in_domains
+        if not DaraCore.is_null(request.handshake_fail_bypass_ttl):
+            query['HandshakeFailBypassTtl'] = request.handshake_fail_bypass_ttl
+        if not DaraCore.is_null(request.handshake_fail_policy):
+            query['HandshakeFailPolicy'] = request.handshake_fail_policy
+        if not DaraCore.is_null(request.sni_verify_mode):
+            query['SniVerifyMode'] = request.sni_verify_mode
+        if not DaraCore.is_null(request.tls_inspect_rule_description):
+            query['TlsInspectRuleDescription'] = request.tls_inspect_rule_description
+        if not DaraCore.is_null(request.tls_inspect_rule_id):
+            query['TlsInspectRuleId'] = request.tls_inspect_rule_id
+        if not DaraCore.is_null(request.tls_inspect_rule_name):
+            query['TlsInspectRuleName'] = request.tls_inspect_rule_name
+        if not DaraCore.is_null(request.tls_inspect_rule_status):
+            query['TlsInspectRuleStatus'] = request.tls_inspect_rule_status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateTlsInspectRule',
+            version = '2017-12-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateTlsInspectRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_tls_inspect_rule(
+        self,
+        request: main_models.UpdateTlsInspectRuleRequest,
+    ) -> main_models.UpdateTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return self.update_tls_inspect_rule_with_options(request, runtime)
+
+    async def update_tls_inspect_rule_async(
+        self,
+        request: main_models.UpdateTlsInspectRuleRequest,
+    ) -> main_models.UpdateTlsInspectRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.update_tls_inspect_rule_with_options_async(request, runtime)
 
     def update_web_filter_rules_with_options(
         self,
