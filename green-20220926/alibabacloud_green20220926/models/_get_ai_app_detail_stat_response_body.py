@@ -27,13 +27,13 @@ class GetAiAppDetailStatResponseBody(DaraModel):
         self.model_count = model_count
         # The day-over-day comparison of the number of model invocations.
         self.model_count_dau = model_count_dau
-        # The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+        # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # The number of risk events.
         self.risk_event_count = risk_event_count
-        # The number of tokens consumed.
+        # The number of consumed tokens.
         self.token_count = token_count
-        # The day-over-day comparison of the number of tokens consumed.
+        # The day-over-day comparison of the number of consumed tokens.
         self.token_count_dau = token_count_dau
 
     def validate(self):

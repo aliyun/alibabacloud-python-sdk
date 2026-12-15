@@ -15,17 +15,17 @@ class GetOssCheckStatusResponseBody(DaraModel):
         request_id: str = None,
         sls_status: str = None,
     ):
-        # Bid。
+        # The Alibaba Cloud account ID (Bid).
         self.bid = bid
         # Indicates whether the commodity is activated on Alibaba Cloud.
         self.buy = buy
         # The commodity code.
         self.commodity_code = commodity_code
-        # Indicates whether there is an overdue payment.
+        # Indicates whether the account has overdue payments.
         self.indebt = indebt
-        # Indicates whether Security Center is authorized.
+        # Indicates whether RAM authorization is granted.
         self.ram_status = ram_status
-        # The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.
+        # The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the log analysis feature is authorized.
         self.sls_status = sls_status

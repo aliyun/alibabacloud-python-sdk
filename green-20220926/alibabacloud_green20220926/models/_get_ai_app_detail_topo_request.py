@@ -12,7 +12,7 @@ class GetAiAppDetailTopoRequest(DaraModel):
         region_id: str = None,
         time_query: main_models.GetAiAppDetailTopoRequestTimeQuery = None,
     ):
-        # The ID of the AI application.
+        # The ID of the application, which is used to identify a specific AI application.
         # 
         # This parameter is required.
         self.app_id = app_id
@@ -64,9 +64,9 @@ class GetAiAppDetailTopoRequestTimeQuery(DaraModel):
     ):
         # The dimension.
         self.dimension = dimension
-        # The end time. Format: YYYY-MM-DD HH:mm:ss.
+        # The end time. The format is YYYY-MM-DD HH:mm:ss.
         self.end_time = end_time
-        # The start time. Format: YYYY-MM-DD HH:mm:ss.
+        # The start time. The format is YYYY-MM-DD HH:mm:ss.
         self.start_time = start_time
 
     def validate(self):

@@ -3237,12 +3237,18 @@ class Client(OpenApiClient):
             body['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.end_date):
             body['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.export_mode):
+            body['ExportMode'] = request.export_mode
+        if not DaraCore.is_null(request.export_name):
+            body['ExportName'] = request.export_name
         if not DaraCore.is_null(request.page_size):
             body['PageSize'] = request.page_size
         if not DaraCore.is_null(request.query_shrink):
             body['Query'] = request.query_shrink
         if not DaraCore.is_null(request.resource_type):
             body['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.scene):
+            body['Scene'] = request.scene
         if not DaraCore.is_null(request.sort_shrink):
             body['Sort'] = request.sort_shrink
         if not DaraCore.is_null(request.start_date):
@@ -3287,12 +3293,18 @@ class Client(OpenApiClient):
             body['CurrentPage'] = request.current_page
         if not DaraCore.is_null(request.end_date):
             body['EndDate'] = request.end_date
+        if not DaraCore.is_null(request.export_mode):
+            body['ExportMode'] = request.export_mode
+        if not DaraCore.is_null(request.export_name):
+            body['ExportName'] = request.export_name
         if not DaraCore.is_null(request.page_size):
             body['PageSize'] = request.page_size
         if not DaraCore.is_null(request.query_shrink):
             body['Query'] = request.query_shrink
         if not DaraCore.is_null(request.resource_type):
             body['ResourceType'] = request.resource_type
+        if not DaraCore.is_null(request.scene):
+            body['Scene'] = request.scene
         if not DaraCore.is_null(request.sort_shrink):
             body['Sort'] = request.sort_shrink
         if not DaraCore.is_null(request.start_date):

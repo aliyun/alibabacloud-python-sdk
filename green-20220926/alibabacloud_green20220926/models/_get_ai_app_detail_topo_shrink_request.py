@@ -11,7 +11,7 @@ class GetAiAppDetailTopoShrinkRequest(DaraModel):
         region_id: str = None,
         time_query_shrink: str = None,
     ):
-        # The ID of the AI application.
+        # The ID of the application, which is used to identify a specific AI application.
         # 
         # This parameter is required.
         self.app_id = app_id

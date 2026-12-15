@@ -25,7 +25,7 @@ class GetScanResultResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The detailed description of the error code.
         self.msg = msg
-        # The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+        # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # The success flag.
         self.success = success
@@ -207,11 +207,11 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         voice_scan_opened: bool = None,
         voice_service: str = None,
     ):
-        # The AccountId parameter provided by the customer.
+        # The AccountId input parameter.
         self.account_id = account_id
         # The machine-assisted moderation labels.
         self.api_labels = api_labels
-        # The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
+        # The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
         self.api_request_time = api_request_time
         # The machine-assisted moderation risk level.
         self.api_risk_level = api_risk_level
@@ -221,13 +221,13 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.api_task_id = api_task_id
         # The application ID.
         self.app_id = app_id
-        # The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+        # The attack level, which is returned based on the configured risk score thresholds. Valid values:
         # - high: High risk.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.
         self.attack_level = attack_level
-        # The Model Studio request ID.
+        # The Model Studio RequestId.
         self.bailian_request_id = bailian_request_id
         # The content.
         self.content = content
@@ -239,7 +239,7 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.ext = ext
         # The feedback information.
         self.ext_feedback = ext_feedback
-        # The reserved parameter.
+        # The reserved parameters.
         self.extra = extra
         # The number of frames.
         self.frame_count = frame_count
@@ -259,17 +259,17 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.image_urls = image_urls
         # The labels.
         self.labels = labels
-        # The LiveId parameter provided by the customer.
+        # The LiveId input parameter.
         self.live_id = live_id
         # The risk level of the malicious file.
         self.malicious_file_level = malicious_file_level
         # The risk level of the malicious URL.
         self.malicious_url_level = malicious_url_level
-        # Specifies whether the task is exclusively manually reviewed.
+        # Specifies whether the moderation is exclusively manual.
         self.manual_only = manual_only
         # No labels.
         self.no_labels = no_labels
-        # The frame capture offset value.
+        # The frame capture offset.
         self.offset = offset
         # The page number.
         self.page_num = page_num
@@ -281,37 +281,37 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.request_time = request_time
         # The resource type.
         self.resource_type = resource_type
-        # The returned collection.
+        # The returned result set.
         self.result = result
-        # The review labels.
+        # The manual review labels.
         self.review_labels = review_labels
-        # The review status.
+        # The manual review status.
         self.review_risk_level = review_risk_level
-        # The review time. The value is a UNIX/POSIX timestamp in milliseconds.
+        # The manual review time. The value is a UNIX timestamp in milliseconds.
         self.review_time = review_time
-        # The reviewer.
+        # The manual reviewer.
         self.review_uid = review_uid
-        # Specifies whether the task has been reviewed.
+        # Specifies whether the task has been manually reviewed.
         self.reviewed = reviewed
-        # The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+        # The risk level, which is returned based on the configured risk score thresholds. Valid values:
         # - high: High risk.
         # - medium: Medium risk.
         # - low: Low risk.
         # - none: No risk detected.
         self.risk_level = risk_level
-        # The details of the hit risk.
+        # The details of the matched risk.
         self.risk_tips = risk_tips
-        # The hit risk keywords.
+        # The matched risk keywords.
         self.risk_words = risk_words
         # The result details.
         self.scan_result = scan_result
         # The score.
         self.score = score
-        # The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:
+        # The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
         # - **S1**: Low sensitivity.
         # - **S2**: Medium sensitivity.
-        # - **S3**: Relatively high sensitivity.
-        # - **S4**: High sensitivity.
+        # - **S3**: High sensitivity.
+        # - **S4**: Extremely high sensitivity.
         # - **S0**: Non-sensitive.
         self.sensitive_level = sensitive_level
         # The service code.
@@ -332,7 +332,7 @@ class GetScanResultResponseBodyDataItems(DaraModel):
         self.url = url
         # The audio labels.
         self.voice_labels = voice_labels
-        # Specifies whether audio detection is enabled.
+        # Specifies whether audio scanning is enabled.
         self.voice_scan_opened = voice_scan_opened
         # The audio service.
         self.voice_service = voice_service
@@ -714,7 +714,7 @@ class GetScanResultResponseBodyDataItemsResult(DaraModel):
         description: str = None,
         label: str = None,
     ):
-        # The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
+        # The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
         self.confidence = confidence
         # The description of the Label field.
         self.description = description

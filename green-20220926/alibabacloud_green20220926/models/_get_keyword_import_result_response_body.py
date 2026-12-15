@@ -22,9 +22,9 @@ class GetKeywordImportResultResponseBody(DaraModel):
         self.data = data
         # The detailed description of the error code.
         self.msg = msg
-        # The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+        # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
-        # The success indicator.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -92,7 +92,7 @@ class GetKeywordImportResultResponseBodyData(DaraModel):
         self.i_18n_key = i_18n_key
         # The list of keywords that are too long or too short.
         self.illegal_length_keywords = illegal_length_keywords
-        # The invalid count.
+        # The number of invalid keywords.
         self.invalid_count = invalid_count
         # The list of invalid keywords.
         self.invalid_keywords = invalid_keywords
@@ -100,11 +100,11 @@ class GetKeywordImportResultResponseBodyData(DaraModel):
         self.lib_id = lib_id
         # The task progress percentage.
         self.progress = progress
-        # The duplicate count.
+        # The number of duplicate keywords.
         self.repeat_count = repeat_count
         # The list of duplicate keywords.
         self.repeat_keywords = repeat_keywords
-        # The success count.
+        # The number of successful keywords.
         self.success_count = success_count
         # The prompt message.
         self.tips = tips

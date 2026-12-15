@@ -15,7 +15,7 @@ class GetAiAppDetailTopoResponseBody(DaraModel):
     ):
         # The returned data.
         self.data = data
-        # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+        # The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -79,9 +79,9 @@ class GetAiAppDetailTopoResponseBodyData(DaraModel):
         self.node_name = node_name
         # The node type. Valid values:
         # 
-        # - **APP**: The full agent trace.
-        # - **MODEL**: The large language model.
-        # - **TOOL**: The tool.
+        # - **APP**: the full agent pipeline.
+        # - **MODEL**: the large language model.
+        # - **TOOL**: the tool.
         self.node_type = node_type
         # The number of requests.
         self.request_count = request_count

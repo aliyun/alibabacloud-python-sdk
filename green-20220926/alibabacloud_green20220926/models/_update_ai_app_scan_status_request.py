@@ -17,9 +17,7 @@ class UpdateAiAppScanStatusRequest(DaraModel):
         self.app_ids = app_ids
         # The region ID.
         self.region_id = region_id
-        # The status. Valid values:
-        # - enable: Enabled.
-        # - disable: Disabled.
+        # The status. Valid values: enable: Enabled. disable: Disabled.
         # 
         # This parameter is required.
         self.status = status

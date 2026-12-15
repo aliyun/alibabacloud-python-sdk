@@ -12,15 +12,15 @@ class GetAiAppDetailRequest(DaraModel):
         region_id: str = None,
         start_time: str = None,
     ):
-        # The AI application ID. This parameter is required. The AppId is derived from AI applications on integrated external AI platforms, such as Model Studio and Dify. Before calling this API, you must call InitAiAppScan to initiate the activation and then call ConfirmAiAppScan to confirm the activation of the AI application detection service. To obtain a valid AppId, you can call ListAiAppByPage to query the list of integrated applications.
+        # The ID of the AI application. This parameter is required. The AppId is derived from an AI application on an integrated external AI platform, such as Model Studio or Dify. Before calling this API, you must call InitAiAppScan to initiate the activation and then call ConfirmAiAppScan to confirm the activation of the AI application detection service. To obtain a valid AppId, call ListAiAppByPage to query the list of integrated applications.
         # 
         # This parameter is required.
         self.app_id = app_id
-        # The end time.
+        # The end time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
         self.end_time = end_time
         # The region ID.
         self.region_id = region_id
-        # The start time.
+        # The start time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time
 
     def validate(self):

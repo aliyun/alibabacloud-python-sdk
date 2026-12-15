@@ -15,13 +15,13 @@ class PublishAppConfigRequest(DaraModel):
         region_id: str = None,
         resource_type: str = None,
     ):
-        # The agent ID. This parameter must be the AgentId returned by the AddAppAgent operation after the agent is added.
+        # The agent ID. This parameter must be the AgentId returned after an agent is added by calling the AddAppAgent operation.
         self.agent_id = agent_id
         # The agent name.
         self.agent_name = agent_name
-        # The application ID. This parameter must be the AppId returned by the AddAppConfig operation after the application is created.
+        # The app ID. This parameter must be the AppId returned after an app is created by calling the AddAppConfig operation.
         self.app_id = app_id
-        # The configuration details. The value is a JSON string. The outer object contains the agentItemConfigs field, and its value is a re-serialized JSON array string (a double-nested structure) represented as a sequence of characters. Each array element in agentItemConfigs is an agent configuration object. Supported fields include agentId (string, the agent ID. Use the actual value returned by AddAppAgent or a clear placeholder such as <your-agent-id>), name (string, the agent name), and enable (boolean, specifies whether to enable the agent). Differences and connections with the Config parameter of ModifyAppAgent: The Config parameter of ModifyAppAgent describes the runtime configuration of a single agent (model, scene, or labelConfig), and you must first configure the agent by calling ModifyAppAgent. The Config parameter of this operation aggregates all agent entries (agentItemConfigs) under the application for overall publishing.
+        # The configuration details. The value is a JSON string. The outer object contains the agentItemConfigs field, whose value is a serialized JSON array string (a double-nested structure). Each element in the agentItemConfigs array is an agent configuration object. Supported fields include: agentId (string, the agent ID. Use the actual value returned by AddAppAgent or a clear placeholder such as <your-agent-id>), name (string, the agent name), and enable (boolean, specifies whether to enable the agent). Differences and connections with the Config parameter of ModifyAppAgent: The Config parameter of ModifyAppAgent describes the runtime configuration (model/scene/labelConfig) of a single agent, and you must first configure the agent by calling ModifyAppAgent. The Config parameter of this operation aggregates all agent entries (agentItemConfigs) under the app for overall publishing.
         self.config = config
         # Specifies whether to enable the agent. Valid values:
         # - **true**: Enabled.

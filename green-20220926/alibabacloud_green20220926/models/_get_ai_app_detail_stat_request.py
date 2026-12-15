@@ -18,7 +18,7 @@ class GetAiAppDetailStatRequest(DaraModel):
         self.app_id = app_id
         # The end time of the query. Specify the time in the YYYY-MM-DD HH:mm:ss format.
         self.end_time = end_time
-        # The ID of the region where the application resides.
+        # The ID of the region to which the application belongs.
         self.region_id = region_id
         # The start time of the query. Specify the time in the YYYY-MM-DD HH:mm:ss format.
         self.start_time = start_time

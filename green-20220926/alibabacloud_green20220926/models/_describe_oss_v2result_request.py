@@ -15,13 +15,13 @@ class DescribeOssV2ResultRequest(DaraModel):
         start_date: str = None,
         task_name: str = None,
     ):
-        # The OSS bucket of the file server.
+        # The OSS bucket.
         self.bucket = bucket
         # The current page number.
         self.current_page = current_page
         # The end time. Format: yyyy-MM-dd HH:mm:ss.
         self.end_date = end_date
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The risk level.
         self.risk_level = risk_level

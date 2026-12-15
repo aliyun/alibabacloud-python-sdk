@@ -19,9 +19,9 @@ class UpdateAiAppScanStatusResponseBody(DaraModel):
         # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # The status. Valid values:
-        # - SUCCESS: Success.
-        # - PARTIAL_SUCCESS: Partial success.
-        # - FAILED: Failure.
+        # - SUCCESS: Succeeded.
+        # - PARTIAL_SUCCESS: Partially succeeded.
+        # - FAILED: Failed.
         self.status = status
         # The list of successful application IDs.
         self.success_app_ids = success_app_ids

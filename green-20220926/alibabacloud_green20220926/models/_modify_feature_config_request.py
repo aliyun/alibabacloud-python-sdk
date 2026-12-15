@@ -19,7 +19,7 @@ class ModifyFeatureConfigRequest(DaraModel):
         self.config = config
         # The tag description.
         self.description = description
-        # The custom tag value. Valid values for Field must be obtained by calling the GetFeatureConfig API, such as labels and __option__.
+        # The custom tag value. Valid values of Field must be obtained by calling the GetFeatureConfig API, such as labels and __option__.
         self.field = field
         # The region ID.
         self.region_id = region_id
@@ -27,7 +27,7 @@ class ModifyFeatureConfigRequest(DaraModel):
         self.resource_type = resource_type
         # The service code.
         self.service_code = service_code
-        # The type. This parameter is actually required. If it is not provided, the API returns the error \\"type may not be empty\\".
+        # The type. This parameter is required. If it is not provided, the API returns the "type may not be empty" error.
         self.type = type
 
     def validate(self):

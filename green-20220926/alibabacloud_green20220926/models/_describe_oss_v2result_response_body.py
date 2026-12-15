@@ -20,7 +20,7 @@ class DescribeOssV2ResultResponseBody(DaraModel):
         self.current_page = current_page
         # The data on the current page.
         self.items = items
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
@@ -107,11 +107,11 @@ class DescribeOssV2ResultResponseBodyItems(DaraModel):
         task_id: str = None,
         url: str = None,
     ):
-        # The bucket.
+        # The OSS bucket.
         self.bucket = bucket
         # The error code.
         self.code = code
-        # The detection modality type.
+        # The modality type.
         self.content_type = content_type
         # Specifies whether automatic freezing is configured.
         self.freeze = freeze
@@ -119,7 +119,7 @@ class DescribeOssV2ResultResponseBodyItems(DaraModel):
         self.freeze_status = freeze_status
         # The freeze type.
         self.freeze_type = freeze_type
-        # The label details, which correspond to labels.
+        # The label details, which correspond to the labels.
         self.label_details = label_details
         # The label 2 details, which correspond to labels2.
         self.label_details_2 = label_details_2
@@ -143,13 +143,13 @@ class DescribeOssV2ResultResponseBodyItems(DaraModel):
         self.risk_level = risk_level
         # The overall risk level.
         self.risk_level_0 = risk_level_0
-        # The audio and text risk levels.
+        # The audio and text risk level.
         self.risk_level_2 = risk_level_2
-        # The result details.
+        # The scan result details.
         self.scan_result = scan_result
         # The service code.
         self.service_code = service_code
-        # The automatic system freeze operation.
+        # The automatic freeze operation performed by the system.
         self.sys_disposal_status = sys_disposal_status
         # The task ID.
         self.task_id = task_id

@@ -1,3 +1,9 @@
+2026-12-15 Version: 1.13.7
+- Update API ExportScanResult: add request parameters ExportMode.
+- Update API ExportScanResult: add request parameters ExportName.
+- Update API ExportScanResult: add request parameters Scene.
+
+
 2026-11-19 Version: 1.13.6
 - Update API GetAiAppDetail: add request parameters EndTime.
 - Update API GetAiAppDetail: add request parameters StartTime.
