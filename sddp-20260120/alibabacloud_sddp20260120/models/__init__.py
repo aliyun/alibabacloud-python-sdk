@@ -5,10 +5,16 @@ from __future__ import annotations
 from ._check_data_masking_instance_request import CheckDataMaskingInstanceRequest
 from ._check_data_masking_instance_response_body import CheckDataMaskingInstanceResponseBody
 from ._check_data_masking_instance_response import CheckDataMaskingInstanceResponse
+from ._create_audit_rule_request import CreateAuditRuleRequest
+from ._create_audit_rule_response_body import CreateAuditRuleResponseBody
+from ._create_audit_rule_response import CreateAuditRuleResponse
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequest
 from ._create_data_masking_rule_shrink_request import CreateDataMaskingRuleShrinkRequest
 from ._create_data_masking_rule_response_body import CreateDataMaskingRuleResponseBody
 from ._create_data_masking_rule_response import CreateDataMaskingRuleResponse
+from ._create_revisions_request import CreateRevisionsRequest
+from ._create_revisions_response_body import CreateRevisionsResponseBody
+from ._create_revisions_response import CreateRevisionsResponse
 from ._delete_data_masking_rule_request import DeleteDataMaskingRuleRequest
 from ._delete_data_masking_rule_shrink_request import DeleteDataMaskingRuleShrinkRequest
 from ._delete_data_masking_rule_response_body import DeleteDataMaskingRuleResponseBody
@@ -82,6 +88,7 @@ from ._upgrade_kernel_version_response_body import UpgradeKernelVersionResponseB
 from ._upgrade_kernel_version_response import UpgradeKernelVersionResponse
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestSubRuleList
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestUserList
+from ._create_revisions_request import CreateRevisionsRequestRevisionList
 from ._delete_data_masking_rule_request import DeleteDataMaskingRuleRequestSubRuleList
 from ._get_data_masking_account_count_response_body import GetDataMaskingAccountCountResponseBodyAccountCount
 from ._get_data_masking_column_count_response_body import GetDataMaskingColumnCountResponseBodyColumnCount
@@ -111,10 +118,16 @@ __all__ = [
     CheckDataMaskingInstanceRequest,
     CheckDataMaskingInstanceResponseBody,
     CheckDataMaskingInstanceResponse,
+    CreateAuditRuleRequest,
+    CreateAuditRuleResponseBody,
+    CreateAuditRuleResponse,
     CreateDataMaskingRuleRequest,
     CreateDataMaskingRuleShrinkRequest,
     CreateDataMaskingRuleResponseBody,
     CreateDataMaskingRuleResponse,
+    CreateRevisionsRequest,
+    CreateRevisionsResponseBody,
+    CreateRevisionsResponse,
     DeleteDataMaskingRuleRequest,
     DeleteDataMaskingRuleShrinkRequest,
     DeleteDataMaskingRuleResponseBody,
@@ -188,6 +201,7 @@ __all__ = [
     UpgradeKernelVersionResponse,
     CreateDataMaskingRuleRequestSubRuleList,
     CreateDataMaskingRuleRequestUserList,
+    CreateRevisionsRequestRevisionList,
     DeleteDataMaskingRuleRequestSubRuleList,
     GetDataMaskingAccountCountResponseBodyAccountCount,
     GetDataMaskingColumnCountResponseBodyColumnCount,

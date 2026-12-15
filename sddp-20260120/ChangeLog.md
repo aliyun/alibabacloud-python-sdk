@@ -1,3 +1,8 @@
+2026-12-15 Version: 1.2.0
+- Support API CreateAuditRule.
+- Support API CreateRevisions.
+
+
 2026-12-08 Version: 1.1.0
 - Support API ListAuditRiskRules.
 

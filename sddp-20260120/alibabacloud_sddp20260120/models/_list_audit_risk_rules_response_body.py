@@ -20,7 +20,7 @@ class ListAuditRiskRulesResponseBody(DaraModel):
         self.current_page = current_page
         # The list of audit risk rule records on the current page.
         self.items = items
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The ID of the API request.
         self.request_id = request_id
@@ -111,21 +111,21 @@ class ListAuditRiskRulesResponseBodyItems(DaraModel):
     ):
         # The number of unhandled alerts in the risk record.
         self.alarm_count = alarm_count
-        # The source of the alert. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+        # The alert source. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
         self.alarm_source = alarm_source
-        # The alert frequency calculated over a 24-hour period, expressed as the number of alerts per day, such as `1 alert/day`.
+        # The alert frequency calculated over 24 hours, expressed as the number of alerts per day. Example: `1 alert/day`.
         self.alert_frequency = alert_frequency
-        # The number of client IP addresses involved in unhandled alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+        # The number of client IP addresses involved in unhandled alerts, deduplicated by client IP address (`ClientIp`).
         self.client_ip_count = client_ip_count
-        # The time when the first alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+        # The time of the first alert for the risk record. The value is a UNIX timestamp in milliseconds.
         self.first_alarm_time = first_alarm_time
         # The time when the risk handling status was marked. The value is a UNIX timestamp in milliseconds. If the risk is unhandled, `0` is returned.
         self.handle_mark_time = handle_mark_time
-        # The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+        # The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
         self.handle_status = handle_status
-        # The number of asset instances involved in unhandled alerts. The instances are deduplicated.
+        # The number of asset instances involved in unhandled alerts, deduplicated by instance.
         self.instance_count = instance_count
-        # The time when the last alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+        # The time of the last alert for the risk record. The value is a UNIX timestamp in milliseconds.
         self.last_alarm_time = last_alarm_time
         # The IDs of the sensitive data detection models associated with the rule. Multiple IDs are separated by commas (`,`).
         self.model_id = model_id
@@ -133,7 +133,7 @@ class ListAuditRiskRulesResponseBodyItems(DaraModel):
         self.model_name = model_name
         # The code of the cloud service associated with the risk record. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
         self.product_code = product_code
-        # The ID of the risk handling record. This parameter is empty if the risk is unhandled.
+        # The ID of the risk handling record. This field is empty if the risk is unhandled.
         self.risk_handle_id = risk_handle_id
         # The ID of the risk record.
         self.risk_id = risk_id
@@ -147,17 +147,17 @@ class ListAuditRiskRulesResponseBodyItems(DaraModel):
         self.rule_name = rule_name
         # Specifies whether AI-based analysis is supported. Valid values: `true` (supported) and `false` (not supported).
         self.support_ai = support_ai
-        # The total number of historical alerts for the risk record.
+        # The total historical number of alerts for the risk record.
         self.total_alarm_count = total_alarm_count
-        # The total number of client IP addresses involved in historical alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+        # The total historical number of client IP addresses involved in alerts, deduplicated by client IP address (`ClientIp`).
         self.total_client_ip_count = total_client_ip_count
-        # The total number of asset instances involved in historical alerts. The instances are deduplicated.
+        # The total historical number of asset instances involved in alerts, deduplicated by instance.
         self.total_instance_count = total_instance_count
-        # The total number of accounts involved in historical alerts. The accounts are deduplicated by username (`userName`).
+        # The total historical number of accounts involved in alerts, deduplicated by username (`userName`).
         self.total_user_name_count = total_user_name_count
-        # The number of accounts involved in unhandled alerts. The accounts are deduplicated by username (`userName`).
+        # The number of accounts involved in unhandled alerts, deduplicated by username (`userName`).
         self.user_name_count = user_name_count
-        # The code of the risk level. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+        # The risk level code. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
         self.warn_level = warn_level
         # The name of the risk level. Valid values: `Low risk`, `Medium risk`, and `High risk`.
         self.warn_level_name = warn_level_name

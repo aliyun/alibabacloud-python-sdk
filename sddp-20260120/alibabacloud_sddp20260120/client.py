@@ -129,6 +129,148 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.check_data_masking_instance_with_options_async(request, runtime)
 
+    def create_audit_rule_with_options(
+        self,
+        request: main_models.CreateAuditRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAuditRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.content_category):
+            query['ContentCategory'] = request.content_category
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
+        if not DaraCore.is_null(request.model_rule_ids):
+            query['ModelRuleIds'] = request.model_rule_ids
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.product_id):
+            query['ProductId'] = request.product_id
+        if not DaraCore.is_null(request.risk_level_id):
+            query['RiskLevelId'] = request.risk_level_id
+        if not DaraCore.is_null(request.rule_type):
+            query['RuleType'] = request.rule_type
+        if not DaraCore.is_null(request.source_ip):
+            query['SourceIp'] = request.source_ip
+        if not DaraCore.is_null(request.stat_express):
+            query['StatExpress'] = request.stat_express
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.support_form):
+            query['SupportForm'] = request.support_form
+        if not DaraCore.is_null(request.target):
+            query['Target'] = request.target
+        if not DaraCore.is_null(request.template_rule_ids):
+            query['TemplateRuleIds'] = request.template_rule_ids
+        if not DaraCore.is_null(request.warn_level):
+            query['WarnLevel'] = request.warn_level
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAuditRule',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAuditRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_audit_rule_with_options_async(
+        self,
+        request: main_models.CreateAuditRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAuditRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.category):
+            query['Category'] = request.category
+        if not DaraCore.is_null(request.content):
+            query['Content'] = request.content
+        if not DaraCore.is_null(request.content_category):
+            query['ContentCategory'] = request.content_category
+        if not DaraCore.is_null(request.description):
+            query['Description'] = request.description
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        if not DaraCore.is_null(request.match_type):
+            query['MatchType'] = request.match_type
+        if not DaraCore.is_null(request.model_rule_ids):
+            query['ModelRuleIds'] = request.model_rule_ids
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.product_code):
+            query['ProductCode'] = request.product_code
+        if not DaraCore.is_null(request.product_id):
+            query['ProductId'] = request.product_id
+        if not DaraCore.is_null(request.risk_level_id):
+            query['RiskLevelId'] = request.risk_level_id
+        if not DaraCore.is_null(request.rule_type):
+            query['RuleType'] = request.rule_type
+        if not DaraCore.is_null(request.source_ip):
+            query['SourceIp'] = request.source_ip
+        if not DaraCore.is_null(request.stat_express):
+            query['StatExpress'] = request.stat_express
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.support_form):
+            query['SupportForm'] = request.support_form
+        if not DaraCore.is_null(request.target):
+            query['Target'] = request.target
+        if not DaraCore.is_null(request.template_rule_ids):
+            query['TemplateRuleIds'] = request.template_rule_ids
+        if not DaraCore.is_null(request.warn_level):
+            query['WarnLevel'] = request.warn_level
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAuditRule',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAuditRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_audit_rule(
+        self,
+        request: main_models.CreateAuditRuleRequest,
+    ) -> main_models.CreateAuditRuleResponse:
+        runtime = RuntimeOptions()
+        return self.create_audit_rule_with_options(request, runtime)
+
+    async def create_audit_rule_async(
+        self,
+        request: main_models.CreateAuditRuleRequest,
+    ) -> main_models.CreateAuditRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.create_audit_rule_with_options_async(request, runtime)
+
     def create_data_masking_rule_with_options(
         self,
         tmp_req: main_models.CreateDataMaskingRuleRequest,
@@ -258,6 +400,84 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDataMaskingRuleResponse:
         runtime = RuntimeOptions()
         return await self.create_data_masking_rule_with_options_async(request, runtime)
+
+    def create_revisions_with_options(
+        self,
+        request: main_models.CreateRevisionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateRevisionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.is_sync_read_only_result):
+            query['IsSyncReadOnlyResult'] = request.is_sync_read_only_result
+        if not DaraCore.is_null(request.revision_list):
+            query['RevisionList'] = request.revision_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateRevisions',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateRevisionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_revisions_with_options_async(
+        self,
+        request: main_models.CreateRevisionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateRevisionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.is_sync_read_only_result):
+            query['IsSyncReadOnlyResult'] = request.is_sync_read_only_result
+        if not DaraCore.is_null(request.revision_list):
+            query['RevisionList'] = request.revision_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateRevisions',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateRevisionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_revisions(
+        self,
+        request: main_models.CreateRevisionsRequest,
+    ) -> main_models.CreateRevisionsResponse:
+        runtime = RuntimeOptions()
+        return self.create_revisions_with_options(request, runtime)
+
+    async def create_revisions_async(
+        self,
+        request: main_models.CreateRevisionsRequest,
+    ) -> main_models.CreateRevisionsResponse:
+        runtime = RuntimeOptions()
+        return await self.create_revisions_with_options_async(request, runtime)
 
     def delete_data_masking_rule_with_options(
         self,

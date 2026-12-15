@@ -22,33 +22,33 @@ class ListAuditRiskRulesRequest(DaraModel):
         warn_level: int = None,
         warn_level_name: str = None,
     ):
-        # The alert source to filter by. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+        # The alert source used for filtering. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
         self.alarm_source = alarm_source
-        # The number of the page to return. Pages start from `1`. Default value: `1`.
+        # The page number to query. The starting value and default value are both `1`.
         self.current_page = current_page
         # The end time for filtering by handling time. The value is a UNIX timestamp in milliseconds. Only records with a handling time less than this value are matched.
         self.handle_end_time = handle_end_time
         # The start time for filtering by handling time. The value is a UNIX timestamp in milliseconds. Only records with a handling time greater than or equal to this value are matched.
         self.handle_start_time = handle_start_time
-        # The risk handling status to filter by. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+        # The risk handling status used for filtering. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
         self.handle_status = handle_status
-        # The ID of the asset instance to filter by.
+        # The ID of the asset instance used for filtering.
         self.instance_id = instance_id
-        # The number of rule records to return on each page. Default value: `10`. Maximum value: `50`.
+        # The number of rule records returned per page. Default value: `10`. Maximum value: `50`.
         self.page_size = page_size
-        # The code of the cloud service to filter by. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
+        # The code of the cloud service used for filtering. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
         self.product_code = product_code
-        # The ID of the rule category to filter by.
+        # The ID of the rule category used for filtering.
         self.rule_category_id = rule_category_id
-        # The IDs of the rule categories to filter by. Separate multiple IDs with commas (`,`). Example: `14,9`.
+        # The IDs of the rule categories used for filtering. Separate multiple IDs with commas (`,`). Example: `14,9`.
         self.rule_category_ids = rule_category_ids
         # The ID of the audit risk rule to query.
         self.rule_id = rule_id
-        # The name of the audit risk rule to filter by. Fuzzy search is supported.
+        # The name of the audit risk rule used for filtering. Fuzzy search is supported.
         self.rule_name = rule_name
-        # The code of the risk level to filter by. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+        # The risk level code used for filtering. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
         self.warn_level = warn_level
-        # The English name of the risk level to filter by. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
+        # The English name of the risk level used for filtering. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
         self.warn_level_name = warn_level_name
 
     def validate(self):
