@@ -14,11 +14,11 @@ class UpdateWorkspaceRequest(DaraModel):
         body: main_models.UpdateWorkspaceRequestBody = None,
         client_token: str = None,
     ):
-        # The ID of the region where the workspace resides.
+        # The region ID of the workspace.
         self.region_id = region_id
         # The request body for updating a workspace.
         self.body = body
-        # The client token used to ensure idempotence.
+        # The client idempotency token.
         self.client_token = client_token
 
     def validate(self):
@@ -102,11 +102,11 @@ class UpdateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.UpdateWorkspaceRequestBodyNetworkConfigurationVpc = None,
     ):
-        # Specifies whether to enable private ingress access. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.
+        # Specifies whether to enable private network ingress. A VPC must be bound when this feature is enabled. If not specified, the original value is retained.
         self.private_ingress_enabled = private_ingress_enabled
-        # Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls the use of the platform public egress endpoint for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress endpoints, or the public egress endpoint of the user VPC.
+        # If not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling it does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The network configuration is validated based on the merged result of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
+        # If not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. When disabled, the public network ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.
         self.public_ingress_enabled = public_ingress_enabled
         # The VPC network configuration of the user.
         self.vpc = vpc
@@ -154,12 +154,18 @@ class UpdateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
 class UpdateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
     def __init__(
         self,
+        egress_security_group_id: str = None,
         enabled: bool = None,
+        ingress_security_group_id: str = None,
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
+        # The updated egress security group ID. If not specified, the current egress security group is retained. If a target security group ID is specified, the egress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes egress security group changes for the current VPC. There is no restore-to-default operation for the egress direction.
+        self.egress_security_group_id = egress_security_group_id
         # Specifies whether to enable VPC networking.
         self.enabled = enabled
+        # The updated ingress security group ID. If not specified, the current ingress security group is retained. If a target security group ID is specified, the ingress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes ingress security group changes for the current VPC.
+        self.ingress_security_group_id = ingress_security_group_id
         # The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
         self.v_switch_ids = v_switch_ids
         # The ID of the user VPC.
@@ -173,8 +179,14 @@ class UpdateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.egress_security_group_id is not None:
+            result['egressSecurityGroupId'] = self.egress_security_group_id
+
         if self.enabled is not None:
             result['enabled'] = self.enabled
+
+        if self.ingress_security_group_id is not None:
+            result['ingressSecurityGroupId'] = self.ingress_security_group_id
 
         if self.v_switch_ids is not None:
             result['vSwitchIds'] = self.v_switch_ids
@@ -186,8 +198,14 @@ class UpdateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('egressSecurityGroupId') is not None:
+            self.egress_security_group_id = m.get('egressSecurityGroupId')
+
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('ingressSecurityGroupId') is not None:
+            self.ingress_security_group_id = m.get('ingressSecurityGroupId')
 
         if m.get('vSwitchIds') is not None:
             self.v_switch_ids = m.get('vSwitchIds')

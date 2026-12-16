@@ -19,7 +19,7 @@ class UpdateWorkspaceResponseBody(DaraModel):
     ):
         # The business status code.
         self.code = code
-        # The updated workspace details.
+        # The details of the updated workspace.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -99,19 +99,19 @@ class UpdateWorkspaceResponseBodyData(DaraModel):
         self.authorization_status = authorization_status
         # The name of the private OSS bucket.
         self.bucket_name = bucket_name
-        # The workspace name.
+        # The name of the workspace.
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The ID of the region where the workspace resides.
+        # The ID of the region where the workspace is located.
         self.region_id = region_id
-        # The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+        # The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
         self.status = status
         # The storage type of the workspace.
         self.storage_type = storage_type
-        # The tenant ID.
+        # The ID of the tenant.
         self.tenant_id = tenant_id
-        # The ID of the workspace.
+        # The workspace ID.
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -192,11 +192,11 @@ class UpdateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc = None,
     ):
-        # The configuration value for the private ingress switch.
+        # The configuration value of the private network ingress switch.
         self.private_ingress_enabled = private_ingress_enabled
-        # Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        # Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
         self.public_ingress_enabled = public_ingress_enabled
         # The VPC network configuration of the user.
         self.vpc = vpc
@@ -244,12 +244,18 @@ class UpdateWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
 class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
     def __init__(
         self,
+        egress_security_group_id: str = None,
         enabled: bool = None,
+        ingress_security_group_id: str = None,
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
+        # The ID of the egress security group for the VPC.
+        self.egress_security_group_id = egress_security_group_id
         # Specifies whether to enable VPC networking.
         self.enabled = enabled
+        # The ID of the ingress security group for the VPC.
+        self.ingress_security_group_id = ingress_security_group_id
         # The list of vSwitch IDs.
         self.v_switch_ids = v_switch_ids
         # The ID of the user VPC.
@@ -263,8 +269,14 @@ class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.egress_security_group_id is not None:
+            result['egressSecurityGroupId'] = self.egress_security_group_id
+
         if self.enabled is not None:
             result['enabled'] = self.enabled
+
+        if self.ingress_security_group_id is not None:
+            result['ingressSecurityGroupId'] = self.ingress_security_group_id
 
         if self.v_switch_ids is not None:
             result['vSwitchIds'] = self.v_switch_ids
@@ -276,8 +288,14 @@ class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('egressSecurityGroupId') is not None:
+            self.egress_security_group_id = m.get('egressSecurityGroupId')
+
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('ingressSecurityGroupId') is not None:
+            self.ingress_security_group_id = m.get('ingressSecurityGroupId')
 
         if m.get('vSwitchIds') is not None:
             self.v_switch_ids = m.get('vSwitchIds')

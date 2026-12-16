@@ -26,17 +26,17 @@ class ListServiceEndpointsResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The list of service endpoints.
         self.items = items
-        # The maximum number of records per page for this query.
+        # The maximum number of records per page that takes effect in the current query.
         self.max_results = max_results
         # The response message. Returns an error description if the request fails.
         self.message = message
-        # The cursor for the next page. This parameter is empty if no next page exists.
+        # The cursor for the next page. Empty if there is no next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of service endpoints that match the query conditions.
+        # The total number of service endpoints that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -141,25 +141,25 @@ class ListServiceEndpointsResponseBodyItems(DaraModel):
         self.authentication = authentication
         # The creation time in UTC format compliant with RFC 3339.
         self.created_at = created_at
-        # Read-only. This is a shared response field. The list operation does not query the resource manager row by row and returns null. For details, call GetServiceEndpoint to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. Do not replace this value with the baseline upper and lower limits, target quantity, or READY status.
+        # Read-only. This is a shared response field. The list operation does not query the resource manager row by row and returns null. For details, call GetServiceEndpoint to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. This value is not replaced by the base upper and lower limits, target count, or READY status.
         self.current_instances = current_instances
         # The result of combining publicAccessEnabled with the public inbound access upper limit of the workspace. The value is true only when both allow public inbound access. This parameter only indicates the policy target and does not mean that the public endpoint has been published. The actual status is subject to accessUrls and status.
         self.effective_public_access_enabled = effective_public_access_enabled
-        # Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This field is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when you open the edit page.
+        # Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This field is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when opening the edit page.
         self.elasticity_policy = elasticity_policy
-        # The type of the service endpoint. DEFAULT indicates a default endpoint created and maintained by the platform. NAMED indicates a named endpoint explicitly created by a user.
+        # The service endpoint type. DEFAULT indicates a default endpoint created and maintained by the platform, and NAMED indicates a named endpoint explicitly created by the user.
         self.endpoint_type = endpoint_type
-        # The name of the service endpoint. The name must be unique within the workspace and 1 to 128 characters in length.
+        # The service endpoint name. It must be unique within the workspace and 1 to 128 characters in length.
         self.name = name
         # The expected public inbound access configured by the user on the service endpoint. For historical service endpoints that have not been configured, true is returned. This parameter only indicates the configuration expectation. The actual availability of the public IP address is subject to accessUrls and status.
         self.public_access_enabled = public_access_enabled
-        # The ID of the region where the service endpoint resides.
+        # The region ID of the service endpoint.
         self.region_id = region_id
-        # The ID of the service endpoint.
+        # The service endpoint ID.
         self.service_endpoint_id = service_endpoint_id
-        # The status of the service endpoint. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+        # The service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
         self.status = status
-        # The reason for the service endpoint status. Returns the specific cause when the status is abnormal.
+        # The reason for the service endpoint status. Returns the specific reason when the status is abnormal.
         self.status_reason = status_reason
         # The target routing configuration of the service endpoint.
         self.target = target
@@ -304,11 +304,11 @@ class ListServiceEndpointsResponseBodyItemsTarget(DaraModel):
         resource_binding_id: str = None,
         target_type: str = None,
     ):
-        # The ID of the target agent. Returned when the target type is AGENT_VERSION.
+        # The target agent ID. Returned when the target type is AGENT_VERSION.
         self.agent_id = agent_id
-        # The version number of the target agent. Returned when the target type is AGENT_VERSION.
+        # The target agent version number. Returned when the target type is AGENT_VERSION.
         self.agent_version = agent_version
-        # The type of the collaboration component. Returned when the target type is TEAM_COLLABORATION.
+        # The collaboration component type. Returned when the target type is TEAM_COLLABORATION.
         self.collaboration_component = collaboration_component
         # The workspace resource binding ID associated with the target collaboration component. Returned when the target type is TEAM_COLLABORATION.
         self.resource_binding_id = resource_binding_id
@@ -365,7 +365,9 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy(DaraModel):
         dynamic_policy: main_models.ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicy = None,
         enabled: bool = None,
         max_sandbox_count: int = None,
+        min_idle_sessions: int = None,
         min_sandbox_count: int = None,
+        scaling_mode: str = None,
     ):
         # Returns the saved dynamic configuration. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[].
         self.dynamic_policy = dynamic_policy
@@ -373,8 +375,12 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy(DaraModel):
         self.enabled = enabled
         # The saved or backfilled basic maximum number of instances. It must not be less than minSandboxCount. Historical values can exceed 100 and are not truncated when read. The basic value is used when dynamic scaling is disabled or no candidates are available.
         self.max_sandbox_count = max_sandbox_count
-        # The saved or backfilled basic minimum number of instances. It must be a non-negative integer and not greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. However, newly written complete configurations must still meet the 0 to 100 range.
+        # The saved target value. Historical defaults are backfilled with 0. The original value is retained when switching to scheduled scaling.
+        self.min_idle_sessions = min_idle_sessions
+        # The saved or backfilled basic minimum number of instances. It must be non-negative and not greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. Newly written complete configurations must still meet the 0 to 100 range.
         self.min_sandbox_count = min_sandbox_count
+        # SESSION_WATERLINE supplements capacity based on the number of idle sessions. SCHEDULED schedules scaling based on timed rules. Legacy requests are inferred based on the dynamicPolicy toggle and non-empty rules.
+        self.scaling_mode = scaling_mode
 
     def validate(self):
         if self.dynamic_policy:
@@ -394,8 +400,14 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy(DaraModel):
         if self.max_sandbox_count is not None:
             result['maxSandboxCount'] = self.max_sandbox_count
 
+        if self.min_idle_sessions is not None:
+            result['minIdleSessions'] = self.min_idle_sessions
+
         if self.min_sandbox_count is not None:
             result['minSandboxCount'] = self.min_sandbox_count
+
+        if self.scaling_mode is not None:
+            result['scalingMode'] = self.scaling_mode
 
         return result
 
@@ -411,8 +423,14 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicy(DaraModel):
         if m.get('maxSandboxCount') is not None:
             self.max_sandbox_count = m.get('maxSandboxCount')
 
+        if m.get('minIdleSessions') is not None:
+            self.min_idle_sessions = m.get('minIdleSessions')
+
         if m.get('minSandboxCount') is not None:
             self.min_sandbox_count = m.get('minSandboxCount')
+
+        if m.get('scalingMode') is not None:
+            self.scaling_mode = m.get('scalingMode')
 
         return self
 
@@ -422,9 +440,9 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicy(DaraMod
         enabled: bool = None,
         policies: List[main_models.ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPolicies] = None,
     ):
-        # Required when creating. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.
+        # Required when creating. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Enabling it again triggers immediate calculation. When finally enabled, policies must not be empty.
         self.enabled = enabled
-        # Required when creating. If omitted during an update, the original list is retained. If provided, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Required conditions and cross-field constraints are validated by the server. The display order does not determine the priority.
+        # Required when creating. If omitted during an update, the original list is retained. If provided, it replaces the entire list and is not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.
         self.policies = policies
 
     def validate(self):
@@ -477,17 +495,17 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPolicies
         self.end_time = end_time
         # Required. It must be unique and stable within the endpoint. It is generated by the frontend when added, and retained during editing and retries.
         self.id = id
-        # Required. 5 indicates normal priority, and 10 indicates high priority. New policies default to normal priority. It must be explicitly provided during submission, and no default value is set by the API. When dynamicPolicy.enabled is finally true, the validity periods of high-priority policies must not overlap, except for end-to-end connections or long-term high-priority policies overlapping with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.
+        # Required. 5 indicates normal priority, and 10 indicates high priority. New policies default to normal priority. It must be explicitly provided during submission, and no default value is set by the API. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.
         self.priority = priority
         # Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.
         self.repeat = repeat
-        # Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When you edit the policy, the existing past start time is retained. The update or retry is not rejected even if the start time is earlier than the current time.
+        # Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When you edit the policy, the existing past start time is retained. Updates or retries are not rejected because the start time is earlier than the current time.
         self.start_time = start_time
         # Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if the time is the same. Weekly and monthly policies conflict only if the time is the same and the date sets intersect. This is validated by the console.
         self.time_points = time_points
         # Required. A valid IANA time zone. All dates and times in this policy are interpreted in this time zone.
         self.time_zone = time_zone
-        # Required. Valid values: forever and range. forever indicates long-term validity. range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidate is available, the baseline value is restored, and the saved configurations are not automatically deleted.
+        # Required. Valid values: forever for long-term validity, and range for short-term validity. After expiration, the policy and its trigger results are excluded from the current calculation, and the remaining policies are recalculated. If no candidate is available, the base value is restored. Saved configurations are not automatically deleted.
         self.validity = validity
 
     def validate(self):
@@ -573,11 +591,11 @@ class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPolicies
         self.max_instances = max_instances
         # Required. Valid values: 0 to 100. The value cannot be greater than the maxInstances value in the same item.
         self.min_instances = min_instances
-        # Required only for each trigger point of the monthly cycle. The values must be non-empty, deduplicated, and range from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, the trigger does not occur and is not postponed to the end of the month. This parameter must be omitted for other cycles.
+        # Required only for each trigger point of the monthly cycle. The values must be non-empty and unique. Valid values: integers from 1 to 31. Each row is selected independently. Triggers do not occur on days that do not exist in a specific month, and they are not postponed to the end of the month. This parameter must be omitted for other cycles.
         self.month_days = month_days
         # Required. The format is HH:mm:ss. The time is interpreted based on the time zone of the associated policy. The precision is up to minutes, and the seconds are fixed at 00.
         self.time = time
-        # Required only for each trigger point of weekly. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.
+        # Required only for each trigger point of the weekly cycle. The values must be non-empty and unique. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This parameter must be omitted for other cycles.
         self.weekdays = weekdays
 
     def validate(self):
@@ -629,7 +647,7 @@ class ListServiceEndpointsResponseBodyItemsAuthentication(DaraModel):
         self,
         type: str = None,
     ):
-        # The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key in the x-api-key request header.
+        # The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key through the x-api-key request header.
         self.type = type
 
     def validate(self):
@@ -660,11 +678,11 @@ class ListServiceEndpointsResponseBodyItemsAccessUrls(DaraModel):
         status_reason: str = None,
         url: str = None,
     ):
-        # The type of the access URL. Valid values: INTERNET and VPC.
+        # The access URL type. Valid values: INTERNET and VPC.
         self.access_type = access_type
-        # The status of the access URL. Valid values: CREATING, READY, and DEGRADED.
+        # The access URL status. Valid values: CREATING, READY, and DEGRADED.
         self.status = status
-        # The reason for the access URL status. Returns the specific cause when the status is abnormal.
+        # The reason for the access URL status. Returns the specific reason when the status is abnormal.
         self.status_reason = status_reason
         # The access URL.
         self.url = url

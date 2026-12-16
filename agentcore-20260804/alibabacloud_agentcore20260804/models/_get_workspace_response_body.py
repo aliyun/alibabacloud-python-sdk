@@ -108,7 +108,7 @@ class GetWorkspaceResponseBodyData(DaraModel):
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # The region ID of the workspace.
+        # The ID of the region where the workspace is located.
         self.region_id = region_id
         # The ID of the resource group to which the workspace belongs.
         self.resource_group_id = resource_group_id
@@ -118,7 +118,7 @@ class GetWorkspaceResponseBodyData(DaraModel):
         self.status_reason = status_reason
         # The storage type of the workspace.
         self.storage_type = storage_type
-        # The tenant ID.
+        # The ID of the tenant to which the workspace belongs.
         self.tenant_id = tenant_id
         # The workspace ID.
         self.workspace_id = workspace_id
@@ -220,13 +220,13 @@ class GetWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.GetWorkspaceResponseBodyDataNetworkConfigurationVpc = None,
     ):
-        # The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
+        # The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.
         self.private_ingress_enabled = private_ingress_enabled
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+        # Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
         # The public egress IP address of the workspace.
         self.public_egress_ip = public_egress_ip
-        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
+        # Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.
         self.public_ingress_enabled = public_ingress_enabled
         # The user VPC network configuration.
         self.vpc = vpc
@@ -280,12 +280,18 @@ class GetWorkspaceResponseBodyDataNetworkConfiguration(DaraModel):
 class GetWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
     def __init__(
         self,
+        egress_security_group_id: str = None,
         enabled: bool = None,
+        ingress_security_group_id: str = None,
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
+        # The ID of the VPC egress security group.
+        self.egress_security_group_id = egress_security_group_id
         # Specifies whether the VPC network is enabled.
         self.enabled = enabled
+        # The ID of the VPC ingress security group.
+        self.ingress_security_group_id = ingress_security_group_id
         # The vSwitch IDs.
         self.v_switch_ids = v_switch_ids
         # The ID of the user VPC.
@@ -299,8 +305,14 @@ class GetWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.egress_security_group_id is not None:
+            result['egressSecurityGroupId'] = self.egress_security_group_id
+
         if self.enabled is not None:
             result['enabled'] = self.enabled
+
+        if self.ingress_security_group_id is not None:
+            result['ingressSecurityGroupId'] = self.ingress_security_group_id
 
         if self.v_switch_ids is not None:
             result['vSwitchIds'] = self.v_switch_ids
@@ -312,8 +324,14 @@ class GetWorkspaceResponseBodyDataNetworkConfigurationVpc(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('egressSecurityGroupId') is not None:
+            self.egress_security_group_id = m.get('egressSecurityGroupId')
+
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('ingressSecurityGroupId') is not None:
+            self.ingress_security_group_id = m.get('ingressSecurityGroupId')
 
         if m.get('vSwitchIds') is not None:
             self.v_switch_ids = m.get('vSwitchIds')

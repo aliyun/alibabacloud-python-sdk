@@ -15,15 +15,15 @@ class DownloadProtectedOriginalPartResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
+        # Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
         self.code = code
-        # The bytes unsealed after the current authentication. Do not cache responses for original files.
+        # The bytes unsealed after the current authentication. Responses containing the original file must not be cached.
         self.data = data
         # The HTTP status code returned for the request.
         self.http_status_code = http_status_code
-        # The processing result of the request. If the request fails, you can check the cause based on the code.
+        # The result of the request. If the request fails, refer to the code for the cause.
         self.message = message
-        # The unique identifier of the request. Provide this ID when you troubleshoot issues.
+        # The unique identifier of the request. Provide this ID when troubleshooting issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -96,15 +96,15 @@ class DownloadProtectedOriginalPartResponseBodyData(DaraModel):
         self.asset_id = asset_id
         # The standard Base64 encoding of the original bytes of the current part.
         self.content_base_64 = content_base_64
-        # The file name used by the caller when saving the file.
+        # The name used to save the original file.
         self.file_name = file_name
         # The SHA-256 hash of the original bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
         self.file_sha_256 = file_sha_256
         # The total number of bytes after decoding. Valid values: 1 to 52428800.
         self.file_size = file_size
-        # The total number of parts calculated based on 4 MiB per part. The last part can be smaller.
+        # Calculated based on a part size of 4 MiB. The last part can be smaller.
         self.part_count = part_count
-        # The sequence number of the part. Valid values: 1 to 13.
+        # The part number, starting from 1. A maximum of 13 parts are supported.
         self.part_number = part_number
         # The SHA-256 hash of the original bytes of the current part, represented as a 64-character lowercase hexadecimal string.
         self.part_sha_256 = part_sha_256

@@ -10,7 +10,7 @@ class CompleteProtectedOriginalUploadRequest(DaraModel):
         self,
         body: main_models.CompleteProtectedOriginalUploadRequestBody = None,
     ):
-        # 使用上传分片时相同的资产 ID、文件大小和校验值。
+        # The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.
         # 
         # This parameter is required.
         self.body = body
@@ -44,15 +44,15 @@ class CompleteProtectedOriginalUploadRequestBody(DaraModel):
         file_sha_256: str = None,
         file_size: int = None,
     ):
-        # 原件名称及受支持的扩展名。
+        # The name and supported extension of the original document.
         # 
         # This parameter is required.
         self.file_name = file_name
-        # 完整文件原始字节的 SHA-256，64 位小写十六进制。
+        # The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
         # 
         # This parameter is required.
         self.file_sha_256 = file_sha_256
-        # 解码后的总字节数，范围为 1 至 52428800。
+        # The total number of bytes after decoding. Valid values: 1 to 52428800.
         # 
         # This parameter is required.
         self.file_size = file_size

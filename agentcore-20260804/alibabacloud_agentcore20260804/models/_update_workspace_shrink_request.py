@@ -11,11 +11,11 @@ class UpdateWorkspaceShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The ID of the region where the workspace resides.
+        # The region ID of the workspace.
         self.region_id = region_id
         # The request body for updating a workspace.
         self.body_shrink = body_shrink
-        # The client token used to ensure idempotence.
+        # The client idempotency token.
         self.client_token = client_token
 
     def validate(self):

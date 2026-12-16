@@ -1,3 +1,33 @@
+2026-12-16 Version: 3.11.1
+- Update API CreateCustomAgent: add request parameters body.defaultEndpointElasticityPolicy.
+- Update API CreateManagedAgent: add request parameters body.defaultEndpointElasticityPolicy.
+- Update API CreateServiceEndpoint: add request parameters body.elasticityPolicy.minIdleSessions.
+- Update API CreateServiceEndpoint: add request parameters body.elasticityPolicy.scalingMode.
+- Update API CreateServiceEndpoint: add response parameters Body.data.elasticityPolicy.minIdleSessions.
+- Update API CreateServiceEndpoint: add response parameters Body.data.elasticityPolicy.scalingMode.
+- Update API CreateWorkspace: add request parameters body.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API CreateWorkspace: add request parameters body.networkConfiguration.vpc.ingressSecurityGroupId.
+- Update API CreateWorkspace: add response parameters Body.data.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API CreateWorkspace: add response parameters Body.data.networkConfiguration.vpc.ingressSecurityGroupId.
+- Update API GetServiceEndpoint: add response parameters Body.data.sessionCapacity.
+- Update API GetServiceEndpoint: add response parameters Body.data.elasticityPolicy.minIdleSessions.
+- Update API GetServiceEndpoint: add response parameters Body.data.elasticityPolicy.scalingMode.
+- Update API GetWorkspace: add response parameters Body.data.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API GetWorkspace: add response parameters Body.data.networkConfiguration.vpc.ingressSecurityGroupId.
+- Update API ListServiceEndpoints: add response parameters Body.items.$.elasticityPolicy.minIdleSessions.
+- Update API ListServiceEndpoints: add response parameters Body.items.$.elasticityPolicy.scalingMode.
+- Update API ListWorkspaces: add response parameters Body.items.$.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API ListWorkspaces: add response parameters Body.items.$.networkConfiguration.vpc.ingressSecurityGroupId.
+- Update API UpdateServiceEndpoint: add request parameters body.elasticityPolicy.minIdleSessions.
+- Update API UpdateServiceEndpoint: add request parameters body.elasticityPolicy.scalingMode.
+- Update API UpdateServiceEndpoint: add response parameters Body.data.elasticityPolicy.minIdleSessions.
+- Update API UpdateServiceEndpoint: add response parameters Body.data.elasticityPolicy.scalingMode.
+- Update API UpdateWorkspace: add request parameters body.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API UpdateWorkspace: add request parameters body.networkConfiguration.vpc.ingressSecurityGroupId.
+- Update API UpdateWorkspace: add response parameters Body.data.networkConfiguration.vpc.egressSecurityGroupId.
+- Update API UpdateWorkspace: add response parameters Body.data.networkConfiguration.vpc.ingressSecurityGroupId.
+
+
 2026-12-15 Version: 3.11.0
 - Support API CompleteProtectedOriginalUpload.
 - Support API DownloadProtectedOriginal.

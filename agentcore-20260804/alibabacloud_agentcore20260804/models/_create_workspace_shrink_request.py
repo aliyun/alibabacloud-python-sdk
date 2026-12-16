@@ -16,9 +16,9 @@ class CreateWorkspaceShrinkRequest(DaraModel):
         self.body_shrink = body_shrink
         # The client idempotency token.
         self.client_token = client_token
-        # The region ID where the workspace is located.
+        # The ID of the region where the workspace is located.
         self.region_id = region_id
-        # The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+        # Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.
         self.resource_group_id = resource_group_id
 
     def validate(self):

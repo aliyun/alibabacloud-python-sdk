@@ -15,7 +15,7 @@ class CreateManagedAgentRequest(DaraModel):
     ):
         # The request body.
         self.body = body
-        # The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+        # The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
         self.client_token = client_token
 
     def validate(self):
@@ -53,6 +53,7 @@ class CreateManagedAgentRequestBody(DaraModel):
         access_scope: str = None,
         agentic_fs_mounts: List[main_models.CreateManagedAgentRequestBodyAgenticFsMounts] = None,
         context_configuration: main_models.CreateManagedAgentRequestBodyContextConfiguration = None,
+        default_endpoint_elasticity_policy: main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy = None,
         description: str = None,
         environment: main_models.CreateManagedAgentRequestBodyEnvironment = None,
         harness: main_models.CreateManagedAgentRequestBodyHarness = None,
@@ -73,17 +74,19 @@ class CreateManagedAgentRequestBody(DaraModel):
         self.access_mode = access_mode
         # The user access scope.
         self.access_scope = access_scope
-        # The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
+        # The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.
         self.agentic_fs_mounts = agentic_fs_mounts
         # The context resource configuration.
         self.context_configuration = context_configuration
+        # The initial elastic policy of the default endpoint.
+        self.default_endpoint_elasticity_policy = default_endpoint_elasticity_policy
         # The description of the managed Harness agent.
         self.description = description
         # The environment configuration.
         self.environment = environment
-        # The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.
+        # The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.
         self.harness = harness
-        # The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
+        # The optional human-in-the-loop (HITL) configuration. You can set `hitl.askUser.enabled` to specify whether to allow the agent to ask questions. Valid values: true and false. If `hitl` is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
         self.hitl = hitl
         # The agent instruction, which is used to guide the behavior of the agent.
         self.instruction = instruction
@@ -97,7 +100,7 @@ class CreateManagedAgentRequestBody(DaraModel):
         self.name = name
         # The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
         self.network = network
-        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
+        # The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.
         self.oss_mounts = oss_mounts
         # The prompt variable declarations.
         self.prompt_variables = prompt_variables
@@ -121,6 +124,8 @@ class CreateManagedAgentRequestBody(DaraModel):
                     v1.validate()
         if self.context_configuration:
             self.context_configuration.validate()
+        if self.default_endpoint_elasticity_policy:
+            self.default_endpoint_elasticity_policy.validate()
         if self.environment:
             self.environment.validate()
         if self.harness:
@@ -174,6 +179,9 @@ class CreateManagedAgentRequestBody(DaraModel):
 
         if self.context_configuration is not None:
             result['contextConfiguration'] = self.context_configuration.to_map()
+
+        if self.default_endpoint_elasticity_policy is not None:
+            result['defaultEndpointElasticityPolicy'] = self.default_endpoint_elasticity_policy.to_map()
 
         if self.description is not None:
             result['description'] = self.description
@@ -249,6 +257,10 @@ class CreateManagedAgentRequestBody(DaraModel):
         if m.get('contextConfiguration') is not None:
             temp_model = main_models.CreateManagedAgentRequestBodyContextConfiguration()
             self.context_configuration = temp_model.from_map(m.get('contextConfiguration'))
+
+        if m.get('defaultEndpointElasticityPolicy') is not None:
+            temp_model = main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy()
+            self.default_endpoint_elasticity_policy = temp_model.from_map(m.get('defaultEndpointElasticityPolicy'))
 
         if m.get('description') is not None:
             self.description = m.get('description')
@@ -365,7 +377,7 @@ class CreateManagedAgentRequestBodyTemplate(DaraModel):
         self,
         ai_registry: main_models.CreateManagedAgentRequestBodyTemplateAiRegistry = None,
     ):
-        # The AI Registry template configuration.
+        # The AI registry template configuration.
         self.ai_registry = ai_registry
 
     def validate(self):
@@ -396,11 +408,11 @@ class CreateManagedAgentRequestBodyTemplateAiRegistry(DaraModel):
         name: str = None,
         version: str = None,
     ):
-        # The name of the template in the AI Registry.
+        # The name of the template in the AI registry.
         # 
         # This parameter is required.
         self.name = name
-        # The version of the template in the AI Registry.
+        # The version of the template in the AI registry.
         self.version = version
 
     def validate(self):
@@ -536,9 +548,9 @@ class CreateManagedAgentRequestBodySkills(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The source type of the skill.
+        # The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
         self.source_type = source_type
-        # The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
+        # The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
         self.version = version
         # The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
         self.version_selector = version_selector
@@ -589,9 +601,9 @@ class CreateManagedAgentRequestBodySkillsVersionSelector(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The type of the version selector.
+        # The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
         self.type = type
-        # The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+        # The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
         self.value = value
 
     def validate(self):
@@ -631,7 +643,7 @@ class CreateManagedAgentRequestBodyRuntime(DaraModel):
         # 
         # This parameter is required.
         self.compute = compute
-        # The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+        # The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.
         self.hpa = hpa
         # The session policy configuration.
         # 
@@ -686,7 +698,7 @@ class CreateManagedAgentRequestBodyRuntimeSessionPolicy(DaraModel):
     ):
         # The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
         self.header_name = header_name
-        # The type of the session policy.
+        # The session policy type.
         # 
         # This parameter is required.
         self.type = type
@@ -786,7 +798,7 @@ class CreateManagedAgentRequestBodyRuntimeCompute(DaraModel):
         self,
         compute_class: str = None,
     ):
-        # The compute specifications.
+        # The compute specification.
         # 
         # This parameter is required.
         self.compute_class = compute_class
@@ -867,11 +879,11 @@ class CreateManagedAgentRequestBodyOssMounts(DaraModel):
     ):
         # The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
         self.bucket_name = bucket_name
-        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+        # The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         self.mount_path = mount_path
         # The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
         self.path = path
-        # Specifies whether the mount is read-only. Default value: false.
+        # Specifies whether to mount the directory as read-only. Default value: false.
         self.read_only = read_only
 
     def validate(self):
@@ -959,7 +971,7 @@ class CreateManagedAgentRequestBodyNetworkAccessVpc(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow access to the VPC.
+        # Specifies whether to allow VPC access.
         self.enabled = enabled
 
     def validate(self):
@@ -987,7 +999,7 @@ class CreateManagedAgentRequestBodyNetworkAccessInternet(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow access to the Internet.
+        # Specifies whether to allow Internet access.
         self.enabled = enabled
 
     def validate(self):
@@ -1018,13 +1030,13 @@ class CreateManagedAgentRequestBodyModel(DaraModel):
         quota: main_models.CreateManagedAgentRequestBodyModelQuota = None,
         thinking_level: str = None,
     ):
-        # For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.
+        # For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.
         # 
         # This parameter is required.
         self.model_connection_id = model_connection_id
-        # For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.
+        # For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.
         self.model_name = model_name
-        # The model token quota configuration. If this parameter is not passed, no quota is configured.
+        # The model token quota configuration. If this parameter is not provided, no quota is configured.
         self.quota = quota
         # The thinking level.
         self.thinking_level = thinking_level
@@ -1077,9 +1089,9 @@ class CreateManagedAgentRequestBodyModelQuota(DaraModel):
         period_type: str = None,
         usage_limit: int = None,
     ):
-        # Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
+        # Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.
         self.enabled = enabled
-        # The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
+        # The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.
         self.limit_type = limit_type
         # The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
         self.period_type = period_type
@@ -1129,7 +1141,7 @@ class CreateManagedAgentRequestBodyHitl(DaraModel):
         self,
         ask_user: main_models.CreateManagedAgentRequestBodyHitlAskUser = None,
     ):
-        # The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.
+        # The optional agent question configuration. An empty object or null is allowed. The default value of `enabled` is not automatically populated.
         self.ask_user = ask_user
 
     def validate(self):
@@ -1159,7 +1171,7 @@ class CreateManagedAgentRequestBodyHitlAskUser(DaraModel):
         self,
         enabled: bool = None,
     ):
-        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
+        # Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
         self.enabled = enabled
 
     def validate(self):
@@ -1190,7 +1202,7 @@ class CreateManagedAgentRequestBodyHarness(DaraModel):
     ):
         # The runtime framework configuration.
         self.configuration = configuration
-        # The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
+        # The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
         self.type = type
 
     def validate(self):
@@ -1227,7 +1239,7 @@ class CreateManagedAgentRequestBodyHarnessConfiguration(DaraModel):
         connector_service_account_key: str = None,
         connector_service_account_name: str = None,
     ):
-        # The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
+        # The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.
         self.connector_service_account_key = connector_service_account_key
         # The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.
         self.connector_service_account_name = connector_service_account_name
@@ -1358,7 +1370,7 @@ class CreateManagedAgentRequestBodyEnvironmentCredentialReferences(DaraModel):
         self,
         credential_id: str = None,
     ):
-        # The ID of the credential.
+        # The credential ID.
         # 
         # This parameter is required.
         self.credential_id = credential_id
@@ -1380,6 +1392,289 @@ class CreateManagedAgentRequestBodyEnvironmentCredentialReferences(DaraModel):
         m = m or dict()
         if m.get('credentialId') is not None:
             self.credential_id = m.get('credentialId')
+
+        return self
+
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy(DaraModel):
+    def __init__(
+        self,
+        dynamic_policy: main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy = None,
+        enabled: bool = None,
+        max_sandbox_count: int = None,
+        min_idle_sessions: int = None,
+        min_sandbox_count: int = None,
+        scaling_mode: str = None,
+    ):
+        # The dynamic policy configuration.
+        self.dynamic_policy = dynamic_policy
+        # Specifies whether to enable the automatic elasticity mode.
+        self.enabled = enabled
+        # The reserved maximum number of base instances.
+        self.max_sandbox_count = max_sandbox_count
+        # The minimum number of idle sessions.
+        self.min_idle_sessions = min_idle_sessions
+        # The reserved minimum number of base instances.
+        self.min_sandbox_count = min_sandbox_count
+        # The endpoint elasticity type.
+        self.scaling_mode = scaling_mode
+
+    def validate(self):
+        if self.dynamic_policy:
+            self.dynamic_policy.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.dynamic_policy is not None:
+            result['dynamicPolicy'] = self.dynamic_policy.to_map()
+
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        if self.max_sandbox_count is not None:
+            result['maxSandboxCount'] = self.max_sandbox_count
+
+        if self.min_idle_sessions is not None:
+            result['minIdleSessions'] = self.min_idle_sessions
+
+        if self.min_sandbox_count is not None:
+            result['minSandboxCount'] = self.min_sandbox_count
+
+        if self.scaling_mode is not None:
+            result['scalingMode'] = self.scaling_mode
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('dynamicPolicy') is not None:
+            temp_model = main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy()
+            self.dynamic_policy = temp_model.from_map(m.get('dynamicPolicy'))
+
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        if m.get('maxSandboxCount') is not None:
+            self.max_sandbox_count = m.get('maxSandboxCount')
+
+        if m.get('minIdleSessions') is not None:
+            self.min_idle_sessions = m.get('minIdleSessions')
+
+        if m.get('minSandboxCount') is not None:
+            self.min_sandbox_count = m.get('minSandboxCount')
+
+        if m.get('scalingMode') is not None:
+            self.scaling_mode = m.get('scalingMode')
+
+        return self
+
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy(DaraModel):
+    def __init__(
+        self,
+        enabled: bool = None,
+        policies: List[main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies] = None,
+    ):
+        # Specifies whether to enable the dynamic policy.
+        self.enabled = enabled
+        # The complete dynamic policy list.
+        self.policies = policies
+
+    def validate(self):
+        if self.policies:
+            for v1 in self.policies:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enabled is not None:
+            result['enabled'] = self.enabled
+
+        result['policies'] = []
+        if self.policies is not None:
+            for k1 in self.policies:
+                result['policies'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('enabled') is not None:
+            self.enabled = m.get('enabled')
+
+        self.policies = []
+        if m.get('policies') is not None:
+            for k1 in m.get('policies'):
+                temp_model = main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies()
+                self.policies.append(temp_model.from_map(k1))
+
+        return self
+
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies(DaraModel):
+    def __init__(
+        self,
+        end_time: str = None,
+        id: str = None,
+        priority: int = None,
+        repeat: str = None,
+        start_time: str = None,
+        time_points: List[main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints] = None,
+        time_zone: str = None,
+        validity: str = None,
+    ):
+        # The validity end time.
+        self.end_time = end_time
+        # The policy identifier.
+        self.id = id
+        # The policy priority.
+        self.priority = priority
+        # The repeat cycle.
+        self.repeat = repeat
+        # The validity start time.
+        self.start_time = start_time
+        # The cycle trigger time points.
+        self.time_points = time_points
+        # The policy time zone.
+        self.time_zone = time_zone
+        # The policy validity period type.
+        self.validity = validity
+
+    def validate(self):
+        if self.time_points:
+            for v1 in self.time_points:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.end_time is not None:
+            result['endTime'] = self.end_time
+
+        if self.id is not None:
+            result['id'] = self.id
+
+        if self.priority is not None:
+            result['priority'] = self.priority
+
+        if self.repeat is not None:
+            result['repeat'] = self.repeat
+
+        if self.start_time is not None:
+            result['startTime'] = self.start_time
+
+        result['timePoints'] = []
+        if self.time_points is not None:
+            for k1 in self.time_points:
+                result['timePoints'].append(k1.to_map() if k1 else None)
+
+        if self.time_zone is not None:
+            result['timeZone'] = self.time_zone
+
+        if self.validity is not None:
+            result['validity'] = self.validity
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('endTime') is not None:
+            self.end_time = m.get('endTime')
+
+        if m.get('id') is not None:
+            self.id = m.get('id')
+
+        if m.get('priority') is not None:
+            self.priority = m.get('priority')
+
+        if m.get('repeat') is not None:
+            self.repeat = m.get('repeat')
+
+        if m.get('startTime') is not None:
+            self.start_time = m.get('startTime')
+
+        self.time_points = []
+        if m.get('timePoints') is not None:
+            for k1 in m.get('timePoints'):
+                temp_model = main_models.CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints()
+                self.time_points.append(temp_model.from_map(k1))
+
+        if m.get('timeZone') is not None:
+            self.time_zone = m.get('timeZone')
+
+        if m.get('validity') is not None:
+            self.validity = m.get('validity')
+
+        return self
+
+class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints(DaraModel):
+    def __init__(
+        self,
+        max_instances: int = None,
+        min_instances: int = None,
+        month_days: List[int] = None,
+        time: str = None,
+        weekdays: List[int] = None,
+    ):
+        # The target maximum number of instances.
+        self.max_instances = max_instances
+        # The target minimum number of instances.
+        self.min_instances = min_instances
+        # The day of month list.
+        self.month_days = month_days
+        # The trigger time.
+        self.time = time
+        # The weekday list.
+        self.weekdays = weekdays
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.max_instances is not None:
+            result['maxInstances'] = self.max_instances
+
+        if self.min_instances is not None:
+            result['minInstances'] = self.min_instances
+
+        if self.month_days is not None:
+            result['monthDays'] = self.month_days
+
+        if self.time is not None:
+            result['time'] = self.time
+
+        if self.weekdays is not None:
+            result['weekdays'] = self.weekdays
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('maxInstances') is not None:
+            self.max_instances = m.get('maxInstances')
+
+        if m.get('minInstances') is not None:
+            self.min_instances = m.get('minInstances')
+
+        if m.get('monthDays') is not None:
+            self.month_days = m.get('monthDays')
+
+        if m.get('time') is not None:
+            self.time = m.get('time')
+
+        if m.get('weekdays') is not None:
+            self.weekdays = m.get('weekdays')
 
         return self
 
@@ -1434,7 +1729,7 @@ class CreateManagedAgentRequestBodyContextConfigurationBindings(DaraModel):
         resource_id: str = None,
         type: str = None,
     ):
-        # The ID of the context resource in the current workspace.
+        # The context resource ID in the current workspace.
         self.resource_id = resource_id
         # The context resource type.
         self.type = type
@@ -1473,13 +1768,13 @@ class CreateManagedAgentRequestBodyAgenticFsMounts(DaraModel):
         read_only: bool = None,
         server: str = None,
     ):
-        # The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+        # The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         self.mount_path = mount_path
-        # The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
+        # The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
         self.path = path
-        # Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
+        # Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.
         self.read_only = read_only
-        # The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+        # The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
         self.server = server
 
     def validate(self):

@@ -17,17 +17,17 @@ class ProcessProtectedOriginalResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 请求成功时返回 SUCCESS，失败时返回对应的错误码。
+        # Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
         self.code = code
-        # 返回当前资产和处理状态。
+        # The current asset and its processing status.
         self.data = data
-        # 本次请求返回的 HTTP 状态码。
+        # The HTTP status code returned for the request.
         self.http_status_code = http_status_code
-        # 请求的处理结果。请求失败时，可结合 code 查看原因。
+        # The processing result of the request. If the request fails, check the cause based on the code.
         self.message = message
-        # 本次请求的唯一标识。排查问题时，请提供此 ID。
+        # The unique identifier of the request. Provide this ID when you troubleshoot issues.
         self.request_id = request_id
-        # 返回 true 表示已受理加工任务。请查询资产的 publishedResultAvailable 字段，确认加工结果是否已发布。
+        # Indicates whether the request is successful. A value of true indicates that the processing task is accepted. Query the publishedResultAvailable field of the asset to check whether the processing result is published.
         self.success = success
 
     def validate(self):
@@ -105,43 +105,43 @@ class ProcessProtectedOriginalResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # 资产的稳定 ID。新建时可指定；未指定 assetId 但提供 clientToken 时由平台按资源范围和 clientToken 稳定派生，两者均未提供时每次请求创建新资产。overwrite=true 可以为同一资产登记新的上传会话，新结果发布前继续使用旧发布版本。
+        # The stable ID of the asset. You can specify this ID when you create an asset. If you do not specify assetId but provide clientToken, the platform derives a stable ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, you can register a new upload session for the same asset, and the old published version continues to be used before the new result is published.
         self.asset_id = asset_id
-        # 本次资产处理使用的有效分块配置。上传显式配置优先于知识库默认值；后续知识库配置修改不改变该快照。
+        # The effective chunk configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
         self.chunk_configuration = chunk_configuration
-        # 当前已发布结果的 Chunk 总数，首次发布前为 0；重新分块或编辑处理中仍统计已发布结果。
+        # The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.
         self.chunk_count = chunk_count
-        # 该资产上传原件的 MIME 类型。
+        # The MIME type of the uploaded original file for the asset.
         self.content_type = content_type
-        # ISO 8601 UTC 时间。
+        # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
-        # 禁用后不参与普通查看、检索和下载；管理接口仍受管理权限控制。
+        # Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
         self.enabled = enabled
-        # 当前上传原件的文件名；修改显示名称不改变此值。
+        # The file name of the currently uploaded original file. Modifying the display name does not change this value.
         self.file_name = file_name
-        # 资产所属知识库。
+        # The knowledge base to which the asset belongs.
         self.knowledge_base_id = knowledge_base_id
-        # 当前上传或处理的脱敏错误；不含内部凭据、路径和运行标识。
+        # The masked error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.
         self.last_error = last_error
-        # 已生效的完整元数据键值列表，含常量和系统变量结果；涉及检索投影的补丁在新结果发布前不覆盖旧生效值。
+        # The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projection do not overwrite old effective values before new results are published.
         self.metadata = metadata
-        # 默认采用上传文件名，可通过 UpdateAsset 修改显示名称。
+        # The name of the asset. By default, the uploaded file name is used. You can call UpdateAsset to modify the display name.
         self.name = name
-        # 已发布版本存在且资产未禁用、未删除时为 true；重新分块或编辑失败时可能仍为 true，首次处理失败时为 false。
+        # Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the first processing fails.
         self.published_result_available = published_result_available
-        # 当前原件字节数；上传确认前不返回，确认后返回经 OSS HEAD 校验的实际大小。
+        # The size of the current original file in bytes. This field is not returned before the upload is confirmed. After confirmation, the actual size verified by an OSS HEAD request is returned.
         self.size_bytes = size_bytes
-        # 源文件最后修改时间，UTC epoch 毫秒；未提供时不返回。
+        # The last modification time of the source file in UTC epoch milliseconds. This field is not returned if the time is not provided.
         self.source_modified_time = source_modified_time
-        # 资产导入渠道，如 UPLOAD、OSS；由平台根据可信接入路径记录，不用于授予访问权限。
+        # The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.
         self.source_type = source_type
-        # 原件来源的 URI，仅用于溯源，不是下载授权，也不触发服务端抓取。
+        # The URI of the original file source. This is used only for tracing. It does not authorize downloads or trigger server-side fetching.
         self.source_uri = source_uri
-        # 文档当前上传或处理状态。上传、重建和 Chunk 正文编辑均通过 GetAsset 轮询；PENDING 为等待处理，PROCESSING 为正在处理，完成发布后为 COMPLETED，最终失败为 FAILED 并返回 lastError。不表示某次历史请求的结果。首次处理失败没有可读结果；覆盖上传、重建或编辑期间以及失败后，已发布结果在启用和删除状态允许时仍可读。
+        # The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled by using GetAsset. PENDING indicates that the task is waiting to be processed, PROCESSING indicates that the task is being processed, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This field does not indicate the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.
         self.status = status
-        # ISO 8601 UTC 时间。
+        # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at
-        # 资产所属工作空间。
+        # The workspace to which the asset belongs.
         self.workspace_id = workspace_id
 
     def validate(self):
@@ -292,11 +292,11 @@ class ProcessProtectedOriginalResponseBodyDataMetadata(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # metadataSchema 中声明的字段名；同一请求中不得重复。固定值及系统变量字段由服务端生成，不接受客户覆盖。
+        # The field name declared in metadataSchema. It must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
         # 
         # This parameter is required.
         self.key = key
-        # 按 schema 类型解析的字符串。上传时省略或空值表示未赋值，由 schema 填充；UpdateAsset 中省略、null 或空串表示删除该 key，未提交的 key 保持不变。DATETIME 接受 ISO 8601 含时区、yyyy-MM-dd HH:mm:ss 或 yyyy-MM-dd。
+        # The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the schema fills it. In UpdateAsset, omitting, null, or an empty string indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, the value accepts ISO 8601 format with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.
         self.value = value
 
     def validate(self):
@@ -331,9 +331,9 @@ class ProcessProtectedOriginalResponseBodyDataLastError(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # 稳定的产品错误码；不返回内部任务标识、堆栈或存储地址。
+        # The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.
         self.code = code
-        # 可向用户展示的脱敏错误摘要。
+        # The masked error summary that can be displayed to users.
         self.message = message
 
     def validate(self):
@@ -372,17 +372,17 @@ class ProcessProtectedOriginalResponseBodyDataChunkConfiguration(DaraModel):
         separator: str = None,
         strategy: str = None,
     ):
-        # BY_HEADING 下必填且范围为 1 至 6。小于等于此级数的标题均作为边界；更深标题保留在正文，超长节按段落或句子回退，无标题文档退化为智能切分。其他策略忽略，由后端按策略校验。
+        # The heading level for splitting. This field is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This field is ignored for other strategies and is verified by the backend based on the strategy.
         self.heading_level = heading_level
-        # 1 至 6000 字符，沿用 EB 的字符长度口径，不是 Token 数；省略使用服务端默认值。
+        # The maximum chunk size, which ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the number of tokens. If this field is omitted, the server-side default value is used.
         self.max_chunk_size = max_chunk_size
-        # 仅 BY_LENGTH 生效，单位为字符，缺省为 0；有效值须大于等于 0 且小于有效 maxChunkSize，重叠后仍不超过最大分块长度。其他策略忽略，由后端按策略校验。
+        # The overlap size in characters. This field takes effect only when the strategy is BY_LENGTH. The default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The size after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is verified by the backend based on the strategy.
         self.overlap_size = overlap_size
-        # 切分前的文本预处理规则。
+        # The text preprocessing rules applied before splitting.
         self.preprocess_rules = preprocess_rules
-        # BY_SEPARATOR 下必填且非空，按字面字符串整体匹配，不使用正则；其他策略忽略。
+        # The separator. This field is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This field is ignored for other strategies.
         self.separator = separator
-        # 返回已保存的分块策略。AUTO 为自动分块，BY_SEPARATOR 为分隔符分块；BY_LENGTH 和 BY_HEADING 仅为历史配置兼容返回，新建或更新配置时一期仅接受 AUTO 和 BY_SEPARATOR。
+        # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration.
         # 
         # This parameter is required.
         self.strategy = strategy
@@ -445,9 +445,9 @@ class ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules(
         remove_urls_and_emails: bool = None,
         replace_consecutive_whitespace: bool = None,
     ):
-        # 是否在解析时删除 URL 和邮箱地址。
+        # Specifies whether to remove URLs and email addresses during parsing.
         self.remove_urls_and_emails = remove_urls_and_emails
-        # 是否将连续空格、换行、制表符替换为单个空格。
+        # Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.
         self.replace_consecutive_whitespace = replace_consecutive_whitespace
 
     def validate(self):

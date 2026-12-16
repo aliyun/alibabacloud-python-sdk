@@ -10,9 +10,9 @@ class CreateServiceEndpointShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The name, routing target, and invocation authentication configuration of the service endpoint to be created, as well as the optional initial elasticity configuration and public network inbound switch.
+        # The name, routing target, and invocation authentication configuration of the service endpoint to be created, as well as the optional initial elasticity configuration and public inbound access switch.
         self.body_shrink = body_shrink
-        # Required when elasticity initialization is included, and verified by the server. The same retry reuses the token and the original request. If the logical content changes, a new token must be used. Passing different content with the same token returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the retention period. After expiration, it is verified again as a new submission.
+        # Required when elasticity initialization is included and verified by the server. The same retry reuses the token and the original request. If the logical content changes, use a new token. The same token with different content returns InvalidParameter. The token must be 1 to 128 characters in length and can contain English letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the period. After expiration, it is re-verified as a new submission.
         self.client_token = client_token
 
     def validate(self):

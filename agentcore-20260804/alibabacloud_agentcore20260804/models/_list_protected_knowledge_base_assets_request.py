@@ -10,7 +10,7 @@ class ListProtectedKnowledgeBaseAssetsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The maximum number of results to return per page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.
+        # The maximum number of entries to return on a single page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.
         self.max_results = max_results
         # The pagination token. Omit this parameter for the first query. To retrieve the next page, pass the nextToken value returned in the previous response.
         self.next_token = next_token

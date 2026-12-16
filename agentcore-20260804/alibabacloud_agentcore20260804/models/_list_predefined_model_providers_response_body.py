@@ -17,13 +17,13 @@ class ListPredefinedModelProvidersResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request is successful.
+        # The business status code. The value is SUCCESS for a successful request.
         self.code = code
         # The list of predefined model providers.
         self.data = data
-        # The HTTP status code. The value is 200 if the request is successful.
+        # The HTTP status code. The value is 200 for a successful request.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The request result message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -96,13 +96,13 @@ class ListPredefinedModelProvidersResponseBodyData(DaraModel):
         display_name: str = None,
         provider_type: str = None,
     ):
-        # The default model service endpoint of the provider.
+        # The default model service endpoint for the provider.
         self.default_endpoint = default_endpoint
-        # The default model invocation protocol of the provider.
+        # The default model invocation protocol for the provider.
         self.default_protocol = default_protocol
         # The display name of the model provider.
         self.display_name = display_name
-        # The model provider type.
+        # The type of the model provider.
         self.provider_type = provider_type
 
     def validate(self):

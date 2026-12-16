@@ -19,7 +19,7 @@ class ListProtectedKnowledgeBaseAssetsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
+        # The business status code. SUCCESS is returned if the request succeeds, and the corresponding error code is returned if the request fails.
         self.code = code
         # The HTTP status code returned for the request.
         self.http_status_code = http_status_code
@@ -27,13 +27,13 @@ class ListProtectedKnowledgeBaseAssetsResponseBody(DaraModel):
         self.items = items
         # The page size used for the request.
         self.max_results = max_results
-        # The processing result of the request. If the request fails, check the cause based on the code.
+        # The processing result of the request. If the request fails, check the cause based on the code parameter.
         self.message = message
-        # Pass this token as is to continue pagination. If the token is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.
+        # The token used to continue pagination. Pass this token as is to retrieve the next page. If it is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.
         self.next_token = next_token
         # The unique identifier of the request. Provide this ID when troubleshooting issues.
         self.request_id = request_id
-        # Returns true if the request is successful, and false if the request fails.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -129,41 +129,41 @@ class ListProtectedKnowledgeBaseAssetsResponseBodyItems(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, a new upload session can be registered for the same asset, and the old published version continues to be used before the new result is published.
+        # The stable ID of the asset. You can specify it when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives it based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite is set to true, a new upload session can be registered for the same asset, and the old published version continues to be used before the new result is published.
         self.asset_id = asset_id
-        # The effective chunk configuration used for the current asset processing. The explicitly uploaded configuration takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
+        # The effective chunk configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default value. Subsequent modifications to the knowledge base configuration do not change this snapshot.
         self.chunk_configuration = chunk_configuration
         # The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.
         self.chunk_count = chunk_count
         # The MIME type of the uploaded original file for the asset.
         self.content_type = content_type
-        # The time in ISO 8601 UTC format.
+        # The creation time in ISO 8601 UTC format.
         self.created_at = created_at
-        # If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
+        # Indicates whether the asset is enabled. If disabled, it is excluded from normal viewing, retrieval, and downloading. Management APIs remain subject to management permissions.
         self.enabled = enabled
         # The file name of the currently uploaded original file. Modifying the display name does not change this value.
         self.file_name = file_name
         # The knowledge base to which the asset belongs.
         self.knowledge_base_id = knowledge_base_id
-        # The desensitized error of the current upload or processing. This error does not contain internal credentials, paths, or run identifiers.
+        # The desensitized error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.
         self.last_error = last_error
         # The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite old effective values before new results are published.
         self.metadata = metadata
-        # The default value is the uploaded file name. You can call UpdateAsset to modify the display name.
+        # The display name of the asset. The default value is the uploaded file name. You can call UpdateAsset to modify the display name.
         self.name = name
-        # Returns true if a published version exists and the asset is not disabled or deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
+        # Indicates whether the published result is available. The value is true if a published version exists and the asset is not disabled or deleted. It may still be true if re-chunking or editing fails, and is false if the first processing fails.
         self.published_result_available = published_result_available
-        # The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
+        # The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
         self.size_bytes = size_bytes
-        # The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.
+        # The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if it is not provided.
         self.source_modified_time = source_modified_time
-        # The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.
+        # The import channel of the asset, such as UPLOAD or OSS. It is recorded by the platform based on the trusted access path and is not used to grant access permissions.
         self.source_type = source_type
-        # The URI of the original file source. This URI is used only for tracing. It does not authorize downloads or trigger server-side fetching.
+        # The URI of the original file source. It is used only for tracing, not for download authorization, and does not trigger server-side fetching.
         self.source_uri = source_uri
-        # The current upload or processing status of the document. Upload, rebuild, and chunk body editing are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This status does not represent the result of a historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.
+        # The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. It does not represent the result of a historical request. There is no readable result if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deleted statuses allow it.
         self.status = status
-        # The time in ISO 8601 UTC format.
+        # The creation time in ISO 8601 UTC format.
         self.updated_at = updated_at
         # The workspace to which the asset belongs.
         self.workspace_id = workspace_id
@@ -316,11 +316,11 @@ class ListProtectedKnowledgeBaseAssetsResponseBodyItemsMetadata(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The field name declared in metadataSchema. The name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
+        # The field name declared in metadataSchema. It must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
         # 
         # This parameter is required.
         self.key = key
-        # The string parsed according to the schema type. If this parameter is omitted or empty during upload, it indicates that no value is assigned, and the value is populated by the schema. If this parameter is omitted, null, or an empty string in UpdateAsset, it indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+        # The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and it is filled by the schema. If omitted, null, or an empty string in UpdateAsset, it indicates that the key is deleted, and unsubmitted keys remain unchanged. DATETIME accepts ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.
         self.value = value
 
     def validate(self):
@@ -355,7 +355,7 @@ class ListProtectedKnowledgeBaseAssetsResponseBodyItemsLastError(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.
+        # The stable product error code. It does not return internal task identifiers, stacks, or storage addresses.
         self.code = code
         # The desensitized error summary that can be displayed to users.
         self.message = message
@@ -396,15 +396,15 @@ class ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfiguration(DaraMo
         separator: str = None,
         strategy: str = None,
     ):
-        # This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are kept in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is verified by the backend based on the strategy.
+        # The heading split level. This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are kept in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent splitting. It is ignored for other strategies and verified by the backend based on the strategy.
         self.heading_level = heading_level
-        # The value ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server default value is used.
+        # The maximum chunk length. The value ranges from 1 to 6000 characters. It follows the character length standard of EB and is not the number of tokens. If omitted, the server default value is used.
         self.max_chunk_size = max_chunk_size
-        # This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is verified by the backend based on the strategy.
+        # The overlap length. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk length. It is ignored for other strategies and verified by the backend based on the strategy.
         self.overlap_size = overlap_size
         # The text preprocessing rules before splitting.
         self.preprocess_rules = preprocess_rules
-        # This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without regular expressions. This parameter is ignored for other strategies.
+        # The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. It is ignored for other strategies.
         self.separator = separator
         # The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.
         # 

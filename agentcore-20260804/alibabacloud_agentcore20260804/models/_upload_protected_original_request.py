@@ -10,7 +10,7 @@ class UploadProtectedOriginalRequest(DaraModel):
         self,
         body: main_models.UploadProtectedOriginalRequestBody = None,
     ):
-        # 传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。
+        # The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.
         # 
         # This parameter is required.
         self.body = body
@@ -43,11 +43,11 @@ class UploadProtectedOriginalRequestBody(DaraModel):
         content_base_64: str = None,
         file_name: str = None,
     ):
-        # 文件原始字节的标准 Base64 编码。
+        # The standard Base64 encoding of the original bytes of the file.
         # 
         # This parameter is required.
         self.content_base_64 = content_base_64
-        # 原件名称及受支持的扩展名。
+        # The name and supported extension of the original document.
         # 
         # This parameter is required.
         self.file_name = file_name

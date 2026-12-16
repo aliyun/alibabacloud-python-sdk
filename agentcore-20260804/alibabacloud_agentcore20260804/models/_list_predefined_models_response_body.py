@@ -17,13 +17,13 @@ class ListPredefinedModelsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business status code. The value is SUCCESS if the request succeeds.
+        # The business status code. A value of SUCCESS indicates success.
         self.code = code
         # The list of predefined models.
         self.data = data
-        # The HTTP status code. The value is 200 if the request succeeds.
+        # The HTTP status code. A value of 200 indicates success.
         self.http_status_code = http_status_code
-        # The request processing result message.
+        # The message about the request processing result.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -97,15 +97,15 @@ class ListPredefinedModelsResponseBodyData(DaraModel):
         model_name: str = None,
         release_date: str = None,
     ):
-        # The model capability configuration.
+        # The model capability configurations.
         self.capabilities = capabilities
         # The context window size of the model, in tokens. The value must be a positive integer.
         self.context_size = context_size
-        # The maximum number of output tokens supported by the model per generation.
+        # The maximum number of output tokens supported by the model in a single generation.
         self.max_tokens = max_tokens
         # The upstream model name.
         self.model_name = model_name
-        # The release date of the model, in the YYYY-MM-DD format.
+        # The release date of the model. Format: YYYY-MM-DD.
         self.release_date = release_date
 
     def validate(self):
@@ -170,11 +170,11 @@ class ListPredefinedModelsResponseBodyDataCapabilities(DaraModel):
         self.audio = audio
         # Indicates whether the model supports document input.
         self.document = document
-        # Specifies whether the model is able to invoke multiple tools in a single response through tool calling.
+        # Indicates whether the model is able to invoke multiple tool calling in a single response.
         self.multi_tool_call = multi_tool_call
         # Indicates whether the model supports reasoning capabilities.
         self.reasoning = reasoning
-        # Specifies whether the model is able to invoke tools through streaming tool calling.
+        # Indicates whether the model supports streaming tool calling.
         self.stream_tool_call = stream_tool_call
         # Indicates whether the model supports tool calling.
         self.tool_call = tool_call

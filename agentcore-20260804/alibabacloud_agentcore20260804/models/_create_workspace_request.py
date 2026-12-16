@@ -19,9 +19,9 @@ class CreateWorkspaceRequest(DaraModel):
         self.body = body
         # The client idempotency token.
         self.client_token = client_token
-        # The region ID where the workspace is located.
+        # The ID of the region where the workspace is located.
         self.region_id = region_id
-        # The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+        # Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -74,9 +74,9 @@ class CreateWorkspaceRequestBody(DaraModel):
         scan_policy: str = None,
         storage_type: str = None,
     ):
-        # If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.
+        # The name of the existing AgentSpace of the user. If this parameter is specified, the workspace is directly bound to the AgentSpace without creating a new one. The CloudMonitor workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and the CmsWorkspace parameter does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The AgentSpace must match the current account and region, and the associated CloudMonitor workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.
         self.agent_space = agent_space
-        # If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.
+        # The name of the existing CloudMonitor workspace of the user. If this parameter is specified, the workspace is bound to the CloudMonitor workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CloudMonitor workspace is not deleted. The CloudMonitor workspace must match the current account and region. Otherwise, InvalidParameter is returned.
         self.cms_workspace = cms_workspace
         # The name of the workspace.
         # 
@@ -84,9 +84,9 @@ class CreateWorkspaceRequestBody(DaraModel):
         self.name = name
         # The network configuration of the workspace.
         self.network_configuration = network_configuration
-        # An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.
+        # The optional JSON string of the workspace skill security scan policy. If this parameter is omitted, the existing compatibility behavior is maintained.
         self.scan_policy = scan_policy
-        # The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.
+        # The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private Object Storage Service (OSS) storage.
         self.storage_type = storage_type
 
     def validate(self):
@@ -149,13 +149,13 @@ class CreateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
         public_ingress_enabled: bool = None,
         vpc: main_models.CreateWorkspaceRequestBodyNetworkConfigurationVpc = None,
     ):
-        # Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.
+        # Specifies whether to enable private network ingress access. If this parameter is set to true, a VPC must be bound. If this parameter is not specified, the default value is false.
         self.private_ingress_enabled = private_ingress_enabled
-        # Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
+        # Specifies whether to allow public network egress access from the platform. If this parameter is not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
         self.public_egress_enabled = public_egress_enabled
-        # Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.
+        # Specifies whether to allow public network ingress access. If this parameter is not specified, the default value is true. If this parameter is set to false, the public network entrances of all agent endpoints in the workspace are closed. If this parameter is set to true again, the original public network entrances are restored. INNER_DIRECT and user VPC entrances are not affected. Collaboration and Element Web entrances are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.
         self.public_ingress_enabled = public_ingress_enabled
-        # The user VPC network configuration.
+        # The VPC network configuration of the user.
         self.vpc = vpc
 
     def validate(self):
@@ -201,15 +201,21 @@ class CreateWorkspaceRequestBodyNetworkConfiguration(DaraModel):
 class CreateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
     def __init__(
         self,
+        egress_security_group_id: str = None,
         enabled: bool = None,
+        ingress_security_group_id: str = None,
         v_switch_ids: List[str] = None,
         vpc_id: str = None,
     ):
-        # Whether to enable the VPC network.
+        # The ID of the security group bound to the egress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.
+        self.egress_security_group_id = egress_security_group_id
+        # Specifies whether to enable the VPC network.
         self.enabled = enabled
-        # The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.
+        # The ID of the security group bound to the ingress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when the VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but the ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when the ingress is enabled. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.
+        self.ingress_security_group_id = ingress_security_group_id
+        # The list of vSwitch IDs. When the VPC network is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
         self.v_switch_ids = v_switch_ids
-        # The user VPC ID.
+        # The ID of the user VPC.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -220,8 +226,14 @@ class CreateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.egress_security_group_id is not None:
+            result['egressSecurityGroupId'] = self.egress_security_group_id
+
         if self.enabled is not None:
             result['enabled'] = self.enabled
+
+        if self.ingress_security_group_id is not None:
+            result['ingressSecurityGroupId'] = self.ingress_security_group_id
 
         if self.v_switch_ids is not None:
             result['vSwitchIds'] = self.v_switch_ids
@@ -233,8 +245,14 @@ class CreateWorkspaceRequestBodyNetworkConfigurationVpc(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('egressSecurityGroupId') is not None:
+            self.egress_security_group_id = m.get('egressSecurityGroupId')
+
         if m.get('enabled') is not None:
             self.enabled = m.get('enabled')
+
+        if m.get('ingressSecurityGroupId') is not None:
+            self.ingress_security_group_id = m.get('ingressSecurityGroupId')
 
         if m.get('vSwitchIds') is not None:
             self.v_switch_ids = m.get('vSwitchIds')
