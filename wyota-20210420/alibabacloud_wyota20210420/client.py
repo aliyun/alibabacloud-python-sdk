@@ -2683,6 +2683,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_version_distribution_with_options_async(request, runtime)
 
+    def modify_p2p_desktop_egress_mode_with_options(
+        self,
+        request: main_models.ModifyP2pDesktopEgressModeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyP2pDesktopEgressModeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.desktop_id):
+            body['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.egress_mode):
+            body['EgressMode'] = request.egress_mode
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyP2pDesktopEgressMode',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyP2pDesktopEgressModeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_p2p_desktop_egress_mode_with_options_async(
+        self,
+        request: main_models.ModifyP2pDesktopEgressModeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyP2pDesktopEgressModeResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.desktop_id):
+            body['DesktopId'] = request.desktop_id
+        if not DaraCore.is_null(request.egress_mode):
+            body['EgressMode'] = request.egress_mode
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyP2pDesktopEgressMode',
+            version = '2021-04-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyP2pDesktopEgressModeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_p2p_desktop_egress_mode(
+        self,
+        request: main_models.ModifyP2pDesktopEgressModeRequest,
+    ) -> main_models.ModifyP2pDesktopEgressModeResponse:
+        runtime = RuntimeOptions()
+        return self.modify_p2p_desktop_egress_mode_with_options(request, runtime)
+
+    async def modify_p2p_desktop_egress_mode_async(
+        self,
+        request: main_models.ModifyP2pDesktopEgressModeRequest,
+    ) -> main_models.ModifyP2pDesktopEgressModeResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_p2p_desktop_egress_mode_with_options_async(request, runtime)
+
     def modify_sdn_name_with_options(
         self,
         request: main_models.ModifySdnNameRequest,

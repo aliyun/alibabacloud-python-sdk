@@ -101,6 +101,9 @@ from ._list_user_invitation_codes_response import ListUserInvitationCodesRespons
 from ._list_version_distribution_request import ListVersionDistributionRequest
 from ._list_version_distribution_response_body import ListVersionDistributionResponseBody
 from ._list_version_distribution_response import ListVersionDistributionResponse
+from ._modify_p2p_desktop_egress_mode_request import ModifyP2pDesktopEgressModeRequest
+from ._modify_p2p_desktop_egress_mode_response_body import ModifyP2pDesktopEgressModeResponseBody
+from ._modify_p2p_desktop_egress_mode_response import ModifyP2pDesktopEgressModeResponse
 from ._modify_sdn_name_request import ModifySdnNameRequest
 from ._modify_sdn_name_response_body import ModifySdnNameResponseBody
 from ._modify_sdn_name_response import ModifySdnNameResponse
@@ -250,6 +253,9 @@ __all__ = [
     ListVersionDistributionRequest,
     ListVersionDistributionResponseBody,
     ListVersionDistributionResponse,
+    ModifyP2pDesktopEgressModeRequest,
+    ModifyP2pDesktopEgressModeResponseBody,
+    ModifyP2pDesktopEgressModeResponse,
     ModifySdnNameRequest,
     ModifySdnNameResponseBody,
     ModifySdnNameResponse,
