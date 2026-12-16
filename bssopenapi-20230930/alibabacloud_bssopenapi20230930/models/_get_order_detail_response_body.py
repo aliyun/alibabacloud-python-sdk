@@ -182,6 +182,7 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
         config: str = None,
         create_time: str = None,
         currency: str = None,
+        exchange_rate: str = None,
         extend_infos: Dict[str, str] = None,
         instance_ids: str = None,
         operator: str = None,
@@ -201,6 +202,9 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
         quantity: str = None,
         region: str = None,
         related_order_id: str = None,
+        settle_currency: str = None,
+        settle_tax_fee: str = None,
+        settle_total_pay_fee: str = None,
         sub_order_id: str = None,
         subscription_type: str = None,
         tax: str = None,
@@ -213,6 +217,7 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
         self.config = config
         self.create_time = create_time
         self.currency = currency
+        self.exchange_rate = exchange_rate
         self.extend_infos = extend_infos
         self.instance_ids = instance_ids
         self.operator = operator
@@ -232,6 +237,9 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
         self.quantity = quantity
         self.region = region
         self.related_order_id = related_order_id
+        self.settle_currency = settle_currency
+        self.settle_tax_fee = settle_tax_fee
+        self.settle_total_pay_fee = settle_total_pay_fee
         self.sub_order_id = sub_order_id
         self.subscription_type = subscription_type
         self.tax = tax
@@ -266,6 +274,9 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
 
         if self.currency is not None:
             result['Currency'] = self.currency
+
+        if self.exchange_rate is not None:
+            result['ExchangeRate'] = self.exchange_rate
 
         if self.extend_infos is not None:
             result['ExtendInfos'] = self.extend_infos
@@ -324,6 +335,15 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
         if self.related_order_id is not None:
             result['RelatedOrderId'] = self.related_order_id
 
+        if self.settle_currency is not None:
+            result['SettleCurrency'] = self.settle_currency
+
+        if self.settle_tax_fee is not None:
+            result['SettleTaxFee'] = self.settle_tax_fee
+
+        if self.settle_total_pay_fee is not None:
+            result['SettleTotalPayFee'] = self.settle_total_pay_fee
+
         if self.sub_order_id is not None:
             result['SubOrderId'] = self.sub_order_id
 
@@ -361,6 +381,9 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
 
         if m.get('Currency') is not None:
             self.currency = m.get('Currency')
+
+        if m.get('ExchangeRate') is not None:
+            self.exchange_rate = m.get('ExchangeRate')
 
         if m.get('ExtendInfos') is not None:
             self.extend_infos = m.get('ExtendInfos')
@@ -419,6 +442,15 @@ class GetOrderDetailResponseBodyDataOrderListOrder(DaraModel):
 
         if m.get('RelatedOrderId') is not None:
             self.related_order_id = m.get('RelatedOrderId')
+
+        if m.get('SettleCurrency') is not None:
+            self.settle_currency = m.get('SettleCurrency')
+
+        if m.get('SettleTaxFee') is not None:
+            self.settle_tax_fee = m.get('SettleTaxFee')
+
+        if m.get('SettleTotalPayFee') is not None:
+            self.settle_total_pay_fee = m.get('SettleTotalPayFee')
 
         if m.get('SubOrderId') is not None:
             self.sub_order_id = m.get('SubOrderId')

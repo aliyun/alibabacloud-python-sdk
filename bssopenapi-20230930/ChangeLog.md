@@ -1,3 +1,10 @@
+2026-12-16 Version: 3.1.3
+- Update API GetOrderDetail: add response parameters Body.Data.OrderList.$.ExchangeRate.
+- Update API GetOrderDetail: add response parameters Body.Data.OrderList.$.SettleCurrency.
+- Update API GetOrderDetail: add response parameters Body.Data.OrderList.$.SettleTaxFee.
+- Update API GetOrderDetail: add response parameters Body.Data.OrderList.$.SettleTotalPayFee.
+
+
 2026-12-15 Version: 3.1.2
 - Update API ListConsumeSummary: add response parameters Body.Data.$.AmountAfterSubscriptionDeduction.
 - Update API ListConsumeSummary: add response parameters Body.Data.$.SubscriptionDeductGrossAmount.

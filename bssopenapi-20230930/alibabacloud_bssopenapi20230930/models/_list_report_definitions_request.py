@@ -9,7 +9,7 @@ class ListReportDefinitionsRequest(DaraModel):
         self,
         nbid: str = None,
     ):
-        # The primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
+        # The ID of the primary sales site. If this parameter is left empty, the ID of the sales site to which the current user belongs is used by default.
         self.nbid = nbid
 
     def validate(self):
