@@ -52,7 +52,7 @@ class UpdateUserRequest(DaraModel):
         # The nickname.
         # 
         # - Format check: The maximum length is 50 characters.
-        # - Special format check: Chinese characters, English letters, digits, _ \\ / | () ] [
+        # - Special format check: Chinese characters, English letters, digits, _ \ / | () ] [
         self.nick_name = nick_name
         # The IDs of preset or custom organization roles to attach to the user, separated by commas (,). A maximum of three role IDs are supported. Valid values:
         # - Organization administrator (preset role): 111111111

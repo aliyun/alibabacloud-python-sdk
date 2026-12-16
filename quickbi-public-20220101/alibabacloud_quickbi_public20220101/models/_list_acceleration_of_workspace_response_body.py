@@ -18,9 +18,8 @@ class ListAccelerationOfWorkspaceResponseBody(DaraModel):
         self.request_id = request_id
         # The acceleration task information model.
         self.result = result
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
+        # Indicates whether the request is successful. Valid values:
+        # - true: The request succeeded.
         # - false: The request failed.
         self.success = success
 
@@ -71,15 +70,15 @@ class ListAccelerationOfWorkspaceResponseBodyResult(DaraModel):
     ):
         # The array of acceleration task information.
         self.data = data
-        # The next page number. A value of NULL or 0 indicates that there is no next page.
+        # The next page number. A value of NULL or 0 indicates that no next page exists.
         self.next = next
         # The page number.
         self.page_num = page_num
-        # The number of rows per page specified in the request.
+        # The number of entries per page specified in the request.
         self.page_size = page_size
-        # The previous page number. A value of NULL or 0 indicates that there is no previous page.
+        # The previous page number. A value of NULL or 0 indicates that no previous page exists.
         self.pre = pre
-        # The total number of rows.
+        # The total number of entries.
         self.total_num = total_num
         # The total number of pages.
         self.total_pages = total_pages
@@ -167,22 +166,21 @@ class ListAccelerationOfWorkspaceResponseBodyResultData(DaraModel):
         self.cube_id = cube_id
         # The dataset name.
         self.cube_name = cube_name
-        # The time when acceleration was enabled, in the format of YYYYMMDD HH:mm:ss.
+        # The time when acceleration was enabled in the YYYYMMDD HH:mm:ss format.
         self.enable_quickindex_time = enable_quickindex_time
         # The task history ID.
         self.job_history_id = job_history_id
         # The acceleration task ID.
         self.job_id = job_id
-        # The status. Valid values:
-        # 
+        # The task status. Valid values:
         # - 0: pending
         # - 1: running
-        # - 2: completed
+        # - 2: succeeded
         # - 3: failed
         # - 4: canceled
         # - 5: warning
         self.job_status = job_status
-        # The last modification time, in the format of YYYYMMDD HH:mm:ss.
+        # The last update time in the YYYYMMDD HH:mm:ss format.
         self.last_modify_time = last_modify_time
         # The size.
         self.size = size

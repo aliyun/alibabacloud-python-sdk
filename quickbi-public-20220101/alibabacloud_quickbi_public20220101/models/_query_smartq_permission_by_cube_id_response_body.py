@@ -68,7 +68,7 @@ class QuerySmartqPermissionByCubeIdResponseBodyResult(DaraModel):
         self.cube_id = cube_id
         # The name of the dataset.
         self.cube_name = cube_name
-        # Indicates whether the current user has permissions for Smart Q\\&A.
+        # Indicates whether the current user has permissions for Smart Q\&A.
         self.has_perssion = has_perssion
 
     def validate(self):

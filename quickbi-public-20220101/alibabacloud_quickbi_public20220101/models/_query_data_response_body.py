@@ -14,7 +14,7 @@ class QueryDataResponseBody(DaraModel):
         result: main_models.QueryDataResponseBodyResult = None,
         success: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The execution result of the API. Valid values:
         # 
@@ -72,7 +72,7 @@ class QueryDataResponseBodyResult(DaraModel):
         # The column headers.
         self.headers = headers
         # The SQL statement of the query.
-        # > In addition to the parameter conditions of the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
+        # > In addition to the parameter conditions passed in the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
         self.sql = sql
         # The returned query results.
         self.values = values
@@ -181,7 +181,7 @@ class QueryDataResponseBodyResultValuesV2RowValue(DaraModel):
         self.l = l
         # The original value.
         self.r = r
-        # The display value.
+        # The displayed value.
         self.v = v
 
     def validate(self):
@@ -228,39 +228,39 @@ class QueryDataResponseBodyResultHeaders(DaraModel):
         type: str = None,
     ):
         # The aggregation operator. This field is available only for measure fields, such as SUM, AVG, and MAX. Valid values:
-        # - SUM: Sum.
-        # - MAX: Maximum value.
-        # - MIN: Minimum value.
-        # - AVG: Average value.
-        # - COUNT: Count.
-        # - COUNTD: Deduplicate count.
-        # - STDDEV_POP: Population standard deviation.
-        # - STDDEV_SAMP: Sample standard deviation.
-        # - VAR_POP: Population variance.
-        # - VAR_SAMP: Sample variance.
+        # - SUM: sum
+        # - MAX: maximum value
+        # - MIN: minimum value
+        # - AVG: average value
+        # - COUNT: count
+        # - COUNTD: deduplicate count
+        # - STDDEV_POP: population standard deviation
+        # - STDDEV_SAMP: sample standard deviation
+        # - VAR_POP: population variance
+        # - VAR_SAMP: sample variance
         self.aggregator = aggregator
-        # The name of the field, which corresponds to the field name in the physical table.
+        # The field name, which corresponds to the field name in the physical table.
         self.column = column
         # The data type of the field. Valid values:
-        # - number: Numeric.
-        # - string: String.
-        # - date: Date.
-        # - time: Time.
-        # - datetime: Date and time.
+        # - number: numeric
+        # - string: string
+        # - date: date
+        # - time: time
+        # - datetime: date and time
         self.data_type = data_type
-        # The granularity of the dimension field. This field is returned only when the requested field is a date dimension or a geographic dimension. Valid values:
+        # The granularity of the dimension field. This field is returned only when the requested field is a date dimension or geographic dimension field. Valid values:
         # 
         # - Date granularity: yearRegion (year), monthRegion (month), weekRegion (week), dayRegion (day), hourRegion (hour), minRegion (minute), and secRegion (second).
         # 
-        # - Geographic granularity: COUNTRY (country), PROVINCE (province), CITY (city), XIAN (district/county), and REGION (region).
+        # - Geographic granularity: COUNTRY (country level), PROVINCE (province level), CITY (city level), XIAN (district/county level), and REGION (region level).
         self.granularity = granularity
-        # The alias of the field, which is the key of the map data row in the values result parameter.
+        # The alias of the field. It is used as the key of the map data row in the Values parameter.
         self.label = label
         # The original name of the corresponding field in the dataset.
         self.original_column = original_column
-        # The type of the field, which is used to distinguish whether the field is a dimension or a measure. Valid values:
-        # - Dimension: Dimension.
-        # - Measure: Measure.
+        # The field type, which is used to distinguish whether the field is a dimension or a measure. Valid values:
+        # - Dimension: dimension
+        # - Measure: measure
         self.type = type
 
     def validate(self):

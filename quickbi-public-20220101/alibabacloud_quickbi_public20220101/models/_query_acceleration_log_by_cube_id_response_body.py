@@ -16,15 +16,15 @@ class QueryAccelerationLogByCubeIdResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The execution result of the operation. Valid values:
+        # Indicates whether the operation is successful. Valid values:
         # 
-        # - true: The execution succeeded.
-        # - false: The execution failed.
+        # - true: The operation is successful.
+        # - false: The operation fails.
         self.result = result
         # Indicates whether the request is successful. Valid values:
         # 
-        # - true: The request succeeded.
-        # - false: The request failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):
@@ -74,13 +74,13 @@ class QueryAccelerationLogByCubeIdResponseBodyResult(DaraModel):
     ):
         # The array of acceleration task logs.
         self.data = data
-        # The next page. A value of NULL or 0 indicates that no next page exists.
+        # The next page. A value of NULL or 0 indicates that there is no next page.
         self.next = next
         # The page number.
         self.page_num = page_num
         # The number of entries per page.
         self.page_size = page_size
-        # The previous page. A value of NULL or 0 indicates that no previous page exists.
+        # The previous page. A value of NULL or 0 indicates that there is no previous page.
         self.pre = pre
         # The total number of entries.
         self.total_num = total_num
@@ -161,7 +161,7 @@ class QueryAccelerationLogByCubeIdResponseBodyResultData(DaraModel):
         jon_start_date: str = None,
         log: str = None,
     ):
-        # The duration. Unit: seconds.
+        # The duration, in seconds.
         self.duration = duration
         # The task history ID.
         self.job_history_id = job_history_id
@@ -171,12 +171,12 @@ class QueryAccelerationLogByCubeIdResponseBodyResultData(DaraModel):
         # 
         # - 0: pending
         # - 1: running
-        # - 2: succeeded
+        # - 2: completed
         # - 3: failed
         # - 4: canceled
         # - 5: warning
         self.job_status = job_status
-        # The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
+        # The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
         self.jon_start_date = jon_start_date
         # The log.
         self.log = log

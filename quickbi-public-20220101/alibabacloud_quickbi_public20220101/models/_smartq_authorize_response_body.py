@@ -75,7 +75,7 @@ class SmartqAuthorizeResponseBodyResult(DaraModel):
     ):
         # The reason for the failure.
         self.detail_message = detail_message
-        # The Q\\&A resource ID.
+        # The Q\&A resource ID.
         self.llm_cube = llm_cube
         # The analysis subject ID.
         self.llm_cube_theme = llm_cube_theme

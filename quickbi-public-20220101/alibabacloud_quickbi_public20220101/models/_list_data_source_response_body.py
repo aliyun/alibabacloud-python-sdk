@@ -75,7 +75,7 @@ class ListDataSourceResponseBodyResult(DaraModel):
     ):
         # Quick BI user ID of the creator.
         self.creator_id = creator_id
-        # Owner\\"s nickname.
+        # Owner\"s nickname.
         self.creator_name = creator_name
         # Data source ID.
         self.datasource_id = datasource_id

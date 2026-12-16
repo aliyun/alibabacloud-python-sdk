@@ -15,14 +15,14 @@ class SmartqAuthorizeRequest(DaraModel):
         user_ids: str = None,
     ):
         # An array of dataset IDs. Separate multiple IDs with commas.
-        # >Notice: This parameter is converted to the corresponding Q\\&A resource ID for authorization. If a \\`cubeId\\` does not correspond to an existing Q\\&A resource, an error is reported that the Q\\&A resource does not exist. Ensure that the \\`cubeId\\` is correct.
+        # >Notice: This parameter is converted to the corresponding Q\&A resource ID for authorization. If a \`cubeId\` does not correspond to an existing Q\&A resource, an error is reported that the Q\&A resource does not exist. Ensure that the \`cubeId\` is correct.
         self.cube_ids = cube_ids
         # The expiration time. The default is seven days.
         # Format: 2099-12-31
         self.expire_day = expire_day
         # An array of analysis subject IDs. Separate multiple IDs with commas.
         self.llm_cube_themes = llm_cube_themes
-        # An array of Q\\&A resource IDs. Separate multiple IDs with commas.
+        # An array of Q\&A resource IDs. Separate multiple IDs with commas.
         self.llm_cubes = llm_cubes
         # The operation type. Valid values:
         # 
@@ -33,7 +33,7 @@ class SmartqAuthorizeRequest(DaraModel):
         # This parameter is required.
         self.operation_type = operation_type
         # An array of user IDs. Separate multiple IDs with commas.
-        # >Notice: The number of user IDs × (the number of Q\\&A resources + the number of analysis subjects) in a single request cannot exceed 100.
+        # >Notice: The number of user IDs × (the number of Q\&A resources + the number of analysis subjects) in a single request cannot exceed 100.
         # 
         # This parameter is required.
         self.user_ids = user_ids

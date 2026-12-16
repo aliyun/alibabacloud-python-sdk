@@ -14,7 +14,7 @@ class AddUserTagMetaRequest(DaraModel):
         self.tag_description = tag_description
         # The tag name. Format requirements:
         # - The maximum length is 50 characters.
-        # - Only Chinese characters, English letters, digits, and the /\\|[]() symbols are allowed.
+        # - Only Chinese characters, English letters, digits, and the /\|[]() symbols are allowed.
         # 
         # This parameter is required.
         self.tag_name = tag_name

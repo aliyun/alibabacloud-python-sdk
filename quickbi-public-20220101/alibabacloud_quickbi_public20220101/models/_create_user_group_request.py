@@ -22,7 +22,7 @@ class CreateUserGroupRequest(DaraModel):
         # The description of the user group.
         # 
         # *   Format verification: Maximum length 255
-        # *   Special format verification: Chinese and English digits_ \\ / | () ] [
+        # *   Special format verification: Chinese and English digits_ \ / | () ] [
         self.user_group_description = user_group_description
         # The unique ID of the user group.
         # 
@@ -32,7 +32,7 @@ class CreateUserGroupRequest(DaraModel):
         # The name of the RAM user group.
         # 
         # *   Format verification: Maximum length 255
-        # *   Special format verification: Chinese and English digits_ \\ / | () ] [
+        # *   Special format verification: Chinese and English digits_ \ / | () ] [
         # 
         # This parameter is required.
         self.user_group_name = user_group_name

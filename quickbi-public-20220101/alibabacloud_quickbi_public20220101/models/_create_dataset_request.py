@@ -28,7 +28,7 @@ class CreateDatasetRequest(DaraModel):
         # 
         # This parameter is required.
         self.user_define_cube_name = user_define_cube_name
-        # The user ID of a Quick BI user who has permissions to create datasets. This is not your Alibaba Cloud account ID. To obtain the user ID, call the [QueryUserInfoByAccount](https://next.api.aliyun.com/api/quickbi-public/2022-01-01/QueryUserInfoByAccount?spm=api-workbench.api_explorer.0.0.672f50daGq9ooV\\&params=%7B%7D\\&tab=DOC\\&sdkStyle=old\\&RegionId=cn-hangzhou) operation.
+        # The user ID of a Quick BI user who has permissions to create datasets. This is not your Alibaba Cloud account ID. To obtain the user ID, call the [QueryUserInfoByAccount](https://next.api.aliyun.com/api/quickbi-public/2022-01-01/QueryUserInfoByAccount?spm=api-workbench.api_explorer.0.0.672f50daGq9ooV\&params=%7B%7D\&tab=DOC\&sdkStyle=old\&RegionId=cn-hangzhou) operation.
         # 
         # This parameter is required.
         self.user_id = user_id

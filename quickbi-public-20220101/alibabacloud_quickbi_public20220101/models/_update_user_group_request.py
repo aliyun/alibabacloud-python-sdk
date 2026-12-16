@@ -14,7 +14,7 @@ class UpdateUserGroupRequest(DaraModel):
         # The description of the user group.
         # 
         # *   Format verification: Maximum length 255
-        # *   Special format verification: Chinese and English digits_ \\ / | () ] [
+        # *   Special format verification: Chinese and English digits_ \ / | () ] [
         self.user_group_description = user_group_description
         # The ID of the user group.
         # 
@@ -23,7 +23,7 @@ class UpdateUserGroupRequest(DaraModel):
         # The name of the user group.
         # 
         # *   Format verification: Maximum length 255
-        # *   Special format verification: Chinese and English digits_ \\ / | () ] [
+        # *   Special format verification: Chinese and English digits_ \ / | () ] [
         self.user_group_name = user_group_name
 
     def validate(self):

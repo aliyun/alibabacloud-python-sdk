@@ -1,3 +1,8 @@
+2026-12-16 Version: 1.21.0
+- Support API QueryUserCreditUsage.
+- Support API SetUserCreditLimit.
+
+
 2026-11-19 Version: 1.20.0
 - Support API GetPersonalICode.
 - Support API UpdatePersonalICode.

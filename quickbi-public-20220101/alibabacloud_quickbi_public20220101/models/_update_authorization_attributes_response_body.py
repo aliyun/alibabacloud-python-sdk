@@ -13,12 +13,12 @@ class UpdateAuthorizationAttributesResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The execution result of the operation. Valid values:
+        # The execution result of the API operation. Valid values:
         # 
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The execution succeeded.
+        # - false: The execution failed.
         self.result = result
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

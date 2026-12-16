@@ -48,7 +48,7 @@ class AddUserRequest(DaraModel):
         # The nickname of the Alibaba Cloud account.
         # 
         # - Format check: The maximum length is 50 characters.
-        # - Special character validation: Chinese characters, English characters, digits, _ \\ / | () ] [
+        # - Special character validation: Chinese characters, English characters, digits, _ \ / | () ] [
         # 
         # This parameter is required.
         self.nick_name = nick_name

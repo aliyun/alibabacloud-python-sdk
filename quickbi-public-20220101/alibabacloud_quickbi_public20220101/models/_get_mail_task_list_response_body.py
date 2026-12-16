@@ -14,14 +14,12 @@ class GetMailTaskListResponseBody(DaraModel):
         result: main_models.GetMailTaskListResponseBodyResult = None,
         success: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The paging information for the tracking tasks.
+        # The pagination information of the subscription tasks.
         self.result = result
-        # Indicates whether the request was successful. Valid values:
-        # 
-        # - true: The request was successful.
-        # 
+        # Specifies whether the request is successful. Valid values:
+        # - true: The request succeeded.
         # - false: The request failed.
         self.success = success
 
@@ -70,15 +68,15 @@ class GetMailTaskListResponseBodyResult(DaraModel):
         total_num: int = None,
         total_pages: int = None,
     ):
-        # An array of tracking task models.
+        # The array of subscription task information models.
         self.data = data
-        # The next page number. A value of null or 0 indicates that there is no next page.
+        # The next page number. A value of NULL or 0 indicates that there is no next page.
         self.next = next
         # The page number.
         self.page_num = page_num
-        # The number of entries per page that was set for the request.
+        # The number of entries per page specified in the request.
         self.page_size = page_size
-        # The previous page number. A value of null or 0 indicates that there is no previous page.
+        # The previous page number. A value of NULL or 0 indicates that there is no previous page.
         self.pre = pre
         # The total number of entries.
         self.total_num = total_num
@@ -162,15 +160,13 @@ class GetMailTaskListResponseBodyResultData(DaraModel):
         self.biz_owner_name = biz_owner_name
         # The user ID of the owner.
         self.biz_owner_user_id = biz_owner_user_id
-        # The mail ID of the tracking task.
+        # The mail ID of the subscription task.
         self.mail_id = mail_id
-        # Indicates whether the task is paused.
-        # 
+        # Specifies whether the task is paused. Valid values:
         # - true: The task is paused.
-        # 
         # - false: The task is not paused.
         self.paused = paused
-        # The name of the tracking task.
+        # The name of the subscription task.
         self.subscribe_name = subscribe_name
 
     def validate(self):

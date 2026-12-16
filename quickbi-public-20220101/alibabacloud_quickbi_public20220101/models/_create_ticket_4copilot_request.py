@@ -15,7 +15,7 @@ class CreateTicket4CopilotRequest(DaraModel):
         user_id: str = None,
     ):
         # The name of the user account.
-        # >Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+        # >Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
         self.account_name = account_name
         # The type of the user account:
         # 
@@ -55,13 +55,13 @@ class CreateTicket4CopilotRequest(DaraModel):
         # 
         # - Maximum: 99,999.
         # 
-        # Each access decrements the ticket\\"s usage count by one.
+        # Each access decrements the ticket\"s usage count by one.
         self.ticket_num = ticket_num
         # The ID of the Quick BI user. This is not your Alibaba Cloud account ID. Call the QueryUserInfoByAccount operation to obtain the user ID. Example: `fe67f61a35a94b7da1a34ba174a7****`.
         # 
         # >Notice: 
         # 
-        # Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+        # Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
         self.user_id = user_id
 
     def validate(self):

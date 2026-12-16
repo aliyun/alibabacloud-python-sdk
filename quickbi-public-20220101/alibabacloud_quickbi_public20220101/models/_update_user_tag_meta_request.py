@@ -17,7 +17,7 @@ class UpdateUserTagMetaRequest(DaraModel):
         # 
         # This parameter is required.
         self.tag_id = tag_id
-        # The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \\, |, [, ], (, and ) symbols are allowed.
+        # The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \, |, [, ], (, and ) symbols are allowed.
         # 
         # This parameter is required.
         self.tag_name = tag_name

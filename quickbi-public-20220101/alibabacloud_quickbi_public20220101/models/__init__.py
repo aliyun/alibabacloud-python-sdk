@@ -324,6 +324,9 @@ from ._query_ticket_info_response import QueryTicketInfoResponse
 from ._query_user_by_mobile_account_request import QueryUserByMobileAccountRequest
 from ._query_user_by_mobile_account_response_body import QueryUserByMobileAccountResponseBody
 from ._query_user_by_mobile_account_response import QueryUserByMobileAccountResponse
+from ._query_user_credit_usage_request import QueryUserCreditUsageRequest
+from ._query_user_credit_usage_response_body import QueryUserCreditUsageResponseBody
+from ._query_user_credit_usage_response import QueryUserCreditUsageResponse
 from ._query_user_group_list_by_parent_id_request import QueryUserGroupListByParentIdRequest
 from ._query_user_group_list_by_parent_id_response_body import QueryUserGroupListByParentIdResponseBody
 from ._query_user_group_list_by_parent_id_response import QueryUserGroupListByParentIdResponse
@@ -380,6 +383,9 @@ from ._set_data_level_permission_rule_config_response import SetDataLevelPermiss
 from ._set_data_level_permission_white_list_request import SetDataLevelPermissionWhiteListRequest
 from ._set_data_level_permission_white_list_response_body import SetDataLevelPermissionWhiteListResponseBody
 from ._set_data_level_permission_white_list_response import SetDataLevelPermissionWhiteListResponse
+from ._set_user_credit_limit_request import SetUserCreditLimitRequest
+from ._set_user_credit_limit_response_body import SetUserCreditLimitResponseBody
+from ._set_user_credit_limit_response import SetUserCreditLimitResponse
 from ._smartq_auth_transfer_request import SmartqAuthTransferRequest
 from ._smartq_auth_transfer_response_body import SmartqAuthTransferResponseBody
 from ._smartq_auth_transfer_response import SmartqAuthTransferResponse
@@ -544,6 +550,8 @@ from ._query_shares_to_user_list_response_body import QuerySharesToUserListRespo
 from ._query_smartq_permission_by_cube_id_response_body import QuerySmartqPermissionByCubeIdResponseBodyResult
 from ._query_ticket_info_response_body import QueryTicketInfoResponseBodyResult
 from ._query_user_by_mobile_account_response_body import QueryUserByMobileAccountResponseBodyResult
+from ._query_user_credit_usage_response_body import QueryUserCreditUsageResponseBodyResultRecords
+from ._query_user_credit_usage_response_body import QueryUserCreditUsageResponseBodyResult
 from ._query_user_group_list_by_parent_id_response_body import QueryUserGroupListByParentIdResponseBodyResult
 from ._query_user_group_member_response_body import QueryUserGroupMemberResponseBodyResult
 from ._query_user_info_by_account_response_body import QueryUserInfoByAccountResponseBodyResult
@@ -569,6 +577,8 @@ from ._query_workspace_role_config_response_body import QueryWorkspaceRoleConfig
 from ._query_workspace_user_list_response_body import QueryWorkspaceUserListResponseBodyResultDataRole
 from ._query_workspace_user_list_response_body import QueryWorkspaceUserListResponseBodyResultData
 from ._query_workspace_user_list_response_body import QueryWorkspaceUserListResponseBodyResult
+from ._set_user_credit_limit_response_body import SetUserCreditLimitResponseBodyResultFailedList
+from ._set_user_credit_limit_response_body import SetUserCreditLimitResponseBodyResult
 from ._smartq_authorize_response_body import SmartqAuthorizeResponseBodyResult
 from ._smartq_query_ability_response_body import SmartqQueryAbilityResponseBodyResultMetaType
 from ._smartq_query_ability_response_body import SmartqQueryAbilityResponseBodyResultValues
@@ -899,6 +909,9 @@ __all__ = [
     QueryUserByMobileAccountRequest,
     QueryUserByMobileAccountResponseBody,
     QueryUserByMobileAccountResponse,
+    QueryUserCreditUsageRequest,
+    QueryUserCreditUsageResponseBody,
+    QueryUserCreditUsageResponse,
     QueryUserGroupListByParentIdRequest,
     QueryUserGroupListByParentIdResponseBody,
     QueryUserGroupListByParentIdResponse,
@@ -955,6 +968,9 @@ __all__ = [
     SetDataLevelPermissionWhiteListRequest,
     SetDataLevelPermissionWhiteListResponseBody,
     SetDataLevelPermissionWhiteListResponse,
+    SetUserCreditLimitRequest,
+    SetUserCreditLimitResponseBody,
+    SetUserCreditLimitResponse,
     SmartqAuthTransferRequest,
     SmartqAuthTransferResponseBody,
     SmartqAuthTransferResponse,
@@ -1119,6 +1135,8 @@ __all__ = [
     QuerySmartqPermissionByCubeIdResponseBodyResult,
     QueryTicketInfoResponseBodyResult,
     QueryUserByMobileAccountResponseBodyResult,
+    QueryUserCreditUsageResponseBodyResultRecords,
+    QueryUserCreditUsageResponseBodyResult,
     QueryUserGroupListByParentIdResponseBodyResult,
     QueryUserGroupMemberResponseBodyResult,
     QueryUserInfoByAccountResponseBodyResult,
@@ -1144,6 +1162,8 @@ __all__ = [
     QueryWorkspaceUserListResponseBodyResultDataRole,
     QueryWorkspaceUserListResponseBodyResultData,
     QueryWorkspaceUserListResponseBodyResult,
+    SetUserCreditLimitResponseBodyResultFailedList,
+    SetUserCreditLimitResponseBodyResult,
     SmartqAuthorizeResponseBodyResult,
     SmartqQueryAbilityResponseBodyResultMetaType,
     SmartqQueryAbilityResponseBodyResultValues,

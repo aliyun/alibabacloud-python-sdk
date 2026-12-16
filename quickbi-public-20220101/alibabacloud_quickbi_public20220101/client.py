@@ -8390,6 +8390,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.query_user_by_mobile_account_with_options_async(request, runtime)
 
+    def query_user_credit_usage_with_options(
+        self,
+        request: main_models.QueryUserCreditUsageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryUserCreditUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.user_group_ids):
+            query['UserGroupIds'] = request.user_group_ids
+        if not DaraCore.is_null(request.user_ids):
+            query['UserIds'] = request.user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryUserCreditUsage',
+            version = '2022-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryUserCreditUsageResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_user_credit_usage_with_options_async(
+        self,
+        request: main_models.QueryUserCreditUsageRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryUserCreditUsageResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.user_group_ids):
+            query['UserGroupIds'] = request.user_group_ids
+        if not DaraCore.is_null(request.user_ids):
+            query['UserIds'] = request.user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryUserCreditUsage',
+            version = '2022-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryUserCreditUsageResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_user_credit_usage(
+        self,
+        request: main_models.QueryUserCreditUsageRequest,
+    ) -> main_models.QueryUserCreditUsageResponse:
+        runtime = RuntimeOptions()
+        return self.query_user_credit_usage_with_options(request, runtime)
+
+    async def query_user_credit_usage_async(
+        self,
+        request: main_models.QueryUserCreditUsageRequest,
+    ) -> main_models.QueryUserCreditUsageResponse:
+        runtime = RuntimeOptions()
+        return await self.query_user_credit_usage_with_options_async(request, runtime)
+
     def query_user_group_list_by_parent_id_with_options(
         self,
         request: main_models.QueryUserGroupListByParentIdRequest,
@@ -9771,6 +9853,84 @@ class Client(OpenApiClient):
     ) -> main_models.SetDataLevelPermissionWhiteListResponse:
         runtime = RuntimeOptions()
         return await self.set_data_level_permission_white_list_with_options_async(request, runtime)
+
+    def set_user_credit_limit_with_options(
+        self,
+        request: main_models.SetUserCreditLimitRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetUserCreditLimitResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.credit_limit):
+            query['CreditLimit'] = request.credit_limit
+        if not DaraCore.is_null(request.user_group_ids):
+            query['UserGroupIds'] = request.user_group_ids
+        if not DaraCore.is_null(request.user_ids):
+            query['UserIds'] = request.user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetUserCreditLimit',
+            version = '2022-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetUserCreditLimitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_user_credit_limit_with_options_async(
+        self,
+        request: main_models.SetUserCreditLimitRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetUserCreditLimitResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.credit_limit):
+            query['CreditLimit'] = request.credit_limit
+        if not DaraCore.is_null(request.user_group_ids):
+            query['UserGroupIds'] = request.user_group_ids
+        if not DaraCore.is_null(request.user_ids):
+            query['UserIds'] = request.user_ids
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetUserCreditLimit',
+            version = '2022-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetUserCreditLimitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_user_credit_limit(
+        self,
+        request: main_models.SetUserCreditLimitRequest,
+    ) -> main_models.SetUserCreditLimitResponse:
+        runtime = RuntimeOptions()
+        return self.set_user_credit_limit_with_options(request, runtime)
+
+    async def set_user_credit_limit_async(
+        self,
+        request: main_models.SetUserCreditLimitRequest,
+    ) -> main_models.SetUserCreditLimitResponse:
+        runtime = RuntimeOptions()
+        return await self.set_user_credit_limit_with_options_async(request, runtime)
 
     def smartq_auth_transfer_with_options(
         self,

@@ -16,8 +16,8 @@ class CreateTicket4AiProResponseBody(DaraModel):
         # The embedding ticket.
         self.result = result
         # Indicates whether the request is successful. Valid values:
-        # - true: Successful.
-        # - false: Failed.
+        # - true: The request is successful.
+        # - false: The request fails.
         self.success = success
 
     def validate(self):

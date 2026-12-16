@@ -13,7 +13,7 @@ class ListWorkspaceRoleUsersRequest(DaraModel):
         role_id: int = None,
         workspace_id: str = None,
     ):
-        # Keyword for the user\\"s nickname.
+        # Keyword for the user\"s nickname.
         self.keyword = keyword
         # Current page number for pagination:
         # 

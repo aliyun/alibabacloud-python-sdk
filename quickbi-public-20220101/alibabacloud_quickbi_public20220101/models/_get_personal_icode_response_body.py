@@ -14,7 +14,7 @@ class GetPersonalICodeResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The AccessKey model.
+        # The AK model.
         self.result = result
         # Indicates whether the request is successful. Valid values:
         # 
@@ -67,7 +67,7 @@ class GetPersonalICodeResponseBodyResult(DaraModel):
         self.icode = icode
         # AK
         self.icode_key = icode_key
-        # The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.
+        # The AK type. Currently, only the value 1 is supported, which indicates a personal AK.
         self.type = type
 
     def validate(self):

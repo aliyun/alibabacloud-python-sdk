@@ -13,7 +13,7 @@ class CreateUserGroupResponseBody(DaraModel):
     ):
         # The ID of the request.
         self.request_id = request_id
-        # The ID of the added user group is returned. An empty string \\"\\" is returned if the add fails.
+        # The ID of the added user group is returned. An empty string \"\" is returned if the add fails.
         self.result = result
         # Indicates whether the request is successful. Valid values:
         # 

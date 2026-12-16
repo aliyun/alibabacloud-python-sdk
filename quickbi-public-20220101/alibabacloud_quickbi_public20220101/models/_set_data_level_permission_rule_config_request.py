@@ -30,7 +30,7 @@ class SetDataLevelPermissionRuleConfigRequest(DaraModel):
         # "ruleContentModel": {
         # "ruleContentType": "ROW_FIELD", // Type of the row and column permission rule
         # "ruleContentJson": "{"conditionNode":{"caption":"Period","isMeasure":false,"pathId":"7d3b***bc6","relationOperator":"not-null","name":"7d3b***&#x62;c6","value":{"value":[""],"valueType":"ENUM"}}}", // JSON string of the rule
-        # "ruleOriginConfigJson": "{"operator":"and","operands":[{"labelName":"Period","isValid":true,"uniqueId":"5","fieldId":"7d3b\\*\\*\\*bc6","error":false,"fieldType":"string","defaultValue":{"selectType":"condition","value":{"conditionOp":"not-null","conditionValue":""},"valueType":"ENUM"}}],"isRelation":true}" // JSON result used by the frontend template (specific to row-level permissions)
+        # "ruleOriginConfigJson": "{"operator":"and","operands":[{"labelName":"Period","isValid":true,"uniqueId":"5","fieldId":"7d3b\*\*\*bc6","error":false,"fieldType":"string","defaultValue":{"selectType":"condition","value":{"conditionOp":"not-null","conditionValue":""},"valueType":"ENUM"}}],"isRelation":true}" // JSON result used by the frontend template (specific to row-level permissions)
         # }
         # }
         # 
