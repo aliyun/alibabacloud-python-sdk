@@ -17,23 +17,26 @@ class AggregateAppDatabaseRecordsShrinkRequest(DaraModel):
         mode: str = None,
         table: str = None,
     ):
-        # The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.
+        # The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.
         self.biz_id = biz_id
         # The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.
         self.distinct_field = distinct_field
-        # The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.
+        # The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).
         self.filters_shrink = filters_shrink
         # The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.
         self.group_by_shrink = group_by_shrink
         # Specifies whether to include soft-deleted primary records. Default value: false.
         self.include_deleted = include_deleted
-        # The maximum number of rows to return in the statistics result. The maximum value is 2000.
+        # The maximum number of rows to return in the aggregation results. Maximum value: 2000.
         self.limit = limit
         # The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.
         self.metrics_shrink = metrics_shrink
-        # The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.
+        # The statistical method. Valid values:
+        # - group_agg: Performs grouping and aggregation by field.
+        # - distinct_values: Queries values to deduplicate.
+        # - jsonb_specs_summary: Summarizes product specifications.
         self.mode = mode
-        # The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.
+        # The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
         self.table = table
 
     def validate(self):

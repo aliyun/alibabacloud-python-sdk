@@ -18,11 +18,11 @@ class BatchUpsertAppDatabaseRecordsResponseBody(DaraModel):
     ):
         # The error code returned when the request fails.
         self.code = code
-        # The result of batch creating or updating site content records.
+        # The results of batch creating or updating site content records.
         self.data = data
         # The error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
         # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
         self.success = success
@@ -84,9 +84,9 @@ class BatchUpsertAppDatabaseRecordsResponseBodyData(DaraModel):
     ):
         # The number of records that failed to be processed.
         self.failed_count = failed_count
-        # The processing result of each record. You can locate the input record by its original index and determine whether the operation was successful based on the status.
+        # The processing results of individual records. Locate the input record by the original sequence number and determine whether it was successful based on the status.
         self.results = results
-        # The number of records skipped based on the processing policy.
+        # The number of records skipped according to the processing strategy.
         self.skipped_count = skipped_count
         # The number of records that were successfully created or updated.
         self.success_count = success_count

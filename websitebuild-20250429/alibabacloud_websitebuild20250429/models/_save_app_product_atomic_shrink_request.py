@@ -17,23 +17,23 @@ class SaveAppProductAtomicShrinkRequest(DaraModel):
         skus_shrink: str = None,
         sync_mode: str = None,
     ):
-        # The business ID of the target site. Use a site that the current account has permissions to manage and where the standard CMS is initialized.
+        # The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.
         self.biz_id = biz_id
-        # The list of category UUIDs to associate with the product.
+        # The list of product category UUIDs to associate.
         self.category_ids_shrink = category_ids_shrink
-        # The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.
+        # The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.
         self.client_token = client_token
         # Required when modifying a versioned record. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
         self.expected_revision = expected_revision
-        # The synchronization identifier of the product in the external system, used for subsequent lookups by business key.
+        # The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.
         self.external_sync_key = external_sync_key
-        # The writable fields of the product primary record. When creating a product, provide at least the title and slug.
+        # The writable fields of the product main record. Provide at least the title and slug when creating a product.
         self.product_shrink = product_shrink
         # The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a product.
         self.product_id = product_id
         # The product specification details. Each object describes a SKU and uses fields such as sku_code, spec_key, and price.
         self.skus_shrink = skus_shrink
-        # The synchronization mode for child items. Use patch_children for partial updates and replace_children for full replacements. Provide all child items when performing a full replacement.
+        # The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.
         self.sync_mode = sync_mode
 
     def validate(self):

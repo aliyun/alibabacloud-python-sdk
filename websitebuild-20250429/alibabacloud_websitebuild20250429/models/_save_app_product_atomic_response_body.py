@@ -18,11 +18,11 @@ class SaveAppProductAtomicResponseBody(DaraModel):
     ):
         # The error code returned when the request fails.
         self.code = code
-        # The result of saving the product along with its categories and specifications in a single transaction.
+        # The result of saving the product, its categories, and its specifications in a single transaction.
         self.data = data
         # The error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used for troubleshooting.
+        # The unique identifier of the request. You can use this ID for troubleshooting.
         self.request_id = request_id
         # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
         self.success = success
@@ -82,15 +82,15 @@ class SaveAppProductAtomicResponseBodyData(DaraModel):
         product_skus: List[Dict[str, Any]] = None,
         revision: int = None,
     ):
-        # Indicates whether a new record was created.
+        # Indicates whether a record was created.
         self.created = created
-        # The saved product primary record.
+        # The saved product main record.
         self.product = product
-        # The product-category association records returned by this save operation.
+        # The product-category association records returned in this save operation.
         self.product_category_links = product_category_links
-        # The SKU records returned by this save operation.
+        # The SKU records returned in this save operation.
         self.product_skus = product_skus
-        # The record version number after the operation is completed, which can be used for the next version check.
+        # The record version number after the operation is completed. You can use this version number for the next version check.
         self.revision = revision
 
     def validate(self):

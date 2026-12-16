@@ -18,7 +18,7 @@ class AggregateAppDatabaseRecordsResponseBody(DaraModel):
     ):
         # The error code returned when the request fails.
         self.code = code
-        # The statistics result of the site content records.
+        # The aggregation results of the site content records.
         self.data = data
         # The error message returned when the request fails.
         self.message = message
