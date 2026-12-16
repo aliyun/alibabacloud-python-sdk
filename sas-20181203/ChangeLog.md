@@ -1,3 +1,57 @@
+2026-12-16 Version: 12.2.0
+- Support API AddOrUpdateAutoFixConfig.
+- Support API CreateFileDetectCustomRule.
+- Support API CreateUserClaw.
+- Support API CreateUserTicket.
+- Support API DeleteUserClaw.
+- Support API DescribeAiBomSummary.
+- Support API DescribeAssetList.
+- Support API DescribeAttestor.
+- Support API DescribeAutoFixConfig.
+- Support API DescribeAutoFixVulList.
+- Support API DescribeBinarySecurityPolicy.
+- Support API DescribeImageList.
+- Support API DescribeMonitorAccountInfo.
+- Support API DescribeOperateInfo.
+- Support API DescribeRdGlobalConfig.
+- Support API DescribeSasAssetStatisticsColumn.
+- Support API DescribeSasLeftCondition.
+- Support API DescribeVulAiAssessmentResults.
+- Support API DescribeWebLockEvents.
+- Support API ExecBackupClientTask.
+- Support API ExportCspmAiReport.
+- Support API GenerateRdGlobalOnceTask.
+- Support API GenerateUploadFileInfo.
+- Support API GetAttackSurfaceStatistics.
+- Support API GetCspmAiReportExportInfo.
+- Support API GetFeedbackInfo.
+- Support API GetFeedbackSummary.
+- Support API GetRdGlobalOnceTaskResultInfo.
+- Support API GetVendorModulesPermission.
+- Support API InitSasModuleRule.
+- Support API InitSasPostPaidAsync.
+- Support API ListAiBom.
+- Support API ListAssetSelectionTargetSupportStatus.
+- Support API ListAttackSurfacePathEvent.
+- Support API ListChokePointNode.
+- Support API ListDiscoveryAssets.
+- Support API ListFeedback.
+- Support API ListFileDetectCustomEventName.
+- Support API ListPluginSupportKernelStatus.
+- Support API ListRiskAttackSurfaceAssets.
+- Support API ListUserClawInstance.
+- Support API ModifyModuleConfig.
+- Support API ModifyMonitorAccountsMode.
+- Support API ModifyRdGlobalConfig.
+- Support API OpenTrialPackage.
+- Support API SubmitCspmAiReport.
+- Support API UninstallAegis.
+- Support API UpdateAccountLabel.
+- Support API UpdateAutoFixConfigStatus.
+- Support API UpdateCaasmAssetStatus.
+- Support API UpdateUserClaw.
+
+
 2026-12-15 Version: 12.1.5
 - Update API DescribeImageCriteria: add request parameters CriteriaScene.
 - Update API DescribeImageInstances: add request parameters SortField.
