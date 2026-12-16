@@ -25,19 +25,33 @@ class SubmitImageGenerationTaskForPartnerResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
+        # The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.
         self.access_denied_detail = access_denied_detail
+        # Indicates whether the caller is allowed to retry the current request.
         self.allow_retry = allow_retry
+        # The name of the application that generated the error code.
         self.app_name = app_name
+        # The dynamic error code returned by the platform to supplement the specific error.
         self.dynamic_code = dynamic_code
+        # The dynamic error message used to replace parameter placeholders in the error message.
         self.dynamic_message = dynamic_message
+        # The list of error parameters returned to describe the parameters involved in the error.
         self.error_args = error_args
+        # The error code returned when the request fails. This parameter is empty when the request is successful.
         self.error_code = error_code
+        # The error message returned when the request fails. This parameter is empty when the request is successful.
         self.error_msg = error_msg
+        # The business response data, which includes the ID, status, and total number of accepted images of the accepted task.
         self.module = module
+        # The unique identifier of the request, which is used to locate and troubleshoot call issues.
         self.request_id = request_id
+        # The root cause error code used to troubleshoot downstream or internal service exceptions.
         self.root_error_code = root_error_code
+        # The root cause error message used to troubleshoot downstream or internal service exceptions.
         self.root_error_msg = root_error_msg
+        # Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.
         self.success = success
+        # The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.
         self.synchro = synchro
 
     def validate(self):
@@ -147,8 +161,11 @@ class SubmitImageGenerationTaskForPartnerResponseBodyModule(DaraModel):
         task_id: str = None,
         total_count: int = None,
     ):
+        # The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.
         self.status = status
+        # The UUID of the persisted task. Idempotent replay uses the original ID for querying.
         self.task_id = task_id
+        # The original total number of accepted images, ranging from 1 to 10. This number does not decrease due to generation failures.
         self.total_count = total_count
 
     def validate(self):

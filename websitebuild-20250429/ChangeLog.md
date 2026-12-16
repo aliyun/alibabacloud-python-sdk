@@ -1,3 +1,15 @@
+2026-12-16 Version: 2.43.0
+- Support API AggregateAppDatabaseRecords.
+- Support API BatchUpdateAppDatabaseRecords.
+- Support API BatchUpsertAppDatabaseRecords.
+- Support API CreateAppDatabaseRecord.
+- Support API DeleteAppDatabaseRecord.
+- Support API GetAppDatabaseRecord.
+- Support API QueryAppDatabaseRecords.
+- Support API SaveAppProductAtomic.
+- Support API UpdateAppDatabaseRecord.
+
+
 2026-12-15 Version: 2.42.0
 - Support API CreateDesignLoginTicketForPartner.
 - Support API GetAppServiceForPartner.

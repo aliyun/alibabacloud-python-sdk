@@ -139,6 +139,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.add_app_login_method_with_options_async(request, runtime)
 
+    def aggregate_app_database_records_with_options(
+        self,
+        tmp_req: main_models.AggregateAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AggregateAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.AggregateAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.group_by):
+            request.group_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.group_by, 'GroupBy', 'json')
+        if not DaraCore.is_null(tmp_req.metrics):
+            request.metrics_shrink = Utils.array_to_string_with_specified_style(tmp_req.metrics, 'Metrics', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.distinct_field):
+            query['DistinctField'] = request.distinct_field
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            query['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.metrics_shrink):
+            query['Metrics'] = request.metrics_shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AggregateAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AggregateAppDatabaseRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def aggregate_app_database_records_with_options_async(
+        self,
+        tmp_req: main_models.AggregateAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AggregateAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.AggregateAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.group_by):
+            request.group_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.group_by, 'GroupBy', 'json')
+        if not DaraCore.is_null(tmp_req.metrics):
+            request.metrics_shrink = Utils.array_to_string_with_specified_style(tmp_req.metrics, 'Metrics', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.distinct_field):
+            query['DistinctField'] = request.distinct_field
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            query['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.metrics_shrink):
+            query['Metrics'] = request.metrics_shrink
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AggregateAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AggregateAppDatabaseRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def aggregate_app_database_records(
+        self,
+        request: main_models.AggregateAppDatabaseRecordsRequest,
+    ) -> main_models.AggregateAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.aggregate_app_database_records_with_options(request, runtime)
+
+    async def aggregate_app_database_records_async(
+        self,
+        request: main_models.AggregateAppDatabaseRecordsRequest,
+    ) -> main_models.AggregateAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.aggregate_app_database_records_with_options_async(request, runtime)
+
     def allocate_supabase_for_admin_with_options(
         self,
         request: main_models.AllocateSupabaseForAdminRequest,
@@ -466,6 +584,218 @@ class Client(OpenApiClient):
     ) -> main_models.BatchCheckResourceMeasureResponse:
         runtime = RuntimeOptions()
         return await self.batch_check_resource_measure_with_options_async(request, runtime)
+
+    def batch_update_app_database_records_with_options(
+        self,
+        tmp_req: main_models.BatchUpdateAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUpdateAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.BatchUpdateAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.expected_revisions):
+            request.expected_revisions_shrink = Utils.array_to_string_with_specified_style(tmp_req.expected_revisions, 'ExpectedRevisions', 'json')
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.ids):
+            request.ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ids, 'Ids', 'json')
+        if not DaraCore.is_null(tmp_req.patch):
+            request.patch_shrink = Utils.array_to_string_with_specified_style(tmp_req.patch, 'Patch', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.expected_revisions_shrink):
+            query['ExpectedRevisions'] = request.expected_revisions_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.ids_shrink):
+            query['Ids'] = request.ids_shrink
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.patch_shrink):
+            query['Patch'] = request.patch_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUpdateAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUpdateAppDatabaseRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_update_app_database_records_with_options_async(
+        self,
+        tmp_req: main_models.BatchUpdateAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUpdateAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.BatchUpdateAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.expected_revisions):
+            request.expected_revisions_shrink = Utils.array_to_string_with_specified_style(tmp_req.expected_revisions, 'ExpectedRevisions', 'json')
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.ids):
+            request.ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.ids, 'Ids', 'json')
+        if not DaraCore.is_null(tmp_req.patch):
+            request.patch_shrink = Utils.array_to_string_with_specified_style(tmp_req.patch, 'Patch', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.expected_revisions_shrink):
+            query['ExpectedRevisions'] = request.expected_revisions_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.ids_shrink):
+            query['Ids'] = request.ids_shrink
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.patch_shrink):
+            query['Patch'] = request.patch_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUpdateAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUpdateAppDatabaseRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_update_app_database_records(
+        self,
+        request: main_models.BatchUpdateAppDatabaseRecordsRequest,
+    ) -> main_models.BatchUpdateAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.batch_update_app_database_records_with_options(request, runtime)
+
+    async def batch_update_app_database_records_async(
+        self,
+        request: main_models.BatchUpdateAppDatabaseRecordsRequest,
+    ) -> main_models.BatchUpdateAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_update_app_database_records_with_options_async(request, runtime)
+
+    def batch_upsert_app_database_records_with_options(
+        self,
+        tmp_req: main_models.BatchUpsertAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUpsertAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.BatchUpsertAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.records):
+            request.records_shrink = Utils.array_to_string_with_specified_style(tmp_req.records, 'Records', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.conflict_key):
+            query['ConflictKey'] = request.conflict_key
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.on_existing):
+            query['OnExisting'] = request.on_existing
+        if not DaraCore.is_null(request.records_shrink):
+            query['Records'] = request.records_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUpsertAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUpsertAppDatabaseRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_upsert_app_database_records_with_options_async(
+        self,
+        tmp_req: main_models.BatchUpsertAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUpsertAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.BatchUpsertAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.records):
+            request.records_shrink = Utils.array_to_string_with_specified_style(tmp_req.records, 'Records', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.conflict_key):
+            query['ConflictKey'] = request.conflict_key
+        if not DaraCore.is_null(request.limit):
+            query['Limit'] = request.limit
+        if not DaraCore.is_null(request.on_existing):
+            query['OnExisting'] = request.on_existing
+        if not DaraCore.is_null(request.records_shrink):
+            query['Records'] = request.records_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUpsertAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUpsertAppDatabaseRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_upsert_app_database_records(
+        self,
+        request: main_models.BatchUpsertAppDatabaseRecordsRequest,
+    ) -> main_models.BatchUpsertAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.batch_upsert_app_database_records_with_options(request, runtime)
+
+    async def batch_upsert_app_database_records_async(
+        self,
+        request: main_models.BatchUpsertAppDatabaseRecordsRequest,
+    ) -> main_models.BatchUpsertAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_upsert_app_database_records_with_options_async(request, runtime)
 
     def bind_app_domain_with_options(
         self,
@@ -1518,6 +1848,96 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAppChatResponse:
         runtime = RuntimeOptions()
         return await self.create_app_chat_with_options_async(request, runtime)
+
+    def create_app_database_record_with_options(
+        self,
+        tmp_req: main_models.CreateAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.CreateAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.record):
+            request.record_shrink = Utils.array_to_string_with_specified_style(tmp_req.record, 'Record', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.record_shrink):
+            query['Record'] = request.record_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAppDatabaseRecordResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_app_database_record_with_options_async(
+        self,
+        tmp_req: main_models.CreateAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.CreateAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.record):
+            request.record_shrink = Utils.array_to_string_with_specified_style(tmp_req.record, 'Record', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.record_shrink):
+            query['Record'] = request.record_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAppDatabaseRecordResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_app_database_record(
+        self,
+        request: main_models.CreateAppDatabaseRecordRequest,
+    ) -> main_models.CreateAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return self.create_app_database_record_with_options(request, runtime)
+
+    async def create_app_database_record_async(
+        self,
+        request: main_models.CreateAppDatabaseRecordRequest,
+    ) -> main_models.CreateAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return await self.create_app_database_record_with_options_async(request, runtime)
 
     def create_app_instance_with_options(
         self,
@@ -2762,6 +3182,92 @@ class Client(OpenApiClient):
     ) -> main_models.CreateRbacRoleResponse:
         runtime = RuntimeOptions()
         return await self.create_rbac_role_with_options_async(request, runtime)
+
+    def delete_app_database_record_with_options(
+        self,
+        request: main_models.DeleteAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAppDatabaseRecordResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.check_references):
+            query['CheckReferences'] = request.check_references
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAppDatabaseRecordResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_app_database_record_with_options_async(
+        self,
+        request: main_models.DeleteAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteAppDatabaseRecordResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.check_references):
+            query['CheckReferences'] = request.check_references
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteAppDatabaseRecordResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_app_database_record(
+        self,
+        request: main_models.DeleteAppDatabaseRecordRequest,
+    ) -> main_models.DeleteAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return self.delete_app_database_record_with_options(request, runtime)
+
+    async def delete_app_database_record_async(
+        self,
+        request: main_models.DeleteAppDatabaseRecordRequest,
+    ) -> main_models.DeleteAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_app_database_record_with_options_async(request, runtime)
 
     def delete_app_domain_certificate_with_options(
         self,
@@ -4496,6 +5002,112 @@ class Client(OpenApiClient):
     ) -> main_models.GetAppConversationLockStatusResponse:
         runtime = RuntimeOptions()
         return await self.get_app_conversation_lock_status_with_options_async(request, runtime)
+
+    def get_app_database_record_with_options(
+        self,
+        tmp_req: main_models.GetAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.GetAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.include):
+            request.include_shrink = Utils.array_to_string_with_specified_style(tmp_req.include, 'Include', 'json')
+        if not DaraCore.is_null(tmp_req.lookup_key):
+            request.lookup_key_shrink = Utils.array_to_string_with_specified_style(tmp_req.lookup_key, 'LookupKey', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.include_shrink):
+            query['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.include_deleted_children):
+            query['IncludeDeletedChildren'] = request.include_deleted_children
+        if not DaraCore.is_null(request.lookup_key_shrink):
+            query['LookupKey'] = request.lookup_key_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppDatabaseRecordResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_app_database_record_with_options_async(
+        self,
+        tmp_req: main_models.GetAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.GetAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.include):
+            request.include_shrink = Utils.array_to_string_with_specified_style(tmp_req.include, 'Include', 'json')
+        if not DaraCore.is_null(tmp_req.lookup_key):
+            request.lookup_key_shrink = Utils.array_to_string_with_specified_style(tmp_req.lookup_key, 'LookupKey', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.include_shrink):
+            query['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.include_deleted_children):
+            query['IncludeDeletedChildren'] = request.include_deleted_children
+        if not DaraCore.is_null(request.lookup_key_shrink):
+            query['LookupKey'] = request.lookup_key_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppDatabaseRecordResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_app_database_record(
+        self,
+        request: main_models.GetAppDatabaseRecordRequest,
+    ) -> main_models.GetAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return self.get_app_database_record_with_options(request, runtime)
+
+    async def get_app_database_record_async(
+        self,
+        request: main_models.GetAppDatabaseRecordRequest,
+    ) -> main_models.GetAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return await self.get_app_database_record_with_options_async(request, runtime)
 
     def get_app_database_table_schemas_with_options(
         self,
@@ -11337,6 +11949,148 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.push_resource_measure_with_options_async(request, runtime)
 
+    def query_app_database_records_with_options(
+        self,
+        tmp_req: main_models.QueryAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.QueryAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.cursor):
+            request.cursor_shrink = Utils.array_to_string_with_specified_style(tmp_req.cursor, 'Cursor', 'json')
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.include):
+            request.include_shrink = Utils.array_to_string_with_specified_style(tmp_req.include, 'Include', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        if not DaraCore.is_null(tmp_req.select):
+            request.select_shrink = Utils.array_to_string_with_specified_style(tmp_req.select, 'Select', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.cursor_shrink):
+            query['Cursor'] = request.cursor_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.include_shrink):
+            query['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.include_deleted_children):
+            query['IncludeDeletedChildren'] = request.include_deleted_children
+        if not DaraCore.is_null(request.need_total):
+            query['NeedTotal'] = request.need_total
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.page):
+            query['Page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.pagination_mode):
+            query['PaginationMode'] = request.pagination_mode
+        if not DaraCore.is_null(request.select_shrink):
+            query['Select'] = request.select_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryAppDatabaseRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def query_app_database_records_with_options_async(
+        self,
+        tmp_req: main_models.QueryAppDatabaseRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.QueryAppDatabaseRecordsResponse:
+        tmp_req.validate()
+        request = main_models.QueryAppDatabaseRecordsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.cursor):
+            request.cursor_shrink = Utils.array_to_string_with_specified_style(tmp_req.cursor, 'Cursor', 'json')
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'Filters', 'json')
+        if not DaraCore.is_null(tmp_req.include):
+            request.include_shrink = Utils.array_to_string_with_specified_style(tmp_req.include, 'Include', 'json')
+        if not DaraCore.is_null(tmp_req.order_by):
+            request.order_by_shrink = Utils.array_to_string_with_specified_style(tmp_req.order_by, 'OrderBy', 'json')
+        if not DaraCore.is_null(tmp_req.select):
+            request.select_shrink = Utils.array_to_string_with_specified_style(tmp_req.select, 'Select', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.cursor_shrink):
+            query['Cursor'] = request.cursor_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            query['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.include_shrink):
+            query['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.include_deleted):
+            query['IncludeDeleted'] = request.include_deleted
+        if not DaraCore.is_null(request.include_deleted_children):
+            query['IncludeDeletedChildren'] = request.include_deleted_children
+        if not DaraCore.is_null(request.need_total):
+            query['NeedTotal'] = request.need_total
+        if not DaraCore.is_null(request.order_by_shrink):
+            query['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.page):
+            query['Page'] = request.page
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.pagination_mode):
+            query['PaginationMode'] = request.pagination_mode
+        if not DaraCore.is_null(request.select_shrink):
+            query['Select'] = request.select_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'QueryAppDatabaseRecords',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.QueryAppDatabaseRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def query_app_database_records(
+        self,
+        request: main_models.QueryAppDatabaseRecordsRequest,
+    ) -> main_models.QueryAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.query_app_database_records_with_options(request, runtime)
+
+    async def query_app_database_records_async(
+        self,
+        request: main_models.QueryAppDatabaseRecordsRequest,
+    ) -> main_models.QueryAppDatabaseRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.query_app_database_records_with_options_async(request, runtime)
+
     def query_inspiration_account_details_with_options(
         self,
         request: main_models.QueryInspirationAccountDetailsRequest,
@@ -14045,6 +14799,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.rollback_app_plugin_version_with_options_async(request, runtime)
 
+    def save_app_product_atomic_with_options(
+        self,
+        tmp_req: main_models.SaveAppProductAtomicRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SaveAppProductAtomicResponse:
+        tmp_req.validate()
+        request = main_models.SaveAppProductAtomicShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.category_ids):
+            request.category_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.category_ids, 'CategoryIds', 'json')
+        if not DaraCore.is_null(tmp_req.product):
+            request.product_shrink = Utils.array_to_string_with_specified_style(tmp_req.product, 'Product', 'json')
+        if not DaraCore.is_null(tmp_req.skus):
+            request.skus_shrink = Utils.array_to_string_with_specified_style(tmp_req.skus, 'Skus', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.category_ids_shrink):
+            query['CategoryIds'] = request.category_ids_shrink
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.external_sync_key):
+            query['ExternalSyncKey'] = request.external_sync_key
+        if not DaraCore.is_null(request.product_shrink):
+            query['Product'] = request.product_shrink
+        if not DaraCore.is_null(request.product_id):
+            query['ProductId'] = request.product_id
+        if not DaraCore.is_null(request.skus_shrink):
+            query['Skus'] = request.skus_shrink
+        if not DaraCore.is_null(request.sync_mode):
+            query['SyncMode'] = request.sync_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SaveAppProductAtomic',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SaveAppProductAtomicResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def save_app_product_atomic_with_options_async(
+        self,
+        tmp_req: main_models.SaveAppProductAtomicRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SaveAppProductAtomicResponse:
+        tmp_req.validate()
+        request = main_models.SaveAppProductAtomicShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.category_ids):
+            request.category_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.category_ids, 'CategoryIds', 'json')
+        if not DaraCore.is_null(tmp_req.product):
+            request.product_shrink = Utils.array_to_string_with_specified_style(tmp_req.product, 'Product', 'json')
+        if not DaraCore.is_null(tmp_req.skus):
+            request.skus_shrink = Utils.array_to_string_with_specified_style(tmp_req.skus, 'Skus', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.category_ids_shrink):
+            query['CategoryIds'] = request.category_ids_shrink
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.external_sync_key):
+            query['ExternalSyncKey'] = request.external_sync_key
+        if not DaraCore.is_null(request.product_shrink):
+            query['Product'] = request.product_shrink
+        if not DaraCore.is_null(request.product_id):
+            query['ProductId'] = request.product_id
+        if not DaraCore.is_null(request.skus_shrink):
+            query['Skus'] = request.skus_shrink
+        if not DaraCore.is_null(request.sync_mode):
+            query['SyncMode'] = request.sync_mode
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SaveAppProductAtomic',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SaveAppProductAtomicResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def save_app_product_atomic(
+        self,
+        request: main_models.SaveAppProductAtomicRequest,
+    ) -> main_models.SaveAppProductAtomicResponse:
+        runtime = RuntimeOptions()
+        return self.save_app_product_atomic_with_options(request, runtime)
+
+    async def save_app_product_atomic_async(
+        self,
+        request: main_models.SaveAppProductAtomicRequest,
+    ) -> main_models.SaveAppProductAtomicResponse:
+        runtime = RuntimeOptions()
+        return await self.save_app_product_atomic_with_options_async(request, runtime)
+
     def save_app_requirement_with_options(
         self,
         request: main_models.SaveAppRequirementRequest,
@@ -15486,6 +16358,100 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateAppCodeResponse:
         runtime = RuntimeOptions()
         return await self.update_app_code_with_options_async(request, runtime)
+
+    def update_app_database_record_with_options(
+        self,
+        tmp_req: main_models.UpdateAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.patch):
+            request.patch_shrink = Utils.array_to_string_with_specified_style(tmp_req.patch, 'Patch', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.patch_shrink):
+            query['Patch'] = request.patch_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAppDatabaseRecordResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_app_database_record_with_options_async(
+        self,
+        tmp_req: main_models.UpdateAppDatabaseRecordRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAppDatabaseRecordResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAppDatabaseRecordShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.patch):
+            request.patch_shrink = Utils.array_to_string_with_specified_style(tmp_req.patch, 'Patch', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.expected_revision):
+            query['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.patch_shrink):
+            query['Patch'] = request.patch_shrink
+        if not DaraCore.is_null(request.table):
+            query['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAppDatabaseRecord',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAppDatabaseRecordResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_app_database_record(
+        self,
+        request: main_models.UpdateAppDatabaseRecordRequest,
+    ) -> main_models.UpdateAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return self.update_app_database_record_with_options(request, runtime)
+
+    async def update_app_database_record_async(
+        self,
+        request: main_models.UpdateAppDatabaseRecordRequest,
+    ) -> main_models.UpdateAppDatabaseRecordResponse:
+        runtime = RuntimeOptions()
+        return await self.update_app_database_record_with_options_async(request, runtime)
 
     def update_app_file_with_options(
         self,

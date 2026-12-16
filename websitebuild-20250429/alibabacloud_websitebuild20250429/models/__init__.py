@@ -65,6 +65,10 @@ from ._add_app_login_method_request import AddAppLoginMethodRequest
 from ._add_app_login_method_shrink_request import AddAppLoginMethodShrinkRequest
 from ._add_app_login_method_response_body import AddAppLoginMethodResponseBody
 from ._add_app_login_method_response import AddAppLoginMethodResponse
+from ._aggregate_app_database_records_request import AggregateAppDatabaseRecordsRequest
+from ._aggregate_app_database_records_shrink_request import AggregateAppDatabaseRecordsShrinkRequest
+from ._aggregate_app_database_records_response_body import AggregateAppDatabaseRecordsResponseBody
+from ._aggregate_app_database_records_response import AggregateAppDatabaseRecordsResponse
 from ._allocate_supabase_for_admin_request import AllocateSupabaseForAdminRequest
 from ._allocate_supabase_for_admin_response_body import AllocateSupabaseForAdminResponseBody
 from ._allocate_supabase_for_admin_response import AllocateSupabaseForAdminResponse
@@ -77,6 +81,14 @@ from ._authorize_app_proxy_ops_response import AuthorizeAppProxyOpsResponse
 from ._batch_check_resource_measure_request import BatchCheckResourceMeasureRequest
 from ._batch_check_resource_measure_response_body import BatchCheckResourceMeasureResponseBody
 from ._batch_check_resource_measure_response import BatchCheckResourceMeasureResponse
+from ._batch_update_app_database_records_request import BatchUpdateAppDatabaseRecordsRequest
+from ._batch_update_app_database_records_shrink_request import BatchUpdateAppDatabaseRecordsShrinkRequest
+from ._batch_update_app_database_records_response_body import BatchUpdateAppDatabaseRecordsResponseBody
+from ._batch_update_app_database_records_response import BatchUpdateAppDatabaseRecordsResponse
+from ._batch_upsert_app_database_records_request import BatchUpsertAppDatabaseRecordsRequest
+from ._batch_upsert_app_database_records_shrink_request import BatchUpsertAppDatabaseRecordsShrinkRequest
+from ._batch_upsert_app_database_records_response_body import BatchUpsertAppDatabaseRecordsResponseBody
+from ._batch_upsert_app_database_records_response import BatchUpsertAppDatabaseRecordsResponse
 from ._bind_app_domain_request import BindAppDomainRequest
 from ._bind_app_domain_response_body import BindAppDomainResponseBody
 from ._bind_app_domain_response import BindAppDomainResponse
@@ -109,6 +121,10 @@ from ._create_app_assistant_agent_sso_login_response_body import CreateAppAssist
 from ._create_app_assistant_agent_sso_login_response import CreateAppAssistantAgentSsoLoginResponse
 from ._create_app_chat_request import CreateAppChatRequest
 from ._create_app_chat_response import CreateAppChatResponse
+from ._create_app_database_record_request import CreateAppDatabaseRecordRequest
+from ._create_app_database_record_shrink_request import CreateAppDatabaseRecordShrinkRequest
+from ._create_app_database_record_response_body import CreateAppDatabaseRecordResponseBody
+from ._create_app_database_record_response import CreateAppDatabaseRecordResponse
 from ._create_app_instance_request import CreateAppInstanceRequest
 from ._create_app_instance_shrink_request import CreateAppInstanceShrinkRequest
 from ._create_app_instance_response_body import CreateAppInstanceResponseBody
@@ -153,6 +169,9 @@ from ._create_rbac_permission_response import CreateRbacPermissionResponse
 from ._create_rbac_role_request import CreateRbacRoleRequest
 from ._create_rbac_role_response_body import CreateRbacRoleResponseBody
 from ._create_rbac_role_response import CreateRbacRoleResponse
+from ._delete_app_database_record_request import DeleteAppDatabaseRecordRequest
+from ._delete_app_database_record_response_body import DeleteAppDatabaseRecordResponseBody
+from ._delete_app_database_record_response import DeleteAppDatabaseRecordResponse
 from ._delete_app_domain_certificate_request import DeleteAppDomainCertificateRequest
 from ._delete_app_domain_certificate_response_body import DeleteAppDomainCertificateResponseBody
 from ._delete_app_domain_certificate_response import DeleteAppDomainCertificateResponse
@@ -224,6 +243,10 @@ from ._get_app_conversation_response import GetAppConversationResponse
 from ._get_app_conversation_lock_status_request import GetAppConversationLockStatusRequest
 from ._get_app_conversation_lock_status_response_body import GetAppConversationLockStatusResponseBody
 from ._get_app_conversation_lock_status_response import GetAppConversationLockStatusResponse
+from ._get_app_database_record_request import GetAppDatabaseRecordRequest
+from ._get_app_database_record_shrink_request import GetAppDatabaseRecordShrinkRequest
+from ._get_app_database_record_response_body import GetAppDatabaseRecordResponseBody
+from ._get_app_database_record_response import GetAppDatabaseRecordResponse
 from ._get_app_database_table_schemas_request import GetAppDatabaseTableSchemasRequest
 from ._get_app_database_table_schemas_response_body import GetAppDatabaseTableSchemasResponseBody
 from ._get_app_database_table_schemas_response import GetAppDatabaseTableSchemasResponse
@@ -478,6 +501,10 @@ from ._publish_app_instance_response import PublishAppInstanceResponse
 from ._push_resource_measure_request import PushResourceMeasureRequest
 from ._push_resource_measure_response_body import PushResourceMeasureResponseBody
 from ._push_resource_measure_response import PushResourceMeasureResponse
+from ._query_app_database_records_request import QueryAppDatabaseRecordsRequest
+from ._query_app_database_records_shrink_request import QueryAppDatabaseRecordsShrinkRequest
+from ._query_app_database_records_response_body import QueryAppDatabaseRecordsResponseBody
+from ._query_app_database_records_response import QueryAppDatabaseRecordsResponse
 from ._query_inspiration_account_details_request import QueryInspirationAccountDetailsRequest
 from ._query_inspiration_account_details_response_body import QueryInspirationAccountDetailsResponseBody
 from ._query_inspiration_account_details_response import QueryInspirationAccountDetailsResponse
@@ -572,6 +599,10 @@ from ._rollback_app_instance_publish_response import RollbackAppInstancePublishR
 from ._rollback_app_plugin_version_request import RollbackAppPluginVersionRequest
 from ._rollback_app_plugin_version_response_body import RollbackAppPluginVersionResponseBody
 from ._rollback_app_plugin_version_response import RollbackAppPluginVersionResponse
+from ._save_app_product_atomic_request import SaveAppProductAtomicRequest
+from ._save_app_product_atomic_shrink_request import SaveAppProductAtomicShrinkRequest
+from ._save_app_product_atomic_response_body import SaveAppProductAtomicResponseBody
+from ._save_app_product_atomic_response import SaveAppProductAtomicResponse
 from ._save_app_requirement_request import SaveAppRequirementRequest
 from ._save_app_requirement_response_body import SaveAppRequirementResponseBody
 from ._save_app_requirement_response import SaveAppRequirementResponse
@@ -627,6 +658,10 @@ from ._update_app_chat_message_response import UpdateAppChatMessageResponse
 from ._update_app_code_request import UpdateAppCodeRequest
 from ._update_app_code_response_body import UpdateAppCodeResponseBody
 from ._update_app_code_response import UpdateAppCodeResponse
+from ._update_app_database_record_request import UpdateAppDatabaseRecordRequest
+from ._update_app_database_record_shrink_request import UpdateAppDatabaseRecordShrinkRequest
+from ._update_app_database_record_response_body import UpdateAppDatabaseRecordResponseBody
+from ._update_app_database_record_response import UpdateAppDatabaseRecordResponse
 from ._update_app_file_request import UpdateAppFileRequest
 from ._update_app_file_response_body import UpdateAppFileResponseBody
 from ._update_app_file_response import UpdateAppFileResponse
@@ -692,9 +727,12 @@ from ._module_versions_value_components_value_properties_value import ModuleVers
 from ._module_data_components_value_properties_value import ModuleDataComponentsValuePropertiesValueValues
 from ._module_next_components_value_properties_value import ModuleNextComponentsValuePropertiesValueValues
 from ._add_app_login_method_response_body import AddAppLoginMethodResponseBodyModule
+from ._aggregate_app_database_records_response_body import AggregateAppDatabaseRecordsResponseBodyData
 from ._allocate_supabase_for_admin_response_body import AllocateSupabaseForAdminResponseBodyModule
 from ._authorize_app_proxy_ops_response_body import AuthorizeAppProxyOpsResponseBodyModule
 from ._batch_check_resource_measure_response_body import BatchCheckResourceMeasureResponseBodyModule
+from ._batch_update_app_database_records_response_body import BatchUpdateAppDatabaseRecordsResponseBodyData
+from ._batch_upsert_app_database_records_response_body import BatchUpsertAppDatabaseRecordsResponseBodyData
 from ._bind_app_domain_response_body import BindAppDomainResponseBodyModuleDnsConflictRecords
 from ._bind_app_domain_response_body import BindAppDomainResponseBodyModuleDnsConflict
 from ._bind_app_domain_response_body import BindAppDomainResponseBodyModule
@@ -708,6 +746,7 @@ from ._create_app_assistant_agent_response_body import CreateAppAssistantAgentRe
 from ._create_app_assistant_agent_response_body import CreateAppAssistantAgentResponseBodyModuleEmbedConfig
 from ._create_app_assistant_agent_response_body import CreateAppAssistantAgentResponseBodyModule
 from ._create_app_assistant_agent_sso_login_response_body import CreateAppAssistantAgentSsoLoginResponseBodyModule
+from ._create_app_database_record_response_body import CreateAppDatabaseRecordResponseBodyData
 from ._create_app_instance_request import CreateAppInstanceRequestTags
 from ._create_app_instance_response_body import CreateAppInstanceResponseBodyModule
 from ._create_app_instance_ticket_response_body import CreateAppInstanceTicketResponseBodyModule
@@ -721,6 +760,7 @@ from ._create_distribution_response_body import CreateDistributionResponseBodyMo
 from ._create_distribution_response_body import CreateDistributionResponseBodyModule
 from ._create_inspiration_response_body import CreateInspirationResponseBodyModule
 from ._create_material_directory_response_body import CreateMaterialDirectoryResponseBodyModule
+from ._delete_app_database_record_response_body import DeleteAppDatabaseRecordResponseBodyData
 from ._delete_app_domain_certificate_response_body import DeleteAppDomainCertificateResponseBodyModule
 from ._delete_app_domain_redirect_response_body import DeleteAppDomainRedirectResponseBodyModule
 from ._delete_app_plugin_response_body import DeleteAppPluginResponseBodyModule
@@ -733,6 +773,7 @@ from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIden
 from ._get_app_code_workspace_detail_response_body import GetAppCodeWorkspaceDetailResponseBodyModuleSnapshots
 from ._get_app_code_workspace_detail_response_body import GetAppCodeWorkspaceDetailResponseBodyModule
 from ._get_app_conversation_response_body import GetAppConversationResponseBodyModule
+from ._get_app_database_record_response_body import GetAppDatabaseRecordResponseBodyData
 from ._get_app_file_content_response_body import GetAppFileContentResponseBodyModule
 from ._get_app_instance_entitlement_response_body import GetAppInstanceEntitlementResponseBodyModuleItems
 from ._get_app_instance_entitlement_response_body import GetAppInstanceEntitlementResponseBodyModule
@@ -876,6 +917,7 @@ from ._list_rbac_roles_response_body import ListRbacRolesResponseBodyModuleNext
 from ._list_rbac_roles_response_body import ListRbacRolesResponseBodyModule
 from ._modify_app_instance_spec_response_body import ModifyAppInstanceSpecResponseBodyModule
 from ._publish_app_instance_response_body import PublishAppInstanceResponseBodyModule
+from ._query_app_database_records_response_body import QueryAppDatabaseRecordsResponseBodyData
 from ._query_inspiration_account_details_response_body import QueryInspirationAccountDetailsResponseBodyModuleData
 from ._query_inspiration_account_details_response_body import QueryInspirationAccountDetailsResponseBodyModuleNext
 from ._query_inspiration_account_details_response_body import QueryInspirationAccountDetailsResponseBodyModule
@@ -910,6 +952,7 @@ from ._rewrite_channel_title_response_body import RewriteChannelTitleResponseBod
 from ._rollback_app_code_snapshot_response_body import RollbackAppCodeSnapshotResponseBodyModule
 from ._rollback_app_instance_publish_response_body import RollbackAppInstancePublishResponseBodyModule
 from ._rollback_app_plugin_version_response_body import RollbackAppPluginVersionResponseBodyModule
+from ._save_app_product_atomic_response_body import SaveAppProductAtomicResponseBodyData
 from ._save_channel_draft_request import SaveChannelDraftRequestCoverImages
 from ._search_image_response_body import SearchImageResponseBodyImageResponseImageList
 from ._search_image_response_body import SearchImageResponseBodyImageResponse
@@ -928,6 +971,7 @@ from ._translate_channel_draft_response_body import TranslateChannelDraftRespons
 from ._unbind_app_domain_response_body import UnbindAppDomainResponseBodyModule
 from ._uninstall_app_plugin_response_body import UninstallAppPluginResponseBodyModule
 from ._update_app_chat_message_response_body import UpdateAppChatMessageResponseBodyModule
+from ._update_app_database_record_response_body import UpdateAppDatabaseRecordResponseBodyData
 from ._update_app_instance_request import UpdateAppInstanceRequestTags
 from ._update_app_instance_response_body import UpdateAppInstanceResponseBodyModule
 from ._update_app_plugin_response_body import UpdateAppPluginResponseBodyModule
@@ -1000,6 +1044,10 @@ __all__ = [
     AddAppLoginMethodShrinkRequest,
     AddAppLoginMethodResponseBody,
     AddAppLoginMethodResponse,
+    AggregateAppDatabaseRecordsRequest,
+    AggregateAppDatabaseRecordsShrinkRequest,
+    AggregateAppDatabaseRecordsResponseBody,
+    AggregateAppDatabaseRecordsResponse,
     AllocateSupabaseForAdminRequest,
     AllocateSupabaseForAdminResponseBody,
     AllocateSupabaseForAdminResponse,
@@ -1012,6 +1060,14 @@ __all__ = [
     BatchCheckResourceMeasureRequest,
     BatchCheckResourceMeasureResponseBody,
     BatchCheckResourceMeasureResponse,
+    BatchUpdateAppDatabaseRecordsRequest,
+    BatchUpdateAppDatabaseRecordsShrinkRequest,
+    BatchUpdateAppDatabaseRecordsResponseBody,
+    BatchUpdateAppDatabaseRecordsResponse,
+    BatchUpsertAppDatabaseRecordsRequest,
+    BatchUpsertAppDatabaseRecordsShrinkRequest,
+    BatchUpsertAppDatabaseRecordsResponseBody,
+    BatchUpsertAppDatabaseRecordsResponse,
     BindAppDomainRequest,
     BindAppDomainResponseBody,
     BindAppDomainResponse,
@@ -1044,6 +1100,10 @@ __all__ = [
     CreateAppAssistantAgentSsoLoginResponse,
     CreateAppChatRequest,
     CreateAppChatResponse,
+    CreateAppDatabaseRecordRequest,
+    CreateAppDatabaseRecordShrinkRequest,
+    CreateAppDatabaseRecordResponseBody,
+    CreateAppDatabaseRecordResponse,
     CreateAppInstanceRequest,
     CreateAppInstanceShrinkRequest,
     CreateAppInstanceResponseBody,
@@ -1088,6 +1148,9 @@ __all__ = [
     CreateRbacRoleRequest,
     CreateRbacRoleResponseBody,
     CreateRbacRoleResponse,
+    DeleteAppDatabaseRecordRequest,
+    DeleteAppDatabaseRecordResponseBody,
+    DeleteAppDatabaseRecordResponse,
     DeleteAppDomainCertificateRequest,
     DeleteAppDomainCertificateResponseBody,
     DeleteAppDomainCertificateResponse,
@@ -1159,6 +1222,10 @@ __all__ = [
     GetAppConversationLockStatusRequest,
     GetAppConversationLockStatusResponseBody,
     GetAppConversationLockStatusResponse,
+    GetAppDatabaseRecordRequest,
+    GetAppDatabaseRecordShrinkRequest,
+    GetAppDatabaseRecordResponseBody,
+    GetAppDatabaseRecordResponse,
     GetAppDatabaseTableSchemasRequest,
     GetAppDatabaseTableSchemasResponseBody,
     GetAppDatabaseTableSchemasResponse,
@@ -1413,6 +1480,10 @@ __all__ = [
     PushResourceMeasureRequest,
     PushResourceMeasureResponseBody,
     PushResourceMeasureResponse,
+    QueryAppDatabaseRecordsRequest,
+    QueryAppDatabaseRecordsShrinkRequest,
+    QueryAppDatabaseRecordsResponseBody,
+    QueryAppDatabaseRecordsResponse,
     QueryInspirationAccountDetailsRequest,
     QueryInspirationAccountDetailsResponseBody,
     QueryInspirationAccountDetailsResponse,
@@ -1507,6 +1578,10 @@ __all__ = [
     RollbackAppPluginVersionRequest,
     RollbackAppPluginVersionResponseBody,
     RollbackAppPluginVersionResponse,
+    SaveAppProductAtomicRequest,
+    SaveAppProductAtomicShrinkRequest,
+    SaveAppProductAtomicResponseBody,
+    SaveAppProductAtomicResponse,
     SaveAppRequirementRequest,
     SaveAppRequirementResponseBody,
     SaveAppRequirementResponse,
@@ -1562,6 +1637,10 @@ __all__ = [
     UpdateAppCodeRequest,
     UpdateAppCodeResponseBody,
     UpdateAppCodeResponse,
+    UpdateAppDatabaseRecordRequest,
+    UpdateAppDatabaseRecordShrinkRequest,
+    UpdateAppDatabaseRecordResponseBody,
+    UpdateAppDatabaseRecordResponse,
     UpdateAppFileRequest,
     UpdateAppFileResponseBody,
     UpdateAppFileResponse,
@@ -1627,9 +1706,12 @@ __all__ = [
     ModuleDataComponentsValuePropertiesValueValues,
     ModuleNextComponentsValuePropertiesValueValues,
     AddAppLoginMethodResponseBodyModule,
+    AggregateAppDatabaseRecordsResponseBodyData,
     AllocateSupabaseForAdminResponseBodyModule,
     AuthorizeAppProxyOpsResponseBodyModule,
     BatchCheckResourceMeasureResponseBodyModule,
+    BatchUpdateAppDatabaseRecordsResponseBodyData,
+    BatchUpsertAppDatabaseRecordsResponseBodyData,
     BindAppDomainResponseBodyModuleDnsConflictRecords,
     BindAppDomainResponseBodyModuleDnsConflict,
     BindAppDomainResponseBodyModule,
@@ -1643,6 +1725,7 @@ __all__ = [
     CreateAppAssistantAgentResponseBodyModuleEmbedConfig,
     CreateAppAssistantAgentResponseBodyModule,
     CreateAppAssistantAgentSsoLoginResponseBodyModule,
+    CreateAppDatabaseRecordResponseBodyData,
     CreateAppInstanceRequestTags,
     CreateAppInstanceResponseBodyModule,
     CreateAppInstanceTicketResponseBodyModule,
@@ -1656,6 +1739,7 @@ __all__ = [
     CreateDistributionResponseBodyModule,
     CreateInspirationResponseBodyModule,
     CreateMaterialDirectoryResponseBodyModule,
+    DeleteAppDatabaseRecordResponseBodyData,
     DeleteAppDomainCertificateResponseBodyModule,
     DeleteAppDomainRedirectResponseBodyModule,
     DeleteAppPluginResponseBodyModule,
@@ -1668,6 +1752,7 @@ __all__ = [
     GetAppCodeWorkspaceDetailResponseBodyModuleSnapshots,
     GetAppCodeWorkspaceDetailResponseBodyModule,
     GetAppConversationResponseBodyModule,
+    GetAppDatabaseRecordResponseBodyData,
     GetAppFileContentResponseBodyModule,
     GetAppInstanceEntitlementResponseBodyModuleItems,
     GetAppInstanceEntitlementResponseBodyModule,
@@ -1811,6 +1896,7 @@ __all__ = [
     ListRbacRolesResponseBodyModule,
     ModifyAppInstanceSpecResponseBodyModule,
     PublishAppInstanceResponseBodyModule,
+    QueryAppDatabaseRecordsResponseBodyData,
     QueryInspirationAccountDetailsResponseBodyModuleData,
     QueryInspirationAccountDetailsResponseBodyModuleNext,
     QueryInspirationAccountDetailsResponseBodyModule,
@@ -1845,6 +1931,7 @@ __all__ = [
     RollbackAppCodeSnapshotResponseBodyModule,
     RollbackAppInstancePublishResponseBodyModule,
     RollbackAppPluginVersionResponseBodyModule,
+    SaveAppProductAtomicResponseBodyData,
     SaveChannelDraftRequestCoverImages,
     SearchImageResponseBodyImageResponseImageList,
     SearchImageResponseBodyImageResponse,
@@ -1863,6 +1950,7 @@ __all__ = [
     UnbindAppDomainResponseBodyModule,
     UninstallAppPluginResponseBodyModule,
     UpdateAppChatMessageResponseBodyModule,
+    UpdateAppDatabaseRecordResponseBodyData,
     UpdateAppInstanceRequestTags,
     UpdateAppInstanceResponseBodyModule,
     UpdateAppPluginResponseBodyModule,
