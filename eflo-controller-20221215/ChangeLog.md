@@ -1,3 +1,9 @@
+2026-12-16 Version: 3.2.4
+- Update API CreateCluster: add request parameters NodeGroups.$.NetworkInterface.
+- Update API CreateNodeGroup: add request parameters NodeGroup.NetworkInterface.
+- Update API DescribeNodeGroup: add response parameters Body.NetworkInterface.
+
+
 2026-12-11 Version: 3.2.3
 - Update API DescribeFaultReport: add response parameters Body.DiagnosisResult.
 - Update API ListFaultReports: add response parameters Body.Reports.$.DiagnosisResult.

@@ -236,6 +236,7 @@ from ._create_cluster_request import CreateClusterRequestNetworksVpdInfo
 from ._create_cluster_request import CreateClusterRequestNetworks
 from ._create_cluster_request import CreateClusterRequestNodeGroupsHyperNodesDataDisk
 from ._create_cluster_request import CreateClusterRequestNodeGroupsHyperNodes
+from ._create_cluster_request import CreateClusterRequestNodeGroupsNetworkInterface
 from ._create_cluster_request import CreateClusterRequestNodeGroupsNodesDataDisk
 from ._create_cluster_request import CreateClusterRequestNodeGroupsNodes
 from ._create_cluster_request import CreateClusterRequestNodeGroupsSystemDisk
@@ -252,6 +253,7 @@ from ._create_net_test_task_request import CreateNetTestTaskRequestDelayTest
 from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTestClients
 from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTestServers
 from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTest
+from ._create_node_group_request import CreateNodeGroupRequestNodeGroupNetworkInterface
 from ._create_node_group_request import CreateNodeGroupRequestNodeGroupSystemDisk
 from ._create_node_group_request import CreateNodeGroupRequestNodeGroup
 from ._create_vsc_request import CreateVscRequestTag
@@ -273,6 +275,7 @@ from ._describe_net_test_result_response_body import DescribeNetTestResultRespon
 from ._describe_net_test_result_response_body import DescribeNetTestResultResponseBodyTrafficTest
 from ._describe_node_response_body import DescribeNodeResponseBodyDisks
 from ._describe_node_response_body import DescribeNodeResponseBodyNetworks
+from ._describe_node_group_response_body import DescribeNodeGroupResponseBodyNetworkInterface
 from ._describe_node_group_response_body import DescribeNodeGroupResponseBodySystemDisk
 from ._describe_node_group_refresh_task_response_body import DescribeNodeGroupRefreshTaskResponseBodyNodesPropertyDrifts
 from ._describe_node_group_refresh_task_response_body import DescribeNodeGroupRefreshTaskResponseBodyNodes
@@ -594,6 +597,7 @@ __all__ = [
     CreateClusterRequestNetworks,
     CreateClusterRequestNodeGroupsHyperNodesDataDisk,
     CreateClusterRequestNodeGroupsHyperNodes,
+    CreateClusterRequestNodeGroupsNetworkInterface,
     CreateClusterRequestNodeGroupsNodesDataDisk,
     CreateClusterRequestNodeGroupsNodes,
     CreateClusterRequestNodeGroupsSystemDisk,
@@ -610,6 +614,7 @@ __all__ = [
     CreateNetTestTaskRequestTrafficTestClients,
     CreateNetTestTaskRequestTrafficTestServers,
     CreateNetTestTaskRequestTrafficTest,
+    CreateNodeGroupRequestNodeGroupNetworkInterface,
     CreateNodeGroupRequestNodeGroupSystemDisk,
     CreateNodeGroupRequestNodeGroup,
     CreateVscRequestTag,
@@ -631,6 +636,7 @@ __all__ = [
     DescribeNetTestResultResponseBodyTrafficTest,
     DescribeNodeResponseBodyDisks,
     DescribeNodeResponseBodyNetworks,
+    DescribeNodeGroupResponseBodyNetworkInterface,
     DescribeNodeGroupResponseBodySystemDisk,
     DescribeNodeGroupRefreshTaskResponseBodyNodesPropertyDrifts,
     DescribeNodeGroupRefreshTaskResponseBodyNodes,

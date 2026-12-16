@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from alibabacloud_eflo_controller20221215 import models as main_models
 from darabonba.model import DaraModel
 
@@ -18,6 +20,7 @@ class DescribeNodeGroupResponseBody(DaraModel):
         key_pair_name: str = None,
         login_type: str = None,
         machine_type: str = None,
+        network_interface: List[main_models.DescribeNodeGroupResponseBodyNetworkInterface] = None,
         node_count: str = None,
         node_group_description: str = None,
         node_group_id: str = None,
@@ -31,15 +34,15 @@ class DescribeNodeGroupResponseBody(DaraModel):
     ):
         # The zone.
         self.az = az
-        # The ID of the cluster.
+        # The cluster ID.
         self.cluster_id = cluster_id
-        # The name of the cluster.
+        # The cluster name.
         self.cluster_name = cluster_name
-        # The creation time in ISO 8601 format.
+        # The creation time. The time is in ISO 8601 format.
         self.create_time = create_time
         # Specifies whether file storage mounting is supported.
         self.file_system_mount_enabled = file_system_mount_enabled
-        # The ID of the image.
+        # The image ID.
         self.image_id = image_id
         # The image name.
         self.image_name = image_name
@@ -54,28 +57,34 @@ class DescribeNodeGroupResponseBody(DaraModel):
         self.login_type = login_type
         # The machine type.
         self.machine_type = machine_type
+        # The network interface parameters.
+        self.network_interface = network_interface
         # The number of nodes.
         self.node_count = node_count
-        # The description of the node group.
+        # The node group description.
         self.node_group_description = node_group_description
-        # The ID of the node group.
+        # The node group ID.
         self.node_group_id = node_group_id
-        # The name of the node group.
+        # The node group name.
         self.node_group_name = node_group_name
-        # The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created.
+        # The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.
         self.ram_role_name = ram_role_name
         # Id of the request
         self.request_id = request_id
         # The system cloud disk information.
         self.system_disk = system_disk
-        # The update time in ISO 8601 format.
+        # The update time. The time is in ISO 8601 format.
         self.update_time = update_time
         # The user-defined script.
         self.user_data = user_data
-        # Specifies whether GPU virtualization and partitioning are supported.
+        # Specifies whether GPU virtualization splitting is supported.
         self.virtual_gpu_enabled = virtual_gpu_enabled
 
     def validate(self):
+        if self.network_interface:
+            for v1 in self.network_interface:
+                 if v1:
+                    v1.validate()
         if self.system_disk:
             self.system_disk.validate()
 
@@ -113,6 +122,11 @@ class DescribeNodeGroupResponseBody(DaraModel):
 
         if self.machine_type is not None:
             result['MachineType'] = self.machine_type
+
+        result['NetworkInterface'] = []
+        if self.network_interface is not None:
+            for k1 in self.network_interface:
+                result['NetworkInterface'].append(k1.to_map() if k1 else None)
 
         if self.node_count is not None:
             result['NodeCount'] = self.node_count
@@ -178,6 +192,12 @@ class DescribeNodeGroupResponseBody(DaraModel):
         if m.get('MachineType') is not None:
             self.machine_type = m.get('MachineType')
 
+        self.network_interface = []
+        if m.get('NetworkInterface') is not None:
+            for k1 in m.get('NetworkInterface'):
+                temp_model = main_models.DescribeNodeGroupResponseBodyNetworkInterface()
+                self.network_interface.append(temp_model.from_map(k1))
+
         if m.get('NodeCount') is not None:
             self.node_count = m.get('NodeCount')
 
@@ -220,25 +240,25 @@ class DescribeNodeGroupResponseBodySystemDisk(DaraModel):
         performance_level: str = None,
         size: int = None,
     ):
-        # The category of the cloud disk.
+        # The cloud disk category.
         self.category = category
         # Specifies whether the system cloud disk is encrypted. Valid values:
-        # - true: The system cloud disk is encrypted.
-        # - false: The system cloud disk is not encrypted.
+        # - true: The disk is encrypted.
+        # - false: The disk is not encrypted.
         # 
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the account that the image is shared with.</notice>
+        # >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.
         # 
-        # > You cannot encrypt the system cloud disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.
+        # > System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.
         self.encrypted = encrypted
-        # The KMS key ID for the system cloud disk.
+        # The KMS key ID corresponding to the system cloud disk.
         # 
-        # If the Encrypted parameter is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        # If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-        # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+        # - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
         # The performance level of the ESSD used as the system cloud disk. Valid values:
@@ -253,10 +273,10 @@ class DescribeNodeGroupResponseBodySystemDisk(DaraModel):
         #   - PL1: 20 to 2048.
         #   - PL2: 461 to 2048.
         #   - PL3: 1261 to 2048.
-        # - ESSD AutoPL cloud disk: 1 to 2048.
+        # - ESSD AutoPL: 1 to 2048.
         # - Other cloud disk types: 20 to 2048.
         # 
-        # Default value: max{20, the size of the image specified by the ImageId parameter}.
+        # Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.
         self.size = size
 
     def validate(self):
@@ -300,6 +320,52 @@ class DescribeNodeGroupResponseBodySystemDisk(DaraModel):
 
         if m.get('Size') is not None:
             self.size = m.get('Size')
+
+        return self
+
+class DescribeNodeGroupResponseBodyNetworkInterface(DaraModel):
+    def __init__(
+        self,
+        network_interface_traffic_mode: str = None,
+        network_interface_type: str = None,
+        queue_pair_number: int = None,
+    ):
+        # The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+        self.network_interface_traffic_mode = network_interface_traffic_mode
+        # The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).
+        self.network_interface_type = network_interface_type
+        # The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
+        self.queue_pair_number = queue_pair_number
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.network_interface_traffic_mode is not None:
+            result['NetworkInterfaceTrafficMode'] = self.network_interface_traffic_mode
+
+        if self.network_interface_type is not None:
+            result['NetworkInterfaceType'] = self.network_interface_type
+
+        if self.queue_pair_number is not None:
+            result['QueuePairNumber'] = self.queue_pair_number
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('NetworkInterfaceTrafficMode') is not None:
+            self.network_interface_traffic_mode = m.get('NetworkInterfaceTrafficMode')
+
+        if m.get('NetworkInterfaceType') is not None:
+            self.network_interface_type = m.get('NetworkInterfaceType')
+
+        if m.get('QueuePairNumber') is not None:
+            self.queue_pair_number = m.get('QueuePairNumber')
 
         return self
 

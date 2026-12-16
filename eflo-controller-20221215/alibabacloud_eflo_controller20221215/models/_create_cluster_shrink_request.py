@@ -23,13 +23,13 @@ class CreateClusterShrinkRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.CreateClusterShrinkRequestTag] = None,
     ):
-        # The description of the cluster.
+        # The cluster description.
         self.cluster_description = cluster_description
-        # The name of the cluster.
+        # The cluster name.
         self.cluster_name = cluster_name
-        # The type of the cluster.
+        # The cluster type.
         self.cluster_type = cluster_type
-        # The components (software instances).
+        # The components, which are software instances.
         self.components_shrink = components_shrink
         # The cluster number.
         self.hpn_zone = hpn_zone
