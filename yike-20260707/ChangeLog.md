@@ -1,3 +1,9 @@
+2026-12-16 Version: 3.1.0
+- Support API GetVideoEnhanceJob.
+- Support API SubmitVideoEnhanceJob.
+- Update API SubmitVideoGenerationJob: add request parameters MediaProcessing.
+
+
 2026-12-03 Version: 3.0.0
 - Support API CreateStoryboard.
 - Support API GetStoryboardTaskStatus.

@@ -16,7 +16,7 @@ class GetAIAppJobResponseBody(DaraModel):
     ):
         # The task information.
         self.aiapp_job = aiapp_job
-        # The output artifacts.
+        # The output assets.
         self.artifacts = artifacts
         # The request ID.
         self.request_id = request_id
@@ -73,15 +73,15 @@ class GetAIAppJobResponseBodyArtifacts(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # The artifact ID, which is the media asset ID obtained after registration.
+        # The asset ID, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The name of the artifact.
+        # The asset name.
         self.name = name
-        # The status of the artifact.
+        # The asset status.
         self.status = status
         # The asset type. Valid values: image, audio, video, document, and text.
         self.type = type
-        # The URL of the artifact.
+        # The asset URL.
         self.url = url
 
     def validate(self):
@@ -160,7 +160,7 @@ class GetAIAppJobResponseBodyAIAppJob(DaraModel):
         self.status = status
         # The token consumption of the LLM nodes in the workflow.
         self.usage = usage
-        # The custom data.
+        # The custom information.
         self.user_data = user_data
         # The application version.
         self.version = version

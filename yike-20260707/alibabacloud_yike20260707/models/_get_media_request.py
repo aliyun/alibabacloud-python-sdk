@@ -12,12 +12,13 @@ class GetMediaRequest(DaraModel):
         input_url: str = None,
         media_id: str = None,
     ):
-        # Specifies the validity period, in seconds, of the file URL that requires authentication for access.
+        # Specifies the validity period, in seconds, for accessing file URLs that require authentication.
         self.auth_timeout = auth_timeout
+        # The business configuration. The value is a JSON string.
         self.biz_config = biz_config
         # This parameter is currently unavailable.
         self.input_url = input_url
-        # The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.
+        # The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.
         self.media_id = media_id
 
     def validate(self):

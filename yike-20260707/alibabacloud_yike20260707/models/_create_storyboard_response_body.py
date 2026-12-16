@@ -10,7 +10,7 @@ class CreateStoryboardResponseBody(DaraModel):
         request_id: str = None,
         storyboard_id: str = None,
     ):
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
         # The storyboard ID.
         self.storyboard_id = storyboard_id

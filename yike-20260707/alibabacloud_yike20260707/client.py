@@ -2192,6 +2192,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_video_detext_job_with_options_async(request, runtime)
 
+    def get_video_enhance_job_with_options(
+        self,
+        request: main_models.GetVideoEnhanceJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVideoEnhanceJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVideoEnhanceJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVideoEnhanceJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_video_enhance_job_with_options_async(
+        self,
+        request: main_models.GetVideoEnhanceJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVideoEnhanceJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVideoEnhanceJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVideoEnhanceJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_video_enhance_job(
+        self,
+        request: main_models.GetVideoEnhanceJobRequest,
+    ) -> main_models.GetVideoEnhanceJobResponse:
+        runtime = RuntimeOptions()
+        return self.get_video_enhance_job_with_options(request, runtime)
+
+    async def get_video_enhance_job_async(
+        self,
+        request: main_models.GetVideoEnhanceJobRequest,
+    ) -> main_models.GetVideoEnhanceJobResponse:
+        runtime = RuntimeOptions()
+        return await self.get_video_enhance_job_with_options_async(request, runtime)
+
     def get_video_generation_job_with_options(
         self,
         request: main_models.GetVideoGenerationJobRequest,
@@ -3980,6 +4050,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.submit_video_detext_job_with_options_async(request, runtime)
 
+    def submit_video_enhance_job_with_options(
+        self,
+        request: main_models.SubmitVideoEnhanceJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitVideoEnhanceJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.height):
+            query['Height'] = request.height
+        if not DaraCore.is_null(request.input):
+            query['Input'] = request.input
+        if not DaraCore.is_null(request.job_params):
+            query['JobParams'] = request.job_params
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.output):
+            query['Output'] = request.output
+        if not DaraCore.is_null(request.target_short_edge):
+            query['TargetShortEdge'] = request.target_short_edge
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.width):
+            query['Width'] = request.width
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitVideoEnhanceJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitVideoEnhanceJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_video_enhance_job_with_options_async(
+        self,
+        request: main_models.SubmitVideoEnhanceJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitVideoEnhanceJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.height):
+            query['Height'] = request.height
+        if not DaraCore.is_null(request.input):
+            query['Input'] = request.input
+        if not DaraCore.is_null(request.job_params):
+            query['JobParams'] = request.job_params
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.output):
+            query['Output'] = request.output
+        if not DaraCore.is_null(request.target_short_edge):
+            query['TargetShortEdge'] = request.target_short_edge
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        if not DaraCore.is_null(request.width):
+            query['Width'] = request.width
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitVideoEnhanceJob',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitVideoEnhanceJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_video_enhance_job(
+        self,
+        request: main_models.SubmitVideoEnhanceJobRequest,
+    ) -> main_models.SubmitVideoEnhanceJobResponse:
+        runtime = RuntimeOptions()
+        return self.submit_video_enhance_job_with_options(request, runtime)
+
+    async def submit_video_enhance_job_async(
+        self,
+        request: main_models.SubmitVideoEnhanceJobRequest,
+    ) -> main_models.SubmitVideoEnhanceJobResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_video_enhance_job_with_options_async(request, runtime)
+
     def submit_video_generation_job_with_options(
         self,
         request: main_models.SubmitVideoGenerationJobRequest,
@@ -3999,6 +4171,8 @@ class Client(OpenApiClient):
             query['JobParameters'] = request.job_parameters
         if not DaraCore.is_null(request.job_type):
             query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.media_processing):
+            query['MediaProcessing'] = request.media_processing
         if not DaraCore.is_null(request.model):
             query['Model'] = request.model
         if not DaraCore.is_null(request.n):
@@ -4049,6 +4223,8 @@ class Client(OpenApiClient):
             query['JobParameters'] = request.job_parameters
         if not DaraCore.is_null(request.job_type):
             query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.media_processing):
+            query['MediaProcessing'] = request.media_processing
         if not DaraCore.is_null(request.model):
             query['Model'] = request.model
         if not DaraCore.is_null(request.n):

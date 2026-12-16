@@ -24,6 +24,7 @@ class ImportMediaRequest(DaraModel):
         user_data: str = None,
         yike_asset_config: str = None,
     ):
+        # The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.
         self.biz_config = biz_config
         # The category ID.
         self.category_id = category_id
@@ -35,7 +36,7 @@ class ImportMediaRequest(DaraModel):
         self.dynamic_meta_data = dynamic_meta_data
         # The entity ID.
         self.entity_id = entity_id
-        # The media asset source. Set this parameter to url.
+        # The source of the media asset. Set this parameter to url.
         self.import_source = import_source
         # The URL of the media asset.
         self.input_url = input_url
@@ -51,8 +52,9 @@ class ImportMediaRequest(DaraModel):
         self.register_config = register_config
         # The title.
         self.title = title
-        # The user data. Maximum size: 1024 bytes.
+        # The user data. The maximum size is 1,024 bytes.
         self.user_data = user_data
+        # The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.
         self.yike_asset_config = yike_asset_config
 
     def validate(self):

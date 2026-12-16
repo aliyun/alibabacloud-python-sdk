@@ -12,11 +12,13 @@ class BatchGetMediasRequest(DaraModel):
         media_ids: str = None,
         return_dynamic_meta: bool = None,
     ):
-        # Specifies the validity period, in seconds, for accessing file URLs that require authentication.
+        # The validity period of the authenticated file access URL, in seconds.
         self.auth_timeout = auth_timeout
+        # The business configuration as a JSON string.
         self.biz_config = biz_config
-        # The IDs of the media assets to be queried, separated by commas.
+        # The IDs of all media assets to query, separated by commas.
         self.media_ids = media_ids
+        # Specifies whether to return dynamic metadata.
         self.return_dynamic_meta = return_dynamic_meta
 
     def validate(self):

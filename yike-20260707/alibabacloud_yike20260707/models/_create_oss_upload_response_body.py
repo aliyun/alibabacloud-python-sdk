@@ -13,11 +13,11 @@ class CreateOssUploadResponseBody(DaraModel):
         request_id: str = None,
         upload_credentials: main_models.CreateOssUploadResponseBodyUploadCredentials = None,
     ):
-        # OSS ObjectKey
+        # The name of the OSS object.
         self.object_key = object_key
-        # The **OSS pre-signed GET URL**, which is valid for 24 hours and uses the public endpoint. If the signature generation fails, null is returned, which does not affect direct upload using the credentials.
+        # **The OSS presigned GET URL.** It is valid for 24 hours and uses the public endpoint. If signature generation fails, null is returned, which does not affect direct upload using the credentials.
         self.oss_url = oss_url
-        # The **request ID**.
+        # **The request ID.**
         self.request_id = request_id
         # The upload credentials. Some fields may be empty depending on the CredentialType.
         self.upload_credentials = upload_credentials
@@ -77,27 +77,27 @@ class CreateOssUploadResponseBodyUploadCredentials(DaraModel):
         signature: str = None,
         signed_url: str = None,
     ):
-        # The STS temporary AccessKey ID.
+        # The Security Token Service (STS) temporary AccessKey ID.
         self.access_key_id = access_key_id
         # The STS temporary AccessKey secret.
         self.access_key_secret = access_key_secret
-        # OSS Bucket
+        # The name of the OSS bucket.
         self.bucket = bucket
-        # The expiration time of the credential in UTC and ISO 8601 format. The actual return value prevails.
+        # The expiration time of the credentials. The time is in UTC and follows the ISO 8601 standard. The actual return value prevails.
         self.expiration = expiration
-        # The PostObject policy, which is Base64-encoded. This is returned when POST_POLICY is used.
+        # The PostObject policy, which is Base64-encoded. This field is returned when CredentialType is set to POST_POLICY.
         self.policy = policy
-        # The AccessKey ID used for the signature. This is returned when POST_POLICY is used.
+        # The AccessKey ID used for the signature. This field is returned when CredentialType is set to POST_POLICY.
         self.post_access_key_id = post_access_key_id
-        # The target endpoint for the POST request. This is returned when POST_POLICY is used.
+        # The target endpoint for the POST request. This field is returned when CredentialType is set to POST_POLICY.
         self.post_endpoint = post_endpoint
         # The OSS region, such as cn-shanghai.
         self.region = region
         # The STS security token.
         self.security_token = security_token
-        # The PostObject signature. This is returned when POST_POLICY is used.
+        # The PostObject signature. This field is returned when CredentialType is set to POST_POLICY.
         self.signature = signature
-        # The pre-signed PUT URL. This is returned when PRESIGNED_URL is used.
+        # The presigned PUT URL. This field is returned when CredentialType is set to PRESIGNED_URL.
         self.signed_url = signed_url
 
     def validate(self):

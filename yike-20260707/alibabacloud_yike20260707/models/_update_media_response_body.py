@@ -10,9 +10,9 @@ class UpdateMediaResponseBody(DaraModel):
         media_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the ICE media asset.
+        # The ICE media asset ID.
         self.media_id = media_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

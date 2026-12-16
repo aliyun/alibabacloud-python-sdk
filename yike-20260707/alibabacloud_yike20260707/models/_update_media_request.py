@@ -21,10 +21,11 @@ class UpdateMediaRequest(DaraModel):
     ):
         # Specifies whether to update the Tags field in append mode.
         self.append_tags = append_tags
+        # The business configuration, as a JSON string.
         self.biz_config = biz_config
         # The category ID.
         self.category_id = category_id
-        # The URL of the cover image. This parameter is valid only for video media assets.
+        # The cover image. Valid only for video media assets.
         self.cover_url = cover_url
         # The description.
         self.description = description
@@ -32,13 +33,13 @@ class UpdateMediaRequest(DaraModel):
         self.dynamic_meta_data = dynamic_meta_data
         # The media type of the media asset.
         self.input_url = input_url
-        # The ID of the media asset.
+        # The media asset ID.
         self.media_id = media_id
         # The tags. Separate multiple tags with commas.
         self.media_tags = media_tags
         # The title.
         self.title = title
-        # The user data. Maximum size: 1,024 bytes.
+        # The user data. Maximum size: 1024 bytes.
         self.user_data = user_data
 
     def validate(self):

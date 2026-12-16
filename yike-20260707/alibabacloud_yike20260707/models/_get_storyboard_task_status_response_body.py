@@ -15,13 +15,13 @@ class GetStoryboardTaskStatusResponseBody(DaraModel):
         request_id: str = None,
         tasks: List[main_models.GetStoryboardTaskStatusResponseBodyTasks] = None,
     ):
-        # The output artifacts.
+        # The output assets.
         self.artifacts = artifacts
         # The job ID.
         self.job_id = job_id
         # Id of the request
         self.request_id = request_id
-        # The list of tasks.
+        # The task list.
         self.tasks = tasks
 
     def validate(self):
@@ -106,7 +106,7 @@ class GetStoryboardTaskStatusResponseBodyTasks(DaraModel):
         self.object_id = object_id
         # The download URL of the output media asset.
         self.result = result
-        # The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.
+        # The pre-check status. Valid values: Success: The check passed. Failed: The check failed.
         self.status = status
         # The storyboard ID.
         self.storyboard_id = storyboard_id
@@ -205,11 +205,11 @@ class GetStoryboardTaskStatusResponseBodyArtifacts(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The artifact ID, which is the media asset ID obtained after registration.
+        # The asset ID, which is the media asset ID obtained after registration.
         self.asset_id = asset_id
-        # The artifact name.
+        # The asset name.
         self.name = name
-        # The artifact status.
+        # The asset status.
         self.status = status
         # The asset type. Valid values: image, audio, video, document, and text.
         self.type = type

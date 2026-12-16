@@ -86,6 +86,9 @@ from ._get_video_creative_generation_job_response import GetVideoCreativeGenerat
 from ._get_video_detext_job_request import GetVideoDetextJobRequest
 from ._get_video_detext_job_response_body import GetVideoDetextJobResponseBody
 from ._get_video_detext_job_response import GetVideoDetextJobResponse
+from ._get_video_enhance_job_request import GetVideoEnhanceJobRequest
+from ._get_video_enhance_job_response_body import GetVideoEnhanceJobResponseBody
+from ._get_video_enhance_job_response import GetVideoEnhanceJobResponse
 from ._get_video_generation_job_request import GetVideoGenerationJobRequest
 from ._get_video_generation_job_response_body import GetVideoGenerationJobResponseBody
 from ._get_video_generation_job_response import GetVideoGenerationJobResponse
@@ -149,6 +152,9 @@ from ._submit_video_creative_generation_job_response import SubmitVideoCreativeG
 from ._submit_video_detext_job_request import SubmitVideoDetextJobRequest
 from ._submit_video_detext_job_response_body import SubmitVideoDetextJobResponseBody
 from ._submit_video_detext_job_response import SubmitVideoDetextJobResponse
+from ._submit_video_enhance_job_request import SubmitVideoEnhanceJobRequest
+from ._submit_video_enhance_job_response_body import SubmitVideoEnhanceJobResponseBody
+from ._submit_video_enhance_job_response import SubmitVideoEnhanceJobResponse
 from ._submit_video_generation_job_request import SubmitVideoGenerationJobRequest
 from ._submit_video_generation_job_response_body import SubmitVideoGenerationJobResponseBody
 from ._submit_video_generation_job_response import SubmitVideoGenerationJobResponse
@@ -214,6 +220,9 @@ from ._get_video_character_replace_job_response_body import GetVideoCharacterRep
 from ._get_video_character_replace_job_response_body import GetVideoCharacterReplaceJobResponseBodyResult
 from ._get_video_creative_generation_job_response_body import GetVideoCreativeGenerationJobResponseBodyJobResult
 from ._get_video_detext_job_response_body import GetVideoDetextJobResponseBodyJob
+from ._get_video_enhance_job_response_body import GetVideoEnhanceJobResponseBodyArtifacts
+from ._get_video_enhance_job_response_body import GetVideoEnhanceJobResponseBodyJobEnhanceResult
+from ._get_video_enhance_job_response_body import GetVideoEnhanceJobResponseBodyJob
 from ._get_video_generation_job_response_body import GetVideoGenerationJobResponseBodyVideoGenerationJob
 from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBodyJobJobResultOutput
 from ._get_video_remake_render_job_response_body import GetVideoRemakeRenderJobResponseBodyJobJobResult
@@ -233,6 +242,8 @@ from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMed
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMediaDynamicInfo
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoList
+from ._submit_video_enhance_job_response_body import SubmitVideoEnhanceJobResponseBodyArtifacts
+from ._submit_video_enhance_job_response_body import SubmitVideoEnhanceJobResponseBodyJob
 
 __all__ = [
     AddProjectMembersRequest,
@@ -319,6 +330,9 @@ __all__ = [
     GetVideoDetextJobRequest,
     GetVideoDetextJobResponseBody,
     GetVideoDetextJobResponse,
+    GetVideoEnhanceJobRequest,
+    GetVideoEnhanceJobResponseBody,
+    GetVideoEnhanceJobResponse,
     GetVideoGenerationJobRequest,
     GetVideoGenerationJobResponseBody,
     GetVideoGenerationJobResponse,
@@ -382,6 +396,9 @@ __all__ = [
     SubmitVideoDetextJobRequest,
     SubmitVideoDetextJobResponseBody,
     SubmitVideoDetextJobResponse,
+    SubmitVideoEnhanceJobRequest,
+    SubmitVideoEnhanceJobResponseBody,
+    SubmitVideoEnhanceJobResponse,
     SubmitVideoGenerationJobRequest,
     SubmitVideoGenerationJobResponseBody,
     SubmitVideoGenerationJobResponse,
@@ -447,6 +464,9 @@ __all__ = [
     GetVideoCharacterReplaceJobResponseBodyResult,
     GetVideoCreativeGenerationJobResponseBodyJobResult,
     GetVideoDetextJobResponseBodyJob,
+    GetVideoEnhanceJobResponseBodyArtifacts,
+    GetVideoEnhanceJobResponseBodyJobEnhanceResult,
+    GetVideoEnhanceJobResponseBodyJob,
     GetVideoGenerationJobResponseBodyVideoGenerationJob,
     GetVideoRemakeRenderJobResponseBodyJobJobResultOutput,
     GetVideoRemakeRenderJobResponseBodyJobJobResult,
@@ -465,5 +485,7 @@ __all__ = [
     SearchMediaResponseBodyMediaInfoListMediaBasicInfo,
     SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData,
     SearchMediaResponseBodyMediaInfoListMediaDynamicInfo,
-    SearchMediaResponseBodyMediaInfoList
+    SearchMediaResponseBodyMediaInfoList,
+    SubmitVideoEnhanceJobResponseBodyArtifacts,
+    SubmitVideoEnhanceJobResponseBodyJob
 ]

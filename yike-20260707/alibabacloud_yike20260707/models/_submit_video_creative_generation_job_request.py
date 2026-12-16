@@ -21,46 +21,48 @@ class SubmitVideoCreativeGenerationJobRequest(DaraModel):
         # 
         # This parameter is required.
         self.aspect_ratio = aspect_ratio
-        # The digital human information. The value is a JSON string. This parameter is required for the `creator-talk`, `creator-sales`, and `avatar-broadcast` scenes. It includes the following fields:
-        # - AvatarPortrait: The digital human portrait. This field is required. The value is a string that specifies the media asset ID of the portrait image or the image URL.
-        # - AvatarVoice: The digital human voice. This field is optional. The value is a string that specifies the voice audio ID or the audio URL.
+        # The digital human information. It is a JSON string and is required for the creator-talk, creator-sales, and avatar-broadcast scenes. It contains the following fields:
+        # - AvatarPortrait: the digital human portrait. Required. String. The media asset ID of the portrait image or the image URL.
+        # - AvatarVoice: the digital human voice. Optional. String. The audio ID of the human voice or the audio URL.
         self.avatar_data = avatar_data
-        # The job parameters. The value is a JSON string. This parameter includes the following fields:
-        # - TextType: The text type. This field is required. The value is an integer. Valid values: 1 (original draft, such as product or news information, which the system automatically converts into a voiceover script) and 2 (voiceover script).
-        # - TextContent: The text content. This field is required. The value is a string. The maximum length is 10,000 characters.
-        # - VoiceDuration: The expected voiceover duration. This field is optional. The value is an integer. This field is configured when TextType is set to 1. Unit: seconds. Default value: 60. The final video duration will be slightly shorter than the expected duration.
-        # - NarrationVoiceId: The narration voice ID. This field is only valid for the `briefing-voiceover` scene.
-        # - SceneImage: The scene image. This field is optional. This field is only valid for the three creator marketing scenes (`creator-sales`, `creator-talk`, and `product-showcase`). If you pass valid fields for other scenes, an InvalidParameter error is returned. If both fields are empty (including not passed or passed as an empty object {}), it is equivalent to not providing this parameter. The behavior is consistent with the existing process, and the request is not rejected. The Prompt and BackgroundMediaId/BackgroundMediaUrl fields are both optional, can coexist, and are not mutually exclusive. If only Prompt is passed, the text mode is used to generate the scene image. If only the background image is passed, the background image mode is used to fuse based on the background image. If both are passed, the background image takes precedence. If both BackgroundMediaId and BackgroundMediaUrl are passed, BackgroundMediaUrl takes precedence. This field includes the following sub-fields:
-        #   - Prompt: The text description of the scene image. This field is optional. The value is a string. The maximum length is 2,000 characters. If the length exceeds the limit, an InvalidParameter error is returned. An empty string is considered as not provided.
-        #   - BackgroundMediaId: The media asset ID of the background image. This field is optional. The value is a string. During submission, it is parsed into a URL by ice-media. If the parsing fails, the request is immediately rejected.
-        #   - BackgroundMediaUrl: The direct URL of the background image. This field is optional. The value is a string. The URL must be an HTTP or HTTPS URL. In this case, media asset parsing is not performed.
+        # The job parameters. It is a JSON string and contains the following fields:
+        # - TextType: Integer. Required. The text type. Valid values: 1 (original draft, such as product or news information, which the system automatically converts into a voiceover script) and 2 (voiceover script).
+        # - TextContent: String. Required. The text content. Maximum length: 10,000 characters.
+        # - VoiceDuration: Integer. Optional. The expected voiceover duration. Set this field when TextType is 1. Unit: seconds. Default value: 60. The final video will be slightly shorter than the expected duration.
+        # - NarrationVoiceId: String. The narration voice ID. Only valid for briefing-voiceover.
+        # - SceneImage: Object. Optional. The scene image. Only the three creator marketing scenes (creator-sales, creator-talk, and product-showcase) can carry effective fields. If effective fields are passed in other scenes, an InvalidParameter error is returned. If both fields are empty (including not passed or an empty object {}), it is equivalent to not being provided, and the behavior is consistent with the existing pipeline without rejecting the job. Prompt and BackgroundMediaId or BackgroundMediaUrl are both optional, can coexist, and are not mutually exclusive. If only Prompt is passed, the text mode is used to generate a scene image. If only the background image is passed, the background image mode is used to fuse based on the background image. If both are passed, the background image prevails. If both BackgroundMediaId and BackgroundMediaUrl are passed, BackgroundMediaUrl takes precedence. It contains the following sub-fields:
+        #   - Prompt: String. Optional. The text description of the scene image. Maximum length: 2,000 characters. If the length exceeds the limit, an InvalidParameter error is returned. A blank string is considered as not provided.
+        #   - BackgroundMediaId: String. Optional. The media asset ID of the background image. It is parsed into a URL by ice-media during submission. If the parsing fails, the job is rejected immediately.
+        #   - BackgroundMediaUrl: String. Optional. The direct URL of the background image. It must be an HTTP or HTTPS URL. In this case, media asset parsing is not performed.
+        # - Watermark: Boolean. Optional. Specifies whether to enable the AI watermark. Valid values: true and false.
+        # - SubtitleLayout: String. Optional. The subtitle layout strategy. Valid values: single-line (single line first) and auto-wrap (automatic line wrapping). Default value: auto-wrap. This field takes effect only when WithSubtitles is set to true.
         # 
         # This parameter is required.
         self.job_params = job_params
-        # The output language. The value is a JSON array string. Valid values: CN, EN, and YUE. The `avatar-broadcast` and `creator-sales` scenes only support Chinese.
+        # The output language. It is a JSON array string. Valid values: CN, EN, and YUE. avatar-broadcast and creator-sales only support Chinese.
         self.output_languages = output_languages
         # The resolution. Valid values:
         # - 1080P
-        # - 720P: The default value.
+        # - 720P (default)
         # 
         # This parameter is required.
         self.resolution = resolution
         # The scene type. Valid values:
-        # - briefing-voiceover: News broadcast (supplements shot footage based on voiceover or without a digital human).
+        # - briefing-voiceover: News broadcast (supplements voiceover with B-roll footage or without a digital human).
         # - creator-talk: Creator explanation (multi-shot, news, science, or finance).
-        # - creator-sales: Creator product promotion (three-part structure, product promotion, review, or store visit).
+        # - creator-sales: Creator sales (three-part structure, sales, review, or store visit).
         # - avatar-broadcast: Digital human broadcast (fixed single shot, broadcast, announcement, or template).
         # 
         # This parameter is required.
         self.scene_type = scene_type
-        # The custom parameters. The value is a JSON string. The value is returned as-is in query or callback results. The maximum length is 8,192 characters. System reserved words:
-        # * NotifyAddress: The callback URL. The URL must start with http(s):// and have a maximum length of 2,048 characters. The callback is triggered after the node reaches the desired state.
-        # * UserId: The UID of the actual resource ownership. If this field is missing, the system falls back to CallerUid.
+        # The custom parameters. It is a JSON string and is returned as-is in query or callback results. Maximum length: 8,192 characters. System reserved words:
+        # * NotifyAddress: the callback URL (must start with http(s)://, maximum length: 2,048 characters). The callback is triggered after the node reaches the desired state.
+        # * UserId: the UID of the actual resource ownership. If missing, it falls back to CallerUid.
         self.user_data = user_data
-        # The list of user materials. The value is a JSON array string. This parameter includes the following fields:
-        # - MediaId: The media asset ID of the image or video uploaded to Wanjing Yike.
-        # - Type: The media type.
-        # - Action: The usage method of the material. Valid values: `match` (matches suitable clips from the video material based on the voiceover) and `insert` (inserts the selected video material before the CTA shot. This is intelligently analyzed after shots are generated based on the voiceover and is only valid for videos). Default value: `match`.
+        # The list of user materials. It is a JSON array string and contains the following fields:
+        # - MediaId: the media asset ID (images or videos uploaded to Wanjing Yike).
+        # - Type: the media type.
+        # - Action: the material usage method. Valid values: match (matches suitable clips from the video material based on the voiceover) and insert (inserts the video material before the CTA shot, which is intelligently analyzed after generating shots based on the voiceover, and is only valid for videos). Default value: match.
         self.user_materials = user_materials
         # Specifies whether to include subtitles. Default value: true.
         self.with_subtitles = with_subtitles

@@ -19,21 +19,25 @@ class GetVideoCreativeGenerationJobResponseBody(DaraModel):
         request_id: str = None,
         user_data: str = None,
     ):
-        # The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
+        # The job creation time in UTC (yyyy-MM-dd\"T\"HH:mm:ss\"Z\").
         self.create_time = create_time
-        # The error code. This field is returned only when the job status is Failed.
+        # The error code, which is returned when the job status is Failed.
         self.error_code = error_code
-        # The time when the job was completed. The time is displayed in UTC.
+        # The job completion time in UTC.
         self.finish_time = finish_time
         # The job ID.
         self.job_id = job_id
-        # The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.
+        # The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.
         self.job_result = job_result
-        # The job status. Valid values: Running, Succeeded, and Failed.
+        # The job status. Valid values:
+        # - Created: The job is created.
+        # - Executing: The job is running.
+        # - Finished: The job succeeded.
+        # - Failed: The job failed.
         self.job_status = job_status
         # Id of the request
         self.request_id = request_id
-        # The user-defined parameter. This value is returned as is.
+        # The user-defined parameters, which are returned as-is.
         self.user_data = user_data
 
     def validate(self):
@@ -114,13 +118,13 @@ class GetVideoCreativeGenerationJobResponseBodyJobResult(DaraModel):
         output_language: str = None,
         output_url: str = None,
     ):
-        # The ID of the online editing project.
+        # The online editing project ID.
         self.editing_project_id = editing_project_id
         # The media asset ID of the produced video.
         self.media_id = media_id
         # The output language. Valid values: CN, EN, and YUE.
         self.output_language = output_language
-        # The download URL of the produced video. The URL is signed and time-sensitive.
+        # The download URL of the produced video. The URL is signed and time-limited.
         self.output_url = output_url
 
     def validate(self):

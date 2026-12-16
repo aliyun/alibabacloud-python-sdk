@@ -165,7 +165,7 @@ class GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData(DaraModel):
         self.data = data
         # The entity ID.
         self.entity_id = entity_id
-        # The type. This field is currently unused.
+        # The type. This parameter is currently unavailable.
         self.type = type
 
     def validate(self):
@@ -229,7 +229,7 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         self.category_id = category_id
         # The category name.
         self.category_name = category_name
-        # The cover URL, which includes an authenticated access address.
+        # The cover URL. This is a URL with an authenticated access address.
         self.cover_url = cover_url
         # The time when the media asset was created.
         self.create_time = create_time
@@ -237,7 +237,7 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         self.description = description
         # The entity ID.
         self.entity_id = entity_id
-        # The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.
+        # The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
         self.input_url = input_url
         # The media asset ID.
         self.media_id = media_id
@@ -245,7 +245,7 @@ class GetMediaResponseBodyMediaInfoMediaBasicInfo(DaraModel):
         self.media_tags = media_tags
         # The media type of the media asset. Valid values: image, audio, and video.
         self.media_type = media_type
-        # The time when the media asset was last modified.
+        # The time when the media asset was modified.
         self.modified_time = modified_time
         # The snapshots.
         self.snapshots = snapshots
@@ -402,7 +402,7 @@ class GetMediaResponseBodyMediaInfoFileInfoList(DaraModel):
         self.audio_stream_info_list = audio_stream_info_list
         # The basic information of the file, including the duration and size.
         self.file_basic_info = file_basic_info
-        # The subtitle stream information. A media asset may contain multiple subtitle streams.
+        # The subtitle stream information. A media asset may have multiple subtitle streams.
         self.subtitle_stream_info_list = subtitle_stream_info_list
         # The video stream information. A media asset may contain multiple video streams.
         self.video_stream_info_list = video_stream_info_list
@@ -506,7 +506,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList(DaraModel):
         self.avg_fps = avg_fps
         # The bitrate.
         self.bitrate = bitrate
-        # The long name of the codec format.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
@@ -526,7 +526,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList(DaraModel):
         self.has_bframes = has_bframes
         # The height.
         self.height = height
-        # The index of the video stream.
+        # The video stream index.
         self.index = index
         # The language.
         self.lang = lang
@@ -723,7 +723,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList(DaraModel)
         start_time: str = None,
         timebase: str = None,
     ):
-        # The long name of the codec format.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
@@ -855,7 +855,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo(DaraModel):
         self.format_name = format_name
         # The height.
         self.height = height
-        # The time when the file was last modified.
+        # The time when the file was modified.
         self.modified_time = modified_time
         # The storage region of the file.
         self.region = region
@@ -982,7 +982,7 @@ class GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList(DaraModel):
         self.channel_layout = channel_layout
         # The number of channels.
         self.channels = channels
-        # The long name of the codec format.
+        # The long name of the codec.
         self.codec_long_name = codec_long_name
         # The short name of the codec.
         self.codec_name = codec_name
