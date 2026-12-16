@@ -60,7 +60,7 @@ class ListTaskInstanceOperationLogsResponseBodyPagingInfo(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of operation logs for the task instance on the specified date.
         self.total_count = total_count
 
     def validate(self):
@@ -118,9 +118,7 @@ class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs(DaraModel
         task_instance_id: int = None,
         user: str = None,
     ):
-        # The time when the operation log was generated.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The content of the operation.
         self.operation_content = operation_content
@@ -128,7 +126,7 @@ class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs(DaraModel
         self.operation_seq = operation_seq
         # The ID of the task instance on which the operation was performed.
         self.task_instance_id = task_instance_id
-        # The account ID of the user who performed the operation.
+        # The ID of the account that performed the operation.
         self.user = user
 
     def validate(self):

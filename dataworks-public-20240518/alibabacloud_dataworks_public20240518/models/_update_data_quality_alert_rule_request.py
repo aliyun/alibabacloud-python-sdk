@@ -18,11 +18,11 @@ class UpdateDataQualityAlertRuleRequest(DaraModel):
     ):
         # The alert condition of the data quality monitoring alert rule.
         self.condition = condition
-        # The ID of the alert rule.
+        # The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
         self.id = id
         # The alert notification configuration.
         self.notification = notification
-        # The ID of the project.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
         # The target of the data quality monitoring alert rule.
         self.target = target
@@ -82,7 +82,7 @@ class UpdateDataQualityAlertRuleRequestTarget(DaraModel):
         ids: List[int] = None,
         type: str = None,
     ):
-        # The list of monitored target IDs. Currently, only one ID is supported.
+        # The ID of the data quality scan currently associated with the rule. Specify only one ID. The ID must be the same as the `DataQualityAlertRule.Target.Ids` parameter returned by the [GetDataQualityAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityAlertRule) operation.
         self.ids = ids
         # The type of the monitored object. Only DataQualityScan is supported.
         self.type = type
@@ -119,11 +119,11 @@ class UpdateDataQualityAlertRuleRequestNotification(DaraModel):
         channels: List[str] = None,
         receivers: List[main_models.UpdateDataQualityAlertRuleRequestNotificationReceivers] = None,
     ):
-        # The list of notification channels. You can configure both Email and Sms simultaneously. For other cases, only one channel can be configured.
+        # The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
         # 
         # This parameter is required.
         self.channels = channels
-        # The alert recipients.
+        # The list of alert recipients. Specify only one recipient.
         self.receivers = receivers
 
     def validate(self):
@@ -167,9 +167,9 @@ class UpdateDataQualityAlertRuleRequestNotificationReceivers(DaraModel):
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+        # The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set `{"atAll":true}` to mention everyone.
         self.extension = extension
-        # The type of the alert recipient.
+        # The type of the alert recipient. Valid values:
         # - AliUid
         # - WebhookUrl
         # - DingdingUrl

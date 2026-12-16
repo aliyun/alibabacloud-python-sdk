@@ -10,7 +10,7 @@ class DeleteKnowledgeObjectRequest(DaraModel):
         knowledge_base_id: str = None,
         knowledge_object_id: str = None,
     ):
-        # The ID of the knowledge base to which the object belongs.
+        # The knowledge base to which the object belongs.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id

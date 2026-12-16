@@ -22,13 +22,13 @@ class CreateFolderResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. Used for troubleshooting when errors occur.
+        # The request ID. You can use this ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the call succeeded. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # true
+        # - true: The call was successful.
         # 
-        # false
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

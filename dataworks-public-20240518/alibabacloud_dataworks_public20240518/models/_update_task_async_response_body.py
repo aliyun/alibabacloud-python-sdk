@@ -10,9 +10,9 @@ class UpdateTaskAsyncResponseBody(DaraModel):
         operation_id: str = None,
         request_id: str = None,
     ):
-        # The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the `UpdateTaskAsync` operation.
+        # The ID of the asynchronous update operation. Pass this ID to the `OperationId` parameter of [GetUpdateTaskResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetUpdateTaskResult) to query the update result.
         self.operation_id = operation_id
-        # The unique ID of the request. If an error occurs, you can use this ID to troubleshoot the issue.
+        # The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
         self.request_id = request_id
 
     def validate(self):

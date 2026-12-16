@@ -16,13 +16,13 @@ class GetKnowledgeObjectResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. You can use this code to determine the error type when a request fails.
+        # The business error code, used to determine the error type when the request fails.
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
-        # The error message returned when the request fails.
+        # The secure error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -93,37 +93,37 @@ class GetKnowledgeObjectResponseBodyData(DaraModel):
         type: str = None,
         version_no: int = None,
     ):
-        # The current valid typed knowledge content. The structure returned is a document or semantic model based on the object type.
+        # The current valid typed knowledge content. Returns the document or semantic model structure based on the Type.
         self.content = content
-        # The time when the object was first created. This field is not returned for existing objects whose creation time cannot be reliably determined.
+        # The time when the object was first created, in Unix milliseconds. This field is not returned for existing objects whose creation time cannot be reliably determined.
         self.create_time = create_time
-        # The brief description of the object. This field is editable. Pass an empty string to clear the description.
+        # The brief description. This field is editable. Pass an empty string to clear the description.
         self.description = description
-        # The complete shards returned for multi-file specification snapshots. Each item contains a FileName and a DownloadUrl. For single-file snapshots, use the DownloadUrl field.
+        # The complete shards returned for multi-file specification snapshots. Each item contains FileName and DownloadUrl. For single files, use DownloadUrl.
         self.download_files = download_files
-        # The temporary download URL of the uploaded original file for documents. For semantic models, this is the temporary download URL of the complete specification YAML for the current version.
+        # The temporary download URL. For DOCUMENT, it is the URL of the uploaded original file. For SEMANTIC_MODEL, it is the URL of the complete specification YAML for the current version.
         self.download_url = download_url
-        # Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+        # Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
         self.editable = editable
-        # The validity period of the download URL, in seconds. The value is fixed at 300.
+        # The validity period of the download URL, fixed at 300 seconds.
         self.expires_in = expires_in
-        # The original file name of the uploaded document. This field is read-only. Renaming the object does not change this value. This field is not returned for external documents and semantic models.
+        # The original file name of the uploaded document. This field is read-only. Renaming the Name field does not change this value. This field is not returned for external documents and semantic models.
         self.file_name = file_name
-        # The ID of the knowledge base.
+        # The knowledge base ID.
         self.knowledge_base_id = knowledge_base_id
-        # The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+        # The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
         self.knowledge_object_id = knowledge_object_id
-        # The time when the object was last modified, in milliseconds. This value is used for conditional updates of the document body. This field does not indicate that the semantic model supports optimistic locking.
+        # The time when the object was modified, in milliseconds. This value is used for conditional updates of DOCUMENT text. This field does not indicate that optimistic locking updates are supported for semantic models.
         self.modify_time = modify_time
-        # The user-facing name of the object. This field is editable. Renaming the object does not change the knowledge object ID.
+        # The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
         self.name = name
-        # The size of the uploaded original file in bytes. This field is read-only and does not reflect the length of the edited text.
+        # The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited text.
         self.size_bytes = size_bytes
-        # The array of source references. An empty array is currently returned.
+        # The array of source references. Currently, an empty array is returned.
         self.source_references = source_references
-        # The object type. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field may be extended in the future.
+        # The object type. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible.
         self.type = type
-        # The version of the semantic model read in this request. This version is used to specify the target version for subsequent saves and is not an optimistic lock.
+        # The version of the SEMANTIC_MODEL read in this request. This value is used to specify the version for subsequent saves and is not an optimistic lock.
         self.version_no = version_no
 
     def validate(self):
@@ -262,9 +262,9 @@ class GetKnowledgeObjectResponseBodyDataSourceReferences(DaraModel):
         source_id: str = None,
         type: str = None,
     ):
-        # The source ID registered in the knowledge base. This field is present only when the type is KNOWLEDGE_SOURCE.
+        # The SourceId of the KnowledgeSource registered in this knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
         self.source_id = source_id
-        # The type of the source reference. The structure reserves KNOWLEDGE_SOURCE. Currently, the SourceReferences array is empty.
+        # The category of the source reference. The structure retains KNOWLEDGE_SOURCE. Currently, SourceReferences is an empty array.
         self.type = type
 
     def validate(self):
@@ -299,7 +299,7 @@ class GetKnowledgeObjectResponseBodyDataDownloadFiles(DaraModel):
         download_url: str = None,
         file_name: str = None,
     ):
-        # The temporary HTTPS download URL of the shard. The validity period is specified by the ExpiresIn field.
+        # The temporary HTTPS download URL of this shard. The validity period is specified by the outer ExpiresIn field.
         self.download_url = download_url
         # The file name of the specification YAML shard. Multiple shards form the complete model and do not represent the object identity.
         self.file_name = file_name
@@ -336,9 +336,9 @@ class GetKnowledgeObjectResponseBodyDataContent(DaraModel):
         document: main_models.GetKnowledgeObjectResponseBodyDataContentDocument = None,
         semantic_model: main_models.GetKnowledgeObjectResponseBodyDataContentSemanticModel = None,
     ):
-        # The document content. This field is present only when the type is DOCUMENT.
+        # The document content. This field exists only when Type is set to DOCUMENT.
         self.document = document
-        # The semantic model content. This field is present only when the type is SEMANTIC_MODEL.
+        # The semantic model content. This field exists only when Type is set to SEMANTIC_MODEL.
         self.semantic_model = semantic_model
 
     def validate(self):
@@ -379,11 +379,11 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModel(DaraModel):
         metrics: List[main_models.GetKnowledgeObjectResponseBodyDataContentSemanticModelMetrics] = None,
         relationships: List[main_models.GetKnowledgeObjectResponseBodyDataContentSemanticModelRelationships] = None,
     ):
-        # The logical datasets included in the model. An empty array is returned if no public datasets are available.
+        # The logical datasets contained in the model. An empty array is returned if no public datasets are available.
         self.datasets = datasets
-        # The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.
+        # The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.
         self.metrics = metrics
-        # The defined relationships expressed by field pairs in the model. An empty array is returned if no relationships are defined. Relationships are not inferred from graph paths.
+        # The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not guessed from graph paths.
         self.relationships = relationships
 
     def validate(self):
@@ -452,13 +452,13 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModelRelationships(DaraMo
         name: str = None,
         to_dataset: str = None,
     ):
-        # The name of the source dataset.
+        # The name of the starting SemanticDataset.
         self.from_dataset = from_dataset
-        # The equi-join key pairs for the fields at both ends. At least one pair is required. Composite joins are listed as individual pairs.
+        # The equi-join key pairs of fields at both ends. At least one item is required. Composite joins are listed item by item.
         self.join_keys = join_keys
         # The name of the relationship within the model.
         self.name = name
-        # The name of the target dataset.
+        # The name of the ending SemanticDataset.
         self.to_dataset = to_dataset
 
     def validate(self):
@@ -553,15 +553,15 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModelMetrics(DaraModel):
         name: str = None,
         unit: str = None,
     ):
-        # The name of the dataset to which the metric belongs. This name must match a dataset in the Datasets array of the model.
+        # The name of the associated SemanticDataset. This value must be locatable in the Datasets of this model.
         self.dataset_name = dataset_name
-        # The definition of the metric. This field is optional.
+        # The description of the metric definition. This field is optional.
         self.description = description
         # The executable expression. This field must contain at least one dialect version and is not auto-generated by the model.
         self.expression = expression
         # The name of the metric.
         self.name = name
-        # The explicitly declared unit of the metric. This field is optional and is not returned if no reliable source is available.
+        # The explicitly declared unit of the metric. This field is optional and is not returned when no reliable source is available.
         self.unit = unit
 
     def validate(self):
@@ -615,7 +615,7 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression(Da
         self,
         dialects: List[main_models.GetKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpressionDialects] = None,
     ):
-        # The expressions of the metric in different SQL dialects. At least one item is required. Duplicate dialects are not allowed.
+        # The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect cannot be repeated.
         self.dialects = dialects
 
     def validate(self):
@@ -694,13 +694,13 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModelDatasets(DaraModel):
     ):
         # The business description of the dataset. This field is optional.
         self.description = description
-        # The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.
+        # The entity ID of the DataWorks Data Map table. This field is returned when a reliable association exists. If an existing dataset with the same name is not passed, it is retained. Submitted values are processed according to the semantic layer saving rules.
         self.entity_id = entity_id
-        # The defined and publicly accessible fields of the dataset. An empty array is returned if no field definitions are provided.
+        # The defined and publicly available fields of the dataset. An empty array is returned if no field definitions are provided.
         self.fields = fields
-        # The name of the dataset within the model. This name is used to locate relationships within the model.
+        # The name of the dataset within the model, used for relationship positioning within the model.
         self.name = name
-        # The explicitly declared primary key field names. This field is optional. Each field must exist in the Fields array of the dataset.
+        # The explicitly declared primary key field name. This field is optional. Each item must exist in the Fields of this dataset.
         self.primary_key = primary_key
 
     def validate(self):
@@ -762,7 +762,7 @@ class GetKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields(DaraM
         description: str = None,
         name: str = None,
     ):
-        # The data type of the field. This field is required for publicly accessible model fields and is not inferred by the server.
+        # The data type of the field. This field must be provided for publicly available model fields and is not guessed by the server.
         self.data_type = data_type
         # The business description of the field. This field is optional.
         self.description = description
@@ -807,9 +807,9 @@ class GetKnowledgeObjectResponseBodyDataContentDocument(DaraModel):
         content_format: str = None,
         text: str = None,
     ):
-        # The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+        # The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.
         self.content_format = content_format
-        # The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+        # The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
         self.text = text
 
     def validate(self):

@@ -9,7 +9,7 @@ class GetDataQualityScanRunRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the data quality monitor run record.
+        # The ID of the data quality scan run. This parameter is required. You can obtain the ID from the PageInfo.DataQualityScanRuns[].Id parameter returned by the [ListDataQualityScanRuns](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScanRuns) operation.
         self.id = id
 
     def validate(self):

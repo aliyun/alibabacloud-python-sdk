@@ -12,22 +12,19 @@ class GetFileVersionRequest(DaraModel):
         project_id: int = None,
         project_identifier: str = None,
     ):
-        # The ID of the file. You can call [ListFiles](https://help.aliyun.com/document_detail/173942.html) to query the file ID.
+        # The ID of the file. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the ID of the file.
         # 
         # This parameter is required.
         self.file_id = file_id
-        # The version of the file to query.
+        # The file version to query.
         # 
         # This parameter is required.
         self.file_version = file_version
-        # The ID of the DataWorks workspace. You can click the small wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+        # The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.
         self.project_id = project_id
-        # The unique identifier of the DataWorks workspace, which is the English identifier displayed at the top of the Data Studio page for switching workspaces.
+        # The unique identifier of the DataWorks workspace. It is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
         # 
-        # 
-        # 
-        # 
-        # You must set either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+        # You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.
         self.project_identifier = project_identifier
 
     def validate(self):

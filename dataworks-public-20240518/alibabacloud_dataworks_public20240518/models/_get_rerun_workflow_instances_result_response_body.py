@@ -11,9 +11,9 @@ class GetRerunWorkflowInstancesResultResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.GetRerunWorkflowInstancesResultResponseBodyResult = None,
     ):
-        # The request ID, used for log tracing and troubleshooting.
+        # The request ID. You can use it to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The result of the workflow instance rerun.
+        # The rerun result of the workflow instance.
         self.result = result
 
     def validate(self):
@@ -50,9 +50,9 @@ class GetRerunWorkflowInstancesResultResponseBodyResult(DaraModel):
         failure_message: str = None,
         status: str = None,
     ):
-        # The failure message. Returned if the rerun fails.
+        # The failure message. This field is returned when the rerun operation fails.
         self.failure_message = failure_message
-        # The status. NotRun Success Failure
+        # The status of the asynchronous rerun operation. `NotRun` indicates that the operation has not been executed, `Success` indicates that the operation succeeded, and `Failure` indicates that the operation failed.
         self.status = status
 
     def validate(self):

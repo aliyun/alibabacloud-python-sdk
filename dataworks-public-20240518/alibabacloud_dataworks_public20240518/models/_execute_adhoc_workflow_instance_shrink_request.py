@@ -14,11 +14,11 @@ class ExecuteAdhocWorkflowInstanceShrinkRequest(DaraModel):
         project_id: int = None,
         tasks_shrink: str = None,
     ):
-        # The business date. The value is a timestamp.
+        # The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
         self.biz_date = biz_date
         # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
         # The name.
         # 
@@ -28,7 +28,7 @@ class ExecuteAdhocWorkflowInstanceShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.owner = owner
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id

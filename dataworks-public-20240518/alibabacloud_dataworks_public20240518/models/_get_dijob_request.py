@@ -14,11 +14,11 @@ class GetDIJobRequest(DaraModel):
     ):
         # **[Deprecated]** This field is deprecated. Use the Id field instead.
         self.dijob_id = dijob_id
-        # The instance ID.
+        # The ID of the data integration synchronization task. You can obtain the ID from the `PagingInfo.DIJobs[].Id` parameter returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
         self.id = id
-        # The DataWorks workspace ID. You can call the ListProjects operation to obtain the workspace ID.
+        # The ID of the DataWorks workspace. You can call the ListProjects operation to obtain the workspace ID.
         self.project_id = project_id
-        # Specifies whether to return detailed configuration information, which includes TransformationRules, TableMappings, and JobSettings. Default value: true.
+        # Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.
         self.with_details = with_details
 
     def validate(self):

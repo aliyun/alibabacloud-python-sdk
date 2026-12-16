@@ -15,7 +15,7 @@ class ListDataSourcesResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID.
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListDataSourcesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The data source groups. Each element in the array indicates a data source group. Each data source group contains data sources in the development environment (if any) and the production environment.
+        # The data sources. Each element is a data source group that contains the information about the data source in the development environment (if available) and the production environment.
         self.data_sources = data_sources
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries that meet the conditions.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -116,7 +116,7 @@ class ListDataSourcesResponseBodyPagingInfoDataSources(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The data sources. Each element is the information of a single data source with a unique data source ID.
+        # The data sources in each environment under the data source group. When you call the API operation to query details, update, or delete a data source, use the `Id` of the entry in the corresponding environment.
         self.data_source = data_source
         # The name of the data source.
         self.name = name
@@ -176,33 +176,29 @@ class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource(DaraModel):
         modify_user: str = None,
         qualified_name: str = None,
     ):
-        # The connection configurations of the data source, including the connection address, access identity, and environment information. The envType parameter specifies the environment in which the data source is used. Valid values of the envType parameter:
+        # The detailed connection configuration of the data source, including the endpoint, access identity, and environment context. The environment type (envType) is a member property of this object. Valid values:
+        # - Dev: development environment.
+        # - Prod: production environment.
         # 
-        # - Dev: development environment
-        # 
-        # - Prod: production environment
-        # 
-        # The parameters that you need to configure for the data source vary based on the mode in which the data source is added. For more information, see [Data source connection information (ConnectionProperties)](https://help.aliyun.com/document_detail/2852465.html).
+        # Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [ConnectionProperties](https://help.aliyun.com/document_detail/2852465.html).
         self.connection_properties = connection_properties
-        # The mode in which the data source is added. The mode varies based on the data source type. Valid values:
-        # 
-        # - InstanceMode: instance mode
-        # 
-        # - UrlMode: connection string mode
+        # The category in which the data source is added. Different types have different subtypes, which correspond to different parameter constraints. Examples:
+        # - InstanceMode: instance mode.
+        # - UrlMode: connection string mode.
         self.connection_properties_mode = connection_properties_mode
-        # The time when the data source was added. This value is a UNIX timestamp.
+        # The time when the data source was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the user who adds the data source.
+        # The ID of the user who created the data source.
         self.create_user = create_user
         # The description of the data source.
         self.description = description
-        # The ID of the data source.
+        # The ID of the data source, which is the unique identifier of the data source.
         self.id = id
-        # The time when the data source was last modified. This value is a UNIX timestamp.
+        # The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The ID of the user who modifies the data source.
+        # The ID of the user who last modified the data source.
         self.modify_user = modify_user
-        # The unique business key of the data source. For example, the unique business key of a Hologres data source is in the `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}` format.
+        # The unique business key of the data source. For example, the format for Hologres is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
         self.qualified_name = qualified_name
 
     def validate(self):

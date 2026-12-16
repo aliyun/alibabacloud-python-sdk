@@ -24,23 +24,23 @@ class UpdateWorkflowRequest(DaraModel):
         tasks: List[main_models.UpdateWorkflowRequestTasks] = None,
         trigger: main_models.UpdateWorkflowRequestTrigger = None,
     ):
-        # The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+        # The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
         self.client_unique_code = client_unique_code
         # The dependency information.
         self.dependencies = dependencies
         # The description.
         self.description = description
-        # The project environment.
-        # - Prod: Production.
-        # - Dev: Development.
+        # The project environment. Valid values:
+        # - Prod: production
+        # - Dev: development
         self.env_type = env_type
         # The workflow ID.
         # 
         # This parameter is required.
         self.id = id
         # The instance generation mode. Valid values:
-        # - T+1: Generates the instance on the next day.
-        # - Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
+        # - T+1: Generated on the next day.
+        # - Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
         self.instance_mode = instance_mode
         # The name.
         # 
@@ -197,13 +197,13 @@ class UpdateWorkflowRequestTrigger(DaraModel):
     ):
         # The cron expression. This parameter takes effect only when Type is set to Scheduler.
         self.cron = cron
-        # The time when the scheduled trigger stops taking effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        # The end time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
         self.end_time = end_time
-        # The time when the scheduled trigger takes effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        # The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
         self.start_time = start_time
-        # The trigger type.
-        # - Scheduler: Triggered by a scheduling cycle.
-        # - Manual: Triggered manually.
+        # The trigger type. Valid values:
+        # - Scheduler: triggered by a scheduling cycle
+        # - Manual: manually triggered
         # 
         # This parameter is required.
         self.type = type
@@ -272,7 +272,7 @@ class UpdateWorkflowRequestTasks(DaraModel):
     ):
         # The baseline ID.
         self.base_line_id = base_line_id
-        # The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+        # The client unique code of the task, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
         self.client_unique_code = client_unique_code
         # The associated data source information.
         self.data_source = data_source
@@ -280,9 +280,9 @@ class UpdateWorkflowRequestTasks(DaraModel):
         self.dependencies = dependencies
         # The description.
         self.description = description
-        # The project environment.
-        # - Prod: Production.
-        # - Dev: Development.
+        # The project environment. Valid values:
+        # - Prod: production
+        # - Dev: development
         self.env_type = env_type
         # The task ID. If you specify this field, a full update is performed on the corresponding task. If you leave this field empty, a new task is created.
         self.id = id
@@ -303,13 +303,13 @@ class UpdateWorkflowRequestTasks(DaraModel):
         # Specifies whether the task can be rerun. Valid values:
         # - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
         # - FailureAllowed: The task can be rerun only if it fails.
-        # - AllAllowed: The task can be rerun whether it succeeds or fails.
+        # - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
         # 
         # This parameter is required.
         self.rerun_mode = rerun_mode
         # The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
         self.rerun_times = rerun_times
-        # The runtime environment configurations, such as the resource group information.
+        # The runtime environment configuration, such as the resource group information.
         # 
         # This parameter is required.
         self.runtime_resource = runtime_resource
@@ -319,7 +319,7 @@ class UpdateWorkflowRequestTasks(DaraModel):
         self.tags = tags
         # The timeout period for task execution, in seconds.
         self.timeout = timeout
-        # The trigger mode of the task.
+        # The trigger method of the task.
         # 
         # This parameter is required.
         self.trigger = trigger
@@ -503,16 +503,16 @@ class UpdateWorkflowRequestTasksTrigger(DaraModel):
         recurrence: str = None,
         type: str = None,
     ):
-        # The running mode when the task is triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
-        # - Pause: Paused.
-        # - Skip: Dry run.
-        # - Normal: Normal execution.
+        # The running mode upon triggering. This parameter takes effect only when type is set to Scheduler. Valid values:
+        # - Pause: The task is paused.
+        # - Skip: The task performs a dry run.
+        # - Normal: The task runs normally.
         # 
         # This parameter is required.
         self.recurrence = recurrence
-        # The trigger type.
-        # - Scheduler: Triggered by a scheduling cycle.
-        # - Manual: Triggered manually.
+        # The trigger type. Valid values:
+        # - Scheduler: triggered by a scheduling cycle
+        # - Manual: manually triggered
         self.type = type
 
     def validate(self):
@@ -624,7 +624,7 @@ class UpdateWorkflowRequestTasksRuntimeResource(DaraModel):
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed by the task execution configuration.
+        # The number of compute units (CUs) consumed during task execution.
         self.cu = cu
         # The ID of the image configured for task execution.
         self.image = image
@@ -728,11 +728,11 @@ class UpdateWorkflowRequestTasksOutputsVariables(DaraModel):
     ):
         # The name of the variable.
         self.name = name
-        # The type. Valid values:
-        # - Constant: Constant.
-        # - PassThrough: Parameter node output.
-        # - System: Variable.
-        # - NodeOutput: Script output.
+        # The variable type. Valid values:
+        # - Constant: constant
+        # - PassThrough: parameter node output
+        # - System: variable
+        # - NodeOutput: script output
         # 
         # This parameter is required.
         self.type = type
@@ -844,11 +844,11 @@ class UpdateWorkflowRequestTasksInputsVariables(DaraModel):
     ):
         # The name of the variable.
         self.name = name
-        # The type. Valid values:
-        # - Constant: Constant.
-        # - PassThrough: Parameter node output.
-        # - System: Variable.
-        # - NodeOutput: Script output.
+        # The variable type. Valid values:
+        # - Constant: constant
+        # - PassThrough: parameter node output
+        # - System: variable
+        # - NodeOutput: script output
         # 
         # This parameter is required.
         self.type = type
@@ -894,17 +894,17 @@ class UpdateWorkflowRequestTasksDependencies(DaraModel):
         upstream_output: str = None,
         upstream_task_id: int = None,
     ):
-        # The dependency type.
-        # - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-        # - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-        # - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-        # - Normal: Same-cycle dependency.
+        # The dependency type. Valid values:
+        # - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+        # - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        # - Normal: same-cycle dependency
         # 
         # This parameter is required.
         self.type = type
-        # The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+        # The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
         self.upstream_output = upstream_output
-        # The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+        # The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
         self.upstream_task_id = upstream_task_id
 
     def validate(self):
@@ -1077,17 +1077,17 @@ class UpdateWorkflowRequestDependencies(DaraModel):
         upstream_output: str = None,
         upstream_task_id: int = None,
     ):
-        # The dependency type.
-        # - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-        # - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-        # - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-        # - Normal: Same-cycle dependency.
+        # The dependency type. Valid values:
+        # - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+        # - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        # - Normal: same-cycle dependency
         # 
         # This parameter is required.
         self.type = type
-        # The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+        # The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
         self.upstream_output = upstream_output
-        # The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+        # The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
         self.upstream_task_id = upstream_task_id
 
     def validate(self):

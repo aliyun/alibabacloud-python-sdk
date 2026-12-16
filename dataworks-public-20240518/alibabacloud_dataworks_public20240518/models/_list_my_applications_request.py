@@ -21,13 +21,13 @@ class ListMyApplicationsRequest(DaraModel):
     ):
         # Filters by resource type.
         # 
-        # Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+        # Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
         # 
-        # For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.def_schema = def_schema
-        # The end of the request submission time range, as a timestamp in milliseconds.
+        # The end of the application submission time range, as a timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -35,31 +35,31 @@ class ListMyApplicationsRequest(DaraModel):
         self.next_token = next_token
         # The number of entries per page. Default value: 10. Maximum value: 200.
         self.page_size = page_size
-        # Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+        # Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
         # 
-        # For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.resource = resource
-        # Filters by least privilege resource type.
+        # Filters by the least privilege resource type.
         # 
         # Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
         # 
-        # For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The start of the request submission time range, as a timestamp in milliseconds.
+        # The start of the application submission time range, as a timestamp in milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time
         # Filters by approval status. Valid values:
         # 
-        # - WaitApproval: pending approval
-        # - Confirmed: pending authorization
-        # - RejectApproval: approval rejected
-        # - AuthorizeSucceed: authorization succeeded
-        # - AuthorizeFailed: authorization failed
-        # - Deleted: deleted
-        # - Canceled: withdrawn
+        # - WaitApproval: Pending approval.
+        # - Confirmed: Pending authorization.
+        # - RejectApproval: Approval rejected.
+        # - AuthorizeSucceed: Authorization succeeded.
+        # - AuthorizeFailed: Authorization failed.
+        # - Deleted: Deleted.
+        # - Canceled: Withdrawn.
         self.statuses = statuses
 
     def validate(self):
@@ -135,19 +135,19 @@ class ListMyApplicationsRequestResource(DaraModel):
     ):
         # The resource type.
         # 
-        # Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+        # Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
         # 
-        # For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.def_schema = def_schema
         # The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
         # 
-        # [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.def_version = def_version
         # The resource metadata.
         # 
         # Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
         # 
-        # For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.meta_data = meta_data
 
     def validate(self):

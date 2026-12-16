@@ -27,7 +27,7 @@ class UpdateTaskAsyncShrinkRequest(DaraModel):
         timeout: int = None,
         trigger_shrink: str = None,
     ):
-        # The client unique code of the node, which is used to uniquely identify a node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create a node, the system automatically generates one. This code is uniquely bound to the resource ID. If you specify this parameter when you update or delete a resource, it must be the same as the client unique code used when the resource was created.
+        # The client unique code of the node, which is used to uniquely identify the node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the node, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
         self.client_unique_code = client_unique_code
         # The associated data source information.
         self.data_source_shrink = data_source_shrink
@@ -35,42 +35,43 @@ class UpdateTaskAsyncShrinkRequest(DaraModel):
         self.dependencies_shrink = dependencies_shrink
         # The description.
         self.description = description
-        # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # The workspace environment. Valid values:
+        # 
+        # - `Prod`: production
+        # - `Dev`: development
         self.env_type = env_type
-        # The node ID.
+        # The ID of the node to be updated. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
         # The input information.
         self.inputs_shrink = inputs_shrink
         # The instance generation mode. Valid values:
-        # - T+1: generates instances on the next day.
-        # - Immediately: generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish nodes, but new nodes are not automatically converted into instances.
+        # - T+1: Generates instances on the next day.
+        # - Immediately: Generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is released. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and release nodes, but new nodes are not automatically converted into instances.
         self.instance_mode = instance_mode
         # The name.
         self.name = name
         # The output information.
         self.outputs_shrink = outputs_shrink
-        # The Alibaba Cloud account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the mouse over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the invoker is used by default.
+        # The account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the pointer over the user profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
         self.owner = owner
         # The retry time interval, in milliseconds. The value cannot exceed 1800000.
         self.rerun_interval = rerun_interval
-        # Specifies whether the node can be rerun. Valid values:
+        # The configuration that specifies whether the node can be rerun. Valid values:
         # - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
         # - FailureAllowed: The node can be rerun only if it fails.
         # - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
         self.rerun_mode = rerun_mode
-        # The number of retries. This parameter takes effect when the node is configured to be rerunnable.
+        # The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
         self.rerun_times = rerun_times
-        # The runtime environment configuration, such as the resource group information.
+        # The runtime environment configurations, such as the resource group information.
         self.runtime_resource_shrink = runtime_resource_shrink
-        # The information about the script to be run.
+        # The runtime script information.
         self.script_shrink = script_shrink
-        # The list of data asset tags to be bound.
+        # The list of data asset tags to be associated.
         self.tags_shrink = tags_shrink
-        # The timeout period defined in the scheduling configuration.
+        # The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
         self.timeout = timeout
         # The trigger mode of the node.
         self.trigger_shrink = trigger_shrink

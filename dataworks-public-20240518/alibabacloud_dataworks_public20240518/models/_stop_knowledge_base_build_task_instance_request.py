@@ -10,11 +10,11 @@ class StopKnowledgeBaseBuildTaskInstanceRequest(DaraModel):
         knowledge_base_id: str = None,
         task_instance_id: str = None,
     ):
-        # The knowledge base.
+        # The ID of the knowledge base.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The execution ID.
+        # The ID of the task instance.
         # 
         # This parameter is required.
         self.task_instance_id = task_instance_id

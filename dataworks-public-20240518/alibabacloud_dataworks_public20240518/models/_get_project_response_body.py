@@ -13,9 +13,9 @@ class GetProjectResponseBody(DaraModel):
         project: main_models.GetProjectResponseBodyProject = None,
         request_id: str = None,
     ):
-        # The details of the workspace.
+        # The workspace details.
         self.project = project
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -65,15 +65,15 @@ class GetProjectResponseBodyProject(DaraModel):
         self.aliyun_resource_group_id = aliyun_resource_group_id
         # The tags.
         self.aliyun_resource_tags = aliyun_resource_tags
-        # The description of the workspace.
+        # The workspace description.
         self.description = description
-        # Indicates whether the development environment is enabled. Valid values:
+        # Specifies whether the development environment is enabled. Valid values:
         # 
-        # - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
+        # - true: The development environment is enabled for the workspace. This supports isolation between the development and production environments.
         # 
         # - false: Only the production environment is used.
         self.dev_environment_enabled = dev_environment_enabled
-        # Indicates whether the development role is disabled. Valid values:
+        # Specifies whether the development role is disabled. Valid values:
         # 
         # - false: The development role is enabled.
         # 
@@ -87,9 +87,9 @@ class GetProjectResponseBodyProject(DaraModel):
         self.name = name
         # The user ID of the workspace owner, which is the Alibaba Cloud account ID.
         self.owner = owner
-        # Indicates whether PAI task scheduling is enabled. Valid values:
+        # Specifies whether Machine Learning Platform for AI (PAI) task scheduling is enabled. Valid values:
         # 
-        # - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+        # - true: PAI task scheduling is enabled. You can create PAI nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
         # 
         # - false: PAI task scheduling is disabled.
         self.pai_task_enabled = pai_task_enabled
@@ -97,13 +97,13 @@ class GetProjectResponseBodyProject(DaraModel):
         # 
         # - Available: The workspace is running normally.
         # - Initializing: The workspace is being initialized.
-        # - InitFailed: The workspace failed to be initialized.
+        # - InitFailed: The workspace initialization failed.
         # - Forbidden: The workspace is manually disabled.
         # - Deleting: The workspace is being deleted.
-        # - DeleteFailed: The workspace failed to be deleted.
-        # - Frozen: The workspace is frozen due to overdue payment.
+        # - DeleteFailed: The workspace deletion failed.
+        # - Frozen: The workspace is frozen due to an overdue payment.
         # - Updating: The workspace is being updated.
-        # - UpdateFailed: The workspace failed to be updated.
+        # - UpdateFailed: The workspace update failed.
         self.status = status
 
     def validate(self):

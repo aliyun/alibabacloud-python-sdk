@@ -15,7 +15,7 @@ class ListMyRelatedApprovalsResponseBody(DaraModel):
     ):
         # The paginated results.
         self.data = data
-        # The ID of the API request. The ID is a UUID.
+        # The API request ID, generated as a UUID.
         self.request_id = request_id
 
     def validate(self):
@@ -54,11 +54,11 @@ class ListMyRelatedApprovalsResponseBodyData(DaraModel):
         next_token: str = None,
         page_size: int = None,
     ):
-        # The permission request details.
+        # The application ticket details.
         self.data = data
         # Indicates whether more data exists.
         self.has_more = has_more
-        # The pagination cursor.
+        # The pagination token.
         self.next_token = next_token
         # The number of entries per page. Default value: 10. Maximum value: 200.
         self.page_size = page_size
@@ -119,25 +119,27 @@ class ListMyRelatedApprovalsResponseBodyDataData(DaraModel):
         reason: str = None,
         status: str = None,
     ):
-        # The time when the request was submitted.
+        # The time when the application was initiated.
+        # 
+        # The value is a 13-digit number, such as `1779695088000`.
         self.application_time = application_time
-        # The request details.
+        # The application content.
         self.contents = contents
         # The resource type.
         self.def_schema = def_schema
         # The process instance ID.
         self.process_instance_id = process_instance_id
-        # The reason for the request.
+        # The reason for the application.
         self.reason = reason
         # Filters by approval status. Valid values:
         # 
-        # - WaitApproval: Pending approval.
-        # - Confirmed: Pending authorization.
-        # - RejectApproval: Rejected.
-        # - AuthorizeSucceed: Authorized.
-        # - AuthorizeFailed: Authorization failed.
-        # - Deleted: Deleted.
-        # - Canceled: Withdrawn.
+        # - WaitApproval: pending approval
+        # - Confirmed: pending authorization
+        # - RejectApproval: rejected
+        # - AuthorizeSucceed: authorized
+        # - AuthorizeFailed: authorization failed
+        # - Deleted: deleted
+        # - Canceled: withdrawn
         self.status = status
 
     def validate(self):
@@ -216,11 +218,11 @@ class ListMyRelatedApprovalsResponseBodyDataDataContents(DaraModel):
         tenant_id: str = None,
         update_time: int = None,
     ):
-        # The permissions requested for the resource operations.
+        # The resource operation permissions requested in the application.
         self.access_types = access_types
         # The authorization method.
         self.auth_method = auth_method
-        # The creation time.
+        # The creation time of the application content. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The resource type.
         self.def_schema = def_schema
@@ -232,7 +234,7 @@ class ListMyRelatedApprovalsResponseBodyDataDataContents(DaraModel):
         self.grantee = grantee
         # The unique identifier of the application content.
         self.id = id
-        # The ID of the approval process instance for the request.
+        # The ID of the approval workflow instance for the application.
         self.process_instance_id = process_instance_id
         # The resource declaration.
         self.resource = resource
@@ -240,17 +242,17 @@ class ListMyRelatedApprovalsResponseBodyDataDataContents(DaraModel):
         self.resource_name = resource_name
         # Filters by approval status. Valid values:
         # 
-        # - WaitApproval: Pending approval.
-        # - Confirmed: Pending authorization.
-        # - RejectApproval: Rejected.
-        # - AuthorizeSucceed: Authorized.
-        # - AuthorizeFailed: Authorization failed.
-        # - Deleted: Deleted.
-        # - Canceled: Withdrawn.
+        # - WaitApproval: pending approval
+        # - Confirmed: pending authorization
+        # - RejectApproval: rejected
+        # - AuthorizeSucceed: authorized
+        # - AuthorizeFailed: authorization failed
+        # - Deleted: deleted
+        # - Canceled: withdrawn
         self.status = status
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The update time.
+        # The update time of the application content. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
 
     def validate(self):
@@ -408,19 +410,19 @@ class ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee(DaraModel):
         principal_id: str = None,
         principal_type: str = None,
     ):
-        # The ID of the principal.
+        # The principal ID.
         # 
-        # Note: The meaning of the ID varies based on the principal type:
+        # Note: The semantics vary based on the principal type:
         # 
         # - RamUser: DataWorks user ID.
-        # - RamRole: DataWorks user ID that starts with "ROLE_".
+        # - RamRole: DataWorks user ID starting with "ROLE_".
         # - DataworksTenantMember: DataWorks user ID.
         # - DataworksTenantRole: DataWorks tenant role code.
         # - DataworksProjectRole: DataWorks workspace role code.
         # - DataworksProjectMember: DataWorks user ID.
-        # - DlfRole: DLF Next role name.
+        # - DlfRole: DlfNext role name.
         self.principal_id = principal_id
-        # The type of the principal. Valid values:
+        # The principal type. Valid values:
         # 
         # - RamRole
         # - RamUser

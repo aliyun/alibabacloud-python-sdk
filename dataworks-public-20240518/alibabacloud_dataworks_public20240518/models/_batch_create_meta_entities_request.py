@@ -12,7 +12,7 @@ class BatchCreateMetaEntitiesRequest(DaraModel):
         self,
         entities: List[main_models.BatchCreateMetaEntitiesRequestEntities] = None,
     ):
-        # The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.
+        # The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.
         # 
         # This parameter is required.
         self.entities = entities
@@ -54,20 +54,20 @@ class BatchCreateMetaEntitiesRequestEntities(DaraModel):
         entity_type: str = None,
         name: str = None,
     ):
-        # The entity attributes. Complex values must be serialized as JSON strings.
+        # The attributes of the entity. Complex values must be serialized into JSON strings.
         self.attributes = attributes
         # The comment.
         self.comment = comment
         # The custom attribute values. The key is the custom attribute identifier, and the value currently supports only a single value.
-        # <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you call the API to create a custom attribute with the ID `custom-attribute:owner_name`, you can configure {\\"owner_name\\": [\\"Bob\\"]} here to complete the custom attribute configuration.</notice>
+        # <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you create a custom attribute with the ID `custom-attribute:owner_name` by calling the operation, you can configure {\"owner_name\": [\"Bob\"]} here to set the custom attribute.</notice>
         self.custom_attributes = custom_attributes
-        # The entity type. All entities in the same batch must have the same type. The following types are supported:
-        # - Custom entity types, such as custom_entity-biz_api.
-        # - Extension table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.
+        # The entity type. All entities in the same batch must have the same entity type. Valid values:
+        # - Pure custom types, such as custom_entity-biz_api.
+        # - Extended table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.
         # 
         # This parameter is required.
         self.entity_type = entity_type
-        # The entity name. The name can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with a letter and can be up to 64 characters in length.
+        # The name of the entity. The name can contain letters, digits, and underscores (_), and must start with a letter. The name can be up to 64 characters in length.
         # 
         # This parameter is required.
         self.name = name

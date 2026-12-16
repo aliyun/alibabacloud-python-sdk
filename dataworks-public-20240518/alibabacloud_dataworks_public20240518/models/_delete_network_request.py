@@ -9,7 +9,7 @@ class DeleteNetworkRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the network resource to delete.
+        # The ID of the network resource to be deleted.
         # 
         # This parameter is required.
         self.id = id

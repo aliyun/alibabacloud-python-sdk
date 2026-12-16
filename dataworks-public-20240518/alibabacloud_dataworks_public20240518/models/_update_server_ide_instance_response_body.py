@@ -10,7 +10,7 @@ class UpdateServerIdeInstanceResponseBody(DaraModel):
         instance_id: str = None,
         request_id: str = None,
     ):
-        # The personal development environment instance ID.
+        # The ID of the personal development environment instance.
         self.instance_id = instance_id
         # The request ID.
         self.request_id = request_id

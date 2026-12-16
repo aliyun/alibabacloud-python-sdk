@@ -9,7 +9,7 @@ class GetDataSourceRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The data source ID, which is the unique identifier of the data source.
+        # The ID of the data source to query. You can call the [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) operation and obtain the data source ID for the corresponding environment from `PagingInfo.DataSources[].DataSource[].Id`.
         # 
         # This parameter is required.
         self.id = id

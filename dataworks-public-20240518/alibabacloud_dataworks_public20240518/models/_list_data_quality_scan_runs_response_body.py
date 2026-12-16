@@ -60,7 +60,7 @@ class ListDataQualityScanRunsResponseBodyPageInfo(DaraModel):
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of data quality monitoring run records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -118,13 +118,9 @@ class ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRuns(DaraModel):
         parameters: List[main_models.ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRunsParameters] = None,
         status: str = None,
     ):
-        # The start time of the data quality monitoring run.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The creation time of the run record. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The end time of the data quality monitoring run.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The last update time of the run record. The value is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
         # The ID of the data quality monitoring run record.
         self.id = id
@@ -198,7 +194,7 @@ class ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRunsParameters(D
     ):
         # The parameter name.
         self.name = name
-        # The parameter value. You can use a scheduling time expression.
+        # The parameter value. A scheduling time expression can be used.
         self.value = value
 
     def validate(self):

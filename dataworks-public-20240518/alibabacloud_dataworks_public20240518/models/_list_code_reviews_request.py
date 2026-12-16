@@ -24,7 +24,7 @@ class ListCodeReviewsRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The account ID of the specified reviewer. Exact match is used.
+        # The account ID of the specified reviewer for an exact match.
         self.reviewer = reviewer
         # The review status.
         self.status = status

@@ -30,7 +30,7 @@ class UpdateTaskAsyncRequest(DaraModel):
         timeout: int = None,
         trigger: main_models.UpdateTaskAsyncRequestTrigger = None,
     ):
-        # The client unique code of the node, which is used to uniquely identify a node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create a node, the system automatically generates one. This code is uniquely bound to the resource ID. If you specify this parameter when you update or delete a resource, it must be the same as the client unique code used when the resource was created.
+        # The client unique code of the node, which is used to uniquely identify the node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the node, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
         self.client_unique_code = client_unique_code
         # The associated data source information.
         self.data_source = data_source
@@ -38,42 +38,43 @@ class UpdateTaskAsyncRequest(DaraModel):
         self.dependencies = dependencies
         # The description.
         self.description = description
-        # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # The workspace environment. Valid values:
+        # 
+        # - `Prod`: production
+        # - `Dev`: development
         self.env_type = env_type
-        # The node ID.
+        # The ID of the node to be updated. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
         # The input information.
         self.inputs = inputs
         # The instance generation mode. Valid values:
-        # - T+1: generates instances on the next day.
-        # - Immediately: generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish nodes, but new nodes are not automatically converted into instances.
+        # - T+1: Generates instances on the next day.
+        # - Immediately: Generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is released. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and release nodes, but new nodes are not automatically converted into instances.
         self.instance_mode = instance_mode
         # The name.
         self.name = name
         # The output information.
         self.outputs = outputs
-        # The Alibaba Cloud account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the mouse over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the invoker is used by default.
+        # The account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the pointer over the user profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
         self.owner = owner
         # The retry time interval, in milliseconds. The value cannot exceed 1800000.
         self.rerun_interval = rerun_interval
-        # Specifies whether the node can be rerun. Valid values:
+        # The configuration that specifies whether the node can be rerun. Valid values:
         # - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
         # - FailureAllowed: The node can be rerun only if it fails.
         # - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
         self.rerun_mode = rerun_mode
-        # The number of retries. This parameter takes effect when the node is configured to be rerunnable.
+        # The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
         self.rerun_times = rerun_times
-        # The runtime environment configuration, such as the resource group information.
+        # The runtime environment configurations, such as the resource group information.
         self.runtime_resource = runtime_resource
-        # The information about the script to be run.
+        # The runtime script information.
         self.script = script
-        # The list of data asset tags to be bound.
+        # The list of data asset tags to be associated.
         self.tags = tags
-        # The timeout period defined in the scheduling configuration.
+        # The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
         self.timeout = timeout
         # The trigger mode of the node.
         self.trigger = trigger
@@ -251,25 +252,24 @@ class UpdateTaskAsyncRequestTrigger(DaraModel):
         start_time: str = None,
         type: str = None,
     ):
-        # The cron expression. This parameter takes effect when the Type parameter is set to Scheduler.
+        # The cron expression. This parameter takes effect only when the Type parameter is set to Scheduler.
         self.cron = cron
-        # The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies scheduling at a specific hour. Valid values:
-        # - Daily: Specifies daily scheduling.
-        # - NotDaily: Specifies hourly scheduling.
-        # Default value: Daily.
+        # The scheduling cycle. This parameter takes effect when `Type` is set to `Scheduler` and the cron expression schedules the node for a specific hour. Default value: `Daily`. Valid values:
+        # - `Daily`: daily scheduling.
+        # - `NotDaily`: hourly scheduling.
         self.cycle_type = cycle_type
-        # The expiration time of the periodic trigger. This parameter takes effect when the type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+        # The expiration time of the periodic trigger. This parameter takes effect only when the Type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         self.end_time = end_time
-        # The running mode when the node is triggered. This parameter takes effect when the type parameter is set to Scheduler. Valid values:
-        # - Pause: paused.
-        # - Skip: dry run.
-        # - Normal: normal running.
+        # The running mode upon triggering. This parameter takes effect only when the Type parameter is set to Scheduler. Valid values:
+        # - Pause: pauses the node.
+        # - Skip: runs a dry-run instance.
+        # - Normal: runs the node normally.
         self.recurrence = recurrence
-        # The start time of the recurring trigger. This parameter takes effect when the type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+        # The start time of the periodic trigger. This parameter takes effect only when the Type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         self.start_time = start_time
         # The trigger type. Valid values:
         # - Scheduler: triggered by a scheduling cycle.
-        # - Manual: manually triggered.
+        # - Manual: triggered manually.
         self.type = type
 
     def validate(self):
@@ -367,7 +367,7 @@ class UpdateTaskAsyncRequestScript(DaraModel):
         content: str = None,
         parameters: str = None,
     ):
-        # The content of the script.
+        # The script content.
         self.content = content
         # The list of script parameters.
         self.parameters = parameters
@@ -405,9 +405,9 @@ class UpdateTaskAsyncRequestRuntimeResource(DaraModel):
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed by the node runtime configuration.
+        # The CU consumption for the node runtime configuration.
         self.cu = cu
-        # The image ID of the node runtime configuration.
+        # The image ID for the node runtime configuration.
         self.image = image
         # The identifier of the scheduling resource group for the node runtime configuration.
         self.resource_group_id = resource_group_id
@@ -674,16 +674,16 @@ class UpdateTaskAsyncRequestDependencies(DaraModel):
         upstream_task_id: int = None,
     ):
         # The dependency type. Valid values:
-        # - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
-        # - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.
-        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
-        # - Normal: same-cycle dependency.
+        # - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
+        # - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        # - Normal: same-cycle dependency
         # 
         # This parameter is required.
         self.type = type
-        # The output identifier of the upstream node. This field is returned when the dependency is a same-cycle dependency and the input content is set.
+        # The output identifier of the upstream node. This field is returned when the dependency is a same-cycle dependency and the input content is specified.
         self.upstream_output = upstream_output
-        # The ID of the upstream node. This field is returned when the dependency is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not set. It is not returned in other cases.
+        # The ID of the upstream node. This field is returned when the dependency is a cross-cycle dependency on other nodes or a same-cycle dependency and the input content is not specified. It is not returned in other cases.
         self.upstream_task_id = upstream_task_id
 
     def validate(self):

@@ -13,7 +13,7 @@ class ListSnapshotsResponseBody(DaraModel):
         paging_info: main_models.ListSnapshotsResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The pagination information.
+        # The paging information.
         self.paging_info = paging_info
         # Id of the request
         self.request_id = request_id
@@ -123,7 +123,7 @@ class ListSnapshotsResponseBodyPagingInfoSnapshots(DaraModel):
     ):
         # The snapshot comment.
         self.comment = comment
-        # The snapshot creation time, in millisecond UNIX timestamp.
+        # The time when the snapshot was generated. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The employee ID of the submitter.
         self.creator = creator

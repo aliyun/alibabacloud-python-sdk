@@ -78,7 +78,7 @@ class GetBatchChangeTableOwnerStatusResponseBodyData(DaraModel):
         self.status = status
         # The number of tables that are successfully transferred.
         self.success_count = success_count
-        # The total number of tables in the batch.
+        # The total number of tables in the current batch.
         self.total_count = total_count
 
     def validate(self):

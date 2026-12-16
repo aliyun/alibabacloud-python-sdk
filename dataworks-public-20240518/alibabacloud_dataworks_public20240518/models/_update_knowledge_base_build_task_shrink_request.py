@@ -22,15 +22,15 @@ class UpdateKnowledgeBaseBuildTaskShrinkRequest(DaraModel):
         self.content_locale = content_locale
         # The new description.
         self.description = description
-        # The input configuration that completely replaces the original input.
+        # The new input configuration that completely replaces the original input.
         self.input_shrink = input_shrink
-        # The associated knowledge base.
+        # The ID of the knowledge base that the task belongs to.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
         # The specific model ID or AUTO.
         self.llm_model = llm_model
-        # The new task name.
+        # The new name of the task.
         self.name = name
         # The workspace used for future runs.
         self.project_id = project_id
@@ -40,7 +40,7 @@ class UpdateKnowledgeBaseBuildTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.task_id = task_id
-        # The trigger configuration that completely replaces the original trigger.
+        # The new trigger configuration that completely replaces the original trigger.
         self.trigger_shrink = trigger_shrink
 
     def validate(self):

@@ -19,11 +19,11 @@ class UpdateKnowledgeObjectShrinkRequest(DaraModel):
     ):
         # The client token. This parameter is supported only for DOCUMENT. Model updates do not guarantee exactly-once remote save notifications.
         self.client_token = client_token
-        # The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.
+        # The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.
         self.content_shrink = content_shrink
         # The new description. An empty string clears the description. If this parameter is not specified, the original value is retained.
         self.description = description
-        # The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.
+        # The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.
         self.expected_modify_time = expected_modify_time
         # The ID of the knowledge base to which the object belongs.
         # 

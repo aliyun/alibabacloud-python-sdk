@@ -10,9 +10,13 @@ class RenameNodeResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The request ID.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values: true (successful) and false (failed).
+        # Indicates whether the call was successful. Valid values:
+        # 
+        # - true: The call was successful.
+        # 
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

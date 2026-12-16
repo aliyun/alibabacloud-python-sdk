@@ -14,13 +14,13 @@ class DeleteKnowledgeBaseBuildTaskResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code, which is used to determine the error type when the request fails.
+        # The business error code. This code is used to determine the error type when the request fails.
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
         # The security error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used to troubleshoot issues.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -77,9 +77,9 @@ class DeleteKnowledgeBaseBuildTaskResponseBodyData(DaraModel):
         knowledge_base_id: str = None,
         task_id: str = None,
     ):
-        # The ID of the knowledge base.
+        # The ID of the knowledge base to which the task belongs.
         self.knowledge_base_id = knowledge_base_id
-        # The ID of the source task.
+        # The source task ID.
         self.task_id = task_id
 
     def validate(self):

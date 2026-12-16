@@ -15,9 +15,9 @@ class ApproveProcessInstanceRequest(DaraModel):
     ):
         # The approval action. Valid values:
         # 
-        # - Agree: approves the request.
+        # - Agree: Approves the request.
         # 
-        # - Deny: rejects the request.
+        # - Deny: Rejects the request.
         # 
         # This parameter is required.
         self.approval_action = approval_action
@@ -25,11 +25,13 @@ class ApproveProcessInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.approval_comment = approval_comment
-        # The idempotency token. We recommend that you use a UUID.
+        # The idempotency token. A UUID is recommended.
         self.client_token = client_token
-        # The modified authorization expiration time. The value is a millisecond-level timestamp.
+        # The new expiration time of the authorization. The value is a timestamp in milliseconds.
         self.new_expiration = new_expiration
-        # The flow instance ID. Both new and legacy Security Center approval orders are supported.
+        # The process instance ID. Approval tickets from both the new and legacy Security Center are supported.
+        # 
+        # Call the [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) operation with the same caller identity and filter the results by the `DefSchema` and `ResourceType` of the application ticket, such as `DefSchema=MaxCompute` and `ResourceType=["table"]`. Obtain the value from `Data.Data[].ProcessInstanceId` of the target record. When you call the [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals) operation, you can also specify `Statuses=["WaitApproval"]` to filter pending approval records. The return path for the process instance ID is the same.
         # 
         # This parameter is required.
         self.process_instance_id = process_instance_id

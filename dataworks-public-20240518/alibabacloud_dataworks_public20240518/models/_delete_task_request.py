@@ -10,11 +10,11 @@ class DeleteTaskRequest(DaraModel):
         id: int = None,
         project_env: str = None,
     ):
-        # The task ID.
+        # The ID of the task to delete. You can obtain the ID from the `PagingInfo.Tasks[].Id` field returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The project environment.
+        # The workspace environment of the task. A value of `Prod` indicates the production environment, and a value of `Dev` indicates the development environment. Default value: `Prod`.
         self.project_env = project_env
 
     def validate(self):

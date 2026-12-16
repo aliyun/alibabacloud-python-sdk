@@ -10,11 +10,11 @@ class CloneDataSourceRequest(DaraModel):
         clone_data_source_name: str = None,
         id: int = None,
     ):
-        # The name of the target data source. The name can contain letters, digits, and underscores (_), and cannot start with a digit or an underscore. The name can be up to 60 characters in length.
+        # The name of the new data source. The name can contain letters, digits, and underscores (_), must start with a letter, and can be up to 60 characters in length. The name must be unique within the workspace and environment of the source data source.
         # 
         # This parameter is required.
         self.clone_data_source_name = clone_data_source_name
-        # The ID of the data source, which is the unique identifier of the data source. You can call the ListDataSources operation to query existing data sources and their unique IDs.
+        # The ID of the data source to clone. Call the [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) operation and select the data source ID for the corresponding environment from `PagingInfo.DataSources[].DataSource[].Id`.
         # 
         # This parameter is required.
         self.id = id

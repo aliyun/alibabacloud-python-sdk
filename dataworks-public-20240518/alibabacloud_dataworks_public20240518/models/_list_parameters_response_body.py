@@ -58,9 +58,9 @@ class ListParametersResponseBodyPagingInfo(DaraModel):
         self.page_number = page_number
         # The number of entries returned per page.
         self.page_size = page_size
-        # The list of parameters.
+        # The parameter list.
         self.parameters = parameters
-        # The total number of entries.
+        # The total number of parameters that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -126,9 +126,7 @@ class ListParametersResponseBodyPagingInfoParameters(DaraModel):
         type: str = None,
         version: int = None,
     ):
-        # The creation time.
-        # 
-        # The value is a 13-digit number, such as `1640000000000`.
+        # The creation time of the parameter. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The user who created the parameter.
         self.create_user = create_user
@@ -136,9 +134,7 @@ class ListParametersResponseBodyPagingInfoParameters(DaraModel):
         self.description = description
         # The parameter ID.
         self.id = id
-        # The modification time.
-        # 
-        # The value is a 13-digit number, such as `1640000000000`.
+        # The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
         # The user who last modified the parameter.
         self.modify_user = modify_user
@@ -152,10 +148,10 @@ class ListParametersResponseBodyPagingInfoParameters(DaraModel):
         self.properties = properties
         # The scope of the parameter.
         self.scope = scope
-        # The parameter type. Valid values:
-        # - PlainConstant: plaintext constant.
-        # - SecretConstant: ciphertext constant.
-        # - Variable: variable.
+        # The type of the parameter. Valid values:
+        # - PlainConstant: plaintext constant
+        # - SecretConstant: ciphertext constant
+        # - Variable: variable
         self.type = type
         # The version number.
         self.version = version
@@ -267,8 +263,8 @@ class ListParametersResponseBodyPagingInfoParametersProperties(DaraModel):
         value: str = None,
     ):
         # The project environment. Valid values:
-        # - Prod: production environment.
-        # - Dev: development environment.
+        # - Prod: production
+        # - Dev: development
         self.env_type = env_type
         # The parameter value.
         self.value = value

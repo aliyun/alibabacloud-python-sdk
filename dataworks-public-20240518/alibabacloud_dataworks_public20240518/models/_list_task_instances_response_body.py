@@ -15,7 +15,7 @@ class ListTaskInstancesResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use this ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -60,7 +60,7 @@ class ListTaskInstancesResponseBodyPagingInfo(DaraModel):
         self.page_size = page_size
         # The list of task instances.
         self.task_instances = task_instances
-        # The total number of entries.
+        # The total number of records that meet the query conditions. If `Id` is specified, this value indicates the total number of run history records for the instance.
         self.total_count = total_count
 
     def validate(self):
@@ -172,32 +172,32 @@ class ListTaskInstancesResponseBodyPagingInfoTaskInstances(DaraModel):
         self.finished_time = finished_time
         # The unique identifier of the task instance.
         self.id = id
-        # The modification time.
+        # The update time.
         # 
         # The value is a 13-digit number, such as `1710239005403`.
         self.modify_time = modify_time
-        # The account ID of the user who modified the instance.
+        # The account ID of the user who updated the instance.
         self.modify_user = modify_user
         # The type of the latest operation on the instance.
         self.operation_type = operation_type
         # The account ID of the task owner.
         self.owner = owner
-        # The cycle number. It indicates which scheduling cycle of the day the task instance belongs to.
+        # The cycle sequence number, which indicates the cycle round of the task instance on the current day.
         self.period_number = period_number
-        # The priority of the task run. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+        # The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
-        # The project environment.
-        # - Prod: Production.
-        # - Dev: Development.
+        # The project environment. Valid values:
+        # - Prod: Production environment.
+        # - Dev: Development environment.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # Specifies whether the task can be rerun. Valid values:
-        # - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-        # - FailureAllowed: The task can be rerun only when it fails.
-        # - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
+        # The rerun configuration for the task. Valid values:
+        # - AllDenied: rerun is not allowed regardless of success or failure
+        # - FailureAllowed: only failed runs can be rerun
+        # - AllAllowed: rerun is allowed regardless of success or failure
         self.rerun_mode = rerun_mode
-        # The current number of runs. Default value: 1.
+        # The run sequence number of the task instance, starting from `1`. The number increments each time the instance is rerun.
         self.run_number = run_number
         # The runtime information of the instance.
         self.runtime = runtime
@@ -205,20 +205,20 @@ class ListTaskInstancesResponseBodyPagingInfoTaskInstances(DaraModel):
         self.runtime_resource = runtime_resource
         # The list of script parameters.
         self.script_parameters = script_parameters
-        # The start time of the run.
+        # The start time.
         # 
         # The value is a 13-digit number, such as `1710239005403`.
         self.started_time = started_time
-        # The run status of the instance. Valid values:
-        # - NotRun: Not run.
-        # - Running: Running.
-        # - WaitTime: Waiting for the trigger time.
-        # - CheckingCondition: Checking branch conditions.
-        # - WaitResource: Waiting for resources.
-        # - Failure: Failed.
-        # - Success: Successful.
-        # - Checking: Submitted for data quality check.
-        # - WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period.
+        # The execution status of the instance. Valid values:
+        # - NotRun: not run
+        # - Running: running
+        # - WaitTime: waiting for the trigger time
+        # - CheckingCondition: checking branch conditions
+        # - WaitResource: waiting for resources
+        # - Failure: failed
+        # - Success: successful
+        # - Checking: submitted for data quality check
+        # - WaitTrigger: waiting for an external trigger (a trigger node changes to this status after the waiting period)
         self.status = status
         # The ID of the task.
         self.task_id = task_id
@@ -230,38 +230,38 @@ class ListTaskInstancesResponseBodyPagingInfoTaskInstances(DaraModel):
         # 
         # Note: The scheduling system rounds the configured value to a whole number of hours.
         self.timeout = timeout
-        # The run mode when the node is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
-        # - Pause: Paused.
-        # - Skip: Dry run.
-        # - Normal: Normal run.
+        # The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+        # - Pause: paused
+        # - Skip: dry run
+        # - Normal: normal run
         self.trigger_recurrence = trigger_recurrence
         # The scheduled trigger time.
         # 
         # The value is a 13-digit number, such as `1710239005403`.
         self.trigger_time = trigger_time
         # The trigger type. Valid values:
-        # - Scheduler: Triggered by a scheduling cycle.
-        # - Manual: Triggered manually.
+        # - Scheduler: scheduled trigger
+        # - Manual: manual trigger
         self.trigger_type = trigger_type
         # The unified workflow instance ID. The value of this field is the same for all task instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
-        # The time when the instance starts waiting for resources.
+        # The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
         self.waiting_resource_time = waiting_resource_time
-        # The time when the instance starts waiting for the scheduled time.
+        # The time when the instance entered the trigger time waiting state.
         # 
         # The value is a 13-digit number, such as `1710239005403`.
         self.waiting_trigger_time = waiting_trigger_time
-        # The ID of the workflow to which the task belongs.
+        # The ID of the associated workflow.
         self.workflow_id = workflow_id
-        # The ID of the workflow instance.
+        # The ID of the associated workflow instance.
         self.workflow_instance_id = workflow_instance_id
         # The type of the workflow instance to which the task belongs. Valid values:
-        # - SmokeTest: Test.
-        # - SupplementData: Data backfill.
-        # - Manual: Manual.
-        # - ManualWorkflow: Manual workflow.
-        # - Normal: Scheduled cycle.
-        # - ManualFlow: Manually executed business flow.
+        # - SmokeTest: smoke test
+        # - SupplementData: data backfill
+        # - Manual: manual
+        # - ManualWorkflow: manual workflow
+        # - Normal: scheduled
+        # - ManualFlow: manually executed business flow
         self.workflow_instance_type = workflow_instance_type
         # The name of the workflow to which the task belongs.
         self.workflow_name = workflow_name
@@ -517,11 +517,11 @@ class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource(DaraMo
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed by the task run configuration.
+        # The CU consumption configured for task execution.
         self.cu = cu
-        # The ID of the image configured for the task run.
+        # The ID of the image configured for task execution.
         self.image = image
-        # The identifier of the scheduling resource group configured for the task run.
+        # The identifier of the scheduling resource group configured for task execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -562,9 +562,9 @@ class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime(DaraModel):
         gateway: str = None,
         process_id: str = None,
     ):
-        # The gateway machine.
+        # The execution machine.
         self.gateway = gateway
-        # The unique ID of the run.
+        # The unique run ID.
         self.process_id = process_id
 
     def validate(self):

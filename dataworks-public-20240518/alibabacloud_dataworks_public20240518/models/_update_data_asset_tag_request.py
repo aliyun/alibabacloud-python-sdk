@@ -22,7 +22,7 @@ class UpdateDataAssetTagRequest(DaraModel):
         self.key = key
         # The list of tag administrators.
         self.managers = managers
-        # The list of tag values.
+        # The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
         self.values = values
 
     def validate(self):

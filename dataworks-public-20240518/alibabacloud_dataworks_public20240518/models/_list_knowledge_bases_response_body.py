@@ -17,13 +17,13 @@ class ListKnowledgeBasesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+        # The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol applies.
         self.code = code
         # The list of knowledge bases on the current page and the cursor for the next page.
         self.data = data
         # The maximum number of knowledge bases to return per page. Valid values: 1 to 100.
         self.max_results = max_results
-        # A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+        # The readable description of the business error. This field can be omitted when the request is successful. Provide the RequestId when you troubleshoot failures.
         self.message = message
         # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
@@ -88,9 +88,9 @@ class ListKnowledgeBasesResponseBodyData(DaraModel):
         knowledge_bases: List[main_models.ListKnowledgeBasesResponseBodyDataKnowledgeBases] = None,
         next_token: str = None,
     ):
-        # The list of knowledge bases that the current caller has permission to view in the current region.
+        # The list of knowledge bases that the current caller has permission to view in the local region.
         self.knowledge_bases = knowledge_bases
-        # The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
+        # The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
         self.next_token = next_token
 
     def validate(self):
@@ -140,10 +140,7 @@ class ListKnowledgeBasesResponseBodyDataKnowledgeBases(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The read-only access role of the current caller for the knowledge base. Valid values:
-        # - OWNER: owner
-        # - ADMIN: administrator
-        # - VIEWER: viewer
+        # The read-only access role of the current caller for the knowledge base. Valid values: OWNER for the owner, ADMIN for the administrator, and VIEWER for the viewer.
         self.access_role = access_role
         # The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
@@ -157,11 +154,9 @@ class ListKnowledgeBasesResponseBodyDataKnowledgeBases(DaraModel):
         self.name = name
         # The DataWorks user ID of the knowledge base owner.
         self.owner = owner
-        # The public status of the knowledge base. This list returns only normally visible knowledge bases, and the value is ACTIVE.
+        # The public status of the knowledge base. This list returns only normally visible knowledge bases. The value is ACTIVE.
         self.status = status
-        # The type of the knowledge base. Valid values:
-        # - PERSONAL: personal knowledge base
-        # - ENTERPRISE: enterprise knowledge base
+        # The type of the knowledge base. Valid values: PERSONAL for personal knowledge bases and ENTERPRISE for enterprise knowledge bases.
         self.type = type
 
     def validate(self):

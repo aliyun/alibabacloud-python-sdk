@@ -17,7 +17,7 @@ class CreateKnowledgeObjectUploadRequest(DaraModel):
     ):
         # The idempotency key for the upload request.
         self.client_token = client_token
-        # The Base64-encoded MD5 hash value of the original file.
+        # The Base64-encoded MD5 hash of the original file.
         # 
         # This parameter is required.
         self.content_md_5 = content_md_5
@@ -27,7 +27,7 @@ class CreateKnowledgeObjectUploadRequest(DaraModel):
         # 
         # This parameter is required.
         self.content_type = content_type
-        # The original file name, which is not used as the object ID.
+        # The original file name. This is not used as the object ID.
         # 
         # This parameter is required.
         self.file_name = file_name
@@ -35,7 +35,7 @@ class CreateKnowledgeObjectUploadRequest(DaraModel):
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The size of the original file in bytes. This parameter reuses the existing maximum size limit for single-file uploads, which defaults to 100 MiB. If the size exceeds the limit, the InputTooLarge error is returned.
+        # The size of the original file in bytes. The existing maximum size configured for single-file uploads applies, with a default of 100 MiB. If the size exceeds this limit, the InputTooLarge error is returned.
         # 
         # This parameter is required.
         self.size_bytes = size_bytes

@@ -10,7 +10,7 @@ class CreateProcessDefinitionResponseBody(DaraModel):
         id: str = None,
         request_id: str = None,
     ):
-        # The ID of the flow definition.
+        # The ID of the process definition.
         self.id = id
         # **The API request ID.**
         self.request_id = request_id

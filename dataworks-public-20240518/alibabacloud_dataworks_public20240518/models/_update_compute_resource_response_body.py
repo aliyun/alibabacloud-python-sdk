@@ -12,7 +12,7 @@ class UpdateComputeResourceResponseBody(DaraModel):
     ):
         # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Specifies whether the compute resource is updated:
+        # Indicates whether the compute resource was updated:
         # - true: Yes.
         # - false: No.
         self.success = success

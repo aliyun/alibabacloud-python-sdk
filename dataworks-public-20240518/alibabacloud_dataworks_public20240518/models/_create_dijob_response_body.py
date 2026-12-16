@@ -11,11 +11,11 @@ class CreateDIJobResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # **[Deprecated]** Use the Id response parameter instead.
+        # **[Deprecated]** Use the Id parameter instead.
         self.dijob_id = dijob_id
-        # The ID of the data integration task.
+        # The ID of the Data Integration task.
         self.id = id
-        # The request ID. You can use this ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

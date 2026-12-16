@@ -30,9 +30,9 @@ class CreateImageShrinkRequest(DaraModel):
         self.acr_associated_vpc_id = acr_associated_vpc_id
         # The ACR instance ID. This parameter is required if you reference an ACR image.
         self.acr_instance_id = acr_instance_id
-        # The build configuration of the image.
+        # The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.
         self.build_config_shrink = build_config_shrink
-        # The client token that is used to ensure idempotence.
+        # The client token for idempotence.
         # 
         # This parameter is required.
         self.client_token = client_token
@@ -50,10 +50,9 @@ class CreateImageShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.namespace = namespace
-        # The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.
+        # The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.
         self.provider_image_id = provider_image_id
-        # The reference data type of the image. Valid values:
-        # 
+        # The reference type of the image. Valid values:
         # - ACR: ACR image repository.
         # - DataWorks: DataWorks official image.
         # 

@@ -10,7 +10,7 @@ class CreateParameterResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The parameter ID.
+        # The ID of the created parameter. You can pass this ID to [GetParameter](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter) to query the parameter details.
         self.id = id
         # The request ID.
         self.request_id = request_id

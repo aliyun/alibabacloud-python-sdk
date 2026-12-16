@@ -18,35 +18,42 @@ class ListProjectsShrinkRequest(DaraModel):
         pai_task_enabled: bool = None,
         status: str = None,
     ):
-        # The ID of the Alibaba Cloud resource group to which the workspaces belong. You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) and go to the Resource Group page to query the ID.
-        # 
-        # This parameter is used to query the information about workspaces that belong to a specific resource group.
+        # The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) and go to the Resource Groups page to obtain the ID. You can use this parameter to query the details of workspaces that belong to the specified resource group.
         self.aliyun_resource_group_id = aliyun_resource_group_id
-        # The list of tags. This parameter queries workspaces that have any of the specified tag key-value pairs.
+        # The list of tags. You can use this parameter to query the details of workspaces that have any of the specified tag key-value pairs.
         self.aliyun_resource_tags_shrink = aliyun_resource_tags_shrink
-        # Specifies whether the development environment is enabled. Valid values:
-        # 
-        # - true: The development environment is enabled. In this case, the development environment is isolated from the production environment in a workspace.
-        # 
-        # - false: The development environment is disabled. In this case, only the production environment is used in a workspace.
+        # Specifies whether to query only standard mode workspaces. If you set this parameter to `true`, only workspaces with an independent development environment enabled are returned. If you set this parameter to `false` or leave it empty, workspaces in both modes are returned.
         self.dev_environment_enabled = dev_environment_enabled
-        # Specifies whether the developer role is disabled. Valid values: false (enabled, default) and true (disabled). This parameter filters workspaces by whether the developer role is enabled or disabled.
+        # Specifies whether the development role is disabled. Valid values:
+        # 
+        # - false: The development role is enabled. This is the default value.
+        # - true: The development role is disabled.
+        # 
+        # You can use this parameter to query the details of workspaces based on whether the development role is enabled or disabled.
         self.dev_role_disabled = dev_role_disabled
-        # The IDs of the DataWorks workspaces.
+        # The IDs of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their IDs.
         self.ids_shrink = ids_shrink
-        # The names of the DataWorks workspaces.
+        # The names of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their names.
         self.names_shrink = names_shrink
-        # The page number.
+        # The page number of the requested data.
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # Specifies whether scheduling of Platform for AI (PAI) tasks is enabled. Valid values:
-        # 
-        # - true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.
-        # 
-        # - false: Scheduling of PAI tasks is disabled.
+        # Specifies whether to query only workspaces with PAI node scheduling enabled. If you set this parameter to `true`, only workspaces with this feature enabled are returned. If you set this parameter to `false` or leave it empty, a conditional query is performed based on other conditions.
         self.pai_task_enabled = pai_task_enabled
-        # The status of the workspaces. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed). This parameter filters workspaces by the specified status.
+        # The workspace status. Valid values:
+        # 
+        # - Available: The workspace runs normally.
+        # - Initializing: The workspace is being initialized.
+        # - InitFailed: The workspace fails to be initialized.
+        # - Forbidden: The workspace is manually disabled.
+        # - Deleting: The workspace is being deleted.
+        # - DeleteFailed: The workspace fails to be deleted.
+        # - Frozen: The workspace is frozen due to an overdue payment.
+        # - Updating: The workspace is being updated.
+        # - UpdateFailed: The workspace fails to be updated.
+        # 
+        # You can use this parameter to query the details of workspaces that are in the specified status.
         self.status = status
 
     def validate(self):

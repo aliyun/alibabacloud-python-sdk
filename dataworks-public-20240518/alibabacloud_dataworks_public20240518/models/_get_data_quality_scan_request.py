@@ -9,7 +9,7 @@ class GetDataQualityScanRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the monitor.
+        # The ID of the data quality scan. You can obtain the ID from the PageInfo.DataQualityScans[].Id parameter returned by the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation.
         self.id = id
 
     def validate(self):

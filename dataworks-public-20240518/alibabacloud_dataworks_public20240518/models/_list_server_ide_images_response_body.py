@@ -15,13 +15,13 @@ class ListServerIdeImagesResponseBody(DaraModel):
         paging_info: main_models.ListServerIdeImagesResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The maximum number of records returned in this response.
+        # The maximum number of entries returned in the current response.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class ListServerIdeImagesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of images available for personal development environments.
+        # The list of available images for personal development environments.
         self.images = images
         # The current page number.
         self.page_number = page_number
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The total number of records that match the filter conditions.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -135,13 +135,13 @@ class ListServerIdeImagesResponseBodyPagingInfoImages(DaraModel):
         image_url: str = None,
         status: str = None,
     ):
-        # The image ID used by the instance.
+        # The ID of the image used by the instance.
         self.image_id = image_id
-        # The image name.
+        # The name of the image.
         self.image_name = image_name
-        # The image URL.
+        # The URL of the image.
         self.image_url = image_url
-        # The image status.
+        # The status of the image.
         self.status = status
 
     def validate(self):

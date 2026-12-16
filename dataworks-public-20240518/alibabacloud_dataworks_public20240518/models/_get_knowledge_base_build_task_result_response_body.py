@@ -18,9 +18,9 @@ class GetKnowledgeBaseBuildTaskResultResponseBody(DaraModel):
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
-        # The error message returned when the request fails.
+        # The security error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used for troubleshooting.
+        # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -79,9 +79,9 @@ class GetKnowledgeBaseBuildTaskResultResponseBodyData(DaraModel):
         knowledge_base_id: str = None,
         task_instance_id: str = None,
     ):
-        # The temporary Object Storage Service (OSS) download URL issued to the current caller when this operation is called. The URL is not stored.
+        # The short-term Object Storage Service (OSS) download URL issued to the current caller for GET requests. This URL is not persisted.
         self.download_url = download_url
-        # The validity period of the download URL, in seconds. Request a new URL after it expires.
+        # The validity period of the download URL, in seconds. Retrieve a new URL after the current one expires.
         self.expires_in = expires_in
         # The ID of the knowledge base to which the result belongs.
         self.knowledge_base_id = knowledge_base_id

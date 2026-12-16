@@ -15,11 +15,11 @@ class UpdateKnowledgeSourceShrinkRequest(DaraModel):
         project_shrink: str = None,
         source_id: str = None,
     ):
-        # The complete configuration for Type=DATA_SOURCE.
+        # The full configuration for Type=DATA_SOURCE.
         self.data_source_shrink = data_source_shrink
         # The new description.
         self.description = description
-        # The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+        # The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
         self.document_shrink = document_shrink
         # The ID of the knowledge base to which the source belongs.
         # 
@@ -27,9 +27,9 @@ class UpdateKnowledgeSourceShrinkRequest(DaraModel):
         self.knowledge_base_id = knowledge_base_id
         # The new name.
         self.name = name
-        # The complete configuration for Type=PROJECT.
+        # The full configuration for Type=PROJECT.
         self.project_shrink = project_shrink
-        # The source ID.
+        # The ID of the source.
         # 
         # This parameter is required.
         self.source_id = source_id

@@ -60,7 +60,7 @@ class CreateNodeRequest(DaraModel):
         # > 
         # > 
         # > 
-        # > - Specify the node content in the $.spec.nodes[\\*\\].script.content field.
+        # > - Specify the node content in the $.spec.nodes[\*\].script.content field.
         # 
         # 
         # 
@@ -70,7 +70,7 @@ class CreateNodeRequest(DaraModel):
         # > 
         # > 
         # > 
-        # > - Write a script by following Step 4 in [Configure a batch synchronization node by using the code editor](https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor), and specify the content in the $.spec.nodes[\\*\\].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.
+        # > - Write a script by following Step 4 in [Configure a batch synchronization node by using the code editor](https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor), and specify the content in the $.spec.nodes[\*\].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.
         # 
         # This parameter is required.
         self.spec = spec

@@ -23,25 +23,25 @@ class CreateDataQualityScanShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.client_token = client_token
-        # The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+        # The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
         self.compute_resource_shrink = compute_resource_shrink
         # The description of the data quality monitor.
         self.description = description
-        # The configuration for hooks that run after the data quality monitor finishes.
+        # The hook configurations after the data quality monitor finishes running.
         self.hooks_shrink = hooks_shrink
         # The name of the data quality monitor.
         self.name = name
         # The user ID of the owner of the data quality monitor.
         self.owner = owner
-        # The execution parameter definitions of the data quality monitor.
+        # The execution parameters for the data quality monitor.
         self.parameters_shrink = parameters_shrink
-        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
         self.project_id = project_id
         # The resource group used when the data quality monitor runs.
         self.runtime_resource_shrink = runtime_resource_shrink
-        # The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+        # The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
-        # The trigger settings of the data quality monitor.
+        # The trigger settings for the data quality monitor.
         self.trigger_shrink = trigger_shrink
 
     def validate(self):

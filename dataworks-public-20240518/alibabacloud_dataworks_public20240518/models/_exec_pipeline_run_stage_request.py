@@ -10,8 +10,9 @@ class ExecPipelineRunStageRequest(DaraModel):
         code: str = None,
         id: str = None,
         project_id: int = None,
+        skip: bool = None,
     ):
-        # The code of the stage in the deployment pipeline. For the specific value, refer to the return values of the GetPipelineRun operation.
+        # The code of the deployment pipeline stage. For more information, see the response of the GetPipelineRun operation.
         # 
         # This parameter is required.
         self.code = code
@@ -23,6 +24,8 @@ class ExecPipelineRunStageRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
+        # Specifies whether to skip the DeleteNode stage. A value of true indicates that the deletion is skipped and the node is retained. A value of false or no value indicates that the original logic is executed. This parameter takes effect only for the DeleteNode stage.
+        self.skip = skip
 
     def validate(self):
         pass
@@ -41,6 +44,9 @@ class ExecPipelineRunStageRequest(DaraModel):
         if self.project_id is not None:
             result['ProjectId'] = self.project_id
 
+        if self.skip is not None:
+            result['Skip'] = self.skip
+
         return result
 
     def from_map(self, m: dict = None):
@@ -53,6 +59,9 @@ class ExecPipelineRunStageRequest(DaraModel):
 
         if m.get('ProjectId') is not None:
             self.project_id = m.get('ProjectId')
+
+        if m.get('Skip') is not None:
+            self.skip = m.get('Skip')
 
         return self
 

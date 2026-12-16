@@ -12,19 +12,15 @@ class ListUpstreamTasksRequest(DaraModel):
         page_size: int = None,
         project_env: str = None,
     ):
-        # The task ID.
+        # The ID of the node whose upstream dependencies you want to query. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The environment of the workspace. Valid values:
-        # 
-        # - Prod: production environment
-        # 
-        # - Dev: development environment
+        # The workspace environment where the node resides. `Prod` indicates the production environment, and `Dev` indicates the development environment. Default value: `Prod`.
         self.project_env = project_env
 
     def validate(self):

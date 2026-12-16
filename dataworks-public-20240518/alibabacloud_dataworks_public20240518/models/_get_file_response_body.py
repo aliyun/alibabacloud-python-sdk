@@ -17,21 +17,19 @@ class GetFileResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details of the file.
+        # The details of the file.
         self.data = data
-        # Error code.
+        # The error code.
         self.error_code = error_code
-        # Error message.
+        # The error message.
         self.error_message = error_message
-        # HTTP status code.
+        # The HTTP status code.
         self.http_status_code = http_status_code
-        # Request ID. Used for troubleshooting when a fault occurs.
+        # The request ID. You can use the ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the invocation succeeded. Valid values:
-        # 
-        # - true: The invocation succeeded.
-        # 
-        # - false: Failed to invoke.
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):
@@ -93,11 +91,11 @@ class GetFileResponseBodyData(DaraModel):
         node_configuration: main_models.GetFileResponseBodyDataNodeConfiguration = None,
         resource_download_link: main_models.GetFileResponseBodyDataResourceDownloadLink = None,
     ):
-        # Basic information about the file.
+        # The basic information about the file.
         self.file = file
-        # The schedule configuration of the file.
+        # The scheduling configurations of the file.
         self.node_configuration = node_configuration
-        # Resource download link.
+        # The resource download URL.
         self.resource_download_link = resource_download_link
 
     def validate(self):
@@ -145,7 +143,7 @@ class GetFileResponseBodyDataResourceDownloadLink(DaraModel):
         self,
         download_link: str = None,
     ):
-        # Link for downloading the resource.
+        # The link to the resource download URL.
         self.download_link = download_link
 
     def validate(self):
@@ -194,112 +192,79 @@ class GetFileResponseBodyDataNodeConfiguration(DaraModel):
         stop: bool = None,
         timeout: int = None,
     ):
-        # Whether to apply the schedule configuration immediately after publishing.
+        # Indicates whether the scheduling configurations take effect immediately after the node is published.
         self.apply_schedule_immediately = apply_schedule_immediately
-        # The time interval between automatic reruns after an error, in milliseconds.
+        # The interval between automatic reruns after an error occurs. Unit: milliseconds.
         # 
-        # This parameter corresponds to the "Rerun Interval" setting under "Schedule Configuration > Time Properties > Auto Rerun on Error" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).<br>
-        # Note that the time unit for "Rerun Interval" in the console is minutes; convert the time accordingly when invoking the API.
+        # This parameter corresponds to the Rerun Interval setting in the Auto Rerun upon Error section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # The time unit for the Rerun Interval setting in the console is minutes. Convert the time unit when you call the operation.
         self.auto_rerun_interval_millis = auto_rerun_interval_millis
-        # The number of automatic reruns after an error.
+        # The number of automatic reruns after an error occurs.
         self.auto_rerun_times = auto_rerun_times
-        # The Cron Expression for timed scheduling of the file.
+        # The cron expression for the timed scheduling of the file.
         self.cron_express = cron_express
-        # The type of scheduling cycle, including NOT_DAY (minute, hour) and DAY (day, week, month).
+        # The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to "Schedule Configuration &gt; Time Properties &gt; Scheduling Cycle" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Scheduling Cycle setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # When the DependentType parameter is set to USER_DEFINE, this parameter specifies the IDs of the nodes on which the current file depends. Separate multiple node IDs with commas (,).
-        # 
-        # This parameter corresponds to the configuration when, in the [DataWorks console](https://workbench.data.aliyun.com/console), the "Schedule Configuration > Schedule Dependency" of a Data Development job is set to "Previous Cycle" and the dependency option is set to "Other Nodes".
+        # The IDs of the nodes on which the current file depends when `DependentType` is `USER_DEFINE`. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.
         self.dependent_node_id_list = dependent_node_id_list
-        # The method of depending on the previous cycle. Valid values:
-        # 
-        # - SELF: The dependency is the current node itself.
-        # 
-        # - CHILD: The dependency is direct child nodes.
-        # 
-        # - USER_DEFINE: The dependency is other specified nodes.
-        # 
-        # - NONE: No dependency is selected, meaning the node does not depend on the previous cycle.
+        # The dependency on the previous cycle. Valid values:
+        # - SELF: The node depends on itself.
+        # - CHILD: The node depends on its level-1 child nodes.
+        # - USER_DEFINE: The node depends on other nodes.
+        # - NONE: The node does not depend on the previous cycle.
         self.dependent_type = dependent_type
-        # The UNIX timestamp, in milliseconds, when automatic scheduling stops.
+        # The timestamp when automatic scheduling stops. Unit: milliseconds.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the millisecond UNIX timestamp of the end time configured in the "Schedule Configuration &gt; Time Properties &gt; Effective Date" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the end time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.end_effect_date = end_effect_date
-        # Schedule Configuration > Previous Cycle > Whether to ignore the upstream dry-run property.
+        # Indicates whether to skip the dry-run property of upstream nodes in the previous cycle.
         self.ignore_parent_skip_running_property = ignore_parent_skip_running_property
-        # Custom image ID
+        # The ID of the custom image.
         self.image_id = image_id
-        # Information about outputs from upstream files on which this file depends.
+        # The output information of the upstream files on which the file depends.
         self.input_list = input_list
-        # Return Result.
+        # The returned result.
         self.input_parameters = input_parameters
-        # Output information of the file.
+        # The output information of the file.
         self.output_list = output_list
-        # Return Result.
+        # The returned result.
         self.output_parameters = output_parameters
-        # Schedule parameter.
+        # The scheduling parameters.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the "Schedule Configuration &gt; Parameters" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console). You can refer to the [Schedule Parameters](https://help.aliyun.com/document_detail/137548.html) documentation for configuration details.
+        # This parameter corresponds to the Parameters section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information, see [Configure scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
         self.para_value = para_value
-        # Rerun property. Valid values:
+        # The rerun policy. Valid values:
+        # - ALL_ALLOWED: The node can be rerun after it succeeds or fails.
+        # - FAILURE_ALLOWED: The node cannot be rerun after it succeeds, but can be rerun after it fails.
+        # - ALL_DENIED: The node cannot be rerun regardless of whether it succeeds or fails.
         # 
-        # 
-        # 
-        # 
-        # - ALL_ALLOWED: The job can be rerun regardless of whether it previously Succeeded or failed.
-        # - FAILURE_ALLOWED: The job cannot be rerun if it previously Succeeded, but can be rerun if it previously failed.
-        # - ALL_DENIED: The job cannot be rerun regardless of whether it previously Succeeded or failed.
-        # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the "Schedule Configuration &gt; Time Properties &gt; Rerun Property" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Rerun parameter in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.rerun_mode = rerun_mode
-        # The resource group used when the file is published as a Job and executed. You can call [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) to obtain the list of available resource groups in the workspace.
+        # The resource group used when the node is executed after the file is published as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
         self.resource_group_id = resource_group_id
-        # The schedule type. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NORMAL: Normal scheduling task.
-        # - MANUAL: Manually triggered task, which is not included in regular scheduling and corresponds to a node in a manually triggered workflow.
-        # - PAUSE: Paused task.
-        # - SKIP: Dry-run task, which is included in regular scheduling but is immediately marked as Succeeded when scheduled.
+        # The scheduling type. Valid values:
+        # - NORMAL: Regular scheduling node.
+        # - MANUAL: Manually triggered node. It is not triggered by routine scheduling and corresponds to a node in a manually triggered workflow.
+        # - PAUSE: Paused node.
+        # - SKIP: Dry-run node. It is triggered by routine scheduling, but its status is directly set to successful when the scheduling is started.
         self.scheduler_type = scheduler_type
-        # The UNIX timestamp (in milliseconds) indicating when automatic scheduling starts.
+        # The timestamp when automatic scheduling starts. Unit: milliseconds.
         # 
-        # This parameter corresponds to the start time (as a UNIX timestamp in milliseconds) configured under "Schedule Configuration > Time Properties > Effective Date" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the start time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.start_effect_date = start_effect_date
-        # Indicates whether to start immediately after publishing.
+        # Indicates whether the node starts immediately after it is published.
         # 
-        # This parameter corresponds to the "Start Method" setting under "Configuration > Time Properties" in the right-side navigation bar on the editing page for EMR Spark Streaming and EMR Streaming SQL Data Development jobs in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Startup Method setting in the Schedule section of the Configuration tab for an EMR Spark Streaming or EMR Streaming SQL data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.start_immediately = start_immediately
-        # Indicates whether to pause scheduling. Valid values:
+        # Indicates whether scheduling is paused. Valid values:
+        # - true: Scheduling is paused.
+        # - false: Scheduling is not paused.
         # 
-        # 
-        # 
-        # 
-        # - true: Pause scheduling.
-        # - false: Do not pause scheduling.
-        # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the setting "Schedule Type" under "Schedule Configuration &gt; Time Properties" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console), when it is set to "pause scheduling".
+        # This parameter corresponds to the Pause Scheduling setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.stop = stop
-        # Timeout definition for scheduling configuration.
+        # The timeout definition in the scheduling configurations.
         self.timeout = timeout
 
     def validate(self):
@@ -493,30 +458,20 @@ class GetFileResponseBodyDataNodeConfigurationOutputParameters(DaraModel):
     ):
         # The description of the output parameter in the node context.
         self.description = description
-        # The parameter name of the output parameter in the node context.
+        # The name of the output parameter in the node context.
         # 
-        # This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Output Parameters of This Node" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Parameter Name setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.parameter_name = parameter_name
-        # The type of the expression for the node context output parameter. Valid values are as follows:
+        # The type of the expression for the output parameter in the node context. Valid values:
+        # - 1: Constant.
+        # - 2: Variable.
+        # - 3: Pass-through variable of a parameter node.
         # 
-        # 
-        # 
-        # 
-        # - 1: constant
-        # - 2: variable
-        # - 3: pass-through variable from a parameter node
-        # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the "Type" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Type setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.type = type
         # The expression of the output parameter in the node context.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the "Value" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Value setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.value = value
 
     def validate(self):
@@ -563,19 +518,13 @@ class GetFileResponseBodyDataNodeConfigurationOutputList(DaraModel):
         output: str = None,
         ref_table_name: str = None,
     ):
-        # Output name of the file.
+        # The output name of the file.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the value in the "Output Name" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the value in the Output Name of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.output = output
-        # Output value of the file.
+        # The output value of the file.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the value in the "Output Table" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the value in the Output Table of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.ref_table_name = ref_table_name
 
     def validate(self):
@@ -610,13 +559,13 @@ class GetFileResponseBodyDataNodeConfigurationInputParameters(DaraModel):
         parameter_name: str = None,
         value_source: str = None,
     ):
-        # The parameter name of the input parameter in the node context. You can reference this parameter in code by using the ${...} syntax.
+        # The name of the input parameter in the node context. You can reference this parameter in the code by using the ${...} format.
         # 
-        # This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Parameter Name setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.parameter_name = parameter_name
         # The value source of the input parameter in the node context.
         # 
-        # This parameter corresponds to the "Value Source" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Value Source setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.value_source = value_source
 
     def validate(self):
@@ -651,15 +600,13 @@ class GetFileResponseBodyDataNodeConfigurationInputList(DaraModel):
         input: str = None,
         parse_type: str = None,
     ):
-        # The output name of the upstream file on which this file depends.
+        # The output name of the upstream file on which the file depends.
         # 
-        # This parameter corresponds to "Parent Node Output Name" when "Same Cycle" is selected under "Schedule Configuration > Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Parent Node Output Name setting when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.input = input
-        # The method for configuring file dependencies. Valid values:
-        # 
-        # - MANUAL: Manually configured.
-        # 
-        # - AUTO: Automatically parsed.
+        # The method used to configure the dependencies of the file. Valid values:
+        # - MANUAL: Manual configuration.
+        # - AUTO: Automatic parsing.
         self.parse_type = parse_type
 
     def validate(self):
@@ -715,48 +662,33 @@ class GetFileResponseBodyDataFile(DaraModel):
         parent_id: int = None,
         use_type: str = None,
     ):
-        # Advanced configuration of the job.
-        # 
-        # This parameter corresponds to "Advanced Settings" in the right-side navigation bar on the editing page of an EMR Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
-        # 
-        # > Currently, EMR Shell jobs do not support advanced parameters.
-        # 
-        # For details about advanced parameters for different EMR job types, see [EMR Job Development](https://help.aliyun.com/document_detail/473077.html).
+        # The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.
         self.advanced_settings = advanced_settings
-        # Indicates whether automatic parsing is enabled for the file. Valid values:
+        # Indicates whether the automatic parsing feature is enabled for the file. Valid values:
+        # - true: The system automatically parses the code in the file.
+        # - false: The system does not automatically parse the code in the file.
         # 
-        # - true: The code in the file is automatically parsed.
-        # 
-        # - false: The code in the file is not automatically parsed.
-        # 
-        # This parameter corresponds to the "Code Parsing" option in the DataWorks console (https\\://workbench.data.aliyun.com/console) when you select "Same Cycle" under Schedule Configuration > Schedule Dependency for a Data Development job.
+        # This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.auto_parsing = auto_parsing
-        # The ID of the Business Process to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+        # **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId parameter instead.
         self.biz_id = biz_id
-        # The Business Process ID of the file.
+        # The ID of the workflow to which the file belongs.
         self.business_id = business_id
-        # The current commit status of the file. Valid values:
-        # 
-        # - 0: The latest code has not been submitted.
-        # 
-        # - 1: The latest code has been submitted.
+        # The current commit status of the file. A value of 0 indicates that the latest code is not committed. A value of 1 indicates that the latest code is committed.
         self.commit_status = commit_status
-        # The name of the data source used when executing the job corresponding to the file.
+        # The name of the data source used when the node corresponding to the file is executed.
         self.connection_name = connection_name
-        # The code of the file.
+        # The code in the file.
         self.content = content
-        # UNIX timestamp when the file was created, in milliseconds.
+        # The timestamp when the file was created. Unit: milliseconds.
         self.create_time = create_time
-        # The Alibaba Cloud User ID of the file creator.
+        # The Alibaba Cloud user ID of the user who created the file.
         self.create_user = create_user
-        # Version number of the latest submitted version of the file.
+        # The latest committed version number of the file.
         self.current_version = current_version
         # The deletion status of the file. Valid values:
-        # 
         # - NORMAL: Not deleted.
-        # 
         # - RECYCLE_BIN: In the recycle bin.
-        # 
         # - DELETED: Deleted.
         self.deleted_status = deleted_status
         # The description of the file.
@@ -765,34 +697,30 @@ class GetFileResponseBodyDataFile(DaraModel):
         self.file_folder_id = file_folder_id
         # The ID of the file.
         self.file_id = file_id
-        # Name of the file.
+        # The name of the file.
         self.file_name = file_name
-        # The code type of the file. Different file types use different code. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The code type of the file. Different file types use different code. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
         self.file_type = file_type
         # Indicates whether the resource file needs to be uploaded to MaxCompute.
-        # Configure this parameter only when the file is a MaxCompute resource file.
+        # This parameter is required only when the file is a MaxCompute resource file.
         self.is_max_compute = is_max_compute
-        # The UNIX timestamp of the most recent edit to the file, in milliseconds.
+        # The timestamp when the file was last edited. Unit: milliseconds.
         self.last_edit_time = last_edit_time
-        # The Alibaba Cloud User ID of the user who last edited the file.
+        # The Alibaba Cloud user ID of the user who last edited the file.
         self.last_edit_user = last_edit_user
-        # The ID of the scheduling task generated in the scheduling system after the file is submitted.
+        # The ID of the scheduling node generated in the scheduling system after the file is committed.
         self.node_id = node_id
-        # Alibaba Cloud User ID of the file owner.
+        # The Alibaba Cloud user ID of the file owner.
         self.owner = owner
-        # If the current file is an internal file of a combined node file, this field identifies the ID of the corresponding combined node file.
+        # The ID of the combo node file to which the current file belongs, if the current file is an internal file of a combo node.
         self.parent_id = parent_id
-        # The function module to which the file belongs. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NORMAL: Data Studio.
-        # - MANUAL: Manually triggered task.
+        # The functional module to which the file belongs. Valid values:
+        # - NORMAL: Data development.
+        # - MANUAL: Manually triggered node.
         # - MANUAL_BIZ: Manually triggered workflow.
-        # - SKIP: Dry-run scheduling in Data Studio.
-        # - ADHOCQUERY: Ad-hoc query.
-        # - COMPONENT: Component Management.
+        # - SKIP: Dry-run scheduling in data development.
+        # - ADHOCQUERY: Ad hoc query.
+        # - COMPONENT: Component management.
         self.use_type = use_type
 
     def validate(self):

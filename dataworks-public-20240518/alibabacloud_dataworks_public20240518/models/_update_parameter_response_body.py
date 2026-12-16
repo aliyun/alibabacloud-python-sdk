@@ -12,7 +12,7 @@ class UpdateParameterResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The new version number.
+        # The version number of the parameter generated after the update. You can query this version by calling the [ListParameterVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions) operation.
         self.version = version
 
     def validate(self):

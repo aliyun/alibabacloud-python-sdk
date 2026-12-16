@@ -14,7 +14,7 @@ class GetKnowledgeSourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The source ID.
+        # The ID of the source.
         # 
         # This parameter is required.
         self.source_id = source_id

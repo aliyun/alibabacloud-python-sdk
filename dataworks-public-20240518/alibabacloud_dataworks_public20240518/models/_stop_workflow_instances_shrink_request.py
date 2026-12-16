@@ -12,7 +12,7 @@ class StopWorkflowInstancesShrinkRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The list of workflow instance IDs. You can call ListWorkflowInstances to query workflow instance IDs.
+        # The IDs of the workflow instances to stop. You can obtain them from the `PagingInfo.WorkflowInstances[].Id` field in the response of the [ListWorkflowInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances) operation.
         # 
         # This parameter is required.
         self.ids_shrink = ids_shrink

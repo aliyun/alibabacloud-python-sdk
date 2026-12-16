@@ -632,10 +632,10 @@ class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleChecking
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator
@@ -692,10 +692,10 @@ class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleChecking
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator
@@ -752,10 +752,10 @@ class ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleChecking
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator

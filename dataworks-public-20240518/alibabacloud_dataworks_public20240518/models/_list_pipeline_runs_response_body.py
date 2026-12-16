@@ -130,11 +130,11 @@ class ListPipelineRunsResponseBodyPagingInfoPipelineRuns(DaraModel):
         self.description = description
         # The ID of the deployment pipeline.
         self.id = id
-        # The error message returned when an error occurs during a deployment stage.
+        # The error message returned when an error occurs in the deployment stage.
         self.message = message
-        # The time when the deployment pipeline was updated.
+        # The update time.
         # 
-        # The value is a 13-digit timestamp, such as `1702736654000`.
+        # The value is a 13-digit number, such as `1702736654000`.
         self.modify_time = modify_time
         # The ID of the project.
         self.project_id = project_id
@@ -144,12 +144,12 @@ class ListPipelineRunsResponseBodyPagingInfoPipelineRuns(DaraModel):
         # 
         # Valid values:
         # 
-        # - Init: Initialized.
-        # - Running: Running.
-        # - Success: Succeeded.
-        # - Fail: Failed.
-        # - Termination: Terminated.
-        # - Cancel: Canceled.
+        # - Init: The pipeline is initialized.
+        # - Running: The pipeline is running.
+        # - Success: The pipeline succeeded.
+        # - Fail: The pipeline failed.
+        # - Termination: The pipeline is terminated.
+        # - Cancel: The pipeline is canceled.
         self.status = status
 
     def validate(self):
@@ -242,36 +242,36 @@ class ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages(DaraModel):
     ):
         # The code of the deployment stage.
         self.code = code
-        # The description of the deployment stage.
+        # The description of the stage.
         self.description = description
         # The additional supplementary information about the deployment stage.
         self.detail = detail
-        # The error message returned when an error occurs during a deployment stage.
+        # The error message returned when an error occurs in the deployment stage.
         self.message = message
-        # The name of the deployment stage.
+        # The name of the stage.
         self.name = name
         # The status of the deployment stage.
         # 
         # Valid values:
         # 
-        # - Init: Initialized.
-        # - Running: Running.
-        # - Success: Succeeded.
-        # - Fail: Failed.
-        # - Termination: Terminated.
-        # - Cancel: Canceled.
+        # - Init: The stage is initialized.
+        # - Running: The stage is running.
+        # - Success: The stage succeeded.
+        # - Fail: The stage failed.
+        # - Termination: The stage is terminated.
+        # - Cancel: The stage is canceled.
         self.status = status
         # The step number of the deployment stage.
         self.step = step
-        # The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.
+        # The type of the deployment stage. This parameter classifies the operation type of the deployment stage.
         # 
         # Valid values:
         # 
-        # - Deploy: Deployment operation.
-        # - Check: Check operation.
-        # - Offline: Undeployment operation.
-        # - Build: Build operation.
-        # - Delete: Delete operation.
+        # - Deploy: The deployment operation.
+        # - Check: The check operation.
+        # - Offline: The offline operation.
+        # - Build: The build operation.
+        # - Delete: The delete operation.
         self.type = type
 
     def validate(self):

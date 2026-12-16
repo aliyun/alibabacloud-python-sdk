@@ -15,7 +15,7 @@ class UpdateSkillResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The Skill details.
+        # The skill details.
         self.skill = skill
 
     def validate(self):
@@ -56,27 +56,39 @@ class UpdateSkillResponseBodySkill(DaraModel):
         gmt_modified_time: str = None,
         modifier_id: str = None,
         name: str = None,
+        published_version: int = None,
+        skill_id: str = None,
+        skill_version: int = None,
+        status: str = None,
         visibility: str = None,
         visibility_scope: main_models.UpdateSkillResponseBodySkillVisibilityScope = None,
     ):
-        # The SKILL.md body content.
+        # The body of SKILL.md.
         self.body = body
-        # The creator ID.
+        # The ID of the creator.
         self.creator_id = creator_id
-        # The Skill description.
+        # The description of the skill.
         self.description = description
-        # The creation time (millisecond timestamp).
+        # The creation time as a timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # The last modification time (millisecond timestamp).
+        # The last modification time as a timestamp in milliseconds.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # The last modifier ID.
+        # The ID of the last modifier.
         self.modifier_id = modifier_id
-        # The Skill name.
+        # The name of the skill.
         self.name = name
+        # The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+        self.published_version = published_version
+        # The stable resource identifier of the skill.
+        self.skill_id = skill_id
+        # The integer definition version saved in this request. You can use it as ExpectedVersion for concurrency control in subsequent updates.
+        self.skill_version = skill_version
+        # The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check both SkillVersion and PublishedVersion to determine the status.
+        self.status = status
         # The visibility level.
         self.visibility = visibility
         # The visibility scope.
@@ -112,6 +124,18 @@ class UpdateSkillResponseBodySkill(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.published_version is not None:
+            result['PublishedVersion'] = self.published_version
+
+        if self.skill_id is not None:
+            result['SkillId'] = self.skill_id
+
+        if self.skill_version is not None:
+            result['SkillVersion'] = self.skill_version
+
+        if self.status is not None:
+            result['Status'] = self.status
+
         if self.visibility is not None:
             result['Visibility'] = self.visibility
 
@@ -143,6 +167,18 @@ class UpdateSkillResponseBodySkill(DaraModel):
         if m.get('Name') is not None:
             self.name = m.get('Name')
 
+        if m.get('PublishedVersion') is not None:
+            self.published_version = m.get('PublishedVersion')
+
+        if m.get('SkillId') is not None:
+            self.skill_id = m.get('SkillId')
+
+        if m.get('SkillVersion') is not None:
+            self.skill_version = m.get('SkillVersion')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
         if m.get('Visibility') is not None:
             self.visibility = m.get('Visibility')
 
@@ -158,9 +194,9 @@ class UpdateSkillResponseBodySkillVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The IDs of the projects in which the Skill is visible.
+        # The list of visible project IDs.
         self.project_ids = project_ids
-        # The IDs of the users to whom the Skill is visible.
+        # The list of visible user IDs.
         self.user_ids = user_ids
 
     def validate(self):

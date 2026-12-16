@@ -20,7 +20,7 @@ class ListKnowledgeSourcesRequest(DaraModel):
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
-        # Filters the results by source type.
+        # The source type used to filter results.
         self.type = type
 
     def validate(self):

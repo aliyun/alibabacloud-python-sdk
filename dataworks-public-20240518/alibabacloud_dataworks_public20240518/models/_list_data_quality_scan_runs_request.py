@@ -19,15 +19,15 @@ class ListDataQualityScanRunsRequest(DaraModel):
         sort_by: str = None,
         status: str = None,
     ):
-        # The earliest start time of the data quality monitoring run.
+        # The earliest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.
         self.create_time_from = create_time_from
-        # The latest start time of the data quality monitoring run.
+        # The latest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.
         self.create_time_to = create_time_to
         # The data quality monitoring ID.
         self.data_quality_scan_id = data_quality_scan_id
-        # The extension query filter. The following filter parameters are supported:
-        # - TaskInstanceId: the scheduled task instance ID.
-        # - RunNumber: the number of times the instance has run.
+        # Additional filters for the query. Supported filters:
+        # - `TaskInstanceId`: the ID of the scheduled task instance.
+        # - `RunNumber`: the number of times the instance has run.
         self.filter = filter
         # The page number. Default value: 1.
         self.page_number = page_number
@@ -37,7 +37,7 @@ class ListDataQualityScanRunsRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of sort fields. Fields such as modification time and creation time are supported. The format is "SortField+SortOrder(Desc/Asc)". The default value is Asc, which can be omitted. Valid values for the sort field:
+        # The list of sort fields. Fields such as modification time and creation time are supported. The format is sort field + sort order (Desc/Asc). The default value is Asc, which can be omitted. Valid values for the sort field:
         # - CreateTime (Desc/Asc)
         # - Id (Desc/Asc)
         self.sort_by = sort_by

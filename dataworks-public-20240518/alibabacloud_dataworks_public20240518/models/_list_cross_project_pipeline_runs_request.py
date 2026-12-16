@@ -19,35 +19,29 @@ class ListCrossProjectPipelineRunsRequest(DaraModel):
         project_id: int = None,
         status: str = None,
     ):
-        # The start of the creation time range. This value is a UNIX timestamp in milliseconds.
+        # The start time of creation. The value is a UNIX timestamp in milliseconds.
         self.create_time_from = create_time_from
-        # The end of the creation time range. This value is a UNIX timestamp in milliseconds.
+        # The end time of creation. The value is a UNIX timestamp in milliseconds.
         self.create_time_to = create_time_to
         # The creator.
         self.creator = creator
-        # The cross-workspace publish environment ID.
+        # The cross-workspace publishing environment ID.
         self.deployment_environment_id = deployment_environment_id
         # The executor.
         self.executor = executor
-        # The publish object ID.
+        # The publishing object ID.
         self.object_id = object_id
-        # The publish object type.
+        # The publishing object type.
         self.object_type = object_type
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The workspace ID.
+        # The project workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The publish flow status. Valid values:
-        # - Building: Building.
-        # - Ready: Ready and waiting for execution.
-        # - Running: Running.
-        # - Termination: Terminated.
-        # - Success: Succeeded.
-        # - Fail: Failed.
+        # The publishing flow status.
         self.status = status
 
     def validate(self):

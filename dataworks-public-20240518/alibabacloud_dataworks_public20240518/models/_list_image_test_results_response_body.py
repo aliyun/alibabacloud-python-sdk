@@ -16,9 +16,9 @@ class ListImageTestResultsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -133,7 +133,7 @@ class ListImageTestResultsResponseBodyPagingInfoTestResultList(DaraModel):
         self.image_id = image_id
         # The test result message.
         self.message = message
-        # The operation time, which is a 64-bit timestamp.
+        # The operation time. The value is a 64-bit timestamp.
         self.operate_time = operate_time
         # The process ID.
         self.process_id = process_id

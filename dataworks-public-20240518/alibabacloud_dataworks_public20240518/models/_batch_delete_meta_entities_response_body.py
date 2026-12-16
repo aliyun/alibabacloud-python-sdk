@@ -14,11 +14,11 @@ class BatchDeleteMetaEntitiesResponseBody(DaraModel):
         results: List[main_models.MetaEntityWriteResult] = None,
         success: bool = None,
     ):
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
-        # The list of entity deletion results, which returns the success status and failure reason for each entity.
+        # The list of entity deletion results. This parameter returns the success status and failure reason for each entity.
         self.results = results
-        # Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.
+        # Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.
         self.success = success
 
     def validate(self):

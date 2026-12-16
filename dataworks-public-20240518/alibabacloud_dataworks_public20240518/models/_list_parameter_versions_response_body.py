@@ -13,7 +13,7 @@ class ListParameterVersionsResponseBody(DaraModel):
         paging_info: main_models.ListParameterVersionsResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The pagination information.
+        # The response data.
         self.paging_info = paging_info
         # The request ID.
         self.request_id = request_id
@@ -56,11 +56,11 @@ class ListParameterVersionsResponseBodyPagingInfo(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The list of parameter versions.
+        # The list of parameter versions. Each item contains the parameter settings of the version. You can obtain the target version number required for a rollback from the `Version` field.
         self.parameter_version = parameter_version
-        # The total count.
+        # The total number of versions for the parameter.
         self.total_count = total_count
 
     def validate(self):
@@ -126,35 +126,32 @@ class ListParameterVersionsResponseBodyPagingInfoParameterVersion(DaraModel):
         type: str = None,
         version: int = None,
     ):
-        # The creation time.
+        # The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the creator.
+        # The user who created the parameter.
         self.create_user = create_user
-        # The parameter description.
+        # The description.
         self.description = description
         # The parameter ID.
         self.id = id
-        # The modification time.
+        # The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The ID of the modifier.
+        # The user who updated the parameter.
         self.modify_user = modify_user
         # The parameter name.
         self.name = name
-        # The ID of the owner.
+        # The owner.
         self.owner = owner
         # The workspace ID.
         self.project_id = project_id
-        # The environment-specific configurations of the parameter value.
+        # The parameter value configurations.
         self.properties = properties
-        # The scope of the parameter.
+        # The parameter scope.
         self.scope = scope
-        # The type of the parameter. Valid values:
-        # 
-        # - `PlainConstant`: a plaintext constant.
-        # 
-        # - `SecretConstant`: a secret constant.
-        # 
-        # - `Variable`: a variable.
+        # The parameter type. Valid values:
+        # - PlainConstant: plaintext constant.
+        # - SecretConstant: ciphertext constant.
+        # - Variable: variable.
         self.type = type
         # The version number.
         self.version = version
@@ -265,11 +262,9 @@ class ListParameterVersionsResponseBodyPagingInfoParameterVersionProperties(Dara
         env_type: str = None,
         value: str = None,
     ):
-        # The environment type. Valid values:
-        # 
-        # - `Prod`: production environment
-        # 
-        # - `Dev`: development environment
+        # The project environment. Valid values:
+        # - Prod: production.
+        # - Dev: development.
         self.env_type = env_type
         # The parameter value.
         self.value = value

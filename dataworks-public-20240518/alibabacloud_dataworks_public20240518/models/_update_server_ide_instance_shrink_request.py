@@ -17,23 +17,23 @@ class UpdateServerIdeInstanceShrinkRequest(DaraModel):
         project_id: int = None,
         user_vpc_shrink: str = None,
     ):
-        # The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+        # The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
         self.credential_config_shrink = credential_config_shrink
         # The number of CUs used by the instance.
         self.cu = cu
-        # The list of datasets mounted to the instance.
+        # The datasets mounted to the instance.
         self.datasets_shrink = datasets_shrink
-        # The image ID. You can call ListServerIdeImages to obtain the ID.
+        # The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
         self.image_id = image_id
-        # The image URL. This parameter is required when you use a non-DataWorks official image.
+        # The URL of the image. This parameter is required when you use a non-DataWorks official image.
         self.image_url = image_url
-        # The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+        # The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
         # The name of the personal development environment instance.
         self.instance_name = instance_name
-        # The DataWorks workspace ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
         # The VPC configuration used by the instance.
         self.user_vpc_shrink = user_vpc_shrink

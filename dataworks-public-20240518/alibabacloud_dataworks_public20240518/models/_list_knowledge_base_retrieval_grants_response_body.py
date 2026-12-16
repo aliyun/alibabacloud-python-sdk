@@ -20,7 +20,7 @@ class ListKnowledgeBaseRetrievalGrantsResponseBody(DaraModel):
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
-        # The error message returned when the request fails.
+        # The security error message returned when the request fails.
         self.message = message
         # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
@@ -80,11 +80,11 @@ class ListKnowledgeBaseRetrievalGrantsResponseBodyData(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The user grants on the current page.
+        # The retrieval grants for users on the current page.
         self.knowledge_base_retrieval_grants = knowledge_base_retrieval_grants
-        # The maximum number of entries per page used in the current request. If you do not specify this parameter in the request, the value is 20. This value is not the actual number of entries returned on the current page.
+        # The maximum number of entries per page used in the current request. If the input parameter is not specified, the value is 20. This value is not the actual number of entries returned on the current page.
         self.max_results = max_results
-        # The cursor for the next page. If no subsequent pages exist, null is returned.
+        # The pagination token for the next page. If no more pages are available, null is returned.
         self.next_token = next_token
 
     def validate(self):
@@ -134,11 +134,11 @@ class ListKnowledgeBaseRetrievalGrantsResponseBodyDataKnowledgeBaseRetrievalGran
         principal_id: str = None,
         principal_type: str = None,
     ):
-        # The knowledge base ID.
+        # The ID of the knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The DataWorks user ID of the principal that receives the share. When a principal is added, the system verifies whether the user is a member of the same tenant.
+        # The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
         self.principal_id = principal_id
-        # The type of principal that receives the share. Default value: USER. Only USER is supported in the initial release.
+        # The object type to accept the share. Default value: USER. Only USER is allowed in the initial phase.
         self.principal_type = principal_type
 
     def validate(self):

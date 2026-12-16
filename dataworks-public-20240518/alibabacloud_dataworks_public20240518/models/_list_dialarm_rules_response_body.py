@@ -15,7 +15,7 @@ class ListDIAlarmRulesResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListDIAlarmRulesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The alert rules.
+        # The list of alert rules.
         self.dijob_alarm_rules = dijob_alarm_rules
-        # The page number. Pages start from page 1.
+        # The page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of entries that meet the conditions.
+        # The total number of entries that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -122,32 +122,28 @@ class ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules(DaraModel):
         notification_settings: main_models.ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettings = None,
         trigger_conditions: List[main_models.ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesTriggerConditions] = None,
     ):
-        # This parameter is deprecated. Use the Id parameter instead.
+        # **[Deprecated]** Use the Id field instead.
         self.dialarm_rule_id = dialarm_rule_id
-        # The ID of the synchronization task.
+        # The ID of the task.
         self.dijob_id = dijob_id
         # The description of the alert rule.
         self.description = description
-        # Indicates whether the alert rule is enabled. Valid values: True and False.
+        # Specifies whether the alert rule is enabled.
         self.enabled = enabled
         # The ID of the alert rule.
         self.id = id
-        # The metric type in the alert rule. Valid values:
-        # 
-        # 
-        # 
-        # 
+        # The type of the alert metric. Valid values:
         # - Heartbeat: task status alert
         # - FailoverCount: failover count alert
-        # - Delay: task latency alert
+        # - Delay: task delay alert
         # - DdlReport: DDL notification
         # - ResourceUtilization: resource group utilization
         self.metric_type = metric_type
         # The name of the alert rule.
         self.name = name
-        # The alert notification method and recipient settings.
+        # The alert notification channels and recipient settings.
         self.notification_settings = notification_settings
-        # The conditions that are used to trigger the alert rule.
+        # The list of alert trigger conditions. Multiple trigger conditions are supported.
         self.trigger_conditions = trigger_conditions
 
     def validate(self):
@@ -238,25 +234,21 @@ class ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesTriggerConditions(Dar
         severity: str = None,
         threshold: int = None,
     ):
-        # This parameter is deprecated and replaced by the DdlTypes parameter.
+        # **[Deprecated]** Use the DdlTypes field instead.
         self.ddl_report_tags = ddl_report_tags
-        # The types of DDL operations for which the alert rule takes effect. This parameter is returned only if the MetricType parameter is set to DdlReport.
+        # The list of DDL operations to take effect. This parameter is returned only when MetricType is set to DdlReport.
         self.ddl_types = ddl_types
-        # The time interval for alert calculation. Unit: minutes.
+        # The time interval for alert calculation, in minutes.
         self.duration = duration
         # The severity level. Valid values:
-        # 
         # - Warning
-        # 
         # - Critical
         self.severity = severity
         # The alert threshold.
         # 
-        # - If the alert rule is for task status, no threshold is used.
-        # 
-        # - If the alert rule is for failovers, the threshold is the number of failovers.
-        # 
-        # - If the alert rule is for latency, the threshold is the latency duration, in seconds.
+        # - Task status alert: no threshold
+        # - Failover count alert: the number of failovers
+        # - Task delay alert: the delay duration, in seconds
         self.threshold = threshold
 
     def validate(self):
@@ -311,13 +303,13 @@ class ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettings(
         notification_channels: List[main_models.ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationChannels] = None,
         notification_receivers: List[main_models.ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationReceivers] = None,
     ):
-        # This parameter is deprecated and replaced by the MuteInterval parameter.
+        # **[Deprecated]** Use the MuteInterval field instead.
         self.inhibition_interval = inhibition_interval
-        # The duration of the alert suppression interval. Unit: minutes.
+        # The alert mute interval, in minutes.
         self.mute_interval = mute_interval
-        # The alert notification methods.
+        # The array of alert notification channels.
         self.notification_channels = notification_channels
-        # The settings of alert notification recipients.
+        # The alert notification recipients.
         self.notification_receivers = notification_receivers
 
     def validate(self):
@@ -381,13 +373,11 @@ class ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsN
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+        # The type of the recipient. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
         self.receiver_type = receiver_type
-        # The recipient.
-        # 
-        # - If the value of the ReceiverType parameter is AliyunUid, the value of this parameter is the Alibaba Cloud account ID of a user.
-        # 
-        # - If the value of the ReceiverType parameter is DingToken, the value of this parameter is the token of a DingTalk chatbot.
+        # The value of the recipient.
+        # - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
+        # - If the recipient type is DingToken, the value is the specific DingTalk token.
         self.receiver_values = receiver_values
 
     def validate(self):
@@ -422,12 +412,10 @@ class ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsN
         channels: List[str] = None,
         severity: str = None,
     ):
-        # The alert notification methods.
+        # The array of alert channel settings.
         self.channels = channels
         # The severity level. Valid values:
-        # 
         # - Warning
-        # 
         # - Critical
         self.severity = severity
 

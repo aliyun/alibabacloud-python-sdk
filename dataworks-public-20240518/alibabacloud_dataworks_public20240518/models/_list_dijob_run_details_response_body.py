@@ -15,7 +15,7 @@ class ListDIJobRunDetailsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListDIJobRunDetailsResponseBodyPagingInfo(DaraModel):
         page_size: str = None,
         total_count: str = None,
     ):
-        # The running information about the synchronization task.
+        # The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.
         self.job_run_infos = job_run_infos
-        # The page number.
+        # The page number of the returned page.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries that meet the conditions.
+        # The total number of table synchronization progress records that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -130,39 +130,39 @@ class ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos(DaraModel):
         structure_migration_error_message: str = None,
         structure_migration_status: str = None,
     ):
-        # The name of the database in the destination.
+        # The name of the destination database.
         self.destination_database_name = destination_database_name
-        # The name of the destination.
+        # The name of the destination data source.
         self.destination_datasource_name = destination_datasource_name
-        # The name of the schema of the destination.
+        # The name of the destination schema.
         self.destination_schema_name = destination_schema_name
-        # The name of the table in the destination.
+        # The name of the destination table.
         self.destination_table_name = destination_table_name
-        # The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.
+        # The error message of full batch migration. This parameter is empty if no error occurs.
         self.full_migration_error_message = full_migration_error_message
-        # The status of full batch synchronization.
+        # The status of full batch migration.
         self.full_migration_status = full_migration_status
-        # The total number of errors that occur during full synchronization.
+        # The number of error records in the full batch synchronization of the table.
         self.offline_error_records = offline_error_records
-        # The total number of bytes that are synchronized during full synchronization.
+        # The total amount of data in the full batch synchronization of the table. Unit: bytes.
         self.offline_total_bytes = offline_total_bytes
-        # The total number of data records that are synchronized during full synchronization.
+        # The total number of records in the full batch synchronization of the table.
         self.offline_total_records = offline_total_records
-        # The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.
+        # The error message of real-time synchronization. This parameter is empty if no error occurs.
         self.realtime_migration_error_message = realtime_migration_error_message
         # The status of real-time synchronization.
         self.realtime_migration_status = realtime_migration_status
-        # The name of the database in the source.
+        # The name of the source database.
         self.source_database_name = source_database_name
-        # The name of the source.
+        # The name of the source data source.
         self.source_datasource_name = source_datasource_name
-        # The name of the schema of the source.
+        # The name of the source schema.
         self.source_schema_name = source_schema_name
-        # The name of the table in the source.
+        # The name of the source table.
         self.source_table_name = source_table_name
-        # The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.
+        # The error message of schema synchronization. This parameter is empty if no error occurs.
         self.structure_migration_error_message = structure_migration_error_message
-        # The synchronization status of the schema.
+        # The status of schema synchronization.
         self.structure_migration_status = structure_migration_status
 
     def validate(self):

@@ -15,7 +15,7 @@ class ListWorkflowDefinitionsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListWorkflowDefinitionsResponseBodyPagingInfo(DaraModel):
         total_count: int = None,
         workflow_definitions: List[main_models.ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions] = None,
     ):
-        # The number of the page to return.
+        # The page number of the page to return.
         self.page_number = page_number
         # The number of entries returned on each page.
         self.page_size = page_size
         # The total number of entries that meet the specified conditions.
         self.total_count = total_count
-        # The list of queried workflows.
+        # The list of workflows returned.
         self.workflow_definitions = workflow_definitions
 
     def validate(self):
@@ -124,17 +124,17 @@ class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions(DaraModel
     ):
         # The timestamp when the workflow was created.
         self.create_time = create_time
-        # The description of the workflow.
+        # The description.
         self.description = description
         # The unique identifier of the workflow.
         # 
-        # >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+        # >Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
         self.id = id
         # The timestamp when the workflow was last modified.
         self.modify_time = modify_time
         # The name of the workflow.
         self.name = name
-        # The owner of the workflow.
+        # The owner.
         self.owner = owner
         # The ID of the DataWorks workspace to which the workflow belongs.
         # 
@@ -227,7 +227,7 @@ class ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitionsScript(Dar
     ):
         # The ID of the script.
         # 
-        # >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+        # >Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
         self.id = id
         # The path of the script.
         self.path = path

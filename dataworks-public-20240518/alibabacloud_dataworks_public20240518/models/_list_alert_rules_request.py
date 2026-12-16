@@ -17,11 +17,11 @@ class ListAlertRulesRequest(DaraModel):
         task_ids: List[int] = None,
         types: List[str] = None,
     ):
-        # The name of the rule.
+        # Filters by alert rule name. Partial name matching is supported.
         self.name = name
-        # The ID of the Alibaba Cloud account used by the owner of the rule.
+        # The Alibaba Cloud UID of the owner of the custom rule.
         self.owner = owner
-        # The page number. Pages start from page 1.
+        # The page number. Minimum value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
@@ -29,11 +29,11 @@ class ListAlertRulesRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The ID of the Alibaba Cloud account used by the alert recipient.
+        # The Alibaba Cloud UID of the alert recipient.
         self.receiver = receiver
         # The IDs of the scheduling tasks.
         self.task_ids = task_ids
-        # The list of alert types.
+        # The list of alert trigger types.
         self.types = types
 
     def validate(self):

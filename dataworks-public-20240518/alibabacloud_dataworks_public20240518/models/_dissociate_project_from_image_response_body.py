@@ -11,11 +11,11 @@ class DissociateProjectFromImageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Whether the image was successfully disassociated from the workspace.
+        # The API request result.
         self.data = data
-        # The request ID. Use this ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

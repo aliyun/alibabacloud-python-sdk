@@ -15,7 +15,7 @@ class ListProjectsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID.
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListProjectsResponseBodyPagingInfo(DaraModel):
         projects: List[main_models.ListProjectsResponseBodyPagingInfoProjects] = None,
         total_count: int = None,
     ):
-        # The page number.
+        # The page number of the requested data.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The workspaces.
+        # The list of workspaces.
         self.projects = projects
-        # The total number of entries returned.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -128,31 +128,42 @@ class ListProjectsResponseBodyPagingInfoProjects(DaraModel):
         self.aliyun_resource_group_id = aliyun_resource_group_id
         # The tags.
         self.aliyun_resource_tags = aliyun_resource_tags
-        # The description of the workspace.
+        # The workspace description.
         self.description = description
         # Indicates whether the development environment is enabled. Valid values:
         # 
-        # - true: The development environment is enabled. In this case, the development environment is isolated from the production environment in the workspace.
-        # 
-        # - false: The development environment is disabled. In this case, only the production environment is used in the workspace.
+        # - true: The development environment is enabled. The workspace supports the isolation of the development and production environments.
+        # - false: The development environment is disabled. Only the production environment is used.
         self.dev_environment_enabled = dev_environment_enabled
-        # Indicates whether the developer role is disabled. Valid values: false (enabled) and true (disabled).
+        # Indicates whether the development role is disabled. Valid values:
+        # 
+        # - false: The development role is enabled.
+        # - true: The development role is disabled.
         self.dev_role_disabled = dev_role_disabled
         # The display name of the workspace.
         self.display_name = display_name
         # The workspace ID.
         self.id = id
-        # The name of the workspace.
+        # The workspace name.
         self.name = name
-        # The ID of the Alibaba Cloud account to which the workspace belongs.
+        # The user ID of the workspace owner, which is the Alibaba Cloud account ID.
         self.owner = owner
-        # Indicates whether scheduling of PAI tasks is enabled. Valid values:
+        # Indicates whether PAI node scheduling is enabled. Valid values:
         # 
-        # - true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.
-        # 
-        # - false: Scheduling of PAI tasks is disabled.
+        # - true: PAI node scheduling is enabled. You can create machine learning (PAI) nodes in the DataWorks workspace and run them on a recurring schedule based on the node configurations.
+        # - false: PAI node scheduling is disabled.
         self.pai_task_enabled = pai_task_enabled
-        # The status of the workspace. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed).
+        # The workspace status. Valid values:
+        # 
+        # - Available: The workspace runs normally.
+        # - Initializing: The workspace is being initialized.
+        # - InitFailed: The workspace fails to be initialized.
+        # - Forbidden: The workspace is manually disabled.
+        # - Deleting: The workspace is being deleted.
+        # - DeleteFailed: The workspace fails to be deleted.
+        # - Frozen: The workspace is frozen due to an overdue payment.
+        # - Updating: The workspace is being updated.
+        # - UpdateFailed: The workspace fails to be updated.
         self.status = status
 
     def validate(self):

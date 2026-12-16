@@ -14,18 +14,17 @@ class GetDIJobLogRequest(DaraModel):
         node_type: str = None,
         page_number: int = None,
     ):
-        # **[Deprecated]** This parameter is deprecated. Use the Id parameter instead.
+        # **[Deprecated]** Use the Id field instead.
         self.dijob_id = dijob_id
-        # The failover ID.
+        # The ID of the failover.
         self.failover_id = failover_id
-        # The task ID.
+        # The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
         self.id = id
-        # The instance ID.
+        # The ID of the instance.
         self.instance_id = instance_id
-        # The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:
-        # 
-        # * **MASTER**: retrieves the JobManager logs.
-        # * **WORKER**: retrieves the TaskManager logs.
+        # The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:
+        # * **MASTER**: Retrieves JobManager logs.
+        # * **WORKER**: Retrieves TaskManager logs.
         self.node_type = node_type
         # The page number for paging. The value must be a positive integer greater than or equal to 1.
         self.page_number = page_number

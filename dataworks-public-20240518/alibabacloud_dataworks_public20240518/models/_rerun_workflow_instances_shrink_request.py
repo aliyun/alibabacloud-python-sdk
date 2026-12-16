@@ -19,38 +19,30 @@ class RerunWorkflowInstancesShrinkRequest(DaraModel):
         type: str = None,
         workflow_id: int = None,
     ):
-        # The data timestamp specified for the manual workflow instance run, used for matching.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The business date of the manual workflow instances to be filtered. The value is a UNIX timestamp in milliseconds.
         self.bizdate = bizdate
-        # The end trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with StartTriggerTime.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The end time of the creation time range used to filter manual workflow instances. This parameter must be used together with StartTriggerTime. The value is a UNIX timestamp in milliseconds.
         self.end_trigger_time = end_trigger_time
         # The project environment. Valid values:
-        # 
-        # - Prod: Production.
-        # - Dev: Development.
+        # - Prod: production.
+        # - Dev: development.
         self.env_type = env_type
-        # The matching conditions for the internal instances of the manual workflow instance.
+        # The filter conditions for the internal instances of the manual workflow instance.
         self.filter_shrink = filter_shrink
-        # The list of manual workflow instance IDs used for matching.
+        # The list of manual workflow instance IDs to match.
         self.ids_shrink = ids_shrink
-        # The name of the manual workflow used for fuzzy matching.
+        # The name of the manual workflow for fuzzy matching.
         self.name = name
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The start trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with EndTriggerTime.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The start time of the creation time range used to filter manual workflow instances. This parameter must be used together with EndTriggerTime. The value is a UNIX timestamp in milliseconds.
         self.start_trigger_time = start_trigger_time
-        # The running status of the manual workflow instance used for matching.
+        # The running status of the manual workflow instances to match.
         self.status = status
         # The type of the workflow instance. Valid values:
-        # 
-        # - ManualWorkflow: Manual workflow.
+        # - ManualWorkflow: manual workflow.
         # 
         # This parameter is required.
         self.type = type

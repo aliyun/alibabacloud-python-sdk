@@ -1,3 +1,71 @@
+2026-12-16 Version: 10.3.0
+- Support API CreateCrossCloudExportPipelineRun.
+- Support API CreateCrossCloudImportPipelineRun.
+- Support API CreateGitMergeRequest.
+- Support API CreateGitRepository.
+- Support API CreateReferenceFile.
+- Support API DeleteGitRepository.
+- Support API DeleteReferenceFile.
+- Support API DisableGitRepositoryCodeSync.
+- Support API EnableGitRepositoryCodeSync.
+- Support API ExecCrossCloudImportPipelineRun.
+- Support API ExecGitMergeRequest.
+- Support API GetAgentSessionConfig.
+- Support API GetCrossCloudExportPipelineRun.
+- Support API GetCrossCloudImportPipelineRun.
+- Support API GetGitMergeRequest.
+- Support API GetGitRepository.
+- Support API GetGitRepositoryLog.
+- Support API GetReferenceFile.
+- Support API ListAgentModels.
+- Support API ListCrossCloudDeploymentCandidates.
+- Support API ListCrossCloudDeploymentEnvironments.
+- Support API ListCrossCloudExportPipelineRunItems.
+- Support API ListCrossCloudImportPipelineRunItems.
+- Support API ListGitMergeRequestChanges.
+- Support API ListGitMergeRequestFileDetails.
+- Support API ListGitMergeRequestResults.
+- Support API ListGitMergeRequests.
+- Support API ListGitRepositories.
+- Support API ListReferenceFiles.
+- Support API SetAgentSessionConfig.
+- Support API UpdateGitRepository.
+- Support API UpdateReferenceFile.
+- Update API CreateAgent: add request parameters InitialConfigOptions.
+- Update API CreateAgent: add response parameters Body.Agent.InitialConfigOptions.
+- Update API CreateSkill: add request parameters PublishImmediately.
+- Update API CreateSkill: add response parameters Body.Skill.PublishedVersion.
+- Update API CreateSkill: add response parameters Body.Skill.SkillId.
+- Update API CreateSkill: add response parameters Body.Skill.SkillVersion.
+- Update API CreateSkill: add response parameters Body.Skill.Status.
+- Update API ExecPipelineRunStage: add request parameters Skip.
+- Update API GetAgent: add response parameters Body.Agent.InitialConfigOptions.
+- Update API GetKnowledgePoint: add response parameters Body.Data.Graph.Nodes.$.Expression.
+- Update API GetKnowledgePoint: add response parameters Body.Data.Graph.Nodes.$.ExpressionDialect.
+- Update API GetSkill: add response parameters Body.Skill.PublishedVersion.
+- Update API GetSkill: add response parameters Body.Skill.SkillId.
+- Update API GetSkill: add response parameters Body.Skill.SkillVersion.
+- Update API GetSkill: add response parameters Body.Skill.Status.
+- Update API ListNodes: add request parameters OrderBy.
+- Update API ListNodes: add request parameters Path.
+- Update API ListPipelineRuns: add request parameters ModifyTimeFrom.
+- Update API ListPipelineRuns: add request parameters ModifyTimeTo.
+- Update API ListSkills: add response parameters Body.PagingInfo.Skills.$.SkillId.
+- Update API PromptAgentSession: add request parameters Params.Meta.EnableFollowupSuggestions.
+- Update API PromptAgentSession: add request parameters Params.Meta.InitialConfigOptions.
+- Update API RetrieveKnowledgePoints: add request parameters KnowledgePointTypes.
+- Update API RetrieveKnowledgePoints: add response parameters Body.Data.Results.$.Definition.
+- Update API RetrieveKnowledgePoints: add response parameters Body.Data.Results.$.Expression.
+- Update API RetrieveKnowledgePoints: add response parameters Body.Data.Results.$.ExpressionDialect.
+- Update API UpdateAgent: add request parameters InitialConfigOptions.
+- Update API UpdateAgent: add response parameters Body.Agent.InitialConfigOptions.
+- Update API UpdateSkill: add request parameters PublishImmediately.
+- Update API UpdateSkill: add response parameters Body.Skill.PublishedVersion.
+- Update API UpdateSkill: add response parameters Body.Skill.SkillId.
+- Update API UpdateSkill: add response parameters Body.Skill.SkillVersion.
+- Update API UpdateSkill: add response parameters Body.Skill.Status.
+
+
 2026-11-18 Version: 10.2.1
 - Generated python 2024-05-18 for dataworks-public.
 

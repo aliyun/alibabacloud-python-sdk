@@ -15,7 +15,7 @@ class GetDataSourceResponseBody(DaraModel):
     ):
         # The data source details.
         self.data_source = data_source
-        # The request ID. Used for locating logs and troubleshooting issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -62,18 +62,18 @@ class GetDataSourceResponseBodyDataSource(DaraModel):
         qualified_name: str = None,
         type: str = None,
     ):
-        # The connection configuration of the data source, including the endpoint, access identity, and environment context. The data source environment type (envType) is a member property of this object. Valid values:
-        # - Dev: development environment.
-        # - Prod: production environment.
+        # The specific connection configuration information of the data source, including the endpoint, access identity, and environment context. The environment type (envType) of the data source is a member property of this object. Valid values:
+        # - Dev: development environment
+        # - Prod: production environment
         # 
-        # Different types of data sources have different property specifications under different configuration modes (ConnectionPropertiesMode). For more information, see [Data source connection properties (ConnectionProperties)](https://help.aliyun.com/document_detail/2852465.html).
+        # Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [Connection properties of data sources](https://help.aliyun.com/document_detail/2852465.html)
         self.connection_properties = connection_properties
         # The category in which the data source is added. Different types have different subtypes with different parameter constraints. Examples:
-        # - InstanceMode: instance mode.
-        # - UrlMode: connection string mode.
-        # - CdhMode: CDH mode.
+        # - InstanceMode: instance mode
+        # - UrlMode: connection string mode
+        # - CdhMode: CDH mode
         self.connection_properties_mode = connection_properties_mode
-        # The time when the data source was created (timestamp).
+        # The time when the data source was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The ID of the user who created the data source.
         self.create_user = create_user
@@ -81,7 +81,7 @@ class GetDataSourceResponseBodyDataSource(DaraModel):
         self.description = description
         # The ID of the data source.
         self.id = id
-        # The time when the data source was last modified (timestamp).
+        # The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
         # The ID of the user who last modified the data source.
         self.modify_user = modify_user
@@ -89,7 +89,7 @@ class GetDataSourceResponseBodyDataSource(DaraModel):
         self.name = name
         # The ID of the workspace to which the data source belongs.
         self.project_id = project_id
-        # The business unique key of the data source. For example, the format for a Hologres data source is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
+        # The unique business key of the data source. For example, the format for Hologres is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
         self.qualified_name = qualified_name
         # The type of the data source.
         self.type = type

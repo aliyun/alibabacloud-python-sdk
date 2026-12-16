@@ -14,13 +14,13 @@ class GrantKnowledgeBaseRetrievalResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code, which is used to determine the error type when the request fails.
+        # The business error code. You can use this code to determine the error type when a request fails.
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
         # The security error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used to troubleshoot issues.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -80,9 +80,9 @@ class GrantKnowledgeBaseRetrievalResponseBodyData(DaraModel):
     ):
         # The stable ID of the associated knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The DataWorks user ID of the principal that receives the share. The system verifies that the user belongs to the same tenant when the principal is added.
+        # The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
         self.principal_id = principal_id
-        # The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.
+        # The type of principal receiving the share. This field is optional in requests and defaults to `USER`. The response always returns `USER`.
         self.principal_type = principal_type
 
     def validate(self):

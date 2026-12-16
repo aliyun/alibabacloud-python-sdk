@@ -17,7 +17,7 @@ class ListServerIdeEcsSpecsResponseBody(DaraModel):
     ):
         # The list of available ECS instance types for personal development environments.
         self.ecs_specs = ecs_specs
-        # The maximum number of records returned in this response.
+        # The maximum number of records returned in the response.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that no more results are available.
         self.next_token = next_token
@@ -84,14 +84,14 @@ class ListServerIdeEcsSpecsResponseBodyEcsSpecs(DaraModel):
         memory: float = None,
     ):
         # The accelerator type. Valid values:
-        # - CPU: uses only CPU.
-        # - GPU: uses GPU acceleration.
+        # - CPU: Uses only CPUs.
+        # - GPU: Uses GPU acceleration.
         self.accelerator_type = accelerator_type
         # The number of CPU cores.
         self.cpu = cpu
-        # The number of compute units (CUs) consumed by this instance type.
+        # The number of compute units (CUs) occupied by the instance type.
         self.cu = cu
-        # The number of GPU cards.
+        # The number of GPUs.
         self.gpu = gpu
         # The GPU memory size.
         self.gpu_memory_size = gpu_memory_size
@@ -99,7 +99,7 @@ class ListServerIdeEcsSpecsResponseBodyEcsSpecs(DaraModel):
         self.gpu_type = gpu_type
         # The ECS instance type.
         self.instance_type = instance_type
-        # Indicates whether the instance type is available.
+        # Indicates whether the current instance type is available.
         self.is_available = is_available
         # The memory size, in GB.
         self.memory = memory

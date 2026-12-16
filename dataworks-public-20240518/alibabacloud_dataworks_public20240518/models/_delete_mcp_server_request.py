@@ -9,7 +9,7 @@ class DeleteMcpServerRequest(DaraModel):
         self,
         name: str = None,
     ):
-        # The name of the MCP Server to delete.
+        # The name of the MCP server to delete.
         # 
         # This parameter is required.
         self.name = name

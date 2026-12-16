@@ -11,15 +11,15 @@ class TestDataSourceConnectivityRequest(DaraModel):
         project_id: int = None,
         resource_group_id: str = None,
     ):
-        # The ID of the data source for which you want to test the network connectivity.
+        # The ID of the data source to be tested. Call [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) and select the data source ID for the corresponding environment from PagingInfo.DataSources[].DataSource[].Id.
         # 
         # This parameter is required.
         self.data_source_id = data_source_id
-        # The DataWorks workspace ID.
+        # The ID of the DataWorks workspace where the connectivity test is performed.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The resource group ID.
+        # The ID of the resource group on which the connectivity test is performed. Select a resource group available to the workspace specified by ProjectId.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id

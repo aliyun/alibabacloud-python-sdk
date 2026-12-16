@@ -14,13 +14,13 @@ class ListMcpServersRequest(DaraModel):
         q: str = None,
         visibility: List[str] = None,
     ):
-        # The maximum number of results to return per page.
+        # The maximum number of entries to return for this request.
         self.max_results = max_results
-        # The next page token from a previous response. Use this token to retrieve the next page of results. Leave this parameter empty for the first request.
+        # The pagination token. Do not specify this parameter for the first query. For subsequent queries, specify the NextToken returned in the previous response to retrieve the next page.
         self.next_token = next_token
-        # The search keyword for a fuzzy search on MCP Server names.
+        # The search keyword for fuzzy matching by MCP server name.
         self.q = q
-        # The visibility levels for filtering the results. You can specify multiple levels.
+        # The visibility levels used to filter results. You can specify multiple values.
         self.visibility = visibility
 
     def validate(self):

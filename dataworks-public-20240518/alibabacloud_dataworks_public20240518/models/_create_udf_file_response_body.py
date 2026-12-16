@@ -14,7 +14,7 @@ class CreateUdfFileResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The file ID after successful creation.
+        # The ID of the created file.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -22,13 +22,11 @@ class CreateUdfFileResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The unique ID for this request. Use this ID for troubleshooting if an error occurs.
+        # The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
-        # 
-        # - true
-        # 
-        # - false
+        # Indicates whether the call was successful. Valid values:
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

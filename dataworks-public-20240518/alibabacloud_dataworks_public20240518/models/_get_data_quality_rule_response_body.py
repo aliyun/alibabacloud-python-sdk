@@ -473,8 +473,8 @@ class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsWarne
         # The threshold expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -525,8 +525,8 @@ class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsExpec
         # The threshold expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -577,8 +577,8 @@ class GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsCriti
         # The threshold expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=

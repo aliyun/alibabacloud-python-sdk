@@ -12,13 +12,13 @@ class CreateDataQualityScanRunShrinkRequest(DaraModel):
         project_id: int = None,
         runtime_resource_shrink: str = None,
     ):
-        # The ID of the data quality monitoring task.
+        # The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
         self.data_quality_scan_id = data_quality_scan_id
         # The parameter settings used during the actual run. The `triggerTime` parameter is required.
         self.parameters_shrink = parameters_shrink
         # The project ID.
         self.project_id = project_id
-        # The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+        # The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
         self.runtime_resource_shrink = runtime_resource_shrink
 
     def validate(self):

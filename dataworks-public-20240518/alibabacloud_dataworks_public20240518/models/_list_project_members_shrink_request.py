@@ -17,15 +17,15 @@ class ListProjectMembersShrinkRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
         # 
-        # This parameter specifies the DataWorks workspace used when you invoke this API operation.
+        # This parameter specifies the DataWorks workspace used to invoke the current API operation.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of workspace role codes. You can call the [ListProjectRoles](https://help.aliyun.com/document_detail/2853930.html) operation to obtain the role codes.
+        # Filters members by workspace role codes. A member matches if they have any of the roles in the list. You can obtain the role codes from the `PagingInfo.ProjectRoles[].Code` parameter returned by the [ListProjectRoles](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles) operation.
         self.role_codes_shrink = role_codes_shrink
-        # The list of DataWorks account IDs. You can log on to the [DataWorks console - Administration](https://dataworks.console.aliyun.com/product/ms_menu), select the workspace that you want to manage, go to the Administration page, and then go to the Tenant Members and Roles page to view the account IDs.
+        # Filters workspace members by a list of DataWorks account IDs. You can obtain the account IDs on the Tenant Members and Roles page in the Management Center.
         self.user_ids_shrink = user_ids_shrink
 
     def validate(self):

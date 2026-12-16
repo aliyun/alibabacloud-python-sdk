@@ -15,11 +15,11 @@ class UpdateDataQualityAlertRuleShrinkRequest(DaraModel):
     ):
         # The alert condition of the data quality monitoring alert rule.
         self.condition = condition
-        # The ID of the alert rule.
+        # The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
         self.id = id
         # The alert notification configuration.
         self.notification_shrink = notification_shrink
-        # The ID of the project.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
         # The target of the data quality monitoring alert rule.
         self.target_shrink = target_shrink

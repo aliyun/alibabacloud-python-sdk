@@ -13,9 +13,9 @@ class GetDataQualityScanResponseBody(DaraModel):
         data_quality_scan: main_models.GetDataQualityScanResponseBodyDataQualityScan = None,
         request_id: str = None,
     ):
-        # Data quality monitoring details.
+        # The details of the data quality scan.
         self.data_quality_scan = data_quality_scan
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -65,35 +65,35 @@ class GetDataQualityScanResponseBodyDataQualityScan(DaraModel):
         spec: str = None,
         trigger: main_models.GetDataQualityScanResponseBodyDataQualityScanTrigger = None,
     ):
-        # The compute engine used at runtime. Optional. If not specified, the data source defined in the Spec is used.
+        # The compute engine used when the data quality scan runs. This parameter can be left empty. If it is not specified, the data source connection specified in the spec is used.
         self.compute_resource = compute_resource
-        # The creation time of the data quality monitor.
+        # The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The ID of the user who creates the data quality monitor.
+        # The ID of the user who created the data quality scan.
         self.create_user = create_user
-        # The data quality monitor description.
+        # The description of the data quality scan.
         self.description = description
-        # The Hook configurations after the data quality monitoring run ends.
+        # The hook configuration after the data quality scan finishes running.
         self.hooks = hooks
-        # The data quality monitoring ID.
+        # The ID of the data quality scan.
         self.id = id
-        # Last modified time of the data quality monitor.
+        # The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The ID of the user who last modifies the data quality monitor.
+        # The ID of the user who last modified the data quality scan.
         self.modify_user = modify_user
-        # The data quality monitor name.
+        # The name of the data quality scan.
         self.name = name
-        # The ID of the user who owns the data quality monitor.
+        # The ID of the owner of the data quality scan.
         self.owner = owner
-        # The definition of execution parameters for the data quality monitor.
+        # The execution parameters defined for the data quality scan.
         self.parameters = parameters
-        # The workspace ID where the data quality monitor resides. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2780068.html) operation.
+        # The ID of the DataWorks workspace to which the data quality scan belongs. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2780068.html) operation.
         self.project_id = project_id
-        # The resource group used during the running of the data quality monitor.
+        # The resource group used when the data quality scan runs.
         self.runtime_resource = runtime_resource
-        # Spec code for the content of the data quality monitoring. For more information, see [Data quality Spec configuration description](https://help.aliyun.com/document_detail/2963394.html).
+        # The spec code of the data quality scan. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
-        # The trigger configurations of the data quality monitoring task.
+        # The trigger configuration of the data quality scan.
         self.trigger = trigger
 
     def validate(self):
@@ -232,15 +232,12 @@ class GetDataQualityScanResponseBodyDataQualityScanTrigger(DaraModel):
         task_ids: List[int] = None,
         type: str = None,
     ):
-        # If the trigger mode is set to BySchedule, the scheduling task ID must be specified.
+        # The IDs of the scheduled nodes that trigger the data quality scan when the trigger method is set to BySchedule.
         self.task_ids = task_ids
-        # The trigger mode of the monitoring task.
+        # The trigger method of the data quality scan. Valid values:
         # 
-        # Valid values:
-        # 
-        # - ByManual: Manual trigger. This is the default setting.
-        # 
-        # - BySchedule: Triggered by a scheduled task instance.
+        # - ByManual: manually triggered, which is the default value.
+        # - BySchedule: triggered by a scheduled node instance.
         self.type = type
 
     def validate(self):
@@ -276,11 +273,11 @@ class GetDataQualityScanResponseBodyDataQualityScanRuntimeResource(DaraModel):
         id: str = None,
         image: str = None,
     ):
-        # Reserved compute units (CU) for the resource group.
+        # The reserved compute units (CUs) of the resource group.
         self.cu = cu
-        # The resource group ID.
+        # The ID of the resource group.
         self.id = id
-        # The image ID used in the runtime configuration.
+        # The ID of the image used for the runtime configuration.
         self.image = image
 
     def validate(self):
@@ -321,9 +318,9 @@ class GetDataQualityScanResponseBodyDataQualityScanParameters(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The parameter value.
+        # The name of the parameter.
         self.name = name
-        # The parameter name.
+        # The value of the parameter.
         self.value = value
 
     def validate(self):
@@ -358,15 +355,13 @@ class GetDataQualityScanResponseBodyDataQualityScanHooks(DaraModel):
         condition: str = None,
         type: str = None,
     ):
-        # The Hook trigger condition. The hook will run if the condition is met. Currently, only one type of expression syntax is supported:
+        # The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
         # 
-        # - You can specify multiple combinations of rule severity levels and validation statuses using an expression such as `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }`. This expression means the condition is met if any executed rule has a result of Fail with severity Normal, Error with severity High, or Warn with severity High. In the condition expression, the values of severity and status are predefined enums. The values of severity must match those defined in the Spec, and the values of status must match those in DataQualityResult.
+        # - Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.
         self.condition = condition
-        # The type of the Hook.
+        # The type of the hook. Valid values:
         # 
-        # Valid values:
-        # 
-        # - BlockTaskInstance: BlockTaskInstance: Blocks the scheduling of the task instance.
+        # - BlockTaskInstance: blocks the scheduling of the node instance.
         self.type = type
 
     def validate(self):
@@ -402,17 +397,14 @@ class GetDataQualityScanResponseBodyDataQualityScanComputeResource(DaraModel):
         name: str = None,
         runtime: main_models.GetDataQualityScanResponseBodyDataQualityScanComputeResourceRuntime = None,
     ):
-        # The workspace environment to which the compute engine belongs.
+        # The workspace environment to which the compute engine belongs. Valid values:
         # 
-        # Valid values:
-        # 
-        # - Prod: production environment .
-        # 
-        # - Dev: development environment.
+        # - Prod: production environment
+        # - Dev: development environment
         self.env_type = env_type
-        # The name of the compute engine, which is a unique identifier.
+        # The name of the compute engine, which serves as a unique identifier.
         self.name = name
-        # More settings for data quality monitor at runtime.
+        # The additional settings for the data quality scan at runtime.
         self.runtime = runtime
 
     def validate(self):
@@ -456,19 +448,15 @@ class GetDataQualityScanResponseBodyDataQualityScanComputeResourceRuntime(DaraMo
         hive_conf: Dict[str, Any] = None,
         spark_conf: Dict[str, Any] = None,
     ):
-        # The type of the compute engine. Only EMR compute engines support these settings.
-        # 
-        # Valid values:
+        # The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
         # 
         # - Hive: Hive SQL
-        # 
         # - Spark: Spark SQL
-        # 
         # - Kyuubi
         self.engine = engine
-        # Additional Hive engine parameters. Currently, only the mapreduce.job.queuename parameter is supported.
+        # The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
         self.hive_conf = hive_conf
-        # Additional Spark engine parameters. Currently, only the spark.yarn.queue parameter is supported.
+        # The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
         self.spark_conf = spark_conf
 
     def validate(self):

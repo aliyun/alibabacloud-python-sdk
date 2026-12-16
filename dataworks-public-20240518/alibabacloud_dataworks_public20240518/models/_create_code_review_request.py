@@ -12,9 +12,9 @@ class CreateCodeReviewRequest(DaraModel):
         project_id: int = None,
         reviewers: str = None,
     ):
-        # The description of the code review. The maximum length is 1,024 characters.
+        # The review description. The maximum length is 1,024 characters.
         self.description = description
-        # The ID of a single release pipeline.
+        # The ID of a single deployment pipeline run.
         # 
         # This parameter is required.
         self.pipeline_run_id = pipeline_run_id
@@ -22,7 +22,7 @@ class CreateCodeReviewRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # Specifies the reviewers. Separate multiple accounts with commas (,). At least one reviewer is required, and the maximum length is 512 characters after deduplication.
+        # The reviewers. Specify at least one account. Separate multiple accounts with commas (,). After duplicate accounts are removed, the comma-separated list can be up to 512 characters long.
         # 
         # This parameter is required.
         self.reviewers = reviewers

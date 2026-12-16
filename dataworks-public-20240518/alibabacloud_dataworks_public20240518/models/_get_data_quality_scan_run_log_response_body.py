@@ -52,7 +52,7 @@ class GetDataQualityScanRunLogResponseBodyLogSegment(DaraModel):
     ):
         # The task logs.
         self.log = log
-        # The start offset of the next log segment. A value of -1 indicates that all logs have been read.
+        # The starting offset of the next log segment. A value of -1 indicates that all logs have been read.
         self.next_offset = next_offset
 
     def validate(self):

@@ -15,6 +15,7 @@ class UpdateAgentRequest(DaraModel):
         display_name: str = None,
         expected_version: int = None,
         expert_suites: List[main_models.UpdateAgentRequestExpertSuites] = None,
+        initial_config_options: main_models.UpdateAgentRequestInitialConfigOptions = None,
         metadata: Dict[str, Any] = None,
         model: Dict[str, Any] = None,
         name: str = None,
@@ -25,17 +26,19 @@ class UpdateAgentRequest(DaraModel):
         visibility: str = None,
         visibility_scope: main_models.UpdateAgentRequestVisibilityScope = None,
     ):
-        # The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+        # The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
         self.callable_agents = callable_agents
         # The description of the agent.
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
-        # The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+        # The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
         self.expected_version = expected_version
-        # The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+        # The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
         self.expert_suites = expert_suites
-        # The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+        # Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+        self.initial_config_options = initial_config_options
+        # The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
         self.metadata = metadata
         # The model configuration.
         self.model = model
@@ -43,17 +46,20 @@ class UpdateAgentRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+        # Specifies whether to publish the agent immediately after the update. Valid values:
+        # - true: Saves a new draft version and then requests publication.
+        # - false or omitted: Saves only the definition.
+        # Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
         self.publish_immediately = publish_immediately
-        # The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+        # The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
         self.skills = skills
         # The system prompt.
         self.system_prompt = system_prompt
-        # The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+        # The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
         self.tools = tools
-        # The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+        # The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
         self.visibility = visibility
-        # The visibility scope. The corresponding field is used based on the Visibility value.
+        # The visibility scope. The applicable fields depend on the Visibility value.
         self.visibility_scope = visibility_scope
 
     def validate(self):
@@ -65,6 +71,8 @@ class UpdateAgentRequest(DaraModel):
             for v1 in self.expert_suites:
                  if v1:
                     v1.validate()
+        if self.initial_config_options:
+            self.initial_config_options.validate()
         if self.skills:
             for v1 in self.skills:
                  if v1:
@@ -99,6 +107,9 @@ class UpdateAgentRequest(DaraModel):
         if self.expert_suites is not None:
             for k1 in self.expert_suites:
                 result['ExpertSuites'].append(k1.to_map() if k1 else None)
+
+        if self.initial_config_options is not None:
+            result['InitialConfigOptions'] = self.initial_config_options.to_map()
 
         if self.metadata is not None:
             result['Metadata'] = self.metadata
@@ -156,6 +167,10 @@ class UpdateAgentRequest(DaraModel):
                 temp_model = main_models.UpdateAgentRequestExpertSuites()
                 self.expert_suites.append(temp_model.from_map(k1))
 
+        if m.get('InitialConfigOptions') is not None:
+            temp_model = main_models.UpdateAgentRequestInitialConfigOptions()
+            self.initial_config_options = temp_model.from_map(m.get('InitialConfigOptions'))
+
         if m.get('Metadata') is not None:
             self.metadata = m.get('Metadata')
 
@@ -198,9 +213,9 @@ class UpdateAgentRequestVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.
+        # The list of visible project IDs. This parameter takes effect only when Visibility is set to `PROJECT`.
         self.project_ids = project_ids
-        # The list of visible user IDs. This parameter is used when Visibility is set to USER.
+        # The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.
         self.user_ids = user_ids
 
     def validate(self):
@@ -240,13 +255,13 @@ class UpdateAgentRequestTools(DaraModel):
     ):
         # The name of the built-in toolset. This parameter is required when Kind is set to BUILTIN_TOOLSET. Use a name supported by the target server. Omit this parameter when Kind is set to MCP_TOOLSET.
         self.builtin_name = builtin_name
-        # The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
+        # The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
         self.kind = kind
-        # The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.
+        # The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.
         self.mcp_items = mcp_items
-        # The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.
+        # The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.
         self.mcp_server_name = mcp_server_name
-        # A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
+        # A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
         self.name = name
 
     def validate(self):
@@ -310,7 +325,7 @@ class UpdateAgentRequestSkills(DaraModel):
         self.source = source
         # The published integer version number of the custom skill, used to explicitly select an existing version. Do not pass this field when Source is set to OFFICIAL. This parameter is mutually exclusive with VersionSelector.
         self.version = version
-        # The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+        # The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
         self.version_selector = version_selector
 
     def validate(self):
@@ -357,6 +372,52 @@ class UpdateAgentRequestSkills(DaraModel):
 
         return self
 
+class UpdateAgentRequestInitialConfigOptions(DaraModel):
+    def __init__(
+        self,
+        mode: str = None,
+        model: str = None,
+        reasoning_effort: str = None,
+    ):
+        # The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
+        self.mode = mode
+        # The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.
+        self.model = model
+        # The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
+        self.reasoning_effort = reasoning_effort
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mode is not None:
+            result['Mode'] = self.mode
+
+        if self.model is not None:
+            result['Model'] = self.model
+
+        if self.reasoning_effort is not None:
+            result['ReasoningEffort'] = self.reasoning_effort
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
+
+        if m.get('Model') is not None:
+            self.model = m.get('Model')
+
+        if m.get('ReasoningEffort') is not None:
+            self.reasoning_effort = m.get('ReasoningEffort')
+
+        return self
+
 class UpdateAgentRequestExpertSuites(DaraModel):
     def __init__(
         self,
@@ -365,13 +426,13 @@ class UpdateAgentRequestExpertSuites(DaraModel):
         version: int = None,
         version_selector: str = None,
     ):
-        # The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.
+        # The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.
         self.source = source
         # The ID of the target expert suite. The suite must be one that the current caller has permissions to reference.
         self.suite_id = suite_id
         # The published integer version number of the custom expert suite, used to explicitly select an existing version. Do not pass this field when Source is set to OFFICIAL. This parameter is mutually exclusive with VersionSelector. To obtain explicit and reproducible references, do not rely on the default selection when the version is omitted.
         self.version = version
-        # The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+        # The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
         self.version_selector = version_selector
 
     def validate(self):

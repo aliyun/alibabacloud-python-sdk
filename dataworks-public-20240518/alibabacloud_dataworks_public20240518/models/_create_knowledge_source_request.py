@@ -21,11 +21,11 @@ class CreateKnowledgeSourceRequest(DaraModel):
     ):
         # The client token used to ensure idempotence.
         self.client_token = client_token
-        # The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+        # The data source configuration. Required when Type is set to DATA_SOURCE.
         self.data_source = data_source
         # The description.
         self.description = description
-        # The document configuration. This parameter is required when Type is set to DOCUMENT.
+        # The document configuration. Required when Type is set to DOCUMENT.
         self.document = document
         # The ID of the knowledge base.
         # 
@@ -35,9 +35,9 @@ class CreateKnowledgeSourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The project configuration. This parameter is required when Type is set to PROJECT.
+        # The project configuration. Required when Type is set to PROJECT.
         self.project = project
-        # The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+        # The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
         # 
         # This parameter is required.
         self.type = type
@@ -159,7 +159,7 @@ class CreateKnowledgeSourceRequestDocument(DaraModel):
         we_com: main_models.CreateKnowledgeSourceRequestDocumentWeCom = None,
         yuque: main_models.CreateKnowledgeSourceRequestDocumentYuque = None,
     ):
-        # The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+        # The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
         self.connector_type = connector_type
         # The DingTalk configuration. This parameter is available only when ConnectorType is set to DINGTALK.
         self.ding_talk = ding_talk
@@ -281,7 +281,7 @@ class CreateKnowledgeSourceRequestDocumentYuqueTeams(DaraModel):
     ):
         # The URL of the team site.
         self.host = host
-        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
         # The access token for the Yuque team. This token is used only for creation or updates and is not returned in the response.
         self.token = token
@@ -375,7 +375,7 @@ class CreateKnowledgeSourceRequestDocumentLark(DaraModel):
         self.app_id = app_id
         # The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
         self.app_secret = app_secret
-        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
 
     def validate(self):
@@ -421,7 +421,7 @@ class CreateKnowledgeSourceRequestDocumentFeishu(DaraModel):
         self.app_id = app_id
         # The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
         self.app_secret = app_secret
-        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
 
     def validate(self):
@@ -464,7 +464,7 @@ class CreateKnowledgeSourceRequestDocumentDingTalk(DaraModel):
     ):
         # The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
         self.mcp_key = mcp_key
-        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
 
     def validate(self):

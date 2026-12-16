@@ -10,7 +10,7 @@ class CreateDataQualityTemplateResponseBody(DaraModel):
         id: str = None,
         request_id: str = None,
     ):
-        # The unique identifier of the created rule template.
+        # The ID of the created rule template. If `identity` is specified in `Spec`, this identifier is returned. The format of a system-generated template ID is `USER_DEFINED:<number>`.
         self.id = id
         # The request ID.
         self.request_id = request_id

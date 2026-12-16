@@ -14,20 +14,20 @@ class ListCalendarsRequest(DaraModel):
         project_id: int = None,
         sort_by: str = None,
     ):
-        # The name of the scheduling calendar. Partial match is supported.
+        # The name of the scheduling calendar. Substring match is supported.
         self.name = name
         # The account ID of the owner. Exact match is supported.
         self.owner = owner
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of items per page. Default value: 10. Valid values: 1 to 100.
+        # The number of entries per page. Default value: 10. Valid values: 1 to 100.
         self.page_size = page_size
-        # The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
+        # The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
         self.project_id = project_id
         # The sorting rule. The format is "Field Direction", separated by a space.
         # 
         # - Field: ModifyTime, Name, or Id.
-        # - Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.
+        # - Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.
         # 
         # Default value: ModifyTime Desc.
         self.sort_by = sort_by

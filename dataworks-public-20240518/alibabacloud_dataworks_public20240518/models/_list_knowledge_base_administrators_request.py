@@ -17,7 +17,7 @@ class ListKnowledgeBaseAdministratorsRequest(DaraModel):
         self.knowledge_base_id = knowledge_base_id
         # The number of entries per page. Default value: 20. Valid values: 1 to 100.
         self.max_results = max_results
-        # The cursor returned from the previous page. Do not specify this parameter for the first request.
+        # The pagination token returned from the previous page. Do not specify this parameter for the first request.
         self.next_token = next_token
 
     def validate(self):

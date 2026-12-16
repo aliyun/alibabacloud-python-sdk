@@ -11,7 +11,7 @@ class ReplyAgentSessionShrinkRequest(DaraModel):
         jsonrpc: str = None,
         params_shrink: str = None,
     ):
-        # The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.
+        # The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.
         # 
         # This parameter is required.
         self.id = id

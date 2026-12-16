@@ -58,9 +58,9 @@ class ListNodesResponseBodyPagingInfo(DaraModel):
         self.nodes = nodes
         # The page number of the requested data.
         self.page_number = page_number
-        # The number of entries displayed per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The total number of entries that meet the conditions.
+        # The total number of entries that meet the specified conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -137,19 +137,20 @@ class ListNodesResponseBodyPagingInfoNodes(DaraModel):
         # The description of the node.
         self.description = description
         # The unique identifier of the data development node.
-        # >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        # 
+        # >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         self.id = id
-        # The node input.
+        # The node inputs.
         self.inputs = inputs
         # The timestamp when the data development node was last modified.
         self.modify_time = modify_time
         # The name of the node.
         self.name = name
-        # The node output.
+        # The output of the node.
         self.outputs = outputs
         # The owner of the data development node.
         self.owner = owner
-        # The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace storage management page to view the ID.
+        # The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
         self.project_id = project_id
         # The scheduling type. Valid values:
         # - Normal: The node runs normally.
@@ -162,7 +163,7 @@ class ListNodesResponseBodyPagingInfoNodes(DaraModel):
         self.script = script
         # The scheduling policy.
         self.strategy = strategy
-        # The tag information. This field is currently not used.
+        # The tag information. This field is not used.
         self.tags = tags
         # The ID of the scheduling task.
         self.task_id = task_id
@@ -329,16 +330,17 @@ class ListNodesResponseBodyPagingInfoNodesTrigger(DaraModel):
         # The end time of the trigger validity period. The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
         self.end_time = end_time
         # The trigger ID.
-        # >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        # 
+        # >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         self.id = id
         # The start time of the trigger validity period. The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
         self.start_time = start_time
         # The time zone.
         self.timezone = timezone
         # The trigger type. Valid values:
-        # - Scheduler: periodic scheduling.
-        # - Manual: manual trigger.
-        # - Steaming: streaming task.
+        # - Scheduler: Periodic scheduling.
+        # - Manual: Manual trigger.
+        # - Steaming: Streaming task.
         self.type = type
 
     def validate(self):
@@ -437,20 +439,20 @@ class ListNodesResponseBodyPagingInfoNodesStrategy(DaraModel):
         rerun_times: int = None,
         timeout: int = None,
     ):
-        # The mode for generating instances. Valid values:
+        # The mode in which instances are generated.
         # - T+1
         # - Immediately
         self.instance_mode = instance_mode
-        # The retry time interval, in milliseconds.
+        # The retry time interval. Unit: milliseconds.
         self.rerun_interval = rerun_interval
-        # The rerun mode. Valid values:
+        # The rerun mode.
         # - Allowed
         # - Denied
         # - FailureAllowed
         self.rerun_mode = rerun_mode
         # The number of retries.
         self.rerun_times = rerun_times
-        # The timeout period.
+        # The timeout period. Unit: seconds.
         self.timeout = timeout
 
     def validate(self):
@@ -505,7 +507,8 @@ class ListNodesResponseBodyPagingInfoNodesScript(DaraModel):
         runtime: main_models.ListNodesResponseBodyPagingInfoNodesScriptRuntime = None,
     ):
         # The script ID.
-        # >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        # 
+        # >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         self.id = id
         # The script path.
         self.path = path
@@ -551,7 +554,7 @@ class ListNodesResponseBodyPagingInfoNodesScriptRuntime(DaraModel):
         self,
         command: str = None,
     ):
-        # The command used to distinguish node types.
+        # The command, which is used to distinguish node types.
         self.command = command
 
     def validate(self):
@@ -698,19 +701,19 @@ class ListNodesResponseBodyPagingInfoNodesOutputsVariables(DaraModel):
         self.artifact_type = artifact_type
         # The ID of the variable.
         # 
-        # >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        # >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         self.id = id
         # The name of the variable.
         self.name = name
         # The node to which the variable belongs.
         self.node = node
-        # The scope of the variable. Valid values:
+        # The scope of the variable.
         # - NodeParameter
         # - NodeContext
         # - Workflow
         # - Workspace
         self.scope = scope
-        # The type of the variable. Valid values:
+        # The type of the variable.
         # - NoKvVariableExpression
         # - Constant
         # - PassThrough
@@ -783,7 +786,7 @@ class ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode(DaraModel):
         self,
         output: str = None,
     ):
-        # The node output.
+        # The output of the node.
         self.output = output
 
     def validate(self):
@@ -840,7 +843,7 @@ class ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs(DaraModel):
         data: str = None,
         ref_table_name: str = None,
     ):
-        # The node output.
+        # The output of the node.
         self.data = data
         # The name of the destination data table generated by the node. This field provides a semantic name that is easy to understand and helps users quickly identify the output content. It is used only for display and remarks, and has no actual logical constraints.
         self.ref_table_name = ref_table_name
@@ -958,7 +961,7 @@ class ListNodesResponseBodyPagingInfoNodesInputsVariables(DaraModel):
         self.artifact_type = artifact_type
         # The ID of the variable.
         # 
-        # >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        # >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         self.id = id
         # The name of the variable.
         self.name = name
@@ -1043,7 +1046,7 @@ class ListNodesResponseBodyPagingInfoNodesInputsVariablesNode(DaraModel):
         self,
         output: str = None,
     ):
-        # The node output.
+        # The output of the node.
         self.output = output
 
     def validate(self):
@@ -1100,7 +1103,7 @@ class ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs(DaraModel):
         data: str = None,
         ref_table_name: str = None,
     ):
-        # The node output.
+        # The output of the node.
         self.data = data
         # The name of the destination data table generated by the node. This field provides a semantic name that is easy to understand and helps users quickly identify the output content. It is used only for display and remarks, and has no actual logical constraints.
         self.ref_table_name = ref_table_name

@@ -15,11 +15,11 @@ class UpdateComputeResourceAuthUserMappingsRequest(DaraModel):
         remove_user_ids: List[str] = None,
         upserts: List[main_models.UpdateComputeResourceAuthUserMappingsRequestUpserts] = None,
     ):
-        # The compute resource ID.
+        # The ID of the compute resource.
         # 
         # This parameter is required.
         self.compute_resource_id = compute_resource_id
-        # The workspace ID.
+        # The ID of the workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -81,11 +81,11 @@ class UpdateComputeResourceAuthUserMappingsRequestUpserts(DaraModel):
         user_id: str = None,
         username: str = None,
     ):
-        # The password of the target system for the mapping, such as an LDAP password.
+        # The password for the target system mapping, such as an LDAP password.
         self.password = password
-        # The Alibaba Cloud UID.
+        # The Alibaba Cloud user ID.
         self.user_id = user_id
-        # The username of the target system for the mapping, such as an LDAP username.
+        # The username for the target system mapping, such as an LDAP username.
         self.username = username
 
     def validate(self):

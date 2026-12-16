@@ -67,7 +67,7 @@ class PreviewTaskParametersResponseBodyItems(DaraModel):
         self.error_message = error_message
         # The complete script parameter string parsed for the cycle. Multiple parameters are separated by spaces. This parameter is returned when Success is true.
         self.parameters = parameters
-        # Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:
+        # Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:
         # - true: The parsing is successful.
         # - false: The parsing fails.
         self.success = success

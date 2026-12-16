@@ -15,13 +15,13 @@ class ListServerIdeInstancesResponseBody(DaraModel):
         paging_info: main_models.ListServerIdeInstancesResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The maximum number of entries used for this response.
+        # The maximum number of entries returned in the current response.
         self.max_results = max_results
         # The pagination token for the next page. An empty value indicates that no more results are available.
         self.next_token = next_token
         # The pagination information.
         self.paging_info = paging_info
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -76,9 +76,9 @@ class ListServerIdeInstancesResponseBodyPagingInfo(DaraModel):
         self.instances = instances
         # The current page number.
         self.page_number = page_number
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries that meet the query conditions.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -171,7 +171,7 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstances(DaraModel):
         self.instance_name = instance_name
         # The account ID of the user who owns the instance.
         self.owner_id = owner_id
-        # The ID of the DataWorks workspace.
+        # The DataWorks workspace ID.
         self.project_id = project_id
         # The name of the DataWorks workspace.
         self.project_name = project_name
@@ -332,11 +332,11 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpc(DaraModel):
     ):
         # The list of port forwarding configurations.
         self.forward_infos = forward_infos
-        # The ID of the security group.
+        # The security group ID.
         self.security_group_id = security_group_id
-        # The ID of the vSwitch.
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The ID of the VPC.
+        # The VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -404,7 +404,7 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos(D
         self.container_name = container_name
         # The instance ID of the elastic IP address (EIP).
         self.eip_allocation_id = eip_allocation_id
-        # Specifies whether the port forwarding configuration is enabled.
+        # Specifies whether to enable the port forwarding configuration.
         self.enable = enable
         # The mapped public port.
         self.external_port = external_port
@@ -412,7 +412,7 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos(D
         self.forward_port = forward_port
         # The name of the port forwarding configuration.
         self.name = name
-        # The ID of the NAT gateway.
+        # The NAT gateway ID.
         self.nat_gateway_id = nat_gateway_id
         # The public key used for SSH access.
         self.sshpublic_key = sshpublic_key
@@ -495,17 +495,17 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets(DaraModel):
         uri: str = None,
         version: int = None,
     ):
-        # The custom mount properties of the dataset. The content is passed as mount options.
+        # The custom mount attributes of the dataset. The content is passed as mount options.
         self.ext_options = ext_options
-        # The identifier of the dataset.
+        # The dataset identifier.
         self.identifier = identifier
         # The mount path of the dataset in the instance.
         self.mount_path = mount_path
-        # Specifies whether the dataset is mounted in read-only mode.
+        # Specifies whether to mount the dataset in read-only mode.
         self.read_only = read_only
         # The URI of the storage service directory used for direct mounting.
         self.uri = uri
-        # The version number of the dataset.
+        # The dataset version number.
         self.version = version
 
     def validate(self):
@@ -565,11 +565,11 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig(Dara
         configs: List[main_models.ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigs] = None,
         enable: bool = None,
     ):
-        # The environment variable key for the role.
+        # The key of the environment variable role.
         self.aliyun_env_role_key = aliyun_env_role_key
         # The list of credential configurations.
         self.configs = configs
-        # Specifies whether credential injection is enabled.
+        # Specifies whether to enable credential injection.
         self.enable = enable
 
     def validate(self):
@@ -623,7 +623,7 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfi
         self.key = key
         # The list of roles in the credential configuration.
         self.roles = roles
-        # The type of the credential configuration. Valid values:
+        # The credential configuration type. Valid values:
         # - Role: single role assumption
         # - RoleChain: role chain assumption
         self.type = type
@@ -744,7 +744,7 @@ class ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfi
         security_token: str = None,
         type: str = None,
     ):
-        # The temporary access key ID used for credential injection.
+        # The temporary AccessKey ID used for credential injection.
         self.access_key_id = access_key_id
         # The account ID of the proxied user.
         self.id = id

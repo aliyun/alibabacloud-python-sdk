@@ -18,9 +18,9 @@ class ListKnowledgeBaseBuildTaskInstancesRequest(DaraModel):
         self.knowledge_base_id = knowledge_base_id
         # The maximum number of entries per page.
         self.max_results = max_results
-        # The pagination token.
+        # The pagination cursor.
         self.next_token = next_token
-        # The task ID used to filter results.
+        # The task ID used to filter the results.
         self.task_id = task_id
 
     def validate(self):

@@ -25,7 +25,7 @@ class GetDeploymentPackageResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. You can use this ID to locate logs and troubleshoot issues.
+        # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the call was successful.
         # 
@@ -147,44 +147,27 @@ class GetDeploymentPackageResponseBodyDataDeployment(DaraModel):
         status: int = None,
         to_environment: int = None,
     ):
-        # The check status of the nodes involved in the deployment package. When the target environment is the development environment (toEnvironment=1), you can deploy the file to the production environment only when the Status of the deployment package is 1 and CheckingStatus is empty.
-        # 
-        # 
-        # 
-        # 
-        # - 7: The check failed.
-        # - 8: The check is in progress.
+        # The check status of the nodes involved in the current deployment package. If the target environment of the deployment package is the development environment (ToEnvironment is 1), you can continue to deploy the files to the production environment only when the Status of the deployment package is 1 and the CheckingStatus is empty. Valid values:
+        # - 7: Check failed.
+        # - 8: Checking.
         self.checking_status = checking_status
-        # The timestamp when the deployment package was generated, in milliseconds.
+        # The timestamp in milliseconds when the deployment package was generated.
         self.create_time = create_time
         # The Alibaba Cloud user ID of the user who created the deployment package.
         self.creator_id = creator_id
-        # The error message recorded when the deployment package fails to run (status is 2).
+        # The specific error message recorded when the execution of the deployment package fails (the Status parameter is set to 2).
         self.error_message = error_message
-        # The timestamp when the deployment package started to run, in milliseconds.
+        # The timestamp in milliseconds when the execution of the deployment package started.
         self.execute_time = execute_time
-        # The environment from which the deployment is initiated. Valid values:
-        # 
-        # - 0: local
-        # - 1: development environment
+        # The environment where the current deployment is executed. Valid values: 0 (Local) and 1 (Development).
         self.from_environment = from_environment
         # The Alibaba Cloud user ID of the user who executed the deployment package.
         self.handler_id = handler_id
-        # The name of the deployment package, which is displayed on the Task Publish > Deployment Package List page.
+        # The name of the deployment package, which is displayed on the Task Deployment > Deployment Package List page.
         self.name = name
-        # The current status of the deployment package. Valid values:
-        # 
-        # - 0: ready
-        # - 1: successful
-        # - 2: failed
+        # The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).
         self.status = status
-        # The target environment to which the file information is deployed. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - 1: development environment
-        # - 2: production environment
+        # The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
         self.to_environment = to_environment
 
     def validate(self):
@@ -273,17 +256,13 @@ class GetDeploymentPackageResponseBodyDataDeployedItems(DaraModel):
         # The version of the file.
         self.file_version = file_version
         # The status of the deployed item. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - UNPUBLISHED(0): not deployed
-        # - SUCCESS(1): deployed successfully
-        # - ERROR(2): deployment failed
-        # - CLONED(3): cloned successfully
-        # - DEPLOY_ERROR(4): deployment failed
-        # - CLONING(5): cloning in progress
-        # - REJECT(6): deployment rejected
+        # * UNPUBLISHED(0): Unpublished.
+        # * SUCCESS(1): Deployed successfully.
+        # * ERROR(2): Deployment failed.
+        # * CLONED(3): Cloned successfully.
+        # * DEPLOY_ERROR(4): Deployment failed.
+        # * CLONING(5): Cloning.
+        # * REJECT(6): Deployment rejected.
         self.status = status
 
     def validate(self):

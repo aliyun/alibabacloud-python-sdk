@@ -14,7 +14,7 @@ class ListCrossProjectDeploymentCandidatesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response data.
+        # The business response.
         self.data = data
         # The request ID, which is used to locate and troubleshoot the API call.
         self.request_id = request_id

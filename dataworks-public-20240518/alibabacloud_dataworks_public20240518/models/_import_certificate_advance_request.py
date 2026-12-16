@@ -14,11 +14,11 @@ class ImportCertificateAdvanceRequest(DaraModel):
         name: str = None,
         project_id: int = None,
     ):
-        # The certificate file to upload. Construct an InputStream to upload the file.
+        # The OSS object URL in the HTTP request. When you use the SDK for Java to import a local certificate, pass the file stream to `ImportCertificateAdvanceRequest.setCertificateFileObject` and then call `importCertificateAdvance`. The SDK applies for an upload location, uploads the certificate to the OSS location specified by the platform, and automatically populates `CertificateFile`. You do not need to prepare a bucket or a public URL. The following example value shows only the format of the object URL after the upload.
         # 
         # This parameter is required.
         self.certificate_file_object = certificate_file_object
-        # The description of the file.
+        # The description.
         self.description = description
         # The name of the certificate file. The name must be unique within a project.
         # 

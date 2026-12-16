@@ -12,7 +12,7 @@ class StartWorkflowInstancesShrinkRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The list of workflow instance IDs.
+        # The IDs of the workflow instances to start. You can obtain the IDs from the `PagingInfo.WorkflowInstances[].Id` field in the response of the [ListWorkflowInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances) operation.
         # 
         # This parameter is required.
         self.ids_shrink = ids_shrink

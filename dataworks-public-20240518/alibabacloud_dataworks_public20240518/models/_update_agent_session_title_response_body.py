@@ -13,9 +13,9 @@ class UpdateAgentSessionTitleResponseBody(DaraModel):
         json_rpc_response: main_models.UpdateAgentSessionTitleResponseBodyJsonRpcResponse = None,
         request_id: str = None,
     ):
-        # The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
+        # The JSON-RPC response. It returns Result on success and Error on protocol errors.
         self.json_rpc_response = json_rpc_response
-        # The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.
+        # The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.
         self.request_id = request_id
 
     def validate(self):
@@ -55,9 +55,9 @@ class UpdateAgentSessionTitleResponseBodyJsonRpcResponse(DaraModel):
         result: main_models.UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult = None,
         timestamp: int = None,
     ):
-        # The JSON-RPC error message. This field is not returned upon success.
+        # The JSON-RPC fault message. This field is not returned on success.
         self.error = error
-        # The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.
+        # The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.
         self.id = id
         # The JSON-RPC protocol version.
         self.jsonrpc = jsonrpc
@@ -121,7 +121,7 @@ class UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult(DaraModel):
         session_id: str = None,
         title: str = None,
     ):
-        # The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.
+        # The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.
         self.session_id = session_id
         # The saved session title after modification. Leading and trailing whitespace characters are removed.
         self.title = title

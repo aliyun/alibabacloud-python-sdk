@@ -13,7 +13,7 @@ class GetDataQualityTemplateResponseBody(DaraModel):
     ):
         # The data quality rule template.
         self.data_quality_template = data_quality_template
-        # The API request ID, which is generated as a UUID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -56,21 +56,21 @@ class GetDataQualityTemplateResponseBodyDataQualityTemplate(DaraModel):
         project_id: int = None,
         spec: str = None,
     ):
-        # The time when the data quality rule template was created.
+        # The creation time of the rule template. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The creator of the data quality rule template.
         self.create_user = create_user
         # The ID of the data quality rule template.
         self.id = id
-        # The time when the data quality rule template was updated.
+        # The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The last updater of the data quality rule template.
+        # The user who last updated the data quality rule template.
         self.modify_user = modify_user
         # The owner of the data quality rule template.
         self.owner = owner
         # The project ID.
         self.project_id = project_id
-        # Specific configurations of the data quality rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+        # The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration instructions](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
 
     def validate(self):

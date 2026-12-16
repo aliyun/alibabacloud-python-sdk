@@ -12,7 +12,7 @@ class SubmitBatchChangeTableOwnerResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The submit result of the batch table ownership transfer task.
+        # The submission result of the batch table owner transfer task.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -60,11 +60,11 @@ class SubmitBatchChangeTableOwnerResponseBodyData(DaraModel):
         status: str = None,
         total_count: int = None,
     ):
-        # The batch transfer task ID. You can use this ID to call GetBatchChangeTableOwnerStatus to query the task progress.
+        # The ID of the batch transfer task. You can use this ID to call GetBatchChangeTableOwnerStatus to query the progress.
         self.batch_id = batch_id
         # The initial status of the task after submission.
         self.status = status
-        # The total number of tables submitted in this batch.
+        # The total number of tables submitted in the current batch.
         self.total_count = total_count
 
     def validate(self):

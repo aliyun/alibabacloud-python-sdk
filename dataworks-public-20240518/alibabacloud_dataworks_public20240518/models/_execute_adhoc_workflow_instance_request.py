@@ -17,11 +17,11 @@ class ExecuteAdhocWorkflowInstanceRequest(DaraModel):
         project_id: int = None,
         tasks: List[main_models.ExecuteAdhocWorkflowInstanceRequestTasks] = None,
     ):
-        # The business date. The value is a timestamp.
+        # The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
         self.biz_date = biz_date
         # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
         # The name.
         # 
@@ -31,7 +31,7 @@ class ExecuteAdhocWorkflowInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.owner = owner
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -113,7 +113,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasks(DaraModel):
         timeout: int = None,
         type: str = None,
     ):
-        # The client unique code of the task, which uniquely identifies the task.
+        # The unique identifier specified by the client for the task. The `ClientUniqueCode` of each task must be unique within the same request.
         # 
         # This parameter is required.
         self.client_unique_code = client_unique_code
@@ -133,7 +133,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasks(DaraModel):
         # 
         # This parameter is required.
         self.owner = owner
-        # The runtime environment configurations, such as the resource group information.
+        # The runtime environment configuration, such as the resource group information.
         # 
         # This parameter is required.
         self.runtime_resource = runtime_resource
@@ -340,7 +340,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasksOutputs(DaraModel):
         task_outputs: List[main_models.ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs] = None,
         variables: List[main_models.ExecuteAdhocWorkflowInstanceRequestTasksOutputsVariables] = None,
     ):
-        # The list of task output definitions.
+        # The list of node output definitions.
         self.task_outputs = task_outputs
         # The list of variable definitions.
         self.variables = variables
@@ -443,7 +443,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs(DaraModel):
         self,
         output: str = None,
     ):
-        # The output identifier. Example: pre.odps_sql_demo_0.
+        # The output identifier.
         self.output = output
 
     def validate(self):
@@ -510,7 +510,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasksInputsVariables(DaraModel):
     ):
         # The variable name.
         self.name = name
-        # The variable value. Specify it in the `Upstream task Output:upstream task output variable name` format.
+        # The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (`:`).
         self.value = value
 
     def validate(self):
@@ -544,7 +544,7 @@ class ExecuteAdhocWorkflowInstanceRequestTasksDependencies(DaraModel):
         self,
         upstream_output: str = None,
     ):
-        # The output identifier of the upstream task. Required when DependencyType is set to Normal.
+        # The output identifier of the upstream task.
         self.upstream_output = upstream_output
 
     def validate(self):

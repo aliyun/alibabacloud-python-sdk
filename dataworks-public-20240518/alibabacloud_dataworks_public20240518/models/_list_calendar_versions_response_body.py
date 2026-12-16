@@ -54,13 +54,13 @@ class ListCalendarVersionsResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.
+        # The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.
         self.calendar_versions = calendar_versions
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of versions for the scheduling calendar.
         self.total_count = total_count
 
     def validate(self):
@@ -128,20 +128,18 @@ class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions(DaraModel):
         type: str = None,
         version: int = None,
     ):
-        # Specifies whether the calendar applies to all workspaces.
+        # Specifies whether the scheduling calendar applies to all workspaces.
         self.all_projects = all_projects
         # The description of the scheduling calendar.
         self.description = description
-        # The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        # The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         self.end_date = end_date
         # The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
-        # 
         # - OneMonthBefore: One month in advance.
         # - OneWeekBefore: One week in advance.
         # - ThreeDaysBefore: Three days in advance.
         self.expiration_reminder = expiration_reminder
         # The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars. Valid values:
-        # 
         # - Normal: Normal scheduling.
         # - Pause: Pause scheduling.
         # - Skip: Dry run.
@@ -153,21 +151,19 @@ class ListCalendarVersionsResponseBodyPagingInfoCalendarVersions(DaraModel):
         # The name of the scheduling calendar.
         self.name = name
         # The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
-        # 
         # - Normal: Normal scheduling.
         # - Pause: Pause scheduling.
         # - Skip: Dry run.
         self.overdue_policy = overdue_policy
         # The account ID of the owner.
         self.owner = owner
-        # The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.
+        # The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.
         self.project_ids = project_ids
         # The date scheduling policy.
         self.schedule_policy = schedule_policy
-        # The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        # The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         self.start_date = start_date
         # The calendar type. Valid values:
-        # 
         # - StrongConstraint: Strongly constrained calendar.
         # - WeakConstraint: Weakly constrained calendar.
         self.type = type

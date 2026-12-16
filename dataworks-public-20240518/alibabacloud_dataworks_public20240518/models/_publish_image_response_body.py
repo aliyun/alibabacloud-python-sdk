@@ -59,9 +59,9 @@ class PublishImageResponseBodyData(DaraModel):
         process_id: str = None,
         success: bool = None,
     ):
-        # The image publishing execution ID.
+        # The image publication execution ID.
         self.process_id = process_id
-        # Indicates whether the operation was triggered successfully.
+        # Indicates whether the trigger was successful.
         self.success = success
 
     def validate(self):

@@ -10,9 +10,9 @@ class CreateAlertRuleResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The ID of the custom rule.
+        # The ID of the created alert rule. You can pass this ID to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query the rule details.
         self.id = id
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

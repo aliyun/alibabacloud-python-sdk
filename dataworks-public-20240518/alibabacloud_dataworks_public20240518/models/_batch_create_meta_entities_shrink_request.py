@@ -9,7 +9,7 @@ class BatchCreateMetaEntitiesShrinkRequest(DaraModel):
         self,
         entities_shrink: str = None,
     ):
-        # The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.
+        # The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.
         # 
         # This parameter is required.
         self.entities_shrink = entities_shrink

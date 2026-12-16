@@ -13,9 +13,9 @@ class CreateDataQualityTemplateRequest(DaraModel):
     ):
         # The ID of the owner.
         self.owner = owner
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The Spec code for the detailed configuration of the rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+        # The detailed configuration spec code of the rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
 
     def validate(self):

@@ -11,11 +11,11 @@ class ListDownstreamTaskInstancesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The instance ID.
+        # The ID of the task instance. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field returned by the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The page number. Pages start from 1. Default value: 1.
+        # The page number, starting from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size

@@ -12,11 +12,11 @@ class GetAgentSessionArtifactMetaRequest(DaraModel):
         jsonrpc: str = None,
         params: main_models.GetAgentSessionArtifactMetaRequestParams = None,
     ):
-        # A client-provided ID that is echoed in the response.
+        # The ID provided by the requester. This value is returned as-is.
         self.id = id
-        # The JSON-RPC version. The value is `2.0`.
+        # The JSON-RPC version. Fixed at 2.0.
         self.jsonrpc = jsonrpc
-        # The container for business parameters.
+        # The business parameters.
         self.params = params
 
     def validate(self):
@@ -59,9 +59,9 @@ class GetAgentSessionArtifactMetaRequestParams(DaraModel):
         artifact_path: str = None,
         session_id: str = None,
     ):
-        # The path of the artifact. Required.
+        # The artifact path. This parameter is required.
         self.artifact_path = artifact_path
-        # The ID of the session. Required.
+        # The session ID. This parameter is required.
         self.session_id = session_id
 
     def validate(self):

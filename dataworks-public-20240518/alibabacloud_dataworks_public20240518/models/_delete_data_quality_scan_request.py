@@ -12,7 +12,7 @@ class DeleteDataQualityScanRequest(DaraModel):
     ):
         # The deprecated parameter. No configuration is required.
         self.description = description
-        # The ID of the data quality monitor.
+        # The ID of the data quality monitoring.
         self.id = id
 
     def validate(self):

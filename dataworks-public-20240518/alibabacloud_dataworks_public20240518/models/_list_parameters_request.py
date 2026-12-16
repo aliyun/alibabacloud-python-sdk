@@ -21,7 +21,7 @@ class ListParametersRequest(DaraModel):
     ):
         # The list of parameter IDs.
         self.ids = ids
-        # The list of parameter names.
+        # The list of full parameter names to query. Exact match by name.
         self.names = names
         # The account ID of the owner.
         self.owner = owner
@@ -29,19 +29,19 @@ class ListParametersRequest(DaraModel):
         self.page_number = page_number
         # The number of entries to return on each page. Default value: 20.
         self.page_size = page_size
-        # The ID of the workspace. You can call the ListProjects operation to obtain the workspace ID.
+        # The ID of the workspace to query. This parameter is required when Scope is set to Project. You can obtain the ID by calling the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation.
         self.project_id = project_id
-        # The scope of the parameter. Default value: Project. Other types are not supported.
+        # The scope of the parameter. Default value: Project. Other types are not currently supported.
         self.scope = scope
-        # The list of fields by which to sort the results. Supported fields include modification time and creation time. The format is "SortField+SortOrder(Desc/Asc)". You can omit Asc. Valid values:
+        # The list of fields by which to sort the results. Fields such as modification time and creation time are supported. The format is SortField+SortOrder(Desc/Asc), where Asc can be omitted. Valid values for the sort field:
         # - ModifyTime (Desc/Asc)
         # - CreateTime (Desc/Asc)
         # - Name (Desc/Asc)
         self.sort_by = sort_by
-        # The parameter type. Valid values:
-        # - PlainConstant: plaintext constant.
-        # - SecretConstant: ciphertext constant.
-        # - Variable: variable.
+        # The type of the parameter. Valid values:
+        # - PlainConstant: plaintext constant
+        # - SecretConstant: ciphertext constant
+        # - Variable: variable
         self.type = type
 
     def validate(self):

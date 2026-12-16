@@ -60,11 +60,11 @@ class GetSnapshotResponseBodySnapshot(DaraModel):
     ):
         # The submission comment.
         self.comment = comment
-        # The structured snapshot content. This parameter is mutually exclusive with ContentUrl.
+        # The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.
         self.content = content
-        # The pre-signed OSS download URL. This parameter is mutually exclusive with Content.
+        # The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.
         self.content_url = content_url
-        # The timestamp when the snapshot was generated, in milliseconds.
+        # The time when the snapshot was generated, represented as a millisecond timestamp.
         self.create_time = create_time
         # The employee ID of the submitter.
         self.creator = creator
@@ -72,7 +72,7 @@ class GetSnapshotResponseBodySnapshot(DaraModel):
         self.id = id
         # The namespace.
         self.namespace = namespace
-        # The unique ID of the parent object.
+        # The unique ID of the object to which the snapshot belongs.
         self.object_id = object_id
         # The snapshot type.
         self.type = type
@@ -162,7 +162,7 @@ class GetSnapshotResponseBodySnapshotContent(DaraModel):
         spec: str = None,
         stage_code: str = None,
     ):
-        # The node script content.
+        # The script content of the node.
         self.content = content
         # FlowSpec JSON
         self.spec = spec

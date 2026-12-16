@@ -58,7 +58,7 @@ class ListDIJobsResponseBodyPagingInfo(DaraModel):
         self.dijobs = dijobs
         # The page number of the returned data.
         self.page_number = page_number
-        # The number of entries returned on each page.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of entries that meet the conditions.
         self.total_count = total_count
@@ -131,19 +131,19 @@ class ListDIJobsResponseBodyPagingInfoDIJobs(DaraModel):
         # The name of the task.
         self.job_name = job_name
         # The synchronization status. Valid values:
-        # - Finished: finished successfully
-        # - Initialized: initialized
-        # - Stopped: stopped
-        # - Failed: failed
-        # - Running: running
-        # - Stopping: stopping
+        # - Finished: The task completed successfully.
+        # - Initialized: The task initialization is complete.
+        # - Stopped: The task is stopped.
+        # - Failed: The task failed.
+        # - Running: The task is running.
+        # - Stopping: The task is being stopped.
         self.job_status = job_status
         # The synchronization type. Valid values:
-        # - FullAndRealtimeIncremental: full and real-time incremental synchronization
-        # - RealtimeIncremental: real-time incremental synchronization
-        # - Full: full synchronization
-        # - OfflineIncremental: batch incremental synchronization
-        # - FullAndOfflineIncremental: full and batch incremental synchronization
+        # - FullAndRealtimeIncremental: full and real-time incremental synchronization.
+        # - RealtimeIncremental: real-time incremental synchronization.
+        # - Full: full synchronization.
+        # - OfflineIncremental: batch incremental synchronization.
+        # - FullAndOfflineIncremental: full and batch incremental synchronization.
         self.migration_type = migration_type
         # The owner of the task.
         self.owner = owner

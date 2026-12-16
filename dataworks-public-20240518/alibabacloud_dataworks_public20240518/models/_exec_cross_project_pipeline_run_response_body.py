@@ -12,11 +12,11 @@ class ExecCrossProjectPipelineRunResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business response.
+        # The service response.
         self.data = data
-        # The request ID, which is used to locate and troubleshoot this API call.
+        # The request ID used to locate and troubleshoot the API call.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -11,6 +11,7 @@ class CreateAgentShrinkRequest(DaraModel):
         description: str = None,
         display_name: str = None,
         expert_suites_shrink: str = None,
+        initial_config_options_shrink: str = None,
         metadata_shrink: str = None,
         model_shrink: str = None,
         name: str = None,
@@ -21,14 +22,16 @@ class CreateAgentShrinkRequest(DaraModel):
         visibility: str = None,
         visibility_scope_shrink: str = None,
     ):
-        # The list of sub-agents that can be called by this agent.
+        # The list of sub-agents that this agent can call.
         self.callable_agents_shrink = callable_agents_shrink
         # The description of the agent.
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
-        # The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.
+        # The list of expert suite references.
         self.expert_suites_shrink = expert_suites_shrink
+        # Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
+        self.initial_config_options_shrink = initial_config_options_shrink
         # The extended metadata in key-value pairs.
         self.metadata_shrink = metadata_shrink
         # The model configuration.
@@ -37,20 +40,23 @@ class CreateAgentShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.
+        # Specifies whether to publish immediately after creation. Valid values:
+        # - true: Saves the draft and then requests publication.
+        # - false or omitted: Only saves the draft.
+        # Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.
         self.publish_immediately = publish_immediately
-        # The list of skills.
+        # The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.
         self.skills_shrink = skills_shrink
         # The system prompt.
         self.system_prompt = system_prompt
-        # The list of tools.
+        # The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.
         self.tools_shrink = tools_shrink
-        # The visibility level. Valid values:<br>
+        # The visibility level.<br>
         # `TENANT`: Visible within the account.<br>
         # `PROJECT`: Visible to specified projects.<br>
         # `USER`: Visible to specified users.
         self.visibility = visibility
-        # The visibility scope. Specify the corresponding fields based on the Visibility value.
+        # The visibility scope. The corresponding fields are used based on Visibility.
         self.visibility_scope_shrink = visibility_scope_shrink
 
     def validate(self):
@@ -72,6 +78,9 @@ class CreateAgentShrinkRequest(DaraModel):
 
         if self.expert_suites_shrink is not None:
             result['ExpertSuites'] = self.expert_suites_shrink
+
+        if self.initial_config_options_shrink is not None:
+            result['InitialConfigOptions'] = self.initial_config_options_shrink
 
         if self.metadata_shrink is not None:
             result['Metadata'] = self.metadata_shrink
@@ -115,6 +124,9 @@ class CreateAgentShrinkRequest(DaraModel):
 
         if m.get('ExpertSuites') is not None:
             self.expert_suites_shrink = m.get('ExpertSuites')
+
+        if m.get('InitialConfigOptions') is not None:
+            self.initial_config_options_shrink = m.get('InitialConfigOptions')
 
         if m.get('Metadata') is not None:
             self.metadata_shrink = m.get('Metadata')

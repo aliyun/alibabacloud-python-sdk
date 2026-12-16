@@ -13,24 +13,23 @@ class ListDataQualityAlertRulesRequest(DaraModel):
         project_id: int = None,
         sort_by: str = None,
     ):
-        # The ID of the data quality monitor that the alert rule targets.
+        # The ID of the data quality scan used to filter alert rules. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
         self.data_quality_scan_id = data_quality_scan_id
-        # The page number of the results.
+        # The page number.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of records to return on each page.
+        # The number of entries per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of sorting fields. Supports fields such as last modified time and creation time. Format: "SortField+SortOrder (Desc/Asc)", where Asc is the default. Valid values:
+        # The list of fields by which to sort the results. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". The default sort order is Asc and can be omitted. Valid values for the sort field:
         # 
         # - CreateTime (Desc/Asc)
-        # 
         # - Id (Desc/Asc)
         self.sort_by = sort_by
 

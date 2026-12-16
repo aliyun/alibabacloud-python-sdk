@@ -13,7 +13,7 @@ class ListDataQualityTemplatesResponseBody(DaraModel):
         page_info: main_models.ListDataQualityTemplatesResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The paging query result of data quality rule templates.
+        # The paginated results for data quality rule templates.
         self.page_info = page_info
         # The request ID.
         self.request_id = request_id
@@ -54,13 +54,13 @@ class ListDataQualityTemplatesResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of rule templates.
+        # The rule templates.
         self.data_quality_templates = data_quality_templates
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The maximum number of entries returned per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of data quality rule templates that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -121,13 +121,13 @@ class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates(DaraModel
         project_id: int = None,
         spec: str = None,
     ):
-        # The time when the data quality rule template was created.
+        # The time when the rule template was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The user who created the data quality rule template.
+        # The creator of the data quality rule template.
         self.create_user = create_user
         # The ID of the data quality rule template.
         self.id = id
-        # The time when the data quality rule template was last updated.
+        # The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
         # The user who last updated the data quality rule template.
         self.modify_user = modify_user
@@ -135,7 +135,7 @@ class ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates(DaraModel
         self.owner = owner
         # The project ID.
         self.project_id = project_id
-        # The specific configuration of the data quality rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+        # The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
 
     def validate(self):

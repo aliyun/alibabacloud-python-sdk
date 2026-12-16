@@ -15,7 +15,7 @@ class UpdateTaskInstancesRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The list of task instances.
+        # The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
         self.task_instances = task_instances
 
     def validate(self):
@@ -60,9 +60,9 @@ class UpdateTaskInstancesRequestTaskInstances(DaraModel):
         priority: int = None,
         runtime_resource: str = None,
     ):
-        # The associated data source information.
+        # The information about the associated data source.
         self.data_source = data_source
-        # The node instance ID.
+        # The ID of the task instance to update. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field in the response to [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances).
         # 
         # This parameter is required.
         self.id = id

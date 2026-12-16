@@ -12,7 +12,7 @@ class ListKnowledgeBasesRequest(DaraModel):
     ):
         # The maximum number of knowledge bases to return per page. Valid values: 1 to 100.
         self.max_results = max_results
-        # The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
+        # The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
         self.next_token = next_token
 
     def validate(self):

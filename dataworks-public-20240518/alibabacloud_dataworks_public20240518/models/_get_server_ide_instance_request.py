@@ -9,7 +9,7 @@ class GetServerIdeInstanceRequest(DaraModel):
         self,
         instance_id: str = None,
     ):
-        # The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+        # The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id

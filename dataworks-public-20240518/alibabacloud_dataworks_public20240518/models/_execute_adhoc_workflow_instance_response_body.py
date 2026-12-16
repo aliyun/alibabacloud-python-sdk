@@ -12,7 +12,7 @@ class ExecuteAdhocWorkflowInstanceResponseBody(DaraModel):
     ):
         # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The workflow instance ID.
+        # The ID of the temporary workflow instance created by this execution. You can pass this ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
         self.workflow_instance_id = workflow_instance_id
 
     def validate(self):

@@ -12,6 +12,7 @@ class UpdateAgentShrinkRequest(DaraModel):
         display_name: str = None,
         expected_version: int = None,
         expert_suites_shrink: str = None,
+        initial_config_options_shrink: str = None,
         metadata_shrink: str = None,
         model_shrink: str = None,
         name: str = None,
@@ -22,17 +23,19 @@ class UpdateAgentShrinkRequest(DaraModel):
         visibility: str = None,
         visibility_scope_shrink: str = None,
     ):
-        # The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+        # The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
         self.callable_agents_shrink = callable_agents_shrink
         # The description of the agent.
         self.description = description
         # The display name of the agent.
         self.display_name = display_name
-        # The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+        # The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
         self.expected_version = expected_version
-        # The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+        # The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
         self.expert_suites_shrink = expert_suites_shrink
-        # The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+        # Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+        self.initial_config_options_shrink = initial_config_options_shrink
+        # The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
         self.metadata_shrink = metadata_shrink
         # The model configuration.
         self.model_shrink = model_shrink
@@ -40,17 +43,20 @@ class UpdateAgentShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+        # Specifies whether to publish the agent immediately after the update. Valid values:
+        # - true: Saves a new draft version and then requests publication.
+        # - false or omitted: Saves only the definition.
+        # Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
         self.publish_immediately = publish_immediately
-        # The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+        # The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
         self.skills_shrink = skills_shrink
         # The system prompt.
         self.system_prompt = system_prompt
-        # The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+        # The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
         self.tools_shrink = tools_shrink
-        # The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+        # The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
         self.visibility = visibility
-        # The visibility scope. The corresponding field is used based on the Visibility value.
+        # The visibility scope. The applicable fields depend on the Visibility value.
         self.visibility_scope_shrink = visibility_scope_shrink
 
     def validate(self):
@@ -75,6 +81,9 @@ class UpdateAgentShrinkRequest(DaraModel):
 
         if self.expert_suites_shrink is not None:
             result['ExpertSuites'] = self.expert_suites_shrink
+
+        if self.initial_config_options_shrink is not None:
+            result['InitialConfigOptions'] = self.initial_config_options_shrink
 
         if self.metadata_shrink is not None:
             result['Metadata'] = self.metadata_shrink
@@ -121,6 +130,9 @@ class UpdateAgentShrinkRequest(DaraModel):
 
         if m.get('ExpertSuites') is not None:
             self.expert_suites_shrink = m.get('ExpertSuites')
+
+        if m.get('InitialConfigOptions') is not None:
+            self.initial_config_options_shrink = m.get('InitialConfigOptions')
 
         if m.get('Metadata') is not None:
             self.metadata_shrink = m.get('Metadata')

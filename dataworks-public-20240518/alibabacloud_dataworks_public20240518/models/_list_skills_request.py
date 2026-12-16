@@ -14,13 +14,13 @@ class ListSkillsRequest(DaraModel):
         q: str = None,
         visibility: List[str] = None,
     ):
-        # The maximum number of entries to return in the current request.
+        # The maximum number of entries to return in this request.
         self.max_results = max_results
-        # The pagination token. Do not specify this parameter in the first request. In subsequent requests, specify the `NextToken` value returned in the previous response to retrieve the next page.
+        # The pagination token. Do not specify this parameter in the first query. Specify the `NextToken` returned in the previous query to retrieve the next page.
         self.next_token = next_token
-        # The search keyword used for fuzzy matching by skill name.
+        # The search keyword for fuzzy matching by skill name.
         self.q = q
-        # The visibility levels used to filter the results. You can specify multiple values.
+        # The visibility levels used for filtering. Multiple values can be specified.
         self.visibility = visibility
 
     def validate(self):

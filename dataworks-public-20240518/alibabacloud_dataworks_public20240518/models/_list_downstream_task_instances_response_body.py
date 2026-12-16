@@ -15,7 +15,7 @@ class ListDownstreamTaskInstancesResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -55,15 +55,15 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfo(DaraModel):
         task_instances: List[main_models.ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances] = None,
         total_count: int = None,
     ):
-        # The list of downstream task instances.
+        # The list of downstream task instances and their dependency types.
         self.downstream_task_instances = downstream_task_instances
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # **[Deprecated]** The list of task instances. This field is deprecated. Use DownstreamTaskInstances instead.
+        # **[Deprecated]** The list of task instances. Use DownstreamTaskInstances instead.
         self.task_instances = task_instances
-        # The total number of records.
+        # The total number of downstream task instances for the specified task instance.
         self.total_count = total_count
 
     def validate(self):
@@ -169,129 +169,96 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstances(DaraModel):
         self.baseline_id = baseline_id
         # The business date.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.bizdate = bizdate
         # The creation time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.create_time = create_time
         # The account ID of the user who created the instance.
         self.create_user = create_user
-        # The data source information associated with the instance.
+        # The data source associated with the instance.
         self.data_source = data_source
         # The description.
         self.description = description
-        # The environment of the target data source. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Dev: development environment.
-        # - Prod: production environment.
+        # The environment to which the destination data source belongs. Valid values:
+        # - Dev: Development environment.
+        # - Prod: Production environment.
         self.env_type = env_type
-        # The time when the instance finished running.
+        # The completion time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.finished_time = finished_time
         # The unique identifier of the task instance.
         self.id = id
-        # The modification time.
+        # The update time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.modify_time = modify_time
-        # The account ID of the user who last modified the instance.
+        # The account ID of the user who updated the instance.
         self.modify_user = modify_user
-        # The account ID of the node owner.
+        # The account ID of the task owner.
         self.owner = owner
-        # The period number. Indicates which scheduling cycle of the day the instance is in.
+        # The cycle sequence number. This indicates the cycle round of the task instance on the current day.
         self.period_number = period_number
-        # The run priority of the node. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+        # The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
-        # **[Deprecated]** The project environment. This field is deprecated. Use EnvType instead.
+        # **[Deprecated]** The project environment. Use EnvType instead.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The rerun configuration of the node.
+        # The configuration that specifies whether the task can be rerun.
         self.rerun_mode = rerun_mode
-        # The current run number. The default value starts from 1.
+        # The current run count. Default value: 1.
         self.run_number = run_number
         # The runtime information of the instance.
         self.runtime = runtime
-        # The resource group information associated with the instance.
+        # The resource group associated with the instance.
         self.runtime_resource = runtime_resource
-        # The time when the instance started running.
+        # The start time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.started_time = started_time
         # The run status of the instance. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NotRun: not run.
-        # - Running: running.
-        # - WaitTime: waiting for TriggerTime to arrive.
-        # - CheckingCondition: checking branch conditions.
-        # - WaitResource: waiting for resources.
-        # - Failure: execution failed.
-        # - Success: execution succeeded.
-        # - Checking: submitted for data quality check.
-        # - WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this status after the waiting time elapses.
+        # - NotRun: Not run.
+        # - Running: Running.
+        # - WaitTime: Waiting for the trigger time.
+        # - CheckingCondition: Checking branch conditions.
+        # - WaitResource: Waiting for resources.
+        # - Failure: Failed.
+        # - Success: Succeeded.
+        # - Checking: Submitted for data quality check.
+        # - WaitTrigger: Waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.
         self.status = status
         # The dependency type. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Normal: dependency within the same scheduling cycle.
-        # - CrossCycle: cross-cycle dependency.
+        # - Normal: Same-cycle dependency.
+        # - CrossCycle: Cross-cycle dependency.
         self.step_type = step_type
-        # The ID of the corresponding node.
+        # The ID of the corresponding task.
         self.task_id = task_id
-        # The name of the corresponding node.
+        # The name of the corresponding task.
         self.task_name = task_name
-        # The type of the corresponding node.
+        # The type of the corresponding task.
         self.task_type = task_type
-        # The timeout period for node execution. Unit: seconds.
+        # The timeout period for task execution, in seconds.
         # 
-        # 
-        # 
-        # 
-        # Note: The scheduling system rounds the configured value to whole hours.
+        # Note: The scheduling system rounds the configured value to a whole number of hours.
         self.timeout = timeout
-        # The run mode at the time of triggering. This parameter takes effect when TriggerType is set to Scheduler.
+        # The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler.
         self.trigger_recurrence = trigger_recurrence
         # The scheduled trigger time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.trigger_time = trigger_time
         # The trigger type.
         self.trigger_type = trigger_type
-        # The ID of the workflow to which the instance belongs.
+        # The ID of the workflow to which the task belongs.
         self.workflow_id = workflow_id
-        # The ID of the workflow instance to which the instance belongs.
+        # The ID of the workflow instance to which the task belongs.
         self.workflow_instance_id = workflow_instance_id
-        # The type of the workflow instance to which the instance belongs.
+        # The type of the workflow instance to which the task belongs.
         self.workflow_instance_type = workflow_instance_type
-        # The name of the workflow to which the instance belongs.
+        # The name of the workflow to which the task belongs.
         self.workflow_name = workflow_name
 
     def validate(self):
@@ -527,11 +494,11 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResou
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The compute unit (CU) consumption configured for the node.
+        # The number of compute units (CUs) consumed by the task execution configuration.
         self.cu = cu
-        # The image ID configured for the node.
+        # The ID of the image configured for task execution.
         self.image = image
-        # The identifier of the schedule resource group configured for the node.
+        # The identifier of the scheduling resource group configured for task execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -572,9 +539,9 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime(Dara
         gateway: str = None,
         process_id: str = None,
     ):
-        # The machine on which the instance runs.
+        # The machine on which the task is executed.
         self.gateway = gateway
-        # The unique run ID.
+        # The unique ID of the run.
         self.process_id = process_id
 
     def validate(self):
@@ -608,7 +575,7 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource(D
         self,
         name: str = None,
     ):
-        # The data source name.
+        # The name of the data source.
         self.name = name
 
     def validate(self):
@@ -638,12 +605,8 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstances(D
         task_instance: main_models.ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTaskInstance = None,
     ):
         # The dependency type. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Normal: dependency within the same scheduling cycle.
-        # - CrossCycle: cross-cycle dependency.
+        # - Normal: Same-cycle dependency.
+        # - CrossCycle: Cross-cycle dependency.
         self.dependency_type = dependency_type
         # The task instance.
         self.task_instance = task_instance
@@ -716,137 +679,100 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTa
         self.baseline_id = baseline_id
         # The business date.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.bizdate = bizdate
         # The creation time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.create_time = create_time
         # The account ID of the user who created the instance.
         self.create_user = create_user
-        # The data source information associated with the instance.
+        # The data source associated with the instance.
         self.data_source = data_source
         # The description.
         self.description = description
-        # The environment of the target data source. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Dev: development environment.
-        # - Prod: production environment.
+        # The environment to which the destination data source belongs. Valid values:
+        # - Dev: Development environment.
+        # - Prod: Production environment.
         self.env_type = env_type
-        # The time when the instance finished running.
+        # The completion time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.finished_time = finished_time
         # The unique identifier of the task instance.
         self.id = id
-        # The modification time.
+        # The update time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.modify_time = modify_time
-        # The account ID of the user who last modified the instance.
+        # The account ID of the user who updated the instance.
         self.modify_user = modify_user
-        # The account ID of the node owner.
+        # The account ID of the task owner.
         self.owner = owner
-        # The period number. Indicates which scheduling cycle of the day the instance is in.
+        # The cycle sequence number. This indicates the cycle round of the task instance on the current day.
         self.period_number = period_number
-        # The run priority of the node. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.
+        # The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The rerun configuration of the node.
+        # The configuration that specifies whether the task can be rerun.
         self.rerun_mode = rerun_mode
-        # The current run number. The default value starts from 1.
+        # The current run count. Default value: 1.
         self.run_number = run_number
         # The runtime information of the instance.
         self.runtime = runtime
         # The runtime environment configuration, such as resource group information.
         self.runtime_resource = runtime_resource
-        # The time when the instance started running.
+        # The start time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.started_time = started_time
         # The run status of the instance. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NotRun: not run.
-        # - Running: running.
-        # - WaitTime: waiting for TriggerTime to arrive.
-        # - CheckingCondition: checking branch conditions.
-        # - WaitResource: waiting for resources.
-        # - Failure: execution failed.
-        # - Success: execution succeeded.
-        # - Checking: submitted for data quality check.
-        # - WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this status after the waiting time elapses.
+        # - NotRun: Not run.
+        # - Running: Running.
+        # - WaitTime: Waiting for the trigger time.
+        # - CheckingCondition: Checking branch conditions.
+        # - WaitResource: Waiting for resources.
+        # - Failure: Failed.
+        # - Success: Succeeded.
+        # - Checking: Submitted for data quality check.
+        # - WaitTrigger: Waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.
         self.status = status
-        # The ID of the corresponding node.
+        # The ID of the corresponding task.
         self.task_id = task_id
-        # The name of the corresponding node.
+        # The name of the corresponding task.
         self.task_name = task_name
-        # The type of the corresponding node.
+        # The type of the corresponding task.
         self.task_type = task_type
-        # The timeout period for node execution. Unit: seconds.
+        # The timeout period for task execution, in seconds.
         # 
-        # 
-        # 
-        # 
-        # Note: The scheduling system rounds the configured value to whole hours.
+        # Note: The scheduling system rounds the configured value to a whole number of hours.
         self.timeout = timeout
-        # The run mode when triggered. This parameter takes effect when TriggerType is set to Scheduler. Valid values:
-        # - Pause: paused.
-        # - Skip: dry run.
-        # - Normal: normal execution.
+        # The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+        # - Pause: Paused.
+        # - Skip: Dry run.
+        # - Normal: Normal run.
         self.trigger_recurrence = trigger_recurrence
         # The scheduled trigger time.
         # 
-        # 
-        # 
-        # 
-        # The value is a 13-digit number, such as 1710239005403.
+        # The value is a 13-digit number, such as `1710239005403`.
         self.trigger_time = trigger_time
         # The trigger type. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Scheduler: triggered by a scheduling cycle.
-        # - Manual: manually triggered.
+        # - Scheduler: Triggered by a scheduling cycle.
+        # - Manual: Triggered manually.
         self.trigger_type = trigger_type
-        # The ID of the workflow to which the instance belongs.
+        # The ID of the workflow to which the task belongs.
         self.workflow_id = workflow_id
-        # The ID of the workflow instance to which the instance belongs.
+        # The ID of the workflow instance to which the task belongs.
         self.workflow_instance_id = workflow_instance_id
-        # The type of the workflow instance to which the instance belongs. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Normal: scheduled execution.
-        # - Manual: manual task.
-        # - SmokeTest: test.
-        # - SupplementData: data backfill.
-        # - ManualWorkflow: manual workflow.
+        # The type of the workflow instance to which the task belongs. Valid values:
+        # - Normal: Periodic scheduling.
+        # - Manual: Manual task.
+        # - SmokeTest: Smoke test.
+        # - SupplementData: Data backfill.
+        # - ManualWorkflow: Manual workflow.
         self.workflow_instance_type = workflow_instance_type
-        # The name of the workflow to which the instance belongs.
+        # The name of the workflow to which the task belongs.
         self.workflow_name = workflow_name
 
     def validate(self):
@@ -1070,11 +996,11 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTa
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The compute unit (CU) consumption configured for the node.
+        # The number of compute units (CUs) consumed by the task execution configuration.
         self.cu = cu
-        # The image ID configured for the node.
+        # The ID of the image configured for task execution.
         self.image = image
-        # The identifier of the schedule resource group configured for the node.
+        # The identifier of the scheduling resource group configured for task execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -1115,9 +1041,9 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTa
         gateway: str = None,
         process_id: str = None,
     ):
-        # The machine on which the instance runs.
+        # The machine on which the task is executed.
         self.gateway = gateway
-        # The unique run ID.
+        # The unique ID of the run.
         self.process_id = process_id
 
     def validate(self):
@@ -1151,7 +1077,7 @@ class ListDownstreamTaskInstancesResponseBodyPagingInfoDownstreamTaskInstancesTa
         self,
         name: str = None,
     ):
-        # The data source name.
+        # The name of the data source.
         self.name = name
 
     def validate(self):

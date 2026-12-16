@@ -13,9 +13,9 @@ class GetWorkflowInstanceResponseBody(DaraModel):
         request_id: str = None,
         workflow_instance: main_models.GetWorkflowInstanceResponseBodyWorkflowInstance = None,
     ):
-        # The request ID.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The information about the workflow instance.
+        # The details of the workflow instance.
         self.workflow_instance = workflow_instance
 
     def validate(self):
@@ -69,71 +69,53 @@ class GetWorkflowInstanceResponseBodyWorkflowInstance(DaraModel):
         workflow_parameters: str = None,
         workflow_task_instance_id: int = None,
     ):
-        # The business date.
+        # The business date. The value is a UNIX timestamp in milliseconds.
         self.biz_date = biz_date
-        # The creation time.
+        # The time when the workflow instance was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The account ID of the creator.
+        # The account ID of the user who created the workflow instance.
         self.create_user = create_user
-        # The environment of the workspace. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - Prod: production environment
-        # - Dev: development environment
+        # The project environment. Valid values:
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
-        # The time when the instance finished running.
+        # The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
         self.finished_time = finished_time
-        # The ID of the workflow instance.
+        # The unique identifier of the workflow instance.
         self.id = id
-        # The modification time.
+        # The time when the workflow instance was last modified. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The account ID of the modifier.
+        # The account ID of the user who last modified the workflow instance.
         self.modify_user = modify_user
-        # The name of the workflow instance.
+        # The name.
         self.name = name
         # The account ID of the workflow owner.
         self.owner = owner
-        # The workspace ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The time when the instance started to run.
+        # The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
         self.started_time = started_time
-        # The status of the workflow instance. Valid values:
-        # 
-        # - NotRun: The instance is not run.
-        # 
-        # - Running: The instance is running.
-        # 
-        # - WaitTime: The instance is waiting for the scheduling time to arrive.
-        # 
-        # - CheckingCondition: Branch conditions are being checked for the instance.
-        # 
-        # - WaitResource: The instance is waiting for resources.
-        # 
-        # - Failure: The instance fails to be run.
-        # 
-        # - Success: The instance is successfully run.
-        # 
-        # - Checking: Data quality is being checked for the instance.
+        # The running status of the workflow instance. Valid values:
+        # - NotRun: Not run.
+        # - Running: Running.
+        # - WaitTime: Waiting for the trigger time.
+        # - CheckingCondition: Checking branch conditions.
+        # - WaitResource: Waiting for resources.
+        # - Failure: Failed.
+        # - Success: Successful.
+        # - Checking: Submitted for data quality check.
         self.status = status
-        # The task tag.
+        # The task tags.
         self.tags = tags
         # The type of the workflow instance. Valid values:
-        # 
-        # - Normal: Scheduled execution
-        # 
-        # - Manual: Manually triggered node
-        # 
-        # - SmokeTest: Testing
-        # 
-        # - SupplementData: Data backfill
-        # 
-        # - ManualWorkflow: Manually triggered workflow
-        # 
-        # - TriggerWorkflow: Triggered Workflow
+        # - Normal: Periodic scheduling.
+        # - Manual: Manual task.
+        # - SmokeTest: Smoke test.
+        # - SupplementData: Data backfill.
+        # - ManualWorkflow: Manual workflow.
+        # - TriggerWorkflow: Triggered workflow.
         self.type = type
-        # The unified workflow instance ID. This field has the same value for all workflow instances for the same business date within a single trigger.
+        # The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
         # The ID of the workflow to which the instance belongs.
         self.workflow_id = workflow_id
@@ -284,9 +266,9 @@ class GetWorkflowInstanceResponseBodyWorkflowInstanceTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of a tag.
+        # The tag key.
         self.key = key
-        # The value of a tag.
+        # The tag value.
         self.value = value
 
     def validate(self):

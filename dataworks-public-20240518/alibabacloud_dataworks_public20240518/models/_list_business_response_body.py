@@ -17,7 +17,7 @@ class ListBusinessResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details of workflows.
+        # The details of the workflows.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -25,9 +25,9 @@ class ListBusinessResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. Used for troubleshooting when an error occurs.
+        # The request ID, which is used to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -90,13 +90,13 @@ class ListBusinessResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # Information about the workflow list.
+        # The information about the workflows.
         self.business = business
         # The current page number.
         self.page_number = page_number
-        # The number of records on the current page.
+        # The number of entries on the current page.
         self.page_size = page_size
-        # The total number of records that meet the query conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -155,7 +155,7 @@ class ListBusinessResponseBodyDataBusiness(DaraModel):
         project_id: int = None,
         use_type: str = None,
     ):
-        # The workflow ID.
+        # The ID of the workflow.
         self.business_id = business_id
         # The name of the workflow.
         self.business_name = business_name
@@ -165,7 +165,7 @@ class ListBusinessResponseBodyDataBusiness(DaraModel):
         self.owner = owner
         # The ID of the workspace to which the workflow belongs.
         self.project_id = project_id
-        # The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).
+        # The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).
         self.use_type = use_type
 
     def validate(self):

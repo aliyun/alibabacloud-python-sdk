@@ -11,9 +11,9 @@ class CreateNetworkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The network ID.
+        # The ID of the created network resource.
         self.id = id
-        # The request ID.
+        # The ID of the request, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success

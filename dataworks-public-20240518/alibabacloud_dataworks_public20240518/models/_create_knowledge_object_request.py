@@ -18,17 +18,17 @@ class CreateKnowledgeObjectRequest(DaraModel):
         type: str = None,
         upload_id: str = None,
     ):
-        # The idempotency token for the creation request. Keep the original request unchanged when retrying.
+        # The client token for idempotent creation. Send the same request when retrying.
         self.client_token = client_token
         # Only Content.Document is supported. It includes Text and ContentFormat (MARKDOWN or TEXT).
         self.content = content
-        # The document description.
+        # The description of the document.
         self.description = description
         # The ID of the target knowledge base.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         # 
         # This parameter is required.
         self.name = name
@@ -36,7 +36,7 @@ class CreateKnowledgeObjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.type = type
-        # The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+        # The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
         self.upload_id = upload_id
 
     def validate(self):
@@ -105,7 +105,7 @@ class CreateKnowledgeObjectRequestContent(DaraModel):
     ):
         # This operation returns only the document content.
         self.document = document
-        # This operation does not accept this branch. Use a build task to import YAML for new semantic models.
+        # This operation does not accept this branch. To import a new semantic model, use a build task to import the YAML file.
         self.semantic_model = semantic_model
 
     def validate(self):
@@ -150,7 +150,7 @@ class CreateKnowledgeObjectRequestContentSemanticModel(DaraModel):
         self.datasets = datasets
         # The executable metrics in the model. If no metrics exist, this is an empty array. Metrics with only candidate formulas are not included.
         self.metrics = metrics
-        # The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.
+        # The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.
         self.relationships = relationships
 
     def validate(self):
@@ -219,13 +219,13 @@ class CreateKnowledgeObjectRequestContentSemanticModelRelationships(DaraModel):
         name: str = None,
         to_dataset: str = None,
     ):
-        # The SemanticDataset.Name of the starting point.
+        # The name of the starting SemanticDataset.
         self.from_dataset = from_dataset
         # The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired item by item.
         self.join_keys = join_keys
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         self.name = name
-        # The SemanticDataset.Name of the ending point.
+        # The name of the destination SemanticDataset.
         self.to_dataset = to_dataset
 
     def validate(self):
@@ -282,7 +282,7 @@ class CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys(Dara
     ):
         # The name of the field in the starting dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to FromDataset.
         self.from_field = from_field
-        # The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
+        # The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
         self.to_field = to_field
 
     def validate(self):
@@ -320,13 +320,13 @@ class CreateKnowledgeObjectRequestContentSemanticModelMetrics(DaraModel):
         name: str = None,
         unit: str = None,
     ):
-        # The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.
+        # The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.
         self.dataset_name = dataset_name
-        # The document description.
+        # The description of the document.
         self.description = description
-        # The executable expression. It must include at least one dialect version and is not auto-completed by the model.
+        # The executable expression. It must include at least one dialect version and is not auto-generated by the model.
         self.expression = expression
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         self.name = name
         # The explicitly declared unit of the metric. This parameter is optional. It is not returned when no reliable source is available.
         self.unit = unit
@@ -382,7 +382,7 @@ class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression(DaraMode
         self,
         dialects: List[main_models.CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects] = None,
     ):
-        # The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.
+        # The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
         self.dialects = dialects
 
     def validate(self):
@@ -459,15 +459,15 @@ class CreateKnowledgeObjectRequestContentSemanticModelDatasets(DaraModel):
         name: str = None,
         primary_key: List[str] = None,
     ):
-        # The document description.
+        # The description of the document.
         self.description = description
-        # The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.
+        # The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.
         self.entity_id = entity_id
         # The defined and publicly available fields of the dataset. If no field definitions are provided, this is an empty array.
         self.fields = fields
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         self.name = name
-        # The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.
+        # The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.
         self.primary_key = primary_key
 
     def validate(self):
@@ -529,11 +529,11 @@ class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields(DaraModel):
         description: str = None,
         name: str = None,
     ):
-        # The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.
+        # The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.
         self.data_type = data_type
-        # The document description.
+        # The description of the document.
         self.description = description
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         self.name = name
 
     def validate(self):
@@ -574,9 +574,9 @@ class CreateKnowledgeObjectRequestContentDocument(DaraModel):
         content_format: str = None,
         text: str = None,
     ):
-        # The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+        # Required when Text is present. Valid values: MARKDOWN or TEXT.
         self.content_format = content_format
-        # The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+        # The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
         self.text = text
 
     def validate(self):

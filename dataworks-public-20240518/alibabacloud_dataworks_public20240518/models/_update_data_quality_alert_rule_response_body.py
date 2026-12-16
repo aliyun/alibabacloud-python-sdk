@@ -10,7 +10,7 @@ class UpdateDataQualityAlertRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the alert rule was updated successfully.
         self.success = success

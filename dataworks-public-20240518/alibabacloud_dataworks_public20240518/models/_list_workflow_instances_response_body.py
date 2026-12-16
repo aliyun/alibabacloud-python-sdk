@@ -58,7 +58,7 @@ class ListWorkflowInstancesResponseBodyPagingInfo(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of workflow instances that meet the query conditions.
         self.total_count = total_count
         # The list of workflow instances.
         self.workflow_instances = workflow_instances
@@ -132,41 +132,31 @@ class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances(DaraModel):
         workflow_parameters: str = None,
         workflow_task_instance_id: int = None,
     ):
-        # The business date.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The business date. The value is a UNIX timestamp in milliseconds.
         self.biz_date = biz_date
-        # The creation time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The account ID of the user who created the workflow instance.
         self.create_user = create_user
         # The project environment. Valid values:
-        # - Prod (Production)
-        # - Dev (Development)
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
-        # The completion time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
         self.finished_time = finished_time
         # The unique identifier of the workflow instance.
         self.id = id
-        # The update time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The account ID of the user who updated the workflow instance.
+        # The account ID of the user who last modified the workflow instance.
         self.modify_user = modify_user
         # The name.
         self.name = name
         # The account ID of the workflow owner.
         self.owner = owner
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The start time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
         self.started_time = started_time
         # The running status of the workflow instance. Valid values:
         # - NotRun: Not run.
@@ -183,18 +173,18 @@ class ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances(DaraModel):
         # The type of the workflow instance. Valid values:
         # - Normal: Periodic scheduling.
         # - Manual: Manual task.
-        # - SmokeTest: Smoke test.
+        # - SmokeTest: Test.
         # - SupplementData: Data backfill.
         # - ManualWorkflow: Manual workflow.
         # - TriggerWorkflow: Triggered workflow.
         self.type = type
-        # The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+        # The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
-        # The ID of the workflow to which the instance belongs.
+        # The ID of the associated workflow.
         self.workflow_id = workflow_id
         # The workflow parameters.
         self.workflow_parameters = workflow_parameters
-        # The ID of the task instance corresponding to the workflow instance.
+        # The task instance ID corresponding to the workflow instance.
         self.workflow_task_instance_id = workflow_task_instance_id
 
     def validate(self):

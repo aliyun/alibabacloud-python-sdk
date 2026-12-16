@@ -10,9 +10,9 @@ class CreateIdentifyCredentialResponseBody(DaraModel):
         data: str = None,
         request_id: str = None,
     ):
-        # success true or false
+        # The additional response fields. A successful response may only include `RequestId`. The result of the call is determined by the HTTP status code.
         self.data = data
-        # Id of the request
+        # The request ID, which is used to troubleshoot API call issues.
         self.request_id = request_id
 
     def validate(self):

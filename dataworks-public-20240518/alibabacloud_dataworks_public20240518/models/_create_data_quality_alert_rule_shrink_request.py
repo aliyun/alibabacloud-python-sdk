@@ -24,7 +24,7 @@ class CreateDataQualityAlertRuleShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The target of the data quality monitoring alert rule.
+        # The monitoring target for the data quality alert rule.
         # 
         # This parameter is required.
         self.target_shrink = target_shrink

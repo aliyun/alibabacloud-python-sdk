@@ -11,28 +11,31 @@ class CreateSkillShrinkRequest(DaraModel):
         description: str = None,
         extra_shrink: str = None,
         name: str = None,
+        publish_immediately: bool = None,
         skill_md_override: str = None,
         version_note: str = None,
         visibility: str = None,
         visibility_scope_shrink: str = None,
     ):
-        # The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.
+        # The **download URL of bundle.zip** (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.
         self.bundle_url = bundle_url
-        # The description of the skill.
+        # The **skill description**.
         self.description = description
         # The extended metadata in key-value pairs.
         self.extra_shrink = extra_shrink
-        # The name of the skill. The name must be unique within the current account.
+        # The **skill name**, which must be unique within the current account.
         # 
         # This parameter is required.
         self.name = name
-        # The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.
+        # Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.
+        self.publish_immediately = publish_immediately
+        # The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.
         self.skill_md_override = skill_md_override
-        # The release notes of the version.
+        # The **version note**.
         self.version_note = version_note
-        # The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.
+        # The **visibility level**. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.
         self.visibility = visibility
-        # The visibility scope. Specify the corresponding field based on the value of Visibility.
+        # The visibility scope. The corresponding field is used based on the value of Visibility.
         self.visibility_scope_shrink = visibility_scope_shrink
 
     def validate(self):
@@ -54,6 +57,9 @@ class CreateSkillShrinkRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.publish_immediately is not None:
+            result['PublishImmediately'] = self.publish_immediately
 
         if self.skill_md_override is not None:
             result['SkillMdOverride'] = self.skill_md_override
@@ -82,6 +88,9 @@ class CreateSkillShrinkRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('PublishImmediately') is not None:
+            self.publish_immediately = m.get('PublishImmediately')
 
         if m.get('SkillMdOverride') is not None:
             self.skill_md_override = m.get('SkillMdOverride')

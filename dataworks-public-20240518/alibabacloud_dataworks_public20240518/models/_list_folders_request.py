@@ -13,11 +13,11 @@ class ListFoldersRequest(DaraModel):
         project_id: int = None,
         project_identifier: str = None,
     ):
-        # The page number for pagination.
+        # The number of the page to return.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page. Default value: 10. Maximum value: 100.
+        # The number of entries to return on each page. Default value: 10. Maximum value: 100.
         # 
         # This parameter is required.
         self.page_size = page_size
@@ -25,13 +25,9 @@ class ListFoldersRequest(DaraModel):
         # 
         # This parameter is required.
         self.parent_folder_path = parent_folder_path
-        # The ID of the DataWorks workspace.
-        # 
-        # You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.
+        # The ID of the DataWorks workspace. You can obtain the ID from the workspace configuration in the DataWorks console. You must specify at least `ProjectId` or `ProjectIdentifier` when you call this operation. If both are specified, `ProjectId` takes precedence.
         self.project_id = project_id
-        # The name of the DataWorks workspace.
-        # 
-        # You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+        # The name of the DataWorks workspace. You can obtain the name from the workspace configuration in the DataWorks console. If `ProjectId` is not specified, you must specify `ProjectIdentifier`. The system searches for the workspace by name.
         self.project_identifier = project_identifier
 
     def validate(self):

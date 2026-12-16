@@ -19,12 +19,12 @@ class UpdateUdfFileResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
+        # The unique ID of the request. If an error occurs, you can use the ID to troubleshoot the issue.
         self.request_id = request_id
-        # Specifies whether the request is successful. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - true: The request is successful.
-        # - false: The request fails.
+        # - true: The request was successful.
+        # - false: The request failed.
         self.success = success
 
     def validate(self):

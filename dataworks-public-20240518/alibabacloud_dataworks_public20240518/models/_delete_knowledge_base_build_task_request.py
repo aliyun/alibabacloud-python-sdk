@@ -10,7 +10,7 @@ class DeleteKnowledgeBaseBuildTaskRequest(DaraModel):
         knowledge_base_id: str = None,
         task_id: str = None,
     ):
-        # The ID of the knowledge base.
+        # The ID of the knowledge base to which the task belongs.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id

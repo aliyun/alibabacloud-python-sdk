@@ -12,7 +12,7 @@ class UpdateCodeReviewResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the approval is successful. This does not indicate that the publish process is complete.
+        # Indicates whether the approval is successful. This does not mean that the release process is complete.
         self.success = success
 
     def validate(self):

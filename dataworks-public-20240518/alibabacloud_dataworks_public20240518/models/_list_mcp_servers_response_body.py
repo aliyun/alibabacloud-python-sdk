@@ -13,7 +13,7 @@ class ListMcpServersResponseBody(DaraModel):
         paging_info: main_models.ListMcpServersResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The paging information.
+        # The pagination information.
         self.paging_info = paging_info
         # The request ID.
         self.request_id = request_id
@@ -54,13 +54,13 @@ class ListMcpServersResponseBodyPagingInfo(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
-        # The maximum number of results returned on the current page.****
+        # **The maximum number of entries returned in this response.**
         self.max_results = max_results
-        # A list of MCP Server objects.
+        # The list of MCP servers.
         self.mcp_servers = mcp_servers
-        # The token for the next page of results. A null value indicates that all results have been returned.****
+        # **The token for the next page. An empty value indicates that the last page has been reached.**
         self.next_token = next_token
-        # The total count of entries that match the filter criteria.
+        # The total number of entries that meet the filter conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -120,23 +120,23 @@ class ListMcpServersResponseBodyPagingInfoMcpServers(DaraModel):
         name: str = None,
         visibility: str = None,
     ):
-        # The connection configuration of the MCP Server.
+        # The connection configuration of the MCP server.
         self.config = config
-        # The creator ID.
+        # The ID of the creator.
         self.creator_id = creator_id
-        # The creation time, as a millisecond timestamp.****
+        # **The creation time (UNIX timestamp in milliseconds).**
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # The last modified time, as a millisecond timestamp.****
+        # **The last modification time (UNIX timestamp in milliseconds).**
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # The ID of the user who last modified the server.
+        # The ID of the last modifier.
         self.modifier_id = modifier_id
-        # The name of the MCP Server.
+        # The name of the MCP server.
         self.name = name
-        # The visibility level.****
+        # **The visibility level.**
         self.visibility = visibility
 
     def validate(self):
@@ -204,11 +204,11 @@ class ListMcpServersResponseBodyPagingInfoMcpServersConfig(DaraModel):
         transport: str = None,
         url: str = None,
     ):
-        # The custom headers.
+        # The custom request headers.
         self.custom_headers = custom_headers
         # The transport protocol.
         self.transport = transport
-        # The service address of the MCP Server.
+        # The service URL of the MCP server.
         self.url = url
 
     def validate(self):

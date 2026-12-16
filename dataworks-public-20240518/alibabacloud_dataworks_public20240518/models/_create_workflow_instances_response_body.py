@@ -10,9 +10,9 @@ class CreateWorkflowInstancesResponseBody(DaraModel):
         operation_id: str = None,
         request_id: str = None,
     ):
-        # The operation ID. You can use this field to query the result of the creation operation by calling the GetCreateWorkflowInstancesResult operation.
+        # The ID of the asynchronous creation operation. Pass this ID as the `OperationId` parameter to [GetCreateWorkflowInstancesResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCreateWorkflowInstancesResult) to query the creation result.
         self.operation_id = operation_id
-        # The request ID. You can use this ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

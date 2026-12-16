@@ -19,13 +19,12 @@ class UpdateBusinessResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID.
+        # The request ID. You can use the ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - true
-        # 
-        # - false
+        # - true: The request is successful.
+        # - false: The request failed.
         self.success = success
 
     def validate(self):

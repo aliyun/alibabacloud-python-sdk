@@ -816,10 +816,10 @@ class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresh
         # Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator
@@ -876,8 +876,8 @@ class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresh
         # Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -936,8 +936,8 @@ class UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresh
         # Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=

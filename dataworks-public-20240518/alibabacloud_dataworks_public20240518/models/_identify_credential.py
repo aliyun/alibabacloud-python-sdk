@@ -15,14 +15,14 @@ class IdentifyCredential(DaraModel):
     ):
         # The data source.
         self.data_source = data_source
-        # The workspace ID. This parameter is optional.
+        # The ID of the workspace. This parameter is optional.
         self.project_id = project_id
-        # The user ID. For a role, add the ROLE_ prefix.
+        # The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.
         self.user_id = user_id
         # The user type. Valid values:
         # - PrimaryAccount: Alibaba Cloud account.
         # - SubAccount: RAM user.
-        # - Role: role.
+        # - Role: Role.
         self.user_type = user_type
 
     def validate(self):
@@ -75,22 +75,22 @@ class IdentifyCredentialDataSource(DaraModel):
         type: str = None,
         user_name: str = None,
     ):
-        # The data source instance ID.
+        # The ID of the data source instance.
         self.instance_id = instance_id
-        # The data source instance name.
+        # The name of the data source instance.
         self.instance_name = instance_name
-        # The data source password.
+        # The password of the data source.
         self.password = password
         # The data source user type. Valid values:
-        # - Admin: administrator.
-        # - RegularUser: regular user.
+        # - Admin
+        # - RegularUser
         self.role = role
         # The data source type. Valid values:
         # - hive
         # - lindorm_for_engine
         # - starrocks
         self.type = type
-        # The data source username.
+        # The username of the data source.
         self.user_name = user_name
 
     def validate(self):

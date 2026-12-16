@@ -17,7 +17,7 @@ class ListFilesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned data details.
+        # The details of the response data.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -25,7 +25,7 @@ class ListFilesResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. You can use this ID to troubleshoot issues.
+        # The request ID. You can use this ID to troubleshoot errors.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
         # 
@@ -93,13 +93,13 @@ class ListFilesResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The file details.
+        # The details of the files.
         self.files = files
-        # The page number of the returned data.
+        # The page number of the requested data.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of data entries returned on each page.
         self.page_size = page_size
-        # The total number of entries that meet the conditions.
+        # The total number of entries that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -174,32 +174,29 @@ class ListFilesResponseBodyDataFiles(DaraModel):
         parent_id: int = None,
         use_type: str = None,
     ):
-        # The path of the folder where the file is stored.
+        # The path of the folder where the file is located.
         self.absolute_folder_path = absolute_folder_path
-        # Indicates whether the automatic parsing feature is enabled for the file. Valid values:
-        # 
-        # 
-        # 
+        # Specifies whether the automatic parsing feature is enabled for the file. Valid values:
         # 
         # - true: The file automatically parses code.
         # - false: The file does not automatically parse code.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the "Code Parsing" option when you select "Same Cycle" in "Scheduling Configuration &gt; Scheduling Dependencies" for a Data Studio task in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.auto_parsing = auto_parsing
-        # **[Deprecated]** The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+        # **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId field instead.
         self.biz_id = biz_id
         # The ID of the workflow to which the file belongs.
         self.business_id = business_id
-        # The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).
+        # The current commit status of the file. Valid values:
+        # 
+        # - 0: The latest code is not committed.
+        # - 1: The latest code is committed.
         self.commit_status = commit_status
-        # The name of the data source used when the task corresponding to the file is executed.
+        # The name of the data source used to run the task corresponding to the file.
         self.connection_name = connection_name
-        # **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query file content.
+        # Deprecated. Call `GetFile` to retrieve the file content.
         self.content = content
-        # The timestamp when the file was created, in milliseconds.
+        # The timestamp in milliseconds when the file was created.
         self.create_time = create_time
         # The Alibaba Cloud user ID of the file creator.
         self.create_user = create_user
@@ -207,19 +204,19 @@ class ListFilesResponseBodyDataFiles(DaraModel):
         self.current_version = current_version
         # The description of the file.
         self.file_description = file_description
-        # The ID of the folder where the file is stored.
+        # The ID of the folder where the file is located.
         self.file_folder_id = file_folder_id
         # The ID of the file.
         self.file_id = file_id
         # The name of the file.
         self.file_name = file_name
-        # The file type. Different file types have different codes. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The type of the file. Different file types use different code types. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
         self.file_type = file_type
-        # If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.
+        # Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.
         # 
-        # This parameter needs to be configured only when the file is a MaxCompute resource file.
+        # You need to configure this parameter only when the file is a MaxCompute resource file.
         self.is_max_compute = is_max_compute
-        # The timestamp of the last file edit, in milliseconds.
+        # The timestamp in milliseconds when the file was last edited.
         self.last_edit_time = last_edit_time
         # The Alibaba Cloud ID of the user who last updated the file.
         self.last_edit_user = last_edit_user
@@ -227,19 +224,16 @@ class ListFilesResponseBodyDataFiles(DaraModel):
         self.node_id = node_id
         # The Alibaba Cloud user ID of the file owner.
         self.owner = owner
-        # If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.
+        # The ID of the corresponding combination node file if the current file is an internal file of a combination node file.
         self.parent_id = parent_id
         # The functional module to which the file belongs. Valid values:
         # 
-        # 
-        # 
-        # 
         # - NORMAL: Data Studio.
-        # - MANUAL: manual node.
-        # - MANUAL_BIZ: manual workflow.
-        # - SKIP: dry-run scheduling in Data Studio.
-        # - ADHOCQUERY: ad hoc query.
-        # - COMPONENT: component management.
+        # - MANUAL: Manual task.
+        # - MANUAL_BIZ: Manual workflow.
+        # - SKIP: Dry run in Data Studio.
+        # - ADHOCQUERY: Ad hoc query.
+        # - COMPONENT: Component management.
         self.use_type = use_type
 
     def validate(self):

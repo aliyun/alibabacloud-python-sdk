@@ -11,19 +11,15 @@ class CreateProjectMemberShrinkRequest(DaraModel):
         role_codes_shrink: str = None,
         user_id: str = None,
     ):
-        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
-        # 
-        # This parameter specifies the DataWorks workspace for this API call operation.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID. This parameter specifies the DataWorks workspace used to invoke the API.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of workspace role codes. You can call [ListProjectRoles](https://help.aliyun.com/document_detail/2853930.html) to obtain the role codes.
-        # 
-        # This parameter is used to grant workspace roles to the member when adding the member to the workspace.
+        # The list of workspace role codes to assign to the new member. Specify 1 to 10 items. You can obtain the codes from the PagingInfo.ProjectRoles[].Code parameter returned by the [ListProjectRoles](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles) operation.
         # 
         # This parameter is required.
         self.role_codes_shrink = role_codes_shrink
-        # The ID of the DataWorks account. You can log on to the [DataWorks console - Management Center](https://dataworks.console.aliyun.com/product/ms_menu), select the workspace to which you want to add a member, go to the Management Center page, and then navigate to the **Tenant Members and Roles** page to view the account ID of the user you want to add to the workspace.
+        # The ID of the DataWorks account to add to the workspace. The account must already be a member of the current DataWorks tenant. You can obtain the ID on the Tenant Members and Roles page in the Management Center.
         # 
         # This parameter is required.
         self.user_id = user_id

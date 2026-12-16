@@ -205,7 +205,7 @@ class GetProcessDefinitionResponseBodyProcessDefinitionRuleConditions(DaraModel)
         scope: str = None,
         type: str = None,
     ):
-        # The conditional expression in the `((#type==\\"typeValue\\"))` format, such as `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+        # The conditional expression in the `((#type==\"typeValue\"))` format, such as `((#odpsProject==\"PX_BEIJING_TEST\"))`.
         self.expression = expression
         # The effective stage of the rule. Valid values:
         # - `Deployment`: Used to determine whether the approval policy is matched when an application is submitted.

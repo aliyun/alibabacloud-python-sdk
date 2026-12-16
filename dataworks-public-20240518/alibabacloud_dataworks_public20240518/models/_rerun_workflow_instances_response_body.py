@@ -10,9 +10,9 @@ class RerunWorkflowInstancesResponseBody(DaraModel):
         operation_id: str = None,
         request_id: str = None,
     ):
-        # The operation ID. You can use this field to call the GetRerunWorkflowInstancesResult operation to query the result of the operation.
+        # The ID of the asynchronous rerun operation. Pass this ID as the `OperationId` parameter to [GetRerunWorkflowInstancesResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetRerunWorkflowInstancesResult) to query the rerun result.
         self.operation_id = operation_id
-        # The ID of the request. You can use this ID to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

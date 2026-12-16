@@ -14,11 +14,11 @@ class ListCrossProjectDeploymentEnvironmentsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business response.
+        # The response data.
         self.data = data
-        # The request ID, which is used to locate and troubleshoot this API call.
+        # The request ID used to locate and troubleshoot this API call.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -64,11 +64,11 @@ class ListCrossProjectDeploymentEnvironmentsResponseBodyData(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of enabled cross-workspace deployment environments in the source project.
+        # The list of enabled cross-workspace deployment environments in the source workspace.
         self.deployment_environments = deployment_environments
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -137,17 +137,17 @@ class ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnvironmen
         target_project_id: int = None,
         target_project_name: str = None,
     ):
-        # The cross-workspace deployment environment ID.
+        # The ID of the cross-workspace deployment environment.
         self.deployment_environment_id = deployment_environment_id
-        # The environment name.
+        # The name of the environment.
         self.name = name
-        # The source project workspace ID.
+        # The ID of the source workspace.
         self.source_project_id = source_project_id
-        # The environment status.
+        # The status of the environment.
         self.status = status
-        # The target project workspace ID.
+        # The ID of the target workspace.
         self.target_project_id = target_project_id
-        # The target project workspace name.
+        # The name of the target workspace.
         self.target_project_name = target_project_name
 
     def validate(self):

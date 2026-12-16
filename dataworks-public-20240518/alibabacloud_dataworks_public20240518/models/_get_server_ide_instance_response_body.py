@@ -68,41 +68,41 @@ class GetServerIdeInstanceResponseBodyInstance(DaraModel):
         update_time: int = None,
         user_vpc: main_models.GetServerIdeInstanceResponseBodyInstanceUserVpc = None,
     ):
-        # The time when the instance was created. This value is a UNIX timestamp in milliseconds.
+        # The time when the instance was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+        # The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
         self.credential_config = credential_config
-        # The number of CUs used by the instance.
+        # The number of compute units (CUs) used by the instance.
         self.cu = cu
-        # The list of datasets mounted to the instance.
+        # The datasets mounted to the instance.
         self.datasets = datasets
         # The reason why the instance entered the failed state.
         self.fail_reason = fail_reason
         # The ID of the image used by the instance.
         self.image_id = image_id
-        # The image name.
+        # The name of the image.
         self.image_name = image_name
-        # The image URL.
+        # The URL of the image.
         self.image_url = image_url
-        # The personal development environment instance ID.
+        # The ID of the personal development environment instance.
         self.instance_id = instance_id
         # The name of the personal development environment instance.
         self.instance_name = instance_name
-        # The account ID of the user who owns the instance.
+        # The account ID of the user to which the instance belongs.
         self.owner_id = owner_id
-        # The DataWorks workspace ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The DataWorks workspace name.
+        # The name of the DataWorks workspace.
         self.project_name = project_name
         # The internal numeric ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The resource group name.
+        # The name of the resource group.
         self.resource_group_name = resource_group_name
         # The instance status. Valid values: Creating, Starting, Running, Stopping, Stopped, Updating, Deleting, DELETED, Failed, Arrearage, Saving, SaveFailed, and Saved.
         self.status = status
-        # The time when the instance was last updated. This value is a UNIX timestamp in milliseconds.
+        # The time when the instance was last updated. The value is a UNIX timestamp in milliseconds.
         self.update_time = update_time
-        # The VPC configuration used by the instance.
+        # The virtual private cloud (VPC) configuration used by the instance.
         self.user_vpc = user_vpc
 
     def validate(self):
@@ -249,13 +249,13 @@ class GetServerIdeInstanceResponseBodyInstanceUserVpc(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The list of port forwarding configurations.
+        # The port forwarding configurations.
         self.forward_infos = forward_infos
-        # The security group ID.
+        # The ID of the security group.
         self.security_group_id = security_group_id
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
-        # The VPC ID.
+        # The ID of the VPC.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -317,21 +317,21 @@ class GetServerIdeInstanceResponseBodyInstanceUserVpcForwardInfos(DaraModel):
         nat_gateway_id: str = None,
         sshpublic_key: str = None,
     ):
-        # The list of access types.
+        # The access types.
         self.access_type = access_type
-        # The name of the target container.
+        # The name of the destination container.
         self.container_name = container_name
-        # The instance ID of the public Elastic IP Address (EIP).
+        # The ID of the elastic IP address (EIP).
         self.eip_allocation_id = eip_allocation_id
-        # Indicates whether this port forwarding configuration is enabled.
+        # Specifies whether to enable the port forwarding configuration.
         self.enable = enable
         # The mapped public port.
         self.external_port = external_port
-        # The target port inside the instance container.
+        # The destination port in the instance container.
         self.forward_port = forward_port
         # The name of the port forwarding configuration.
         self.name = name
-        # The NAT gateway ID.
+        # The ID of the NAT gateway.
         self.nat_gateway_id = nat_gateway_id
         # The public key used for SSH access.
         self.sshpublic_key = sshpublic_key
@@ -416,15 +416,15 @@ class GetServerIdeInstanceResponseBodyInstanceDatasets(DaraModel):
     ):
         # The custom mount properties of the dataset. The content is passed as mount options.
         self.ext_options = ext_options
-        # The dataset identifier.
+        # The identifier of the dataset.
         self.identifier = identifier
         # The mount path of the dataset in the instance.
         self.mount_path = mount_path
-        # Indicates whether the dataset is mounted in read-only mode.
+        # Specifies whether to mount the dataset in read-only mode.
         self.read_only = read_only
         # The URI of the storage service directory used for direct mounting.
         self.uri = uri
-        # The dataset version number.
+        # The version number of the dataset.
         self.version = version
 
     def validate(self):
@@ -484,11 +484,11 @@ class GetServerIdeInstanceResponseBodyInstanceCredentialConfig(DaraModel):
         configs: List[main_models.GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigs] = None,
         enable: bool = None,
     ):
-        # The environment variable role key.
+        # The key of the environment variable role.
         self.aliyun_env_role_key = aliyun_env_role_key
-        # The list of credential configurations.
+        # The credential configurations.
         self.configs = configs
-        # Indicates whether credential injection is enabled.
+        # Specifies whether to enable credential injection.
         self.enable = enable
 
     def validate(self):
@@ -540,9 +540,9 @@ class GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigs(DaraModel)
     ):
         # The identifier key of the credential configuration.
         self.key = key
-        # The list of roles in the credential configuration.
+        # The roles in the credential configuration.
         self.roles = roles
-        # The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).
+        # The type of the credential configuration. Valid values: Role and RoleChain. The value Role indicates single role assumption, and RoleChain indicates role chain assumption.
         self.type = type
 
     def validate(self):
@@ -594,15 +594,15 @@ class GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRoles(DaraM
         role_type: str = None,
         user_info: main_models.GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRolesUserInfo = None,
     ):
-        # The Alibaba Cloud account ID of the principal that owns the assumed role.
+        # The ID of the Alibaba Cloud account of the principal for which the role is assumed.
         self.assume_role_for = assume_role_for
         # The policy used to further restrict the permissions of the role.
         self.policy = policy
-        # The ARN of the RAM role.
+        # The Alibaba Cloud Resource Name (ARN) of the RAM role.
         self.role_arn = role_arn
-        # The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).
+        # The role assumption type. Valid values: service and user. The value service indicates that the role is assumed by a service, and user indicates that the role is assumed by a user.
         self.role_type = role_type
-        # The information of the proxied user.
+        # The information about the proxied user.
         self.user_info = user_info
 
     def validate(self):
@@ -659,13 +659,13 @@ class GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRolesUserIn
         security_token: str = None,
         type: str = None,
     ):
-        # The temporary AccessKey ID used for credential injection.
+        # The temporary access key ID used for credential injection.
         self.access_key_id = access_key_id
         # The account ID of the proxied user.
         self.id = id
         # The temporary security token used for credential injection.
         self.security_token = security_token
-        # The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).
+        # The user type. Valid values: customer, sub, and AssumedRoleUser. The value customer indicates an Alibaba Cloud account, sub indicates a RAM user, and AssumedRoleUser indicates a RAM role.
         self.type = type
 
     def validate(self):

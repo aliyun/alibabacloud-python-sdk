@@ -16,19 +16,13 @@ class CreateProjectShrinkRequest(DaraModel):
         name: str = None,
         pai_task_enabled: bool = None,
     ):
-        # The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) and go to the resource group list page to obtain the ID.
-        # 
-        # This parameter is used to manage the DataWorks workspace that you create within the specified Alibaba Cloud resource group.
+        # The ID of the Alibaba Cloud resource group to which the workspace belongs. You can obtain the ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups). If this parameter is not specified, the workspace is added to the default resource group of the account.
         self.aliyun_resource_group_id = aliyun_resource_group_id
         # The list of tags.
         self.aliyun_resource_tags_shrink = aliyun_resource_tags_shrink
         # The description of the workspace.
         self.description = description
-        # Specifies whether to enable the development environment. Valid values:
-        # 
-        # - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
-        # 
-        # - false: Only the production environment is used.
+        # Specifies whether to enable the development environment. A value of true indicates that a workspace in standard mode is created, which provides both development and production environments. A value of false indicates that a workspace in basic mode is created, which provides only the production environment. Default value: false.
         self.dev_environment_enabled = dev_environment_enabled
         # Specifies whether to disable the development role. Valid values:
         # 
@@ -40,23 +34,23 @@ class CreateProjectShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.display_name = display_name
-        # The workspace name.
+        # The name of the workspace.
         # 
         # Constraints:
         # 
         # - The workspace name must be unique within the region.
         # 
-        # - The name must start with a letter and can contain only letters, digits, and underscores (_).
+        # - It must start with a letter and can contain only letters, digits, and underscores (_).
         # 
-        # - The name must be 3 to 28 characters in length.
+        # - It must be 3 to 28 characters in length.
         # 
         # This parameter is required.
         self.name = name
         # Specifies whether to enable PAI task scheduling. Valid values:
         # 
-        # - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+        # - true: Enabled. You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
         # 
-        # - false: PAI task scheduling is disabled.
+        # - false: Disabled.
         self.pai_task_enabled = pai_task_enabled
 
     def validate(self):

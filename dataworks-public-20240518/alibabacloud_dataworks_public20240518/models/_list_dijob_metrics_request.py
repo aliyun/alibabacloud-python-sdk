@@ -14,17 +14,17 @@ class ListDIJobMetricsRequest(DaraModel):
         metric_name: List[str] = None,
         start_time: int = None,
     ):
-        # The instance ID.
+        # The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by calling the ListDIJobs operation with the ProjectId parameter specified. This parameter is actually required. If you do not specify this parameter, the error code 406100 (Missing required parameter \"dIJobId\") is returned.
         self.dijob_id = dijob_id
-        # The end of the time range to query.
+        # The end time of the metric query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The metrics that you want to query.
+        # The list of metrics to query.
         # 
         # This parameter is required.
         self.metric_name = metric_name
-        # The beginning of the time range to query.
+        # The start time of the metric query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

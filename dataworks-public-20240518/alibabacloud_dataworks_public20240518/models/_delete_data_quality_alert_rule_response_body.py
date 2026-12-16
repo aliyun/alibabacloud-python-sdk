@@ -12,7 +12,7 @@ class DeleteDataQualityAlertRuleResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the alert rule is deleted.
+        # Indicates whether the alert rule was successfully deleted.
         self.success = success
 
     def validate(self):

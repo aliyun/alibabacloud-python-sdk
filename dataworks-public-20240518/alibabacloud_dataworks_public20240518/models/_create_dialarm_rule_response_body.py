@@ -11,11 +11,11 @@ class CreateDIAlarmRuleResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # **[Deprecated]** Use the Id parameter instead.
+        # **[Deprecated]** Use the Id field instead.
         self.dialarm_rule_id = dialarm_rule_id
         # The ID of the alert rule.
         self.id = id
-        # The request ID. Used for locating logs and troubleshooting issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

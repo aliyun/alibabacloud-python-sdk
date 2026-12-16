@@ -23,12 +23,12 @@ class CreateFileResponseBody(DaraModel):
         # The HTTP status code.
         self.http_status_code = http_status_code
         # The unique ID of the request.
-        # You can use this ID to troubleshoot issues when an error occurs.
+        # You can use this ID to troubleshoot issues if an error occurs.
         self.request_id = request_id
-        # Indicates whether the call is successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - true: The call is successful.
-        # - false: The call fails.
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

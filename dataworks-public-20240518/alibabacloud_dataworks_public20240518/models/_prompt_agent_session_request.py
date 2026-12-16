@@ -14,7 +14,7 @@ class PromptAgentSessionRequest(DaraModel):
         jsonrpc: str = None,
         params: main_models.PromptAgentSessionRequestParams = None,
     ):
-        # The ID passed by the requester, which is echoed back as is.
+        # The ID passed by the requester. This value is echoed back as is.
         self.id = id
         # The JSON-RPC version. Fixed to 2.0.
         self.jsonrpc = jsonrpc
@@ -63,7 +63,7 @@ class PromptAgentSessionRequestParams(DaraModel):
         session_id: str = None,
     ):
         # The extended metadata.
-        # >Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
+        # >Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
         self.meta = meta
         # The array of user message content blocks. For more information, see https://agentclientprotocol.com/protocol/content.
         self.prompt = prompt
@@ -128,7 +128,7 @@ class PromptAgentSessionRequestParamsPrompt(DaraModel):
     ):
         # The file description.
         self.description = description
-        # The DataWorks extended prompt metadata.
+        # The prompt metadata extended by DataWorks.
         self.meta = meta
         # The MIME type of the file.
         self.mime_type = mime_type
@@ -136,13 +136,13 @@ class PromptAgentSessionRequestParamsPrompt(DaraModel):
         self.name = name
         # The size of the file, in bytes.
         # 
-        # Valid only when Type is set to `resource_link`.
+        # Takes effect only when Type is set to `resource_link`.
         self.size = size
-        # **Text content**
+        # **The text content.**
         self.text = text
         # The file title.
         self.title = title
-        # **Content block type**
+        # **The content block type.**
         self.type = type
         # The URI of the file.
         self.uri = uri
@@ -222,7 +222,7 @@ class PromptAgentSessionRequestParamsPromptMeta(DaraModel):
         self,
         hide: bool = None,
     ):
-        # Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales amount in the last 7 days", and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.
+        # Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales in the last 7 days", and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.
         self.hide = hide
 
     def validate(self):
@@ -249,12 +249,19 @@ class PromptAgentSessionRequestParamsMeta(DaraModel):
     def __init__(
         self,
         context: Any = None,
+        enable_followup_suggestions: bool = None,
+        initial_config_options: main_models.PromptAgentSessionRequestParamsMetaInitialConfigOptions = None,
     ):
-        # A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.
+        # The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.
         self.context = context
+        # Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.
+        self.enable_followup_suggestions = enable_followup_suggestions
+        # Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.
+        self.initial_config_options = initial_config_options
 
     def validate(self):
-        pass
+        if self.initial_config_options:
+            self.initial_config_options.validate()
 
     def to_map(self):
         result = dict()
@@ -264,12 +271,71 @@ class PromptAgentSessionRequestParamsMeta(DaraModel):
         if self.context is not None:
             result['Context'] = self.context
 
+        if self.enable_followup_suggestions is not None:
+            result['EnableFollowupSuggestions'] = self.enable_followup_suggestions
+
+        if self.initial_config_options is not None:
+            result['InitialConfigOptions'] = self.initial_config_options.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('Context') is not None:
             self.context = m.get('Context')
+
+        if m.get('EnableFollowupSuggestions') is not None:
+            self.enable_followup_suggestions = m.get('EnableFollowupSuggestions')
+
+        if m.get('InitialConfigOptions') is not None:
+            temp_model = main_models.PromptAgentSessionRequestParamsMetaInitialConfigOptions()
+            self.initial_config_options = temp_model.from_map(m.get('InitialConfigOptions'))
+
+        return self
+
+class PromptAgentSessionRequestParamsMetaInitialConfigOptions(DaraModel):
+    def __init__(
+        self,
+        mode: str = None,
+        model: str = None,
+        reasoning_effort: str = None,
+    ):
+        # Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.
+        self.mode = mode
+        # Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.
+        self.model = model
+        # Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.
+        self.reasoning_effort = reasoning_effort
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.mode is not None:
+            result['Mode'] = self.mode
+
+        if self.model is not None:
+            result['Model'] = self.model
+
+        if self.reasoning_effort is not None:
+            result['ReasoningEffort'] = self.reasoning_effort
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Mode') is not None:
+            self.mode = m.get('Mode')
+
+        if m.get('Model') is not None:
+            self.model = m.get('Model')
+
+        if m.get('ReasoningEffort') is not None:
+            self.reasoning_effort = m.get('ReasoningEffort')
 
         return self
 

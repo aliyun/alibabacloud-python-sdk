@@ -32,15 +32,15 @@ class ListTaskInstancesRequest(DaraModel):
         workflow_instance_id: int = None,
         workflow_instance_type: str = None,
     ):
-        # The business date. Typically, this is 00:00:00 of the day before the scheduled time of the scheduled instance, in the format of a millisecond-level timestamp, such as 1743350400000.
+        # The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.
         # 
         # This parameter is required.
         self.bizdate = bizdate
-        # The filter conditions. The value must be in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: `startedTimeStart`, `startedTimeEnd`, `finishedTimeStart`, `finishedTimeEnd`, `createTimeStart`, and `createTimeEnd`.
+        # The filter conditions in JSON format. Multiple filter conditions are connected by the AND logical operator. Supported fields: startedTimeStart, startedTimeEnd, finishedTimeStart, finishedTimeEnd, createTimeStart, and createTimeEnd.
         self.filter = filter
-        # The task instance ID. Task instances may be rerun. If you specify this parameter, the response includes historical information about reruns. Each piece of historical information is distinguished by RunNumber.
+        # If you specify a single task instance ID, the operation returns the paginated run history of the instance. You can use the returned `RunNumber` to distinguish the initial run from reruns.
         self.id = id
-        # The list of task instance IDs. You can use this parameter to query multiple task instances in batches based on task instance IDs.
+        # The list of task instance IDs to query. Specify this parameter to query multiple instances in batches and omit the `Id` parameter.
         self.ids = ids
         # The account ID of the task owner.
         self.owner = owner
@@ -48,63 +48,63 @@ class ListTaskInstancesRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 500.
         self.page_size = page_size
-        # The project environment.
-        # - Prod: Production.
-        # - Dev: Development.
+        # The project environment. Valid values:
+        # - Prod: Production environment.
+        # - Dev: Development environment.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
         # The resource group information. Specify the identifier of the scheduling resource group.
         self.runtime_resource = runtime_resource
-        # The sort field. Fields such as scheduled time and start time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). The valid values for the sort field are as follows:
+        # The sort field. Fields such as scheduled time and start time are supported. The format is Sort field + Sort order (Desc/Asc). Asc can be omitted. Valid values for the sort field:
         # 
-        # - `TriggerTime (Desc/Asc)`
+        # - TriggerTime (Desc/Asc)
         # 
-        # - `StartedTime (Desc/Asc)`
+        # - StartedTime (Desc/Asc)
         # 
-        # - `FinishedTime (Desc/Asc)`
+        # - FinishedTime (Desc/Asc)
         # 
-        # - `CreateTime (Desc/Asc)`
+        # - CreateTime (Desc/Asc)
         # 
-        # - `Id (Desc/Asc)`
+        # - Id (Desc/Asc)
         # 
-        #   Default value: `Id Desc`.
+        # Default value: Id Desc.
         self.sort_by = sort_by
         # The status of the task instance. Valid values:
-        # - `NotRun`: Not run.
-        # - `Running`: Running.
-        # - `Failure`: Failed.
-        # - `Success`: Successful.
-        # - `WaitTime`: Waiting for scheduled time.
-        # - `WaitResource`: Waiting for resources.
+        # - NotRun: Not run.
+        # - Running: Running.
+        # - Failure: Failed.
+        # - Success: Succeeded.
+        # - WaitTime: Waiting for the scheduled time.
+        # - WaitResource: Waiting for resources.
         self.status = status
         # The ID of the task.
         self.task_id = task_id
-        # The list of task IDs. You can use this parameter to query task instances in batches based on task IDs.
+        # The IDs of the tasks. You can specify multiple task IDs to query task instances in batches.
         self.task_ids = task_ids
-        # The name of the task. Fuzzy match is supported.
+        # The name of the task. Fuzzy search is supported.
         self.task_name = task_name
-        # The task type. For the valid values of TaskType for different nodes, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The task type. For the valid values of TaskType for each node, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
         self.task_type = task_type
-        # The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+        # The run mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
         # - Pause: Paused.
         # - Skip: Dry run.
-        # - Normal: Normal execution.
+        # - Normal: Normal run.
         self.trigger_recurrence = trigger_recurrence
-        # The trigger type.
+        # The trigger type. Valid values:
         # - Scheduler: Triggered by periodic scheduling.
         # - Manual: Triggered manually.
         self.trigger_type = trigger_type
         # The unified workflow instance ID. The value of this field is the same for all task instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
-        # The ID of the workflow to which the task belongs.
+        # The ID of the associated workflow.
         self.workflow_id = workflow_id
-        # The ID of the workflow instance.
+        # The ID of the associated workflow instance.
         self.workflow_instance_id = workflow_instance_id
-        # The type of the workflow instance.
-        # - SmokeTest: Test.
+        # The type of the workflow instance to which the task belongs. Valid values:
+        # - SmokeTest: Smoke test.
         # - Manual: Manual task.
         # - SupplementData: Data backfill.
         # - ManualWorkflow: Manual workflow.

@@ -19,13 +19,12 @@ class EstablishRelationTableToBusinessResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The unique ID of this request. You can use this ID to troubleshoot issues if errors occur.
+        # The unique ID of the request. You can use this ID to troubleshoot issues when an error occurs.
         self.request_id = request_id
-        # Indicates whether the request succeeded. Valid values:
+        # Indicates whether the request was successful. Valid values:
         # 
-        # - true
-        # 
-        # - false
+        # - true: Successful.
+        # - false: Failed.
         self.success = success
 
     def validate(self):

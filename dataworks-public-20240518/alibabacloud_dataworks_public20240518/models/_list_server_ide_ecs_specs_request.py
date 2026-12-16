@@ -13,14 +13,14 @@ class ListServerIdeEcsSpecsRequest(DaraModel):
         resource_group_id: str = None,
     ):
         # The accelerator type. Valid values:
-        # - CPU: uses only CPU.
-        # - GPU: uses GPU acceleration.
+        # - CPU: Uses only CPUs.
+        # - GPU: Uses GPU acceleration.
         self.accelerator_type = accelerator_type
         # The maximum number of records to return in a single request.
         self.max_results = max_results
-        # The pagination token used to retrieve the next page of results. You do not need to specify this parameter for the first request.
+        # The pagination token for subsequent queries. You do not need to specify this parameter for the first call.
         self.next_token = next_token
-        # The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+        # The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id

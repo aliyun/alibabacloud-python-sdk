@@ -15,13 +15,13 @@ class CreateDataQualityScanRunRequest(DaraModel):
         project_id: int = None,
         runtime_resource: main_models.CreateDataQualityScanRunRequestRuntimeResource = None,
     ):
-        # The ID of the data quality monitoring task.
+        # The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
         self.data_quality_scan_id = data_quality_scan_id
         # The parameter settings used during the actual run. The `triggerTime` parameter is required.
         self.parameters = parameters
         # The project ID.
         self.project_id = project_id
-        # The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+        # The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
         self.runtime_resource = runtime_resource
 
     def validate(self):
@@ -80,11 +80,11 @@ class CreateDataQualityScanRunRequestRuntimeResource(DaraModel):
         id: str = None,
         image: str = None,
     ):
-        # The CU configuration reserved for the resource group when running the data quality monitoring task.
+        # The reserved compute unit (CU) configuration when the resource group runs the data quality monitoring task.
         self.cu = cu
-        # The resource group ID.
+        # The ID of the resource group.
         self.id = id
-        # The image settings used when running the data quality monitoring task on the resource group.
+        # The image settings when the resource group is used to run the data quality monitoring task.
         self.image = image
 
     def validate(self):
@@ -125,13 +125,12 @@ class CreateDataQualityScanRunRequestParameters(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The parameter name. Currently supported parameter:
+        # The parameter name. Supported parameters:
         # - triggerTime
         # 
         # Other scheduling parameters are not supported.
         self.name = name
-        # The parameter value:
-        # - If the parameter name is triggerTime, the value must be the timestamp of the scheduling time.
+        # The value of the run parameter. If `Name` is `triggerTime`, specify the millisecond-level UNIX timestamp corresponding to the scheduling time as a string.
         self.value = value
 
     def validate(self):

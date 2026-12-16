@@ -14,11 +14,11 @@ class GetKnowledgeBaseResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+        # The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.
         self.code = code
         # The public configuration information of the target knowledge base.
         self.data = data
-        # A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+        # The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.
         self.message = message
         # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
@@ -84,11 +84,11 @@ class GetKnowledgeBaseResponseBodyData(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).
+        # The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.
         self.access_role = access_role
         # The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The description of the knowledge base. This field can be empty if it is not set.
+        # The description of the knowledge base. This field can be empty if no description is set.
         self.description = description
         # The stable ID of the knowledge base, which can be used to limit the search scope.
         self.knowledge_base_id = knowledge_base_id
@@ -98,9 +98,9 @@ class GetKnowledgeBaseResponseBodyData(DaraModel):
         self.name = name
         # The DataWorks user ID of the knowledge base owner.
         self.owner = owner
-        # The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.
+        # The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.
         self.status = status
-        # The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).
+        # The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.
         self.type = type
 
     def validate(self):

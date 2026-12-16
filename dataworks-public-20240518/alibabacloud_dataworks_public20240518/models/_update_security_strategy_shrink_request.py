@@ -14,9 +14,9 @@ class UpdateSecurityStrategyShrinkRequest(DaraModel):
         name: str = None,
         workspaces_shrink: str = None,
     ):
-        # A client token to ensure request idempotence.
+        # The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
         self.client_token = client_token
-        # The policy content, which is constrained by the `SecurityStrategySchema`.
+        # The policy content. The content is constrained by SecurityStrategySchema.
         # 
         # This parameter is required.
         self.content_shrink = content_shrink
@@ -28,7 +28,7 @@ class UpdateSecurityStrategyShrinkRequest(DaraModel):
         self.id = id
         # **The policy name.**
         self.name = name
-        # **A list of associated workspace IDs.**
+        # **The list of associated workspace IDs.**
         self.workspaces_shrink = workspaces_shrink
 
     def validate(self):

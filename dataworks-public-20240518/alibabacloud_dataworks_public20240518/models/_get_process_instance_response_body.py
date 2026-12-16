@@ -62,7 +62,7 @@ class GetProcessInstanceResponseBodyProcessInstance(DaraModel):
     ):
         # The user ID of the applicant.
         self.applicator = applicator
-        # The username of the applicant\\"s Alibaba Cloud account.
+        # The Alibaba Cloud account name of the applicant.
         self.applicator_name = applicator_name
         # The approval policy applied to this process instance.
         self.approval_process_definition = approval_process_definition
@@ -72,19 +72,16 @@ class GetProcessInstanceResponseBodyProcessInstance(DaraModel):
         # 
         # **Note**: This parameter is returned only if the authorization fails.
         self.auth_error_message = auth_error_message
-        # The process instance ID.
+        # The ID of the process instance.
         self.id = id
         # The reason for the request.
         self.reason = reason
-        # The time when the approval process started.
+        # The time when the application was initiated.
         self.start_time = start_time
         # The status of the process instance. Valid values:
-        # 
-        # - `Completed`: The request is approved.
-        # 
-        # - `Running`: The request is in the approval process.
-        # 
-        # - `Aborted`: The request is withdrawn.
+        # - Completed: Approved.
+        # - Running: Under approval.
+        # - Aborted: Withdrawn.
         self.status = status
         # The name of the process instance.
         self.title = title
@@ -203,8 +200,12 @@ class GetProcessInstanceResponseBodyProcessInstanceApprovalTasks(DaraModel):
         # The name of the actual approver.
         self.assignee_name = assignee_name
         # The time when the task was completed.
+        # 
+        # The value is a 13-digit number, such as `1715590800000`.
         self.complete_time = complete_time
         # The time when the task was created.
+        # 
+        # The value is a 13-digit number, such as `1715587200000`.
         self.create_time = create_time
         # The approval task ID.
         self.id = id
@@ -351,29 +352,18 @@ class GetProcessInstanceResponseBodyProcessInstanceApprovalTasksApprovalNode(Dar
     ):
         # The type of the approver for the node. Valid values:
         # 
-        # - `DataWorksProjectRole`: A workspace role
-        # 
-        # - `DataWorksProjectMember`: A workspace member
-        # 
-        # - `TableAdministrator`: A table administrator
-        # 
-        # - `TableOrProjectAdministrator`: A table or workspace administrator
-        # 
-        # - `AliyunResourceOwner`: An Alibaba Cloud account
-        # 
-        # - `MaxComputeRole`: A MaxCompute role
-        # 
-        # - `DLFAdmin`: A DlfLegacy administrator
-        # 
-        # - `DLFNextAdmin`: A DLFNext administrator
-        # 
-        # - `TenantRole`: A tenant role
-        # 
-        # - `EmrAdministrator`: An Emr administrator
-        # 
-        # - `LindormAdministrator`: A Lindorm administrator
-        # 
-        # - `AliyunRamUser`: A RAM user
+        # - DataWorksProjectRole: workspace role
+        # - DataWorksProjectMember: workspace member
+        # - TableAdministrator: table owner
+        # - TableOrProjectAdministrator: table or workspace administrator
+        # - AliyunResourceOwner: Alibaba Cloud account
+        # - MaxComputeRole: MaxCompute role
+        # - DLFAdmin: DlfLegacy administrator
+        # - DLFNextAdmin: DLFNext administrator
+        # - TenantRole: tenant role
+        # - EmrAdministrator: EMR administrator
+        # - LindormAdministrator: Lindorm administrator
+        # - AliyunRamUser: RAM user
         self.account_type = account_type
         # The specified approvers.
         # 
@@ -453,7 +443,7 @@ class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinition(Dar
         self.enabled = enabled
         # The approval policy ID.
         self.id = id
-        # The name of the approval policy.
+        # The approval policy name.
         self.name = name
         # The notification services.
         self.notification_services = notification_services
@@ -597,7 +587,7 @@ class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRule
         scope: str = None,
         type: str = None,
     ):
-        # The expression of the rule condition. Format: `((#type==\\"typeValue\\"))`.
+        # The conditional expression for the policy to take effect, such as `((#type==\"typeValue\"))`.
         self.expression = expression
         # The rule scope. Valid values:
         # 
@@ -715,29 +705,18 @@ class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionAppr
     ):
         # The type of the approver for the node. Valid values:
         # 
-        # - `DataWorksProjectRole`: A workspace role
-        # 
-        # - `DataWorksProjectMember`: A workspace member
-        # 
-        # - `TableAdministrator`: A table administrator
-        # 
-        # - `TableOrProjectAdministrator`: A table or workspace administrator
-        # 
-        # - `AliyunResourceOwner`: An Alibaba Cloud account
-        # 
-        # - `MaxComputeRole`: A MaxCompute role
-        # 
-        # - `DLFAdmin`: A DlfLegacy administrator
-        # 
-        # - `DLFNextAdmin`: A DLFNext administrator
-        # 
-        # - `TenantRole`: A tenant role
-        # 
-        # - `EmrAdministrator`: An Emr administrator
-        # 
-        # - `LindormAdministrator`: A Lindorm administrator
-        # 
-        # - `AliyunRamUser`: A RAM user
+        # - DataWorksProjectRole: workspace role
+        # - DataWorksProjectMember: workspace member
+        # - TableAdministrator: table owner
+        # - TableOrProjectAdministrator: table or workspace administrator
+        # - AliyunResourceOwner: Alibaba Cloud account
+        # - MaxComputeRole: MaxCompute role
+        # - DLFAdmin: DlfLegacy administrator
+        # - DLFNextAdmin: DLFNext administrator
+        # - TenantRole: tenant role
+        # - EmrAdministrator: EMR administrator
+        # - LindormAdministrator: Lindorm administrator
+        # - AliyunRamUser: RAM user
         self.account_type = account_type
         # The specified approvers.
         # 

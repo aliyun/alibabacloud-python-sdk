@@ -12,7 +12,7 @@ class StopTaskInstancesShrinkRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The list of task instance IDs.
+        # The IDs of the task instances to stop. You can specify up to 100 IDs per request. You can obtain the IDs from the `PagingInfo.TaskInstances[].Id` field in the response to [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances).
         self.ids_shrink = ids_shrink
 
     def validate(self):

@@ -11,13 +11,13 @@ class DeleteFolderRequest(DaraModel):
         project_id: int = None,
         project_identifier: str = None,
     ):
-        # The folder ID. You can call the [ListFolders](https://help.aliyun.com/document_detail/173955.html) operation to obtain the folder ID.
+        # The ID of the folder. You can call the [ListFolders](https://help.aliyun.com/document_detail/173955.html) operation to query the ID of the folder.
         # 
         # This parameter is required.
         self.folder_id = folder_id
-        # The DataWorks workspace ID. You can log on to the DataWorks console and go to the workspace configuration page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.
+        # The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to identify the DataWorks workspace for this API call.
         self.project_id = project_id
-        # The name of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.
+        # The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or ProjectId to identify the DataWorks workspace for this API call.
         self.project_identifier = project_identifier
 
     def validate(self):

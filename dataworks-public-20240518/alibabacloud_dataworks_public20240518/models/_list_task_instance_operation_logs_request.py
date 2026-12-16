@@ -12,9 +12,9 @@ class ListTaskInstanceOperationLogsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The date of the operation, accurate to the day. The default value is the current day. You can query operation logs from the past 31 days. Specify the value as a timestamp.
+        # The date for which you want to query operation logs. Specify a UNIX timestamp in milliseconds. The query is performed on a daily basis. By default, the operation logs for the current day are queried. You can query operation logs from the past 31 days.
         self.date = date
-        # The task instance ID.
+        # The ID of the task instance. You can obtain it from the `PagingInfo.TaskInstances[].Id` field in the response of the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
         # 
         # This parameter is required.
         self.id = id

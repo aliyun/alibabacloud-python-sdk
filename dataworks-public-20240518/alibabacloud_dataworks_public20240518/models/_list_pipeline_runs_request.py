@@ -8,6 +8,8 @@ class ListPipelineRunsRequest(DaraModel):
     def __init__(
         self,
         creator: str = None,
+        modify_time_from: int = None,
+        modify_time_to: int = None,
         object_id: str = None,
         page_number: int = None,
         page_size: int = None,
@@ -16,15 +18,19 @@ class ListPipelineRunsRequest(DaraModel):
     ):
         # The creator of the deployment pipeline. This parameter is used as a filter condition.
         self.creator = creator
+        # The lower bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the lower bound. If you do not specify this parameter, the lower bound is not limited. If you specify both this parameter and ModifyTimeTo, the value of this parameter must be less than or equal to the value of ModifyTimeTo. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+        self.modify_time_from = modify_time_from
+        # The upper bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the upper bound. If you do not specify this parameter, the upper bound is not limited. If you specify both this parameter and ModifyTimeFrom, the value of this parameter must be greater than or equal to the value of ModifyTimeFrom. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+        self.modify_time_to = modify_time_to
         # The ID of the deployment object.
         self.object_id = object_id
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
         # 
-        # This parameter specifies the DataWorks workspace for the current API invoke operation.
+        # This parameter specifies the DataWorks workspace in which you invoke the current API.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -32,12 +38,12 @@ class ListPipelineRunsRequest(DaraModel):
         # 
         # Valid values:
         # 
-        # - Init: Initialized.
-        # - Running: Running.
-        # - Success: Succeeded.
-        # - Fail: Failed.
-        # - Termination: Terminated.
-        # - Cancel: Canceled.
+        # - Init: The pipeline is initialized.
+        # - Running: The pipeline is running.
+        # - Success: The pipeline succeeded.
+        # - Fail: The pipeline failed.
+        # - Termination: The pipeline is terminated.
+        # - Cancel: The pipeline is canceled.
         self.status = status
 
     def validate(self):
@@ -50,6 +56,12 @@ class ListPipelineRunsRequest(DaraModel):
             result = _map
         if self.creator is not None:
             result['Creator'] = self.creator
+
+        if self.modify_time_from is not None:
+            result['ModifyTimeFrom'] = self.modify_time_from
+
+        if self.modify_time_to is not None:
+            result['ModifyTimeTo'] = self.modify_time_to
 
         if self.object_id is not None:
             result['ObjectId'] = self.object_id
@@ -72,6 +84,12 @@ class ListPipelineRunsRequest(DaraModel):
         m = m or dict()
         if m.get('Creator') is not None:
             self.creator = m.get('Creator')
+
+        if m.get('ModifyTimeFrom') is not None:
+            self.modify_time_from = m.get('ModifyTimeFrom')
+
+        if m.get('ModifyTimeTo') is not None:
+            self.modify_time_to = m.get('ModifyTimeTo')
 
         if m.get('ObjectId') is not None:
             self.object_id = m.get('ObjectId')

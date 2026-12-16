@@ -10,15 +10,13 @@ class GetTaskRequest(DaraModel):
         id: int = None,
         project_env: str = None,
     ):
-        # The task ID.
+        # The ID of the scheduled task. You can obtain the ID from `PagingInfo.Tasks[].Id` returned by [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks).
         # 
         # This parameter is required.
         self.id = id
-        # The environment of the workspace. Valid values:
-        # 
-        # - Prod: production environment
-        # 
-        # - Dev: development environment
+        # The project environment. Valid values:
+        # - Prod: production
+        # - Dev: development
         self.project_env = project_env
 
     def validate(self):

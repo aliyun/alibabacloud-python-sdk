@@ -15,22 +15,19 @@ class UpdateProjectRoleRequest(DaraModel):
         module_permissions: List[main_models.UpdateProjectRoleRequestModulePermissions] = None,
         project_id: int = None,
     ):
-        # A reserved field.
+        # Reserved field.
         self.client_token = client_token
-        # The unique identifier of the custom role.
+        # The identifier of the custom role in the target workspace. You can call the [ListProjectRoles](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles) operation and obtain the value from `PagingInfo.ProjectRoles[].Code`.
         # 
         # This parameter is required.
         self.code = code
-        # The list of DataWorks module permissions.
+        # The list of DataWorks module permissions to update. For each item, specify the module identifier `ModuleId` and the permission type `PermissionType`.
         # 
         # This parameter is required.
         self.module_permissions = module_permissions
-        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace Management page to obtain the ID.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace management page to obtain the ID.
         # 
-        # 
-        # 
-        # 
-        # This parameter specifies the DataWorks workspace for this API invocation.
+        # This parameter specifies the DataWorks workspace used for this API call.
         # 
         # This parameter is required.
         self.project_id = project_id
@@ -87,20 +84,16 @@ class UpdateProjectRoleRequestModulePermissions(DaraModel):
         module_id: int = None,
         permission_type: str = None,
     ):
-        # The DataWorks module ID. Valid values:
-        # 
-        # 
-        # 
-        # 
+        # The DataWorks module IDs are as follows:
         # - 2: HoloStudio
         # - 3: StreamStudio
-        # - 4: Deploy Management
-        # - 6: Data Protection Umbrella
+        # - 4: Deployment
+        # - 6: Data Security Guard
         # - 7: Data Map
         # - 8: DataService Studio
         # - 9: Data Integration
         # - 10: Data Modeling (DataBlau DDM)
-        # - 11: Data Studio
+        # - 11: DataStudio
         # - 12: Data Quality
         # - 13: Data Governance Center
         # - 14: Operation Center

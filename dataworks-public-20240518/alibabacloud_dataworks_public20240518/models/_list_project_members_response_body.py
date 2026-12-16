@@ -120,13 +120,13 @@ class ListProjectMembersResponseBodyPagingInfoProjectMembers(DaraModel):
     ):
         # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The list of workspace roles assigned to the workspace member.
+        # The list of workspace roles granted to the workspace member.
         self.roles = roles
         # The status of the workspace member. Valid values:
         # 
-        # - Normal: Normal.
+        # - Normal: The member is normal.
         # 
-        # - Forbidden: Disabled.
+        # - Forbidden: The member is disabled.
         self.status = status
         # The DataWorks account ID.
         self.user_id = user_id
@@ -198,9 +198,9 @@ class ListProjectMembersResponseBodyPagingInfoProjectMembersRoles(DaraModel):
         self.name = name
         # The type of the workspace role. Valid values:
         # 
-        # - UserCustom: Custom role.
+        # - UserCustom: custom role.
         # 
-        # - System: System role.
+        # - System: system role.
         self.type = type
 
     def validate(self):

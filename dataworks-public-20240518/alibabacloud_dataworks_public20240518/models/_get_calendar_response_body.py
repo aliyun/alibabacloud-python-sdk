@@ -65,18 +65,20 @@ class GetCalendarResponseBodyCalendar(DaraModel):
         type: str = None,
         version: int = None,
     ):
-        # Specifies whether the calendar applies to all workspaces.
+        # Indicates whether the calendar applies to all workspaces.
         self.all_projects = all_projects
         # The description of the scheduling calendar.
         self.description = description
-        # The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        # The end date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
         self.end_date = end_date
         # The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
+        # 
         # - OneMonthBefore: One month in advance.
         # - OneWeekBefore: One week in advance.
         # - ThreeDaysBefore: Three days in advance.
         self.expiration_reminder = expiration_reminder
         # The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:
+        # 
         # - Normal: Normal scheduling.
         # - Pause: Pause scheduling.
         # - Skip: Dry run.
@@ -88,6 +90,7 @@ class GetCalendarResponseBodyCalendar(DaraModel):
         # The name of the scheduling calendar.
         self.name = name
         # The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
+        # 
         # - Normal: Normal scheduling.
         # - Pause: Pause scheduling.
         # - Skip: Dry run.
@@ -98,9 +101,10 @@ class GetCalendarResponseBodyCalendar(DaraModel):
         self.project_ids = project_ids
         # The date scheduling policy.
         self.schedule_policy = schedule_policy
-        # The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        # The start date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
         self.start_date = start_date
         # The calendar type. Valid values:
+        # 
         # - StrongConstraint: Strongly constrained calendar.
         # - WeakConstraint: Weakly constrained calendar.
         self.type = type
@@ -221,7 +225,7 @@ class GetCalendarResponseBodyCalendarSchedulePolicy(DaraModel):
     ):
         # The list of normal scheduling dates.
         self.normal_dates = normal_dates
-        # The list of non-scheduling dates. Tasks perform dry runs on these dates.
+        # The list of non-scheduling dates. Nodes perform dry runs on these dates.
         self.skip_dates = skip_dates
 
     def validate(self):

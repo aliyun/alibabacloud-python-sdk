@@ -20,13 +20,13 @@ class UpdateUdfFileRequest(DaraModel):
         return_value: str = None,
         udf_description: str = None,
     ):
-        # The name of the class where the function is defined, which corresponds to the class name in the create function form.
+        # The name of the class where the function is defined. This parameter corresponds to the class name in the create function form.
         # 
         # This parameter is required.
         self.class_name = class_name
-        # The command format used to call the function, which corresponds to the command format in the create function form.
+        # The command format used to call the function. This parameter corresponds to the command format in the create function form.
         self.cmd_description = cmd_description
-        # The call example of the function, which corresponds to the example in the create function form.
+        # The call example of the function. This parameter corresponds to the example in the create function form.
         self.example = example
         # The path of the folder where the function file is located.
         self.file_folder_path = file_folder_path
@@ -38,21 +38,19 @@ class UpdateUdfFileRequest(DaraModel):
         # 
         # This parameter is required.
         self.function_type = function_type
-        # The description of the input parameters for the function, which corresponds to the parameter description in the create function form.
+        # The description of the function\"s input parameters. This corresponds to the parameter description in the function creation form.
         self.parameter_description = parameter_description
-        # The ID of the DataWorks workspace. You can view the ID on the Workspace Management page by clicking the Settings icon in the upper-right corner.
+        # The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.
         self.project_id = project_id
-        # The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the Data Studio page.
-        # 
-        # You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.
+        # The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.
         self.project_identifier = project_identifier
-        # The list of resource names referenced by the function. Separate multiple resource names with commas (,). This corresponds to the resources in the create function form.
+        # The list of resource names referenced by the function. Separate multiple resource names with commas (,). This parameter corresponds to the resources in the create function form.
         # 
         # This parameter is required.
         self.resources = resources
-        # The description of the return value of the function, which corresponds to the return value in the create function form.
+        # The description of the return value of the function. This parameter corresponds to the return value in the create function form.
         self.return_value = return_value
-        # The description of the function purpose, which corresponds to the description in the create function form.
+        # The description of the function purpose. This parameter corresponds to the description in the create function form.
         self.udf_description = udf_description
 
     def validate(self):

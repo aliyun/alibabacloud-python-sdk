@@ -13,7 +13,7 @@ class UploadAgentSessionFileResponseBody(DaraModel):
         json_rpc_response: main_models.UploadAgentSessionFileResponseBodyJsonRpcResponse = None,
         request_id: str = None,
     ):
-        # The JSON-RPC response. Returns Result on success and Error on protocol errors.
+        # The JSON-RPC response. Returns Result upon success and Error upon a protocol error.
         self.json_rpc_response = json_rpc_response
         # The server correlation ID for the current request. You can provide this value for troubleshooting.
         self.request_id = request_id
@@ -55,15 +55,15 @@ class UploadAgentSessionFileResponseBodyJsonRpcResponse(DaraModel):
         result: main_models.UploadAgentSessionFileResponseBodyJsonRpcResponseResult = None,
         timestamp: int = None,
     ):
-        # The JSON-RPC fault message. This field is not returned on success.
+        # The JSON-RPC fault message. This field is not returned upon success.
         self.error = error
-        # The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as is.
+        # The JSON-RPC correlation ID for the current request. It is passed by the caller and returned exactly as passed.
         self.id = id
         # The JSON-RPC protocol version.
         self.jsonrpc = jsonrpc
-        # Issues the staged upload URL or returns the attachment information after writing to the instance.
+        # Issues a staged upload URL or returns the attachment information after the file is written to the instance.
         self.result = result
-        # The response time as a UNIX timestamp in milliseconds.
+        # The response time, represented as a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
 
     def validate(self):
@@ -125,17 +125,17 @@ class UploadAgentSessionFileResponseBodyJsonRpcResponseResult(DaraModel):
         size: int = None,
         upload_id: str = None,
     ):
-        # The attachment identifier.
+        # The ID of the attachment.
         self.id = id
         # The original file name.
         self.name = name
-        # The relative path in the session working directory.
+        # The relative path in the working directory of the session.
         self.relative_path = relative_path
-        # The time-limited object storage signature returned by prepare.
+        # The time-limited Object Storage Service (OSS) signature returned by the prepare stage.
         self.signature = signature
-        # The number of file bytes saved in the instance.
+        # The number of bytes of the file saved in the instance.
         self.size = size
-        # The staged upload identifier issued by prepare.
+        # The staged upload ID issued by the prepare stage.
         self.upload_id = upload_id
 
     def validate(self):
@@ -197,11 +197,11 @@ class UploadAgentSessionFileResponseBodyJsonRpcResponseResultSignature(DaraModel
         headers: Dict[str, str] = None,
         url: str = None,
     ):
-        # The expiration time of the current upload signature in ISO 8601 UTC string format. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object has been deleted.
+        # The expiration time of the current upload signature, represented as an ISO 8601 UTC string. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object is deleted.
         self.expires_at = expires_at
-        # All signed request headers that must be included in the PUT request. The names and values must be used exactly as provided. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.
+        # All signed request headers that must be included in the PUT request. The names and values must be used exactly as returned. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.
         self.headers = headers
-        # The complete signed HTTPS PUT URL returned by prepare, which must be used exactly as provided for the upload. The example displayed for this field does not contain a valid signature. The actual request must use the complete signed URL returned by the current prepare call.
+        # The complete signed HTTPS PUT URL returned by the prepare stage. It must be used exactly as returned for the upload. The example displayed for this field does not contain a valid signature. For actual requests, use the value returned in the current call.
         self.url = url
 
     def validate(self):

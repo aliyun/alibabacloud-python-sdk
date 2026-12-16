@@ -12,7 +12,7 @@ class UpdateCalendarResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The updated version number.
+        # The updated version number. The version number increments by 1 after each successful update. You can call the [ListCalendarVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendarVersions) operation to query the version history.
         self.version = version
 
     def validate(self):

@@ -22,33 +22,33 @@ class CreateServerIdeInstanceRequest(DaraModel):
         user_command: main_models.CreateServerIdeInstanceRequestUserCommand = None,
         user_vpc: main_models.CreateServerIdeInstanceRequestUserVpc = None,
     ):
-        # The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+        # The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
         self.credential_config = credential_config
-        # The number of CUs used by the instance.
+        # The number of compute units (CUs) used by the instance.
         self.cu = cu
-        # The list of datasets mounted to the instance.
+        # The datasets mounted to the instance.
         self.datasets = datasets
-        # The image ID. You can call ListServerIdeImages to obtain the image ID.
+        # The image ID. You can call the ListServerIdeImages operation to obtain the image ID.
         self.image_id = image_id
-        # The image URL. This parameter is required when you use a non-official DataWorks image.
+        # The image URL. Specify this parameter when you use an image other than an official DataWorks image.
         self.image_url = image_url
         # The name of the personal development environment instance.
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.
+        # The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.
         self.owner = owner
         # The DataWorks workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+        # The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
-        # The user command configuration to be executed when the instance starts.
+        # The configuration for user commands to run when the instance starts.
         self.user_command = user_command
-        # The Virtual Private Cloud (VPC) configuration used by the instance.
+        # The virtual private cloud (VPC) configuration used by the instance.
         self.user_vpc = user_vpc
 
     def validate(self):
@@ -156,7 +156,7 @@ class CreateServerIdeInstanceRequestUserVpc(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The list of port forwarding configurations.
+        # The port forwarding configurations.
         self.forward_infos = forward_infos
         # The security group ID.
         self.security_group_id = security_group_id
@@ -224,17 +224,17 @@ class CreateServerIdeInstanceRequestUserVpcForwardInfos(DaraModel):
         nat_gateway_id: str = None,
         sshpublic_key: str = None,
     ):
-        # The list of access types.
+        # The access types.
         self.access_type = access_type
-        # The name of the target container.
+        # The name of the destination container.
         self.container_name = container_name
-        # The instance ID of the public Elastic IP Address (EIP).
+        # The instance ID of the elastic IP address (EIP).
         self.eip_allocation_id = eip_allocation_id
-        # Specifies whether to enable this port forwarding configuration.
+        # Specifies whether to enable the port forwarding configuration.
         self.enable = enable
         # The mapped public port.
         self.external_port = external_port
-        # The target port in the instance container.
+        # The destination port in the instance container.
         self.forward_port = forward_port
         # The name of the port forwarding configuration.
         self.name = name
@@ -316,7 +316,7 @@ class CreateServerIdeInstanceRequestUserCommand(DaraModel):
         self,
         on_start: main_models.CreateServerIdeInstanceRequestUserCommandOnStart = None,
     ):
-        # The command configuration to be executed after the instance starts.
+        # The configuration for the command to run after the instance starts.
         self.on_start = on_start
 
     def validate(self):
@@ -346,7 +346,7 @@ class CreateServerIdeInstanceRequestUserCommandOnStart(DaraModel):
         self,
         content: str = None,
     ):
-        # The command content to be executed after the instance starts. The maximum length is 1024 characters.
+        # The command to run after the instance starts. The command can be up to 1,024 characters long.
         self.content = content
 
     def validate(self):
@@ -387,7 +387,7 @@ class CreateServerIdeInstanceRequestDatasets(DaraModel):
         self.mount_path = mount_path
         # Specifies whether to mount the dataset in read-only mode.
         self.read_only = read_only
-        # The URI of the storage service directory for direct mounting.
+        # The URI of the storage service directory used for direct mounting.
         self.uri = uri
         # The dataset version number.
         self.version = version
@@ -449,9 +449,9 @@ class CreateServerIdeInstanceRequestCredentialConfig(DaraModel):
         configs: List[main_models.CreateServerIdeInstanceRequestCredentialConfigConfigs] = None,
         enable: bool = None,
     ):
-        # The environment variable role key.
+        # The key of the environment variable role.
         self.aliyun_env_role_key = aliyun_env_role_key
-        # The list of credential configurations.
+        # The credential configurations.
         self.configs = configs
         # Specifies whether to enable credential injection.
         self.enable = enable
@@ -505,11 +505,9 @@ class CreateServerIdeInstanceRequestCredentialConfigConfigs(DaraModel):
     ):
         # The identifier key of the credential configuration.
         self.key = key
-        # The list of roles in the credential configuration.
+        # The roles in the credential configuration.
         self.roles = roles
-        # The credential configuration type. Valid values:
-        # - Role: single role assumption.
-        # - RoleChain: role chain assumption.
+        # The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).
         self.type = type
 
     def validate(self):
@@ -561,17 +559,15 @@ class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles(DaraModel):
         role_type: str = None,
         user_info: main_models.CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo = None,
     ):
-        # The Alibaba Cloud account ID of the principal that owns the role to be assumed.
+        # The Alibaba Cloud account ID of the entity to which the assumed role belongs.
         self.assume_role_for = assume_role_for
         # The policy used to further restrict the permissions of the role.
         self.policy = policy
         # The Alibaba Cloud Resource Name (ARN) of the RAM role.
         self.role_arn = role_arn
-        # The role assumption type. Valid values:
-        # - service: assumed by a service.
-        # - user: assumed by a user.
+        # The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).
         self.role_type = role_type
-        # The information about the proxied user.
+        # The information of the proxied user.
         self.user_info = user_info
 
     def validate(self):
@@ -628,10 +624,7 @@ class CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo(DaraMod
     ):
         # The account ID of the proxied user.
         self.id = id
-        # The user type. Valid values:
-        # - customer: Alibaba Cloud account.
-        # - sub: RAM user.
-        # - AssumedRoleUser: RAM role.
+        # The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).
         self.type = type
 
     def validate(self):

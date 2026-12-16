@@ -10,11 +10,11 @@ class PublishImageRequest(DaraModel):
         id: str = None,
         process_id: str = None,
     ):
-        # The image ID.
+        # The ID of the image.
         # 
         # This parameter is required.
         self.id = id
-        # The ID of the image publishing execution, which is used as an idempotency token.
+        # The image publication execution ID, which is used as an idempotency token.
         self.process_id = process_id
 
     def validate(self):

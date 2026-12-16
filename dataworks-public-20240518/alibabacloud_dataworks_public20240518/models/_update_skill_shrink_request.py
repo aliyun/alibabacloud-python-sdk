@@ -12,27 +12,30 @@ class UpdateSkillShrinkRequest(DaraModel):
         expected_version: int = None,
         extra_shrink: str = None,
         name: str = None,
+        publish_immediately: bool = None,
         skill_md_override: str = None,
         version_note: str = None,
         visibility_scope_shrink: str = None,
     ):
-        # The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.
+        # The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.
         self.bundle_url = bundle_url
-        # The Skill description.
+        # The description of the skill.
         self.description = description
         # The expected version number for optimistic locking. If not specified, the update is based on the current highest version.
         self.expected_version = expected_version
-        # The extended metadata (key-value pairs).
+        # The extended metadata as key-value pairs.
         self.extra_shrink = extra_shrink
-        # The name of the Skill to update.
+        # The name of the skill to update.
         # 
         # This parameter is required.
         self.name = name
-        # The SKILL.md body content. Mutually exclusive with BundleUrl.
+        # Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.
+        self.publish_immediately = publish_immediately
+        # The body of SKILL.md. Mutually exclusive with BundleUrl.
         self.skill_md_override = skill_md_override
         # The version note.
         self.version_note = version_note
-        # The visibility scope. The corresponding field is used based on the visibility level.
+        # The visibility scope. The corresponding fields are used based on the visibility level.
         self.visibility_scope_shrink = visibility_scope_shrink
 
     def validate(self):
@@ -57,6 +60,9 @@ class UpdateSkillShrinkRequest(DaraModel):
 
         if self.name is not None:
             result['Name'] = self.name
+
+        if self.publish_immediately is not None:
+            result['PublishImmediately'] = self.publish_immediately
 
         if self.skill_md_override is not None:
             result['SkillMdOverride'] = self.skill_md_override
@@ -85,6 +91,9 @@ class UpdateSkillShrinkRequest(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('PublishImmediately') is not None:
+            self.publish_immediately = m.get('PublishImmediately')
 
         if m.get('SkillMdOverride') is not None:
             self.skill_md_override = m.get('SkillMdOverride')

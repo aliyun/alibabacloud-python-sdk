@@ -13,7 +13,7 @@ class TestDataSourceConnectivityResponseBody(DaraModel):
         connectivity: main_models.TestDataSourceConnectivityResponseBodyConnectivity = None,
         request_id: str = None,
     ):
-        # The details of the connectivity test.
+        # The connectivity details.
         self.connectivity = connectivity
         # The request ID.
         self.request_id = request_id
@@ -53,11 +53,15 @@ class TestDataSourceConnectivityResponseBodyConnectivity(DaraModel):
         connect_state: str = None,
         detail_logs: List[main_models.TestDataSourceConnectivityResponseBodyConnectivityDetailLogs] = None,
     ):
-        # The error message returned if the connectivity test fails. No such a message is returned if the connectivity test is successful.
+        # The detailed description when the connectivity test fails. This message is not returned when the connectivity test succeeds.
         self.connect_message = connect_message
-        # The result of the connectivity test. Valid values: Connectable: The network can be connected. ConfigError: The network can be connected, but the configurations are incorrect. Unreachable: The network cannot be connected. Unsupport: The scenario is not supported. For example, the desired resource group is being initialized.
+        # The connectivity status after the test. Valid values:
+        # - Connectable: The data source is reachable.
+        # - ConfigError: The network is reachable, but the configuration is incorrect.
+        # - Unreachable: The data source is unreachable.
+        # - Unsupport: Other unsupported scenarios, such as the resource group being initialized.
         self.connect_state = connect_state
-        # The detailed logs of each step in the connectivity test.
+        # The detailed logs for each stage of the connectivity test.
         self.detail_logs = detail_logs
 
     def validate(self):
@@ -110,11 +114,11 @@ class TestDataSourceConnectivityResponseBodyConnectivityDetailLogs(DaraModel):
     ):
         # The code of the test item.
         self.code = code
-        # The end time of a step.
+        # The end time of the step. The value is a 13-digit number, such as 1730217604002.
         self.end_time = end_time
-        # The name of the step.
+        # The name of the test step.
         self.message = message
-        # The start time of a step.
+        # The start time of the step. The value is a 13-digit number, such as 1730217600001.
         self.start_time = start_time
 
     def validate(self):

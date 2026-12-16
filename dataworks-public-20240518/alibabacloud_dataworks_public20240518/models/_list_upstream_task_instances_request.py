@@ -11,7 +11,7 @@ class ListUpstreamTaskInstancesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The instance ID.
+        # The task instance ID.
         # 
         # This parameter is required.
         self.id = id

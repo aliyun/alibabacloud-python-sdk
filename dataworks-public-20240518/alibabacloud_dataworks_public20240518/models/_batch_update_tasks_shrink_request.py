@@ -10,9 +10,9 @@ class BatchUpdateTasksShrinkRequest(DaraModel):
         comment: str = None,
         tasks_shrink: str = None,
     ):
-        # The remarks.
+        # The comment.
         self.comment = comment
-        # The list of tasks.
+        # The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
         self.tasks_shrink = tasks_shrink
 
     def validate(self):

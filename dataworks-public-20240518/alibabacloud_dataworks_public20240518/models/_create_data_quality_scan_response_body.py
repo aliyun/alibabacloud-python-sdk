@@ -10,7 +10,7 @@ class CreateDataQualityScanResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The ID of the created data source sharing rule, which is the unique identifier of the data source sharing rule.
+        # The ID of the created data quality monitor.
         self.id = id
         # The request ID.
         self.request_id = request_id

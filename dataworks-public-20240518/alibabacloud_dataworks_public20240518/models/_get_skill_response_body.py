@@ -13,9 +13,9 @@ class GetSkillResponseBody(DaraModel):
         request_id: str = None,
         skill: main_models.GetSkillResponseBodySkill = None,
     ):
-        # The unique ID for the request.
+        # The request ID.
         self.request_id = request_id
-        # The returned Skill object.
+        # The skill.
         self.skill = skill
 
     def validate(self):
@@ -57,29 +57,41 @@ class GetSkillResponseBodySkill(DaraModel):
         gmt_modified_time: str = None,
         modifier_id: str = None,
         name: str = None,
+        published_version: int = None,
+        skill_id: str = None,
+        skill_version: int = None,
+        status: str = None,
         visibility: str = None,
         visibility_scope: main_models.GetSkillResponseBodySkillVisibilityScope = None,
     ):
-        # **The content of the SKILL.md file.**
+        # **The SKILL.md body.**
         self.body = body
-        # A temporary download link for `bundle.zip`, which does not require authentication and will expire.
+        # The download URL for bundle.zip. This is a temporary URL that does not require authentication and expires after a certain period.
         self.bundle_url = bundle_url
-        # The ID of the user who created the Skill.
+        # The creator ID.
         self.creator_id = creator_id
-        # **The Skill description.**
+        # **The skill description.**
         self.description = description
-        # The time the Skill was created, provided as a UNIX timestamp in milliseconds.
+        # The creation time. The value is a 13-digit millisecond UNIX timestamp returned as a string.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # The time the Skill was last modified, provided as a UNIX timestamp in milliseconds.
+        # The last modification time. The value is a 13-digit millisecond UNIX timestamp returned as a string.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # The ID of the user who last modified the Skill.
+        # The last modifier ID.
         self.modifier_id = modifier_id
-        # **The name of the Skill.**
+        # **The skill name.**
         self.name = name
+        # The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.
+        self.published_version = published_version
+        # The stable resource identifier of the skill.
+        self.skill_id = skill_id
+        # The integer definition version retrieved in this request. If no historical version is specified, this value is used as the ExpectedVersion for the next UpdateSkill call.
+        self.skill_version = skill_version
+        # The status of the retrieved skill. To determine whether the current draft is consistent with the published version, check both SkillVersion and PublishedVersion.
+        self.status = status
         # **The visibility level.**
         self.visibility = visibility
         # **The visibility scope.**
@@ -118,6 +130,18 @@ class GetSkillResponseBodySkill(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.published_version is not None:
+            result['PublishedVersion'] = self.published_version
+
+        if self.skill_id is not None:
+            result['SkillId'] = self.skill_id
+
+        if self.skill_version is not None:
+            result['SkillVersion'] = self.skill_version
+
+        if self.status is not None:
+            result['Status'] = self.status
+
         if self.visibility is not None:
             result['Visibility'] = self.visibility
 
@@ -152,6 +176,18 @@ class GetSkillResponseBodySkill(DaraModel):
         if m.get('Name') is not None:
             self.name = m.get('Name')
 
+        if m.get('PublishedVersion') is not None:
+            self.published_version = m.get('PublishedVersion')
+
+        if m.get('SkillId') is not None:
+            self.skill_id = m.get('SkillId')
+
+        if m.get('SkillVersion') is not None:
+            self.skill_version = m.get('SkillVersion')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
         if m.get('Visibility') is not None:
             self.visibility = m.get('Visibility')
 
@@ -167,9 +203,9 @@ class GetSkillResponseBodySkillVisibilityScope(DaraModel):
         project_ids: List[str] = None,
         user_ids: List[str] = None,
     ):
-        # **A list of project IDs that can access the Skill.**
+        # **The list of visible project IDs.**
         self.project_ids = project_ids
-        # A list of user IDs that can access the Skill.
+        # The list of visible user IDs.
         self.user_ids = user_ids
 
     def validate(self):

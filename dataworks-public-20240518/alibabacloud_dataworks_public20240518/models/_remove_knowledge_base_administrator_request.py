@@ -14,7 +14,7 @@ class RemoveKnowledgeBaseAdministratorRequest(DaraModel):
         # 
         # This parameter is required.
         self.administrator_user_id = administrator_user_id
-        # The ID of the knowledge base.
+        # The knowledge base ID.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id

@@ -82,9 +82,9 @@ class ListKnowledgeBaseAdministratorsResponseBodyData(DaraModel):
     ):
         # The administrators on the current page, excluding the owner.
         self.knowledge_base_administrators = knowledge_base_administrators
-        # The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
+        # The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
         self.max_results = max_results
-        # The cursor for the next page. If no subsequent pages exist, null is returned.
+        # The pagination token for the next page. If no subsequent pages exist, null is returned.
         self.next_token = next_token
 
     def validate(self):
@@ -135,9 +135,9 @@ class ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators
         knowledge_base_id: str = None,
         user_id: str = None,
     ):
-        # The creation time of the record, represented as a UNIX timestamp in milliseconds.
+        # The time when the record was created, represented as a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The display name of the user. This field is optional and is not used to verify the user’s identity.
+        # The display name of the user. This parameter is optional and is not used to identify the user.
         self.display_name = display_name
         # The ID of the knowledge base.
         self.knowledge_base_id = knowledge_base_id

@@ -18,11 +18,11 @@ class UpdateKnowledgeSourceRequest(DaraModel):
         project: main_models.UpdateKnowledgeSourceRequestProject = None,
         source_id: str = None,
     ):
-        # The complete configuration for Type=DATA_SOURCE.
+        # The full configuration for Type=DATA_SOURCE.
         self.data_source = data_source
         # The new description.
         self.description = description
-        # The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+        # The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
         self.document = document
         # The ID of the knowledge base to which the source belongs.
         # 
@@ -30,9 +30,9 @@ class UpdateKnowledgeSourceRequest(DaraModel):
         self.knowledge_base_id = knowledge_base_id
         # The new name.
         self.name = name
-        # The complete configuration for Type=PROJECT.
+        # The full configuration for Type=PROJECT.
         self.project = project
-        # The source ID.
+        # The ID of the source.
         # 
         # This parameter is required.
         self.source_id = source_id
@@ -107,9 +107,9 @@ class UpdateKnowledgeSourceRequestProject(DaraModel):
         env_type: str = None,
         project_id: int = None,
     ):
-        # Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+        # Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
         self.env_type = env_type
-        # The DataWorks workspace ID, which is used to locate the source.
+        # The ID of the DataWorks workspace. This field is used to locate the source.
         self.project_id = project_id
 
     def validate(self):
@@ -148,17 +148,17 @@ class UpdateKnowledgeSourceRequestDocument(DaraModel):
         we_com: main_models.UpdateKnowledgeSourceRequestDocumentWeCom = None,
         yuque: main_models.UpdateKnowledgeSourceRequestDocumentYuque = None,
     ):
-        # The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+        # The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
         self.connector_type = connector_type
-        # The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+        # Present only when the connector type is DingTalk.
         self.ding_talk = ding_talk
-        # The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+        # Present only when the connector type is Feishu.
         self.feishu = feishu
-        # The Lark configuration. This parameter is present only when the connector type is LARK.
+        # Present only when the connector type is Lark.
         self.lark = lark
-        # The WeCom configuration. This parameter is present only when the connector type is WECOM.
+        # Present only when the connector type is WeCom.
         self.we_com = we_com
-        # The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+        # Present only when the connector type is Yuque.
         self.yuque = yuque
 
     def validate(self):
@@ -272,7 +272,7 @@ class UpdateKnowledgeSourceRequestDocumentYuqueTeams(DaraModel):
         self.host = host
         # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
-        # The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.
+        # The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.
         self.token = token
 
     def validate(self):
@@ -314,9 +314,9 @@ class UpdateKnowledgeSourceRequestDocumentWeCom(DaraModel):
         bot_secret: str = None,
         space_ids: List[str] = None,
     ):
-        # The WeCom bot ID.
+        # The ID of the WeCom bot.
         self.bot_id = bot_id
-        # The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.
+        # The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.
         self.bot_secret = bot_secret
         # The IDs of the shared spaces selected for the WeCom connector.
         self.space_ids = space_ids
@@ -360,9 +360,9 @@ class UpdateKnowledgeSourceRequestDocumentLark(DaraModel):
         app_secret: str = None,
         source_urls: List[str] = None,
     ):
-        # The application ID of Feishu or Lark. This is not the AppSecret.
+        # The ID of the Feishu or Lark application. This is not the AppSecret.
         self.app_id = app_id
-        # The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+        # The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
         self.app_secret = app_secret
         # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
@@ -406,9 +406,9 @@ class UpdateKnowledgeSourceRequestDocumentFeishu(DaraModel):
         app_secret: str = None,
         source_urls: List[str] = None,
     ):
-        # The application ID of Feishu or Lark. This is not the AppSecret.
+        # The ID of the Feishu or Lark application. This is not the AppSecret.
         self.app_id = app_id
-        # The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+        # The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
         self.app_secret = app_secret
         # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
@@ -451,7 +451,7 @@ class UpdateKnowledgeSourceRequestDocumentDingTalk(DaraModel):
         mcp_key: str = None,
         source_urls: List[str] = None,
     ):
-        # The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
+        # The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.
         self.mcp_key = mcp_key
         # The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         self.source_urls = source_urls
@@ -487,7 +487,7 @@ class UpdateKnowledgeSourceRequestDataSource(DaraModel):
         self,
         data_source_id: int = None,
     ):
-        # The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+        # The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
         self.data_source_id = data_source_id
 
     def validate(self):

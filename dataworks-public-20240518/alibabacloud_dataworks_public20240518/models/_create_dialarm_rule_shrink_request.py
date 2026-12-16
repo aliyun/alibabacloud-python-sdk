@@ -16,22 +16,22 @@ class CreateDIAlarmRuleShrinkRequest(DaraModel):
         notification_settings_shrink: str = None,
         trigger_conditions_shrink: str = None,
     ):
-        # The idempotency parameter.
+        # The idempotency token.
         self.client_token = client_token
-        # The task ID associated with the alert rule.
+        # The ID of the task with which the alert rule is associated.
         # 
         # This parameter is required.
         self.dijob_id = dijob_id
-        # The description of the alert rule.
+        # The description.
         self.description = description
-        # Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+        # Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
         self.enabled = enabled
         # The alert metric type. Valid values:
-        # - Heartbeat: task status alert.
-        # - FailoverCount: failover count alert.
-        # - Delay: task latency alert.
-        # - DdlReport: DDL notification.
-        # - ResourceUtilization: resource group utilization.
+        # - Heartbeat: task status alert
+        # - FailoverCount: failover count alert
+        # - Delay: task latency alert
+        # - DdlReport: DDL notification
+        # - ResourceUtilization: resource group utilization
         # 
         # This parameter is required.
         self.metric_type = metric_type

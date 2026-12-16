@@ -33,9 +33,9 @@ class CreateImageRequest(DaraModel):
         self.acr_associated_vpc_id = acr_associated_vpc_id
         # The ACR instance ID. This parameter is required if you reference an ACR image.
         self.acr_instance_id = acr_instance_id
-        # The build configuration of the image.
+        # The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.
         self.build_config = build_config
-        # The client token that is used to ensure idempotence.
+        # The client token for idempotence.
         # 
         # This parameter is required.
         self.client_token = client_token
@@ -53,10 +53,9 @@ class CreateImageRequest(DaraModel):
         # 
         # This parameter is required.
         self.namespace = namespace
-        # The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.
+        # The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.
         self.provider_image_id = provider_image_id
-        # The reference data type of the image. Valid values:
-        # 
+        # The reference type of the image. Valid values:
         # - ACR: ACR image repository.
         # - DataWorks: DataWorks official image.
         # 
@@ -181,7 +180,7 @@ class CreateImageRequestSupported(DaraModel):
         task_types: List[str] = None,
     ):
         # The sub-module of the image. Valid values:
-        # - Scheduler: Data Studio.
+        # - Scheduler: DataStudio.
         self.module = module
         # The list of task types supported by the image.
         self.task_types = task_types
@@ -220,7 +219,7 @@ class CreateImageRequestBuildConfig(DaraModel):
     ):
         # The build type.
         self.build_type = build_type
-        # The list of pre-installation execution scripts.
+        # The list of pre-installation scripts. This parameter is required and must be a non-empty array when BuildType is set to PackageInstallation.
         self.package_installation_scripts = package_installation_scripts
 
     def validate(self):
@@ -263,9 +262,9 @@ class CreateImageRequestBuildConfigPackageInstallationScripts(DaraModel):
         content: str = None,
         type: str = None,
     ):
-        # The content of the script. If the content is a list of installation package names, separate the names with commas (,).
+        # The content of the script. When you specify package names, separate multiple package names with commas (,). To find the supported package names for a specific type, log on to the DataWorks console in the target region, go to the Image Management page, and view the package drop-down list when you create a custom image. For more information, see [Custom image](https://www.alibabacloud.com/help/en/dataworks/user-guide/custom-image/). If an unsupported package name is specified, error code 100701 (Not supported package name) is returned.
         self.content = content
-        # The type of the script.
+        # The script type. Specify the value with the exact capitalization as the enumerated value. When you construct a request based on the response of an image query operation, use the corresponding enumerated value. For example, write PYTHON3 as Python3.
         self.type = type
 
     def validate(self):

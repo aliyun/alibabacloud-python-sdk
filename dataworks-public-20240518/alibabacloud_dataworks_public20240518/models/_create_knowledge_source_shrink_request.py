@@ -18,11 +18,11 @@ class CreateKnowledgeSourceShrinkRequest(DaraModel):
     ):
         # The client token used to ensure idempotence.
         self.client_token = client_token
-        # The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+        # The data source configuration. Required when Type is set to DATA_SOURCE.
         self.data_source_shrink = data_source_shrink
         # The description.
         self.description = description
-        # The document configuration. This parameter is required when Type is set to DOCUMENT.
+        # The document configuration. Required when Type is set to DOCUMENT.
         self.document_shrink = document_shrink
         # The ID of the knowledge base.
         # 
@@ -32,9 +32,9 @@ class CreateKnowledgeSourceShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The project configuration. This parameter is required when Type is set to PROJECT.
+        # The project configuration. Required when Type is set to PROJECT.
         self.project_shrink = project_shrink
-        # The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+        # The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
         # 
         # This parameter is required.
         self.type = type

@@ -19,7 +19,7 @@ class GrantKnowledgeBaseRetrievalRequest(DaraModel):
         # 
         # This parameter is required.
         self.principal_id = principal_id
-        # The type of the principal that receives the share. This parameter is optional and defaults to USER. Currently, only USER is supported.
+        # The type of principal receiving the share. This field is optional and defaults to `USER`, the only supported value in the initial release.
         self.principal_type = principal_type
 
     def validate(self):

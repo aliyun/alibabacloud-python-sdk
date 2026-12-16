@@ -13,7 +13,7 @@ class GetDataQualityAlertRuleResponseBody(DaraModel):
         data_quality_alert_rule: main_models.GetDataQualityAlertRuleResponseBodyDataQualityAlertRule = None,
         request_id: str = None,
     ):
-        # Data quality monitoring alert rules.
+        # The data quality alert rule.
         self.data_quality_alert_rule = data_quality_alert_rule
         # The request ID.
         self.request_id = request_id
@@ -55,15 +55,15 @@ class GetDataQualityAlertRuleResponseBodyDataQualityAlertRule(DaraModel):
         project_id: int = None,
         target: main_models.GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget = None,
     ):
-        # Alert conditions of the data quality monitoring alert rule.
+        # The alert condition of the data quality alert rule.
         self.condition = condition
-        # The ID of the data quality monitoring alert rule.
+        # The ID of the data quality alert rule.
         self.id = id
-        # Alert notification settings.
+        # The alert notification configuration.
         self.notification = notification
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The monitored target of the data quality monitoring alert rule.
+        # The target of the data quality alert rule.
         self.target = target
 
     def validate(self):
@@ -121,9 +121,9 @@ class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget(DaraModel):
         ids: List[int] = None,
         type: str = None,
     ):
-        # The list of monitored target IDs.
+        # The list of data quality monitoring IDs associated with this alert rule. The list contains one ID.
         self.ids = ids
-        # The type of the monitored target. Only `DataQualityScan` is supported.
+        # The type of the monitored object. Only `DataQualityScan` is supported.
         self.type = type
 
     def validate(self):
@@ -158,9 +158,9 @@ class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification(DaraMo
         channels: List[str] = None,
         receivers: List[main_models.GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers] = None,
     ):
-        # In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+        # The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
         self.channels = channels
-        # The alert recipients.
+        # The list of recipients for this alert rule. The list contains one recipient.
         self.receivers = receivers
 
     def validate(self):
@@ -204,27 +204,19 @@ class GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceive
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+        # The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
         self.extension = extension
-        # The type of alert recipients.
-        # 
+        # The type of the alert recipient. Valid values:
         # - ShiftSchedule
-        # 
         # - WebhookUrl
-        # 
         # - FeishuUrl
-        # 
         # - TaskOwner
-        # 
         # - WeixinUrl
-        # 
         # - DingdingUrl
-        # 
         # - DataQualityScanOwner
-        # 
         # - AliUid
         self.receiver_type = receiver_type
-        # The value of alert recipients.
+        # The value of the alert recipient.
         self.receiver_values = receiver_values
 
     def validate(self):

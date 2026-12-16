@@ -13,9 +13,9 @@ class ListDataQualityTemplatesRequest(DaraModel):
         page_size: int = None,
         project_id: int = None,
     ):
-        # The catalog path to which the data quality template belongs.
+        # The directory path where the template is located. Directory levels are separated by a forward slash (/). If specified, only templates in the specified directory are queried.
         self.catalog = catalog
-        # The template rule name for fuzzy match.
+        # The keyword for fuzzy matching the template rule name.
         self.name = name
         # The page number. Default value: 1.
         self.page_number = page_number

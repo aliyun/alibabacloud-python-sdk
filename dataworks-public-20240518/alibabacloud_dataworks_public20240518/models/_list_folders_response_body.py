@@ -17,7 +17,7 @@ class ListFoldersResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The list of folders that meet the specified conditions.
+        # The list of folders that meet the query conditions.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -25,7 +25,7 @@ class ListFoldersResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. You can use this ID to troubleshoot issues.
+        # The request ID. You can use the ID to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
         # 

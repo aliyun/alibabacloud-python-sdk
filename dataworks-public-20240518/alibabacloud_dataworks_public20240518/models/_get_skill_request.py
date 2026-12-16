@@ -9,7 +9,7 @@ class GetSkillRequest(DaraModel):
         self,
         name: str = None,
     ):
-        # The unique name of the Skill.
+        # The name of the skill to retrieve.
         # 
         # This parameter is required.
         self.name = name

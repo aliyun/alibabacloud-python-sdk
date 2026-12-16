@@ -15,7 +15,7 @@ class GetFolderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Details about the folder.
+        # The details of the folder.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -23,13 +23,12 @@ class GetFolderResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. Used for troubleshooting when errors occur.
+        # The request ID. You can use this ID to troubleshoot issues when an error occurs.
         self.request_id = request_id
         # Indicates whether the call was successful.
         # 
-        # - **true**
-        # 
-        # - **false**
+        # - **true**: The call was successful.
+        # - **false**: The call failed.
         self.success = success
 
     def validate(self):

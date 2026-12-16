@@ -13,19 +13,19 @@ class ListTaskOperationLogsRequest(DaraModel):
         page_size: int = None,
         project_env: str = None,
     ):
-        # The operation date, accurate to the day. Default value: the current day. Only operation logs from the past 31 days can be queried. The value is a timestamp.
+        # The date for which you want to query operation logs. Specify a UNIX timestamp in milliseconds. The query is performed on a daily basis. By default, the operation logs generated on the current day are queried. You can query only operation logs from the past 31 days.
         self.date = date
-        # The task ID.
+        # The ID of the scheduled task. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The page number. Pages start from 1. Default value: 1.
+        # The page number. Pages start from page 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
         # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # - Prod: production
+        # - Dev: development
         self.project_env = project_env
 
     def validate(self):

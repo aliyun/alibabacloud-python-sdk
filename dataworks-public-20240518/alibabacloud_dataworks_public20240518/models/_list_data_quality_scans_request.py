@@ -14,7 +14,7 @@ class ListDataQualityScansRequest(DaraModel):
         sort_by: str = None,
         table: str = None,
     ):
-        # The data quality scan task name for fuzzy match.
+        # The name of the data quality check task. Fuzzy match is supported.
         self.name = name
         # The page number. Default value: 1.
         # 
@@ -28,15 +28,13 @@ class ListDataQualityScansRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of sorting fields. Supports fields such as last modified time and creation time. Format: "SortField+SortOrder (Desc/Asc)", where Asc is the default. Valid values:
+        # The list of sort fields. You can sort by fields such as modification time and creation time. The format is SortField+SortOrder (Desc/Asc). The default value is Asc and can be omitted. Valid values for the sort field:
         # 
         # - ModifyTime (Desc/Asc)
-        # 
         # - CreateTime (Desc/Asc)
-        # 
         # - Id (Desc/Asc)
         self.sort_by = sort_by
-        # Fuzzy match for the monitored table name.
+        # The name of the monitored table. Fuzzy match is supported.
         self.table = table
 
     def validate(self):

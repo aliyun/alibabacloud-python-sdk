@@ -10,7 +10,7 @@ class CreateDataQualityScanRunResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The run ID of the successfully triggered task.
+        # The ID of the run record for this data quality monitoring task. You can use this ID to query the [run details](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRun) and [run logs](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRunLog).
         self.id = id
         # The request ID.
         self.request_id = request_id

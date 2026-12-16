@@ -15,7 +15,7 @@ class ListDIJobMetricsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use the ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -51,7 +51,7 @@ class ListDIJobMetricsResponseBodyPagingInfo(DaraModel):
         self,
         job_metrics: List[main_models.ListDIJobMetricsResponseBodyPagingInfoJobMetrics] = None,
     ):
-        # The metrics returned.
+        # The list of task metrics.
         self.job_metrics = job_metrics
 
     def validate(self):
@@ -88,9 +88,9 @@ class ListDIJobMetricsResponseBodyPagingInfoJobMetrics(DaraModel):
         name: str = None,
         series_list: List[main_models.ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList] = None,
     ):
-        # The name of the metric.
+        # The name of the queried metric.
         self.name = name
-        # The metric series, consisting of sampling times and sampled values at different points in time.
+        # The metric array, which consists of a series of sampling times and values at different points in time.
         self.series_list = series_list
 
     def validate(self):
@@ -133,7 +133,9 @@ class ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList(DaraModel):
         time: int = None,
         value: float = None,
     ):
-        # The point in time at which data is sampled based on the metric.
+        # The sampling time.
+        # 
+        # The value is a 10-digit number, such as `1716881141`.
         self.time = time
         # The sample value.
         self.value = value

@@ -81,7 +81,7 @@ class AddKnowledgeBaseAdministratorResponseBodyData(DaraModel):
     ):
         # The creation time of the record, represented as a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The display name of the user. This parameter is optional and is not used as an identity basis.
+        # The display name of the user. This field is optional and is not used to identify the user.
         self.display_name = display_name
         # The stable ID of the associated knowledge base.
         self.knowledge_base_id = knowledge_base_id

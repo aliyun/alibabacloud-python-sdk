@@ -12,7 +12,7 @@ class UpdateTaskInstancesShrinkRequest(DaraModel):
     ):
         # The comment.
         self.comment = comment
-        # The list of task instances.
+        # The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
         self.task_instances_shrink = task_instances_shrink
 
     def validate(self):

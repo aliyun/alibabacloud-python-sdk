@@ -10,7 +10,7 @@ class CreateDataSourceResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The ID of the created data source, which is the unique identifier of the data source.
+        # The ID of the created data source, which identifies the data source created for the development or production environment.
         self.id = id
         # The request ID. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id

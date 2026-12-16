@@ -12,13 +12,13 @@ class UpdateDataQualityTemplateRequest(DaraModel):
         project_id: int = None,
         spec: str = None,
     ):
-        # The ID of the custom rule template.
+        # The ID of the custom rule template. You can obtain the ID from the `PageInfo.DataQualityTemplates[].Id` parameter in the response of the [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates) operation.
         self.id = id
         # The account ID of the owner.
         self.owner = owner
         # The project ID.
         self.project_id = project_id
-        # Detailed configuration Spec code of the rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+        # The rule template configuration, passed as a string in YAML format. For more information about the configuration items, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
         self.spec = spec
 
     def validate(self):

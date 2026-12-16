@@ -15,17 +15,17 @@ class CreateKnowledgeObjectShrinkRequest(DaraModel):
         type: str = None,
         upload_id: str = None,
     ):
-        # The idempotency token for the creation request. Keep the original request unchanged when retrying.
+        # The client token for idempotent creation. Send the same request when retrying.
         self.client_token = client_token
         # Only Content.Document is supported. It includes Text and ContentFormat (MARKDOWN or TEXT).
         self.content_shrink = content_shrink
-        # The document description.
+        # The description of the document.
         self.description = description
         # The ID of the target knowledge base.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The document name. Existing objects are not overwritten based on the name.
+        # The name of the document. Existing objects are not overwritten based on the name.
         # 
         # This parameter is required.
         self.name = name
@@ -33,7 +33,7 @@ class CreateKnowledgeObjectShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.type = type
-        # The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+        # The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
         self.upload_id = upload_id
 
     def validate(self):

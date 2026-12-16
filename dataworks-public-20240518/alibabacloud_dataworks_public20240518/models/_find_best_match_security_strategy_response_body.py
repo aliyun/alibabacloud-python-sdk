@@ -127,7 +127,7 @@ class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategy(DaraModel):
         self.creator = creator
         # The **policy description**.
         self.description = description
-        # Indicates whether the policy is **enabled**.
+        # **Indicates whether** the policy is enabled.
         self.enabled = enabled
         # The **policy ID**.
         self.id = id
@@ -281,7 +281,7 @@ class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContent(DaraM
         self.name = name
         # The display name of the system policy.
         self.system_policy_display_name = system_policy_display_name
-        # The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.
+        # The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.
         self.system_policy_name = system_policy_name
 
     def validate(self):
@@ -390,7 +390,7 @@ class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContentContro
         self.display_name = display_name
         # The **English display name**.
         self.display_name_en = display_name_en
-        # Indicates whether the control item is **enabled**.
+        # **Indicates whether** the control item is enabled.
         self.enable = enable
         # The default value for Enterprise Edition.
         self.enterprise_edition_default_value = enterprise_edition_default_value
@@ -404,7 +404,7 @@ class FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContentContro
         self.standard_edition_default_value = standard_edition_default_value
         # The valid value range [min, max] for Standard Edition.
         self.standard_edition_interval_value = standard_edition_interval_value
-        # The **user-configured value. The data type depends on the ControllerValueType**.
+        # The **user-configured value**. The data type depends on ControllerValueType.
         self.user_config_value = user_config_value
 
     def validate(self):

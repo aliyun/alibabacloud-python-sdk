@@ -9,7 +9,7 @@ class GetSnapshotRequest(DaraModel):
         self,
         id: str = None,
     ):
-        # The unique ID of the snapshot.
+        # The unique ID of the snapshot. You can obtain this ID from the Snapshots[].Id field returned by the ListSnapshots operation when you specify the Namespace, ObjectId, and Type parameters.
         # 
         # This parameter is required.
         self.id = id

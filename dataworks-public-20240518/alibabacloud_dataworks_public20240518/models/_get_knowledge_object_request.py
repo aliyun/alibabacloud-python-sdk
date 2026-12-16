@@ -11,7 +11,7 @@ class GetKnowledgeObjectRequest(DaraModel):
         knowledge_object_id: str = None,
         version_no: int = None,
     ):
-        # The ID of the knowledge base.
+        # The knowledge base ID.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
@@ -19,7 +19,7 @@ class GetKnowledgeObjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.knowledge_object_id = knowledge_object_id
-        # Applies only to semantic models. Specifies the version to read. If omitted, the operation returns the published version if available, or the latest version otherwise.
+        # The version to retrieve. This field is supported only for semantic models. If omitted, the service returns the published version if one exists, or the latest version otherwise.
         self.version_no = version_no
 
     def validate(self):

@@ -11,9 +11,9 @@ class GetAgentSessionArtifactMetaResponseBody(DaraModel):
         json_rpc_response: main_models.GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse = None,
         request_id: str = None,
     ):
-        # The JSON-RPC response object.
+        # The JSON-RPC response result.
         self.json_rpc_response = json_rpc_response
-        # The ID of the request. You can use it to trace the request in logs.
+        # The `trace_id` of the request. You can use it to correlate with logs.
         self.request_id = request_id
 
     def validate(self):
@@ -51,11 +51,11 @@ class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse(DaraModel):
         jsonrpc: str = None,
         result: main_models.GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult = None,
     ):
-        # The ID from the original request.
+        # The ID provided by the requester. This value is returned as-is.
         self.id = id
-        # The JSON-RPC version. The value is `2.0`.
+        # The JSON-RPC version. Fixed at 2.0.
         self.jsonrpc = jsonrpc
-        # Contains the metadata and content of the artifact.
+        # The metadata of the model artifact.
         self.result = result
 
     def validate(self):
@@ -99,11 +99,11 @@ class GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult(DaraModel):
         artifact_name: str = None,
         artifact_path: str = None,
     ):
-        # The content of the artifact.
+        # The artifact content.
         self.artifact_content = artifact_content
-        # The name of the artifact.
+        # The artifact name.
         self.artifact_name = artifact_name
-        # The path of the artifact.
+        # The artifact path.
         self.artifact_path = artifact_path
 
     def validate(self):

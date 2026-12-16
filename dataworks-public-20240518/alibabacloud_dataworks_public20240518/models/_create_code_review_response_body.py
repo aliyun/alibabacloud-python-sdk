@@ -10,7 +10,7 @@ class CreateCodeReviewResponseBody(DaraModel):
         id: str = None,
         request_id: str = None,
     ):
-        # The unique identifier of the created code review.
+        # The unique identifier of the created review.
         self.id = id
         # The request ID.
         self.request_id = request_id

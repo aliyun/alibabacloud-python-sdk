@@ -15,7 +15,7 @@ class ListFunctionsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. Used for troubleshooting when an error occurs.
+        # The request ID. You can use this ID to troubleshoot errors.
         self.request_id = request_id
 
     def validate(self):
@@ -56,9 +56,9 @@ class ListFunctionsResponseBodyPagingInfo(DaraModel):
     ):
         # The list of functions.
         self.functions = functions
-        # The page number of the returned data. Used for pagination.
+        # The page number of the returned data.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The total number of entries that meet the filter conditions.
         self.total_count = total_count
@@ -135,23 +135,23 @@ class ListFunctionsResponseBodyPagingInfoFunctions(DaraModel):
         script: main_models.ListFunctionsResponseBodyPagingInfoFunctionsScript = None,
         type: str = None,
     ):
-        # The list of resource files for the ARM cluster.
+        # The list of ARM cluster resource files.
         self.arm_resource = arm_resource
-        # The fully qualified class name of the UDF function.
+        # The fully qualified class name of the UDF.
         self.class_name = class_name
-        # The command description.
+        # The description of the command.
         self.command_description = command_description
-        # The timestamp when the UDF function was created.
+        # The timestamp when the UDF was created.
         self.create_time = create_time
-        # The data source information of the UDF function.
+        # The data source information of the UDF.
         self.data_source = data_source
-        # The database name. This field is used only when the function type is EMR Function.
+        # The name of the database. This parameter is used only when the function type is EMR Function.
         self.database_name = database_name
         # The overall description of the function.
         self.description = description
-        # The embedded function code content.
+        # The content of the embedded function code.
         self.embedded_code = embedded_code
-        # The embedded code type.
+        # The type of the embedded code.
         # 
         # Valid values:
         # 
@@ -161,49 +161,49 @@ class ListFunctionsResponseBodyPagingInfoFunctions(DaraModel):
         # - Java11
         # - Java17
         self.embedded_code_type = embedded_code_type
-        # The embedded resource type.
+        # The type of the embedded resource.
         # 
         # Valid values:
         # 
-        # - File: common resource file
+        # - File: regular resource file
         # - Embedded: embedded resource
         self.embedded_resource_type = embedded_resource_type
-        # The example description.
+        # The description of the example.
         self.example_description = example_description
-        # The implementation code of the function. The list of resource files.
+        # The implementation code of the function and the list of resource files.
         self.file_resource = file_resource
-        # The unique identifier of the UDF function.
+        # The unique identifier of the UDF.
         # 
-        # >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+        # >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
         self.id = id
-        # The modification time.
+        # The time when the UDF was updated.
         # 
-        # The value is a 13-digit number, such as `1655953028000`.
+        # The value is a 13-digit timestamp, such as `1655953028000`.
         self.modify_time = modify_time
-        # The name of the UDF function.
+        # The name of the UDF.
         self.name = name
-        # The owner of the UDF function.
+        # The owner of the UDF.
         self.owner = owner
-        # The parameter description.
+        # The description of the parameters.
         self.parameter_description = parameter_description
-        # The ID of the project to which the UDF function belongs.
+        # The ID of the project to which the UDF belongs.
         self.project_id = project_id
-        # The return value description.
+        # The description of the return value.
         self.return_value_description = return_value_description
-        # The runtime resource group information.
+        # The information about the runtime resource group.
         self.runtime_resource = runtime_resource
-        # The script information of the UDF function.
+        # The script information of the UDF.
         self.script = script
-        # The type of the UDF function.
+        # The type of the UDF.
         # 
         # Valid values:
         # 
-        # - Math: mathematical operation function
+        # - Math: mathematical operation functions
         # - Aggregate: aggregate functions
-        # - String: character string processing function
-        # - Date: date function
-        # - Analytic: window function
-        # - Other: other function
+        # - String: string processing functions
+        # - Date: date functions
+        # - Analytic: window functions
+        # - Other: other functions
         self.type = type
 
     def validate(self):
@@ -367,11 +367,11 @@ class ListFunctionsResponseBodyPagingInfoFunctionsScript(DaraModel):
         path: str = None,
         runtime: main_models.ListFunctionsResponseBodyPagingInfoFunctionsScriptRuntime = None,
     ):
-        # The script ID.
+        # The ID of the script.
         # 
-        # >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+        # >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
         self.id = id
-        # The script path.
+        # The path of the script.
         self.path = path
         # The runtime.
         self.runtime = runtime

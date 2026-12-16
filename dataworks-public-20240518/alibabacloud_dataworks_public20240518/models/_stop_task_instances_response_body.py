@@ -13,9 +13,9 @@ class StopTaskInstancesResponseBody(DaraModel):
         request_id: str = None,
         success_info: Dict[str, main_models.SuccessInfoValue] = None,
     ):
-        # The ID of the request. You can use this ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The result information of the batch operation. The structure is a map with the task instance ID as the key and the result information as the value.
+        # The batch operation results, keyed by task instance ID. For each instance, `Success` indicates whether the instance stopped successfully. If the operation fails, check `Message` for details.
         self.success_info = success_info
 
     def validate(self):

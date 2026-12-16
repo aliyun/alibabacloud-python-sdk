@@ -10,9 +10,9 @@ class CreateResourceFileResponseBody(DaraModel):
         data: int = None,
         request_id: str = None,
     ):
-        # The ID of the file after successful creation.
+        # The ID of the file after it is created.
         self.data = data
-        # The unique ID of this request. If an error occurs, you can use this ID to troubleshoot the issue.
+        # The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
         self.request_id = request_id
 
     def validate(self):

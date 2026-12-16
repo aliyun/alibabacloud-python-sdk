@@ -16,13 +16,13 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. You can use this code to determine the error type when a request fails.
+        # The business error code, which is used to determine the error type when the request fails.
         self.code = code
-        # The business data returned upon a successful request.
+        # The business data returned when the request is successful.
         self.data = data
-        # The secure error message returned when the request fails.
+        # The secure error message when the request fails.
         self.message = message
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -90,23 +90,23 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData(DaraModel):
         task_instance_id: str = None,
         trigger_type: str = None,
     ):
-        # The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
+        # The snapshot of the model, content locale, and runtime resources for the current execution. This snapshot does not change when the task is updated.
         self.config_snapshot = config_snapshot
-        # The time when the instance was created.
+        # The time when the instance was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The current business stage. This field is returned when reliable records are available. For common build stages and semantic model import stages, refer to the domain model. This field does not replace the overall status.
         self.current_stage = current_stage
-        # The error code and secure error message returned when the request fails.
+        # The error code and secure error message when the request fails.
         self.error = error
-        # The time when the execution finished. This field is optional.
+        # The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.
         self.finished_time = finished_time
-        # The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+        # Model import only: the confirmed ModelId and VersionNo. For the structure, refer to the instance Get documentation.
         self.generated_models = generated_models
         # The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
         self.input_snapshot = input_snapshot
         # The ID of the associated knowledge base, which facilitates scope validation and queries.
         self.knowledge_base_id = knowledge_base_id
-        # The time when the execution started. This field is optional.
+        # The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
         self.started_time = started_time
         # The overall status of the current execution.
         self.status = status
@@ -114,7 +114,7 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyData(DaraModel):
         self.task_id = task_id
         # The ID of the current execution.
         self.task_instance_id = task_instance_id
-        # The trigger type of the current execution, which can be manual, periodic, or a supported event.
+        # The trigger type of the current execution, such as manual, periodic, or supported events.
         self.trigger_type = trigger_type
 
     def validate(self):
@@ -303,11 +303,11 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedIn
     ):
         # The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.
         self.entities = entities
-        # Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.
+        # The knowledge object IDs required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
         self.knowledge_object_ids = knowledge_object_ids
         # The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.
         self.project_ids = project_ids
-        # The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table for details.
+        # The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.
         self.source_ids = source_ids
         # The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
         self.yaml_upload_id = yaml_upload_id
@@ -370,9 +370,9 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedIn
         entity_id: str = None,
         entity_type: str = None,
     ):
-        # The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+        # The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
         self.entity_id = entity_id
-        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
         self.entity_type = entity_type
 
     def validate(self):
@@ -407,9 +407,9 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEn
         entity_id: str = None,
         entity_type: str = None,
     ):
-        # The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+        # The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
         self.entity_id = entity_id
-        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
         self.entity_type = entity_type
 
     def validate(self):
@@ -481,9 +481,9 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError(DaraModel):
         code: str = None,
         message: str = None,
     ):
-        # The business error code. You can use this code to determine the error type when a request fails.
+        # The business error code, which is used to determine the error type when the request fails.
         self.code = code
-        # The secure error message returned when the request fails.
+        # The secure error message when the request fails.
         self.message = message
 
     def validate(self):
@@ -520,11 +520,11 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot(DaraMode
         project_id: int = None,
         runtime_resource: main_models.RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource = None,
     ):
-        # The content language used for the current execution.
+        # The content locale used for the current execution.
         self.content_locale = content_locale
         # The specific model ID actually used and frozen for the current execution. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
         self.llm_model = llm_model
-        # The DataWorks workspace ID used for the current execution. This ID is frozen from the task definition when the instance is created.
+        # The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.
         self.project_id = project_id
         # The resource group and Builder CUs actually used for the current execution.
         self.runtime_resource = runtime_resource
@@ -575,7 +575,7 @@ class RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeRe
         cu: int = None,
         resource_group_id: str = None,
     ):
-        # The Builder compute capacity. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.
+        # The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
         self.cu = cu
         # The DataWorks resource group ID used by the actual Builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
         self.resource_group_id = resource_group_id

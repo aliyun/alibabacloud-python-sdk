@@ -20,21 +20,21 @@ class PromptAgentSessionResponseBody(DaraModel):
         result: Any = None,
         timestamp: int = None,
     ):
-        # The error message in the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+        # The error message of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
         self.error = error
-        # The ID passed by the requester, which is echoed back as is.
+        # The ID passed by the requester. This value is echoed back as is.
         self.id = id
         # The JSON-RPC version. Fixed to 2.0.
         self.jsonrpc = jsonrpc
         # The event continuation metadata.
         self.meta = meta
-        # The SSE method. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+        # The SSE method. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
         self.method = method
-        # The SSE parameters. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+        # The SSE params. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
         self.params = params
-        # The request ID of this API invocation, which is used to troubleshoot invocation issues.
+        # The request ID of this OpenAPI call. Use it to troubleshoot call failures.
         self.request_id = request_id
-        # The result set of the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+        # The result set of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
         self.result = result
         # The timestamp.
         self.timestamp = timestamp
@@ -154,9 +154,9 @@ class PromptAgentSessionResponseBodyMetaEventCursor(DaraModel):
         self.event_id = event_id
         # The event type.
         self.event_type = event_type
-        # The prompt execution ID.
+        # The prompt execution identifier.
         self.prompt_id = prompt_id
-        # The session ID.
+        # The session identifier.
         self.session_id = session_id
 
     def validate(self):

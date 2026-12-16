@@ -67,11 +67,11 @@ class GetWorkflowResponseBodyWorkflow(DaraModel):
         tasks: List[main_models.GetWorkflowResponseBodyWorkflowTasks] = None,
         trigger: main_models.GetWorkflowResponseBodyWorkflowTrigger = None,
     ):
-        # The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+        # The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
         self.client_unique_code = client_unique_code
         # The creation time.
         # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time is a 13-digit timestamp, such as `1710239005403`.
         self.create_time = create_time
         # The account ID of the user who created the workflow.
         self.create_user = create_user
@@ -80,16 +80,16 @@ class GetWorkflowResponseBodyWorkflow(DaraModel):
         # The description.
         self.description = description
         # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
         # The unique identifier of the workflow.
         self.id = id
         # The modification time.
         # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time is a 13-digit timestamp, such as `1710239005403`.
         self.modify_time = modify_time
-        # The account ID of the user who modified the workflow.
+        # The account ID of the user who last modified the workflow.
         self.modify_user = modify_user
         # The name.
         self.name = name
@@ -103,9 +103,9 @@ class GetWorkflowResponseBodyWorkflow(DaraModel):
         self.project_id = project_id
         # The list of tags.
         self.tags = tags
-        # The list of tasks.
+        # The list of nodes.
         self.tasks = tasks
-        # The trigger method.
+        # The trigger configuration.
         self.trigger = trigger
 
     def validate(self):
@@ -269,20 +269,20 @@ class GetWorkflowResponseBodyWorkflowTrigger(DaraModel):
         self.cron = cron
         # The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
         # 
-        # The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        # The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
         self.end_time = end_time
-        # The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
-        # - Pause: paused.
-        # - Skip: dry run.
-        # - Normal: normal running.
+        # The execution mode when triggered. This parameter takes effect when type is set to Scheduler. Valid values:
+        # - Pause: The workflow is paused.
+        # - Skip: The workflow performs a dry run.
+        # - Normal: The workflow runs normally.
         self.recurrence = recurrence
-        # The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler.
+        # The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
         # 
-        # The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        # The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
         self.start_time = start_time
-        # The trigger type. Valid values:
-        # - Scheduler: triggered by a scheduling period.
-        # - Manual: manually triggered.
+        # The type of the trigger method. Valid values:
+        # - Scheduler: Triggered periodically by scheduling.
+        # - Manual: Triggered manually.
         self.type = type
 
     def validate(self):
@@ -357,59 +357,59 @@ class GetWorkflowResponseBodyWorkflowTasks(DaraModel):
     ):
         # The ID of the baseline.
         self.baseline_id = baseline_id
-        # The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the task, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+        # The client unique code of the node, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the node, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
         self.client_unique_code = client_unique_code
         # The creation time.
         # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time is a 13-digit timestamp, such as `1710239005403`.
         self.create_time = create_time
-        # The account ID of the user who created the task.
+        # The account ID of the user who created the node.
         self.create_user = create_user
         # The associated data source information.
         self.data_source = data_source
         # The description.
         self.description = description
         # The project environment. Valid values:
-        # - Prod: production.
-        # - Dev: development.
+        # - Prod: Production.
+        # - Dev: Development.
         self.env_type = env_type
-        # The ID of the task.
+        # The ID of the node.
         self.id = id
         # The modification time.
         # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The time is a 13-digit timestamp, such as `1710239005403`.
         self.modify_time = modify_time
-        # The account ID of the user who modified the task.
+        # The account ID of the user who last modified the node.
         self.modify_user = modify_user
-        # The name of the task.
+        # The name of the node.
         self.name = name
-        # The account ID of the task owner.
+        # The account ID of the node owner.
         self.owner = owner
-        # The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+        # The priority of the node. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
         # The ID of the project.
         self.project_id = project_id
         # The retry time interval, in seconds.
         self.rerun_interval = rerun_interval
-        # Specifies whether the task can be rerun. Valid values:
-        # - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-        # - FailureAllowed: The task can be rerun only when it fails.
-        # - AllAllowed: The task can be rerun after either success or failure.
+        # The configuration that specifies whether a node can be rerun. Valid values:
+        # - AllDenied: Neither failed nor successful nodes can be rerun.
+        # - FailureAllowed: Only failed nodes can be rerun.
+        # - AllAllowed: Both failed and successful nodes can be rerun.
         self.rerun_mode = rerun_mode
-        # The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+        # The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
         self.rerun_times = rerun_times
         # The runtime environment configuration, such as the resource group information.
         self.runtime_resource = runtime_resource
-        # The timeout period for task execution, in seconds.
+        # The timeout period for node execution, in seconds.
         self.timeout = timeout
-        # The running mode when the task is triggered. Valid values:
-        # - Pause: paused.
-        # - Skip: dry run.
-        # - Normal: normal running.
+        # The running mode when the trigger is fired. Valid values:
+        # - Pause: Paused.
+        # - Skip: Dry run.
+        # - Normal: Normal operation.
         self.trigger_recurrence = trigger_recurrence
-        # The type of the task.
+        # The type of the node.
         self.type = type
-        # The ID of the workflow to which the task belongs.
+        # The ID of the workflow to which the node belongs.
         self.workflow_id = workflow_id
 
     def validate(self):
@@ -570,11 +570,11 @@ class GetWorkflowResponseBodyWorkflowTasksRuntimeResource(DaraModel):
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed during task execution.
+        # The CU consumption configured for node execution.
         self.cu = cu
-        # The ID of the image configured for task execution.
+        # The ID of the image configured for node execution.
         self.image = image
-        # The identifier of the scheduling resource group configured for task execution.
+        # The identifier of the resource group for scheduling configured for node execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -679,7 +679,7 @@ class GetWorkflowResponseBodyWorkflowOutputs(DaraModel):
         self,
         task_outputs: List[main_models.GetWorkflowResponseBodyWorkflowOutputsTaskOutputs] = None,
     ):
-        # The list of task output definitions.
+        # The list of node output definitions.
         self.task_outputs = task_outputs
 
     def validate(self):
@@ -746,14 +746,14 @@ class GetWorkflowResponseBodyWorkflowDependencies(DaraModel):
         upstream_task_id: int = None,
     ):
         # The dependency type. Valid values:
-        # - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
-        # - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.
-        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
-        # - Normal: same-cycle dependency.
+        # - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
+        # - CrossCycleDependsOnSelf: cross-cycle dependency on itself
+        # - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        # - Normal: same-cycle dependency
         self.type = type
-        # The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.
+        # The output identifier of the upstream task. This field is returned when the dependency type is Normal and the input content is configured.
         self.upstream_output = upstream_output
-        # The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. It is not returned in other cases.
+        # The ID of the upstream task. This field is returned when the dependency type is CrossCycleDependsOnOtherNode or Normal without input content configured. It is not returned in other cases.
         self.upstream_task_id = upstream_task_id
 
     def validate(self):

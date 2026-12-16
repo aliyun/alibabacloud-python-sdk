@@ -11,13 +11,13 @@ class CreateKnowledgeBaseBuildTaskInstanceRequest(DaraModel):
         knowledge_base_id: str = None,
         task_id: str = None,
     ):
-        # The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.
+        # The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.
         self.client_token = client_token
-        # The knowledge base ID.
+        # The ID of the associated knowledge base.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
-        # The source task ID.
+        # The ID of the source task.
         # 
         # This parameter is required.
         self.task_id = task_id

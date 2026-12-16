@@ -13,9 +13,9 @@ class ListCrossProjectDeploymentEnvironmentsRequest(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The project workspace ID.
+        # The workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id

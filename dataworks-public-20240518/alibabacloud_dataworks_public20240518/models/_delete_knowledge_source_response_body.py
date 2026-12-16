@@ -14,13 +14,13 @@ class DeleteKnowledgeSourceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code, which is used to determine the error type when the request fails.
+        # The business error code, which can be used to determine the error type when the request fails.
         self.code = code
         # The business data returned when the request is successful.
         self.data = data
-        # The error message returned when the request fails.
+        # The security error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used to troubleshoot issues.
+        # The unique ID of the request, which can be used to troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success

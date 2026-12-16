@@ -1636,6 +1636,8 @@ class Client(OpenApiClient):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
+        if not DaraCore.is_null(tmp_req.initial_config_options):
+            request.initial_config_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.initial_config_options, 'InitialConfigOptions', 'json')
         if not DaraCore.is_null(tmp_req.metadata):
             request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
         if not DaraCore.is_null(tmp_req.model):
@@ -1655,6 +1657,8 @@ class Client(OpenApiClient):
             body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
+        if not DaraCore.is_null(request.initial_config_options_shrink):
+            body['InitialConfigOptions'] = request.initial_config_options_shrink
         if not DaraCore.is_null(request.metadata_shrink):
             body['Metadata'] = request.metadata_shrink
         if not DaraCore.is_null(request.model_shrink):
@@ -1704,6 +1708,8 @@ class Client(OpenApiClient):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
+        if not DaraCore.is_null(tmp_req.initial_config_options):
+            request.initial_config_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.initial_config_options, 'InitialConfigOptions', 'json')
         if not DaraCore.is_null(tmp_req.metadata):
             request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
         if not DaraCore.is_null(tmp_req.model):
@@ -1723,6 +1729,8 @@ class Client(OpenApiClient):
             body['DisplayName'] = request.display_name
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
+        if not DaraCore.is_null(request.initial_config_options_shrink):
+            body['InitialConfigOptions'] = request.initial_config_options_shrink
         if not DaraCore.is_null(request.metadata_shrink):
             body['Metadata'] = request.metadata_shrink
         if not DaraCore.is_null(request.model_shrink):
@@ -2537,6 +2545,344 @@ class Client(OpenApiClient):
     ) -> main_models.CreateCrawlerResponse:
         runtime = RuntimeOptions()
         return await self.create_crawler_with_options_async(request, runtime)
+
+    def create_cross_cloud_export_pipeline_run_with_options(
+        self,
+        tmp_req: main_models.CreateCrossCloudExportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudExportPipelineRunResponse:
+        tmp_req.validate()
+        request = main_models.CreateCrossCloudExportPipelineRunShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.object_ids):
+            request.object_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.object_ids, 'ObjectIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.deployment_environment_id):
+            body['DeploymentEnvironmentId'] = request.deployment_environment_id
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.object_ids_shrink):
+            body['ObjectIds'] = request.object_ids_shrink
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossCloudExportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossCloudExportPipelineRunResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_cross_cloud_export_pipeline_run_with_options_async(
+        self,
+        tmp_req: main_models.CreateCrossCloudExportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudExportPipelineRunResponse:
+        tmp_req.validate()
+        request = main_models.CreateCrossCloudExportPipelineRunShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.object_ids):
+            request.object_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.object_ids, 'ObjectIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.deployment_environment_id):
+            body['DeploymentEnvironmentId'] = request.deployment_environment_id
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.object_ids_shrink):
+            body['ObjectIds'] = request.object_ids_shrink
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossCloudExportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossCloudExportPipelineRunResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_cross_cloud_export_pipeline_run(
+        self,
+        request: main_models.CreateCrossCloudExportPipelineRunRequest,
+    ) -> main_models.CreateCrossCloudExportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return self.create_cross_cloud_export_pipeline_run_with_options(request, runtime)
+
+    async def create_cross_cloud_export_pipeline_run_async(
+        self,
+        request: main_models.CreateCrossCloudExportPipelineRunRequest,
+    ) -> main_models.CreateCrossCloudExportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return await self.create_cross_cloud_export_pipeline_run_with_options_async(request, runtime)
+
+    def create_cross_cloud_import_pipeline_run_with_options(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.package_source):
+            body['PackageSource'] = request.package_source
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossCloudImportPipelineRunResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_cross_cloud_import_pipeline_run_with_options_async(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.package_source):
+            body['PackageSource'] = request.package_source
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateCrossCloudImportPipelineRunResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_cross_cloud_import_pipeline_run(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunRequest,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return self.create_cross_cloud_import_pipeline_run_with_options(request, runtime)
+
+    async def create_cross_cloud_import_pipeline_run_async(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunRequest,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return await self.create_cross_cloud_import_pipeline_run_with_options_async(request, runtime)
+
+    def create_cross_cloud_import_pipeline_run_advance(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = self._credential.get_credential()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        create_cross_cloud_import_pipeline_run_req = main_models.CreateCrossCloudImportPipelineRunRequest()
+        Utils.convert(request, create_cross_cloud_import_pipeline_run_req)
+        if not DaraCore.is_null(request.package_source_object):
+            auth_response = auth_client.call_api(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.package_source_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            create_cross_cloud_import_pipeline_run_req.package_source = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        create_cross_cloud_import_pipeline_run_resp = self.create_cross_cloud_import_pipeline_run_with_options(create_cross_cloud_import_pipeline_run_req, runtime)
+        return create_cross_cloud_import_pipeline_run_resp
+
+    async def create_cross_cloud_import_pipeline_run_advance_async(
+        self,
+        request: main_models.CreateCrossCloudImportPipelineRunAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateCrossCloudImportPipelineRunResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = await self._credential.get_credential_async()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        create_cross_cloud_import_pipeline_run_req = main_models.CreateCrossCloudImportPipelineRunRequest()
+        Utils.convert(request, create_cross_cloud_import_pipeline_run_req)
+        if not DaraCore.is_null(request.package_source_object):
+            auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.package_source_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            create_cross_cloud_import_pipeline_run_req.package_source = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        create_cross_cloud_import_pipeline_run_resp = await self.create_cross_cloud_import_pipeline_run_with_options_async(create_cross_cloud_import_pipeline_run_req, runtime)
+        return create_cross_cloud_import_pipeline_run_resp
 
     def create_cross_project_pipeline_run_with_options(
         self,
@@ -4654,6 +5000,162 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_function_with_options_async(request, runtime)
 
+    def create_git_merge_request_with_options(
+        self,
+        request: main_models.CreateGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGitMergeRequestResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            body['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.source_branch_name):
+            body['SourceBranchName'] = request.source_branch_name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGitMergeRequestResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_git_merge_request_with_options_async(
+        self,
+        request: main_models.CreateGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGitMergeRequestResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            body['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.source_branch_name):
+            body['SourceBranchName'] = request.source_branch_name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGitMergeRequestResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_git_merge_request(
+        self,
+        request: main_models.CreateGitMergeRequestRequest,
+    ) -> main_models.CreateGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return self.create_git_merge_request_with_options(request, runtime)
+
+    async def create_git_merge_request_async(
+        self,
+        request: main_models.CreateGitMergeRequestRequest,
+    ) -> main_models.CreateGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return await self.create_git_merge_request_with_options_async(request, runtime)
+
+    def create_git_repository_with_options(
+        self,
+        request: main_models.CreateGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.connection_properties):
+            body['ConnectionProperties'] = request.connection_properties
+        if not DaraCore.is_null(request.connection_properties_mode):
+            body['ConnectionPropertiesMode'] = request.connection_properties_mode
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGitRepositoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_git_repository_with_options_async(
+        self,
+        request: main_models.CreateGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.connection_properties):
+            body['ConnectionProperties'] = request.connection_properties
+        if not DaraCore.is_null(request.connection_properties_mode):
+            body['ConnectionPropertiesMode'] = request.connection_properties_mode
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateGitRepositoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_git_repository(
+        self,
+        request: main_models.CreateGitRepositoryRequest,
+    ) -> main_models.CreateGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return self.create_git_repository_with_options(request, runtime)
+
+    async def create_git_repository_async(
+        self,
+        request: main_models.CreateGitRepositoryRequest,
+    ) -> main_models.CreateGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return await self.create_git_repository_with_options_async(request, runtime)
+
     def create_identify_credential_with_options(
         self,
         tmp_req: main_models.CreateIdentifyCredentialRequest,
@@ -6594,6 +7096,258 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_project_role_with_options_async(request, runtime)
 
+    def create_reference_file_with_options(
+        self,
+        request: main_models.CreateReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.file_name):
+            body['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            body['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.resource_file):
+            body['ResourceFile'] = request.resource_file
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateReferenceFileResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_reference_file_with_options_async(
+        self,
+        request: main_models.CreateReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.file_name):
+            body['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            body['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.resource_file):
+            body['ResourceFile'] = request.resource_file
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateReferenceFileResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_reference_file(
+        self,
+        request: main_models.CreateReferenceFileRequest,
+    ) -> main_models.CreateReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return self.create_reference_file_with_options(request, runtime)
+
+    async def create_reference_file_async(
+        self,
+        request: main_models.CreateReferenceFileRequest,
+    ) -> main_models.CreateReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return await self.create_reference_file_with_options_async(request, runtime)
+
+    def create_reference_file_advance(
+        self,
+        request: main_models.CreateReferenceFileAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateReferenceFileResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = self._credential.get_credential()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        create_reference_file_req = main_models.CreateReferenceFileRequest()
+        Utils.convert(request, create_reference_file_req)
+        if not DaraCore.is_null(request.resource_file_object):
+            auth_response = auth_client.call_api(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.resource_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            create_reference_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        create_reference_file_resp = self.create_reference_file_with_options(create_reference_file_req, runtime)
+        return create_reference_file_resp
+
+    async def create_reference_file_advance_async(
+        self,
+        request: main_models.CreateReferenceFileAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateReferenceFileResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = await self._credential.get_credential_async()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        create_reference_file_req = main_models.CreateReferenceFileRequest()
+        Utils.convert(request, create_reference_file_req)
+        if not DaraCore.is_null(request.resource_file_object):
+            auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.resource_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            create_reference_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        create_reference_file_resp = await self.create_reference_file_with_options_async(create_reference_file_req, runtime)
+        return create_reference_file_resp
+
     def create_resource_with_options(
         self,
         request: main_models.CreateResourceRequest,
@@ -6740,7 +7494,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -6748,7 +7502,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_resource_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_resource_resp = self.create_resource_with_options(create_resource_req, runtime)
         return create_resource_resp
@@ -6821,7 +7575,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -6829,7 +7583,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_resource_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_resource_resp = await self.create_resource_with_options_async(create_resource_req, runtime)
         return create_resource_resp
@@ -7016,7 +7770,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -7024,7 +7778,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_resource_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_resource_file_resp = self.create_resource_file_with_options(create_resource_file_req, runtime)
         return create_resource_file_resp
@@ -7097,7 +7851,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -7105,7 +7859,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_resource_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_resource_file_resp = await self.create_resource_file_with_options_async(create_resource_file_req, runtime)
         return create_resource_file_resp
@@ -7681,6 +8435,8 @@ class Client(OpenApiClient):
             body['Extra'] = request.extra_shrink
         if not DaraCore.is_null(request.name):
             body['Name'] = request.name
+        if not DaraCore.is_null(request.publish_immediately):
+            body['PublishImmediately'] = request.publish_immediately
         if not DaraCore.is_null(request.skill_md_override):
             body['SkillMdOverride'] = request.skill_md_override
         if not DaraCore.is_null(request.version_note):
@@ -7729,6 +8485,8 @@ class Client(OpenApiClient):
             body['Extra'] = request.extra_shrink
         if not DaraCore.is_null(request.name):
             body['Name'] = request.name
+        if not DaraCore.is_null(request.publish_immediately):
+            body['PublishImmediately'] = request.publish_immediately
         if not DaraCore.is_null(request.skill_md_override):
             body['SkillMdOverride'] = request.skill_md_override
         if not DaraCore.is_null(request.version_note):
@@ -9988,6 +10746,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_function_with_options_async(request, runtime)
 
+    def delete_git_repository_with_options(
+        self,
+        request: main_models.DeleteGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteGitRepositoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_git_repository_with_options_async(
+        self,
+        request: main_models.DeleteGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteGitRepositoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_git_repository(
+        self,
+        request: main_models.DeleteGitRepositoryRequest,
+    ) -> main_models.DeleteGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return self.delete_git_repository_with_options(request, runtime)
+
+    async def delete_git_repository_async(
+        self,
+        request: main_models.DeleteGitRepositoryRequest,
+    ) -> main_models.DeleteGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_git_repository_with_options_async(request, runtime)
+
     def delete_image_with_options(
         self,
         request: main_models.DeleteImageRequest,
@@ -11136,6 +11968,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_project_role_with_options_async(request, runtime)
 
+    def delete_reference_file_with_options(
+        self,
+        request: main_models.DeleteReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteReferenceFileResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_reference_file_with_options_async(
+        self,
+        request: main_models.DeleteReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteReferenceFileResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_reference_file(
+        self,
+        request: main_models.DeleteReferenceFileRequest,
+    ) -> main_models.DeleteReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return self.delete_reference_file_with_options(request, runtime)
+
+    async def delete_reference_file_async(
+        self,
+        request: main_models.DeleteReferenceFileRequest,
+    ) -> main_models.DeleteReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_reference_file_with_options_async(request, runtime)
+
     def delete_resource_with_options(
         self,
         request: main_models.DeleteResourceRequest,
@@ -12032,6 +12942,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.detach_data_quality_rules_from_evaluation_task_with_options_async(request, runtime)
 
+    def disable_git_repository_code_sync_with_options(
+        self,
+        request: main_models.DisableGitRepositoryCodeSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableGitRepositoryCodeSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableGitRepositoryCodeSync',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableGitRepositoryCodeSyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def disable_git_repository_code_sync_with_options_async(
+        self,
+        request: main_models.DisableGitRepositoryCodeSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableGitRepositoryCodeSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableGitRepositoryCodeSync',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableGitRepositoryCodeSyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def disable_git_repository_code_sync(
+        self,
+        request: main_models.DisableGitRepositoryCodeSyncRequest,
+    ) -> main_models.DisableGitRepositoryCodeSyncResponse:
+        runtime = RuntimeOptions()
+        return self.disable_git_repository_code_sync_with_options(request, runtime)
+
+    async def disable_git_repository_code_sync_async(
+        self,
+        request: main_models.DisableGitRepositoryCodeSyncRequest,
+    ) -> main_models.DisableGitRepositoryCodeSyncResponse:
+        runtime = RuntimeOptions()
+        return await self.disable_git_repository_code_sync_with_options_async(request, runtime)
+
     def disable_image_with_options(
         self,
         request: main_models.DisableImageRequest,
@@ -12398,6 +13382,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.download_semantic_results_with_options_async(request, runtime)
 
+    def enable_git_repository_code_sync_with_options(
+        self,
+        request: main_models.EnableGitRepositoryCodeSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableGitRepositoryCodeSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableGitRepositoryCodeSync',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableGitRepositoryCodeSyncResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def enable_git_repository_code_sync_with_options_async(
+        self,
+        request: main_models.EnableGitRepositoryCodeSyncRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableGitRepositoryCodeSyncResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableGitRepositoryCodeSync',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableGitRepositoryCodeSyncResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def enable_git_repository_code_sync(
+        self,
+        request: main_models.EnableGitRepositoryCodeSyncRequest,
+    ) -> main_models.EnableGitRepositoryCodeSyncResponse:
+        runtime = RuntimeOptions()
+        return self.enable_git_repository_code_sync_with_options(request, runtime)
+
+    async def enable_git_repository_code_sync_async(
+        self,
+        request: main_models.EnableGitRepositoryCodeSyncRequest,
+    ) -> main_models.EnableGitRepositoryCodeSyncResponse:
+        runtime = RuntimeOptions()
+        return await self.enable_git_repository_code_sync_with_options_async(request, runtime)
+
     def enable_image_with_options(
         self,
         request: main_models.EnableImageRequest,
@@ -12628,6 +13686,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.establish_relation_table_to_business_with_options_async(request, runtime)
 
+    def exec_cross_cloud_import_pipeline_run_with_options(
+        self,
+        request: main_models.ExecCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecCrossCloudImportPipelineRunResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def exec_cross_cloud_import_pipeline_run_with_options_async(
+        self,
+        request: main_models.ExecCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecCrossCloudImportPipelineRunResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def exec_cross_cloud_import_pipeline_run(
+        self,
+        request: main_models.ExecCrossCloudImportPipelineRunRequest,
+    ) -> main_models.ExecCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return self.exec_cross_cloud_import_pipeline_run_with_options(request, runtime)
+
+    async def exec_cross_cloud_import_pipeline_run_async(
+        self,
+        request: main_models.ExecCrossCloudImportPipelineRunRequest,
+    ) -> main_models.ExecCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return await self.exec_cross_cloud_import_pipeline_run_with_options_async(request, runtime)
+
     def exec_cross_project_pipeline_run_with_options(
         self,
         request: main_models.ExecCrossProjectPipelineRunRequest,
@@ -12702,6 +13834,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.exec_cross_project_pipeline_run_with_options_async(request, runtime)
 
+    def exec_git_merge_request_with_options(
+        self,
+        request: main_models.ExecGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecGitMergeRequestResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            body['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecGitMergeRequestResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def exec_git_merge_request_with_options_async(
+        self,
+        request: main_models.ExecGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecGitMergeRequestResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            body['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecGitMergeRequestResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def exec_git_merge_request(
+        self,
+        request: main_models.ExecGitMergeRequestRequest,
+    ) -> main_models.ExecGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return self.exec_git_merge_request_with_options(request, runtime)
+
+    async def exec_git_merge_request_async(
+        self,
+        request: main_models.ExecGitMergeRequestRequest,
+    ) -> main_models.ExecGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return await self.exec_git_merge_request_with_options_async(request, runtime)
+
     def exec_pipeline_run_stage_with_options(
         self,
         request: main_models.ExecPipelineRunStageRequest,
@@ -12716,6 +13926,8 @@ class Client(OpenApiClient):
             body['Code'] = request.code
         if not DaraCore.is_null(request.id):
             body['Id'] = request.id
+        if not DaraCore.is_null(request.skip):
+            body['Skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)
@@ -12750,6 +13962,8 @@ class Client(OpenApiClient):
             body['Code'] = request.code
         if not DaraCore.is_null(request.id):
             body['Id'] = request.id
+        if not DaraCore.is_null(request.skip):
+            body['Skip'] = request.skip
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query),
             body = Utils.parse_to_map(body)
@@ -13119,6 +14333,92 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentSessionArtifactMetaResponse:
         runtime = RuntimeOptions()
         return await self.get_agent_session_artifact_meta_with_options_async(request, runtime)
+
+    def get_agent_session_config_with_options(
+        self,
+        tmp_req: main_models.GetAgentSessionConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentSessionConfigResponse:
+        tmp_req.validate()
+        request = main_models.GetAgentSessionConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.params):
+            request.params_shrink = Utils.array_to_string_with_specified_style(tmp_req.params, 'Params', 'json')
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.jsonrpc):
+            body['Jsonrpc'] = request.jsonrpc
+        if not DaraCore.is_null(request.params_shrink):
+            body['Params'] = request.params_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentSessionConfig',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentSessionConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_agent_session_config_with_options_async(
+        self,
+        tmp_req: main_models.GetAgentSessionConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAgentSessionConfigResponse:
+        tmp_req.validate()
+        request = main_models.GetAgentSessionConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.params):
+            request.params_shrink = Utils.array_to_string_with_specified_style(tmp_req.params, 'Params', 'json')
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.jsonrpc):
+            body['Jsonrpc'] = request.jsonrpc
+        if not DaraCore.is_null(request.params_shrink):
+            body['Params'] = request.params_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAgentSessionConfig',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAgentSessionConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_agent_session_config(
+        self,
+        request: main_models.GetAgentSessionConfigRequest,
+    ) -> main_models.GetAgentSessionConfigResponse:
+        runtime = RuntimeOptions()
+        return self.get_agent_session_config_with_options(request, runtime)
+
+    async def get_agent_session_config_async(
+        self,
+        request: main_models.GetAgentSessionConfigRequest,
+    ) -> main_models.GetAgentSessionConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.get_agent_session_config_with_options_async(request, runtime)
 
     def get_agent_session_events_with_sse(
         self,
@@ -14401,6 +15701,154 @@ class Client(OpenApiClient):
     ) -> main_models.GetCreateWorkflowInstancesResultResponse:
         runtime = RuntimeOptions()
         return await self.get_create_workflow_instances_result_with_options_async(request, runtime)
+
+    def get_cross_cloud_export_pipeline_run_with_options(
+        self,
+        request: main_models.GetCrossCloudExportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossCloudExportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.export_pipeline_run_id):
+            body['ExportPipelineRunId'] = request.export_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossCloudExportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossCloudExportPipelineRunResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_cross_cloud_export_pipeline_run_with_options_async(
+        self,
+        request: main_models.GetCrossCloudExportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossCloudExportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.export_pipeline_run_id):
+            body['ExportPipelineRunId'] = request.export_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossCloudExportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossCloudExportPipelineRunResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_cross_cloud_export_pipeline_run(
+        self,
+        request: main_models.GetCrossCloudExportPipelineRunRequest,
+    ) -> main_models.GetCrossCloudExportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return self.get_cross_cloud_export_pipeline_run_with_options(request, runtime)
+
+    async def get_cross_cloud_export_pipeline_run_async(
+        self,
+        request: main_models.GetCrossCloudExportPipelineRunRequest,
+    ) -> main_models.GetCrossCloudExportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return await self.get_cross_cloud_export_pipeline_run_with_options_async(request, runtime)
+
+    def get_cross_cloud_import_pipeline_run_with_options(
+        self,
+        request: main_models.GetCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossCloudImportPipelineRunResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_cross_cloud_import_pipeline_run_with_options_async(
+        self,
+        request: main_models.GetCrossCloudImportPipelineRunRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCrossCloudImportPipelineRunResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCrossCloudImportPipelineRun',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCrossCloudImportPipelineRunResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_cross_cloud_import_pipeline_run(
+        self,
+        request: main_models.GetCrossCloudImportPipelineRunRequest,
+    ) -> main_models.GetCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return self.get_cross_cloud_import_pipeline_run_with_options(request, runtime)
+
+    async def get_cross_cloud_import_pipeline_run_async(
+        self,
+        request: main_models.GetCrossCloudImportPipelineRunRequest,
+    ) -> main_models.GetCrossCloudImportPipelineRunResponse:
+        runtime = RuntimeOptions()
+        return await self.get_cross_cloud_import_pipeline_run_with_options_async(request, runtime)
 
     def get_cross_project_pipeline_run_with_options(
         self,
@@ -15957,6 +17405,240 @@ class Client(OpenApiClient):
     ) -> main_models.GetFunctionResponse:
         runtime = RuntimeOptions()
         return await self.get_function_with_options_async(request, runtime)
+
+    def get_git_merge_request_with_options(
+        self,
+        request: main_models.GetGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitMergeRequestResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitMergeRequestResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_git_merge_request_with_options_async(
+        self,
+        request: main_models.GetGitMergeRequestRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitMergeRequestResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitMergeRequest',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitMergeRequestResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_git_merge_request(
+        self,
+        request: main_models.GetGitMergeRequestRequest,
+    ) -> main_models.GetGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return self.get_git_merge_request_with_options(request, runtime)
+
+    async def get_git_merge_request_async(
+        self,
+        request: main_models.GetGitMergeRequestRequest,
+    ) -> main_models.GetGitMergeRequestResponse:
+        runtime = RuntimeOptions()
+        return await self.get_git_merge_request_with_options_async(request, runtime)
+
+    def get_git_repository_with_options(
+        self,
+        request: main_models.GetGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitRepositoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitRepositoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_git_repository_with_options_async(
+        self,
+        request: main_models.GetGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitRepositoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.id):
+            query['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitRepositoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_git_repository(
+        self,
+        request: main_models.GetGitRepositoryRequest,
+    ) -> main_models.GetGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return self.get_git_repository_with_options(request, runtime)
+
+    async def get_git_repository_async(
+        self,
+        request: main_models.GetGitRepositoryRequest,
+    ) -> main_models.GetGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return await self.get_git_repository_with_options_async(request, runtime)
+
+    def get_git_repository_log_with_options(
+        self,
+        request: main_models.GetGitRepositoryLogRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitRepositoryLogResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.length):
+            query['Length'] = request.length
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitRepositoryLog',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitRepositoryLogResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_git_repository_log_with_options_async(
+        self,
+        request: main_models.GetGitRepositoryLogRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetGitRepositoryLogResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.length):
+            query['Length'] = request.length
+        if not DaraCore.is_null(request.offset):
+            query['Offset'] = request.offset
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetGitRepositoryLog',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetGitRepositoryLogResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_git_repository_log(
+        self,
+        request: main_models.GetGitRepositoryLogRequest,
+    ) -> main_models.GetGitRepositoryLogResponse:
+        runtime = RuntimeOptions()
+        return self.get_git_repository_log_with_options(request, runtime)
+
+    async def get_git_repository_log_async(
+        self,
+        request: main_models.GetGitRepositoryLogRequest,
+    ) -> main_models.GetGitRepositoryLogResponse:
+        runtime = RuntimeOptions()
+        return await self.get_git_repository_log_with_options_async(request, runtime)
 
     def get_ideevent_detail_with_options(
         self,
@@ -17806,6 +19488,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_project_role_with_options_async(request, runtime)
 
+    def get_reference_file_with_options(
+        self,
+        request: main_models.GetReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetReferenceFileResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_reference_file_with_options_async(
+        self,
+        request: main_models.GetReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_name):
+            query['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetReferenceFileResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_reference_file(
+        self,
+        request: main_models.GetReferenceFileRequest,
+    ) -> main_models.GetReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return self.get_reference_file_with_options(request, runtime)
+
+    async def get_reference_file_async(
+        self,
+        request: main_models.GetReferenceFileRequest,
+    ) -> main_models.GetReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return await self.get_reference_file_with_options_async(request, runtime)
+
     def get_rerun_workflow_instances_result_with_options(
         self,
         request: main_models.GetRerunWorkflowInstancesResultRequest,
@@ -19414,7 +21174,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -19422,7 +21182,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             import_certificate_req.certificate_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         import_certificate_resp = self.import_certificate_with_options(import_certificate_req, runtime)
         return import_certificate_resp
@@ -19495,7 +21255,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -19503,7 +21263,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             import_certificate_req.certificate_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         import_certificate_resp = await self.import_certificate_with_options_async(import_certificate_req, runtime)
         return import_certificate_resp
@@ -19663,6 +21423,80 @@ class Client(OpenApiClient):
     ) -> main_models.KillSemanticJobResponse:
         runtime = RuntimeOptions()
         return await self.kill_semantic_job_with_options_async(request, runtime)
+
+    def list_agent_models_with_options(
+        self,
+        request: main_models.ListAgentModelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentModelsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentModels',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentModelsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_agent_models_with_options_async(
+        self,
+        request: main_models.ListAgentModelsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAgentModelsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAgentModels',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAgentModelsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_agent_models(
+        self,
+        request: main_models.ListAgentModelsRequest,
+    ) -> main_models.ListAgentModelsResponse:
+        runtime = RuntimeOptions()
+        return self.list_agent_models_with_options(request, runtime)
+
+    async def list_agent_models_async(
+        self,
+        request: main_models.ListAgentModelsRequest,
+    ) -> main_models.ListAgentModelsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_agent_models_with_options_async(request, runtime)
 
     def list_agent_session_artifacts_with_options(
         self,
@@ -21011,6 +22845,330 @@ class Client(OpenApiClient):
     ) -> main_models.ListCrawlersResponse:
         runtime = RuntimeOptions()
         return await self.list_crawlers_with_options_async(request, runtime)
+
+    def list_cross_cloud_deployment_candidates_with_options(
+        self,
+        request: main_models.ListCrossCloudDeploymentCandidatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudDeploymentCandidatesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.deployment_environment_id):
+            body['DeploymentEnvironmentId'] = request.deployment_environment_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudDeploymentCandidates',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudDeploymentCandidatesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cross_cloud_deployment_candidates_with_options_async(
+        self,
+        request: main_models.ListCrossCloudDeploymentCandidatesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudDeploymentCandidatesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.deployment_environment_id):
+            body['DeploymentEnvironmentId'] = request.deployment_environment_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudDeploymentCandidates',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudDeploymentCandidatesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cross_cloud_deployment_candidates(
+        self,
+        request: main_models.ListCrossCloudDeploymentCandidatesRequest,
+    ) -> main_models.ListCrossCloudDeploymentCandidatesResponse:
+        runtime = RuntimeOptions()
+        return self.list_cross_cloud_deployment_candidates_with_options(request, runtime)
+
+    async def list_cross_cloud_deployment_candidates_async(
+        self,
+        request: main_models.ListCrossCloudDeploymentCandidatesRequest,
+    ) -> main_models.ListCrossCloudDeploymentCandidatesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_cross_cloud_deployment_candidates_with_options_async(request, runtime)
+
+    def list_cross_cloud_deployment_environments_with_options(
+        self,
+        request: main_models.ListCrossCloudDeploymentEnvironmentsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudDeploymentEnvironmentsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudDeploymentEnvironments',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudDeploymentEnvironmentsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cross_cloud_deployment_environments_with_options_async(
+        self,
+        request: main_models.ListCrossCloudDeploymentEnvironmentsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudDeploymentEnvironmentsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudDeploymentEnvironments',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudDeploymentEnvironmentsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cross_cloud_deployment_environments(
+        self,
+        request: main_models.ListCrossCloudDeploymentEnvironmentsRequest,
+    ) -> main_models.ListCrossCloudDeploymentEnvironmentsResponse:
+        runtime = RuntimeOptions()
+        return self.list_cross_cloud_deployment_environments_with_options(request, runtime)
+
+    async def list_cross_cloud_deployment_environments_async(
+        self,
+        request: main_models.ListCrossCloudDeploymentEnvironmentsRequest,
+    ) -> main_models.ListCrossCloudDeploymentEnvironmentsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_cross_cloud_deployment_environments_with_options_async(request, runtime)
+
+    def list_cross_cloud_export_pipeline_run_items_with_options(
+        self,
+        request: main_models.ListCrossCloudExportPipelineRunItemsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudExportPipelineRunItemsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.export_pipeline_run_id):
+            body['ExportPipelineRunId'] = request.export_pipeline_run_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudExportPipelineRunItems',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudExportPipelineRunItemsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cross_cloud_export_pipeline_run_items_with_options_async(
+        self,
+        request: main_models.ListCrossCloudExportPipelineRunItemsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudExportPipelineRunItemsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.export_pipeline_run_id):
+            body['ExportPipelineRunId'] = request.export_pipeline_run_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudExportPipelineRunItems',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudExportPipelineRunItemsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cross_cloud_export_pipeline_run_items(
+        self,
+        request: main_models.ListCrossCloudExportPipelineRunItemsRequest,
+    ) -> main_models.ListCrossCloudExportPipelineRunItemsResponse:
+        runtime = RuntimeOptions()
+        return self.list_cross_cloud_export_pipeline_run_items_with_options(request, runtime)
+
+    async def list_cross_cloud_export_pipeline_run_items_async(
+        self,
+        request: main_models.ListCrossCloudExportPipelineRunItemsRequest,
+    ) -> main_models.ListCrossCloudExportPipelineRunItemsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_cross_cloud_export_pipeline_run_items_with_options_async(request, runtime)
+
+    def list_cross_cloud_import_pipeline_run_items_with_options(
+        self,
+        request: main_models.ListCrossCloudImportPipelineRunItemsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudImportPipelineRunItemsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudImportPipelineRunItems',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudImportPipelineRunItemsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cross_cloud_import_pipeline_run_items_with_options_async(
+        self,
+        request: main_models.ListCrossCloudImportPipelineRunItemsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCrossCloudImportPipelineRunItemsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.import_pipeline_run_id):
+            body['ImportPipelineRunId'] = request.import_pipeline_run_id
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCrossCloudImportPipelineRunItems',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCrossCloudImportPipelineRunItemsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cross_cloud_import_pipeline_run_items(
+        self,
+        request: main_models.ListCrossCloudImportPipelineRunItemsRequest,
+    ) -> main_models.ListCrossCloudImportPipelineRunItemsResponse:
+        runtime = RuntimeOptions()
+        return self.list_cross_cloud_import_pipeline_run_items_with_options(request, runtime)
+
+    async def list_cross_cloud_import_pipeline_run_items_async(
+        self,
+        request: main_models.ListCrossCloudImportPipelineRunItemsRequest,
+    ) -> main_models.ListCrossCloudImportPipelineRunItemsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_cross_cloud_import_pipeline_run_items_with_options_async(request, runtime)
 
     def list_cross_project_deployment_candidates_with_options(
         self,
@@ -23972,6 +26130,424 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_functions_with_options_async(request, runtime)
 
+    def list_git_merge_request_changes_with_options(
+        self,
+        request: main_models.ListGitMergeRequestChangesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestChangesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestChanges',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestChangesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_git_merge_request_changes_with_options_async(
+        self,
+        request: main_models.ListGitMergeRequestChangesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestChangesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestChanges',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestChangesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_git_merge_request_changes(
+        self,
+        request: main_models.ListGitMergeRequestChangesRequest,
+    ) -> main_models.ListGitMergeRequestChangesResponse:
+        runtime = RuntimeOptions()
+        return self.list_git_merge_request_changes_with_options(request, runtime)
+
+    async def list_git_merge_request_changes_async(
+        self,
+        request: main_models.ListGitMergeRequestChangesRequest,
+    ) -> main_models.ListGitMergeRequestChangesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_git_merge_request_changes_with_options_async(request, runtime)
+
+    def list_git_merge_request_file_details_with_options(
+        self,
+        request: main_models.ListGitMergeRequestFileDetailsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestFileDetailsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.logical_names):
+            query['LogicalNames'] = request.logical_names
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestFileDetails',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestFileDetailsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_git_merge_request_file_details_with_options_async(
+        self,
+        request: main_models.ListGitMergeRequestFileDetailsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestFileDetailsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.logical_names):
+            query['LogicalNames'] = request.logical_names
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestFileDetails',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestFileDetailsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_git_merge_request_file_details(
+        self,
+        request: main_models.ListGitMergeRequestFileDetailsRequest,
+    ) -> main_models.ListGitMergeRequestFileDetailsResponse:
+        runtime = RuntimeOptions()
+        return self.list_git_merge_request_file_details_with_options(request, runtime)
+
+    async def list_git_merge_request_file_details_async(
+        self,
+        request: main_models.ListGitMergeRequestFileDetailsRequest,
+    ) -> main_models.ListGitMergeRequestFileDetailsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_git_merge_request_file_details_with_options_async(request, runtime)
+
+    def list_git_merge_request_results_with_options(
+        self,
+        request: main_models.ListGitMergeRequestResultsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestResultsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestResults',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestResultsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_git_merge_request_results_with_options_async(
+        self,
+        request: main_models.ListGitMergeRequestResultsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestResultsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_merge_request_id):
+            query['GitMergeRequestId'] = request.git_merge_request_id
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequestResults',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestResultsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_git_merge_request_results(
+        self,
+        request: main_models.ListGitMergeRequestResultsRequest,
+    ) -> main_models.ListGitMergeRequestResultsResponse:
+        runtime = RuntimeOptions()
+        return self.list_git_merge_request_results_with_options(request, runtime)
+
+    async def list_git_merge_request_results_async(
+        self,
+        request: main_models.ListGitMergeRequestResultsRequest,
+    ) -> main_models.ListGitMergeRequestResultsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_git_merge_request_results_with_options_async(request, runtime)
+
+    def list_git_merge_requests_with_options(
+        self,
+        request: main_models.ListGitMergeRequestsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequests',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_git_merge_requests_with_options_async(
+        self,
+        request: main_models.ListGitMergeRequestsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitMergeRequestsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.git_repository_id):
+            query['GitRepositoryId'] = request.git_repository_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitMergeRequests',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitMergeRequestsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_git_merge_requests(
+        self,
+        request: main_models.ListGitMergeRequestsRequest,
+    ) -> main_models.ListGitMergeRequestsResponse:
+        runtime = RuntimeOptions()
+        return self.list_git_merge_requests_with_options(request, runtime)
+
+    async def list_git_merge_requests_async(
+        self,
+        request: main_models.ListGitMergeRequestsRequest,
+    ) -> main_models.ListGitMergeRequestsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_git_merge_requests_with_options_async(request, runtime)
+
+    def list_git_repositories_with_options(
+        self,
+        request: main_models.ListGitRepositoriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitRepositoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitRepositories',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitRepositoriesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_git_repositories_with_options_async(
+        self,
+        request: main_models.ListGitRepositoriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGitRepositoriesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGitRepositories',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGitRepositoriesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_git_repositories(
+        self,
+        request: main_models.ListGitRepositoriesRequest,
+    ) -> main_models.ListGitRepositoriesResponse:
+        runtime = RuntimeOptions()
+        return self.list_git_repositories_with_options(request, runtime)
+
+    async def list_git_repositories_async(
+        self,
+        request: main_models.ListGitRepositoriesRequest,
+    ) -> main_models.ListGitRepositoriesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_git_repositories_with_options_async(request, runtime)
+
     def list_image_associated_projects_with_options(
         self,
         request: main_models.ListImageAssociatedProjectsRequest,
@@ -26833,6 +29409,88 @@ class Client(OpenApiClient):
     ) -> main_models.ListProjectsResponse:
         runtime = RuntimeOptions()
         return await self.list_projects_with_options_async(request, runtime)
+
+    def list_reference_files_with_options(
+        self,
+        request: main_models.ListReferenceFilesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListReferenceFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListReferenceFiles',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListReferenceFilesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_reference_files_with_options_async(
+        self,
+        request: main_models.ListReferenceFilesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListReferenceFilesResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.object_id):
+            query['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListReferenceFiles',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListReferenceFilesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_reference_files(
+        self,
+        request: main_models.ListReferenceFilesRequest,
+    ) -> main_models.ListReferenceFilesResponse:
+        runtime = RuntimeOptions()
+        return self.list_reference_files_with_options(request, runtime)
+
+    async def list_reference_files_async(
+        self,
+        request: main_models.ListReferenceFilesRequest,
+    ) -> main_models.ListReferenceFilesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_reference_files_with_options_async(request, runtime)
 
     def list_resource_group_associate_projects_with_options(
         self,
@@ -30762,11 +33420,15 @@ class Client(OpenApiClient):
             request.focus_objects_shrink = Utils.array_to_string_with_specified_style(tmp_req.focus_objects, 'FocusObjects', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_base_ids):
             request.knowledge_base_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_base_ids, 'KnowledgeBaseIds', 'json')
+        if not DaraCore.is_null(tmp_req.knowledge_point_types):
+            request.knowledge_point_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_point_types, 'KnowledgePointTypes', 'json')
         body = {}
         if not DaraCore.is_null(request.focus_objects_shrink):
             body['FocusObjects'] = request.focus_objects_shrink
         if not DaraCore.is_null(request.knowledge_base_ids_shrink):
             body['KnowledgeBaseIds'] = request.knowledge_base_ids_shrink
+        if not DaraCore.is_null(request.knowledge_point_types_shrink):
+            body['KnowledgePointTypes'] = request.knowledge_point_types_shrink
         if not DaraCore.is_null(request.max_results):
             body['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.query):
@@ -30802,11 +33464,15 @@ class Client(OpenApiClient):
             request.focus_objects_shrink = Utils.array_to_string_with_specified_style(tmp_req.focus_objects, 'FocusObjects', 'json')
         if not DaraCore.is_null(tmp_req.knowledge_base_ids):
             request.knowledge_base_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_base_ids, 'KnowledgeBaseIds', 'json')
+        if not DaraCore.is_null(tmp_req.knowledge_point_types):
+            request.knowledge_point_types_shrink = Utils.array_to_string_with_specified_style(tmp_req.knowledge_point_types, 'KnowledgePointTypes', 'json')
         body = {}
         if not DaraCore.is_null(request.focus_objects_shrink):
             body['FocusObjects'] = request.focus_objects_shrink
         if not DaraCore.is_null(request.knowledge_base_ids_shrink):
             body['KnowledgeBaseIds'] = request.knowledge_base_ids_shrink
+        if not DaraCore.is_null(request.knowledge_point_types_shrink):
+            body['KnowledgePointTypes'] = request.knowledge_point_types_shrink
         if not DaraCore.is_null(request.max_results):
             body['MaxResults'] = request.max_results
         if not DaraCore.is_null(request.query):
@@ -31455,6 +34121,92 @@ class Client(OpenApiClient):
     ) -> main_models.RunSemanticJobResponse:
         runtime = RuntimeOptions()
         return await self.run_semantic_job_with_options_async(request, runtime)
+
+    def set_agent_session_config_with_options(
+        self,
+        tmp_req: main_models.SetAgentSessionConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetAgentSessionConfigResponse:
+        tmp_req.validate()
+        request = main_models.SetAgentSessionConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.params):
+            request.params_shrink = Utils.array_to_string_with_specified_style(tmp_req.params, 'Params', 'json')
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.jsonrpc):
+            body['Jsonrpc'] = request.jsonrpc
+        if not DaraCore.is_null(request.params_shrink):
+            body['Params'] = request.params_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetAgentSessionConfig',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetAgentSessionConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def set_agent_session_config_with_options_async(
+        self,
+        tmp_req: main_models.SetAgentSessionConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SetAgentSessionConfigResponse:
+        tmp_req.validate()
+        request = main_models.SetAgentSessionConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.params):
+            request.params_shrink = Utils.array_to_string_with_specified_style(tmp_req.params, 'Params', 'json')
+        body = {}
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.jsonrpc):
+            body['Jsonrpc'] = request.jsonrpc
+        if not DaraCore.is_null(request.params_shrink):
+            body['Params'] = request.params_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SetAgentSessionConfig',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SetAgentSessionConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def set_agent_session_config(
+        self,
+        request: main_models.SetAgentSessionConfigRequest,
+    ) -> main_models.SetAgentSessionConfigResponse:
+        runtime = RuntimeOptions()
+        return self.set_agent_session_config_with_options(request, runtime)
+
+    async def set_agent_session_config_async(
+        self,
+        request: main_models.SetAgentSessionConfigRequest,
+    ) -> main_models.SetAgentSessionConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.set_agent_session_config_with_options_async(request, runtime)
 
     def set_success_task_instances_with_options(
         self,
@@ -32908,6 +35660,8 @@ class Client(OpenApiClient):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
+        if not DaraCore.is_null(tmp_req.initial_config_options):
+            request.initial_config_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.initial_config_options, 'InitialConfigOptions', 'json')
         if not DaraCore.is_null(tmp_req.metadata):
             request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
         if not DaraCore.is_null(tmp_req.model):
@@ -32929,6 +35683,8 @@ class Client(OpenApiClient):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
+        if not DaraCore.is_null(request.initial_config_options_shrink):
+            body['InitialConfigOptions'] = request.initial_config_options_shrink
         if not DaraCore.is_null(request.metadata_shrink):
             body['Metadata'] = request.metadata_shrink
         if not DaraCore.is_null(request.model_shrink):
@@ -32978,6 +35734,8 @@ class Client(OpenApiClient):
             request.callable_agents_shrink = Utils.array_to_string_with_specified_style(tmp_req.callable_agents, 'CallableAgents', 'json')
         if not DaraCore.is_null(tmp_req.expert_suites):
             request.expert_suites_shrink = Utils.array_to_string_with_specified_style(tmp_req.expert_suites, 'ExpertSuites', 'json')
+        if not DaraCore.is_null(tmp_req.initial_config_options):
+            request.initial_config_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.initial_config_options, 'InitialConfigOptions', 'json')
         if not DaraCore.is_null(tmp_req.metadata):
             request.metadata_shrink = Utils.array_to_string_with_specified_style(tmp_req.metadata, 'Metadata', 'json')
         if not DaraCore.is_null(tmp_req.model):
@@ -32999,6 +35757,8 @@ class Client(OpenApiClient):
             body['ExpectedVersion'] = request.expected_version
         if not DaraCore.is_null(request.expert_suites_shrink):
             body['ExpertSuites'] = request.expert_suites_shrink
+        if not DaraCore.is_null(request.initial_config_options_shrink):
+            body['InitialConfigOptions'] = request.initial_config_options_shrink
         if not DaraCore.is_null(request.metadata_shrink):
             body['Metadata'] = request.metadata_shrink
         if not DaraCore.is_null(request.model_shrink):
@@ -35678,6 +38438,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_function_with_options_async(request, runtime)
 
+    def update_git_repository_with_options(
+        self,
+        request: main_models.UpdateGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.connection_properties):
+            body['ConnectionProperties'] = request.connection_properties
+        if not DaraCore.is_null(request.connection_properties_mode):
+            body['ConnectionPropertiesMode'] = request.connection_properties_mode
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGitRepositoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_git_repository_with_options_async(
+        self,
+        request: main_models.UpdateGitRepositoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateGitRepositoryResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.connection_properties):
+            body['ConnectionProperties'] = request.connection_properties
+        if not DaraCore.is_null(request.connection_properties_mode):
+            body['ConnectionPropertiesMode'] = request.connection_properties_mode
+        if not DaraCore.is_null(request.id):
+            body['Id'] = request.id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateGitRepository',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateGitRepositoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_git_repository(
+        self,
+        request: main_models.UpdateGitRepositoryRequest,
+    ) -> main_models.UpdateGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return self.update_git_repository_with_options(request, runtime)
+
+    async def update_git_repository_async(
+        self,
+        request: main_models.UpdateGitRepositoryRequest,
+    ) -> main_models.UpdateGitRepositoryResponse:
+        runtime = RuntimeOptions()
+        return await self.update_git_repository_with_options_async(request, runtime)
+
     def update_ideevent_result_with_options(
         self,
         request: main_models.UpdateIDEEventResultRequest,
@@ -37160,6 +40002,254 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.update_project_role_with_options_async(request, runtime)
 
+    def update_reference_file_with_options(
+        self,
+        request: main_models.UpdateReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.file_name):
+            body['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            body['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.resource_file):
+            body['ResourceFile'] = request.resource_file
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateReferenceFileResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_reference_file_with_options_async(
+        self,
+        request: main_models.UpdateReferenceFileRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateReferenceFileResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.project_id):
+            query['ProjectId'] = request.project_id
+        body = {}
+        if not DaraCore.is_null(request.file_name):
+            body['FileName'] = request.file_name
+        if not DaraCore.is_null(request.object_id):
+            body['ObjectId'] = request.object_id
+        if not DaraCore.is_null(request.resource_file):
+            body['ResourceFile'] = request.resource_file
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateReferenceFile',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateReferenceFileResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_reference_file(
+        self,
+        request: main_models.UpdateReferenceFileRequest,
+    ) -> main_models.UpdateReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return self.update_reference_file_with_options(request, runtime)
+
+    async def update_reference_file_async(
+        self,
+        request: main_models.UpdateReferenceFileRequest,
+    ) -> main_models.UpdateReferenceFileResponse:
+        runtime = RuntimeOptions()
+        return await self.update_reference_file_with_options_async(request, runtime)
+
+    def update_reference_file_advance(
+        self,
+        request: main_models.UpdateReferenceFileAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateReferenceFileResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = self._credential.get_credential()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        update_reference_file_req = main_models.UpdateReferenceFileRequest()
+        Utils.convert(request, update_reference_file_req)
+        if not DaraCore.is_null(request.resource_file_object):
+            auth_response = auth_client.call_api(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.resource_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            update_reference_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        update_reference_file_resp = self.update_reference_file_with_options(update_reference_file_req, runtime)
+        return update_reference_file_resp
+
+    async def update_reference_file_advance_async(
+        self,
+        request: main_models.UpdateReferenceFileAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateReferenceFileResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = await self._credential.get_credential_async()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'dataworks-public',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        update_reference_file_req = main_models.UpdateReferenceFileRequest()
+        Utils.convert(request, update_reference_file_req)
+        if not DaraCore.is_null(request.resource_file_object):
+            auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.resource_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            update_reference_file_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        update_reference_file_resp = await self.update_reference_file_with_options_async(update_reference_file_req, runtime)
+        return update_reference_file_resp
+
     def update_resource_with_options(
         self,
         request: main_models.UpdateResourceRequest,
@@ -37310,7 +40400,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -37318,7 +40408,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             update_resource_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         update_resource_resp = self.update_resource_with_options(update_resource_req, runtime)
         return update_resource_resp
@@ -37391,7 +40481,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -37399,7 +40489,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             update_resource_req.resource_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         update_resource_resp = await self.update_resource_with_options_async(update_resource_req, runtime)
         return update_resource_resp
@@ -37807,6 +40897,8 @@ class Client(OpenApiClient):
             body['Extra'] = request.extra_shrink
         if not DaraCore.is_null(request.name):
             body['Name'] = request.name
+        if not DaraCore.is_null(request.publish_immediately):
+            body['PublishImmediately'] = request.publish_immediately
         if not DaraCore.is_null(request.skill_md_override):
             body['SkillMdOverride'] = request.skill_md_override
         if not DaraCore.is_null(request.version_note):
@@ -37855,6 +40947,8 @@ class Client(OpenApiClient):
             body['Extra'] = request.extra_shrink
         if not DaraCore.is_null(request.name):
             body['Name'] = request.name
+        if not DaraCore.is_null(request.publish_immediately):
+            body['PublishImmediately'] = request.publish_immediately
         if not DaraCore.is_null(request.skill_md_override):
             body['SkillMdOverride'] = request.skill_md_override
         if not DaraCore.is_null(request.version_note):
@@ -38915,3 +42009,29 @@ class Client(OpenApiClient):
     ) -> main_models.UploadSemanticFileResponse:
         runtime = RuntimeOptions()
         return await self.upload_semantic_file_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

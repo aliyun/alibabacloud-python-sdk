@@ -13,17 +13,17 @@ class CreateCrossProjectPipelineRunShrinkRequest(DaraModel):
         project_id: int = None,
         type: str = None,
     ):
-        # The cross-workspace deployment environment ID.
+        # The ID of the cross-workspace deployment environment.
         # 
         # This parameter is required.
         self.deployment_environment_id = deployment_environment_id
         # The deployment description.
         self.description = description
-        # The list of top-level object IDs from the source workspace to be deployed. The list must contain one and only one object. Sub-objects of composite objects such as workflows are automatically included by the system.
+        # The list of top-level object IDs from the source workspace to be deployed. The list must contain exactly one object. Child objects of composite objects such as workflows are automatically included by the system.
         # 
         # This parameter is required.
         self.object_ids_shrink = object_ids_shrink
-        # The workspace ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id

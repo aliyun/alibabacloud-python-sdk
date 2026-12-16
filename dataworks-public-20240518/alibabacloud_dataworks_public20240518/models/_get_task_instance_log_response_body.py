@@ -10,9 +10,9 @@ class GetTaskInstanceLogResponseBody(DaraModel):
         request_id: str = None,
         task_instance_log: str = None,
     ):
-        # The request ID.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The run log of the instance.
+        # The runtime log of the task instance.
         self.task_instance_log = task_instance_log
 
     def validate(self):

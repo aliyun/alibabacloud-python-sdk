@@ -12,10 +12,10 @@ class ExecPipelineRunStageResponseBody(DaraModel):
     ):
         # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values:
+        # Specifies whether the call was successful. Valid values:
         # - true: The call was successful.
         # - false: The call failed.
-        # >Notice: This value only indicates whether the stage execution was successfully triggered, not the execution result of the deployment stage.
+        # >Notice: This only indicates whether the stage execution is successfully triggered, not the execution result of the deployment stage.
         self.success = success
 
     def validate(self):

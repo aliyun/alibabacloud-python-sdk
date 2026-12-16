@@ -15,11 +15,11 @@ class ListAlertRulesShrinkRequest(DaraModel):
         task_ids_shrink: str = None,
         types_shrink: str = None,
     ):
-        # The name of the rule.
+        # Filters by alert rule name. Partial name matching is supported.
         self.name = name
-        # The ID of the Alibaba Cloud account used by the owner of the rule.
+        # The Alibaba Cloud UID of the owner of the custom rule.
         self.owner = owner
-        # The page number. Pages start from page 1.
+        # The page number. Minimum value: 1.
         # 
         # This parameter is required.
         self.page_number = page_number
@@ -27,11 +27,11 @@ class ListAlertRulesShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The ID of the Alibaba Cloud account used by the alert recipient.
+        # The Alibaba Cloud UID of the alert recipient.
         self.receiver = receiver
         # The IDs of the scheduling tasks.
         self.task_ids_shrink = task_ids_shrink
-        # The list of alert types.
+        # The list of alert trigger types.
         self.types_shrink = types_shrink
 
     def validate(self):

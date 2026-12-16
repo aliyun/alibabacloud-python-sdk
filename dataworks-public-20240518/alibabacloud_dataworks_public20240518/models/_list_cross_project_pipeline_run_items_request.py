@@ -14,7 +14,7 @@ class ListCrossProjectPipelineRunItemsRequest(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of items per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The ID of the cross-workspace deployment pipeline.
         # 

@@ -19,13 +19,13 @@ class DeleteBusinessResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID. Used to troubleshoot issues when an error occurs.
+        # The request ID. You can use the ID to troubleshoot issues when an error occurs.
         self.request_id = request_id
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the call was successful. Valid values:
         # 
-        # - true: success.
+        # - true: The call was successful.
         # 
-        # - false: failure.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

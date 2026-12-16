@@ -11,13 +11,13 @@ class SubmitBatchChangeTableOwnerShrinkRequest(DaraModel):
         owner: str = None,
         table_meta_entity_ids_shrink: str = None,
     ):
-        # Specifies whether to allow transferring ownership to an owner in a different tenant. Default value: false.
+        # Specifies whether to allow transferring ownership to an owner across tenants. Default value: false.
         self.enable_cross_tenant = enable_cross_tenant
-        # The target owner after the transfer. Use the Alibaba Cloud UID.
+        # The target owner after the transfer, specified by an Alibaba Cloud UID.
         # 
         # This parameter is required.
         self.owner = owner
-        # The list of MaxCompute table metadata entity IDs to transfer. A maximum of 100 tables are allowed per request. Duplicate values are not allowed.
+        # The list of MaxCompute table metadata entity IDs to be transferred. A maximum of 100 tables can be specified per request, and duplicates are not allowed.
         # 
         # This parameter is required.
         self.table_meta_entity_ids_shrink = table_meta_entity_ids_shrink

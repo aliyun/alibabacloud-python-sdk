@@ -13,9 +13,9 @@ class ListDataQualityScansResponseBody(DaraModel):
         page_info: main_models.ListDataQualityScansResponseBodyPageInfo = None,
         request_id: str = None,
     ):
-        # The page information.
+        # The pagination information.
         self.page_info = page_info
-        # The API request ID, which is generated as a UUID.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -54,13 +54,13 @@ class ListDataQualityScansResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of data quality monitors.
+        # The list of data quality checks.
         self.data_quality_scans = data_quality_scans
         # The page number.
         self.page_number = page_number
-        # The number of records per page. Default value: 10.
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The total number of records.
+        # The total number of data quality checks that meet the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -127,33 +127,33 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScans(DaraModel):
         runtime_resource: main_models.ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeResource = None,
         trigger: main_models.ListDataQualityScansResponseBodyPageInfoDataQualityScansTrigger = None,
     ):
-        # The compute engine used during execution. If it is not specified, the data source connection defined in the Spec will be used.
+        # The compute engine used when the data quality check runs. This parameter can be empty. If it is not specified, the data source connection specified in the spec is used.
         self.compute_resource = compute_resource
-        # The creation time of the data quality monitor.
+        # The creation time of the data quality check. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The creator of the data quality monitor.
+        # The user who created the data quality check.
         self.create_user = create_user
-        # The description of the data quality scan task. Maximum length: 65,535 characters.
+        # The description of the data quality check task. The description can be up to 65,535 characters in length.
         self.description = description
-        # The hook configuration after the data quality monitor stops.
+        # The hook configurations after the data quality check finishes running.
         self.hooks = hooks
-        # The ID of the data quality monitor.
+        # The data quality check ID.
         self.id = id
-        # Last update time of the data quality monitor.
+        # The update time of the data quality check. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The user ID of the last person who updated the data quality monitor.
+        # The user ID of the user who last updated the data quality check.
         self.modify_user = modify_user
-        # The name of the data quality scan task. Can include digits, letters, Chinese characters, and both half-width and full-width punctuation marks. Maximum length: 255 characters.
+        # The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks. It can be up to 255 characters in length.
         self.name = name
-        # The user ID of the owner responsible for the data quality monitor.
+        # The user ID of the owner of the data quality check.
         self.owner = owner
-        # Execution parameter definitions for the data quality monitor.
+        # The execution parameters of the data quality check.
         self.parameters = parameters
         # The project ID.
         self.project_id = project_id
-        # The resource group used during the execution of the data quality monitor.
+        # The resource group used when the data quality check runs.
         self.runtime_resource = runtime_resource
-        # Trigger settings for the data quality monitor.
+        # The trigger settings of the data quality check.
         self.trigger = trigger
 
     def validate(self):
@@ -286,13 +286,12 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScansTrigger(DaraModel)
         task_ids: List[int] = None,
         type: str = None,
     ):
-        # If the trigger mode is BySchedule, the ID of the scheduling task that triggers the monitor must be configured.
+        # The IDs of the scheduled tasks that trigger the data quality check when the trigger method is set to BySchedule.
         self.task_ids = task_ids
-        # The trigger mode of the data quality monitor. Valid values:
+        # The trigger method of the data quality check. Valid values:
         # 
-        # - ByManual: Manually triggered. Default setting.
-        # 
-        # - BySchedule: Triggered by a scheduled task instance.
+        # - ByManual: manual trigger. This is the default value.
+        # - BySchedule: scheduled task instance trigger.
         self.type = type
 
     def validate(self):
@@ -328,11 +327,11 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScansRuntimeResource(Da
         id: str = None,
         image: str = None,
     ):
-        # CU consumption for task running.
+        # The number of compute units (CUs) consumed by the task runtime configuration.
         self.cu = cu
-        # The ID of the resource group.
+        # The resource group ID.
         self.id = id
-        # The ID of the image configured for task running.
+        # The image ID of the task runtime configuration.
         self.image = image
 
     def validate(self):
@@ -410,13 +409,13 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScansHooks(DaraModel):
         condition: str = None,
         type: str = None,
     ):
-        # The hook trigger condition. When this condition is met, the hook is triggered. Valid expression format:
+        # The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
         # 
-        # Specifies multiple combinations of rule severity levels and rule validation statuses, such as `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }`. This means the hook is triggered if any executed rule has Fail with Normal severity, Error with High severity, or Warn with High severity. The severity values must match those defined in the Spec. The status values must match those in DataQualityResult.
+        # Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that among the rules that execute, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The valid values of severity in the conditional expression are the same as those in the spec. The valid values of status are the same as those in DataQualityResult.
         self.condition = condition
-        # The type of the hook. Valid values:
+        # The hook type. Valid values:
         # 
-        # - BlockTaskInstance: Blocks the scheduling of the task instance.
+        # - BlockTaskInstance: blocks the scheduling of the task instance.
         self.type = type
 
     def validate(self):
@@ -452,15 +451,14 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResource(Da
         name: str = None,
         runtime: main_models.ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResourceRuntime = None,
     ):
-        # Workspace environment of the compute engine. Valid values:
+        # The workspace environment to which the compute engine belongs. Valid values:
         # 
-        # - Prod
-        # 
-        # - Dev
+        # - Prod: production environment
+        # - Dev: development environment
         self.env_type = env_type
-        # The name of the computing engine. Uniquely identifies the engine.
+        # The name of the compute engine, which serves as a unique identifier.
         self.name = name
-        # Additional runtime settings for the data quality monitor.
+        # The advanced settings for the runtime of the data quality check.
         self.runtime = runtime
 
     def validate(self):
@@ -504,17 +502,15 @@ class ListDataQualityScansResponseBodyPageInfoDataQualityScansComputeResourceRun
         hive_conf: str = None,
         spark_conf: str = None,
     ):
-        # The engine type. These settings are only supported for the EMR compute engine. Valid values:
+        # The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
         # 
         # - Hive: Hive SQL
-        # 
         # - Spark: Spark SQL
-        # 
         # - Kyuubi
         self.engine = engine
-        # Additional parameters for the Hive engine. Currently, only mapreduce.job.queuename is supported to set the queue.
+        # The advanced parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
         self.hive_conf = hive_conf
-        # Additional parameters for the Spark engine. Currently, only spark.yarn.queue is supported to set the queue.
+        # The advanced parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
         self.spark_conf = spark_conf
 
     def validate(self):

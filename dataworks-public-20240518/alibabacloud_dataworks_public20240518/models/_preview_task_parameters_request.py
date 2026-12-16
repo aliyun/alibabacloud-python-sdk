@@ -29,16 +29,16 @@ class PreviewTaskParametersRequest(DaraModel):
         self.parameters = parameters
         # The number of scheduling cycles to preview. Valid values: 1 to 10. Default value: 3.
         self.preview_count = preview_count
-        # The project environment. Valid values:
-        # - Prod: production
-        # - Dev: development
+        # The workspace environment. Valid values:
+        # - Prod: production environment.
+        # - Dev: development environment.
         # Default value: Prod.
         self.project_env = project_env
-        # The workspace ID. The workspace must belong to the current tenant.
+        # The workspace ID. It must belong to the current calling tenant. You can call the ListProjects operation to query the ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily schedules and is used to filter out cycles that occur before this time on the first scheduling day.
+        # The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily scheduling and is used to filter out cycles earlier than this time on the first scheduling day.
         self.start_time = start_time
 
     def validate(self):

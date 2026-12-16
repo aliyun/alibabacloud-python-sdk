@@ -366,10 +366,10 @@ class UpdateDataQualityRuleRequestCheckingConfigThresholdsWarned(DaraModel):
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over the Operator and Value parameters.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator
@@ -422,8 +422,8 @@ class UpdateDataQualityRuleRequestCheckingConfigThresholdsExpected(DaraModel):
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over the Operator and Value parameters.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -478,10 +478,10 @@ class UpdateDataQualityRuleRequestCheckingConfigThresholdsCritical(DaraModel):
         # For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over the Operator and Value parameters.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
-        # - \\<
-        # - \\<=
+        # - \>
+        # - \>=
+        # - \<
+        # - \<=
         # - !=
         # - =
         self.operator = operator

@@ -22,17 +22,17 @@ class CreateKnowledgeBaseBuildTaskRequest(DaraModel):
         trigger: main_models.CreateKnowledgeBaseBuildTaskRequestTrigger = None,
         type: str = None,
     ):
-        # The idempotency token for the creation request.
+        # The client token that is used to ensure the idempotence of the creation request.
         self.client_token = client_token
         # The language of the content.
         self.content_locale = content_locale
         # The description of the task. The description can be up to 1,024 characters in length. If this parameter is omitted, no description is set.
         self.description = description
-        # Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+        # The input scope, which includes projects, entities, sources, or files selected based on the task type.
         # 
         # This parameter is required.
         self.input = input
-        # The ID of the knowledge base to which the task belongs.
+        # The ID of the knowledge base that the task belongs to.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
@@ -50,9 +50,9 @@ class CreateKnowledgeBaseBuildTaskRequest(DaraModel):
         # 
         # This parameter is required.
         self.runtime_resource = runtime_resource
-        # The manual or periodic trigger configuration.
+        # The trigger configuration, which can be manual or periodic.
         self.trigger = trigger
-        # The available build types.
+        # The supported build types.
         # 
         # This parameter is required.
         self.type = type
@@ -152,11 +152,11 @@ class CreateKnowledgeBaseBuildTaskRequestTrigger(DaraModel):
         enabled: bool = None,
         mode: str = None,
     ):
-        # The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.
+        # The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.
         self.cron = cron
-        # Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.
+        # Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.
         self.enabled = enabled
-        # The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+        # The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
         self.mode = mode
 
     def validate(self):
@@ -197,9 +197,9 @@ class CreateKnowledgeBaseBuildTaskRequestRuntimeResource(DaraModel):
         cu: int = None,
         resource_group_id: str = None,
     ):
-        # The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.
+        # The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
         self.cu = cu
-        # The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+        # The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
         self.resource_group_id = resource_group_id
 
     def validate(self):
@@ -237,11 +237,11 @@ class CreateKnowledgeBaseBuildTaskRequestInput(DaraModel):
         source_ids: List[str] = None,
         yaml_upload_id: str = None,
     ):
-        # The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
+        # The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.
         self.entities = entities
-        # Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
+        # The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
         self.knowledge_object_ids = knowledge_object_ids
-        # The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
+        # The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.
         self.project_ids = project_ids
         # The IDs of the registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
         self.source_ids = source_ids
@@ -306,9 +306,9 @@ class CreateKnowledgeBaseBuildTaskRequestInputEntities(DaraModel):
         entity_id: str = None,
         entity_type: str = None,
     ):
-        # The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+        # The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
         self.entity_id = entity_id
-        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.
         self.entity_type = entity_type
 
     def validate(self):

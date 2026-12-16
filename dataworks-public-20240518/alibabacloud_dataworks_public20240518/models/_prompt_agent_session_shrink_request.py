@@ -11,7 +11,7 @@ class PromptAgentSessionShrinkRequest(DaraModel):
         jsonrpc: str = None,
         params_shrink: str = None,
     ):
-        # The ID passed by the requester, which is echoed back as is.
+        # The ID passed by the requester. This value is echoed back as is.
         self.id = id
         # The JSON-RPC version. Fixed to 2.0.
         self.jsonrpc = jsonrpc

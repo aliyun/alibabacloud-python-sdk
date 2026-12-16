@@ -15,7 +15,7 @@ class ListWorkflowsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use the ID to locate logs and troubleshoot issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -127,7 +127,7 @@ class ListWorkflowsResponseBodyPagingInfoWorkflows(DaraModel):
         tags: List[main_models.ListWorkflowsResponseBodyPagingInfoWorkflowsTags] = None,
         trigger: main_models.ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger = None,
     ):
-        # The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+        # The client unique code of the workflow. This code is used to implement asynchronous processing and idempotence. If you do not specify this code when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this code when updating or deleting a resource, it must match the client unique code used during creation.
         self.client_unique_code = client_unique_code
         # The creation time.
         # 
@@ -157,7 +157,7 @@ class ListWorkflowsResponseBodyPagingInfoWorkflows(DaraModel):
         self.parameters = parameters
         # The project ID.
         self.project_id = project_id
-        # The task tags.
+        # The node tags.
         self.tags = tags
         # The trigger method.
         self.trigger = trigger
@@ -284,16 +284,16 @@ class ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger(DaraModel):
         self.cron = cron
         # The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
         # 
-        # The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
+        # The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
         self.end_time = end_time
-        # The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+        # The running mode of the workflow when it is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
         # - Pause: Paused.
         # - Skip: Dry run.
         # - Normal: Normal execution.
         self.recurrence = recurrence
-        # The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
+        # The time when the periodic trigger becomes active. This field applies only when `Type` is set to `Scheduler`.
         # 
-        # The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        # Use the format `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example contains no time zone identifier.
         self.start_time = start_time
         # The trigger type. Valid values:
         # - Scheduler: Triggered by a scheduling cycle.

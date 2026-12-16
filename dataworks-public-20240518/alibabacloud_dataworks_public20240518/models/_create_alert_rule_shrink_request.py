@@ -27,7 +27,7 @@ class CreateAlertRuleShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.owner = owner
-        # The condition that triggers the alert.
+        # The conditions that trigger the alert.
         # 
         # This parameter is required.
         self.trigger_condition_shrink = trigger_condition_shrink

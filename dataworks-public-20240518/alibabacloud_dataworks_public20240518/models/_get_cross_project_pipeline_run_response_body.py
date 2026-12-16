@@ -14,7 +14,7 @@ class GetCrossProjectPipelineRunResponseBody(DaraModel):
     ):
         # The business response.
         self.data = data
-        # The request ID, which is used to locate and troubleshoot the current API call.
+        # The request ID, which is used to locate and troubleshoot the API call.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
@@ -80,13 +80,13 @@ class GetCrossProjectPipelineRunResponseBodyData(DaraModel):
         self.abolish_time = abolish_time
         # The user who terminated the pipeline run.
         self.abolisher = abolisher
-        # The change type.
+        # The type of the change.
         self.change_type = change_type
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The creator.
         self.creator = creator
-        # The cross-workspace deployment environment ID.
+        # The ID of the cross-workspace deployment environment.
         self.deployment_environment_id = deployment_environment_id
         # The deployment description.
         self.description = description
@@ -100,13 +100,13 @@ class GetCrossProjectPipelineRunResponseBodyData(DaraModel):
         self.executor = executor
         # The completion time. The value is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
-        # The ID of the deployment object.
+        # The ID of the deployed object.
         self.object_id = object_id
-        # The name of the deployment object.
+        # The name of the deployed object.
         self.object_name = object_name
         # The type of the deployment object.
         self.object_type = object_type
-        # The version of the deployment object.
+        # The version of the deployed object.
         self.object_version = object_version
         # The cross-workspace deployment pipeline run ID.
         self.pipeline_run_id = pipeline_run_id

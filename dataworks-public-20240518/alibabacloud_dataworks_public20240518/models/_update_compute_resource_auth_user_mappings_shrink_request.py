@@ -12,11 +12,11 @@ class UpdateComputeResourceAuthUserMappingsShrinkRequest(DaraModel):
         remove_user_ids_shrink: str = None,
         upserts_shrink: str = None,
     ):
-        # The compute resource ID.
+        # The ID of the compute resource.
         # 
         # This parameter is required.
         self.compute_resource_id = compute_resource_id
-        # The workspace ID.
+        # The ID of the workspace.
         # 
         # This parameter is required.
         self.project_id = project_id

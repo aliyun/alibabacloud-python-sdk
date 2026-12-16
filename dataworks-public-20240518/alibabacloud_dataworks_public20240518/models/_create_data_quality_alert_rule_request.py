@@ -27,7 +27,7 @@ class CreateDataQualityAlertRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The target of the data quality monitoring alert rule.
+        # The monitoring target for the data quality alert rule.
         # 
         # This parameter is required.
         self.target = target
@@ -81,7 +81,7 @@ class CreateDataQualityAlertRuleRequestTarget(DaraModel):
         ids: List[int] = None,
         type: str = None,
     ):
-        # The list of monitored target IDs. Currently, only one ID is supported.
+        # The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
         # 
         # This parameter is required.
         self.ids = ids
@@ -122,11 +122,11 @@ class CreateDataQualityAlertRuleRequestNotification(DaraModel):
         channels: List[str] = None,
         receivers: List[main_models.CreateDataQualityAlertRuleRequestNotificationReceivers] = None,
     ):
-        # The list of channels. You can specify both `Email` and `Sms` at the same time. For other types, you can specify only one channel.
+        # The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
         # 
         # This parameter is required.
         self.channels = channels
-        # The alert recipients.
+        # The list of alert recipients. Specify exactly one recipient.
         # 
         # This parameter is required.
         self.receivers = receivers
@@ -172,7 +172,7 @@ class CreateDataQualityAlertRuleRequestNotificationReceivers(DaraModel):
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+        # The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set this parameter to `{"atAll":true}` to mention all members.
         self.extension = extension
         # The type of the alert recipient.
         # - AliUid
@@ -186,7 +186,7 @@ class CreateDataQualityAlertRuleRequestNotificationReceivers(DaraModel):
         # 
         # This parameter is required.
         self.receiver_type = receiver_type
-        # The values of the alert recipients.
+        # The value of the alert recipient.
         self.receiver_values = receiver_values
 
     def validate(self):

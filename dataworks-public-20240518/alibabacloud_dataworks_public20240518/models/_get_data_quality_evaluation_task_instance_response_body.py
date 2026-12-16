@@ -1115,8 +1115,8 @@ class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluationTaskI
         # The threshold expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -1167,8 +1167,8 @@ class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluationTaskI
         # The threshold expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=
@@ -1219,8 +1219,8 @@ class GetDataQualityEvaluationTaskInstanceResponseBodyDataQualityEvaluationTaskI
         # The check expression.
         self.expression = expression
         # The comparison operator. Valid values:
-        # - \\>
-        # - \\>=
+        # - \>
+        # - \>=
         # - <
         # - <=
         # - !=

@@ -11,13 +11,13 @@ class ListKnowledgeBaseBuildTasksRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The ID of the target knowledge base.
+        # The target knowledge base.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
         # The maximum number of entries per page.
         self.max_results = max_results
-        # The pagination cursor.
+        # The pagination token.
         self.next_token = next_token
 
     def validate(self):

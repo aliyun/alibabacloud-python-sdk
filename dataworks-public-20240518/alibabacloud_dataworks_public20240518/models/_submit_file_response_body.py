@@ -14,7 +14,7 @@ class SubmitFileResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The deployment package ID. You must specify this ID as a parameter when you call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to query the details of the deployment.
+        # The deployment package ID. Pass this ID to `GetDeployment` to retrieve the deployment details.
         self.data = data
         # The error code.
         self.error_code = error_code
@@ -24,11 +24,9 @@ class SubmitFileResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
-        # 
-        # - true: success.
-        # 
-        # - false: failure.
+        # Indicates whether the call was successful. Valid values:
+        # - true: The call was successful.
+        # - false: The call failed.
         self.success = success
 
     def validate(self):

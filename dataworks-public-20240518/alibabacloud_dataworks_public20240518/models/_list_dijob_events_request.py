@@ -14,21 +14,21 @@ class ListDIJobEventsRequest(DaraModel):
         page_size: int = None,
         start_time: int = None,
     ):
-        # The ID of the synchronization task.
+        # The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by the ListDIJobs operation (with ProjectId specified) and pass it together with EventType, StartTime, and EndTime. This parameter is actually required. If it is not provided, the error code 406100 (Missing required parameter) is returned.
         self.dijob_id = dijob_id
-        # The end of the time range to query.
+        # The end time of the event query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The type of event that you want to query. Valid values: Failover, Alarm, and DDL.
+        # The type of event to query. Valid values: Failover, Alarm, and DDL.
         # 
         # This parameter is required.
         self.event_type = event_type
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The beginning of the time range to query.
+        # The start time of the event query. The value is a UNIX timestamp in seconds.
         # 
         # This parameter is required.
         self.start_time = start_time

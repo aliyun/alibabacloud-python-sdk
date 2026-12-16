@@ -19,33 +19,33 @@ class CreateServerIdeInstanceShrinkRequest(DaraModel):
         user_command_shrink: str = None,
         user_vpc_shrink: str = None,
     ):
-        # The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+        # The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
         self.credential_config_shrink = credential_config_shrink
-        # The number of CUs used by the instance.
+        # The number of compute units (CUs) used by the instance.
         self.cu = cu
-        # The list of datasets mounted to the instance.
+        # The datasets mounted to the instance.
         self.datasets_shrink = datasets_shrink
-        # The image ID. You can call ListServerIdeImages to obtain the image ID.
+        # The image ID. You can call the ListServerIdeImages operation to obtain the image ID.
         self.image_id = image_id
-        # The image URL. This parameter is required when you use a non-official DataWorks image.
+        # The image URL. Specify this parameter when you use an image other than an official DataWorks image.
         self.image_url = image_url
         # The name of the personal development environment instance.
         # 
         # This parameter is required.
         self.instance_name = instance_name
-        # The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.
+        # The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.
         self.owner = owner
         # The DataWorks workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+        # The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
         # 
         # This parameter is required.
         self.resource_group_id = resource_group_id
-        # The user command configuration to be executed when the instance starts.
+        # The configuration for user commands to run when the instance starts.
         self.user_command_shrink = user_command_shrink
-        # The Virtual Private Cloud (VPC) configuration used by the instance.
+        # The virtual private cloud (VPC) configuration used by the instance.
         self.user_vpc_shrink = user_vpc_shrink
 
     def validate(self):

@@ -13,7 +13,7 @@ class ArchiveAgentSessionResponseBody(DaraModel):
         json_rpc_response: main_models.ArchiveAgentSessionResponseBodyJsonRpcResponse = None,
         request_id: str = None,
     ):
-        # The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.
+        # The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
         self.json_rpc_response = json_rpc_response
         # The OpenAPI request ID, which can be used to troubleshoot call failures.
         self.request_id = request_id
@@ -55,13 +55,13 @@ class ArchiveAgentSessionResponseBodyJsonRpcResponse(DaraModel):
         result: main_models.ArchiveAgentSessionResponseBodyJsonRpcResponseResult = None,
         timestamp: int = None,
     ):
-        # The JSON-RPC fault message. This field is not returned if the call is successful.
+        # The error message of the JSON-RPC fault. This field is not returned upon success.
         self.error = error
         # The JSON-RPC correlation identifier of the current request, which is passed by the caller and returned as-is.
         self.id = id
         # The JSON-RPC protocol version.
         self.jsonrpc = jsonrpc
-        # The session archive status.
+        # The archive status of the session.
         self.result = result
         # The response time, which is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
@@ -123,7 +123,7 @@ class ArchiveAgentSessionResponseBodyJsonRpcResponseResult(DaraModel):
     ):
         # The archive status after the operation is completed. A value of true indicates that the session is archived, and a value of false indicates that the session is unarchived.
         self.archived = archived
-        # The ID of the session for which the archive status is set.
+        # The ID of the session whose archive status is set.
         self.session_id = session_id
 
     def validate(self):

@@ -13,7 +13,7 @@ class DeleteAgentSessionResponseBody(DaraModel):
         json_rpc_response: main_models.DeleteAgentSessionResponseBodyJsonRpcResponse = None,
         request_id: str = None,
     ):
-        # The JSON-RPC response. It returns Result upon success and Error upon protocol errors.
+        # The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
         self.json_rpc_response = json_rpc_response
         # The OpenAPI request ID, which can be used to troubleshoot call failures.
         self.request_id = request_id
@@ -57,13 +57,13 @@ class DeleteAgentSessionResponseBodyJsonRpcResponse(DaraModel):
     ):
         # The JSON-RPC fault message. This field is not returned upon success.
         self.error = error
-        # The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.
+        # The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.
         self.id = id
         # The JSON-RPC protocol version.
         self.jsonrpc = jsonrpc
         # An empty object is returned upon successful deletion. If the deletion fails, check the sibling Error field.
         self.result = result
-        # The response time. It is a UNIX timestamp in milliseconds.
+        # The response time, which is a UNIX timestamp in milliseconds.
         self.timestamp = timestamp
 
     def validate(self):

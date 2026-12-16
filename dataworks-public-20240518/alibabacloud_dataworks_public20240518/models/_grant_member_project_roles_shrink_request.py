@@ -11,17 +11,15 @@ class GrantMemberProjectRolesShrinkRequest(DaraModel):
         role_codes_shrink: str = None,
         user_id: str = None,
     ):
-        # The DataWorks workspace ID. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace page to query the ID.
+        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Configuration page to obtain the workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The codes of the roles in the workspace. You can call the [ListProjectRoles](https://help.aliyun.com/document_detail/2853930.html) operation to query the codes of all roles in the workspace.
-        # 
-        # You must configure this parameter to specify the roles that you want to assign to members in the workspace.
+        # The codes of the new workspace roles to be granted. You can specify 1 to 10 role codes. You can obtain the codes from the `PagingInfo.ProjectRoles[].Code` parameter returned by the [ListProjectRoles](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles) operation.
         # 
         # This parameter is required.
         self.role_codes_shrink = role_codes_shrink
-        # The DataWorks account ID. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/product/ms_menu), choose More &gt; Management Center in the left-side navigation pane, select the desired workspace on the Management Center page, and then click Go to Management Center. In the left-side navigation pane of the SettingCenter page, click Tenant Members and Roles. On the Tenant Members and Roles page, view the IDs of the accounts used by the members in the workspace.
+        # The account ID of the existing workspace member to whom you want to grant the roles. You can obtain the ID from the `PagingInfo.ProjectMembers[].UserId` parameter returned by the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation.
         # 
         # This parameter is required.
         self.user_id = user_id

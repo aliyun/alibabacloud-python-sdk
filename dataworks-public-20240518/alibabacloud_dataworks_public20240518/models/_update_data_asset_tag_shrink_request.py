@@ -20,7 +20,7 @@ class UpdateDataAssetTagShrinkRequest(DaraModel):
         self.key = key
         # The list of tag administrators.
         self.managers_shrink = managers_shrink
-        # The list of tag values.
+        # The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
         self.values_shrink = values_shrink
 
     def validate(self):

@@ -24,7 +24,7 @@ class ListWorkflowInstancesRequest(DaraModel):
         unified_workflow_instance_id: int = None,
         workflow_id: int = None,
     ):
-        # The business date. Typically, this is 00:00:00 on the day before the scheduled time of the periodic instance, formatted as a millisecond timestamp, such as 1743350400000.
+        # The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.
         # 
         # This parameter is required.
         self.biz_date = biz_date
@@ -32,7 +32,7 @@ class ListWorkflowInstancesRequest(DaraModel):
         # - Prod: Production.
         # - Dev: Development.
         self.env_type = env_type
-        # The filter. The value is in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: `status` and `executionDate`.
+        # The filter conditions, passed as a JSON string. Multiple conditions must be met simultaneously. Use `status` to filter by instance running status, and `executionDate` to filter by instance creation date. For `executionDate`, enter a 13-digit millisecond-level UNIX timestamp string.
         self.filter = filter
         # The list of workflow instance IDs. You can use this parameter to query multiple workflow instances in batches by their IDs.
         self.ids = ids
@@ -44,11 +44,11 @@ class ListWorkflowInstancesRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The list of sort fields. Fields such as the scheduled time and start time are supported. The format is "Sort field + Sort order (Desc/Asc)", where Asc can be omitted. Valid values for sort fields:
+        # The list of sort fields. Fields such as scheduled time and start time are supported. The format is "SortField+SortOrder(Desc/Asc)". Asc can be omitted. Valid values for sort fields:
         # - TriggerTime (Desc/Asc)
         # - StartedTime (Desc/Asc)
         # - FinishedTime (Desc/Asc)
@@ -62,14 +62,14 @@ class ListWorkflowInstancesRequest(DaraModel):
         # The type of the workflow instance. Valid values:
         # - Normal: Periodic scheduling.
         # - Manual: Manual task.
-        # - SmokeTest: Smoke test.
+        # - SmokeTest: Test.
         # - SupplementData: Data backfill.
         # - ManualWorkflow: Manual workflow.
         # - TriggerWorkflow: Triggered workflow.
         self.type = type
-        # The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+        # The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
-        # The ID of the workflow to which the instance belongs.
+        # The ID of the associated workflow.
         self.workflow_id = workflow_id
 
     def validate(self):

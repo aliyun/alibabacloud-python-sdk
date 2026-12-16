@@ -23,15 +23,16 @@ class TagDataAssetsRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_asset_ids = data_asset_ids
-        # The data asset type. Valid values:
-        # - Data table (ACS::DataWorks::Table)
-        # - Scheduling task (ACS::DataWorks::Task)
+        # The data asset type.
+        # 
+        # - DataWorks table (`ACS::DataWorks::Table`)
+        # - DataWorks scheduled task (`ACS::DataWorks::Task`)
         # 
         # This parameter is required.
         self.data_asset_type = data_asset_type
         # The workspace environment to which the data asset belongs. Valid values:
-        # - Dev: development environment
-        # - Prod: production environment
+        # - Dev (development environment)
+        # - Prod (production environment)
         self.env_type = env_type
         # The ID of the workspace.
         self.project_id = project_id

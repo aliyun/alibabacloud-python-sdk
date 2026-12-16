@@ -15,7 +15,7 @@ class ListDIJobEventsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can locate logs and troubleshoot issues based on the ID.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -54,9 +54,9 @@ class ListDIJobEventsResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The events returned. The value of this parameter is an array.
+        # The array of events.
         self.dijob_event = dijob_event
-        # The page number.
+        # The page number of the returned data.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
@@ -128,38 +128,34 @@ class ListDIJobEventsResponseBodyPagingInfoDIJobEvent(DaraModel):
     ):
         # The processing result of the DDL event. Valid values: Critical, Ignore, Normal, and Warning.
         self.action = action
-        # The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.
+        # The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.
         self.channels = channels
-        # The time when the event was created.
+        # The creation time. The value is a 10-digit UNIX timestamp, such as `1663573162`.
         self.create_time = create_time
-        # The alert details.
+        # The details of the alert.
         self.detail = detail
         # The DDL statement of the destination table.
         self.dst_sql = dst_sql
         # The name of the destination table.
         self.dst_table = dst_table
-        # The error logs for failovers.
+        # The error log of the failover.
         self.failover_message = failover_message
-        # The event ID.
+        # The unique ID of the event.
         self.id = id
-        # The severity level of the alert. Valid values: Warning and Critical.
+        # The severity of the alert. Valid values: Warning and Critical.
         self.severity = severity
         # The DDL statement of the source table.
         self.src_sql = src_sql
         # The name of the source table.
         self.src_table = src_table
-        # The sending status of an alert notification. Valid values: Success, Fail, and Silence.
+        # The sending status of the alert. Valid values: Success, Fail, and Silence.
         self.status = status
-        # The type of the alert event.
-        # 
-        # 
-        # 
-        # 
-        # - Heartbeat: task heartbeat alert.
-        # - Delay: task latency alert.
-        # - FailoverCount: failover count alert.
+        # The alert event type. Valid values:
+        # - Heartbeat: Task heartbeat alert.
+        # - Delay: Task latency alert.
+        # - FailoverCount: Failover count alert.
         # - DdlReport: DDL notification.
-        # - ResourceUtilization: resource group utilization.
+        # - ResourceUtilization: Resource group utilization.
         self.type = type
 
     def validate(self):

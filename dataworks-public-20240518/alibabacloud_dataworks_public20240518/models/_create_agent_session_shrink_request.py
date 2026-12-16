@@ -11,7 +11,7 @@ class CreateAgentSessionShrinkRequest(DaraModel):
         jsonrpc: str = None,
         params_shrink: str = None,
     ):
-        # The ID passed by the requester. The value is returned as is.
+        # The ID passed by the requester, which is returned as-is.
         self.id = id
         # The JSON-RPC version. Fixed to 2.0.
         self.jsonrpc = jsonrpc

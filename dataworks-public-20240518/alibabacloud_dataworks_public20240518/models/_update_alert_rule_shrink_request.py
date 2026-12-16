@@ -14,17 +14,19 @@ class UpdateAlertRuleShrinkRequest(DaraModel):
         owner: str = None,
         trigger_condition_shrink: str = None,
     ):
-        # Specifies whether to enable the rule.
+        # Specifies whether to enable the alert rule. This parameter is required. Valid values:
+        # - true: Enabled.
+        # - false: Disabled.
         self.enabled = enabled
-        # The rule ID.
+        # The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
         self.id = id
-        # The name of the rule.
+        # The name of the alert rule. This parameter is required.
         self.name = name
-        # The configuration for the alert notification.
+        # The alert notification configuration.
         self.notification_shrink = notification_shrink
-        # The ID of the Alibaba Cloud account used by the owner of the rule.
+        # The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.
         self.owner = owner
-        # The alert triggering condition.
+        # The condition that triggers the alert. This parameter is required.
         self.trigger_condition_shrink = trigger_condition_shrink
 
     def validate(self):

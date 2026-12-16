@@ -16,23 +16,23 @@ class ListDIJobRunDetailsRequest(DaraModel):
         source_schema_name: str = None,
         source_table_name: str = None,
     ):
-        # The ID of the synchronization task.
+        # The ID of the data integration task. To obtain the ID, call the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation by using a workspace ID (`ProjectId`) and obtain the ID from the `PagingInfo.DIJobs[].Id` parameter in the response. If you want to find the workspace from a general resource group, call the [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) operation to obtain the resource group ID, and then call the [ListResourceGroupAssociateProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroupAssociateProjects) operation by using the resource group ID to obtain the associated workspace ID from the `ProjectIdList` parameter.
         # 
         # This parameter is required.
         self.dijob_id = dijob_id
-        # The instance ID.
+        # The ID of the instance.
         self.instance_id = instance_id
-        # The page number.
+        # The page number of the requested data.
         self.page_number = page_number
         # The number of entries per page. Default value: 10. Maximum value: 100.
         self.page_size = page_size
-        # The name of the source.
+        # The name of the source data source used for filtering.
         self.source_data_source_name = source_data_source_name
-        # The name of the database in the source.
+        # The name of the source database used for filtering.
         self.source_database_name = source_database_name
-        # The name of the schema of the source.
+        # The name of the source schema used for filtering.
         self.source_schema_name = source_schema_name
-        # The name of the table in the source.
+        # The name of the source table used for filtering.
         self.source_table_name = source_table_name
 
     def validate(self):

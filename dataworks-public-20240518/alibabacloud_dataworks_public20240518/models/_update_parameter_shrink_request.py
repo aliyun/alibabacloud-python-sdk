@@ -12,15 +12,15 @@ class UpdateParameterShrinkRequest(DaraModel):
         owner: str = None,
         properties_shrink: str = None,
     ):
-        # The parameter description.
+        # The description.
         self.description = description
-        # The parameter ID.
+        # The ID of the parameter to be updated. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The owner\\"s account ID.
+        # The account ID of the owner.
         self.owner = owner
-        # The parameter value configuration. This parameter is required for the production environment. If you specify the same environment multiple times, only the first configuration is used.
+        # The property configurations of the parameter values to be updated. You can omit this parameter if you only update the owner or description. If you specify `Prod`, the value cannot be empty. If the same environment is specified multiple times, the last item is used.
         self.properties_shrink = properties_shrink
 
     def validate(self):

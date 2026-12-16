@@ -17,9 +17,9 @@ class UpdateSecurityStrategyRequest(DaraModel):
         name: str = None,
         workspaces: List[int] = None,
     ):
-        # A client token to ensure request idempotence.
+        # The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
         self.client_token = client_token
-        # The policy content, which is constrained by the `SecurityStrategySchema`.
+        # The policy content. The content is constrained by SecurityStrategySchema.
         # 
         # This parameter is required.
         self.content = content
@@ -31,7 +31,7 @@ class UpdateSecurityStrategyRequest(DaraModel):
         self.id = id
         # **The policy name.**
         self.name = name
-        # **A list of associated workspace IDs.**
+        # **The list of associated workspace IDs.**
         self.workspaces = workspaces
 
     def validate(self):
@@ -91,9 +91,9 @@ class UpdateSecurityStrategyRequestContent(DaraModel):
         self,
         controllers: List[main_models.UpdateSecurityStrategyRequestContentControllers] = None,
     ):
-        # A list of controllers.
+        # The list of control items.
         # 
-        # Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.
+        # Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.
         # 
         # This parameter is required.
         self.controllers = controllers
@@ -144,33 +144,33 @@ class UpdateSecurityStrategyRequestContentControllers(DaraModel):
         standard_edition_interval_value: List[int] = None,
         user_config_value: Any = None,
     ):
-        # The default value for the Basic edition.
+        # The default value for Basic Edition.
         self.basic_edition_default_value = basic_edition_default_value
-        # The value range for the Basic edition, specified as `[min, max]`.
+        # The valid value interval [min, max] for Basic Edition.
         self.basic_edition_interval_value = basic_edition_interval_value
-        # The controller identifier. For valid values, see the list of controllers for each schema.
+        # The control item identifier. For valid values, see the control item list for each schema.
         self.controller = controller
-        # The data type of the controller\\"s value. Valid values: `Boolean`, `Integer`, `Long`, and `String`.
+        # The controller value type (Boolean, Integer, Long, or String).
         self.controller_value_type = controller_value_type
         # The display name.
         self.display_name = display_name
         # The English display name.
         self.display_name_en = display_name_en
-        # Indicates whether the controller is enabled.
+        # Specifies whether to enable the control item.
         self.enable = enable
-        # The default value for the Enterprise edition.
+        # The default value for Enterprise Edition.
         self.enterprise_edition_default_value = enterprise_edition_default_value
-        # The value range for the Enterprise edition, specified as `[min, max]`.
+        # The valid value interval [min, max] for Enterprise Edition.
         self.enterprise_edition_interval_value = enterprise_edition_interval_value
-        # The default value for the Professional edition.
+        # The default value for Professional Edition.
         self.professional_edition_default_value = professional_edition_default_value
-        # The value range for the Professional edition, specified as `[min, max]`.
+        # The valid value interval [min, max] for Professional Edition.
         self.professional_edition_interval_value = professional_edition_interval_value
-        # The default value for the Standard edition.
+        # The default value for Standard Edition.
         self.standard_edition_default_value = standard_edition_default_value
-        # The value range for the Standard edition, specified as `[min, max]`.
+        # The valid value interval [min, max] for Standard Edition.
         self.standard_edition_interval_value = standard_edition_interval_value
-        # The user-configured value. The type of this value is determined by the `ControllerValueType` parameter.
+        # The user-configured value. The data type depends on ControllerValueType.
         self.user_config_value = user_config_value
 
     def validate(self):

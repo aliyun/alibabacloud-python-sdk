@@ -15,7 +15,7 @@ class ListTasksResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID. You can use this ID to locate logs and troubleshoot issues.
+        # The request ID, which is used to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -60,7 +60,7 @@ class ListTasksResponseBodyPagingInfo(DaraModel):
         self.page_size = page_size
         # The list of tasks.
         self.tasks = tasks
-        # The total number of entries.
+        # The total number of scheduling tasks that match the query conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -138,9 +138,7 @@ class ListTasksResponseBodyPagingInfoTasks(DaraModel):
     ):
         # The baseline ID.
         self.baseline_id = baseline_id
-        # The creation time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The account ID of the user who created the task.
         self.create_user = create_user
@@ -151,14 +149,13 @@ class ListTasksResponseBodyPagingInfoTasks(DaraModel):
         # The unique identifier of the task.
         self.id = id
         # The instance generation mode. Valid values:
+        # 
         # - T+1: Generated on the next day.
         # - Immediately: Generated immediately.
         self.instance_mode = instance_mode
-        # The modification time.
-        # 
-        # The value is a 13-digit number, such as `1710239005403`.
+        # The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.
         self.modify_time = modify_time
-        # The account ID of the user who modified the task.
+        # The account ID of the user who last modified the task.
         self.modify_user = modify_user
         # The name.
         self.name = name
@@ -168,11 +165,11 @@ class ListTasksResponseBodyPagingInfoTasks(DaraModel):
         self.priority = priority
         # The project environment.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
         # The retry time interval, in seconds.
         self.rerun_interval = rerun_interval
-        # The rerun configuration of the task.
+        # The configuration that specifies whether the task can be rerun.
         self.rerun_mode = rerun_mode
         # The number of retries. This parameter takes effect only when the task is configured to allow reruns.
         self.rerun_times = rerun_times
@@ -182,7 +179,7 @@ class ListTasksResponseBodyPagingInfoTasks(DaraModel):
         self.script_parameters = script_parameters
         # The task execution timeout period, in seconds.
         self.timeout = timeout
-        # The trigger type of the task.
+        # The task trigger method.
         self.trigger = trigger
         # The task type.
         self.type = type
@@ -360,15 +357,15 @@ class ListTasksResponseBodyPagingInfoTasksTrigger(DaraModel):
     ):
         # The cron expression. This parameter takes effect only when type is set to Scheduler.
         self.cron = cron
-        # The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+        # The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.
         # 
         # The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
         self.end_time = end_time
-        # The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.
+        # The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.
         self.recurrence = recurrence
-        # The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+        # The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
         # 
-        # The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        # The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
         self.start_time = start_time
         # The trigger type.
         self.type = type
@@ -424,11 +421,11 @@ class ListTasksResponseBodyPagingInfoTasksRuntimeResource(DaraModel):
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed by the task run configuration.
+        # The compute unit (CU) consumption configured for task execution.
         self.cu = cu
-        # The ID of the image configured for the task runtime.
+        # The ID of the image configured for task execution.
         self.image = image
-        # The identifier of the scheduling resource group configured for the task runtime.
+        # The identifier of the scheduling resource group configured for task execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):

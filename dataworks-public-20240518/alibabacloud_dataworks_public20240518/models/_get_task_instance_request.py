@@ -9,7 +9,7 @@ class GetTaskInstanceRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The unique identifier of the task instance.
+        # The ID of the task instance. You can obtain this ID from the `PagingInfo.TaskInstances[].Id` field returned by the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
         # 
         # This parameter is required.
         self.id = id

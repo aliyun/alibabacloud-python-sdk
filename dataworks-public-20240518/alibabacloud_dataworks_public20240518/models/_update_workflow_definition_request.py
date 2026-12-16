@@ -25,7 +25,7 @@ class UpdateWorkflowDefinitionRequest(DaraModel):
         # 
         # 
         # 
-        # This operation updates only the workflow\\"s own information. Internal node information described in FlowSpec is not updated.
+        # This operation updates only the workflow\"s own information. Internal node information described in FlowSpec is not updated.
         # 
         # This parameter is required.
         self.spec = spec

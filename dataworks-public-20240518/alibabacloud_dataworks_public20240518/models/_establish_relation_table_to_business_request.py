@@ -13,17 +13,17 @@ class EstablishRelationTableToBusinessRequest(DaraModel):
         project_identifier: str = None,
         table_guid: str = None,
     ):
-        # The workflow ID. You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the workflow ID.
+        # The ID of the workflow. You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the workflow ID.
         # 
         # This parameter is required.
         self.business_id = business_id
         # The ID of the folder. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) or [ListFolders](https://help.aliyun.com/document_detail/173955.html) operation to obtain the folder ID.
         self.folder_id = folder_id
-        # The ID of the DataWorks workspace. You can click the wrench icon in the top-right corner to access the workspace management page and view the ID.
+        # The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the workspace management page and view the ID.
         self.project_id = project_id
-        # The unique identifier of the DataWorks workspace. This is the identifier shown in the workspace switcher at the top of the Data Studio page.
+        # The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
         # 
-        # Either this parameter or ProjectId must be specified to determine which DataWorks workspace this API call operates on.
+        # You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.
         self.project_identifier = project_identifier
         # The UUID of the table. You can call the [SearchMetaTables](https://help.aliyun.com/document_detail/173919.html) operation to obtain the table UUID.
         # 

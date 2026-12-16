@@ -21,9 +21,9 @@ class ListCrossProjectDeploymentCandidatesRequest(DaraModel):
     ):
         # The type of the change.
         self.change_type = change_type
-        # The start time of the commit. The value is a UNIX timestamp in milliseconds.
+        # The start commit time. The value is a UNIX timestamp in milliseconds.
         self.commit_time_from = commit_time_from
-        # The end time of the commit. The value is a UNIX timestamp in milliseconds.
+        # The end commit time. The value is a UNIX timestamp in milliseconds.
         self.commit_time_to = commit_time_to
         # The committer.
         self.commit_user = commit_user

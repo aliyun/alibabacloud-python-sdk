@@ -19,7 +19,7 @@ class UpdateCodeReviewRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The final decision. Valid values: Accepted, Rejected.
+        # The final decision. Valid values: Accepted and Rejected.
         # 
         # This parameter is required.
         self.status = status

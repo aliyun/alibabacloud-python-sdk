@@ -10,7 +10,7 @@ class CreateIdentifyCredentialRequest(DaraModel):
         self,
         identify_credential: main_models.IdentifyCredential = None,
     ):
-        # The user identity credential object.
+        # Required when creating an identity credential. You must specify `UserId` (the DataWorks user ID of the target user), `UserType`, and `DataSource`. In `DataSource`, `Type`, `Role`, `UserName`, `Password`, and `InstanceId` are required.
         self.identify_credential = identify_credential
 
     def validate(self):

@@ -13,9 +13,9 @@ class BatchUpdateTasksRequest(DaraModel):
         comment: str = None,
         tasks: List[main_models.BatchUpdateTasksRequestTasks] = None,
     ):
-        # The remarks.
+        # The comment.
         self.comment = comment
-        # The list of tasks.
+        # The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
         self.tasks = tasks
 
     def validate(self):
@@ -71,36 +71,37 @@ class BatchUpdateTasksRequestTasks(DaraModel):
     ):
         # The associated data source information.
         self.data_source = data_source
-        # The description of the task.
+        # The description.
         self.description = description
-        # The project environment. Valid values:
-        # - Prod: Production.
-        # - Dev: Development.
+        # The workspace environment. Valid values:
+        # 
+        # - `Prod`: production
+        # - `Dev`: development
         self.env_type = env_type
-        # The ID of the task.
+        # The ID of the node to update. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
         # 
         # This parameter is required.
         self.id = id
-        # The name of the task.
+        # The name.
         self.name = name
-        # The account ID of the task owner.
+        # The account ID of the node owner.
         self.owner = owner
-        # The retry time interval, in seconds.
+        # The retry interval, in seconds.
         self.rerun_interval = rerun_interval
-        # Specifies whether the task can be rerun. Valid values:
-        # - AllDenied: The task cannot be rerun after either success or failure.
-        # - FailureAllowed: The task can be rerun only after failure.
-        # - AllAllowed: The task can be rerun after either success or failure.
+        # The configuration that specifies whether a node can be rerun. Valid values:
+        # - AllDenied: The node cannot be rerun regardless of success or failure.
+        # - FailureAllowed: The node can be rerun only if it fails.
+        # - AllAllowed: The node can be rerun regardless of success or failure.
         self.rerun_mode = rerun_mode
-        # The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+        # The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
         self.rerun_times = rerun_times
-        # The runtime environment configurations, such as the resource group information.
+        # The runtime environment configuration, such as the resource group information.
         self.runtime_resource = runtime_resource
-        # The list of task tags.
+        # The list of node tags.
         self.tags = tags
-        # The timeout period for task execution, in seconds. The value must be greater than 3600.
+        # The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.
         self.timeout = timeout
-        # The task trigger type.
+        # The trigger mode of the node.
         self.trigger = trigger
 
     def validate(self):
@@ -223,18 +224,18 @@ class BatchUpdateTasksRequestTasksTrigger(DaraModel):
     ):
         # The cron expression. This parameter takes effect only when Type is set to Scheduler.
         self.cron = cron
-        # The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        # The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         self.end_time = end_time
-        # The run mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
-        # - Pause: Paused.
-        # - Skip: Dry run.
-        # - Normal: Normal execution.
+        # The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
+        # - Pause: Pauses the task.
+        # - Skip: Performs a dry run.
+        # - Normal: Runs the task normally.
         self.recurrence = recurrence
-        # The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        # The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         self.start_time = start_time
         # The trigger type. Valid values:
-        # - Scheduler: Triggered by a scheduling cycle.
-        # - Manual: Manually triggered.
+        # - `Scheduler`: triggered by a scheduling cycle
+        # - `Manual`: triggered manually
         self.type = type
 
     def validate(self):
@@ -327,11 +328,11 @@ class BatchUpdateTasksRequestTasksRuntimeResource(DaraModel):
         image: str = None,
         resource_group_id: str = None,
     ):
-        # The number of compute units (CUs) consumed by the task run configuration.
+        # The CU consumption configured for node execution.
         self.cu = cu
-        # The ID of the image configured for task execution.
+        # The ID of the image configured for node execution.
         self.image = image
-        # The identifier of the scheduling resource group configured for task execution.
+        # The identifier of the scheduling resource group configured for node execution.
         self.resource_group_id = resource_group_id
 
     def validate(self):

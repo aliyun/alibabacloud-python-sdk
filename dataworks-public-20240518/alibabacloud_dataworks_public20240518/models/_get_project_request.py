@@ -9,9 +9,7 @@ class GetProjectRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace management page to obtain the ID.
-        # 
-        # This parameter specifies the DataWorks workspace for this API call.
+        # The ID of the DataWorks workspace to query. You can obtain this ID from the `Id` parameter returned by the [CreateProject](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateProject) operation or the `PagingInfo.Projects[].Id` parameter returned by the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation.
         # 
         # This parameter is required.
         self.id = id

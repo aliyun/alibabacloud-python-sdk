@@ -13,11 +13,11 @@ class GetIDEEventDetailResponseBody(DaraModel):
         event_detail: main_models.GetIDEEventDetailResponseBodyEventDetail = None,
         request_id: str = None,
     ):
-        # The data snapshot that is generated when an extension point event is triggered.
+        # The data snapshot when the extension point event is triggered.
         # 
-        # The fields contained in data snapshots vary based on the types of the triggered extension point events. For more information, see the description of the fields.
+        # The valid fields in the data snapshot vary based on the message event type. For more information, refer to the field descriptions of each message event.
         self.event_detail = event_detail
-        # The request ID.
+        # The unique identifier of the request. This ID is used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -56,15 +56,13 @@ class GetIDEEventDetailResponseBodyEventDetail(DaraModel):
         file_execution_command: main_models.GetIDEEventDetailResponseBodyEventDetailFileExecutionCommand = None,
         table_model: main_models.GetIDEEventDetailResponseBodyEventDetailTableModel = None,
     ):
-        # The data snapshot when the file is committed and deployed.
-        # 
-        # This parameter is valid only if the message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.
+        # The snapshot captured when a file is committed or deployed. This field applies only to `IDE_FILE_SUBMIT_BEFORE` and `IDE_FILE_DEPLOY_BEFORE` messages.
         self.committed_file = committed_file
-        # The data snapshot when the file is deleted. This parameter is valid only if the message type is IDE_FILE_DELETE_BEFORE.
+        # The snapshot information when a file is deleted. This field is valid when the Message type is IDE_FILE_DELETE_BEFORE.
         self.deleted_file = deleted_file
-        # The data snapshot when the code in the file is run. This parameter is valid only if the message type is IDE_FILE_EXECUTE_BEFORE.
+        # The snapshot when the file code is executed. This field is valid when the Message type is IDE_FILE_EXECUTE_BEFORE.
         self.file_execution_command = file_execution_command
-        # The data snapshot when the table is committed and deployed. This parameter is valid only if the message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.
+        # The snapshot captured when a table is committed or deployed. This field applies to `IDE_TABLE_SUBMIT_BEFORE` and `IDE_TABLE_DEPLOY_BEFORE` messages.
         self.table_model = table_model
 
     def validate(self):
@@ -127,21 +125,19 @@ class GetIDEEventDetailResponseBodyEventDetailTableModel(DaraModel):
         location: str = None,
         table_name: str = None,
     ):
-        # The columns in the table.
+        # The field information.
         self.columns = columns
-        # The remarks of the table.
+        # The comment of the table.
         self.comment = comment
         # The unique identifier of the data source to which the table belongs.
         self.data_source_name = data_source_name
-        # The environment in which the table is used. Valid values:
-        # 
-        # - DEV
-        # 
-        # - PROD
+        # The environment to which the table belongs. Valid values:
+        # - DEV: Development environment
+        # - PROD: Production environment
         self.env = env
-        # The lifecycle of the table. Unit: day.
+        # The lifecycle of the table. Unit: days.
         self.life_cycle = life_cycle
-        # The Location information of the external table.
+        # The location information of the external table.
         self.location = location
         # The name of the table.
         self.table_name = table_name
@@ -218,17 +214,15 @@ class GetIDEEventDetailResponseBodyEventDetailTableModelColumns(DaraModel):
         comment: str = None,
         is_partition_column: bool = None,
     ):
-        # The name of the column.
+        # The name of the field.
         self.column_name = column_name
-        # The data type of the column.
+        # The type of the field.
         self.column_type = column_type
-        # The remarks of the column.
+        # The comment of the field.
         self.comment = comment
-        # Indicates whether the column is a partition key column. Valid values:
-        # 
-        # - true
-        # 
-        # - false
+        # Specifies whether the field is a partition field. Valid values:
+        # - true: The field is a partition field.
+        # - false: The field is not a partition field.
         self.is_partition_column = is_partition_column
 
     def validate(self):
@@ -277,13 +271,13 @@ class GetIDEEventDetailResponseBodyEventDetailFileExecutionCommand(DaraModel):
         file_id: int = None,
         file_type: int = None,
     ):
-        # The code in the file of the current version.
+        # The file code that generates the current file version.
         self.content = content
-        # The unique identifier of the data source with which the file is associated.
+        # The unique identifier of the data source associated with the file.
         self.data_source_name = data_source_name
-        # The file ID.
+        # The ID of the file.
         self.file_id = file_id
-        # The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         self.file_type = file_type
 
     def validate(self):
@@ -342,37 +336,33 @@ class GetIDEEventDetailResponseBodyEventDetailDeletedFile(DaraModel):
     ):
         # The ID of the workflow to which the file belongs.
         self.business_id = business_id
-        # The code in the file of the current version.
+        # The file code that generates the current file version.
         self.content = content
-        # The latest version number of the file.
+        # The latest version of the current file.
         self.current_version = current_version
-        # The unique identifier of the data source with which the file is associated.
+        # The unique identifier of the data source associated with the file.
         self.data_source_name = data_source_name
-        # The file ID.
+        # The ID of the file.
         self.file_id = file_id
         # The name of the file.
         self.file_name = file_name
-        # The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         self.file_type = file_type
-        # The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the details of the file based on the folder ID.
+        # The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the file details by folder ID.
         self.folder_id = folder_id
-        # The ID of the node that is scheduled.
+        # The ID of the scheduling node.
         self.node_id = node_id
-        # The file owner.
+        # The owner of the file.
         self.owner = owner
-        # The ID of the do-while node or for-each node that corresponds to the file.
+        # The node ID of the loop node or traversal node to which the file belongs.
         self.parent_file_id = parent_file_id
-        # The module to which the file belongs. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NORMAL: The file is used for Data Studio.
-        # - MANUAL: The file is used for a manually triggered node.
-        # - MANUAL_BIZ: The file is used for a manually triggered workflow.
-        # - SKIP: The file is used for a dry-run node in Data Studio.
-        # - ADHOCQUERY: The file is used for an ad hoc query.
-        # - COMPONENT: The file is used for component management.
+        # The functional module to which the file belongs. Valid values:
+        # - NORMAL: Data development
+        # - MANUAL: Manual task
+        # - MANUAL_BIZ: Manual workflow
+        # - SKIP: Dry run scheduling in data development
+        # - ADHOCQUERY: Ad hoc query
+        # - COMPONENT: Component management
         self.use_type = use_type
 
     def validate(self):
@@ -476,37 +466,33 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFile(DaraModel):
         node_id: int = None,
         use_type: str = None,
     ):
-        # The type of the change to the file of the current version. Valid values: CREATE, UPDATE, and DELETE.
+        # The change type of the current file version. Valid values: CREATE, UPDATE, and DELETE.
         self.change_type = change_type
-        # The description of the file version.
+        # The description of the current file version.
         self.comment = comment
-        # The ID of the Alibaba Cloud account that is used to generate the file of the current version.
+        # The ID of the Alibaba Cloud user who generated the current file version.
         self.committor = committor
-        # The code in the file of the current version.
+        # The file code that generates the current file version.
         self.content = content
-        # The file ID.
+        # The ID of the file.
         self.file_id = file_id
         # The name of the file.
         self.file_name = file_name
-        # The details of the file.
+        # The additional properties of the file.
         self.file_property_content = file_property_content
-        # The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        # The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         self.file_type = file_type
-        # The scheduling properties of the node that corresponds to the file.
+        # The scheduling property configurations of the file.
         self.node_configuration = node_configuration
-        # The ID of the node that is scheduled.
+        # The ID of the scheduling node.
         self.node_id = node_id
-        # The module to which the file belongs. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - NORMAL: The file is used for Data Studio.
-        # - MANUAL: The file is used for a manually triggered node.
-        # - MANUAL_BIZ: The file is used for a manually triggered workflow.
-        # - SKIP: The file is used for a dry-run node in Data Studio.
-        # - ADHOCQUERY: The file is used for an ad hoc query.
-        # - COMPONENT: The file is used for component management.
+        # The functional module to which the file belongs. Valid values:
+        # - NORMAL: Data development
+        # - MANUAL: Manual task
+        # - MANUAL_BIZ: Manual workflow
+        # - SKIP: Dry run scheduling in data development
+        # - ADHOCQUERY: Ad hoc query
+        # - COMPONENT: Component management
         self.use_type = use_type
 
     def validate(self):
@@ -610,72 +596,46 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfiguration(Dar
         resource_group_id: int = None,
         scheduler_type: str = None,
     ):
-        # The interval at which the node corresponding to the file is automatically rerun. Unit: milliseconds.
+        # The interval for automatic reruns, in milliseconds.
         self.auto_rerun_interval_millis = auto_rerun_interval_millis
         # The number of automatic reruns.
         self.auto_rerun_times = auto_rerun_times
-        # The cron expression that is used to schedule the node corresponding to the file.
+        # The cron expression for scheduling.
         self.cron_express = cron_express
-        # The type of the scheduling cycle of the node that corresponds to the file. Valid values: NOT_DAY and DAY. The value NOT_DAY indicates that the node is scheduled to run by minute or hour. The value DAY indicates that the node is scheduled to run by day, week, or month.
+        # The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Scheduling Cycle parameter in the Schedule section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the "Scheduling configuration > Time attributes > Scheduling cycle" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.cycle_type = cycle_type
-        # The ID of the node on which the node that corresponds to the file depends when the DependentType parameter is set to USER_DEFINE. Multiple IDs are separated by commas (,).
-        # 
-        # 
-        # 
-        # 
-        # The value of this parameter is equivalent to the ID of the node that you specified after you select Other Nodes for Cross-Cycle Dependency (Original Previous-Cycle Dependency) in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
         self.dependent_node_id_list = dependent_node_id_list
-        # The type of the cross-cycle scheduling dependency of the node. Valid values:
-        # 
-        # - SELF: The instance generated for the node in the current cycle depends on the instance generated for the node in the previous cycle.
-        # 
-        # - CHILD: The instance generated for the node in the current cycle depends on the instances generated for the descendant nodes at the nearest level of the node in the previous cycle.
-        # 
-        # - USER_DEFINE: The instance generated for the node in the current cycle depends on the instances generated for one or more specified nodes in the previous cycle.
-        # 
-        # - NONE: No cross-cycle scheduling dependency type is selected for the node.
+        # The method used to depend on the previous cycle. Valid values:
+        # - SELF: The dependent item is the current node.
+        # - CHILD: The dependent item is the first-level child node.
+        # - USER_DEFINE: The dependent item is another node.
+        # - NONE: No dependent item is selected, which means the node does not depend on the previous cycle.
         self.dependent_type = dependent_type
-        # The output information about the parent files on which the current file depends.
+        # The output information of the upstream files on which the file depends.
         self.input_list = input_list
-        # The output information about the current file.
+        # The output information of the file.
         self.output_list = output_list
-        # The scheduling parameters of the node.
+        # The scheduling parameters.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Scheduling Parameter section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information about the configurations of scheduling parameters, see [Configure scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
+        # This parameter corresponds to the "Scheduling configuration > Parameters" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information, see [Scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
         self.para_value = para_value
-        # Indicates whether the node that corresponds to the file can be rerun. Valid values:
+        # The rerun mode. Valid values:
+        # - ALL_ALLOWED: The node can be rerun after a successful or failed run.
+        # - FAILURE_ALLOWED: The node cannot be rerun after a successful run, but can be rerun after a failed run.
+        # - ALL_DENIED: The node cannot be rerun regardless of whether the previous run was successful or failed.
         # 
-        # 
-        # 
-        # 
-        # - ALL_ALLOWED: The node can be rerun regardless of whether it is successfully run or fails to run.
-        # - FAILURE_ALLOWED: The node can be rerun only after it fails to run.
-        # - ALL_DENIED: The node cannot be rerun regardless of whether it is successfully run or fails to run.
-        # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Rerun parameter in the Schedule section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the "Scheduling configuration > Time attributes > Rerun mode" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.rerun_mode = rerun_mode
-        # The ID of the resource group that is used to run the node that corresponds to the file. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
+        # The resource group used when the task is executed after the file is deployed as a task. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to obtain the list of available resource groups in the workspace.
         self.resource_group_id = resource_group_id
-        # The scheduling type of the node. Valid values:
-        # 
-        # - NORMAL: The node is an auto triggered node.
-        # 
-        # - MANUAL: The node is a manually triggered node. Manually triggered nodes cannot be automatically triggered. They correspond to the nodes in the Manually Triggered Workflows pane.
-        # 
-        # - PAUSE: The node is a paused node.
-        # 
-        # - SKIP: The node is a dry-run node. Dry-run nodes are started as scheduled, but the system sets the status of the nodes to successful when it starts to run them.
+        # The scheduling type. Valid values:
+        # - NORMAL: Normal scheduled task
+        # - MANUAL: Manual task, which is not scheduled on a daily basis and corresponds to a node under a manual workflow
+        # - PAUSE: Paused task
+        # - SKIP: Dry run task, which is scheduled on a daily basis but is directly set to successful when the scheduling is started
         self.scheduler_type = scheduler_type
 
     def validate(self):
@@ -787,19 +747,13 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfigurationOutp
         output: str = None,
         ref_table_name: str = None,
     ):
-        # The output name of the current file.
+        # The output name of the file.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Output Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the "Output name" under "Scheduling configuration > Scheduling dependencies > Output name of the current node" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.output = output
-        # The output table name of the current file.
+        # The output table name of the file.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Output Table Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the "Output table name" under "Scheduling configuration > Scheduling dependencies > Output name of the current node" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.ref_table_name = ref_table_name
 
     def validate(self):
@@ -834,18 +788,13 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfigurationInpu
         input: str = None,
         parse_type: str = None,
     ):
-        # The output name of the parent file on which the current file depends.
+        # The output name of the upstream file on which the file depends.
         # 
-        # 
-        # 
-        # 
-        # This parameter corresponds to the Output Name of Ancestor Node parameter under Parent Nodes in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        # This parameter corresponds to the "Upstream node output name" under "Scheduling configuration > Scheduling dependencies > Dependent upstream nodes" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
         self.input = input
-        # The mode of the configuration file dependency. Valid values:
-        # 
-        # - MANUAL: Scheduling dependencies are manually configured.
-        # 
-        # - AUTO: Scheduling dependencies are automatically parsed.
+        # The method used to configure file dependencies. Valid values:
+        # - MANUAL: Manual configuration
+        # - AUTO: Automatic parsing
         self.parse_type = parse_type
 
     def validate(self):
@@ -886,15 +835,15 @@ class GetIDEEventDetailResponseBodyEventDetailCommittedFileFilePropertyContent(D
     ):
         # The ID of the workflow to which the file belongs.
         self.business_id = business_id
-        # The latest version number of the file.
+        # The latest version of the current file.
         self.current_version = current_version
-        # The unique identifier of the data source with which the file is associated.
+        # The unique identifier of the data source associated with the file.
         self.data_source_name = data_source_name
-        # The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the details of the file based on the folder ID.
+        # The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the file details by folder ID.
         self.folder_id = folder_id
-        # The file owner.
+        # The owner of the file.
         self.owner = owner
-        # The ID of the do-while node or for-each node that corresponds to the file.
+        # The node ID of the loop node or traversal node to which the file belongs.
         self.parent_file_id = parent_file_id
 
     def validate(self):

@@ -30,7 +30,7 @@ class CreateAlertRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.owner = owner
-        # The condition that triggers the alert.
+        # The conditions that trigger the alert.
         # 
         # This parameter is required.
         self.trigger_condition = trigger_condition
@@ -91,24 +91,23 @@ class CreateAlertRuleRequestTriggerCondition(DaraModel):
         target: main_models.CreateAlertRuleRequestTriggerConditionTarget = None,
         type: str = None,
     ):
-        # The extension information. This parameter is required for certain trigger condition configurations.
+        # The extension information. Some trigger conditions require configuration.
         self.extension = extension
         # The monitored object.
         self.target = target
-        # The type of alert trigger. Valid values:
-        # - Finished: Instance completed.
-        # - UnFinished: Instance not completed.
-        # - Error: Instance error.
-        # - CycleUnfinished: Instance cycle not completed.
-        # - Timeout: Instance timeout.
-        # - InstanceTransferComplete: Node-to-instance conversion completed.
-        # - InstanceTransferFluctuate: Instance count fluctuation.
-        # - ExhaustedError: Error persists after automatic reruns.
-        # - InstanceKeyword: Error instance contains keyword.
-        # - InstanceErrorCount: Number of error instances.
-        # - InstanceErrorPercentage: Percentage of error instances.
-        # - ResourceGroupPercentage: Resource group utilization.
-        # - ResourceGroupWaitCount: Number of instances waiting for resources in the resource group.
+        # The type of the trigger condition. The value is case-sensitive. Valid values:
+        # 
+        # - `Finished`: Indicates that the instance is completed.
+        # - `UnFinished`: Indicates that the instance is not completed.
+        # - `Error`: Indicates that an error occurs on the instance.
+        # - `CycleUnfinished`: Indicates that the instance cycle is not completed.
+        # - `Timeout`: Indicates that the instance times out.
+        # - `InstanceTransferComplete`: Indicates that the task-to-instance transfer is completed.
+        # - `InstanceTransferFluctuate`: Indicates that the number of instances fluctuates.
+        # - `ExhaustedError`: Indicates that an error still occurs after automatic reruns.
+        # - `InstanceKeyword`: Indicates that the error instance contains a keyword.
+        # - `InstanceErrorCount`: Indicates the number of error instances.
+        # - `InstanceErrorPercentage`: Indicates the percentage of error instances.
         self.type = type
 
     def validate(self):
@@ -159,11 +158,11 @@ class CreateAlertRuleRequestTriggerConditionTarget(DaraModel):
         self.allow_tasks = allow_tasks
         # The list of monitored object IDs.
         self.ids = ids
-        # The monitored object type. Valid values:
+        # The type of the monitored object. Valid values:
         # - Task: node
         # - Baseline: baseline
         # - Project: workspace
-        # - BizProcess: business process
+        # - BizProcess: business flow
         self.type = type
 
     def validate(self):
@@ -209,19 +208,19 @@ class CreateAlertRuleRequestTriggerConditionExtension(DaraModel):
         timeout: main_models.CreateAlertRuleRequestTriggerConditionExtensionTimeout = None,
         un_finished: main_models.CreateAlertRuleRequestTriggerConditionExtensionUnFinished = None,
     ):
-        # The cycle unfinished alert configuration.
+        # The settings for alerts when a cycle has not finished.
         self.cycle_unfinished = cycle_unfinished
-        # The error alert configuration.
+        # The alert configuration for error alerting.
         self.error = error
-        # The instance error count alert configuration.
+        # The alert configuration for instance error count alerting.
         self.instance_error_count = instance_error_count
-        # The instance error percentage alert configuration.
+        # The alert configuration for instance error percentage alerting.
         self.instance_error_percentage = instance_error_percentage
-        # The instance transfer fluctuation alert configuration.
+        # The alert configuration for instance transfer fluctuation alerting.
         self.instance_transfer_fluctuate = instance_transfer_fluctuate
-        # The timeout alert configuration.
+        # The alert configuration for timeout alerting.
         self.timeout = timeout
-        # The unfinished alert configuration.
+        # The settings for alerts when an instance has not finished.
         self.un_finished = un_finished
 
     def validate(self):
@@ -305,7 +304,7 @@ class CreateAlertRuleRequestTriggerConditionExtensionUnFinished(DaraModel):
         self,
         un_finished_time: str = None,
     ):
-        # The unfinished time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+        # The deadline for completion in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.un_finished_time = un_finished_time
 
     def validate(self):
@@ -333,7 +332,7 @@ class CreateAlertRuleRequestTriggerConditionExtensionTimeout(DaraModel):
         self,
         timeout_in_minutes: int = None,
     ):
-        # The timeout duration, in minutes. Valid values: 1 to 21600.
+        # The timeout period in minutes. Valid values: 1 to 21600.
         self.timeout_in_minutes = timeout_in_minutes
 
     def validate(self):
@@ -362,9 +361,9 @@ class CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate(D
         percentage: int = None,
         trend: str = None,
     ):
-        # The percentage of instance transfer fluctuation. Valid values: 1 to 100.
+        # The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.
         self.percentage = percentage
-        # The type of instance transfer fluctuation. Valid values:
+        # The type of fluctuation in the number of transferred instances. Valid values:
         # - abs: absolute value
         # - increase: increase
         # - decrease: decrease
@@ -458,9 +457,9 @@ class CreateAlertRuleRequestTriggerConditionExtensionError(DaraModel):
         auto_rerun_alert_enabled: bool = None,
         stream_task_ids: List[int] = None,
     ):
-        # Specifies whether to generate an alert when an offline task is automatically rerun due to failure.
+        # Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
         self.auto_rerun_alert_enabled = auto_rerun_alert_enabled
-        # The IDs of real-time computing tasks to monitor.
+        # The IDs of the real-time computing tasks to be monitored.
         self.stream_task_ids = stream_task_ids
 
     def validate(self):
@@ -533,7 +532,7 @@ class CreateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndTime
     ):
         # The cycle ID. Valid values: 1 to 288.
         self.cycle_id = cycle_id
-        # The timeout time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+        # The deadline in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
         self.time = time
 
     def validate(self):
@@ -576,17 +575,17 @@ class CreateAlertRuleRequestNotification(DaraModel):
         # 
         # This parameter is required.
         self.channels = channels
-        # The alert interval, in minutes. Valid values: 5 to 10000.
+        # The alert interval in minutes. Valid values: 5 to 10000.
         self.interval_in_minutes = interval_in_minutes
-        # The maximum number of alerts within a calendar day. Valid values: 1 to 10000.
+        # The maximum number of alerts per calendar day. Valid values: 1 to 10000.
         self.maximum = maximum
         # The alert recipients.
         # 
         # This parameter is required.
         self.receivers = receivers
-        # The end time of the alert silence period, in the format of HH:mm.
+        # The end time of the alert silence period in the 24-hour format `HH:mm`.
         self.silence_end_time = silence_end_time
-        # The start time of the alert silence period, in the format of HH:mm.
+        # The start time of the alert silence period in the 24-hour format `HH:mm`.
         self.silence_start_time = silence_start_time
 
     def validate(self):
@@ -654,19 +653,19 @@ class CreateAlertRuleRequestNotificationReceivers(DaraModel):
         receiver_type: str = None,
         receiver_values: List[str] = None,
     ):
-        # The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set {"atAll":true} to @ all members.
+        # The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to @all.
         self.extension = extension
-        # The alert recipient type. Valid values:
+        # The type of the alert recipient. Valid values:
         # - AliUid: Alibaba Cloud UID
         # - ShiftSchedule: shift schedule
-        # - TaskOwner: node owner, applicable to custom alerting and event alerting
-        # - Owner: owner, applicable to baseline alerting
+        # - TaskOwner: node owner, applicable to custom alerts and event alerts
+        # - Owner: owner, applicable to baseline alerts
         # - WebhookUrl: custom webhook URL
         # - DingdingUrl: DingTalk webhook URL
         # - FeishuUrl: Lark webhook URL
         # - WeixinUrl: WeCom webhook URL
         self.receiver_type = receiver_type
-        # The values of the alert recipient.
+        # The values of the alert recipients.
         self.receiver_values = receiver_values
 
     def validate(self):

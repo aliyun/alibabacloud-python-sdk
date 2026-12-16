@@ -106,7 +106,7 @@ class GetComputeResourceAuthUserMappingsResponseBodyDataAccounts(DaraModel):
         user_id: str = None,
         username: str = None,
     ):
-        # The Alibaba Cloud user ID.
+        # The Alibaba Cloud UID.
         self.user_id = user_id
         # The username in the destination system, such as an LDAP account.
         self.username = username

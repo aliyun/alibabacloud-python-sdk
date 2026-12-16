@@ -19,17 +19,17 @@ class CreateKnowledgeBaseBuildTaskShrinkRequest(DaraModel):
         trigger_shrink: str = None,
         type: str = None,
     ):
-        # The idempotency token for the creation request.
+        # The client token that is used to ensure the idempotence of the creation request.
         self.client_token = client_token
         # The language of the content.
         self.content_locale = content_locale
         # The description of the task. The description can be up to 1,024 characters in length. If this parameter is omitted, no description is set.
         self.description = description
-        # Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+        # The input scope, which includes projects, entities, sources, or files selected based on the task type.
         # 
         # This parameter is required.
         self.input_shrink = input_shrink
-        # The ID of the knowledge base to which the task belongs.
+        # The ID of the knowledge base that the task belongs to.
         # 
         # This parameter is required.
         self.knowledge_base_id = knowledge_base_id
@@ -47,9 +47,9 @@ class CreateKnowledgeBaseBuildTaskShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.runtime_resource_shrink = runtime_resource_shrink
-        # The manual or periodic trigger configuration.
+        # The trigger configuration, which can be manual or periodic.
         self.trigger_shrink = trigger_shrink
-        # The available build types.
+        # The supported build types.
         # 
         # This parameter is required.
         self.type = type

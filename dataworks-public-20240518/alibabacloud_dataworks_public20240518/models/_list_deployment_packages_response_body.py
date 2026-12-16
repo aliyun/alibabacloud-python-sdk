@@ -15,7 +15,7 @@ class ListDeploymentPackagesResponseBody(DaraModel):
     ):
         # The list of deployment packages that meet the query conditions.
         self.data = data
-        # The unique ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -54,7 +54,7 @@ class ListDeploymentPackagesResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of deployment packages.
+        # The list of returned deployment packages.
         self.deployments = deployments
         # The page number.
         self.page_number = page_number
@@ -125,21 +125,21 @@ class ListDeploymentPackagesResponseBodyDataDeployments(DaraModel):
         self.create_time = create_time
         # The Alibaba Cloud user ID of the deployment package creator.
         self.creator = creator
-        # The error message recorded when the deployment package fails to be executed.
+        # The error message that is recorded when the deployment package fails to be executed.
         self.error_message = error_message
         # The timestamp when the deployment package was executed.
         self.execute_time = execute_time
         # The Alibaba Cloud user ID of the deployment package executor.
         self.executor = executor
-        # The ID of the deployment package. You can use this ID to call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to obtain the details of the deployment package.
+        # The ID of the deployment package. You can call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation based on this ID to obtain the details of the deployment package.
         self.id = id
         # The name of the deployment package.
         self.name = name
         # The current status of the deployment package. Valid values:
         # 
         # - 0: The deployment package is ready.
-        # - 1: The deployment package is published.
-        # - 2: The deployment package failed to be published.
+        # - 1: The deployment package is deployed.
+        # - 2: The deployment package failed to be deployed.
         # - 6: The deployment package is rejected.
         self.status = status
 

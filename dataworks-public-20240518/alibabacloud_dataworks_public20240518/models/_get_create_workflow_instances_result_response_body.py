@@ -13,9 +13,9 @@ class GetCreateWorkflowInstancesResultResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.GetCreateWorkflowInstancesResultResponseBodyResult = None,
     ):
-        # The request ID.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The creation result of the workflow instance.
+        # The workflow instance creation results.
         self.result = result
 
     def validate(self):
@@ -55,15 +55,18 @@ class GetCreateWorkflowInstancesResultResponseBodyResult(DaraModel):
         workflow_instance_ids: List[int] = None,
         workflow_task_instance_ids: List[int] = None,
     ):
-        # The error message. This parameter is returned only if the creation fails.
+        # The reason for the creation failure.
         self.failure_message = failure_message
-        # The creation status. Valid values: Creating (creation in progress), Created (creation succeeded), and CreateFailure (creation failed).
+        # The creation status. Valid values:
+        # - Creating: The creation is in progress.
+        # - Created: The creation succeeded.
+        # - CreateFailure: The creation failed.
         self.status = status
-        # Unified workflow instance ID. For all task instances triggered under the same business date in a single trigger, the value of this field is identical. This field is returned after successful creation.
+        # The unified workflow instance IDs. The value of this field is the same for all task instances within a specific business date for a single trigger. This field is returned after the creation succeeds.
         self.unified_workflow_instance_ids = unified_workflow_instance_ids
-        # The workflow instance IDs. This parameter is returned only if the creation is successful.
+        # The IDs of the successfully created workflow instances. You can pass an ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
         self.workflow_instance_ids = workflow_instance_ids
-        # The list of task instance IDs corresponding to the workflow instance. This field is returned after successful creation.
+        # The IDs of the task instances associated with the workflows. The IDs correspond to the values in `WorkflowInstanceIds` in sequence. This parameter is returned when the creation succeeds.
         self.workflow_task_instance_ids = workflow_task_instance_ids
 
     def validate(self):

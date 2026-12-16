@@ -147,37 +147,37 @@ class ListKnowledgeObjectsResponseBodyDataObjects(DaraModel):
         type: str = None,
         version_no: int = None,
     ):
-        # The typed content of the knowledge object. The semantic model content or document content is returned based on the Type.
+        # The typed content of the knowledge object. Returns semantic model content or document content based on the Type.
         self.content = content
-        # The time when the object was first created.
+        # The time when the object was first created, in Unix milliseconds.
         self.create_time = create_time
         # The brief description of the object. This field is editable. Pass an empty string to clear the description.
         self.description = description
         # The download items for multi-file specification YAMLs, including file names and temporary download URLs.
         self.download_files = download_files
-        # The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+        # The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
         self.download_url = download_url
-        # Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+        # Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
         self.editable = editable
-        # The validity period of the knowledge object download URL in seconds. The current value is 300 seconds.
+        # The validity period of the download URL for the knowledge object, in seconds. The current value is 300 seconds.
         self.expires_in = expires_in
         # The original file name of the uploaded document. This field is read-only. Renaming the Name field does not change this value. This field is not returned for external documents and semantic models.
         self.file_name = file_name
-        # The knowledge base to which the object belongs.
+        # The ID of the knowledge base to which the object belongs.
         self.knowledge_base_id = knowledge_base_id
-        # The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+        # The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
         self.knowledge_object_id = knowledge_object_id
-        # The time when the current content was last updated.
+        # The time when the current content was last updated, in Unix milliseconds.
         self.modify_time = modify_time
         # The user-facing name of the object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
         self.name = name
-        # The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body text.
+        # The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited text.
         self.size_bytes = size_bytes
         # The array of source references. Currently, an empty array is returned.
         self.source_references = source_references
-        # The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.
+        # The type of the object. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible in the future.
         self.type = type
-        # The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.
+        # The current version of the semantic model being read. Pass this value when updating content. The version can be edited in place.
         self.version_no = version_no
 
     def validate(self):
@@ -316,7 +316,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences(DaraModel):
         source_id: str = None,
         type: str = None,
     ):
-        # The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.
+        # The ID of the knowledge source registered in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
         self.source_id = source_id
         # The category of the source reference. The structure retains KNOWLEDGE_SOURCE. Currently, SourceReferences is an empty array.
         self.type = type
@@ -353,7 +353,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles(DaraModel):
         download_url: str = None,
         file_name: str = None,
     ):
-        # The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+        # The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
         self.download_url = download_url
         # The original file name of the uploaded document. This field is read-only. Renaming the Name field does not change this value. This field is not returned for external documents and semantic models.
         self.file_name = file_name
@@ -433,11 +433,11 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel(DaraModel)
         metrics: List[main_models.ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics] = None,
         relationships: List[main_models.ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationships] = None,
     ):
-        # The logical datasets included in the model. An empty array is returned if no public datasets are available.
+        # The logical datasets contained in the model. An empty array is returned if no public datasets are available.
         self.datasets = datasets
-        # The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.
+        # The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.
         self.metrics = metrics
-        # The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships are available. Relationships are not inferred from graph paths.
+        # The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not inferred from graph paths.
         self.relationships = relationships
 
     def validate(self):
@@ -508,7 +508,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationshi
     ):
         # The name of the starting semantic dataset.
         self.from_dataset = from_dataset
-        # The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired one by one.
+        # The equi-join key pairs for the fields at both ends of the relationship. For composite relationships, fields are paired one by one.
         self.join_keys = join_keys
         # The user-facing name of the object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
         self.name = name
@@ -607,7 +607,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics(Dar
         name: str = None,
         unit: str = None,
     ):
-        # The name of the semantic dataset to which the metric belongs. This value must be locatable in the Datasets of the current model.
+        # The name of the semantic dataset to which the metric belongs. This name must be locatable in the Datasets of the current model.
         self.dataset_name = dataset_name
         # The brief description of the object. This field is editable. Pass an empty string to clear the description.
         self.description = description
@@ -669,7 +669,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpr
         self,
         dialects: List[main_models.ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpressionDialects] = None,
     ):
-        # The expressions of the same metric in different SQL dialects. At least one item is required. Dialects are not duplicated.
+        # The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
         self.dialects = dialects
 
     def validate(self):
@@ -748,7 +748,7 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets(Da
     ):
         # The brief description of the object. This field is editable. Pass an empty string to clear the description.
         self.description = description
-        # The metadata entity ID returned by Data Map. Clients must pass this value as is and must not concatenate it.
+        # The metadata entity ID returned by Data Map. Clients must pass this value as-is and must not concatenate it.
         self.entity_id = entity_id
         # The defined and publicly accessible fields of the dataset. An empty array is returned if no field definitions are provided.
         self.fields = fields
@@ -861,9 +861,9 @@ class ListKnowledgeObjectsResponseBodyDataObjectsContentDocument(DaraModel):
         content_format: str = None,
         text: str = None,
     ):
-        # The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+        # The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.
         self.content_format = content_format
-        # The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+        # The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
         self.text = text
 
     def validate(self):

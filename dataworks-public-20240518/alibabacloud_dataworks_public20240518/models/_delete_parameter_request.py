@@ -9,7 +9,7 @@ class DeleteParameterRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the parameter.
+        # The ID of the parameter to delete. You can obtain the ID from the `PagingInfo.Parameters[].Id` field returned by the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation. Before deletion, you must remove task references to this parameter.
         # 
         # This parameter is required.
         self.id = id

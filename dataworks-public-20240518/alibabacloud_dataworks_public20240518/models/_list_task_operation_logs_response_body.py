@@ -15,7 +15,7 @@ class ListTaskOperationLogsResponseBody(DaraModel):
     ):
         # The pagination information.
         self.paging_info = paging_info
-        # The request ID, which is used to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -60,7 +60,7 @@ class ListTaskOperationLogsResponseBodyPagingInfo(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of operation logs for the scheduled task on the specified date.
         self.total_count = total_count
 
     def validate(self):
@@ -120,23 +120,21 @@ class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs(DaraModel):
         task_instance_id: int = None,
         user: str = None,
     ):
-        # The time when the operation logs are generated.
-        # 
-        # The format is a 13-digit number, such as `1710239005403`.
+        # The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The object type. Valid values:
-        # - Task: task.
-        # - TaskInstance: task instance.
+        # - Task: task
+        # - TaskInstance: task instance
         self.object_type = object_type
-        # The operation content.
+        # The content of the operation.
         self.operation_content = operation_content
-        # The operation sequence number.
+        # The serial number of the operation.
         self.operation_seq = operation_seq
-        # The ID of the operated task.
+        # The ID of the task on which the operation was performed.
         self.task_id = task_id
-        # The ID of the operated task instance.
+        # The ID of the task instance on which the operation was performed.
         self.task_instance_id = task_instance_id
-        # The account ID of the operator.
+        # The ID of the account that performed the operation.
         self.user = user
 
     def validate(self):

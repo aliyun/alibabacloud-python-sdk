@@ -10,9 +10,9 @@ class DeleteNetworkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The ID of the request, which is used to locate logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

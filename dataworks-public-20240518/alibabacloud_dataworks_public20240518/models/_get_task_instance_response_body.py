@@ -13,7 +13,7 @@ class GetTaskInstanceResponseBody(DaraModel):
         request_id: str = None,
         task_instance: main_models.GetTaskInstanceResponseBodyTaskInstance = None,
     ):
-        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
         # The details of the task instance.
         self.task_instance = task_instance
@@ -98,7 +98,7 @@ class GetTaskInstanceResponseBodyTaskInstance(DaraModel):
         self.create_time = create_time
         # The account ID of the user who created the instance.
         self.create_user = create_user
-        # The information about the data source associated with the instance.
+        # The data source associated with the instance.
         self.data_source = data_source
         # The description.
         self.description = description
@@ -118,43 +118,43 @@ class GetTaskInstanceResponseBodyTaskInstance(DaraModel):
         self.outputs = outputs
         # The account ID of the task owner.
         self.owner = owner
-        # The period number. This indicates the sequence of the execution cycle for the task instance on the current day.
+        # The period sequence number, which indicates the cycle round of the task instance on the current day.
         self.period_number = period_number
-        # The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+        # The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         self.priority = priority
         # The project environment. Valid values:
         # - Prod: Production.
         # - Dev: Development.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         self.project_id = project_id
-        # The configuration that specifies whether the task can be rerun. Valid values:
-        # - AllDenied: The task cannot be rerun regardless of whether it fails or succeeds.
-        # - AllAllowed: The task can be rerun regardless of whether it fails or succeeds.
+        # Specifies whether the task can be rerun. Valid values:
+        # - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+        # - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
         # - FailureAllowed: The task can be rerun only if it fails.
         self.rerun_mode = rerun_mode
-        # The current number of runs. Default value: 1.
+        # The run sequence number of the task instance, starting from `1`. The sequence number increments each time the task is rerun.
         self.run_number = run_number
         # The runtime information of the instance.
         self.runtime = runtime
-        # The information about the resource group associated with the instance.
+        # The resource group associated with the instance.
         self.runtime_resource = runtime_resource
-        # The information about the execution script.
+        # The script execution information.
         self.script = script
         # The start time. The value is a 13-digit UNIX timestamp in milliseconds.
         self.started_time = started_time
         # The running status of the instance. Valid values:
-        # - NotRun: Not run.
-        # - Running: Running.
-        # - WaitTime: Waiting for the trigger time.
-        # - CheckingCondition: Checking branch conditions.
-        # - WaitResource: Waiting for resources.
-        # - Failure: Execution failed.
-        # - Success: Execution succeeded.
-        # - Checking: Submitted for data quality check.
-        # - WaitTrigger: Waiting for an external trigger. Triggered nodes change to this status after the waiting time.
+        # - NotRun: The instance is not run.
+        # - Running: The instance is running.
+        # - WaitTime: The instance is waiting for the trigger time.
+        # - CheckingCondition: The branch condition is being checked.
+        # - WaitResource: The instance is waiting for resources.
+        # - Failure: The execution failed.
+        # - Success: The execution succeeded.
+        # - Checking: The instance is submitted for data quality check.
+        # - WaitTrigger: The instance is waiting for an external trigger. A trigger node changes to this status after the waiting time.
         self.status = status
-        # The list of task tags.
+        # The list of node tags.
         self.tags = tags
         # The ID of the task.
         self.task_id = task_id
@@ -162,48 +162,45 @@ class GetTaskInstanceResponseBodyTaskInstance(DaraModel):
         self.task_name = task_name
         # The type of the task.
         self.task_type = task_type
-        # The timeout period for task execution, in seconds.
-        # 
-        # Note: The scheduling system rounds the configured value to the nearest hour.
+        # The timeout period for task execution, in seconds. Note: The scheduling system rounds the configured value to a whole number of hours.
         self.timeout = timeout
-        # The run mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
-        # 
-        # - Normal: The task is a normal scheduled task and is scheduled on a daily basis.
-        # - Manual: The task is a manual task and is not scheduled on a daily basis.
-        # - Pause: The task is paused. It is scheduled on a daily basis, but is directly set to failed when the scheduling is triggered.
-        # - Skip: The task performs a dry run. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
-        # - SkipUnchoose: The task is an unselected task in a temporary workflow. It exists only in temporary workflows and is directly set to successful when the scheduling is triggered.
-        # - SkipCycle: The task is a weekly or monthly task that has not reached its execution cycle. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
-        # - ConditionUnchoose: The downstream node is not selected by an upstream branch (IF) node. The task is directly set to a dry run.
-        # - RealtimeDeprecated: The task is an expired periodic instance generated in real time. It is directly set to successful.
-        # - PauseCalendar: The instance is paused due to a referenced calendar.
-        # - SkipCalendar: The instance performs a dry run due to a referenced calendar.
+        # The running mode when the task is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+        # - Normal: Normal scheduled task, which is scheduled on a daily basis.
+        # - Manual: Manual task, which is not scheduled on a daily basis.
+        # - Pause: Paused task, which is scheduled on a daily basis but is directly set to failed when the scheduling starts.
+        # - Skip: Dry-run task, which is scheduled on a daily basis but is directly set to successful when the scheduling starts.
+        # - SkipUnchoose: Unselected task in a temporary workflow. This type of task exists only in temporary workflows and is directly set to successful when the scheduling starts.
+        # - SkipCycle: Weekly or monthly task that has not reached its running cycle. It is scheduled on a daily basis but is directly set to successful when the scheduling starts.
+        # - ConditionUnchoose: Downstream node that is not selected by an upstream branch (IF) node. The task directly becomes a dry-run task.
+        # - RealtimeDeprecated: Real-time generated periodic instance that has expired. Instances of this type are directly set to successful.
+        # - PauseCalendar: Instance paused due to a referenced calendar.
+        # - SkipCalendar: Instance set to dry-run due to a referenced calendar.
         self.trigger_recurrence = trigger_recurrence
         # The scheduled trigger time. The value is a 13-digit UNIX timestamp in milliseconds.
         self.trigger_time = trigger_time
         # The trigger type. You can obtain the trigger type from the Trigger.Type response parameter of the GetTask operation. Valid values:
-        # - Scheduler: The task is triggered by a scheduling cycle.
-        # - Manual: The task is triggered manually.
+        # - Scheduler: Triggered by a scheduling cycle.
+        # - Manual: Manually triggered.
         self.trigger_type = trigger_type
         # The unified workflow instance ID. The value of this field is the same for all task instances within a specific business date under a single trigger.
         self.unified_workflow_instance_id = unified_workflow_instance_id
-        # The time when the instance starts waiting for resources.
+        # The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
         self.waiting_resource_time = waiting_resource_time
-        # The time when the instance starts waiting for the scheduled trigger. The value is a 13-digit UNIX timestamp in milliseconds.
+        # The time when the instance entered the trigger waiting state. The value is a 13-digit UNIX timestamp in milliseconds.
         self.waiting_trigger_time = waiting_trigger_time
-        # The ID of the workflow to which the task instance belongs.
+        # The ID of the workflow.
         self.workflow_id = workflow_id
-        # The ID of the workflow instance to which the task instance belongs.
+        # The ID of the workflow instance.
         self.workflow_instance_id = workflow_instance_id
-        # The type of the workflow instance to which the task instance belongs. Valid values:
-        # - SmokeTest: The instance is a smoke test.
-        # - SupplementData: The instance is for data backfill.
-        # - Manual: The instance is a manual task.
-        # - ManualWorkflow: The instance is a manual workflow.
-        # - Normal: The instance uses periodic scheduling.
-        # - ManualFlow: The instance is a manually executed business flow.
+        # The type of the workflow instance. Valid values:
+        # - SmokeTest: Test.
+        # - SupplementData: Data backfill.
+        # - Manual: Manual task.
+        # - ManualWorkflow: Manual workflow.
+        # - Normal: Periodic scheduling.
+        # - ManualFlow: Manually executed business flow.
         self.workflow_instance_type = workflow_instance_type
-        # The name of the workflow to which the task instance belongs.
+        # The name of the workflow.
         self.workflow_name = workflow_name
 
     def validate(self):
@@ -612,7 +609,7 @@ class GetTaskInstanceResponseBodyTaskInstanceRuntime(DaraModel):
         gateway: str = None,
         process_id: str = None,
     ):
-        # The machine on which the task is executed.
+        # The machine where the task is executed.
         self.gateway = gateway
         # The unique ID of the execution process.
         self.process_id = process_id
@@ -707,10 +704,10 @@ class GetTaskInstanceResponseBodyTaskInstanceOutputsVariables(DaraModel):
         # The name of the variable.
         self.name = name
         # The type of the variable. Valid values:
-        # - Constant: The variable is a constant.
-        # - PassThrough: The variable is the output of a parameter node.
-        # - System: The variable is a system variable.
-        # - NodeOutput: The variable is the script output.
+        # - Constant: Constant.
+        # - PassThrough: Output of a parameter node.
+        # - System: System variable.
+        # - NodeOutput: Script output.
         self.type = type
         # The value of the variable.
         self.value = value
@@ -821,10 +818,10 @@ class GetTaskInstanceResponseBodyTaskInstanceInputsVariables(DaraModel):
         # The name of the variable.
         self.name = name
         # The type of the variable. Valid values:
-        # - Constant: The variable is a constant.
-        # - PassThrough: The variable is the output of a parameter node.
-        # - System: The variable is a system variable.
-        # - NodeOutput: The variable is the script output.
+        # - Constant: Constant.
+        # - PassThrough: Output of a parameter node.
+        # - System: System variable.
+        # - NodeOutput: Script output.
         self.type = type
         # The value of the variable.
         self.value = value

@@ -23,7 +23,7 @@ class GetFileVersionResponseBody(DaraModel):
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The unique ID of the request. You can use this ID to troubleshoot issues.
+        # The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
         self.request_id = request_id
         # Indicates whether the call was successful. Valid values:
         # - true: The call was successful.
@@ -103,43 +103,39 @@ class GetFileVersionResponseBodyData(DaraModel):
         self.change_type = change_type
         # The description of this file version.
         self.comment = comment
-        # The timestamp when the file version was generated, in milliseconds.
+        # The millisecond timestamp when the file version was generated.
         self.commit_time = commit_time
-        # The Alibaba Cloud user ID that generated this file version.
+        # The ID of the Alibaba Cloud user that generated this file version.
         self.commit_user = commit_user
-        # The file code that generated this file version.
+        # The file code in this version.
         self.file_content = file_content
-        # The name of the file that generated this file version.
+        # The file name in this version.
         self.file_name = file_name
-        # The basic file information when this file version was generated.
+        # The basic properties of the file in this version.
         self.file_property_content = file_property_content
         # The version of the file.
         self.file_version = file_version
-        # Indicates whether this file version is the latest version in the production environment. Valid values:
-        # - true: The version is the latest version.
-        # - false: The version is not the latest version.
+        # Indicates whether this file version is the latest version in the current production environment. Valid values:
+        # - true: It is the latest version.
+        # - false: It is not the latest version.
         self.is_current_prod = is_current_prod
         # The scheduling configuration when this file version was generated.
         self.node_content = node_content
-        # The ID of the scheduling node associated with the file version when it was generated.
+        # The ID of the scheduling node that corresponds to the file version when it was generated.
         self.node_id = node_id
         # The current status of the file version. Valid values:
-        # - COMMITTING: The version is being committed.
-        # - COMMITTED or CHECK_OK: The version has been committed.
-        # - PACKAGED: The version is ready for deployment.
-        # - DEPLOYING: The version is being deployed.
-        # - DEPLOYED: The version has been deployed.
-        # - CANCELLED: The deployment has been canceled.
+        # - COMMITTING: committing
+        # - COMMITTED or CHECK_OK: committed
+        # - PACKAGED: ready for deployment
+        # - DEPLOYING: deploying
+        # - DEPLOYED: deployed
+        # - CANCELLED: canceled
         self.status = status
         # The functional module to which the file belongs. Valid values:
-        # 
-        # 
-        # 
-        # 
-        # - 0: NORMAL (Data Studio)
-        # - 1: MANUAL (manual node)
+        # - 0: NORMAL (DataStudio)
+        # - 1: MANUAL (manual task)
         # - 2: MANUAL_BIZ (manual workflow)
-        # - 3: SKIP (dry-run scheduling in Data Studio)
+        # - 3: SKIP (dry-run scheduling in DataStudio)
         # - 10: ADHOCQUERY (ad hoc query)
         # - 30: COMPONENT (component management)
         self.use_type = use_type

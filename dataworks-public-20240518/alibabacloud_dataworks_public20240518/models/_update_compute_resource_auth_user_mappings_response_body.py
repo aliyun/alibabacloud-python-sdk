@@ -16,7 +16,7 @@ class UpdateComputeResourceAuthUserMappingsResponseBody(DaraModel):
         self.data = data
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -59,11 +59,11 @@ class UpdateComputeResourceAuthUserMappingsResponseBodyData(DaraModel):
         change_record_id: int = None,
         status: str = None,
     ):
-        # The change record ID.
+        # The ID of the change record.
         self.change_record_id = change_record_id
-        # Indicates whether the operation succeeded. Valid values:
-        # - success: The update succeeded.
-        # - fail: The update failed.
+        # Indicates whether the operation is successful. Valid values:
+        # - success: The update is successful.
+        # - fail: The update fails.
         self.status = status
 
     def validate(self):

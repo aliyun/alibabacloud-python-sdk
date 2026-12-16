@@ -17,9 +17,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code, which is used to determine the error type when the request fails.
+        # The business error code, used to determine the error type when the request fails.
         self.code = code
-        # The business data returned when the request is successful.
+        # The business data returned upon a successful request.
         self.data = data
         # The maximum number of entries per page.
         self.max_results = max_results
@@ -88,9 +88,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyData(DaraModel):
         instances: List[main_models.ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstances] = None,
         next_token: str = None,
     ):
-        # The knowledge objects that you have permissions to read on the current page.
+        # The knowledge objects that you are authorized to read on the current page.
         self.instances = instances
-        # The pagination token for the next page. This field is null if there is no next page.
+        # The pagination cursor for the next page. This value is null if no next page exists.
         self.next_token = next_token
 
     def validate(self):
@@ -144,29 +144,29 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstances(DaraModel):
         task_instance_id: str = None,
         trigger_type: str = None,
     ):
-        # The snapshot of the model, content language, and runtime resources for the execution. This snapshot does not change when the task is updated.
+        # The snapshot of the model, content language, and runtime resources for this execution. This snapshot does not change when the task is updated.
         self.config_snapshot = config_snapshot
-        # The time when the instance was created.
+        # The time when the instance was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The current business stage, returned when reliable records are available. For standard build stages and semantic model import stages, refer to the domain model. This field does not replace the overall status.
         self.current_stage = current_stage
-        # The error code and secure error message returned when the execution fails.
+        # The error code and secure error message returned upon failure.
         self.error = error
-        # The time when the execution finished. This field is optional.
+        # The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.
         self.finished_time = finished_time
-        # The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+        # Applicable only to model imports: the confirmed ModelId and VersionNo. For the structure, refer to the Get instance documentation.
         self.generated_models = generated_models
-        # The non-sensitive input snapshot after selection and parsing for the execution. This snapshot does not change when the task is updated.
+        # The non-sensitive input snapshot after selection and parsing for this execution. This snapshot does not change when the task is updated.
         self.input_snapshot = input_snapshot
-        # The ID of the knowledge base to which the instance belongs. Use it for scope validation and queries.
+        # The ID of the knowledge base to which the instance belongs. This is used for scope validation and querying.
         self.knowledge_base_id = knowledge_base_id
-        # The time when the execution started. This field is optional.
+        # The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
         self.started_time = started_time
         # The overall status of the execution.
         self.status = status
-        # The source task ID.
+        # The ID of the source task.
         self.task_id = task_id
-        # The task instance ID.
+        # The ID of the execution.
         self.task_instance_id = task_instance_id
         # The trigger type of the execution, which can be manual, periodic, or a supported event.
         self.trigger_type = trigger_type
@@ -289,15 +289,15 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshot(
         resolved_entity_count: int = None,
         selected_input: main_models.ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotSelectedInput = None,
     ):
-        # The number of external document sources selected for the execution. This field is not returned when not applicable.
+        # The number of external document sources selected for this execution. This field is not returned when not applicable.
         self.document_source_count = document_source_count
-        # The relative file paths in the knowledge base processed for page upload builds in the execution. These paths are from the frozen upload list of the instance. OSS addresses or verification information are not returned, and the current task or file list is not re-read.
+        # The relative file paths within the knowledge base processed in this page upload build. These paths are from the frozen upload manifest of the instance. OSS addresses or validation information are not returned, and the current task or file list is not re-read.
         self.file_paths = file_paths
-        # The actual Data Map entities resolved from the project, database, or schema scope for the execution. This field is not returned when not applicable.
+        # The actual Data Map entities resolved from the project, database, or schema scope for this execution. This field is not returned when not applicable.
         self.resolved_entities = resolved_entities
-        # The total number of resolved entities. An accurate count is returned even if the array is omitted due to its size.
+        # The total number of resolved entities. This accurate count is returned even if the array is not returned due to its size.
         self.resolved_entity_count = resolved_entity_count
-        # The snapshot of the selection conditions in the task definition when the instance was created. This snapshot does not change when the task is updated. This field is omitted if no fixed object is selected for page upload builds.
+        # The snapshot of the selection conditions in the task definition when the instance was created. This snapshot does not change when the task is updated. This field is omitted if no specific objects are selected for page upload builds.
         self.selected_input = selected_input
 
     def validate(self):
@@ -364,15 +364,15 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotS
         source_ids: List[str] = None,
         yaml_upload_id: str = None,
     ):
-        # The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped builds. The list is non-empty and deduplicated.
+        # The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.
         self.entities = entities
-        # Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. This field cannot be mixed with SourceIds used for external connector synchronization scopes.
+        # Required, non-empty, and deduplicated when building from document objects in this knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.
         self.knowledge_object_ids = knowledge_object_ids
-        # The DataWorks workspace IDs selected for workspace-scoped builds. The list is non-empty and deduplicated.
+        # The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.
         self.project_ids = project_ids
-        # The IDs of the registered sources in the knowledge base. The list is deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.
+        # The IDs of the registered sources in this knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table.
         self.source_ids = source_ids
-        # The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
+        # The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
         self.yaml_upload_id = yaml_upload_id
 
     def validate(self):
@@ -433,9 +433,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotS
         entity_id: str = None,
         entity_type: str = None,
     ):
-        # The metadata entity ID returned by Data Map. The client must pass this ID as is without concatenating database, schema, or table identifiers.
+        # The metadata entity ID returned by Data Map. The client passes this ID as is, without concatenating database, schema, or table identifiers.
         self.entity_id = entity_id
-        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.
+        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this against the Data Map identity. The presence of an enum value does not guarantee support across all engines.
         self.entity_type = entity_type
 
     def validate(self):
@@ -470,9 +470,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesInputSnapshotR
         entity_id: str = None,
         entity_type: str = None,
     ):
-        # The metadata entity ID returned by Data Map. The client must pass this ID as is without concatenating database, schema, or table identifiers.
+        # The metadata entity ID returned by Data Map. The client passes this ID as is, without concatenating database, schema, or table identifiers.
         self.entity_id = entity_id
-        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.
+        # The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this against the Data Map identity. The presence of an enum value does not guarantee support across all engines.
         self.entity_type = entity_type
 
     def validate(self):
@@ -507,9 +507,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesGeneratedModel
         model_id: str = None,
         version_no: int = None,
     ):
-        # The model ID generated by the semantic layer. You can use it as a KnowledgeObjectId to read the corresponding semantic model.
+        # The model ID generated by the semantic layer, which can be used as a KnowledgeObjectId to read the corresponding semantic model.
         self.model_id = model_id
-        # The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.
+        # The currently read version of the SEMANTIC_MODEL. Pass this value when updating content. The version can be edited in place.
         self.version_no = version_no
 
     def validate(self):
@@ -544,7 +544,7 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesError(DaraMode
         code: str = None,
         message: str = None,
     ):
-        # The business error code, which is used to determine the error type when the request fails.
+        # The business error code, used to determine the error type when the request fails.
         self.code = code
         # The secure error message returned when the request fails.
         self.message = message
@@ -583,13 +583,13 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshot
         project_id: int = None,
         runtime_resource: main_models.ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshotRuntimeResource = None,
     ):
-        # The content language used for the execution.
+        # The content language used for this execution.
         self.content_locale = content_locale
-        # The specific model ID actually used and frozen for the execution. AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
+        # The specific model ID actually used and frozen for this execution. AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
         self.llm_model = llm_model
-        # The DataWorks workspace ID used for the execution, frozen from the task definition when the instance was created.
+        # The DataWorks workspace ID used for this execution, frozen from the task definition when the instance was created.
         self.project_id = project_id
-        # The resource group and Builder CUs actually used for the execution.
+        # The resource group and Builder CU actually used for this execution.
         self.runtime_resource = runtime_resource
 
     def validate(self):
@@ -638,9 +638,9 @@ class ListKnowledgeBaseBuildTaskInstancesResponseBodyDataInstancesConfigSnapshot
         cu: int = None,
         resource_group_id: str = None,
     ):
-        # The Builder compute specifications. Valid values: 4 to 16. If omitted during creation, the default value is 4. The read operation returns the effective value.
+        # The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
         self.cu = cu
-        # The DataWorks resource group ID used by the actual Builder nodes. The server verifies its availability in the workspace corresponding to the top-level ProjectId of the task.
+        # The DataWorks resource group ID used by the actual Builder nodes. The server validates its availability in the workspace corresponding to the top-level ProjectId of the task.
         self.resource_group_id = resource_group_id
 
     def validate(self):

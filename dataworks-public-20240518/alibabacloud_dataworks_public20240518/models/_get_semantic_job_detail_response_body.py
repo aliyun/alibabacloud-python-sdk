@@ -14,11 +14,11 @@ class GetSemanticJobDetailResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.
+        # The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.
         self.data = data
-        # The request ID. Used for locating logs and troubleshooting issues.
+        # The request ID. You can use this ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -74,13 +74,13 @@ class GetSemanticJobDetailResponseBodyData(DaraModel):
     ):
         # The advanced runtime settings returned by the executor.
         self.advance_settings = advance_settings
-        # The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.
+        # The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.
         self.code_parameters = code_parameters
-        # The index of the SQL fragment currently being processed by the executor.
+        # The index of the SQL snippet currently processed by the executor.
         self.current_sql_index = current_sql_index
         # The customer identifier of the executor job.
         self.customer_name = customer_name
-        # The data source identifier used by the executor job.
+        # The identifier of the data source used by the executor job.
         self.datasource = datasource
         # The runtime environment identifier returned by the executor.
         self.env = env
@@ -88,15 +88,15 @@ class GetSemanticJobDetailResponseBodyData(DaraModel):
         self.exec_types = exec_types
         # The executor job ID.
         self.executor_job_id = executor_job_id
-        # The node type code of the executor. Semantic jobs use Shell node code 6.
+        # The code of the executor node type. Semantic jobs use the Shell node code 6.
         self.file_type = file_type
-        # The DataWorks workspace ID associated with the executor job.
+        # The ID of the DataWorks workspace associated with the executor job.
         self.project_id = project_id
-        # The ID of the resource group that actually executed the job.
+        # The identifier of the resource group that actually executes the job.
         self.resource_group_id = resource_group_id
         # The list of resource URLs associated with the executor job.
         self.resource_urls = resource_urls
-        # The list of status codes returned by the executor. Used to determine the current or final status of the job.
+        # The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.
         self.statuses = statuses
 
     def validate(self):

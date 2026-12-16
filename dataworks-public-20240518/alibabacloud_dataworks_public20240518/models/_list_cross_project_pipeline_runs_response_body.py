@@ -14,11 +14,11 @@ class ListCrossProjectPipelineRunsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business response data.
+        # The business response.
         self.data = data
         # The request ID, which is used to locate and troubleshoot this API call.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -66,9 +66,9 @@ class ListCrossProjectPipelineRunsResponseBodyData(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The list of cross-workspace publish pipelines that match the query conditions.
+        # The list of cross-workspace publishing pipelines that meet the query conditions.
         self.pipeline_runs = pipeline_runs
         # The request ID.
         self.request_id = request_id
@@ -150,49 +150,43 @@ class ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The termination time. This value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
+        # The termination time. The value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
         self.abolish_time = abolish_time
         # The user who terminated the pipeline.
         self.abolisher = abolisher
         # The change type.
         self.change_type = change_type
-        # The creation time. This value is a UNIX timestamp in milliseconds.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The creator.
         self.creator = creator
-        # The cross-workspace publish environment ID.
+        # The cross-workspace publishing environment ID.
         self.deployment_environment_id = deployment_environment_id
-        # The description of the publish operation.
+        # The publishing description.
         self.description = description
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The execution time. This value is a UNIX timestamp in milliseconds.
+        # The execution time. The value is a UNIX timestamp in milliseconds.
         self.execute_time = execute_time
         # The executor.
         self.executor = executor
-        # The completion time. This value is a UNIX timestamp in milliseconds.
+        # The completion time. The value is a UNIX timestamp in milliseconds.
         self.finish_time = finish_time
-        # The publish object ID.
+        # The publishing object ID.
         self.object_id = object_id
         # The name of the published object.
         self.object_name = object_name
-        # The publish object type.
+        # The publishing object type.
         self.object_type = object_type
         # The version of the published object.
         self.object_version = object_version
-        # The ID of the cross-workspace publish pipeline.
+        # The ID of the cross-workspace publishing pipeline.
         self.pipeline_run_id = pipeline_run_id
         # The request ID.
         self.request_id = request_id
-        # The publish flow status. Valid values:
-        # - Building: Building.
-        # - Ready: Ready and waiting for execution.
-        # - Running: Running.
-        # - Termination: Terminated.
-        # - Success: Succeeded.
-        # - Fail: Failed.
+        # The publishing flow status.
         self.status = status
 
     def validate(self):

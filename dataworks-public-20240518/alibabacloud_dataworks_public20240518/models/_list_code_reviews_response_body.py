@@ -130,17 +130,17 @@ class ListCodeReviewsResponseBodyPagingInfoCodeReviews(DaraModel):
     ):
         # The node command of the root object.
         self.command = command
-        # The creation time. The value is a UNIX timestamp in milliseconds.
+        # The creation time as a timestamp in milliseconds.
         self.create_time = create_time
         # The account ID of the actual submitter.
         self.creator = creator
-        # The review description provided upon creation.
+        # The review description provided at creation.
         self.description = description
-        # The account ID of the final approver. This field is empty if no approval decision has been made.
+        # The account ID of the final reviewer. This value is empty if the review has not been approved.
         self.final_reviewer = final_reviewer
-        # The unique ID of the review.
+        # The unique identifier of the review.
         self.id = id
-        # The update time. The value is a UNIX timestamp in milliseconds.
+        # The modification time as a timestamp in milliseconds.
         self.modify_time = modify_time
         # The ID of the root review object.
         self.object_id = object_id
@@ -152,7 +152,7 @@ class ListCodeReviewsResponseBodyPagingInfoCodeReviews(DaraModel):
         self.project_id = project_id
         # The region ID.
         self.region_id = region_id
-        # The approval time. This field is empty if no approval decision has been made.
+        # The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
         self.review_time = review_time
         # The list of account IDs of the specified reviewers.
         self.reviewers = reviewers

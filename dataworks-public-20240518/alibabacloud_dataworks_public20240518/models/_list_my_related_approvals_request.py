@@ -21,55 +21,55 @@ class ListMyRelatedApprovalsRequest(DaraModel):
         start_time: int = None,
         statuses: List[str] = None,
     ):
-        # Filters by the requested permissions.
+        # Filters by requested permissions.
         # 
-        # Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+        # Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.access_types = access_types
         # Filters by resource type.
         # 
-        # Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+        # Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.def_schema = def_schema
-        # The end time of the application. The value is a UNIX timestamp in milliseconds.
+        # The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # Filters by authorization principal. 
         # 
         # Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.grantee = grantee
-        # The pagination cursor.
+        # The pagination token.
         self.next_token = next_token
         # The number of entries per page. Default value: 10. Maximum value: 200.
         self.page_size = page_size
         # Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.resource = resource
         # Filters by least privilege resource type.
         # 
         # Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The start time of the application. The value is a UNIX timestamp in milliseconds.
+        # The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # Filters by approval status. Valid values:
         # 
-        # - WaitApproval: Pending approval.
-        # - Confirmed: Pending authorization.
-        # - RejectApproval: Rejected.
-        # - AuthorizeSucceed: Authorized.
-        # - AuthorizeFailed: Authorization failed.
-        # - Deleted: Deleted.
-        # - Canceled: Withdrawn.
+        # - WaitApproval: pending approval
+        # - Confirmed: pending authorization
+        # - RejectApproval: rejected
+        # - AuthorizeSucceed: authorized
+        # - AuthorizeFailed: authorization failed
+        # - Deleted: deleted
+        # - Canceled: withdrawn
         self.statuses = statuses
 
     def validate(self):
@@ -160,19 +160,19 @@ class ListMyRelatedApprovalsRequestResource(DaraModel):
     ):
         # The resource type.
         # 
-        # Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+        # Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.def_schema = def_schema
         # The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
         # 
-        # [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.def_version = def_version
         # The resource metadata.
         # 
         # Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.meta_data = meta_data
 
     def validate(self):
@@ -213,17 +213,17 @@ class ListMyRelatedApprovalsRequestGrantee(DaraModel):
         principal_id: str = None,
         principal_type: str = None,
     ):
-        # The ID of the authorization principal. The meaning of the ID varies based on the principal type:
+        # The authorization principal ID. The semantics vary based on the principal type:
         # 
         # - `RamUser`: DataWorks user ID.
-        # - `RamRole`: DataWorks user ID that starts with "ROLE_".
+        # - `RamRole`: DataWorks user ID starting with "ROLE_".
         # - `DataworksTenantMember`: DataWorks user ID.
         # - `DataworksTenantRole`: DataWorks tenant role code.
         # - `DataworksProjectRole`: DataWorks workspace role code.
         # - `DataworksProjectMember`: DataWorks user ID.
-        # - `DlfRole`: DLF Next role name.
+        # - `DlfRole`: DlfNext role name.
         self.principal_id = principal_id
-        # The type of the authorization principal. Valid values:
+        # The authorization principal type. Valid values:
         # 
         # - `RamRole`
         # - `RamUser`

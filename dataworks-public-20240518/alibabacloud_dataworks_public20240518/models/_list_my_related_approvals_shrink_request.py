@@ -18,55 +18,55 @@ class ListMyRelatedApprovalsShrinkRequest(DaraModel):
         start_time: int = None,
         statuses_shrink: str = None,
     ):
-        # Filters by the requested permissions.
+        # Filters by requested permissions.
         # 
-        # Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+        # Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.access_types_shrink = access_types_shrink
         # Filters by resource type.
         # 
-        # Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+        # Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.def_schema = def_schema
-        # The end time of the application. The value is a UNIX timestamp in milliseconds.
+        # The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
         # Filters by authorization principal. 
         # 
         # Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.grantee_shrink = grantee_shrink
-        # The pagination cursor.
+        # The pagination token.
         self.next_token = next_token
         # The number of entries per page. Default value: 10. Maximum value: 200.
         self.page_size = page_size
         # Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         self.resource_shrink = resource_shrink
         # Filters by least privilege resource type.
         # 
         # Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
         # 
-        # Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+        # Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
         # 
         # This parameter is required.
         self.resource_type_shrink = resource_type_shrink
-        # The start time of the application. The value is a UNIX timestamp in milliseconds.
+        # The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
         self.start_time = start_time
         # Filters by approval status. Valid values:
         # 
-        # - WaitApproval: Pending approval.
-        # - Confirmed: Pending authorization.
-        # - RejectApproval: Rejected.
-        # - AuthorizeSucceed: Authorized.
-        # - AuthorizeFailed: Authorization failed.
-        # - Deleted: Deleted.
-        # - Canceled: Withdrawn.
+        # - WaitApproval: pending approval
+        # - Confirmed: pending authorization
+        # - RejectApproval: rejected
+        # - AuthorizeSucceed: authorized
+        # - AuthorizeFailed: authorization failed
+        # - Deleted: deleted
+        # - Canceled: withdrawn
         self.statuses_shrink = statuses_shrink
 
     def validate(self):

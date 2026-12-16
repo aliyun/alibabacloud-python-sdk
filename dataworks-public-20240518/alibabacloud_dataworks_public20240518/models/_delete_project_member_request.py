@@ -14,7 +14,7 @@ class DeleteProjectMemberRequest(DaraModel):
         # 
         # This parameter is required.
         self.project_id = project_id
-        # The ID of the DataWorks account. You can log on to the [DataWorks console - Management Center](https://dataworks.console.aliyun.com/product/ms_menu), select the workspace from which you want to remove the member, go to the **Tenant Members and Roles** page, and view the account ID of the member to be removed from the workspace.
+        # The account ID of the member to remove from the workspace. You can obtain this ID from `PagingInfo.ProjectMembers[].UserId` in the response of the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation.
         # 
         # This parameter is required.
         self.user_id = user_id

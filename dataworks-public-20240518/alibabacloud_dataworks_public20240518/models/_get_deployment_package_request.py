@@ -12,23 +12,17 @@ class GetDeploymentPackageRequest(DaraModel):
         project_identifier: str = None,
     ):
         # The ID of the deployment package.
-        # 
-        # A deployment package ID is generated when you call [SubmitFile](https://help.aliyun.com/document_detail/173944.html) or [DeployFile](https://help.aliyun.com/document_detail/173956.html).
+        # A corresponding deployment package ID is generated when you call the [SubmitFile](https://help.aliyun.com/document_detail/173944.html) or [DeployFile](https://help.aliyun.com/document_detail/173956.html) operation.
         # 
         # This parameter is required.
         self.deployment_id = deployment_id
         # The ID of the DataWorks workspace.
-        # 
-        # You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
-        # 
-        # This parameter specifies the DataWorks workspace for this API call.
+        # You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Configuration page to obtain the workspace ID.
+        # This parameter specifies the DataWorks workspace for this API operation.
         self.project_id = project_id
-        # The unique identifier of the DataWorks workspace, which is the English identifier displayed at the top of the Data Studio page for switching workspaces.
+        # The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
         # 
-        # 
-        # 
-        # 
-        # You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+        # You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API operation.
         self.project_identifier = project_identifier
 
     def validate(self):

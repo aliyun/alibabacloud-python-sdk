@@ -80,9 +80,9 @@ class RevokeKnowledgeBaseRetrievalResponseBodyData(DaraModel):
     ):
         # The stable ID of the associated knowledge base.
         self.knowledge_base_id = knowledge_base_id
-        # The DataWorks user ID that receives the share. When a new user is added, the system verifies that the user is a member of the same tenant.
+        # The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
         self.principal_id = principal_id
-        # The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.
+        # The type of principal receiving the share. This field is optional in requests and defaults to `USER`. The response always returns `USER`.
         self.principal_type = principal_type
 
     def validate(self):

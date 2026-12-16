@@ -57,13 +57,15 @@ class GetProjectMemberResponseBodyProjectMember(DaraModel):
     ):
         # The ID of the workspace.
         self.project_id = project_id
-        # The list of workspace roles assigned to the workspace member.
+        # The list of workspace roles granted to the workspace member.
         self.roles = roles
         # The status of the workspace member. Valid values:
+        # 
         # - Normal: The member is normal.
+        # 
         # - Forbidden: The member is disabled.
         self.status = status
-        # The ID of the DataWorks account.
+        # The DataWorks account ID.
         self.user_id = user_id
         # The cloud account name of the member.
         self.user_name = user_name
@@ -127,7 +129,8 @@ class GetProjectMemberResponseBodyProjectMemberRoles(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The code of the workspace role. Built-in workspace roles in DataWorks:
+        # The code of the workspace role. The following built-in workspace roles are provided in DataWorks:
+        # 
         # - role_project_admin: workspace administrator
         # - role_project_dev: developer
         # - role_project_dg_admin: data governance administrator
@@ -142,7 +145,8 @@ class GetProjectMemberResponseBodyProjectMemberRoles(DaraModel):
         # The name of the workspace role.
         self.name = name
         # The type of the workspace role. Valid values:
-        # - UserCustom: custom role
+        # 
+        # - UserCustom: user-defined role
         # - System: system role
         self.type = type
 

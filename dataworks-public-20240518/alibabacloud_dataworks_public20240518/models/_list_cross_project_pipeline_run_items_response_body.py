@@ -14,11 +14,11 @@ class ListCrossProjectPipelineRunItemsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business response.
+        # The response data.
         self.data = data
         # The request ID, which is used to locate and troubleshoot the API call.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Specifies whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -66,9 +66,9 @@ class ListCrossProjectPipelineRunItemsResponseBodyData(DaraModel):
     ):
         # The page number.
         self.page_number = page_number
-        # The number of items per page.
+        # The number of entries per page.
         self.page_size = page_size
-        # The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.
+        # The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.
         self.pipeline_run_items = pipeline_run_items
         # The request ID.
         self.request_id = request_id
@@ -141,13 +141,13 @@ class ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems(DaraModel
         parent_object_id: str = None,
         status: str = None,
     ):
-        # The type of the change.
+        # The change type.
         self.change_type = change_type
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # Indicates whether the object is a root object.
+        # Specifies whether the object is a root object.
         self.is_root = is_root
         # The ID of the object to deploy.
         self.object_id = object_id

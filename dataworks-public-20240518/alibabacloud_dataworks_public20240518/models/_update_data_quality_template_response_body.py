@@ -10,9 +10,9 @@ class UpdateDataQualityTemplateResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The API request ID, which is generated as a UUID.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the rule template is updated successfully.
+        # Indicates whether the rule template was updated successfully.
         self.success = success
 
     def validate(self):

@@ -10,7 +10,7 @@ class CreateCalendarResponseBody(DaraModel):
         id: int = None,
         request_id: str = None,
     ):
-        # The ID of the scheduling calendar.
+        # The ID of the created scheduling calendar. You can pass this ID to [GetCalendar](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCalendar) to query the calendar configuration.
         self.id = id
         # The request ID.
         self.request_id = request_id

@@ -13,7 +13,7 @@ class CreateImageResponseBody(DaraModel):
     ):
         # The ID of the created image.
         self.image_id = image_id
-        # The ID of the request. You can use the ID to query logs and troubleshoot issues.
+        # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success

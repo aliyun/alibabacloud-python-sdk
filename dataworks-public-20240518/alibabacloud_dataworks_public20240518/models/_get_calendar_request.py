@@ -9,7 +9,7 @@ class GetCalendarRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The ID of the scheduling calendar.
+        # The ID of the scheduling calendar to query. You can obtain the ID from the `PagingInfo.Calendars[].Id` parameter returned by the [ListCalendars](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars) operation.
         # 
         # This parameter is required.
         self.id = id

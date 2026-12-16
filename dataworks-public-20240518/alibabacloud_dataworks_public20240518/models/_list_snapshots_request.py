@@ -13,7 +13,7 @@ class ListSnapshotsRequest(DaraModel):
         page_size: int = None,
         type: str = None,
     ):
-        # The namespace (project space projectId or personal space baseId).
+        # The namespace (project workspace ID).
         # 
         # This parameter is required.
         self.namespace = namespace

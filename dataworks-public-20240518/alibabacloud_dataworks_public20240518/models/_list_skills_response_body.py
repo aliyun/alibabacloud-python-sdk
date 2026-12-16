@@ -13,7 +13,7 @@ class ListSkillsResponseBody(DaraModel):
         paging_info: main_models.ListSkillsResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The pagination information.
+        # The pagination result.
         self.paging_info = paging_info
         # The request ID.
         self.request_id = request_id
@@ -54,13 +54,13 @@ class ListSkillsResponseBodyPagingInfo(DaraModel):
         skills: List[main_models.ListSkillsResponseBodyPagingInfoSkills] = None,
         total_count: int = None,
     ):
-        # The maximum number of entries returned in the current response.
+        # The maximum number of entries returned in this request.
         self.max_results = max_results
         # The token for the next page. An empty value indicates that the last page is reached.
         self.next_token = next_token
         # The list of skills.
         self.skills = skills
-        # The total number of entries that meet the specified conditions.
+        # The total number of entries that meet the conditions.
         self.total_count = total_count
 
     def validate(self):
@@ -117,6 +117,7 @@ class ListSkillsResponseBodyPagingInfoSkills(DaraModel):
         gmt_create_time: str = None,
         modifier_id: str = None,
         name: str = None,
+        skill_id: str = None,
         visibility: str = None,
     ):
         # **The creator ID.**
@@ -133,6 +134,8 @@ class ListSkillsResponseBodyPagingInfoSkills(DaraModel):
         self.modifier_id = modifier_id
         # **The skill name.**
         self.name = name
+        # The stable resource identifier of the skill.
+        self.skill_id = skill_id
         # **The visibility level.**
         self.visibility = visibility
 
@@ -159,6 +162,9 @@ class ListSkillsResponseBodyPagingInfoSkills(DaraModel):
         if self.name is not None:
             result['Name'] = self.name
 
+        if self.skill_id is not None:
+            result['SkillId'] = self.skill_id
+
         if self.visibility is not None:
             result['Visibility'] = self.visibility
 
@@ -180,6 +186,9 @@ class ListSkillsResponseBodyPagingInfoSkills(DaraModel):
 
         if m.get('Name') is not None:
             self.name = m.get('Name')
+
+        if m.get('SkillId') is not None:
+            self.skill_id = m.get('SkillId')
 
         if m.get('Visibility') is not None:
             self.visibility = m.get('Visibility')

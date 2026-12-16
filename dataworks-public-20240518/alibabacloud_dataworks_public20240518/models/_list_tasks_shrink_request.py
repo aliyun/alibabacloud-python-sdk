@@ -21,7 +21,7 @@ class ListTasksShrinkRequest(DaraModel):
         trigger_type: str = None,
         workflow_id: int = None,
     ):
-        # The list of task IDs. You can query multiple tasks at a time by specifying task IDs.
+        # The list of task IDs. You can use this parameter to query multiple tasks in a batch.
         self.ids_shrink = ids_shrink
         # The name. Fuzzy match is supported.
         self.name = name
@@ -33,13 +33,13 @@ class ListTasksShrinkRequest(DaraModel):
         self.page_size = page_size
         # The project environment.
         self.project_env = project_env
-        # The project ID.
+        # The ID of the DataWorks workspace.
         # 
         # This parameter is required.
         self.project_id = project_id
         # The resource group information. Specify the identifier of the scheduling resource group.
         self.runtime_resource = runtime_resource
-        # The sort field. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". Asc can be omitted. Valid values for the sort field:
+        # The sort field. Fields such as modification time and creation time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). Valid values for the sort field:
         # 
         # - `ModifyTime (Desc/Asc)`
         # - `CreateTime (Desc/Asc)`
@@ -70,9 +70,9 @@ class ListTasksShrinkRequest(DaraModel):
         # - HOLOGRES_SYNC_DDL
         # - HOLOGRES_SYNC_DATA
         self.task_type = task_type
-        # The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+        # The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.
         self.trigger_recurrence = trigger_recurrence
-        # The trigger type.
+        # Filters tasks by trigger type. `Scheduler` indicates a periodically scheduled task, and `Manual` indicates a manually triggered task.
         self.trigger_type = trigger_type
         # The ID of the workflow to which the task belongs.
         self.workflow_id = workflow_id

@@ -11,9 +11,9 @@ class GetUpdateTaskResultResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.GetUpdateTaskResultResponseBodyResult = None,
     ):
-        # Id of the request
+        # The request ID. You can use this ID to locate the logs for this query.
         self.request_id = request_id
-        # The node update result.
+        # The task update result.
         self.result = result
 
     def validate(self):
@@ -50,13 +50,12 @@ class GetUpdateTaskResultResponseBodyResult(DaraModel):
         failure_message: str = None,
         status: str = None,
     ):
-        # The failure message. This field is returned if the update fails.
+        # The reason for the task update failure.
         self.failure_message = failure_message
         # The update status. Valid values:
-        # 
-        # - Updating: The node is being updated.
-        # - Updated: The node is updated.
-        # - UpdateFailed: The node failed to be updated.
+        # - Updating: The update is in progress.
+        # - Updated: The update succeeded.
+        # - UpdateFailed: The update failed.
         self.status = status
 
     def validate(self):

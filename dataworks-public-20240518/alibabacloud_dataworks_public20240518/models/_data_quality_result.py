@@ -525,12 +525,12 @@ class DataQualityResultRuleCheckingConfigThresholdsWarned(DaraModel):
     ):
         # The comparison operator. Valid values:
         # 
-        # *   \\>
-        # *   \\>=
+        # *   \>
+        # *   \>=
         # *   <
         # *   <=
         # *   !=
-        # *   \\=
+        # *   \=
         self.operator = operator
         # The threshold value.
         self.value = value
@@ -569,12 +569,12 @@ class DataQualityResultRuleCheckingConfigThresholdsExpected(DaraModel):
     ):
         # The comparison operator. Valid values:
         # 
-        # *   \\>
-        # *   \\>=
+        # *   \>
+        # *   \>=
         # *   <
         # *   <=
         # *   !=
-        # *   \\=
+        # *   \=
         self.operator = operator
         # The threshold value.
         self.value = value
@@ -613,12 +613,12 @@ class DataQualityResultRuleCheckingConfigThresholdsCritical(DaraModel):
     ):
         # The comparison operator. Valid values:
         # 
-        # *   \\>
-        # *   \\>=
+        # *   \>
+        # *   \>=
         # *   <
         # *   <=
         # *   !=
-        # *   \\=
+        # *   \=
         self.operator = operator
         # The threshold value.
         self.value = value
