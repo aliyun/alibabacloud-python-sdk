@@ -19,25 +19,25 @@ class AssociateRouteTablesWithVpcGatewayEndpointRequest(DaraModel):
         resource_owner_id: int = None,
         route_table_ids: List[str] = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
-        # Specifies whether to perform only a dry run. Valid values:
+        # Specifies whether to only perform a dry run for the request. Valid values:
         # 
-        # - **true**: sends a check request and does not associate route tables. The check items include whether the AccessKey pair is valid, whether the RAM user has the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+        # - **true**: performs a dry run without associating the routing tables. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
         # 
-        # - **false** (default): sends a normal request. After the check succeeds, a 2xx HTTP status code is returned and the system associates the route tables.
+        # - **false** (default): sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the routing tables are associated.
         self.dry_run = dry_run
-        # The ID of the gateway endpoint instance with which you want to associate route tables.
+        # The instance ID of the gateway endpoint to which you want to associate a prefix list with a route table.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the gateway endpoint with which you want to associate route tables.
+        # The region ID of the gateway endpoint to which you want to associate a prefix list with a route table.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
+        # You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id

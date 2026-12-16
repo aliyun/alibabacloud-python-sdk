@@ -25,25 +25,25 @@ class DescribePhysicalConnectionsRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters.
+        # You can generate the value from your client. Make sure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
         self.client_token = client_token
         # The list of filter conditions.
         self.filter = filter
-        # Specifies whether to return order data that has not taken effect. Valid values:
+        # Specifies whether to return the data of orders that have not taken effect. Valid values:
         # 
-        # * **true**: Returns order data that has not taken effect.
+        # * **true**: Returns the data.
         # 
-        # * **false** (default): Does not return order data that has not taken effect.
+        # * **false** (default value): Does not return the data.
         self.include_reservation_data = include_reservation_data
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number of the list. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page in a paged query. Default value: **10**. Valid values: **1** to **50**.
+        # The number of entries to return on each page. Default value: **10**. Valid values: **1** to **50**.
         self.page_size = page_size
         # The region ID of the Express Connect circuit. 
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -163,13 +163,13 @@ class DescribePhysicalConnectionsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):
@@ -204,50 +204,50 @@ class DescribePhysicalConnectionsRequestFilter(DaraModel):
         key: str = None,
         value: List[str] = None,
     ):
-        # The filter condition. Valid values:
+        # The filter key. Valid values:
         # 
         # - **PhysicalConnectionId**: the ID of the Express Connect circuit.
         # 
         # - **AccessPointId**: the ID of the access point.
         # 
-        # - **Type**: the type of the Express Connect circuit. This filter condition supports only the filter value **VPC**.
+        # - **Type**: the type of the Express Connect circuit. This filter condition supports only the **VPC** value.
         # 
-        # - **LineOperator**: the carrier of the Express Connect circuit. This filter condition supports the following filter values:
-        #     - **CT**: China Telecom.
-        #     - **CU**: China Unicom.
-        #     - **CM**: China shift.
-        #     - **CO**: Other carriers in the Chinese mainland. 
-        #     - **Equinix**: Equinix.
-        #     - **Other**: Other carriers outside the Chinese mainland.
+        # - **LineOperator**: the Internet service provider (ISP) of the Express Connect circuit. This filter condition supports the following values:
+        #     - **CT**: China Telecom
+        #     - **CU**: China Unicom
+        #     - **CM**: China Mobile
+        #     - **CO**: other ISPs in China 
+        #     - **Equinix**: Equinix
+        #     - **Other**: other ISPs outside China
         # 
-        # - **Spec**: the specification of the Express Connect circuit. This filter condition supports the following filter values:
-        #     - **1G and below**.
-        #     - **10G**.
-        #     - **40G**.
-        #     - **100G**.
-        # >  The **40G** and **100G** specifications are not available by default. Only users who have submitted an application to their account manager and received approval can use these filter values.
+        # - **Spec**: the specification of the Express Connect circuit. This filter condition supports the following values:
+        #     - **1G and below**
+        #     - **10G**
+        #     - **40G**
+        #     - **100G**
+        # >  The **40G** and **100G** specifications are not available by default. Only users who have submitted an application to their account manager and obtained approval can use these filter values.
         # 
-        # - **Status**: the status of the Express Connect circuit. This filter condition supports the following filter values:
-        #     - **Initial**: pending application.
-        #     - **Approved**: approved.
-        #     - **Allocating**: allocating resources.
-        #     - **Allocated**: under construction.   
-        #     - **Confirmed**: pending user confirmation.   
-        #     - **Enabled**: enabled.
-        #     - **Rejected**: application rejected.
-        #     - **Canceled**: canceled.
-        #     - **Allocation Failed**: resource allocation failed.
-        #     - **Terminating**: stopping.
-        #     - **Terminated**: stopped.
+        # - **Status**: the status of the Express Connect circuit. This filter condition supports the following values:
+        #     - **Initial**: applying
+        #     - **Approved**: approved
+        #     - **Allocating**: allocating resources
+        #     - **Allocated**: constructing access   
+        #     - **Confirmed**: pending user confirmation   
+        #     - **Enabled**: enabled
+        #     - **Rejected**: deny
+        #     - **Canceled**: canceled
+        #     - **Allocation Failed**: resource allocation failed
+        #     - **Terminating**: terminating
+        #     - **Terminated**: terminated
         # 
-        # - **Name**: the name of the Express Connect circuit.
-        # - **ProductType**: the type of the Express Connect circuit. Valid values:
-        #     - **VirtualPhysicalConnection**: shared Express Connect circuit.
-        #     - **PhysicalConnection**: dedicated Express Connect circuit.
+        # - **Name**: the name of the Express Connect circuit
+        # - **ProductType**: the connection type. Valid values:
+        #     - **VirtualPhysicalConnection**: shared Express Connect circuit
+        #     - **PhysicalConnection**: dedicated Express Connect circuit
         #  
         # 
         # 
-        # You can specify up to 5 filter conditions at a time. The filter conditions have an **AND** relationship. Results are returned only when all filter conditions are met.
+        # You can specify up to 5 filter conditions at a time. The filter conditions are connected by the **AND** logical operator. Only the Express Connect circuits that meet all the filter conditions are returned.
         self.key = key
         # The list of filter values.
         self.value = value

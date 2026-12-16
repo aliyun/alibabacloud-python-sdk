@@ -24,13 +24,13 @@ class DescribeVirtualBorderRoutersForPhysicalConnectionRequest(DaraModel):
         self.owner_id = owner_id
         # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page during paging in a paged query. Maximum value: **50**. Default value: **10**.
+        # The number of entries per page for a paging query. Maximum value: **50**. Default value: **10**.
         self.page_size = page_size
         # The ID of the Express Connect circuit.
         # 
         # This parameter is required.
         self.physical_connection_id = physical_connection_id
-        # The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The region where the Express Connect circuit is located. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -113,7 +113,7 @@ class DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter(DaraModel):
         key: str = None,
         value: List[str] = None,
     ):
-        # The filter condition. You can specify up to five filter conditions. Supported filter conditions:
+        # The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:
         # 
         # * **PhysicalConnectionId**: instance ID of the Express Connect circuit.
         # 
@@ -129,7 +129,7 @@ class DescribeVirtualBorderRoutersForPhysicalConnectionRequestFilter(DaraModel):
         # 
         # * **type**: the type of the VBR.
         self.key = key
-        # The filter value corresponding to the filter condition. You can specify multiple filter values for a single filter condition. The filter values are evaluated by using the OR logical operator. If a resource matches one of the filter values, it matches the filter condition.
+        # The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.
         self.value = value
 
     def validate(self):

@@ -22,11 +22,11 @@ class ListTrafficMirrorFiltersRequest(DaraModel):
         traffic_mirror_filter_ids: List[str] = None,
         traffic_mirror_filter_name: str = None,
     ):
-        # The maximum number of entries to return for the current request. Valid values: **1** to **100**. Default value: **10**.
+        # The maximum number of entries to return for the current query. Valid values: **1** to **100**. Default value: **10**.
         self.max_results = max_results
-        # The token that indicates whether a next query is available. Valid values:
-        # - For the first query or when no subsequent query is required, leave this parameter empty.
-        # - If a subsequent query is required, set the value to the NextToken value returned by the previous API call.
+        # The token used to query the next page of results. Valid values:
+        # - If this is the first query or no subsequent query is required, you do not need to specify this parameter.
+        # - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -42,7 +42,7 @@ class ListTrafficMirrorFiltersRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The list of tags.
         self.tags = tags
-        # The instance IDs of the traffic mirror filters. The maximum value of **N** is **100**, which means that you can query up to 100 filters at a time.
+        # The instance IDs of the traffic mirror filters. The maximum value of **N** is **100**, which means you can query up to 100 traffic mirror filters at a time.
         self.traffic_mirror_filter_ids = traffic_mirror_filter_ids
         # The name of the traffic mirror filter.
         self.traffic_mirror_filter_name = traffic_mirror_filter_name
@@ -141,11 +141,11 @@ class ListTrafficMirrorFiltersRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
         # 
         # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
         # 
         # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value

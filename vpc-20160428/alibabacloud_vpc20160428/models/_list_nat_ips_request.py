@@ -28,22 +28,22 @@ class ListNatIpsRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
         # Specifies whether to only precheck the request. Valid values:
-        # - **true**: The system prechecks the request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
-        # - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
+        # - **true**: Sends a precheck request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error code is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+        # - **false** (default): Sends a regular request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
-        # The origin of the NAT IP addresses to query. Valid values:
-        # - prefix: NAT IP addresses that belong to an IP prefix.
+        # The origin of the NAT IP addresses. Valid values:
+        # - prefix: NAT IP addresses that belong to an IP prefix
         # 
-        # - cidr: Standalone NAT IP addresses that do not belong to any IP prefix.
+        # - cidr: standalone NAT IP addresses that do not belong to any IP prefix
         # 
-        # - Empty: All NAT IP addresses.
+        # - Empty: all NAT IP addresses
         self.ip_origin = ip_origin
-        # The CIDR block of the IP prefix to query.
+        # The IP prefix CIDR block.
         self.ipv_4prefix = ipv_4prefix
         # The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
@@ -53,19 +53,19 @@ class ListNatIpsRequest(DaraModel):
         self.nat_gateway_id = nat_gateway_id
         # The CIDR block to which the NAT IP addresses belong.
         self.nat_ip_cidr = nat_ip_cidr
-        # The instance IDs of the NAT IP addresses to query. Valid values of **N**: **1** to **20**.
+        # The instance IDs of the NAT IP addresses. Valid values of **N**: **1** to **20**.
         self.nat_ip_ids = nat_ip_ids
-        # The name of the NAT IP address to query. Valid values of **N**: **1** to **20**.
+        # The name of the NAT IP address. Valid values of **N**: **1** to **20**.
         self.nat_ip_name = nat_ip_name
-        # The status of the NAT IP addresses to query. Valid values:
+        # The status of the NAT IP addresses. Valid values:
         # 
-        # - **Available**: Available.
-        # - **Deleting**: Deleting.
-        # - **Creating**: Creating.
+        # - **Available**: The NAT IP address is available.
+        # - **Deleting**: The NAT IP address is being deleted.
+        # - **Creating**: The NAT IP address is being created.
         self.nat_ip_status = nat_ip_status
-        # The token that is used to start the next query. Valid values:
+        # The token that is used for the next query. Valid values:
         # - If this is the first query or no next query is to be sent, ignore this parameter.
-        # - If a next query is to be sent, set the value to the NextToken value returned in the last API call.
+        # - If a next query is to be sent, set the value to the NextToken value returned from the last call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id

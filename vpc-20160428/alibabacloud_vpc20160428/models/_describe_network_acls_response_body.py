@@ -19,7 +19,7 @@ class DescribeNetworkAclsResponseBody(DaraModel):
         self.network_acls = network_acls
         # The page number.
         self.page_number = page_number
-        # The number of entries per page for a paging query.
+        # The number of entries per page in a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

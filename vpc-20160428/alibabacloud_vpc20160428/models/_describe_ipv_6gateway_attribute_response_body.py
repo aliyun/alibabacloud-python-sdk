@@ -30,20 +30,20 @@ class DescribeIpv6GatewayAttributeResponseBody(DaraModel):
         # 
         # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: financial lock.
+        # - **FinancialLocked**: Locked due to overdue payments.
         # 
-        # - **SecurityLocked**: security lock.
+        # - **SecurityLocked**: Locked due to security reasons.
         self.business_status = business_status
-        # The time when the IPv6 gateway was created.
+        # The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
         self.creation_time = creation_time
         # The description of the IPv6 gateway.
         self.description = description
-        # The expiration time of the IPv6 gateway.
+        # The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
         self.expired_time = expired_time
         # The ID of the gateway route table associated with the IPv6 gateway.
         # 
         # 
-        # > This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.
+        # > This parameter is returned only when the IPv6 gateway is associated with a gateway route table.
         self.gateway_route_table_id = gateway_route_table_id
         # The billing method of the IPv6 gateway.
         self.instance_charge_type = instance_charge_type
@@ -51,21 +51,21 @@ class DescribeIpv6GatewayAttributeResponseBody(DaraModel):
         self.ipv_6gateway_id = ipv_6gateway_id
         # The name of the IPv6 gateway.
         self.name = name
-        # The Alibaba Cloud account ID of the IPv6 gateway owner.
+        # The Alibaba Cloud account ID to which the IPv6 gateway belongs.
         # 
-        # >Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.
+        # >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
         self.owner_id = owner_id
         # The region ID of the IPv6 gateway.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The status of the IPv6 gateway. Valid values:
         # 
-        # - **Pending**: being configured.
+        # - **Pending**: The IPv6 gateway is being configured.
         # 
-        # - **Available**: active.
+        # - **Available**: The IPv6 gateway is available.
         self.status = status
         self.tags = tags
         # The ID of the VPC to which the IPv6 gateway belongs.

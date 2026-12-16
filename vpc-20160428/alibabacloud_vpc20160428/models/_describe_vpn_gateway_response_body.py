@@ -40,146 +40,146 @@ class DescribeVpnGatewayResponseBody(DaraModel):
         vpn_gateway_id: str = None,
         vpn_type: str = None,
     ):
-        # Indicates whether the automatic route propagation feature is enabled for the VPN gateway. Valid values:
+        # Specifies whether the automatic propagation feature for routing is enabled for the VPN gateway. Valid values:
         # 
-        # - **true**: Enabled.
+        # - **true**: enabled.
         # 
-        # - **false**: Disabled.
+        # - **false**: disabled.
         self.auto_propagate = auto_propagate
-        # The billing status of the VPN gateway. Valid values:
+        # The payment status of the VPN gateway. Valid values:
         # 
-        # - **Normal**: Normal.
+        # - **Normal**: normal.
         # 
-        # - **FinancialLocked**: Locked due to overdue payment.
+        # - **FinancialLocked**: locked due to overdue payment.
         self.business_status = business_status
         # The billing method. Valid values:
         # 
-        # <props="intl">**POSTPAY**: Pay-as-you-go.
+        # <props="intl">**POSTPAY**: pay-as-you-go billing method.
         # 
-        # <props="partner">**POSTPAY**: Pay-as-you-go.
+        # <props="partner">**POSTPAY**: pay-as-you-go billing method.
         # 
-        # <props="china">**Prepay**: Subscription.
+        # <props="china">**Prepay**: subscription.
         self.charge_type = charge_type
-        # The timestamp when the VPN gateway was created. Unit: milliseconds.
+        # The timestamp of when the VPN gateway was created. Unit: milliseconds.
         # 
-        # The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the creation time of the VPN gateway.
+        # The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
         self.create_time = create_time
         # The description of the VPN gateway.
         self.description = description
-        # The second IP address assigned by the system to the VPN gateway instance for creating IPsec-VPN connections.
+        # The second IP address assigned by the system to the VPN gateway for creating IPsec-VPN connections.
         # 
-        # This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+        # This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
         self.disaster_recovery_internet_ip = disaster_recovery_internet_ip
-        # The ID of the second vSwitch associated with the VPN gateway instance.
+        # The ID of the second vSwitch associated with the VPN gateway.
         # 
-        # This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+        # This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
         self.disaster_recovery_vswitch_id = disaster_recovery_vswitch_id
-        # The BGP feature status of the VPN gateway. Valid values:
+        # The enabling status of the BGP feature for the VPN gateway. Valid values:
         # 
-        # - **true**: Enabled.
+        # - **true**: enabled.
         # 
-        # - **false**: Disabled.
+        # - **false**: disabled.
         self.enable_bgp = enable_bgp
-        # The expiration timestamp of the VPN gateway. Unit: milliseconds.
+        # The timestamp of when the VPN gateway expires. Unit: milliseconds.
         # 
-        # The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the expiration time of the VPN gateway.
+        # The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
         self.end_time = end_time
         self.eni_instance_ids = eni_instance_ids
-        # The VPN gateway type. Valid values:
-        # - **Traditional**: Traditional VPN gateway, covering both IPsec and SSL features.
-        # - **Enhanced.SiteToSite**: Enhanced site-to-cloud VPN, covering only IPsec features.
+        # The type of the VPN gateway. Valid values:
+        # - **Traditional**: traditional VPN gateway, which supports both IPsec and SSL features.
+        # - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only the IPsec feature.
         self.gateway_type = gateway_type
-        # - In scenarios where the VPN gateway instance supports creating single-tunnel mode IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.
+        # - If the VPN gateway supports single-tunnel IPsec-VPN connections, this parameter indicates the IP address of the VPN gateway, which can be used to create IPsec-VPN or SSL-VPN connections.
         # 
-        # - In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.
+        # - If the VPN gateway supports dual-tunnel IPsec-VPN connections, this parameter indicates the first IP address used to create IPsec-VPN connections. It cannot be used to create SSL-VPN connections.
         # 
-        #     In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway instance for creating dual-tunnel mode IPsec-VPN connections.
+        #     If the VPN gateway supports dual-tunnel IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway for creating dual-tunnel IPsec-VPN connections.
         self.internet_ip = internet_ip
-        # Indicates whether the IPsec-VPN feature is enabled. Valid values:
+        # Specifies whether the IPsec-VPN feature is enabled. Valid values:
         # 
-        # - **enable**: Enabled.
+        # - **enable**: enabled.
         # 
-        # - **disable**: Disabled.
+        # - **disable**: disabled.
         self.ipsec_vpn = ipsec_vpn
         # The name of the VPN gateway.
         self.name = name
-        # The network type of the VPN gateway.
+        # The network type of the VPN gateway. Valid values:
         # 
-        # - **public**: Public VPN gateway.
-        # - **private**: Private VPN gateway.
+        # - **public**: Internet-public VPN gateway.
+        # - **private**: internal-public VPN gateway.
         self.network_type = network_type
         # The request ID.
         self.request_id = request_id
-        # The pending order data.
+        # The data of orders that have not taken effect.
         # 
         # >This parameter is returned only when **IncludeReservationData** is set to **true**.
         self.reservation_data = reservation_data
         # The ID of the resource group to which the VPN gateway belongs.
         # 
-        # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) API to query resource group information.
+        # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
         self.resource_group_id = resource_group_id
-        # The bandwidth specification of the VPN gateway. Unit: Mbps.
+        # The bandwidth specification of the VPN gateway. Unit: Mbit/s.
         self.spec = spec
         # The maximum number of concurrent SSL-VPN connections.
         self.ssl_max_connections = ssl_max_connections
-        # The status of the SSL-VPN feature. Valid values:
+        # The enabling status of the SSL-VPN feature. Valid values:
         # 
-        # - **enable**: Enabled.
+        # - **enable**: enabled.
         # 
-        # - **disable**: Disabled.
+        # - **disable**: disabled.
         self.ssl_vpn = ssl_vpn
-        # The IP address for SSL-VPN connections.
+        # The IP address of the SSL-VPN connection.
         # 
-        # This parameter is returned only when SSL-VPN is enabled on a public-network VPN gateway instance that supports creating dual-tunnel mode IPsec-VPN connections.
+        # This parameter is returned only when the SSL-VPN feature is enabled for a VPN gateway instance of the public network type that supports creating dual-tunnel pattern IPsec-VPN connections.
         self.ssl_vpn_internet_ip = ssl_vpn_internet_ip
         # The status of the VPN gateway. Valid values:
         # 
-        # - **init**: Initializing.
+        # - **init**: initializing.
         # 
-        # - **provisioning**: Preparing.
+        # - **provisioning**: preparing.
         # 
-        # - **active**: Normal.
+        # - **active**: running.
         # 
-        # - **updating**: Updating.
+        # - **updating**: updating.
         # 
-        # - **deleting**: Deleting.
+        # - **deleting**: deleting.
         self.status = status
-        # The system-generated tags of the VPN gateway.
+        # The system-generated labels of the VPN gateway.
         # 
-        # - **VpnEnableBgp**: Indicates whether the VPN gateway supports the BGP feature.
-        #     - **true**: Supported.
-        #     - **false**: Not supported.
-        # - **VisuallySsl**: Indicates whether the VPN gateway supports viewing SSL client connection information.
-        #     - **true**: Supported.
-        #     - **false**: Not supported.
-        # - **PbrPriority**: Indicates whether the VPN gateway supports configuring policy priorities for policy-based routes.
-        #     - **true**: Supported.
-        #     - **false**: Not supported.
-        # - **VpnNewImage**: Indicates whether the VPN gateway is a new-generation VPN gateway.
-        #     - **true**: Yes.
-        #     - **false**: No.
-        # - **description**: The description of the VPN gateway, used for internal system purposes only.
-        # - **VpnVersion**: The version number of the VPN gateway.
-        # - **IDaaSNewVersion**: Indicates whether the VPN gateway supports binding to EIAM 2.0 instances.
-        #     - **true**: Supported.
-        #     - **false**: Not supported.
+        # - **VpnEnableBgp**: specifies whether the VPN gateway supports the BGP feature.
+        #     - **true**: supported.
+        #     - **false**: not supported.
+        # - **VisuallySsl**: specifies whether the VPN gateway supports viewing the connection information of SSL clients.
+        #     - **true**: supported.
+        #     - **false**: not supported.
+        # - **PbrPriority**: specifies whether the VPN gateway supports configuring policy priority for policy-based routing.
+        #     - **true**: supported.
+        #     - **false**: not supported.
+        # - **VpnNewImage**: specifies whether the VPN gateway is a new-type VPN gateway.
+        #     - **true**: yes.
+        #     - **false**: no.
+        # - **description**: the description of the VPN gateway, for internal system use only.
+        # - **VpnVersion**: the version number of the VPN gateway.
+        # - **IDaaSNewVersion**: specifies whether the VPN gateway supports attaching an EIAM 2.0 instance.
+        #     - **true**: supported.
+        #     - **false**: not supported.
         self.tag = tag
         self.tags = tags
         # The ID of the vSwitch to which the VPN gateway belongs.
         self.v_switch_id = v_switch_id
         # The ID of the VPC to which the VPN gateway belongs.
         self.vpc_id = vpc_id
-        # The ID of the VPN gateway instance.
+        # The instance ID of the VPN gateway.
         self.vpn_gateway_id = vpn_gateway_id
-        # <props="intl">The type of the VPN gateway. Value: **Normal**, indicating a standard type.
+        # <props="intl">The type of the VPN gateway. Valid value: **Normal**, which indicates a standard VPN gateway.
         # 
         # <props="china">
         # 
         # The type of the VPN gateway. Valid values:
         # 
-        # - **Normal**: Standard type.
+        # - **Normal**: standard VPN gateway.
         # 
-        # - **NationalStandard**: Chinese national cryptographic algorithm type.
+        # - **NationalStandard**: National Standard VPN gateway.
         self.vpn_type = vpn_type
 
     def validate(self):
@@ -459,39 +459,41 @@ class DescribeVpnGatewayResponseBodyReservationData(DaraModel):
         reservation_ssl: str = None,
         status: str = None,
     ):
-        # If the pending order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the restoration time for the temporary upgrade.
+        # If the order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the time when the temporary upgrade is rolled back.
         # 
-        # If the pending order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+        # If the order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+        # 
+        # The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         self.reservation_end_time = reservation_end_time
-        # The IPsec-VPN feature status of the pending order. Valid values:
+        # The enabling status of the IPsec-VPN feature for the order that has not taken effect. Valid values:
         # 
-        # - **enable**: Enabled.
+        # - **enable**: enabled.
         # 
-        # - **disable**: Disabled.
+        # - **disable**: disabled.
         self.reservation_ipsec = reservation_ipsec
-        # The maximum number of concurrent SSL-VPN connections for the pending order.
+        # The maximum number of concurrent SSL-VPN connections for the order that has not taken effect.
         self.reservation_max_connections = reservation_max_connections
-        # The type of the pending order. Valid values:
+        # The type of the order that has not taken effect. Valid values:
         # 
-        # - **RENEWCHANGE**: Renewal with specification change.
+        # - **RENEWCHANGE**: renewal with specification change.
         # 
-        # - **TEMP_UPGRADE**: Temporary upgrade.
+        # - **TEMP_UPGRADE**: temporary upgrade.
         # 
-        # - **RENEW**: Renewal.
+        # - **RENEW**: renewal.
         self.reservation_order_type = reservation_order_type
-        # The bandwidth specification of the pending order. Unit: Mbps.
+        # The bandwidth specification of the order that has not taken effect. Unit: Mbit/s.
         self.reservation_spec = reservation_spec
-        # The SSL-VPN feature status of the pending order. Valid values:
+        # The enabling status of the SSL-VPN feature for the order that has not taken effect. Valid values:
         # 
-        # - **enable**: Enabled.
+        # - **enable**: enabled.
         # 
-        # - **disable**: Disabled.
+        # - **disable**: disabled.
         self.reservation_ssl = reservation_ssl
-        # The status of the pending order. Valid values:
+        # The status of the order that has not taken effect. Valid values:
         # 
-        # - **1**: Indicates that the renewal or renewal with specification change order has not taken effect.
+        # - **1**: The renewal or renewal with specification change order has not taken effect.
         # 
-        # - **2**: Indicates that the temporary upgrade order has taken effect. After the restoration time is reached, the system will restore the VPN gateway specification to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** represent the specifications before the temporary upgrade of the VPN gateway.
+        # - **2**: The temporary upgrade order has taken effect. After the restoration time is reached, the system restores the specifications of the VPN gateway to the specifications before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** indicate the specifications of the VPN gateway before the temporary upgrade.
         self.status = status
 
     def validate(self):

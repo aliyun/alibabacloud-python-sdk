@@ -14,9 +14,9 @@ class ListTagResourcesForExpressConnectResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: main_models.ListTagResourcesForExpressConnectResponseBodyTagResources = None,
     ):
-        # The pagination token for the next query. Valid values:
-        # - If **NextToken** is empty, no subsequent query is required.
-        # - If **NextToken** returns a value, the value indicates the token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is available.
+        # - If **NextToken** returns a value, the value is the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

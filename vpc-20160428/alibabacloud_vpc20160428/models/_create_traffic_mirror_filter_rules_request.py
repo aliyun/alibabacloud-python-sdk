@@ -23,16 +23,16 @@ class CreateTrafficMirrorFilterRulesRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can generate the value from your client and make sure that the value is unique across different requests. The client token can contain only ASCII characters.
+        # You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
         self.client_token = client_token
         # Specifies whether to only precheck the request. Valid values:
         # 
-        # - **true**: The system prechecks the request but does not create the inbound or outbound rules. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.
+        # - **true**: The system prechecks the request without creating the inbound or outbound rules. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the `DryRunOperation` error code.
         # 
         # 
-        # - **false** (default): The system sends a normal request. After the request passes the precheck, the system creates the inbound or outbound rules.
+        # - **false** (default): The system sends a normal request. If the request passes the precheck, the system creates the inbound or outbound rules.
         self.dry_run = dry_run
         # The details of the outbound rules.
         self.egress_rules = egress_rules
@@ -40,7 +40,7 @@ class CreateTrafficMirrorFilterRulesRequest(DaraModel):
         self.ingress_rules = ingress_rules
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the traffic mirror filter.
+        # The region ID of the traffic mirror.
         # 
         # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
         # 
@@ -172,7 +172,7 @@ class CreateTrafficMirrorFilterRulesRequestIngressRules(DaraModel):
         # - **IPv4**: IPv4.
         # - **IPv6**: IPv6.
         self.ip_version = ip_version
-        # The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of **N** is **10**, which indicates that you can configure up to 10 inbound rules for a traffic mirror filter.
+        # The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of **N** is **10**, which means that you can configure up to 10 inbound rules for a traffic mirror filter.
         self.priority = priority
         # The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
         # 
@@ -180,6 +180,8 @@ class CreateTrafficMirrorFilterRulesRequestIngressRules(DaraModel):
         # - **ICMP**: Internet Control Message Protocol (ICMP).
         # - **TCP**: Transmission Control Protocol (TCP).
         # - **UDP**: User Datagram Protocol (UDP).
+        # 
+        # You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
         self.protocol = protocol
         # The source CIDR block of the network traffic for the inbound rule.
         self.source_cidr_block = source_cidr_block
@@ -278,14 +280,16 @@ class CreateTrafficMirrorFilterRulesRequestEgressRules(DaraModel):
         # - **IPv4**: IPv4.
         # - **IPv6**: IPv6.
         self.ip_version = ip_version
-        # The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of **N** is **10**, which indicates that you can configure up to 10 outbound rules for a traffic mirror filter.
+        # The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of **N** is **10**, which means that you can configure up to 10 outbound rules for a traffic mirror filter.
         self.priority = priority
-        # The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+        # The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
         # 
         # - **ALL**: All protocols.
         # - **ICMP**: Internet Control Message Protocol (ICMP).
         # - **TCP**: Transmission Control Protocol (TCP).
         # - **UDP**: User Datagram Protocol (UDP).
+        # 
+        # You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
         self.protocol = protocol
         # The source CIDR block of the network traffic for the outbound rule.
         self.source_cidr_block = source_cidr_block

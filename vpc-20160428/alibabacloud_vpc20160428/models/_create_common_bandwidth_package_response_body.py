@@ -13,7 +13,7 @@ class CreateCommonBandwidthPackageResponseBody(DaraModel):
     ):
         # The ID of the Internet Shared Bandwidth instance.
         self.bandwidth_package_id = bandwidth_package_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

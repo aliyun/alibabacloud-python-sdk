@@ -15,11 +15,11 @@ class ListNatIpCidrsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # The list of NAT CIDR blocks.
+        # The NAT CIDR blocks.
         self.nat_ip_cidrs = nat_ip_cidrs
-        # The token for the next query. Valid values:
-        # - If **NextToken** is empty, no next query is available.
-        # - If **NextToken** returns a value, the value indicates the token for the next query.
+        # The token that is used to query the next page.
+        # - If **NextToken** is empty, no next query is to be sent.
+        # - If **NextToken** is returned, the value indicates the token that is used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -101,7 +101,7 @@ class ListNatIpCidrsResponseBodyNatIpCidrs(DaraModel):
         self.nat_ip_cidr_id = nat_ip_cidr_id
         # The name of the NAT CIDR block.
         self.nat_ip_cidr_name = nat_ip_cidr_name
-        # The status of the NAT CIDR block. Valid values: **Available**, which indicates that the NAT CIDR block is active.
+        # The status of the NAT CIDR block. Valid value: **Available**, which indicates that the NAT CIDR block is active.
         self.nat_ip_cidr_status = nat_ip_cidr_status
 
     def validate(self):

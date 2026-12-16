@@ -22,7 +22,7 @@ class GetIpv4GatewayAttributeResponseBody(DaraModel):
         tags: List[main_models.GetIpv4GatewayAttributeResponseBodyTags] = None,
         vpc_id: str = None,
     ):
-        # The creation time.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
         self.create_time = create_time
         # Indicates whether the IPv4 gateway is activated. Valid values:
         # 
@@ -30,35 +30,35 @@ class GetIpv4GatewayAttributeResponseBody(DaraModel):
         # 
         # - **false**: The IPv4 gateway is not activated.
         self.enabled = enabled
-        # The description of the IPv4 gateway.
+        # The description of the IPv4 gateway instance.
         self.ipv_4gateway_description = ipv_4gateway_description
         # The instance ID of the IPv4 gateway.
         self.ipv_4gateway_id = ipv_4gateway_id
-        # The name of the IPv4 gateway.
+        # The name of the IPv4 gateway instance.
         self.ipv_4gateway_name = ipv_4gateway_name
-        # The ID of the route table associated with the IPv4 gateway.
+        # The ID of the route table associated with the IPv4 gateway instance.
         self.ipv_4gateway_route_table_id = ipv_4gateway_route_table_id
         # The request ID.
         self.request_id = request_id
         # The ID of the resource group to which the IPv4 gateway belongs.
         self.resource_group_id = resource_group_id
-        # The status of the IPv4 gateway. Valid values:
+        # The status of the IPv4 gateway instance. Valid values:
         # 
-        # - **Creating**: The IPv4 gateway is being created.
+        # - **Creating**: The instance is being created.
         # 
-        # - **Created**: The IPv4 gateway is created and available.
+        # - **Created**: The instance is created and available.
         # 
-        # - **Modifying**: The IPv4 gateway is being modified.
+        # - **Modifying**: The instance is being modified.
         # 
-        # - **Deleting**: The IPv4 gateway is being deleted.
+        # - **Deleting**: The instance is being deleted.
         # 
-        # - **Deleted**: The IPv4 gateway is deleted.
+        # - **Deleted**: The instance is deleted.
         # 
-        # - **Activating**: The IPv4 gateway is being activated.
+        # - **Activating**: The instance is being activated.
         self.status = status
-        # The tags.
+        # The list of tags.
         self.tags = tags
-        # The ID of the VPC associated with the IPv4 gateway.
+        # The ID of the VPC associated with the IPv4 gateway instance.
         self.vpc_id = vpc_id
 
     def validate(self):

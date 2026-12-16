@@ -17,19 +17,19 @@ class ListTrafficMirrorFiltersResponseBody(DaraModel):
         total_count: str = None,
         traffic_mirror_filters: List[main_models.ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters] = None,
     ):
-        # The number of entries returned for the current query.
+        # The number of entries returned in the current query.
         self.count = count
         # The maximum number of entries to return for the current request.
         self.max_results = max_results
-        # The token that indicates whether a next query is available. Valid values:
-        # - If **NextToken** is empty, no subsequent query is available.
-        # - If **NextToken** returns a value, the value indicates the token for the next query.
+        # The token used to query the next page of results. Valid values:
+        # - If **NextToken** is empty, no subsequent query is required.
+        # - If **NextToken** returns a value, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
         # The total number of entries.
         self.total_count = total_count
-        # The details of the traffic mirror filters.
+        # The list of traffic mirror filter details.
         self.traffic_mirror_filters = traffic_mirror_filters
 
     def validate(self):
@@ -103,11 +103,11 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters(DaraModel):
         traffic_mirror_filter_name: str = None,
         traffic_mirror_filter_status: str = None,
     ):
-        # The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.
+        # The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and formatted as YYYY-MM-DDThh:mmZ.
         self.creation_time = creation_time
-        # The details of the outbound rules.
+        # The list of outbound rule details.
         self.egress_rules = egress_rules
-        # The details of the inbound rules.
+        # The list of inbound rule details.
         self.ingress_rules = ingress_rules
         # The ID of the resource group to which the traffic mirroring belongs.
         self.resource_group_id = resource_group_id
@@ -121,13 +121,13 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFilters(DaraModel):
         self.traffic_mirror_filter_name = traffic_mirror_filter_name
         # The status of the traffic mirror filter. Valid values:
         # 
-        # - **Creating**: creating
+        # - **Creating**: The filter is being created.
         # 
-        # - **Created**: created
+        # - **Created**: The filter is created.
         # 
-        # - **Modifying**: modifying
+        # - **Modifying**: The filter is being modified.
         # 
-        # - **Deleting**: deleting
+        # - **Deleting**: The filter is being deleted.
         self.traffic_mirror_filter_status = traffic_mirror_filter_status
 
     def validate(self):
@@ -292,10 +292,10 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRules(DaraM
         self.priority = priority
         # The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
         # 
-        # - **ALL**: all protocols
-        # - **ICMP**: Internet Control Message Protocol
-        # - **TCP**: Transmission Control Protocol
-        # - **UDP**: User Datagram Protocol
+        # - **ALL**: All protocols.
+        # - **ICMP**: Internet Control Message Protocol.
+        # - **TCP**: Transmission Control Protocol.
+        # - **UDP**: User Datagram Protocol.
         self.protocol = protocol
         # The source CIDR block of the network traffic for the inbound rule.
         self.source_cidr_block = source_cidr_block
@@ -303,9 +303,9 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRules(DaraM
         self.source_port_range = source_port_range
         # The direction of the network traffic. Valid values:
         # 
-        # - **egress**: outbound
+        # - **egress**: Outbound.
         # 
-        # - **ingress**: inbound
+        # - **ingress**: Inbound.
         self.traffic_direction = traffic_direction
         # The instance ID of the traffic mirror filter associated with the inbound rule.
         self.traffic_mirror_filter_id = traffic_mirror_filter_id
@@ -313,13 +313,13 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersIngressRules(DaraM
         self.traffic_mirror_filter_rule_id = traffic_mirror_filter_rule_id
         # The status of the inbound rule. Valid values:
         # 
-        # - **Creating**: creating
+        # - **Creating**: The rule is being created.
         # 
-        # - **Created**: created
+        # - **Created**: The rule is created.
         # 
-        # - **Modifying**: modifying
+        # - **Modifying**: The rule is being modified.
         # 
-        # - **Deleting**: deleting
+        # - **Deleting**: The rule is being deleted.
         self.traffic_mirror_filter_rule_status = traffic_mirror_filter_rule_status
 
     def validate(self):
@@ -439,10 +439,10 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules(DaraMo
         self.priority = priority
         # The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
         # 
-        # - **ALL**: all protocols
-        # - **ICMP**: Internet Control Message Protocol
-        # - **TCP**: Transmission Control Protocol
-        # - **UDP**: User Datagram Protocol
+        # - **ALL**: All protocols.
+        # - **ICMP**: Internet Control Message Protocol.
+        # - **TCP**: Transmission Control Protocol.
+        # - **UDP**: User Datagram Protocol.
         self.protocol = protocol
         # The source CIDR block of the network traffic for the outbound rule.
         self.source_cidr_block = source_cidr_block
@@ -450,9 +450,9 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules(DaraMo
         self.source_port_range = source_port_range
         # The direction of the network traffic. Valid values:
         # 
-        # - **egress**: outbound
+        # - **egress**: Outbound.
         # 
-        # - **ingress**: inbound
+        # - **ingress**: Inbound.
         self.traffic_direction = traffic_direction
         # The instance ID of the traffic mirror filter associated with the outbound rule.
         self.traffic_mirror_filter_id = traffic_mirror_filter_id
@@ -460,13 +460,13 @@ class ListTrafficMirrorFiltersResponseBodyTrafficMirrorFiltersEgressRules(DaraMo
         self.traffic_mirror_filter_rule_id = traffic_mirror_filter_rule_id
         # The status of the outbound rule. Valid values:
         # 
-        # - **Creating**: creating
+        # - **Creating**: The rule is being created.
         # 
-        # - **Created**: created
+        # - **Created**: The rule is created.
         # 
-        # - **Modifying**: modifying
+        # - **Modifying**: The rule is being modified.
         # 
-        # - **Deleting**: deleting
+        # - **Deleting**: The rule is being deleted.
         self.traffic_mirror_filter_rule_status = traffic_mirror_filter_rule_status
 
     def validate(self):

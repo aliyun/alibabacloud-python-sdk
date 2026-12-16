@@ -23,27 +23,27 @@ class ListDhcpOptionsSetsRequest(DaraModel):
         resource_owner_id: int = None,
         tags: List[main_models.ListDhcpOptionsSetsRequestTags] = None,
     ):
-        # The ID of the DHCP options set. You can specify up to 20 DHCP options set IDs.
+        # The ID of the DHCP options set. You can enter up to 20 DHCP options set IDs.
         self.dhcp_options_set_id = dhcp_options_set_id
         # The name of the DHCP options set.
         # 
-        # The name must be 1 to 128 characters in length, and must start with an English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
+        # The name must be 1 to 128 characters in length, and must start with an uppercase or lowercase English letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
         self.dhcp_options_set_name = dhcp_options_set_name
         # The hostname suffix, such as example.com.
         # 
-        # After you associate VPC with a DHCP options set, the system performs synchronization of the hostname suffix to the ECS instances in the VPC.
+        # After you associate VPC with the DHCP options set, the system performs automatic synchronization of the hostname suffix to the ECS instances in the VPC.
         self.domain_name = domain_name
         # The number of entries to return per page. Valid values: **1** to **100**. Default value: **10**.
         self.max_results = max_results
         # The token for the next query. Valid values:
-        # - For the first query or when no subsequent query is required, leave this parameter empty.
-        # - For a subsequent query, set this parameter to the **NextToken** value returned by the previous API call.
+        # - If this is the first query or no subsequent query is to be sent, leave this parameter empty.
+        # - If a subsequent query is to be sent, set the value to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the DHCP options sets reside.
+        # The region ID of the DHCP options sets to query.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -154,11 +154,11 @@ class ListDhcpOptionsSetsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+        # The tag key of the resource. You can enter up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
         # 
         # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+        # The tag value of the resource. You can enter up to 20 tag values. If you specify this parameter, you can enter an empty string.
         # 
         # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value

@@ -28,25 +28,25 @@ class DescribeVpnGatewaysRequest(DaraModel):
     ):
         # The billing status of the VPN gateway. Valid values:
         # 
-        # - **Normal**: normal.
+        # - **Normal**: Normal.
         # 
-        # - **FinancialLocked**: locked due to overdue payment.
+        # - **FinancialLocked**: financial lock due to overdue payment.
         self.business_status = business_status
         # The type of the VPN gateway. Valid values:
-        # - Traditional: traditional VPN gateway that covers IPsec and SSL features.
-        # - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
+        # - **Traditional**: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.
+        # - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.
         self.gateway_type = gateway_type
-        # Specifies whether to include pending order data. Valid values:
+        # Specifies whether to include unactivated order data. Valid values:
         # 
-        # - **false** (default): does not include pending order data.
+        # - **false** (default): does not include unactivated order data.
         # 
-        # - **true**: includes pending order data.
+        # - **true**: includes unactivated order data.
         self.include_reservation_data = include_reservation_data
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number of the list. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
+        # The number of entries per page in a paging query. Valid values: **1** to **50**. Default value: **10**.
         self.page_size = page_size
         # The region ID of the VPN gateway. 
         # 
@@ -56,21 +56,21 @@ class DescribeVpnGatewaysRequest(DaraModel):
         self.region_id = region_id
         # The ID of the resource group to which the VPN gateway belongs.
         # 
-        # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
+        # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query the resource group ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The status of the VPN gateway. Valid values:
         # 
-        # - **init**: initializing.
+        # - **init**: The VPN gateway is being initialized.
         # 
-        # - **provisioning**: preparing.
+        # - **provisioning**: The VPN gateway is being provisioned.
         # 
-        # - **active**: Normal.
+        # - **active**: The VPN gateway is active.
         # 
-        # - **updating**: updating.
+        # - **updating**: The VPN gateway is being updated.
         # 
-        # - **deleting**: deleting.
+        # - **deleting**: The VPN gateway is being deleted.
         self.status = status
         # The list of tags bound to the VPN gateway.
         self.tag = tag

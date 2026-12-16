@@ -16,9 +16,9 @@ class Describe95TrafficRequest(DaraModel):
         resource_owner_id: int = None,
         resource_type: str = None,
     ):
-        # The date to query, in UTC+8. Format: YYYY-MM-DD.
+        # The date to query. Specify the date in Beijing time (UTC+8) in the YYYY-MM-DD format.
         # 
-        # > Only data from the previous month or earlier can be queried.
+        # > You can only query data for the previous month and earlier.
         # 
         # This parameter is required.
         self.day = day
@@ -30,13 +30,13 @@ class Describe95TrafficRequest(DaraModel):
         self.owner_id = owner_id
         # The region ID of the resource.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The resource type. Only **cbwp** is supported, which indicates Internet Shared Bandwidth.
+        # The resource type. Only **cbwp** is supported, which indicates an Internet Shared Bandwidth instance.
         # 
         # This parameter is required.
         self.resource_type = resource_type

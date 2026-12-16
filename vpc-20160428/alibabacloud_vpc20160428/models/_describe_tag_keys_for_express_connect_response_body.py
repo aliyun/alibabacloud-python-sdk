@@ -16,7 +16,7 @@ class DescribeTagKeysForExpressConnectResponseBody(DaraModel):
     ):
         # The token for the next query. Valid values:
         # - If **NextToken** is empty, no next query is required.
-        # - If **NextToken** returns a value, the value is the token for the next query.
+        # - If **NextToken** has a return value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id

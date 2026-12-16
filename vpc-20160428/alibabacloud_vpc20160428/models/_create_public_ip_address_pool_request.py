@@ -26,22 +26,22 @@ class CreatePublicIpAddressPoolRequest(DaraModel):
         tag: List[main_models.CreatePublicIpAddressPoolRequestTag] = None,
         zones: List[str] = None,
     ):
-        # The service type of the IP address pool. Valid values:
-        # - **CloudBox**: CloudBox. Only CloudBox users can select this type.
-        # - **Default** (default): default, which indicates no special type.
+        # The business type of the IP address pool. Valid values:
+        # - **CloudBox**: CloudBox. Only CloudBox users can select this value.
+        # - **Default** (default): default. This value indicates a non-special type.
         self.biz_type = biz_type
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
         # 
         # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
         self.client_token = client_token
         # The description of the IP address pool.
         # 
-        # The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description must be 0 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
         # Specifies whether to only precheck the request. Valid values:
-        # - **true**: prechecks the request without creating the IP address pool. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+        # - **true**: prechecks the request without creating the IP address pool. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
         # - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
         self.dry_run = dry_run
         # The line type. Valid values:
@@ -52,22 +52,22 @@ class CreatePublicIpAddressPoolRequest(DaraModel):
         # 
         # For more information about BGP (multi-ISP) and BGP (multi-ISP) Pro lines, see [EIP line types](https://help.aliyun.com/document_detail/32321.html).
         # 
-        # - If you are added to the whitelist for single-ISP bandwidth, you can also select the following types:
+        # - If you are a whitelisted user for single-ISP bandwidth, you can also select the following values:
         #     - **ChinaTelecom**: China Telecom
         #     - **ChinaUnicom**: China Unicom
         #     - **ChinaMobile**: China Mobile
         #     - **ChinaTelecom_L2**: China Telecom L2
         #     - **ChinaUnicom_L2**: China Unicom L2
         #     - **ChinaMobile_L2**: China Mobile L2
-        # - If you are a Finance Cloud user in the China (Hangzhou) region, this parameter is required. Set the value to **BGP_FinanceCloud**.
+        # - If you are an Alibaba Finance Cloud user in the China (Hangzhou) region, this parameter is required. Valid value: **BGP_FinanceCloud**.
         self.isp = isp
         # The name of the IP address pool.
         # 
-        # The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
+        # The name must be 0 to 128 characters in length and cannot start with http:// or https://.
         self.name = name
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the region where the IP address pool is created.
+        # The ID of the region where you want to create the IP address pool.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -77,14 +77,14 @@ class CreatePublicIpAddressPoolRequest(DaraModel):
         self.resource_owner_id = resource_owner_id
         # The security protection level.
         # 
-        # - If this parameter is left empty, Anti-DDoS Basic is used by default.
+        # - If you leave this parameter empty, Anti-DDoS Basic is used by default.
         # 
-        # - If this parameter is set to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
+        # - If you set this parameter to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
         self.security_protection_types = security_protection_types
         # The tags of the resource.
         self.tag = tag
         # The zone of the IP address pool.
-        # This parameter is required only when **BizType** is set to **CloudBox**, which indicates that the service type of the IP address pool is CloudBox.
+        # This parameter is required only when **BizType** is set to **CloudBox**, which means the business type of the IP address pool is CloudBox.
         self.zones = zones
 
     def validate(self):
@@ -205,13 +205,13 @@ class CreatePublicIpAddressPoolRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
         # 
-        # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag key can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
         # 
-        # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
         self.value = value
 
     def validate(self):

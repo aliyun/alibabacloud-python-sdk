@@ -16,9 +16,9 @@ class DescribeVpnGatewaysResponseBody(DaraModel):
         total_count: int = None,
         vpn_gateways: main_models.DescribeVpnGatewaysResponseBodyVpnGateways = None,
     ):
-        # The page number of the list.
+        # The page number.
         self.page_number = page_number
-        # The number of entries per page for paging queries.
+        # The number of entries per page in a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

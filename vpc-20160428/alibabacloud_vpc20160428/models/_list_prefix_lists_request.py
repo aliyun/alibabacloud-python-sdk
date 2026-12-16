@@ -24,21 +24,21 @@ class ListPrefixListsRequest(DaraModel):
     ):
         # The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values:
-        # - For the first query or if no subsequent query is required, leave this parameter empty.
-        # - If a subsequent query is required, set the value to the NextToken value returned from the previous API call.
+        # The token used to retrieve the next page of results. Valid values:
+        # - If this is the first request or no subsequent requests are to be sent, leave this parameter empty.
+        # - If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The IDs of the prefix lists. Valid values of **N**: **1** to **100**, which means you can query up to 100 prefix lists at a time.
+        # The IDs of the prefix lists to query. Valid values of **N**: **1** to **100**. You can specify up to 100 prefix list IDs at a time.
         self.prefix_list_ids = prefix_list_ids
-        # The name of the prefix list.
+        # The name of the prefix list to query.
         # 
-        # The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+        # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.prefix_list_name = prefix_list_name
-        # The region ID of the prefix list.
+        # The ID of the region where you want to query prefix lists.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -46,7 +46,7 @@ class ListPrefixListsRequest(DaraModel):
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The list of tags.
+        # The tags.
         self.tags = tags
 
     def validate(self):

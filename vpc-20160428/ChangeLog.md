@@ -1,3 +1,7 @@
+2026-12-16 Version: 7.6.0
+- Support API RemoveCommonBandwidthPackageIps.
+
+
 2026-12-11 Version: 7.5.1
 - Update API CreateVpnAttachment: add request parameters LocalIpv6Subnet.
 - Update API CreateVpnAttachment: add request parameters RemoteIpv6Subnet.

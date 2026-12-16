@@ -34,19 +34,19 @@ class ListTrafficMirrorSessionsRequest(DaraModel):
         # 
         # - **true**: enables the traffic mirror session.
         self.enabled = enabled
-        # The maximum number of entries to return for a single request. Valid values: **1** to **100**. Default value: **10**.
+        # The maximum number of entries to return for this query. Valid values: **1** to **100**. Default value: **10**.
         self.max_results = max_results
-        # The token for the next query. Valid values:
-        # - For the first query and when no next query is required, you do not need to specify this parameter.
-        # - If a next query is required, set the value to the NextToken value returned from the previous API call.
+        # The token used to retrieve the next page of results. Valid values:
+        # - If this is your first request or no subsequent request is required, leave this parameter empty.
+        # - If a subsequent request is required, set this parameter to the value of NextToken returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The priority of the traffic mirror session. Valid values: **1** to **32766**.
+        # The priority of traffic mirror session. Valid values: **1** to **32766**.
         # 
-        # A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same Alibaba Cloud account in the same region must be unique.
+        # A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same account in the same region must be unique.
         self.priority = priority
-        # The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
+        # The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -64,11 +64,11 @@ class ListTrafficMirrorSessionsRequest(DaraModel):
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.traffic_mirror_session_name = traffic_mirror_session_name
-        # The instance ID of the traffic mirror source. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources.
+        # The instance ID of the traffic mirror source. Currently, only the elastic network interface controller (NIC) is supported as a traffic mirror source.
         self.traffic_mirror_source_id = traffic_mirror_source_id
-        # The instance ID of the traffic mirror destination. Currently, elastic network interfaces (ENIs) and internal-facing SLB instances are supported as traffic mirror destinations.
+        # The instance ID of the traffic mirror destination. Currently, the elastic network interface controller (NIC) and internal-facing SLB instances are supported as traffic mirror destinations.
         self.traffic_mirror_target_id = traffic_mirror_target_id
-        # The virtual network identifier (VNI) that is used to distinguish different mirrored traffic. Valid values: **0** to **16777215**. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.
+        # The virtual network identifier (VNI) used to distinguish different mirrored traffic. Valid values: **0** to **16777215**. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.
         self.virtual_network_id = virtual_network_id
 
     def validate(self):
@@ -201,11 +201,11 @@ class ListTrafficMirrorSessionsRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
         # 
         # A tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
         # 
         # A tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value

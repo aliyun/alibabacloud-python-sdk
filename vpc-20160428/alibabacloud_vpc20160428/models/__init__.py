@@ -1107,6 +1107,9 @@ from ._release_ipv_6address_response import ReleaseIpv6AddressResponse
 from ._remove_common_bandwidth_package_ip_request import RemoveCommonBandwidthPackageIpRequest
 from ._remove_common_bandwidth_package_ip_response_body import RemoveCommonBandwidthPackageIpResponseBody
 from ._remove_common_bandwidth_package_ip_response import RemoveCommonBandwidthPackageIpResponse
+from ._remove_common_bandwidth_package_ips_request import RemoveCommonBandwidthPackageIpsRequest
+from ._remove_common_bandwidth_package_ips_response_body import RemoveCommonBandwidthPackageIpsResponseBody
+from ._remove_common_bandwidth_package_ips_response import RemoveCommonBandwidthPackageIpsResponse
 from ._remove_global_acceleration_instance_ip_request import RemoveGlobalAccelerationInstanceIpRequest
 from ._remove_global_acceleration_instance_ip_response_body import RemoveGlobalAccelerationInstanceIpResponseBody
 from ._remove_global_acceleration_instance_ip_response import RemoveGlobalAccelerationInstanceIpResponse
@@ -2886,6 +2889,9 @@ __all__ = [
     RemoveCommonBandwidthPackageIpRequest,
     RemoveCommonBandwidthPackageIpResponseBody,
     RemoveCommonBandwidthPackageIpResponse,
+    RemoveCommonBandwidthPackageIpsRequest,
+    RemoveCommonBandwidthPackageIpsResponseBody,
+    RemoveCommonBandwidthPackageIpsResponse,
     RemoveGlobalAccelerationInstanceIpRequest,
     RemoveGlobalAccelerationInstanceIpResponseBody,
     RemoveGlobalAccelerationInstanceIpResponse,

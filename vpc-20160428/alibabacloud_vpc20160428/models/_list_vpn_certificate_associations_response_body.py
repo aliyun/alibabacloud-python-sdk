@@ -16,13 +16,13 @@ class ListVpnCertificateAssociationsResponseBody(DaraModel):
         total_count: int = None,
         vpn_certificate_relations: List[main_models.ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations] = None,
     ):
-        # The number of entries per page.
+        # The number of entries returned on each page.
         self.max_results = max_results
-        # The pagination token. Valid values:
+        # The token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no subsequent query exists.
+        # - If **NextToken** is empty, no subsequent query is required.
         # 
-        # - If **NextToken** is returned, the value indicates the token for the next query.
+        # - If **NextToken** returns a value, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -94,11 +94,11 @@ class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations(DaraMode
     ):
         # The time when the association was created.
         # 
-        # The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.
+        # The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
         self.association_time = association_time
-        # The certificate ID.
+        # The ID of the certificate.
         self.certificate_id = certificate_id
-        # The certificate type.
+        # The certificate type. Valid values:
         # 
         # - **Encryption**: encryption certificate.
         # 

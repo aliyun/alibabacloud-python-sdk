@@ -39692,6 +39692,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.remove_common_bandwidth_package_ip_with_options_async(request, runtime)
 
+    def remove_common_bandwidth_package_ips_with_options(
+        self,
+        request: main_models.RemoveCommonBandwidthPackageIpsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCommonBandwidthPackageIpsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth_package_id):
+            query['BandwidthPackageId'] = request.bandwidth_package_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.ip_instance_ids):
+            query['IpInstanceIds'] = request.ip_instance_ids
+        if not DaraCore.is_null(request.ip_type):
+            query['IpType'] = request.ip_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCommonBandwidthPackageIps',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCommonBandwidthPackageIpsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def remove_common_bandwidth_package_ips_with_options_async(
+        self,
+        request: main_models.RemoveCommonBandwidthPackageIpsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RemoveCommonBandwidthPackageIpsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bandwidth_package_id):
+            query['BandwidthPackageId'] = request.bandwidth_package_id
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.ip_instance_ids):
+            query['IpInstanceIds'] = request.ip_instance_ids
+        if not DaraCore.is_null(request.ip_type):
+            query['IpType'] = request.ip_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'RemoveCommonBandwidthPackageIps',
+            version = '2016-04-28',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RemoveCommonBandwidthPackageIpsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def remove_common_bandwidth_package_ips(
+        self,
+        request: main_models.RemoveCommonBandwidthPackageIpsRequest,
+    ) -> main_models.RemoveCommonBandwidthPackageIpsResponse:
+        runtime = RuntimeOptions()
+        return self.remove_common_bandwidth_package_ips_with_options(request, runtime)
+
+    async def remove_common_bandwidth_package_ips_async(
+        self,
+        request: main_models.RemoveCommonBandwidthPackageIpsRequest,
+    ) -> main_models.RemoveCommonBandwidthPackageIpsResponse:
+        runtime = RuntimeOptions()
+        return await self.remove_common_bandwidth_package_ips_with_options_async(request, runtime)
+
     def remove_global_acceleration_instance_ip_with_options(
         self,
         request: main_models.RemoveGlobalAccelerationInstanceIpRequest,

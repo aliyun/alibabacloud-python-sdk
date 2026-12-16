@@ -20,15 +20,15 @@ class ListIpsecServersResponseBody(DaraModel):
         self.ipsec_servers = ipsec_servers
         # The number of entries per page.
         self.max_results = max_results
-        # The pagination token. Valid values:
+        # The pagination token for the next query. Valid values:
         # 
-        # - If **NextToken** is empty, no subsequent query exists.
+        # - If **NextToken** is empty, no subsequent query is required.
         # 
-        # - If **NextToken** is returned, the value indicates the token for the next query.
+        # - If **NextToken** returns a value, the value is the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -105,50 +105,50 @@ class ListIpsecServersResponseBodyIpsecServers(DaraModel):
         resource_group_id: str = None,
         vpn_gateway_id: str = None,
     ):
-        # The client CIDR block, which is the CIDR block from which IP addresses are assigned to the virtual network interface controllers (NICs) of clients.
+        # The client CIDR block, which is the IP address range allocated to the virtual NIC of the client.
         self.client_ip_pool = client_ip_pool
         # The time when the IPsec server was created.
         # 
-        # T is the delimiter and Z indicates UTC (Coordinated Universal Time).
+        # T is the delimiter, and Z indicates Coordinated Universal Time (UTC).
         self.creation_time = creation_time
-        # Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+        # Specifies whether to delete the negotiated IPsec tunnel and initiate a new negotiation.
         # 
-        # - **true**: Negotiations are reinitiated after the configuration is complete.
+        # - **true**: Negotiation is initiated immediately after the configuration is completed.
         # 
-        # - **false**: Negotiations are reinitiated when traffic is detected.
+        # - **false**: Negotiation is initiated when inbound traffic is detected.
         self.effect_immediately = effect_immediately
-        # The instance ID of IDaaS.
+        # The IDaaS instance ID.
         self.idaa_sinstance_id = idaa_sinstance_id
-        # The configurations of Phase 1 negotiations.
+        # The configuration for Phase 1 negotiation.
         self.ike_config = ike_config
         # The public IP address of the VPN gateway.
         self.internet_ip = internet_ip
-        # The configurations of Phase 2 negotiations.
+        # The configuration for Phase 2 negotiation.
         self.ipsec_config = ipsec_config
         # The ID of the IPsec server.
         self.ipsec_server_id = ipsec_server_id
         # The name of the IPsec server.
         self.ipsec_server_name = ipsec_server_name
-        # The local CIDR block, which is the VPC-side CIDR block that needs to communicate with the client CIDR block.
+        # The local CIDR block, which refers to the CIDR block on the VPC side that communicates with the client CIDR block.
         self.local_subnet = local_subnet
         # The maximum number of SSL-VPN connections supported by the VPN gateway.
-        # > SSL-VPN and the IPsec server share the SSL-VPN connections. For example, if the maximum number of SSL-VPN connections is 5 and three SSL clients are already connected to SSL-VPN, only two more clients can connect to the IPsec server.
+        # > SSL-VPN and IPsec servers share the SSL-VPN connection quota. For example, if the SSL-VPN connection quota is 5 and 3 SSL clients are connected to the SSL-VPN, you can connect 2 more clients to the IPsec server.
         self.max_connections = max_connections
-        # Indicates whether two-factor authentication is enabled.
+        # Specifies whether two-factor authentication is enabled.
         # 
-        # - **true**: Two-factor authentication is enabled.
+        # - **true**: Enabled.
         # 
-        # - **false**: Two-factor authentication is disabled.
+        # - **false**: Disabled.
         self.multi_factor_auth_enabled = multi_factor_auth_enabled
-        # The number of clients that are connected to the IPsec server.
+        # The number of clients connected to the IPsec server.
         self.online_client_count = online_client_count
         # The pre-shared key.
         self.psk = psk
-        # Indicates whether pre-shared key authentication is enabled. The value is **true**, which indicates that pre-shared key authentication is enabled.
+        # Specifies whether pre-shared key authentication is enabled. A value of **true** indicates that pre-shared key authentication is enabled.
         self.psk_enabled = psk_enabled
         # The region ID of the IPsec server.
         self.region_id = region_id
-        # The resource group ID of the IPsec server.
+        # The ID of the resource group to which the IPsec server belongs.
         # 
         # You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
         self.resource_group_id = resource_group_id
@@ -355,17 +355,17 @@ class ListIpsecServersResponseBodyIpsecServersIkeConfig(DaraModel):
         self.ike_enc_alg = ike_enc_alg
         # The IKE lifetime. Unit: seconds.
         self.ike_lifetime = ike_lifetime
-        # The IKE version negotiation mode. Valid values:
+        # The IKE negotiation mode. Valid values:
         # 
-        # **main**: main mode. Negotiations are highly secure.
+        # - **main**: main mode. This mode provides high security during the negotiation process.
         self.ike_mode = ike_mode
         # The Diffie-Hellman key exchange algorithm.
         self.ike_pfs = ike_pfs
         # The IKE version.
         self.ike_version = ike_version
-        # The identifier of the IPsec server. The value can be in the FQDN or IP address format. The default value is the public IP address of the selected VPN gateway.
+        # The IPsec server identifier. FQDN and IP address formats are supported. Default value: the public IP address of the selected VPN gateway.
         self.local_id = local_id
-        # The identifier of the peer. The value can be in the FQDN or IP address format. The default value is empty.
+        # The peer identifier. FQDN and IP address formats are supported. Default value: empty.
         self.remote_id = remote_id
 
     def validate(self):

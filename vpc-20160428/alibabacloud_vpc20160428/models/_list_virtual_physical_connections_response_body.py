@@ -18,13 +18,13 @@ class ListVirtualPhysicalConnectionsResponseBody(DaraModel):
     ):
         # The number of entries returned in the current query.
         self.count = count
-        # Indicates whether a next query token exists. Valid values:
-        # - If **NextToken** is empty, no next query exists.
-        # - If **NextToken** has a return value, the value is the token for the next query.
+        # The token for the next query. Valid values:
+        # - If **NextToken** is empty, no next query is to be sent.
+        # - If **NextToken** has a return value, the value indicates the token for the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
         # The list of shared Express Connect circuits.
         self.virtual_physical_connections = virtual_physical_connections
@@ -120,37 +120,37 @@ class ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections(DaraM
         self.access_point_id = access_point_id
         # The physical location of the access device for the Express Connect circuit.
         self.ad_location = ad_location
-        # The Alibaba Cloud account ID of the shared Express Connect circuits owner.
+        # The Alibaba Cloud account ID of the owner of shared Express Connect circuits.
         self.ali_uid = ali_uid
-        # The bandwidth of the Express Connect circuit. Unit: Mbit/s.
+        # The bandwidth of the Express Connect circuit. Unit: Mbps.
         self.bandwidth = bandwidth
         # The business status of the Express Connect circuit. Valid values:
         # 
         # - **Normal**: Enabled.
-        # - **FinancialLocked**: Locked due to overdue payment.
-        # - **SecurityLocked**: Locked for security reasons.
+        # - **FinancialLocked**: Locked due to overdue payments.
+        # - **SecurityLocked**: Locked due to security reasons.
         self.business_status = business_status
         # The billing method of the Express Connect circuit.
         # 
-        # Valid values: **Prepaid**, which indicates subscription.
+        # Valid value: **Prepaid**, which indicates subscription.
         self.charge_type = charge_type
         # The circuit code provided by the carrier for the Express Connect circuit.
         self.circuit_code = circuit_code
-        # The time when the Express Connect circuit was created. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the Express Connect circuit was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
         self.creation_time = creation_time
         # The description of the Express Connect circuit.
         self.description = description
-        # The time when the Express Connect circuit was enabled. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the Express Connect circuit was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
         self.enabled_time = enabled_time
-        # The expiration time of the shared Express Connect circuits.
+        # The expiration time of shared Express Connect circuits.
         # 
-        # The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC based on the ISO 8601 standard.
         self.end_time = end_time
-        # The expected bandwidth value of the shared Express Connect circuits. The expected bandwidth value takes effect only after payment is completed.
+        # The expected bandwidth of shared Express Connect circuits. The expected bandwidth takes effect only after the payment is completed.
         # 
-        # Unit: **M** indicates Mbit/s, and **G** indicates Gbit/s.
+        # Unit: **M** indicates Mbps, and **G** indicates Gbps.
         self.expect_spec = expect_spec
-        # The carrier that provides the physical line for access. Valid values:
+        # The carrier that provides the physical connection. Valid values:
         # 
         # - **CT**: China Telecom.
         # - **CU**: China Unicom.
@@ -161,37 +161,37 @@ class ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections(DaraM
         self.line_operator = line_operator
         # The status of the Letter of Authorization (LOA). Valid values:
         # 
-        # - **Applying**: The LOA application is being processed.
-        # - **Accept**: The LOA application is approved.
-        # - **Available**: The LOA is available.
-        # - **Rejected**: The LOA application is rejected.
-        # - **Completing**: The Express Connect circuit is under construction.
-        # - **Complete**: The Express Connect circuit construction is complete.
-        # - **Deleted**: The LOA is deleted.
+        # - **Applying**: Applying for the LOA.
+        # - **Accept**: LOA application approved.
+        # - **Available**: LOA available.
+        # - **Rejected**: LOA application rejected.
+        # - **Completing**: Under construction for the Express Connect circuit.
+        # - **Complete**: Construction for the Express Connect circuit completed.
+        # - **Deleted**: LOA deleted.
         self.loa_status = loa_status
         # The name of the Express Connect circuit.
         self.name = name
-        # The payer of the shared Express Connect circuits. Valid values:
+        # The payer of the shared Express Connect circuit. Valid values:
         # 
-        # - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuits is the payer.
-        # - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuits is the payer.
+        # - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuit is the payer.
+        # - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuit is the payer.
         self.order_mode = order_mode
-        # The Alibaba Cloud account ID that owns the Express Connect circuit.
+        # The Alibaba Cloud account ID of the Express Connect circuit.
         self.parent_physical_connection_ali_uid = parent_physical_connection_ali_uid
         # The instance ID of the Express Connect circuit.
         self.parent_physical_connection_id = parent_physical_connection_id
-        # The geographic location of the on-premises data center.
+        # The geographical location of the on-premises data center.
         self.peer_location = peer_location
-        # The instance ID of the shared Express Connect circuits.
+        # The instance ID of shared Express Connect circuits.
         self.physical_connection_id = physical_connection_id
         # The port number of the access device for the Express Connect circuit.
         self.port_number = port_number
-        # The port type of the access device for the Express Connect circuit. Valid values:
+        # The type of the access port for the Express Connect circuit. Valid values:
         # 
         # - **100Base-T**: 100M Ethernet port.
-        # - **1000Base-T**: GE electrical port.
+        # - **1000Base-T**: 1 GE port.
         # - **1000Base-LX**: GE single-mode optical port (10 km).
-        # - **10GBase-T**: 10 GE electrical port.
+        # - **10GBase-T**: 10 GE port.
         # - **10GBase-LR**: 10 GE single-mode optical port (10 km).
         # - **40GBase-LR**: 40 GE single-mode optical port.
         # - **100GBase-LR**: 100 GE single-mode optical port.
@@ -203,36 +203,36 @@ class ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections(DaraM
         self.product_type = product_type
         # The ID of the redundant Express Connect circuit.
         self.redundant_physical_connection_id = redundant_physical_connection_id
-        # The ID of the resource group to which the shared Express Connect circuits belong.
+        # The ID of the resource group to which shared Express Connect circuits belong.
         self.resource_group_id = resource_group_id
-        # The bandwidth value of the shared Express Connect circuits.
+        # The bandwidth of shared Express Connect circuits.
         # 
-        # Unit: **M** indicates Mbit/s, and **G** indicates Gbit/s.
+        # Unit: **M** indicates Mbps, and **G** indicates Gbps.
         self.spec = spec
         # The status of the Express Connect circuit. Valid values:
         # 
-        # - **Initial**: The application is under review.
-        # - **Approved**: The application is approved.
-        # - **Allocating**: Resources are being allocated.
-        # - **Allocated**: Under construction.
-        # - **Confirmed**: Waiting for user confirmation.
+        # - **Initial**: Applying.
+        # - **Approved**: Approved.
+        # - **Allocating**: Allocating resources.
+        # - **Allocated**: Under construction for connection.
+        # - **Confirmed**: Pending user confirmation.
         # - **Enabled**: Enabled.
-        # - **Rejected**: The application is rejected.
+        # - **Rejected**: Rejected.
         # - **Canceled**: Canceled.
         # - **Allocation Failed**: Resource allocation failed.
         # - **Terminated**: Terminated.
         self.status = status
-        # The tag list.
+        # The list of tags.
         self.tags = tags
         # The type of the Express Connect circuit. Default value: **VPC**.
         self.type = type
-        # The business status of the shared Express Connect circuits. Valid values:
+        # The business status of shared Express Connect circuits. Valid values:
         # 
-        # - **Confirmed**: The shared Express Connect circuits have been accepted.
-        # - **UnConfirmed**: The shared Express Connect circuits have not been accepted.
+        # - **Confirmed**: The shared Express Connect circuits have been confirmed and accepted.
+        # - **UnConfirmed**: The shared Express Connect circuits have not been confirmed and accepted.
         # - **Deleted**: The shared Express Connect circuits have been deleted.
         self.virtual_physical_connection_status = virtual_physical_connection_status
-        # The VLAN ID of the shared Express Connect circuits.
+        # The VLAN ID of shared Express Connect circuits.
         self.vlan_id = vlan_id
 
     def validate(self):
@@ -451,11 +451,11 @@ class ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnectionsTags(D
     ):
         # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

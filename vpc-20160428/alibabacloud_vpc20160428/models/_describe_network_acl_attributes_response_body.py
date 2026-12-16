@@ -15,7 +15,7 @@ class DescribeNetworkAclAttributesResponseBody(DaraModel):
     ):
         # The details of the network ACL.
         self.network_acl_attribute = network_acl_attribute
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -62,7 +62,7 @@ class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute(DaraModel):
         tags: main_models.DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeTags = None,
         vpc_id: str = None,
     ):
-        # The time when the network ACL was created.
+        # The time when the network ACL was created. The time follows the yyyy-MM-dd HH:mm:ss format.
         self.creation_time = creation_time
         # The description of the network ACL.
         self.description = description
@@ -74,19 +74,19 @@ class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute(DaraModel):
         self.network_acl_name = network_acl_name
         # The Alibaba Cloud account ID to which the network ACL belongs.
         # 
-        # >Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
+        # >Notice: This value is of the Long type and may lose precision in some programming languages. Use it with caution.
         self.owner_id = owner_id
         # The region ID of the network ACL.
         self.region_id = region_id
         self.resources = resources
         # The status of the associated resource. Valid values:
         # 
-        # - **Available**: The resource is available.
+        # - **Available**: Available.
         # 
-        # - **Modifying**: The resource is being configured.
+        # - **Modifying**: Being configured.
         self.status = status
         self.tags = tags
-        # The ID of the virtual private cloud (VPC) associated with the network ACL.
+        # The ID of the VPC associated with the network ACL.
         self.vpc_id = vpc_id
 
     def validate(self):

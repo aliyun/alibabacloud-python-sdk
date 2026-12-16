@@ -10,9 +10,9 @@ class CreateSnatEntryResponseBody(DaraModel):
         request_id: str = None,
         snat_entry_id: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the SNAT entry.
+        # The SNAT entry ID.
         self.snat_entry_id = snat_entry_id
 
     def validate(self):

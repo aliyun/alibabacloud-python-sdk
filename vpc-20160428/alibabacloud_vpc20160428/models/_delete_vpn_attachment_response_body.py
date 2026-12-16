@@ -12,16 +12,16 @@ class DeleteVpnAttachmentResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned by the current task. A value of **200** indicates that the task is successful.
+        # The status code returned for the current task. A value of **200** indicates that the task is successful.
         self.code = code
-        # The message returned by the current task.
+        # The message returned for the current task.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the current task is successfully executed.
+        # Indicates whether the current task was successfully executed.
         # 
-        # - **true**: The task is successfully executed.
-        # - **false**: The task failed to be executed.
+        # - **true**: The task was successfully executed.
+        # - **false**: The task was not successfully executed.
         self.success = success
 
     def validate(self):

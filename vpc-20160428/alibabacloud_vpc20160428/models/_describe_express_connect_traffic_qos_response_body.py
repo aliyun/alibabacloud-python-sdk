@@ -17,21 +17,20 @@ class DescribeExpressConnectTrafficQosResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The number of entries on the current page.
+        # The total number of entries returned.
         self.count = count
-        # The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
+        # The number of entries per page. Valid values: **1 to 100**. Default value: 20.
         self.max_results = max_results
-        # The token for the next query. Valid values:
+        # A pagination token. It can be used in the next request to retrieve a new page of results.
         # 
-        # - Leave empty for the first query or when no next query is required.
-        # 
-        # - If a next query is required, set the value to the **NextToken** value returned by the previous API call.
+        # *   If **NextToken** is empty, no next page exists.
+        # *   If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
         self.next_token = next_token
-        # The list of QoS policies.
+        # The information about QoS policies.
         self.qos_list = qos_list
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -105,33 +104,32 @@ class DescribeExpressConnectTrafficQosResponseBodyQosList(DaraModel):
         status: str = None,
         tags: List[main_models.DescribeExpressConnectTrafficQosResponseBodyQosListTags] = None,
     ):
-        # The list of associated instances.
+        # The information about the instances to which the QoS policy is associated.
         self.associated_instance_list = associated_instance_list
-        # The overall configuration progress of the QoS policy. Valid values: **0** to **100**.
+        # The configuration progress of the QoS policy. Valid values: **0** to **100**.
         self.progressing = progressing
-        # The description of the QoS policy. 
+        # The description of the QoS policy.
         # 
-        # The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+        # The description can be up to 256 characters in length. It cannot start with `http://` or `https://`.
         self.qos_description = qos_description
         # The ID of the QoS policy.
         self.qos_id = qos_id
-        # The name of the QoS policy. 
+        # The name of the QoS policy.
         # 
-        # The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+        # The name can be up to 128 characters in length and cannot start with `http://` or `https://`.
         self.qos_name = qos_name
-        # The list of QoS queues.
+        # The information about the QoS queues.
         self.queue_list = queue_list
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The status of the QoS policy. Valid values:
+        # The state of the QoS policy. Valid values:
         # 
         # - **Normal**: The QoS policy is available.
-        # 
         # - **Configuring**: The QoS policy is being configured.
         # 
-        # > When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.
+        #  > If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.
         self.status = status
-        # The tags of the resource.
+        # The tag list.
         self.tags = tags
 
     def validate(self):
@@ -234,9 +232,9 @@ class DescribeExpressConnectTrafficQosResponseBodyQosListTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource.
+        # The tag key.
         self.key = key
-        # The tag value of the resource.
+        # The tag value.
         self.value = value
 
     def validate(self):
@@ -276,41 +274,37 @@ class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList(DaraModel):
         queue_type: str = None,
         status: str = None,
     ):
-        # The bandwidth percentage of the QoS queue.
+        # The percentage of bandwidth allocated to a QoS queue.
         # 
-        # * When the QoS queue type is **Medium**, this parameter is required. Valid values: **1** to **100**.
-        # 
-        # * When the QoS queue type is **Default**, the value of this parameter is "-".
+        # - If QueueType is set to **Medium**, this parameter is required. Valid values: **1** to **100**.
+        # - If QueueType is set to **Default**, a value of - is returned.
         self.bandwidth_percent = bandwidth_percent
         # The ID of the QoS policy.
         self.qos_id = qos_id
         # The description of the QoS queue.
         # 
-        # The description must be **0** to **256** characters in length, and cannot start with `http://` or `https://`.
+        # The description can be up to **256** characters in length. It cannot start with `http://` or `https://`.
         self.queue_description = queue_description
         # The ID of the QoS queue.
         self.queue_id = queue_id
         # The name of the QoS queue.
         # 
-        # The name must be **0** to **128** characters in length, and cannot start with `http://` or `https://`.
+        # The name can be up to **128** characters in length and cannot start with `http://` or `https://`.
         self.queue_name = queue_name
         # The type of the QoS queue. Valid values:
         # 
-        # - **High**: High-priority queue.
+        # - **High**: high-priority queue.
+        # - **Medium**: standard queue.
+        # - **Default**: default queue.
         # 
-        # - **Medium**: Medium-priority queue.
         # 
-        # - **Default**: Default-priority queue.
-        # 
-        # > You cannot create a default-priority queue.
+        # > You cannot create a default queue.
         self.queue_type = queue_type
-        # The status of the QoS queue. Valid values:
+        # The state of the QoS queue. Valid values:
         # 
-        # - **Normal**: The queue is available.
-        # 
-        # - **Configuring**: The queue is being configured.
-        # 
-        # - **Deleting**: The queue is being deleted.
+        # - **Normal**: The QoS queue is available.
+        # - **Configuring**: The QoS queue is being configured.
+        # - **Deleting**: The QoS queue is being deleted.
         self.status = status
 
     def validate(self):
@@ -377,19 +371,17 @@ class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList(
         instance_status: str = None,
         instance_type: str = None,
     ):
-        # The ID of the associated instance.
+        # The ID of the instance to which the QoS policy is associated.
         self.instance_id = instance_id
-        # The configuration progress of the associated instance. Valid values: **0** to **100**.
+        # The configuration progress of the instance to which the QoS policy is associated. Valid values: **0** to **100**.
         self.instance_progressing = instance_progressing
-        # The status of the associated instance. Valid values:
+        # The state of the instance to which the QoS policy is associated. Valid values:
         # 
         # - **Normal**: The instance is available.
-        # 
         # - **Configuring**: The instance is being configured.
-        # 
         # - **Deleting**: The instance is being deleted.
         self.instance_status = instance_status
-        # The type of the associated instance. Valid value: **PHYSICALCONNECTION** (Express Connect circuit).
+        # The type of the instance to which the QoS policy is associated. Only **PHYSICALCONNECTION** is returned.
         self.instance_type = instance_type
 
     def validate(self):

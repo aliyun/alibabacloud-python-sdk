@@ -15,21 +15,21 @@ class AddGlobalAccelerationInstanceIpRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The instance ID of the Internet Shared Bandwidth instance.
+        # The instance ID.
         # 
         # This parameter is required.
         self.global_acceleration_instance_id = global_acceleration_instance_id
-        # The ID of the EIP. You can call the [DescribeEipAddresses](https://help.aliyun.com/document_detail/36018.html) operation to query the EIP ID. 
+        # The ID of the EIP. You can call the [DescribeEipAddresses](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeEipAddresses) operation to query the ID of the EIP. 
         # 
-        # > Make sure that the billing method of the EIP is pay-as-you-go and that the EIP and the shared bandwidth instance are in the same region.
+        # > Make sure that the billing method of the EIP is pay-as-you-go and the EIP is in the same region as the Internet Shared Bandwidth instance.
         # 
         # This parameter is required.
         self.ip_instance_id = ip_instance_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the Internet Shared Bandwidth instance. 
+        # The region where the Internet Shared Bandwidth instance is deployed. 
         # 
-        # You can call the **DescribeRegions** operation to query region IDs.
+        # You can call the **DescribeRegions** operation to query the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

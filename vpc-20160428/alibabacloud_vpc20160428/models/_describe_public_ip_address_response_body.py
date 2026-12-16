@@ -25,11 +25,11 @@ class DescribePublicIpAddressResponseBody(DaraModel):
         self.message = message
         # The page number of the list.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page for a paged query.
         self.page_size = page_size
         # The range of public IP addresses in a virtual private cloud (VPC) within the specified region.
         self.public_ip_address = public_ip_address
-        # The region ID of the public IP address.
+        # The ID of the region to which the public IP address belongs.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id

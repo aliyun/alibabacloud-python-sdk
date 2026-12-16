@@ -55,7 +55,7 @@ class CreateCommonBandwidthPackageRequest(DaraModel):
         # - **BGP** (default): BGP (multi-ISP) line. BGP (multi-ISP) lines are supported in all regions.
         # - **BGP_PRO**: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro Internet Shared Bandwidth is supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
         # 
-        # If your account is added to the whitelist for single-ISP bandwidth, you can also select the following values:
+        # If you are a single-ISP bandwidth whitelist user, you can also select the following types:
         # - **ChinaTelecom**: China Telecom
         # - **ChinaUnicom**: China Unicom
         # - **ChinaMobile**: China Mobile
@@ -63,7 +63,7 @@ class CreateCommonBandwidthPackageRequest(DaraModel):
         # - **ChinaUnicom_L2**: China Unicom L2
         # - **ChinaMobile_L2**: China Mobile L2
         # 
-        # If you use Alibaba Finance Cloud in the China (Hangzhou) region, this parameter is required. Set the value to **BGP_FinanceCloud**.
+        # If you are an Alibaba Finance Cloud user in the China (Hangzhou) region, this parameter is required. Set the value to **BGP_FinanceCloud**.
         self.isp = isp
         # The billing method of the Internet Shared Bandwidth instance. Valid values:
         # <props="intl">**PayByTraffic** (pay-by-data-transfer).
@@ -72,7 +72,7 @@ class CreateCommonBandwidthPackageRequest(DaraModel):
         # 
         # - **PayByBandwidth** (default): pay-by-bandwidth.
         # - **PayBy95**: pay-by-enhanced-95th-percentile.
-        # - **PayByDominantTraffic**: pay-by-dominant-traffic.
+        # -  **PayByDominantTraffic**: pay-by-dominant-traffic.
         self.internet_charge_type = internet_charge_type
         # The name of the Internet Shared Bandwidth instance.
         # 
@@ -82,8 +82,8 @@ class CreateCommonBandwidthPackageRequest(DaraModel):
         self.owner_id = owner_id
         # The minimum bandwidth percentage of the Internet Shared Bandwidth instance. Set the value to **20**.
         # 
-        # <props="china"><ph>This parameter is required when **InternetChargeType** is set to **PayBy95**.</ph>
-        # >This parameter is supported only on the Alibaba Cloud China site.
+        #  <props="china"><ph>This parameter is required when **InternetChargeType** is set to **PayBy95**.</ph>
+        # >This parameter is supported only on the China site.
         self.ratio = ratio
         # The region ID of the Internet Shared Bandwidth instance.
         # 
@@ -105,12 +105,12 @@ class CreateCommonBandwidthPackageRequest(DaraModel):
         # 
         # You can add up to 10 security protection levels.
         # 
-        # > **[Deprecated]** This parameter is deprecated.
+        # > This parameter is deprecated.
         self.security_protection_types = security_protection_types
-        # The list of tags of the Internet Shared Bandwidth instance.
+        # The tags of the Internet Shared Bandwidth instance.
         self.tag = tag
         # The zone of the Internet Shared Bandwidth instance.
-        # This parameter is required when you create an Internet Shared Bandwidth instance for a CloudBox.
+        # This parameter is required when you create a CloudBox Internet Shared Bandwidth instance.
         self.zone = zone
 
     def validate(self):
@@ -239,11 +239,11 @@ class CreateCommonBandwidthPackageRequestTag(DaraModel):
     ):
         # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
         # 
-        # A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
         self.key = key
         # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
         # 
-        # A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # A tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

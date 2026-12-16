@@ -24,31 +24,30 @@ class DescribeExpressConnectTrafficQosRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request.
         # 
-        # You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+        # You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
         # 
-        # > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
+        # > If you do not specify this parameter, the system automatically uses the **request ID** as the **client token**. The **request ID** may be different for each request.
         self.client_token = client_token
-        # The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
+        # The maximum number of entries to return. Valid values: **1** to **100**. Default value: **10**.
         self.max_results = max_results
-        # The token for the next query. Valid values:
+        # The pagination token that is used in the next request to retrieve a new page of results.
         # 
-        # * Leave empty for the first query or when no next query is required.
-        # 
-        # * If a next query is required, set the value to the **NextToken** value returned by the previous API call.
+        # - If no value is returned for NetToken, you do not need to specify this parameter.
+        # - If a value is returned for NextToken, you must specify the token that is obtained from the previous query as the value of **NextToken**.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The IDs of the QoS policies.
+        # The IDs of QoS policies.
         self.qos_id_list = qos_id_list
-        # The QoS policy names.
+        # The names of QoS policies.
         self.qos_name_list = qos_name_list
-        # The region ID of the QoS policy.
+        # The ID of the region in which the QoS policy is created.
         # 
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         # The tags of the resource.
@@ -148,13 +147,13 @@ class DescribeExpressConnectTrafficQosRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string.
+        # The tag key. You must enter at least one tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # A tag key can be at most 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+        # The tag values of the resources. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+        # The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `aliyun` or `acs:`.
         self.value = value
 
     def validate(self):

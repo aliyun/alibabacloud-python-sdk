@@ -16,14 +16,14 @@ class DescribeRouterInterfacesResponseBody(DaraModel):
         router_interface_set: main_models.DescribeRouterInterfacesResponseBodyRouterInterfaceSet = None,
         total_count: int = None,
     ):
-        # The page number. Default value: **1**.
+        # The number of the page to return. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
+        # The number of entries to return per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         self.router_interface_set = router_interface_set
-        # The total number of entries.
+        # The total number of entries returned.
         self.total_count = total_count
 
     def validate(self):

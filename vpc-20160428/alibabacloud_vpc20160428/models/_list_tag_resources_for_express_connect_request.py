@@ -23,9 +23,9 @@ class ListTagResourcesForExpressConnectRequest(DaraModel):
     ):
         # The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values:
-        # - If this is the first query or no subsequent query is required, you do not need to specify this parameter.
-        # - If a subsequent query is required, set the value to the **NextToken** value returned from the previous API call.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is available, you do not need to specify this parameter.
+        # - If a next query is available, set the value to the **NextToken** value returned from the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -35,7 +35,7 @@ class ListTagResourcesForExpressConnectRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of resource IDs.
+        # The list of resource IDs. You must specify at least one of ResourceId.N and Tag.N. If neither is specified, the API returns BothEmpty.TagsAndResources.
         self.resource_id = resource_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
@@ -43,11 +43,11 @@ class ListTagResourcesForExpressConnectRequest(DaraModel):
         # - **PHYSICALCONNECTION**: Express Connect circuit.
         # - **VIRTUALBORDERROUTER**: Virtual Border Router.
         # - **ROUTERINTERFACE**: VBR connection.
-        # - **TRAFFICQOS**: Quality of Service (QoS) policy.
+        # - **TRAFFICQOS**: QoS policy.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The list of tags.
+        # The list of tags. You must specify at least one of ResourceId.N and Tag.N (Tag.N.Key and Tag.N.Value). If neither is specified, the API returns BothEmpty.TagsAndResources.
         self.tag = tag
 
     def validate(self):
@@ -138,13 +138,13 @@ class ListTagResourcesForExpressConnectRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+        # The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
         # 
-        # The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value of the resource. You can specify up to 20 tag values. You can specify an empty string for this parameter.
+        # The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
         # 
-        # The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

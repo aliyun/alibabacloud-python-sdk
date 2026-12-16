@@ -36,22 +36,21 @@ class ModifySslVpnServerResponseBody(DaraModel):
         self.compress = compress
         # The current number of connections.
         self.connections = connections
-        # The creation time of the SSL server.
+        # The time when the SSL-VPN server was created. The time is displayed as a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # Indicates whether two-factor authentication is enabled.
         # 
-        # - **true**: Enabled.
-        # 
-        # - **false** (default): Disabled.
+        # - **true**: Two-factor authentication is enabled.
+        # - **false** (default): Two-factor authentication is disabled.
         self.enable_multi_factor_auth = enable_multi_factor_auth
         # The ID of the IDaaS application.
         self.idaa_sapplication_id = idaa_sapplication_id
-        # The instance ID of the IDaaS EIAM.
+        # The IDaaS EIAM instance ID.
         self.idaa_sinstance_id = idaa_sinstance_id
         # The version of the IDaaS EIAM instance.
         # 
-        # - This parameter is returned only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
-        # - This parameter is not returned if the SSL server is bound to an IDaaS EIAM 1.0 instance.
+        # - The system returns this parameter only when the SSL server is bound to an IDaaS EIAM 2.0 instance. Valid value: **EIAM 2.0**.
+        # - If the SSL server is bound to an IDaaS EIAM 1.0 instance, the system does not return this parameter.
         self.idaa_sinstance_version = idaa_sinstance_version
         # The public IP address.
         self.internet_ip = internet_ip
@@ -59,23 +58,23 @@ class ModifySslVpnServerResponseBody(DaraModel):
         self.local_subnet = local_subnet
         # The maximum number of connections.
         self.max_connections = max_connections
-        # The name of the SSL server.
+        # The name of the SSL-VPN server.
         self.name = name
-        # The port of the SSL server.
+        # The port of the SSL-VPN server.
         self.port = port
-        # The protocol used by the SSL server.
+        # The protocol used by the SSL-VPN server.
         self.proto = proto
-        # The region ID of the SSL server.
+        # The region ID of the SSL-VPN server.
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The ID of the resource group to which the SSL server belongs.
+        # The ID of the resource group to which the SSL-VPN server belongs.
         # 
-        # The SSL server belongs to the same resource group as its associated VPN gateway. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+        # The SSL-VPN server belongs to the same resource group as its associated VPN gateway instance. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
         self.resource_group_id = resource_group_id
-        # The ID of the SSL server.
+        # The ID of the SSL-VPN server.
         self.ssl_vpn_server_id = ssl_vpn_server_id
-        # The instance ID of the VPN gateway.
+        # The VPN gateway instance ID.
         self.vpn_gateway_id = vpn_gateway_id
 
     def validate(self):

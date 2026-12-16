@@ -22,17 +22,19 @@ class DescribeTagKeysForExpressConnectRequest(DaraModel):
     ):
         # The keyword of the tag key. Fuzzy match is supported. You can enter a keyword to query all tag keys that contain the keyword.
         self.keyword = keyword
-        # The number of entries to return per page. Valid values: **1** to **50**. Default value: **10**.
+        # The number of entries to return per page in a paginated query. Valid values: **1** to **50**. Default value: **10**.
         # 
-        # > If the specified value is greater than 50, the server processes it as 50. If no value is specified or the specified value is less than or equal to 0, the server uses the default value 10.
+        # > If the specified value is greater than 50, the server processes it as 50. If the value is not specified or is less than or equal to 0, the server processes it as the default value 10.
         self.max_result = max_result
         # The token for the next query. Valid values:
         # - If this is the first query or no next query is required, you do not need to specify this parameter.
-        # - If a next query is required, set the value to the NextToken value returned from the previous API call.
+        # - If a next query is required, set the value to the NextToken value returned by the previous API call.
         self.next_token = next_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The region ID of the resource.
+        # 
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -41,12 +43,12 @@ class DescribeTagKeysForExpressConnectRequest(DaraModel):
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The resource type. Valid values:
-        # - **PHYSICALCONNECTION**: Express Connect circuit.
+        # - **PHYSICALCONNECTION**: Express Connect circuit instance.
         # - **VIRTUALBORDERROUTER**: Virtual Border Router.
         # - **ROUTERINTERFACE**: VBR connection.
         # - **TRAFFICQOS**: QoS policy.
         # 
-        # > This parameter is conditionally required. If you specify **ResourceId**, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter to query the tag keys of all resource types.
+        # > This parameter is conditionally required. If you specify **ResourceId**, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter, which indicates that tag keys for all resource types are queried.
         self.resource_type = resource_type
 
     def validate(self):

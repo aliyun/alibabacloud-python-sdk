@@ -10,7 +10,7 @@ class CreateIpv6EgressOnlyRuleResponseBody(DaraModel):
         ipv_6egress_rule_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the egress-only rule.
+        # The ID of the IPv6 egress-only rule.
         self.ipv_6egress_rule_id = ipv_6egress_rule_id
         # The request ID.
         self.request_id = request_id

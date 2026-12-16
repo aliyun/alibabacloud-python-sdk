@@ -23,44 +23,42 @@ class ListVirtualPhysicalConnectionsRequest(DaraModel):
         virtual_physical_connection_statuses: List[str] = None,
         vlan_ids: List[str] = None,
     ):
-        # Specifies whether the shared Express Connect circuits have been confirmed and accepted by the tenant. Valid values:
+        # Specifies whether the shared Express Connect circuit is confirmed and accepted by the tenant. Valid values:
         # 
         # - **true**: Yes.
         # - **false**: No.
         self.is_confirmed = is_confirmed
-        # The number of entries per page when you query results by page. Valid values: **1** to **100**. Default value: **20**.
+        # The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # Specifies whether a next query token exists. Valid values:
-        # - You do not need to specify this parameter for the first query or if no next query exists.
-        # - If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+        # The token for the next query. Valid values:
+        # - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
+        # - If a next query is to be sent, set the value to the NextToken value returned from the last API call.
         self.next_token = next_token
-        # The ID of the Express Connect circuit associated with the shared Express Connect circuits.
-        # 
-        # In the following content of this topic, the Express Connect circuit associated with the shared Express Connect circuits is referred to as the Express Connect circuit, to distinguish it from the shared Express Connect circuits.
+        # The ID of the Express Connect circuit associated with shared Express Connect circuits. In this topic, the Express Connect circuit associated with shared Express Connect circuits is referred to as the Express Connect circuit to distinguish it from shared Express Connect circuits.
         self.physical_connection_id = physical_connection_id
-        # The region ID of the shared Express Connect circuits.
+        # The region ID of shared Express Connect circuits.
         # 
-        # You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+        # You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the shared Express Connect circuits belong.
+        # The ID of the resource group to which shared Express Connect circuits belong.
         self.resource_group_id = resource_group_id
-        # The tag list.
+        # The list of tags.
         self.tags = tags
-        # The Alibaba Cloud account information of the shared Express Connect circuits owner.
+        # The Alibaba Cloud account information of the owner of shared Express Connect circuits.
         self.virtual_physical_connection_ali_uids = virtual_physical_connection_ali_uids
-        # The business status of the shared Express Connect circuits. Valid values:
+        # The business status of shared Express Connect circuits. Valid values:
         # 
         # - **Normal**: Normal.
-        # - **FinancialLocked**: Locked due to overdue payment.
-        # - **SecurityLocked**: Locked for security reasons.
+        # - **FinancialLocked**: Locked due to overdue payments.
+        # - **SecurityLocked**: Locked due to security reasons.
         self.virtual_physical_connection_business_status = virtual_physical_connection_business_status
-        # The shared Express Connect circuits information.
+        # Information about shared Express Connect circuits.
         self.virtual_physical_connection_ids = virtual_physical_connection_ids
-        # The business status information of the shared Express Connect circuits.
+        # The business status information of shared Express Connect circuits.
         self.virtual_physical_connection_statuses = virtual_physical_connection_statuses
-        # The VLAN ID of the shared Express Connect circuits.
+        # The VLAN ID of shared Express Connect circuits.
         self.vlan_ids = vlan_ids
 
     def validate(self):
@@ -165,11 +163,11 @@ class ListVirtualPhysicalConnectionsRequestTags(DaraModel):
     ):
         # The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
         # 
-        # The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.key = key
         # The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
         # 
-        # The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

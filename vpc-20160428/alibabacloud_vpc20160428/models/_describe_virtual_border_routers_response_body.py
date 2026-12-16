@@ -18,7 +18,7 @@ class DescribeVirtualBorderRoutersResponseBody(DaraModel):
     ):
         # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
+        # The number of entries per page in a paged query. The maximum value is **50**, and the default value is **10**.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

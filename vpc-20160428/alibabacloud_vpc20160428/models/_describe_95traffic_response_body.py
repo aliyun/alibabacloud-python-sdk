@@ -56,7 +56,7 @@ class Describe95TrafficResponseBodyTraffic95Summary(DaraModel):
         minimum_consume_bandwidth: str = None,
         traffic_95detail_list: main_models.Describe95TrafficResponseBodyTraffic95SummaryTraffic95DetailList = None,
     ):
-        # The peak bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+        # The peak bandwidth of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
         self.bandwidth = bandwidth
         # The daily peak bandwidth. Unit: Mbit/s.
         # 
@@ -64,12 +64,12 @@ class Describe95TrafficResponseBodyTraffic95Summary(DaraModel):
         self.fifth_peak_bandwidth = fifth_peak_bandwidth
         # The resource ID.
         self.instance_id = instance_id
-        # The billable methods of the Internet Shared Bandwidth instance on the queried date. Valid values:
-        # - **PayBy95**: enhanced 95th percentile billing.
-        # - **PayByBandwidth**: pay-by-bandwidth.
-        # - **PayByDominantTraffic**: pay-by-dominant-traffic.
+        # The billable methods of the Internet Shared Bandwidth instance on the queried day. Valid values:
+        # - **PayBy95**: enhanced 95th percentile billing method
+        # - **PayByBandwidth**: pay-by-bandwidth
+        # - **PayByDominantTraffic**: pay-by-dominant-traffic
         self.internet_charge_type = internet_charge_type
-        # The minimum guaranteed bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+        # The minimum bandwidth commitment of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
         self.minimum_consume_bandwidth = minimum_consume_bandwidth
         self.traffic_95detail_list = traffic_95detail_list
 

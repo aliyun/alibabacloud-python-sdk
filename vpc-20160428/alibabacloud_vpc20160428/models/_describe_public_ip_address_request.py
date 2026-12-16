@@ -16,7 +16,7 @@ class DescribePublicIpAddressRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IP protocol version. Valid values:
+        # The version of the IP protocol. Valid values:
         # 
         # - **ipv4** (default): IPv4.
         # 
@@ -26,12 +26,12 @@ class DescribePublicIpAddressRequest(DaraModel):
         self.owner_id = owner_id
         # The page number of the list. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page for a paged query.
         # 
         # Valid values: **1** to **100**. Default value: **100**.
         self.page_size = page_size
-        # The region to query.
-        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The ID of the region to query.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

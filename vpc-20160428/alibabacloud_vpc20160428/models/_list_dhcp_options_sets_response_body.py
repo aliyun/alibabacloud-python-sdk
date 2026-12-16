@@ -18,8 +18,8 @@ class ListDhcpOptionsSetsResponseBody(DaraModel):
         # The information about the DHCP options sets.
         self.dhcp_options_sets = dhcp_options_sets
         # The token for the next query. Valid values:
-        # - If **NextToken** is empty, no subsequent query is required.
-        # - If **NextToken** returns a value, the value is the token for the next query.
+        # - If **NextToken** is empty, no subsequent query is available.
+        # - If **NextToken** returns a value, the value indicates the token used to start the next query.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -108,7 +108,7 @@ class ListDhcpOptionsSetsResponseBodyDhcpOptionsSets(DaraModel):
         # 
         # - **InUse**: In use.
         # 
-        # - **Pending**: Being configured.
+        # - **Pending**: Pending.
         # 
         # - **Deleted**: Deleted.
         self.status = status

@@ -35,7 +35,7 @@ class SecondApplyPhysicalConnectionLOARequest(DaraModel):
         # 
         # > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
         self.client_token = client_token
-        # The name of the customer company that accesses the Express Connect circuit.
+        # The name of the company that connects to the Express Connect circuit.
         # 
         # This parameter is required.
         self.company_name = company_name
@@ -60,9 +60,9 @@ class SecondApplyPhysicalConnectionLOARequest(DaraModel):
         self.owner_id = owner_id
         # The information about the construction engineers.
         self.pminfo = pminfo
-        # The geographic location where the Express Connect circuit is deployed.
+        # The geographical location where the Express Connect circuit is deployed.
         self.peer_location = peer_location
-        # The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+        # The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
@@ -188,14 +188,14 @@ class SecondApplyPhysicalConnectionLOARequestPMInfo(DaraModel):
         pmgender: str = None,
         pmname: str = None,
     ):
-        # The ID number of the construction engineer. You can enter an ID card number or an international passport number.
+        # The ID number of the construction engineer. You can enter an ID card number or a passport number.
         # 
-        # You can configure the information of up to 16 construction engineers.
+        # You can configure information for up to 16 construction engineers.
         self.pmcertificate_no = pmcertificate_no
         # The type of the ID document of the construction engineer. Valid values:
         # 
         # - **IDCard**: ID card.
-        # - **Passport**: international passport.
+        # - **Passport**: passport.
         self.pmcertificate_type = pmcertificate_type
         # The contact information of the construction engineer.
         self.pmcontact_info = pmcontact_info

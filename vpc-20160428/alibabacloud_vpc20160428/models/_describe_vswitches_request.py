@@ -30,29 +30,29 @@ class DescribeVSwitchesRequest(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # Specifies whether to perform only a dry run on the request. Valid values:
-        # - **true**: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-        # - **false** (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
+        # Specifies whether to only precheck the request. Valid values:
+        # - **true**: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+        # - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
         self.dry_run = dry_run
         # Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:
         # 
-        # - **true**: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+        # - **true**: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
         # 
-        # - **false**: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+        # - **false**: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
         # 
         # If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
         self.enable_ipv_6 = enable_ipv_6
-        # Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:
-        # - **true**: queries the IPv6-only vSwitches in the specified region.
-        # - **false**: queries the non-IPv6-only vSwitches in the specified region.
+        # Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:
+        # - **true**: Queries the IPv6 single-stack vSwitches in the specified region.
+        # - **false**: Queries the vSwitches that are not IPv6 single-stack in the specified region.
         # 
         # If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
         self.ipv_6only = ipv_6only
         # Specifies whether to query the default vSwitch in the specified region. Valid values: 
         # 
-        # - **true**: queries the default vSwitch in the specified region.  
+        # - **true**: Queries the default vSwitch in the specified region.  
         # 
-        # - **false**: does not query the default vSwitch in the specified region.  
+        # - **false**: Does not query the default vSwitch in the specified region.  
         # 
         # If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
         self.is_default = is_default
@@ -62,7 +62,7 @@ class DescribeVSwitchesRequest(DaraModel):
         self.page_number = page_number
         # The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
         self.page_size = page_size
-        # The ID of the region to which the vSwitch belongs. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+        # The region ID of the vSwitch. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # > You must specify at least one of the **RegionId** and **VpcId** parameters.
         self.region_id = region_id
@@ -74,19 +74,19 @@ class DescribeVSwitchesRequest(DaraModel):
         self.route_table_id = route_table_id
         # The tags of the resource.
         self.tag = tag
-        # The ID of the vSwitch that you want to query.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
         # The name of the vSwitch.
         # 
         # The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
         self.v_switch_name = v_switch_name
-        # The Alibaba Cloud account ID for resource ownership.
+        # The Alibaba Cloud account ID of the resource ownership.
         self.v_switch_owner_id = v_switch_owner_id
-        # The ID of the VPC to which the vSwitch you want to query belongs. 
+        # The ID of the VPC to which the vSwitch to be queried belongs. 
         # 
         # > You must specify at least one of the **RegionId** and **VpcId** parameters.
         self.vpc_id = vpc_id
-        # The ID of the zone to which the vSwitch belongs. You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query zone IDs.
+        # The zone ID of the vSwitch. You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query zone IDs.
         self.zone_id = zone_id
 
     def validate(self):

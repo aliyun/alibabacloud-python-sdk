@@ -18,11 +18,11 @@ class ListPrefixListsResponseBody(DaraModel):
     ):
         # The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
         self.max_results = max_results
-        # The pagination token for the next query. Valid values:
-        # - If **NextToken** is empty, no subsequent query is required.
-        # - If **NextToken** is returned, the value indicates the token for the next query.
+        # The token used to retrieve the next page of results. Valid values:
+        # - If **NextToken** is empty, no subsequent pages are available.
+        # - If **NextToken** returns a value, the value is the token used to start the next query.
         self.next_token = next_token
-        # The details of the prefix lists.
+        # The information about the prefix lists returned.
         self.prefix_lists = prefix_lists
         # The ID of the request.
         self.request_id = request_id
@@ -100,16 +100,16 @@ class ListPrefixListsResponseBodyPrefixLists(DaraModel):
         status: str = None,
         tags: List[main_models.ListPrefixListsResponseBodyPrefixListsTags] = None,
     ):
-        # The Classless Inter-Domain Routing information of the prefix list.
+        # The Classless Inter-Domain Routing block information of the prefix list.
         self.cidr_blocks = cidr_blocks
-        # The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
         self.creation_time = creation_time
         # The IP version of the prefix list. Valid values:
         # 
         # - **IPV4**: IPv4.
         # - **IPV6**: IPv6.
         self.ip_version = ip_version
-        # The maximum number of entries of Classless Inter-Domain Routing in the prefix list.
+        # The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.
         self.max_entries = max_entries
         # The Alibaba Cloud account to which the prefix list belongs.
         self.owner_id = owner_id
@@ -129,14 +129,14 @@ class ListPrefixListsResponseBodyPrefixLists(DaraModel):
         self.prefix_list_status = prefix_list_status
         # The type of the prefix list.
         self.prefix_list_type = prefix_list_type
-        # The region ID of the prefix list.
+        # The ID of the region where the prefix list resides.
         self.region_id = region_id
         # The ID of the resource group to which the prefix list belongs.
         self.resource_group_id = resource_group_id
         # The sharing type of the prefix list. Valid values:
         # 
-        # - **Shared**: The prefix list is shared.
-        # - Empty: The prefix list is not shared.
+        # - **Shared**: The prefix list is a shared prefix list.
+        # - Empty: The prefix list is not a shared prefix list.
         self.share_type = share_type
         # The status of the prefix list. Valid values:
         # 
@@ -144,7 +144,7 @@ class ListPrefixListsResponseBodyPrefixLists(DaraModel):
         # - **Deleted**: The prefix list is deleted.
         # - **Modifying**: The prefix list is being modified.
         self.status = status
-        # The list of tags.
+        # The tags.
         self.tags = tags
 
     def validate(self):

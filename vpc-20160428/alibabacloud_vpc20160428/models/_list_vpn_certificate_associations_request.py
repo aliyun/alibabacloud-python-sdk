@@ -16,7 +16,7 @@ class ListVpnCertificateAssociationsRequest(DaraModel):
         region_id: str = None,
         vpn_gateway_id: List[str] = None,
     ):
-        # The list of certificate IDs.
+        # The IDs of the certificates.
         # 
         # You can query the associations between up to 20 SSL certificates and VPN gateway instances at a time.
         self.certificate_id = certificate_id
@@ -26,23 +26,23 @@ class ListVpnCertificateAssociationsRequest(DaraModel):
         # 
         # - **Signature**: signing certificate.
         self.certificate_type = certificate_type
-        # The number of entries per page. Valid values: **1** to **20**. Default value: **10**.
+        # The number of entries to return on each page. Valid values: **1** to **20**. Default value: **10**.
         self.max_results = max_results
-        # The pagination token. Valid values:
+        # The token for the next query. Valid values:
         # 
-        # - If this is the first query or no subsequent query exists, leave this parameter empty.
+        # - If this is your first query or no subsequent query is required, you do not need to specify this parameter.
         # 
-        # - If a subsequent query exists, set this parameter to the **NextToken** value returned by the previous API call.
+        # - If a subsequent query is required, set this parameter to the **NextToken** value returned by the previous API call.
         self.next_token = next_token
         # The region ID of the VPN gateway.
         # 
-        # You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+        # You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The list of VPN gateway instance IDs.
+        # The VPN gateway instance IDs.
         # 
-        # You can query the associations between up to 20 VPN gateway instances and SSL certificates at a time.
+        # You can query the attachments between up to 20 VPN gateway instances and SSL certificates at a time.
         self.vpn_gateway_id = vpn_gateway_id
 
     def validate(self):
