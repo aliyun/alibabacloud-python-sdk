@@ -1,3 +1,12 @@
+2026-12-16 Version: 3.2.0
+- Support API GetStoryboard.
+- Support API SubmitStoryboardCompose.
+- Support API SubmitStoryboardMaterialGenerate.
+- Support API SubmitStoryboardShotGenerate.
+- Support API UpdateStoryboardMaterial.
+- Support API UpdateStoryboardShot.
+
+
 2026-12-16 Version: 3.1.0
 - Support API GetVideoEnhanceJob.
 - Support API SubmitVideoEnhanceJob.

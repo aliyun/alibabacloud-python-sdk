@@ -1912,6 +1912,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_project_with_options_async(request, runtime)
 
+    def get_storyboard_with_options(
+        self,
+        request: main_models.GetStoryboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStoryboardResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStoryboard',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStoryboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_storyboard_with_options_async(
+        self,
+        request: main_models.GetStoryboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetStoryboardResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetStoryboard',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetStoryboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_storyboard(
+        self,
+        request: main_models.GetStoryboardRequest,
+    ) -> main_models.GetStoryboardResponse:
+        runtime = RuntimeOptions()
+        return self.get_storyboard_with_options(request, runtime)
+
+    async def get_storyboard_async(
+        self,
+        request: main_models.GetStoryboardRequest,
+    ) -> main_models.GetStoryboardResponse:
+        runtime = RuntimeOptions()
+        return await self.get_storyboard_with_options_async(request, runtime)
+
     def get_storyboard_task_status_with_options(
         self,
         request: main_models.GetStoryboardTaskStatusRequest,
@@ -3674,6 +3744,158 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.submit_media_comprehension_job_with_options_async(request, runtime)
 
+    def submit_storyboard_compose_with_options(
+        self,
+        request: main_models.SubmitStoryboardComposeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardComposeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.compose_params):
+            query['ComposeParams'] = request.compose_params
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardCompose',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardComposeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_storyboard_compose_with_options_async(
+        self,
+        request: main_models.SubmitStoryboardComposeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardComposeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.compose_params):
+            query['ComposeParams'] = request.compose_params
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardCompose',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardComposeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_storyboard_compose(
+        self,
+        request: main_models.SubmitStoryboardComposeRequest,
+    ) -> main_models.SubmitStoryboardComposeResponse:
+        runtime = RuntimeOptions()
+        return self.submit_storyboard_compose_with_options(request, runtime)
+
+    async def submit_storyboard_compose_async(
+        self,
+        request: main_models.SubmitStoryboardComposeRequest,
+    ) -> main_models.SubmitStoryboardComposeResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_storyboard_compose_with_options_async(request, runtime)
+
+    def submit_storyboard_material_generate_with_options(
+        self,
+        request: main_models.SubmitStoryboardMaterialGenerateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardMaterialGenerateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.generate_type):
+            query['GenerateType'] = request.generate_type
+        if not DaraCore.is_null(request.material_ids):
+            query['MaterialIds'] = request.material_ids
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardMaterialGenerate',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardMaterialGenerateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_storyboard_material_generate_with_options_async(
+        self,
+        request: main_models.SubmitStoryboardMaterialGenerateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardMaterialGenerateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.generate_type):
+            query['GenerateType'] = request.generate_type
+        if not DaraCore.is_null(request.material_ids):
+            query['MaterialIds'] = request.material_ids
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardMaterialGenerate',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardMaterialGenerateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_storyboard_material_generate(
+        self,
+        request: main_models.SubmitStoryboardMaterialGenerateRequest,
+    ) -> main_models.SubmitStoryboardMaterialGenerateResponse:
+        runtime = RuntimeOptions()
+        return self.submit_storyboard_material_generate_with_options(request, runtime)
+
+    async def submit_storyboard_material_generate_async(
+        self,
+        request: main_models.SubmitStoryboardMaterialGenerateRequest,
+    ) -> main_models.SubmitStoryboardMaterialGenerateResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_storyboard_material_generate_with_options_async(request, runtime)
+
     def submit_storyboard_script_generate_with_options(
         self,
         request: main_models.SubmitStoryboardScriptGenerateRequest,
@@ -3779,6 +4001,88 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitStoryboardScriptGenerateResponse:
         runtime = RuntimeOptions()
         return await self.submit_storyboard_script_generate_with_options_async(request, runtime)
+
+    def submit_storyboard_shot_generate_with_options(
+        self,
+        request: main_models.SubmitStoryboardShotGenerateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardShotGenerateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.params):
+            query['Params'] = request.params
+        if not DaraCore.is_null(request.shot_ids):
+            query['ShotIds'] = request.shot_ids
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardShotGenerate',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardShotGenerateResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_storyboard_shot_generate_with_options_async(
+        self,
+        request: main_models.SubmitStoryboardShotGenerateRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitStoryboardShotGenerateResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.params):
+            query['Params'] = request.params
+        if not DaraCore.is_null(request.shot_ids):
+            query['ShotIds'] = request.shot_ids
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitStoryboardShotGenerate',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitStoryboardShotGenerateResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_storyboard_shot_generate(
+        self,
+        request: main_models.SubmitStoryboardShotGenerateRequest,
+    ) -> main_models.SubmitStoryboardShotGenerateResponse:
+        runtime = RuntimeOptions()
+        return self.submit_storyboard_shot_generate_with_options(request, runtime)
+
+    async def submit_storyboard_shot_generate_async(
+        self,
+        request: main_models.SubmitStoryboardShotGenerateRequest,
+    ) -> main_models.SubmitStoryboardShotGenerateResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_storyboard_shot_generate_with_options_async(request, runtime)
 
     def submit_video_character_replace_job_with_options(
         self,
@@ -4789,3 +5093,159 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateProjectResponse:
         runtime = RuntimeOptions()
         return await self.update_project_with_options_async(request, runtime)
+
+    def update_storyboard_material_with_options(
+        self,
+        request: main_models.UpdateStoryboardMaterialRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateStoryboardMaterialResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.materials):
+            query['Materials'] = request.materials
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateStoryboardMaterial',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateStoryboardMaterialResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_storyboard_material_with_options_async(
+        self,
+        request: main_models.UpdateStoryboardMaterialRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateStoryboardMaterialResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.materials):
+            query['Materials'] = request.materials
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateStoryboardMaterial',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateStoryboardMaterialResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_storyboard_material(
+        self,
+        request: main_models.UpdateStoryboardMaterialRequest,
+    ) -> main_models.UpdateStoryboardMaterialResponse:
+        runtime = RuntimeOptions()
+        return self.update_storyboard_material_with_options(request, runtime)
+
+    async def update_storyboard_material_async(
+        self,
+        request: main_models.UpdateStoryboardMaterialRequest,
+    ) -> main_models.UpdateStoryboardMaterialResponse:
+        runtime = RuntimeOptions()
+        return await self.update_storyboard_material_with_options_async(request, runtime)
+
+    def update_storyboard_shot_with_options(
+        self,
+        request: main_models.UpdateStoryboardShotRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateStoryboardShotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.duration_seconds):
+            query['DurationSeconds'] = request.duration_seconds
+        if not DaraCore.is_null(request.shot_desc):
+            query['ShotDesc'] = request.shot_desc
+        if not DaraCore.is_null(request.shot_id):
+            query['ShotId'] = request.shot_id
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateStoryboardShot',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateStoryboardShotResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_storyboard_shot_with_options_async(
+        self,
+        request: main_models.UpdateStoryboardShotRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateStoryboardShotResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.duration_seconds):
+            query['DurationSeconds'] = request.duration_seconds
+        if not DaraCore.is_null(request.shot_desc):
+            query['ShotDesc'] = request.shot_desc
+        if not DaraCore.is_null(request.shot_id):
+            query['ShotId'] = request.shot_id
+        if not DaraCore.is_null(request.storyboard_id):
+            query['StoryboardId'] = request.storyboard_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateStoryboardShot',
+            version = '2026-07-07',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateStoryboardShotResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_storyboard_shot(
+        self,
+        request: main_models.UpdateStoryboardShotRequest,
+    ) -> main_models.UpdateStoryboardShotResponse:
+        runtime = RuntimeOptions()
+        return self.update_storyboard_shot_with_options(request, runtime)
+
+    async def update_storyboard_shot_async(
+        self,
+        request: main_models.UpdateStoryboardShotRequest,
+    ) -> main_models.UpdateStoryboardShotResponse:
+        runtime = RuntimeOptions()
+        return await self.update_storyboard_shot_with_options_async(request, runtime)

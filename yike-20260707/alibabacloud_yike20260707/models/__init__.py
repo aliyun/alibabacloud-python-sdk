@@ -74,6 +74,9 @@ from ._get_media_comprehension_job_response import GetMediaComprehensionJobRespo
 from ._get_project_request import GetProjectRequest
 from ._get_project_response_body import GetProjectResponseBody
 from ._get_project_response import GetProjectResponse
+from ._get_storyboard_request import GetStoryboardRequest
+from ._get_storyboard_response_body import GetStoryboardResponseBody
+from ._get_storyboard_response import GetStoryboardResponse
 from ._get_storyboard_task_status_request import GetStoryboardTaskStatusRequest
 from ._get_storyboard_task_status_response_body import GetStoryboardTaskStatusResponseBody
 from ._get_storyboard_task_status_response import GetStoryboardTaskStatusResponse
@@ -140,9 +143,18 @@ from ._submit_image_generation_job_response import SubmitImageGenerationJobRespo
 from ._submit_media_comprehension_job_request import SubmitMediaComprehensionJobRequest
 from ._submit_media_comprehension_job_response_body import SubmitMediaComprehensionJobResponseBody
 from ._submit_media_comprehension_job_response import SubmitMediaComprehensionJobResponse
+from ._submit_storyboard_compose_request import SubmitStoryboardComposeRequest
+from ._submit_storyboard_compose_response_body import SubmitStoryboardComposeResponseBody
+from ._submit_storyboard_compose_response import SubmitStoryboardComposeResponse
+from ._submit_storyboard_material_generate_request import SubmitStoryboardMaterialGenerateRequest
+from ._submit_storyboard_material_generate_response_body import SubmitStoryboardMaterialGenerateResponseBody
+from ._submit_storyboard_material_generate_response import SubmitStoryboardMaterialGenerateResponse
 from ._submit_storyboard_script_generate_request import SubmitStoryboardScriptGenerateRequest
 from ._submit_storyboard_script_generate_response_body import SubmitStoryboardScriptGenerateResponseBody
 from ._submit_storyboard_script_generate_response import SubmitStoryboardScriptGenerateResponse
+from ._submit_storyboard_shot_generate_request import SubmitStoryboardShotGenerateRequest
+from ._submit_storyboard_shot_generate_response_body import SubmitStoryboardShotGenerateResponseBody
+from ._submit_storyboard_shot_generate_response import SubmitStoryboardShotGenerateResponse
 from ._submit_video_character_replace_job_request import SubmitVideoCharacterReplaceJobRequest
 from ._submit_video_character_replace_job_response_body import SubmitVideoCharacterReplaceJobResponseBody
 from ._submit_video_character_replace_job_response import SubmitVideoCharacterReplaceJobResponse
@@ -176,6 +188,12 @@ from ._update_media_response import UpdateMediaResponse
 from ._update_project_request import UpdateProjectRequest
 from ._update_project_response_body import UpdateProjectResponseBody
 from ._update_project_response import UpdateProjectResponse
+from ._update_storyboard_material_request import UpdateStoryboardMaterialRequest
+from ._update_storyboard_material_response_body import UpdateStoryboardMaterialResponseBody
+from ._update_storyboard_material_response import UpdateStoryboardMaterialResponse
+from ._update_storyboard_shot_request import UpdateStoryboardShotRequest
+from ._update_storyboard_shot_response_body import UpdateStoryboardShotResponseBody
+from ._update_storyboard_shot_response import UpdateStoryboardShotResponse
 from ._batch_get_medias_response_body import BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList
 from ._batch_get_medias_response_body import BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo
 from ._batch_get_medias_response_body import BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList
@@ -242,6 +260,9 @@ from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMed
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoListMediaDynamicInfo
 from ._search_media_response_body import SearchMediaResponseBodyMediaInfoList
+from ._submit_storyboard_compose_response_body import SubmitStoryboardComposeResponseBodyArtifacts
+from ._submit_storyboard_material_generate_response_body import SubmitStoryboardMaterialGenerateResponseBodyArtifacts
+from ._submit_storyboard_shot_generate_response_body import SubmitStoryboardShotGenerateResponseBodyArtifacts
 from ._submit_video_enhance_job_response_body import SubmitVideoEnhanceJobResponseBodyArtifacts
 from ._submit_video_enhance_job_response_body import SubmitVideoEnhanceJobResponseBodyJob
 
@@ -318,6 +339,9 @@ __all__ = [
     GetProjectRequest,
     GetProjectResponseBody,
     GetProjectResponse,
+    GetStoryboardRequest,
+    GetStoryboardResponseBody,
+    GetStoryboardResponse,
     GetStoryboardTaskStatusRequest,
     GetStoryboardTaskStatusResponseBody,
     GetStoryboardTaskStatusResponse,
@@ -384,9 +408,18 @@ __all__ = [
     SubmitMediaComprehensionJobRequest,
     SubmitMediaComprehensionJobResponseBody,
     SubmitMediaComprehensionJobResponse,
+    SubmitStoryboardComposeRequest,
+    SubmitStoryboardComposeResponseBody,
+    SubmitStoryboardComposeResponse,
+    SubmitStoryboardMaterialGenerateRequest,
+    SubmitStoryboardMaterialGenerateResponseBody,
+    SubmitStoryboardMaterialGenerateResponse,
     SubmitStoryboardScriptGenerateRequest,
     SubmitStoryboardScriptGenerateResponseBody,
     SubmitStoryboardScriptGenerateResponse,
+    SubmitStoryboardShotGenerateRequest,
+    SubmitStoryboardShotGenerateResponseBody,
+    SubmitStoryboardShotGenerateResponse,
     SubmitVideoCharacterReplaceJobRequest,
     SubmitVideoCharacterReplaceJobResponseBody,
     SubmitVideoCharacterReplaceJobResponse,
@@ -420,6 +453,12 @@ __all__ = [
     UpdateProjectRequest,
     UpdateProjectResponseBody,
     UpdateProjectResponse,
+    UpdateStoryboardMaterialRequest,
+    UpdateStoryboardMaterialResponseBody,
+    UpdateStoryboardMaterialResponse,
+    UpdateStoryboardShotRequest,
+    UpdateStoryboardShotResponseBody,
+    UpdateStoryboardShotResponse,
     BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList,
     BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo,
     BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList,
@@ -486,6 +525,9 @@ __all__ = [
     SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData,
     SearchMediaResponseBodyMediaInfoListMediaDynamicInfo,
     SearchMediaResponseBodyMediaInfoList,
+    SubmitStoryboardComposeResponseBodyArtifacts,
+    SubmitStoryboardMaterialGenerateResponseBodyArtifacts,
+    SubmitStoryboardShotGenerateResponseBodyArtifacts,
     SubmitVideoEnhanceJobResponseBodyArtifacts,
     SubmitVideoEnhanceJobResponseBodyJob
 ]
