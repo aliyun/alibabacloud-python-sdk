@@ -16,9 +16,9 @@ class GetRiskListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A value of 200 indicates that the call is successful.
+        # The response code. A value of 200 indicates success.
         self.code = code
-        # The returned data.
+        # The returned result.
         self.data = data
         # The returned message.
         self.message = message
@@ -79,7 +79,7 @@ class GetRiskListResponseBodyData(DaraModel):
         risk_list: List[main_models.GetRiskListResponseBodyDataRiskList] = None,
         total: int = None,
     ):
-        # The list of threat items for the instance.
+        # The list of instance risk items.
         self.risk_list = risk_list
         # The total number of entries.
         self.total = total
@@ -138,96 +138,73 @@ class GetRiskListResponseBodyDataRiskList(DaraModel):
         type: str = None,
         value: str = None,
     ):
-        # The timestamp when the threat was created. Unit: milliseconds.
+        # The creation timestamp. Unit: milliseconds.
         self.create_time = create_time
         # The metric rating. Valid values:
-        # 
         # - A: Healthy.
-        # 
-        # - B: Suboptimal.
-        # 
+        # - B: Sub-healthy.
         # - F: Poor.
         self.grade_type = grade_type
-        # Indicates whether the instance is healthy.
-        # This is a Boolean parameter. Valid values:
-        # 
-        # - true: The instance is healthy.
-        # 
-        # - false: The instance is unhealthy.
+        # Indicates whether the instance is healthy. Valid values:
+        # - true: Healthy.
+        # - false: Unhealthy.
         self.health = health
-        # The list of instance IDs.
+        # The instance ID.
         self.instance_id = instance_id
         # The timestamp of the last alert. Unit: milliseconds.
         self.last_alarm_time = last_alarm_time
         # The risk level. Valid values:
         # 
-        # - 0: Urgent.
-        # 
+        # - 0: Critical.
         # - 1: Important.
-        # 
         # - 2: Normal.
         self.level_type = level_type
-        # The timestamp when the threat was last modified. Unit: milliseconds.
+        # The modification timestamp. Unit: milliseconds.
         self.modified_time = modified_time
-        # The name of the threat item.
+        # The name of the risk item.
         # 
         # > There are 24 types of names.
-        # >
-        # > - For more information, see the supplementary notes at the end of this document.
+        # > - Detailed descriptions are provided in the following sections.
         self.name = name
-        # The ID of the owner.
+        # The ID of the user who owns the instance.
         self.owner = owner
-        # A cascading structure. The system determines whether to nest another layer of report data based on the values of outer fields.
+        # The infinitely nested structure. The system determines whether to nest another layer of report data based on the outer-layer fields.
         self.relation_list = relation_list
-        # The recommended fix.
+        # The remediation suggestion.
         self.report_tips = report_tips
-        # The report type of the threat item. Valid values:
+        # The report type of the risk item. Valid values:
         # 
-        # - topic: Optimization is required for a specific topic.
-        # 
-        # - group: Optimization is required for a specific group.
-        # 
-        # - doc: Optimization must be performed based on a document.
-        # 
-        # - commonBuy: An upgrade or a similar operation is required for the returned threat item.
-        # 
-        # - mdsKey: You only need to fix the threat based on the suggestions in ReportTips.
+        # - topic: a specific topic that requires optimization.
+        # - group: a specific group that requires optimization.
+        # - doc: optimization is required based on the documentation.
+        # - commonBuy: the returned risk item requires operations such as specification upgrade.
+        # - mdsKey: follow the suggestions in ReportTips to fix the issue.
         self.report_type = report_type
         # The value of the report.
         # 
-        # > - If ReportType is doc, ReportValue returns the document ID. You can construct the URL to the document by replacing the ${reportValue} variable in the following URL with the returned value: <props="china">https\\://help.aliyun.com/document_detail/${reportValue}.html<props="intl">https\\://www\\.alibabacloud.com/help/document_detail/${reportValue}.html
-        # >
-        # > - If ReportType is commonBuy, an upgrade or a similar operation is required.
-        # >
-        # > - If ReportType is topic, the value of ReportValue is the name of the topic that needs to be fixed.
-        # >
-        # > - If ReportType is group, the value of ReportValue is the name of the group that needs to be fixed.
-        # >
-        # > - If ReportType is mdsKey, you only need to fix the threat based on the suggestions in ReportTips.
+        # > 
+        # > - If ReportType is set to doc, ReportValue returns a document address. You can construct the link by replacing the returned ReportValue in the following URL: <props="china">https://help.aliyun.com/document_detail/${reportValue}.html<props="intl">https://www.alibabacloud.com/help/document_detail/${reportValue}.html
+        # >- If ReportType is set to commonBuy, operations such as specification upgrade are required.
+        # >- If ReportType is set to topic, check the value of reportValue. The reportValue is the topic that has issues and requires fixing.
+        # >- If ReportType is set to group, check the value of reportValue. The reportValue is the group that has issues and requires fixing.
+        # >- If ReportType is set to mdsKey, follow the suggestions in ReportTips to fix the issue.
         self.report_value = report_value
-        # The status of the threat item. This parameter indicates whether the threat has been fixed. Valid values:
+        # The status of the risk item, which indicates whether the risk item has been fixed. Valid values:
         # 
-        # - 0: To be fixed.
-        # 
+        # - 0: Pending fix.
         # - -1: Ignored.
-        # 
         # - 1: Fixed.
         self.status = status
-        # The type of the threat item.
-        # 
-        # > There are 24 types of threats.
-        # >
-        # > - For more information, see the supplementary notes at the end of this document.
+        # The type of the risk item.
+        # > There are 24 types of risk items.
+        # > - Detailed descriptions are provided in the following sections.
         self.type = type
         # The value calculated by the system.
         # 
-        # > If ReportType is doc, check the relationList and value fields. The value field returns a number that indicates the number of topics or groups in the `relationList` field that require optimization.
-        # >
-        # > - When ReportType is commonBuy, check the value of Value. The value is a percentage.
-        # >
-        # > - When ReportType is topic, check the value of Value. The value identifies the Topic that needs to be fixed.
-        # >
-        # > - When ReportType is group, check the value of Value. The value identifies the Group that needs to be fixed.
+        # > If ReportType is set to doc, check both the relationList field and the value field. The value field returns a number that indicates how many topics or groups in the relationList field require optimization.
+        # >- If ReportType is set to commonBuy, compare the Value. The Value returns a percentage.
+        # >- If ReportType is set to topic, check the Value. The value is the topic that has issues and requires fixing.
+        # >- If ReportType is set to group, check the Value. The value is the group that has issues and requires fixing.
         self.value = value
 
     def validate(self):

@@ -17,27 +17,22 @@ class GetInstanceListRequest(DaraModel):
         series: str = None,
         tag: List[main_models.GetInstanceListRequestTag] = None,
     ):
-        # A list of instance IDs.
+        # The list of instance IDs.
         self.instance_id = instance_id
-        # The order ID. You can find the order ID on the <props="china">[Orders](https://usercenter2.aliyun.com/order/list?pageIndex=1\\&pageSize=20) page in the Billing Management console.
-        # <props="intl">[Orders](https://usercenter2-intl.aliyun.com/order/list?pageIndex=1\\&pageSize=20\\&spm=5176.12818093.top-nav.ditem-ord.36f016d0OQFmJa) page in the Billing Management console.
-        # >Notice: You cannot use an order ID to query Serverless instances.
+        # The order ID. You can obtain the order ID from <props="china">[Orders](https://usercenter2.aliyun.com/order/list?pageIndex=1&pageSize=20)<props="intl">[Order Management](https://usercenter2-intl.aliyun.com/order/list?pageIndex=1&pageSize=20&spm=5176.12818093.top-nav.ditem-ord.36f016d0OQFmJa) in Alibaba Cloud Expenses and Costs.>Notice: Serverless instances do not support querying by order ID.
         self.order_id = order_id
-        # The ID of the region where the instance is located.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group. You can view the resource group ID in the Resource Group console.
+        # The resource group ID. You can query the ID in the Resource Management console.
         self.resource_group_id = resource_group_id
-        # The instance series. You can use this parameter to filter instances. Valid values:
-        # 
+        # The instance edition identity. You can filter instances of different editions based on the edition number. Valid values:
         # - v2
-        # 
         # - v3
-        # 
         # - confluent
         self.series = series
-        # A list of tags.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -104,17 +99,17 @@ class GetInstanceListRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key.
+        # The tag key of the resource.
         # 
-        # - If you do not specify this parameter, all tag keys are matched.
+        # - If this parameter is left empty, all tag keys are matched.
         # 
-        # - The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # - The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain `http://` or `https://`.
         self.key = key
-        # The tag value.
+        # The tag value of the resource.
         # 
-        # - If you do not specify the `Key` parameter, you do not need to specify this parameter. If you leave this parameter empty, all tag values are matched.
+        # - If the tag key is empty, this parameter must be empty. If this parameter is left empty, all tag values are matched.
         # 
-        # - The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+        # - The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain `http://` or `https://`.
         self.value = value
 
     def validate(self):

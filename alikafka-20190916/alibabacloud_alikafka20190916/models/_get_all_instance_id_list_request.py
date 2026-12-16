@@ -9,7 +9,7 @@ class GetAllInstanceIdListRequest(DaraModel):
         self,
         region_id: str = None,
     ):
-        # The region ID of the instance. This parameter is reserved.
+        # The region ID of the instance. This is a reserved parameter.
         self.region_id = region_id
 
     def validate(self):

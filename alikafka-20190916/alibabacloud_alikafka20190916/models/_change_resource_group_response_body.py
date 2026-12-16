@@ -13,11 +13,11 @@ class ChangeResourceGroupResponseBody(DaraModel):
         request_id: str = None,
         success: int = None,
     ):
-        # The status code. A value of 200 indicates success.
+        # The status code. 200 indicates success.
         self.code = code
-        # The response message.
+        # The returned message.
         self.message = message
-        # The new resource group ID. You can view available resource groups in the Resource Group console.
+        # The ID of the new resource group. You can view available resource groups in the Resource Management console.
         self.new_resource_group_id = new_resource_group_id
         # The request ID.
         self.request_id = request_id

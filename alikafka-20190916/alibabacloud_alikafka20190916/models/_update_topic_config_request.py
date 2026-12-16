@@ -19,9 +19,9 @@ class UpdateTopicConfigRequest(DaraModel):
         # 
         # - You can modify the configurations of topics for Serverless instances.
         # 
-        # - For `local topics` on reserved instances, the supported keys are \\`retention.ms\\`, \\`max.message.bytes\\`, \\`message.timestamp.type\\`, and \\`message.timestamp.difference.max.ms\\`.
+        # - For `local topics` on reserved instances, the supported keys are \`retention.ms\`, \`max.message.bytes\`, \`message.timestamp.type\`, and \`message.timestamp.difference.max.ms\`.
         # 
-        # - For Serverless instances, the supported keys are \\`retention.hours\\`, \\`max.message.bytes\\`, \\`message.timestamp.type\\`, and \\`message.timestamp.difference.max.ms\\`.
+        # - For Serverless instances, the supported keys are \`retention.hours\`, \`max.message.bytes\`, \`message.timestamp.type\`, and \`message.timestamp.difference.max.ms\`.
         # 
         # This parameter is required.
         self.config = config
@@ -45,9 +45,9 @@ class UpdateTopicConfigRequest(DaraModel):
         # 
         #   - `max.message.bytes` specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.
         # 
-        #   - `message.timestamp.type` specifies the message timestamp type. \\`CreateTime\\` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \\`LogAppendTime\\` indicates the time when the message is stored on the server. Valid values: \\`CreateTime\\` and \\`LogAppendTime\\`.
+        #   - `message.timestamp.type` specifies the message timestamp type. \`CreateTime\` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \`LogAppendTime\` indicates the time when the message is stored on the server. Valid values: \`CreateTime\` and \`LogAppendTime\`.
         # 
-        #   - `message.timestamp.difference.max.ms` specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \\`message.timestamp.type\\` is set to \\`CreateTime\\` and the time difference exceeds this threshold, **the message is rejected**. This configuration does not take effect if \\`message.timestamp.type\\` is set to \\`LogAppendTime\\`.
+        #   - `message.timestamp.difference.max.ms` specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \`message.timestamp.type\` is set to \`CreateTime\` and the time difference exceeds this threshold, **the message is rejected**. This configuration does not take effect if \`message.timestamp.type\` is set to \`LogAppendTime\`.
         # 
         # - The following configurations are supported for reserved instances:
         # 
@@ -55,9 +55,9 @@ class UpdateTopicConfigRequest(DaraModel):
         # 
         #   - `max.message.bytes` specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.
         # 
-        #   - `message.timestamp.type` specifies the message timestamp type. \\`CreateTime\\` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \\`LogAppendTime\\` indicates the time when the message is stored on the server. Valid values: \\`CreateTime\\` and \\`LogAppendTime\\`.
+        #   - `message.timestamp.type` specifies the message timestamp type. \`CreateTime\` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \`LogAppendTime\` indicates the time when the message is stored on the server. Valid values: \`CreateTime\` and \`LogAppendTime\`.
         # 
-        #   - `message.timestamp.difference.max.ms` specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \\`message.timestamp.type\\` is set to \\`CreateTime\\` and the time difference exceeds this threshold, **the message is rejected**. This configuration does not take effect if \\`message.timestamp.type\\` is set to \\`LogAppendTime\\`.
+        #   - `message.timestamp.difference.max.ms` specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \`message.timestamp.type\` is set to \`CreateTime\` and the time difference exceeds this threshold, **the message is rejected**. This configuration does not take effect if \`message.timestamp.type\` is set to \`LogAppendTime\`.
         # 
         # This parameter is required.
         self.value = value

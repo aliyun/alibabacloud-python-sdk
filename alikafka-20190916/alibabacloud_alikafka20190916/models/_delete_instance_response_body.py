@@ -12,9 +12,9 @@ class DeleteInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. A value of 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message.
+        # The return message.
         self.message = message
         # The request ID.
         self.request_id = request_id

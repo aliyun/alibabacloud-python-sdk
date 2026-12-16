@@ -19,73 +19,73 @@ class DescribeAclsRequest(DaraModel):
     ):
         # The operation type. Valid values:
         # 
-        # - **Write**
+        # - **Write**: write
         # 
-        # - **Read**
-        # 
-        # - **Describe**: reads a transactional ID.
-        # 
-        # - **IdempotentWrite**: performs an idempotent write to a cluster. This value is not supported by Serverless instances. For Serverless instances, use IDEMPOTENT_WRITE.
-        # 
-        # - **IDEMPOTENT_WRITE**: performs an idempotent write to a cluster. This value is available only for Serverless instances.
-        # 
-        # - **DESCRIBE_CONFIGS**: queries configurations. This value is available only for Serverless instances.
+        # - **Read**: read
+        #  
+        # - **Describe**: read TransactionalId
+        #  
+        # - **IdempotentWrite**: idempotent write to a cluster. This value is not supported for serverless instances. For serverless instances, use IDEMPOTENT_WRITE.
+        #  
+        # - **IDEMPOTENT_WRITE**: idempotent write to a cluster. This value is available only for serverless instances.
+        #  
+        # - **DESCRIBE_CONFIGS**: query configurations. This value is available only for serverless instances.
         self.acl_operation_type = acl_operation_type
-        # The authorization method. Valid values:
+        # The authorization type. Valid values:
         # 
-        # - DENY
+        # - DENY: deny
+        # - ALLOW: allow
         # 
-        # - ALLOW
-        # 
-        # > This parameter is available only for Serverless instances.
+        # > This parameter is supported only for serverless instances.
         self.acl_permission_type = acl_permission_type
-        # The name of the resource.
+        # The resource name.
         # 
-        # - The name can be a topic name or a group name.
+        # - The name of the topic or group.
         # 
-        # - You can use an asterisk (\\*) to represent all topic names or group names.
+        # - You can use an asterisk (*) to specify all topics or groups.
         # 
-        # > * You can use an asterisk (\\*) only after you grant permissions to all resources.
+        # > 
+        # > - You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.
         # 
         # This parameter is required.
         self.acl_resource_name = acl_resource_name
-        # The match mode. Valid values:
+        # The matching mode. Valid values:
         # 
-        # - LITERAL: an exact match
+        # - LITERAL: exact match
         # 
-        # - PREFIXED: a prefix match
+        # - PREFIXED: prefix match
         self.acl_resource_pattern_type = acl_resource_pattern_type
-        # The type of the resource. Valid values:
+        # The resource type. Valid values:
         # 
         # - **Topic**
         # 
         # - **Group**
         # 
         # - **Cluster**
-        # 
         # - **TransactionalId**
         # 
         # This parameter is required.
         self.acl_resource_type = acl_resource_type
         # The source IP address.
         # 
-        # > - You can set this parameter to a specific IP address or an asterisk (\\*). An asterisk (\\*) indicates all IP addresses. CIDR blocks are not supported.
-        # >
-        # > - This parameter is available only for Serverless instances.
+        # 
+        # 
+        # >- You can specify only a specific IP address or an asterisk (*) to allow all IP addresses. CIDR blocks are not supported.
+        # > - This parameter is supported only for serverless instances.
         self.host = host
-        # The ID of the instance.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the region.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The username.
+        # - You can use an asterisk (*) to specify all users.
         # 
-        # - An asterisk (\\*) can be used to represent all users.
-        # 
-        # > * A query with an asterisk (\\*) returns authorizations only if authorization has been granted to all users.
+        # > 
+        # > - You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.
         # 
         # This parameter is required.
         self.username = username

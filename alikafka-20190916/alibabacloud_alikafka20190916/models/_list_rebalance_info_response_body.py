@@ -16,7 +16,7 @@ class ListRebalanceInfoResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A return code of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
         self.data = data
         # The returned message.

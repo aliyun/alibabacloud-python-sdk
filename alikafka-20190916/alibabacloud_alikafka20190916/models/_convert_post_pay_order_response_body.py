@@ -17,9 +17,9 @@ class ConvertPostPayOrderResponseBody(DaraModel):
         self.code = code
         # The response message.
         self.message = message
-        # The order ID.
+        # The ID of the order.
         self.order_id = order_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the call was successful.
         self.success = success

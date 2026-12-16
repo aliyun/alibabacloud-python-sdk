@@ -22,7 +22,7 @@ class GetRiskListRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The start index for paging.
+        # The start index for pagination.
         self.start_index = start_index
 
     def validate(self):

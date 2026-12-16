@@ -14,7 +14,7 @@ class CreateSaslUserResponseBody(DaraModel):
     ):
         # The status code. A value of 200 indicates success.
         self.code = code
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id

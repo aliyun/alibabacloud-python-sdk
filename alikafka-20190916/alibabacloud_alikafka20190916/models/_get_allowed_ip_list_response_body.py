@@ -16,15 +16,15 @@ class GetAllowedIpListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The allowlist.
+        # The whitelist.
         self.allowed_list = allowed_list
-        # The return code. A value of 200 indicates that the request is successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
         # The return message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -82,15 +82,15 @@ class GetAllowedIpListResponseBodyAllowedList(DaraModel):
     ):
         # The deployment type. Valid values:
         # 
-        # - **4**: Internet/VPC
+        # - **4**: Internet- and VPC-connected instance
         # 
-        # - **5**: VPC
+        # - **5**: VPC-connected instance
         # 
-        # > This field is not relevant for regular users and is intended for integration partners.
+        # >Regular users do not need to be concerned with this field. Integrator customers can refer to it for reference.
         self.deploy_type = deploy_type
-        # The Internet allowlists.
+        # The Internet whitelist.
         self.internet_list = internet_list
-        # The VPC allowlists.
+        # The VPC whitelist.
         self.vpc_list = vpc_list
 
     def validate(self):
@@ -153,13 +153,13 @@ class GetAllowedIpListResponseBodyAllowedListVpcList(DaraModel):
         security_group_id: str = None,
         user_defined_shared_security_group: bool = None,
     ):
-        # The IP address allowlist group.
+        # The IP address whitelist group.
         self.allowed_ip_group = allowed_ip_group
-        # The IP address allowlists.
+        # The IP address whitelist.
         self.allowed_ip_list = allowed_ip_list
-        # The IP address blocklists.
+        # The IP blacklist.
         self.black_iplist = black_iplist
-        # The IP address blocklist group.
+        # The IP blacklist group.
         self.black_ipmap = black_ipmap
         # The port range. Valid values:
         # 
@@ -167,7 +167,7 @@ class GetAllowedIpListResponseBodyAllowedListVpcList(DaraModel):
         self.port_range = port_range
         # The security group ID.
         self.security_group_id = security_group_id
-        # Indicates whether it is a shared security group.
+        # Indicates whether the security group is a shared security group.
         self.user_defined_shared_security_group = user_defined_shared_security_group
 
     def validate(self):
@@ -237,13 +237,13 @@ class GetAllowedIpListResponseBodyAllowedListInternetList(DaraModel):
         security_group_id: str = None,
         user_defined_shared_security_group: bool = None,
     ):
-        # The Internet IP address allowlist group.
+        # The Internet IP address whitelist group.
         self.allowed_ip_group = allowed_ip_group
-        # The Internet IP address allowlists.
+        # The Internet IP address whitelist.
         self.allowed_ip_list = allowed_ip_list
-        # The Internet IP address blocklists.
+        # The Internet IP blacklist.
         self.black_iplist = black_iplist
-        # The Internet IP address blocklist group.
+        # The Internet IP blacklist group.
         self.black_ipmap = black_ipmap
         # The port range. Valid values:
         # 
@@ -251,7 +251,7 @@ class GetAllowedIpListResponseBodyAllowedListInternetList(DaraModel):
         self.port_range = port_range
         # The security group ID.
         self.security_group_id = security_group_id
-        # Indicates whether it is a shared security group.
+        # Indicates whether the security group is a shared security group.
         self.user_defined_shared_security_group = user_defined_shared_security_group
 
     def validate(self):

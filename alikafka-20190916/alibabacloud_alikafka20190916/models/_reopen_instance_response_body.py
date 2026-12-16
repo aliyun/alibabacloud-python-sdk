@@ -12,13 +12,13 @@ class ReopenInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code. A return code of 200 indicates that the request was successful.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The returned message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the call is successful.
         self.success = success
 
     def validate(self):

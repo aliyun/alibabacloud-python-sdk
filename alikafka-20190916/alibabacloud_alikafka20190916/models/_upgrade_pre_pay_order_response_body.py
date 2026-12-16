@@ -13,15 +13,15 @@ class UpgradePrePayOrderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # A return code of 200 indicates that the request succeeded.
+        # The return code. A value of 200 indicates success.
         self.code = code
-        # The response message.
+        # The returned message.
         self.message = message
         # The order ID.
         self.order_id = order_id
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request succeeded.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):

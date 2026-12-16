@@ -16,15 +16,15 @@ class GetAutoScalingConfigurationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Status code. A return value of 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
-        # Return result.
+        # The response data.
         self.data = data
-        # Return message.
+        # The returned message.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Whether the call was successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):

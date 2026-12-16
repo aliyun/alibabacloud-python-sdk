@@ -20,7 +20,7 @@ class UpgradePrePayOrderShrinkRequest(DaraModel):
         spec_type: str = None,
         topic_quota: int = None,
     ):
-        # Configurations for the Confluent components.
+        # The configurations of Confluent components.
         self.confluent_config_shrink = confluent_config_shrink
         # The disk capacity.
         # 
@@ -28,35 +28,34 @@ class UpgradePrePayOrderShrinkRequest(DaraModel):
         # 
         # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         # 
-        # > This parameter is required for subscription instances but not for Confluent-series instances.
+        # > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
         self.disk_size = disk_size
-        # The maximum Internet traffic bandwidth.
+        # The Internet traffic.
         # 
-        # - The specified Internet traffic bandwidth must be greater than or equal to the current Internet traffic bandwidth of the instance.
+        # - The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.
         # 
         # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         # 
-        # > * If **EipModel** is set to **true**, **EipMax** must be greater than 0.
-        # >
-        # > * If **EipModel** is set to **false**, **EipMax** must be set to **0**.
+        # > - If **EipModel** is set to **true**, **EipMax** must be greater than 0.
+        # > - If **EipModel** is set to **false**, **EipMax** must be set to **0**.
         self.eip_max = eip_max
         # Specifies whether to enable Internet access. Valid values:
         # 
-        # - `true`: enables Internet access.
+        # - true: Enable Internet access.
         # 
-        # - `false`: disables Internet access.
+        # - false: Disable Internet access.
         # 
-        # > This parameter is required for subscription instances but not for Confluent-series instances.
+        # > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
         self.eip_model = eip_model
-        # The ID of the instance.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The traffic peak (not recommended).
+        # The peak traffic (not recommended).
         # 
-        # - The specified traffic peak must be greater than or equal to the current traffic peak of the instance.
+        # - The specified peak traffic must be greater than or equal to the current peak traffic of the instance.
         # 
-        # - You must specify either this parameter or `IoMaxSpec`. If you specify both, `IoMaxSpec` takes precedence. We recommend that you specify only `IoMaxSpec`.
+        # - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
         # 
         # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         self.io_max = io_max
@@ -64,41 +63,41 @@ class UpgradePrePayOrderShrinkRequest(DaraModel):
         # 
         # - The specified traffic specification must be greater than or equal to the current traffic specification of the instance.
         # 
-        # - You must specify either this parameter or `IoMax`. If you specify both, this parameter takes precedence. We recommend that you specify only this parameter.
+        # - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
         # 
         # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         # 
-        # > This parameter is required for subscription instances but not for Confluent-series instances.
+        # > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
         self.io_max_spec = io_max_spec
         # The billing method. Valid values:
         # 
-        # - **0**: subscription
+        # - **0**: Subscription
         # 
-        # - **4**: subscription for Confluent instances
+        # - **4**: Subscription for Confluent series
         self.paid_type = paid_type
         # The number of partitions (recommended).
         # 
-        # - You must specify either this parameter or `TopicQuota`. We recommend that you specify only this parameter.
+        # * You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
         # 
-        # - If you specify both `PartitionNum` and `TopicQuota`, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses `PartitionNum` to process the purchase.
+        # * If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
         # 
-        # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+        # * For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         # 
-        # > This parameter is required for subscription instances but not for Confluent-series instances.
+        # > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
         self.partition_num = partition_num
-        # The ID of the region where the instance is located.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The specification type.
+        # The edition type.
         # 
         # Valid values for ApsaraMQ for Kafka instances:
         # 
-        # - **normal**: Standard Edition (high write)
+        # - **normal**: Standard Edition (High Write)
         # 
-        # - **professional**: Professional Edition (high write)
+        # - **professional**: Professional Edition (High Write)
         # 
-        # - **professionalForHighRead**: Professional Edition (high read)
+        # - **professionalForHighRead**: Professional Edition (High Read)
         # 
         # Valid values for Confluent instances:
         # 
@@ -106,15 +105,15 @@ class UpgradePrePayOrderShrinkRequest(DaraModel):
         # 
         # - **enterprise**: Enterprise Edition
         # 
-        # You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about these specification types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+        # You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         self.spec_type = spec_type
         # The number of topics (not recommended).
         # 
-        # - You must specify either this parameter or `PartitionNum`. We recommend that you specify only `PartitionNum`.
+        # - You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
         # 
-        # - If you specify both `TopicQuota` and `PartitionNum`, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses `PartitionNum` to process the purchase.
+        # - If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
         # 
-        # - The default value of this parameter varies based on the traffic specification. You are charged additional fees if the specified value exceeds the default value.
+        # - The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.
         # 
         # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         self.topic_quota = topic_quota

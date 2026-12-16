@@ -113,7 +113,7 @@ class TagResourcesRequestTag(DaraModel):
         # 
         # - The tag value can be an empty string.
         # 
-        # - The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http\\:// or https\\://.
+        # - The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
         self.value = value
 
     def validate(self):

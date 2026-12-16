@@ -13,9 +13,9 @@ class CreatePostPayOrderResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. A value of 200 indicates success.
+        # The return code. A return code of 200 indicates success.
         self.code = code
-        # The response message.
+        # The returned message.
         self.message = message
         # The order ID.
         self.order_id = order_id

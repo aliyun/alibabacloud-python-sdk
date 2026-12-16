@@ -12,11 +12,9 @@ class ModifyScheduledScalingRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The return code.
-        # 
-        # A value of **200** indicates success.
+        # The return code. A value of **200** indicates success.
         self.code = code
-        # The prompt message of the return result.
+        # The message returned.
         self.message = message
         # Id of the request
         self.request_id = request_id

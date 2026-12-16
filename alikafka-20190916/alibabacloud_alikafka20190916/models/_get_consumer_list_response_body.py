@@ -19,14 +19,14 @@ class GetConsumerListResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # The return code. A value of 200 indicates that the call is successful.
+        # The response code. A value of 200 indicates success.
         self.code = code
         self.consumer_list = consumer_list
-        # The page number of the returned page. The minimum value is 1.
+        # The page number of the returned results. Minimum value: 1.
         self.current_page = current_page
-        # The returned message.
+        # The response message.
         self.message = message
-        # The number of entries returned per page.
+        # The number of entries per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

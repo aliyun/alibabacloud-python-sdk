@@ -20,8 +20,7 @@ class DeleteScheduledScalingRuleRequest(DaraModel):
         # This parameter is required.
         self.region_id = region_id
         # The policy name.
-        # 
-        # > Only policies that are disabled or one-time policies that have been executed can be deleted.
+        # > Only disabled policies or completed one-time policies can be deleted.
         # 
         # This parameter is required.
         self.rule_name = rule_name

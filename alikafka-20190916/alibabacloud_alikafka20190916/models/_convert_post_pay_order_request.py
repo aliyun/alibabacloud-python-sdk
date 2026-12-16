@@ -24,11 +24,11 @@ class ConvertPostPayOrderRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The billing type. Valid values:
+        # The billing method. Valid values:
         # 
-        # - **0**: subscription.
+        # - **0**: subscription
         # 
-        # - **4**: Confluent series subscription.
+        # - **4**: subscription for Confluent Edition
         self.paid_type = paid_type
         # The region ID of the instance.
         # 

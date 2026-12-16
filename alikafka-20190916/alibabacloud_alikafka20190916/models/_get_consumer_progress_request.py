@@ -16,11 +16,12 @@ class GetConsumerProgressRequest(DaraModel):
         # 
         # This parameter is required.
         self.consumer_id = consumer_id
-        # Specifies whether to hide the \\`LastTimestamp\\` parameter. The default value is false. Set this parameter to true for better performance.
+        # Specifies whether to hide LastTimestamp. Default value: false. Set this parameter to true.
         # 
-        # > - If you set this parameter to true, -1 is returned for the \\`LastTimestamp\\` parameter. Otherwise, a specific value is returned. This parameter is supported only for topics of cloud storage on provisioned instances.
-        # >
-        # > - This operation processes a large amount of data and consumes a high degree of performance. Set this parameter to true to reduce the processing time.
+        # 
+        # > 
+        # > - If this parameter is set to true, the LastTimestamp parameter in the response is returned as -1. Otherwise, the actual value is returned. This parameter is supported only for topics of the cloud storage type in reserved instances.
+        # > - This operation processes a large amount of data and consumes significant resources. Set this parameter to true to accelerate processing.
         self.hide_last_timestamp = hide_last_timestamp
         # The instance ID.
         # 

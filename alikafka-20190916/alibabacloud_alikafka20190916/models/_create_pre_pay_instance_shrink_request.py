@@ -24,7 +24,7 @@ class CreatePrePayInstanceShrinkRequest(DaraModel):
         spec_type: str = None,
         tag: List[main_models.CreatePrePayInstanceShrinkRequestTag] = None,
     ):
-        # The Confluent component configurations.
+        # The configurations of Confluent components.
         # 
         # 
         # > This parameter is required when you create a Confluent instance.
@@ -36,52 +36,52 @@ class CreatePrePayInstanceShrinkRequest(DaraModel):
         # - **5**: VPC-connected instance
         # 
         # 
-        # > When you create a Confluent instance, you cannot select the deployment type. Only the value 5 is allowed. After the purchase, you can configure whether to enable public access for each component.
+        # > If you create a Confluent instance, you cannot select the deployment type. You can only set this parameter to 5. After the purchase, you can configure whether to expose each component to the Internet.
         self.deploy_type = deploy_type
         # The disk capacity. Unit: GB.
         # 
-        # For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+        # For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         # 
-        # > This parameter is not required when you create a Confluent instance.
+        # > If you create a Confluent instance, you do not need to specify this parameter.
         self.disk_size = disk_size
         # The disk type. Valid values:
         # 
-        # - **0**: ultra cloud disk
+        # - **0**: Ultra disk
         # 
         # - **1**: SSD
         # 
-        # > This parameter is not required when you create a Confluent instance.
+        # > If you create a Confluent instance, you do not need to specify this parameter.
         self.disk_type = disk_type
         # The subscription duration. Unit: months. Default value: 1. Valid values:
         # 
         # - **Confluent instances: 1 or 12**
         # - **ApsaraMQ for Kafka instances: 1**
         self.duration = duration
-        # The Internet traffic.
+        # The Internet traffic bandwidth.
         # 
-        # - This parameter is required if **DeployType** is set to **4**.
+        # - If **DeployType** is set to **4**, this parameter is required.
         # 
-        # - For the value range, see [Pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
+        # - For the valid values, see [pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
         # 
         # 
-        # > This parameter is not required when you create a Confluent instance.
+        # > If you create a Confluent instance, you do not need to specify this parameter.
         self.eip_max = eip_max
         # The traffic specification.
         #  
         # 
-        # - For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
-        # > This parameter is not required when you create a Confluent instance.
+        # - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+        # > If you create a Confluent instance, you do not need to specify this parameter.
         self.io_max_spec = io_max_spec
-        # The billing type. Valid values:
+        # The billing method. Valid values:
         # 
-        # - **0**: subscription
+        # - **0**: Subscription
         # 
-        # - **4**: Confluent subscription
+        # - **4**: Subscription for Confluent instances
         self.paid_type = paid_type
         # The number of partitions to purchase.
         # 
-        # * For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
-        # > This parameter is not required when you create a Confluent instance.
+        # * For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+        # > If the instance is a Confluent instance, you do not need to specify this parameter.
         self.partition_num = partition_num
         # The region ID of the instance.
         # 
@@ -89,17 +89,17 @@ class CreatePrePayInstanceShrinkRequest(DaraModel):
         self.region_id = region_id
         # The resource group ID.
         # 
-        # If you do not specify this parameter, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.
+        # If you do not specify this parameter, the instance is added to the default resource group. You can view the resource group ID in the Resource Management console.
         self.resource_group_id = resource_group_id
-        # The edition type.
+        # The edition.
         # 
         # Valid values for ApsaraMQ for Kafka instances:
         # 
-        # - **normal**: Standard Edition (shared throughput for writes)
+        # - **normal**: Standard Edition (High Write)
         # 
-        # - **professional**: Professional Edition (shared throughput for writes)
+        # - **professional**: Professional Edition (High Write)
         # 
-        # - **professionalForHighRead**: Professional Edition (shared throughput for reads)
+        # - **professionalForHighRead**: Professional Edition (High Read)
         # 
         # Valid values for Confluent instances:
         # 
@@ -109,7 +109,7 @@ class CreatePrePayInstanceShrinkRequest(DaraModel):
         # 
         # For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
         self.spec_type = spec_type
-        # The tags.
+        # The list of tags.
         self.tag = tag
 
     def validate(self):
@@ -224,7 +224,7 @@ class CreatePrePayInstanceShrinkRequestTag(DaraModel):
         # 
         # - If this parameter is left empty, all tag keys are matched.
         # 
-        # - The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # - The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         # 
         # This parameter is required.
         self.key = key
@@ -232,9 +232,9 @@ class CreatePrePayInstanceShrinkRequestTag(DaraModel):
         # 
         # - N ranges from 1 to 20.
         # 
-        # - This parameter can be left empty.
+        # - The tag value can be empty.
         # 
-        # - The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+        # - The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
         self.value = value
 
     def validate(self):

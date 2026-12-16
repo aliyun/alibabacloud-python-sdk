@@ -16,14 +16,14 @@ class GetInstanceListResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates that the request is successful.
+        # The response code. A value of 200 indicates success.
         self.code = code
         self.instance_list = instance_list
         # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates if the request was successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -587,8 +587,10 @@ class GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo(
     def __init__(
         self,
         current_2open_source_version: str = None,
+        minor_version: str = None,
     ):
         self.current_2open_source_version = current_2open_source_version
+        self.minor_version = minor_version
 
     def validate(self):
         pass
@@ -601,12 +603,18 @@ class GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo(
         if self.current_2open_source_version is not None:
             result['Current2OpenSourceVersion'] = self.current_2open_source_version
 
+        if self.minor_version is not None:
+            result['MinorVersion'] = self.minor_version
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
         if m.get('Current2OpenSourceVersion') is not None:
             self.current_2open_source_version = m.get('Current2OpenSourceVersion')
+
+        if m.get('MinorVersion') is not None:
+            self.minor_version = m.get('MinorVersion')
 
         return self
 

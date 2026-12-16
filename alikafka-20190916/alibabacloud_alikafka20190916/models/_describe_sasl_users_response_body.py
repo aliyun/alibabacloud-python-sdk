@@ -16,11 +16,11 @@ class DescribeSaslUsersResponseBody(DaraModel):
         sasl_user_list: main_models.DescribeSaslUsersResponseBodySaslUserList = None,
         success: bool = None,
     ):
-        # Status code. A value of 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
-        # Response message.
+        # The returned message.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
         self.sasl_user_list = sasl_user_list
         # Indicates whether the request is successful.

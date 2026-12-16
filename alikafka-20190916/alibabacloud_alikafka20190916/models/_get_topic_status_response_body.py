@@ -16,15 +16,15 @@ class GetTopicStatusResponseBody(DaraModel):
         success: bool = None,
         topic_status: main_models.GetTopicStatusResponseBodyTopicStatus = None,
     ):
-        # Status code. A value of 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
-        # Response message.
+        # The response message.
         self.message = message
-        # Request ID.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the call was successful.
         self.success = success
-        # Topic status.
+        # The topic status.
         self.topic_status = topic_status
 
     def validate(self):
@@ -80,10 +80,10 @@ class GetTopicStatusResponseBodyTopicStatus(DaraModel):
         offset_table: main_models.GetTopicStatusResponseBodyTopicStatusOffsetTable = None,
         total_count: int = None,
     ):
-        # Generation time of the last consumed message. Unit: ms.
+        # The time when the last consumed message was generated. Unit: ms.
         self.last_time_stamp = last_time_stamp
         self.offset_table = offset_table
-        # Total number of messages.
+        # The total number of messages.
         self.total_count = total_count
 
     def validate(self):

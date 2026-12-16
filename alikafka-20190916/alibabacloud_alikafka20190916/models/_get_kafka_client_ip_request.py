@@ -15,15 +15,16 @@ class GetKafkaClientIpRequest(DaraModel):
         topic: str = None,
         type: str = None,
     ):
-        # End time.
+        # The end time of the query range. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # Consumer group ID.
+        # The consumer group ID.
         # 
-        # > This parameter is required when Type is set to byGroup.
+        # 
+        # > This parameter is required if Type is set to byGroup.
         self.group = group
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -31,21 +32,19 @@ class GetKafkaClientIpRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Start time.
+        # The start time of the query range. The value is a UNIX timestamp in milliseconds.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # Topic name.
-        # 
-        # > - This parameter is required when Type is set to byTopic.
+        # The topic name.
+        # > 
+        # >- This parameter is required if Type is set to byTopic.
         self.topic = topic
-        # The type of client IP query. You can choose from three methods.
+        # The type of client IP address to query. Valid values:
         # 
-        # - byInstance: Query client IPs for the instance within the specified time range.
-        # 
-        # - byTopic: Query client IPs for the topic within the specified time range.
-        # 
-        # - byGroup: Query client IPs for the group within the specified time range.
+        # - byInstance: Queries the client IP addresses within a specified time range for the instance. 
+        # - byTopic: Queries the client IP addresses within a specified time range for the topic.
+        # - byGroup: Queries the client IP addresses within a specified time range for the group.
         # 
         # This parameter is required.
         self.type = type

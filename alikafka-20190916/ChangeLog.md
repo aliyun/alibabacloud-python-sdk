@@ -1,3 +1,7 @@
+2026-12-16 Version: 3.0.0
+- Update API ChangeResourceGroup: update response parameters Body.Success' type has changed.
+
+
 2026-08-04 Version: 2.16.0
 - Support API BatchDeleteTopics.
 - Update API CreatePrePayInstance: add request parameters ConfluentConfig.ConfluentVersion.

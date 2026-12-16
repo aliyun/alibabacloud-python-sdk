@@ -12,7 +12,7 @@ class DeleteAclResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. A value of 200 indicates success.
+        # The status code. A value of 200 indicates success.
         self.code = code
         # The returned message.
         self.message = message

@@ -16,7 +16,7 @@ class GetConsumerProgressResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates that the request is successful.
+        # The status code. A value of 200 indicates success.
         self.code = code
         # The consumption status.
         self.consumer_progress = consumer_progress
@@ -24,7 +24,7 @@ class GetConsumerProgressResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call is successful.
+        # Indicates whether the call was successful.
         self.success = success
 
     def validate(self):
@@ -82,28 +82,21 @@ class GetConsumerProgressResponseBodyConsumerProgress(DaraModel):
         total_diff: int = None,
         state: str = None,
     ):
-        # The latest time when a message was stored. This time is calculated based on the consumer offsets of all topics in the consumer group.
-        # 
-        # > - This parameter is not supported for topics on Serverless instances or topics that use local storage on provisioned instances. In these cases, -1 is returned.
-        # >
-        # > - For topics that use cloud storage on provisioned instances, this parameter returns the message creation timestamp. This happens only after you submit the consumer offset for a consumer group that was created in the console or by an API call. If the message has no creation timestamp, -1 is returned.
+        # The maximum storage time of the message data corresponding to all consumer offsets of the group.
+        # > 
+        # > - This parameter is not supported for all topic types in serverless instances or for topics of the local storage type in reserved instances. The value is uniformly returned as -1.
+        # > - For topics of the cloud storage type in reserved instances, the creation timestamp of the corresponding message is returned only after a group created through the console or API operations submits a consumer offset. If the corresponding message does not have a creation timestamp, -1 is returned.
         self.last_timestamp = last_timestamp
         self.rebalance_info_list = rebalance_info_list
         self.topic_list = topic_list
-        # The total number of unconsumed messages in all topics. This value is the message accumulation.
+        # The total number of unconsumed messages across all topics, which is the message accumulation.
         self.total_diff = total_diff
-        # The status of the consumer group:
-        # 
+        # The consumption status of the consumer group. Valid values:
         # - UNKNOWN
-        # 
         # - PREPARING_REBALANCE
-        # 
         # - COMPLETING_REBALANCE
-        # 
         # - STABLE
-        # 
         # - DEAD
-        # 
         # - EMPTY
         self.state = state
 

@@ -12,11 +12,22 @@ class DescribeAclResourceNameRequest(DaraModel):
         instance_id: str = None,
         region_id: str = None,
     ):
-        # The matching mode. Valid values:
+        # The matching pattern. Valid values:
+        # 
+        # - LITERAL: Exact match.
+        # 
+        # - PREFIXED: Prefix match.
         # 
         # This parameter is required.
         self.acl_resource_pattern_type = acl_resource_pattern_type
-        # The resource type.
+        # The resource type. Valid values:
+        # 
+        # - **Topic**: Message topic.
+        # 
+        # - **Group**: Consumer group.
+        # 
+        # - **Cluster**: Instance.
+        # - **TransactionalId**: Transaction ID.
         # 
         # This parameter is required.
         self.acl_resource_type = acl_resource_type

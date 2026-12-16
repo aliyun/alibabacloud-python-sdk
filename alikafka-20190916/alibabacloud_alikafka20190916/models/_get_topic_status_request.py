@@ -11,13 +11,13 @@ class GetTopicStatusRequest(DaraModel):
         region_id: str = None,
         topic: str = None,
     ):
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Region ID.
+        # The region ID.
         self.region_id = region_id
-        # Topic name.
+        # The topic name.
         # 
         # This parameter is required.
         self.topic = topic

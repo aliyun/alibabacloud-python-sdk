@@ -12,25 +12,25 @@ class ModifyPartitionNumRequest(DaraModel):
         region_id: str = None,
         topic: str = None,
     ):
-        # Number of partitions to add.
+        # The number of partitions to add.
         # 
-        # - Must be greater than 0.
+        # - The value must be greater than 0.
         # 
-        # - It is recommended that the number of partitions is a multiple of 6 to reduce the risk of data skew.
+        # - Set the value to a multiple of 6 to reduce the risk of data skew.
         # 
-        # - The total number of partitions is limited to 1-360.
+        # - The total number of partitions must be between 1 and 360.
         # 
         # This parameter is required.
         self.add_partition_num = add_partition_num
-        # Instance ID.
+        # The instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # Region ID of the instance.
+        # The region ID of the instance.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # Topic name.
+        # The topic name.
         # 
         # This parameter is required.
         self.topic = topic

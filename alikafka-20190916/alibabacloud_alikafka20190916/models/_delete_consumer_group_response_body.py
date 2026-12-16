@@ -12,7 +12,7 @@ class DeleteConsumerGroupResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates success.
+        # The HTTP status code. A value of 200 indicates success.
         self.code = code
         # The response message.
         self.message = message

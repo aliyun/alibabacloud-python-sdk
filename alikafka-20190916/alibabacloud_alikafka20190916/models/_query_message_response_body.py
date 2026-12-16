@@ -16,11 +16,11 @@ class QueryMessageResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The returned code. A value of 200 indicates success.
+        # The return code. A value of 200 indicates success.
         self.code = code
         # The returned message.
         self.message = message
-        # The query results of messages.
+        # The queried messages.
         self.message_list = message_list
         # The request ID.
         self.request_id = request_id
@@ -99,7 +99,7 @@ class QueryMessageResponseBodyMessageList(DaraModel):
         value: str = None,
         value_truncated: bool = None,
     ):
-        # The checksum value.
+        # The checksum.
         self.checksum = checksum
         # The key of the message.
         self.key = key
@@ -113,22 +113,21 @@ class QueryMessageResponseBodyMessageList(DaraModel):
         self.serialized_key_size = serialized_key_size
         # The size of the serialized value. Unit: bytes.
         self.serialized_value_size = serialized_value_size
-        # The message creation time. The value is a UNIX timestamp. Unit: milliseconds.
+        # The creation time of the message. The value is a UNIX timestamp. Unit: milliseconds.
         self.timestamp = timestamp
-        # The timestamp type.
+        # The type of the message timestamp.
         self.timestamp_type = timestamp_type
         # The topic name.
         self.topic = topic
-        # The size of the truncated key message. Unit: bytes.
+        # The size of the truncated key. Unit: bytes.
         # 
-        # 
-        # > Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
-        # [For more information, refer to the documentation](https://help.aliyun.com/document_detail/113172.html).
+        # > A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
+        # [For more information, see the documentation](https://help.aliyun.com/document_detail/113172.html).
         self.truncated_key_size = truncated_key_size
-        # The size of the truncated value message. Unit: bytes.
+        # The size of the truncated value. Unit: bytes.
         # 
-        # > Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
-        # [For more information, refer to the documentation](https://help.aliyun.com/document_detail/113172.html).
+        # > A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
+        # [For more information, see the documentation](https://help.aliyun.com/document_detail/113172.html).
         self.truncated_value_size = truncated_value_size
         # The value of the message.
         self.value = value

@@ -14,7 +14,7 @@ class CreatePrePayInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The HTTP status code. A value of 200 indicates success.
+        # The HTTP status code. A status code of 200 indicates that the request is successful.
         self.code = code
         # The returned data.
         self.data = data
@@ -22,7 +22,7 @@ class CreatePrePayInstanceResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

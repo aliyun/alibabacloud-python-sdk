@@ -12,9 +12,9 @@ class EnableAutoGroupCreationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code.
+        # The return code.
         # 
-        # A value of **200** indicates success.
+        # A value of **200** indicates that the call is successful.
         self.code = code
         # The returned message.
         self.message = message

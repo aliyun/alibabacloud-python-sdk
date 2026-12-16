@@ -14,11 +14,11 @@ class CreatePostPayInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code. A value of 200 indicates success.
+        # The HTTP status code. The value 200 indicates success.
         self.code = code
         # The returned result.
         self.data = data
-        # The response message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
