@@ -64,9 +64,9 @@ class GetJobResponseBody(DaraModel):
         workspace_name: str = None,
         supported_profiling_types: str = None,
     ):
-        # The visibility of the task. Valid values:
+        # The visibility of the job. Valid values:
         # - PUBLIC: Visible to all users in this workspace.
-        # - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
+        # - PRIVATE (default): Visible only to you and administrators in this workspace.
         self.accessibility = accessibility
         # The cluster ID.
         self.cluster_id = cluster_id
@@ -78,13 +78,13 @@ class GetJobResponseBody(DaraModel):
         self.custom_envs = custom_envs
         # The list of data sources.
         self.data_sources = data_sources
-        # The description of the task.
+        # The description of the job.
         self.description = description
         # The job name.
         self.display_name = display_name
-        # The duration of the job, in seconds.
+        # The duration of the task, in seconds.
         self.duration = duration
-        # The parameters for the elastic job.
+        # The elastic job parameters.
         self.elastic_spec = elastic_spec
         # Specifies whether the debugger task is enabled.
         self.enabled_debugger = enabled_debugger
@@ -92,9 +92,9 @@ class GetJobResponseBody(DaraModel):
         self.envs = envs
         # The time when the job was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the job failed (UTC).
+        # The time when the task failed (UTC).
         self.gmt_failed_time = gmt_failed_time
-        # The job end time in UTC.
+        # The job end time (UTC).
         self.gmt_finish_time = gmt_finish_time
         # The time when the job started running (UTC).
         self.gmt_running_time = gmt_running_time
@@ -102,7 +102,7 @@ class GetJobResponseBody(DaraModel):
         self.gmt_stopped_time = gmt_stopped_time
         # The time when the job was submitted to the cluster (UTC).
         self.gmt_submitted_time = gmt_submitted_time
-        # The time when the job ended normally (UTC).
+        # The time when the job completed successfully (UTC).
         self.gmt_successed_time = gmt_successed_time
         # The job ID.
         self.job_id = job_id
@@ -110,15 +110,15 @@ class GetJobResponseBody(DaraModel):
         self.job_replica_statuses = job_replica_statuses
         # The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
         self.job_specs = job_specs
-        # The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+        # The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
         self.job_type = job_type
         # All pods running in the job.
         self.pods = pods
-        # The priority of the job. Valid values: 1 to 9.
+        # The priority of the task. Valid values: 1 to 9.
         self.priority = priority
-        # The reason code, which classifies the sub-status under the current status.
+        # The reason code, which categorizes the sub-status under the current status.
         self.reason_code = reason_code
-        # The detailed description of the reason message.
+        # The detailed description of the status.
         self.reason_message = reason_message
         # The amount of CPU resources required by the job.
         self.request_cpu = request_cpu
@@ -138,13 +138,13 @@ class GetJobResponseBody(DaraModel):
         self.restart_record = restart_record
         # The number of retries used and the maximum number of retries for the job.
         self.restart_times = restart_times
-        # The system environment variables grouped by task role.
+        # The system environment variables grouped by job role.
         self.role_system_envs = role_system_envs
         # The scheduling strategy configuration.
         self.scheduling_strategy = scheduling_strategy
         # The additional parameter settings for the job.
         self.settings = settings
-        # The job status. Valid values:
+        # The running status of the job. Valid values:
         # - Creating
         # - Queuing
         # - Bidding (currently only for Lingjun spot jobs)
@@ -161,13 +161,13 @@ class GetJobResponseBody(DaraModel):
         self.status = status
         # The historical statuses.
         self.status_history = status_history
-        # The sub-status of the job, such as the preemption retry status.
+        # The job substatus, such as the preemption retry status.
         self.sub_status = sub_status
         # The job success policy.
         self.success_policy = success_policy
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The directory where the third-party library (requirements.txt) file is located.
+        # The directory where the third-party library file (requirements.txt) is located.
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries to be installed.
         self.thirdparty_libs = thirdparty_libs
@@ -607,12 +607,12 @@ class GetJobResponseBodyUserVpc(DaraModel):
         switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The default route. This parameter is valid only for general compute resources. Valid values:
+        # The default routing. This parameter is valid only for general compute resources. Valid values:
         # 
-        # eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-        # eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+        # eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+        # eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
         self.default_route = default_route
-        # The extended CIDR blocks. Example: 192.168.0.1/24.
+        # The extended CIDR block. Example: 192.168.0.1/24.
         self.extended_cidrs = extended_cidrs
         # The ID of the user security group.
         self.security_group_id = security_group_id
@@ -676,14 +676,16 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         restart_duration_in_sec: int = None,
         restart_fail_reason: str = None,
         restart_level_type: str = None,
+        restart_pods: List[str] = None,
+        restart_roles: List[str] = None,
         restart_status: str = None,
         trigger_id: str = None,
     ):
-        # The fault information list.
+        # The error message list.
         self.detail_error_info_list = detail_error_info_list
         # The number of job restarts.
         self.job_restart_count = job_restart_count
-        # The occurrence phase.
+        # The phase in which the event occurred.
         self.occur_phase = occur_phase
         # The time when the event occurred.
         self.occur_time = occur_time
@@ -693,8 +695,12 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         self.restart_duration_in_sec = restart_duration_in_sec
         # The reason for the restart failure.
         self.restart_fail_reason = restart_fail_reason
-        # The restart level, which can be a pod-level restart or a job-level restart.
+        # The restart level (Pod-level restart or job-level restart).
         self.restart_level_type = restart_level_type
+        # The list of instance names that are individually rebuilt by Pod in the same recovery batch.
+        self.restart_pods = restart_pods
+        # The list of role names that are rebuilt as a whole group by role in the current recovery batch.
+        self.restart_roles = restart_roles
         # The restart status.
         self.restart_status = restart_status
         # TriggerID
@@ -737,6 +743,12 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         if self.restart_level_type is not None:
             result['RestartLevelType'] = self.restart_level_type
 
+        if self.restart_pods is not None:
+            result['RestartPods'] = self.restart_pods
+
+        if self.restart_roles is not None:
+            result['RestartRoles'] = self.restart_roles
+
         if self.restart_status is not None:
             result['RestartStatus'] = self.restart_status
 
@@ -774,6 +786,12 @@ class GetJobResponseBodyRestartRecord(DaraModel):
         if m.get('RestartLevelType') is not None:
             self.restart_level_type = m.get('RestartLevelType')
 
+        if m.get('RestartPods') is not None:
+            self.restart_pods = m.get('RestartPods')
+
+        if m.get('RestartRoles') is not None:
+            self.restart_roles = m.get('RestartRoles')
+
         if m.get('RestartStatus') is not None:
             self.restart_status = m.get('RestartStatus')
 
@@ -803,7 +821,7 @@ class GetJobResponseBodyRestartRecordDetailErrorInfoList(DaraModel):
         self.detail_error_msg = detail_error_msg
         # The error code.
         self.error_code = error_code
-        # The fault information.
+        # The error message.
         self.error_msg = error_msg
         # The error source.
         self.error_source = error_source
@@ -905,7 +923,7 @@ class GetJobResponseBodyPods(DaraModel):
         self.duration = duration
         # The time when the pod was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the pod finished running (UTC).
+        # The time when the pod finished (UTC).
         self.gmt_finish_time = gmt_finish_time
         # The time when the pod was started (UTC).
         self.gmt_start_time = gmt_start_time
@@ -931,7 +949,7 @@ class GetJobResponseBodyPods(DaraModel):
         # - Failed
         # - Unknown
         self.status = status
-        # The sub-status of the pod, such as the preemption status. Valid values:
+        # The pod substatus, such as the preemption status. Valid values:
         # - Normal
         # - Evicted
         self.sub_status = sub_status
@@ -1083,7 +1101,7 @@ class GetJobResponseBodyPodsHistoryPods(DaraModel):
         self.duration = duration
         # The time when the pod was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the pod finished running (UTC).
+        # The time when the pod finished (UTC).
         self.gmt_finish_time = gmt_finish_time
         # The time when the pod was started (UTC).
         self.gmt_start_time = gmt_start_time
@@ -1101,7 +1119,7 @@ class GetJobResponseBodyPodsHistoryPods(DaraModel):
         self.resource_type = resource_type
         # The pod status.
         self.status = status
-        # The sub-status of the pod, such as the preemption status. Valid values:
+        # The pod substatus, such as the preemption status. Valid values:
         # - Normal
         # - Evicted
         self.sub_status = sub_status
@@ -1225,9 +1243,9 @@ class GetJobResponseBodyDataSources(DaraModel):
     ):
         # The ID of the data source.
         self.data_source_id = data_source_id
-        # The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+        # The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
         self.mount_path = mount_path
-        # The URI of the data source.
+        # The path of the data source.
         self.uri = uri
 
     def validate(self):

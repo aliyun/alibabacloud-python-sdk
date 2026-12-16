@@ -15,12 +15,19 @@ class LogInfo(DaraModel):
         source: str = None,
         time: str = None,
     ):
+        # The text content of the log.
         self.content = content
+        # The ID of the log, which is used to retrieve the related context.
         self.id = id
+        # Indicates whether the log is truncated. A value of true indicates that the log is truncated. A value of false indicates that the log is not truncated.
         self.is_truncated = is_truncated
+        # The ID of the pod to which the log belongs.
         self.pod_id = pod_id
+        # The UID of the pod to which the log belongs.
         self.pod_uid = pod_uid
+        # The source of the log.
         self.source = source
+        # The timestamp of the log in UTC.
         self.time = time
 
     def validate(self):

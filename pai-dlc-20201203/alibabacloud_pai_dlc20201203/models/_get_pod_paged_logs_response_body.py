@@ -26,7 +26,7 @@ class GetPodPagedLogsResponseBody(DaraModel):
     ):
         # The name of the container used to filter logs.
         self.container = container
-        # The container information that may be associated with the node.
+        # The information about the containers that may be involved in the node.
         self.container_info = container_info
         # The end time of the current log query. The time is in UTC.
         self.end_time = end_time
@@ -34,18 +34,17 @@ class GetPodPagedLogsResponseBody(DaraModel):
         self.job_id = job_id
         # The offset of the last log entry in the current query.
         self.latest_log_offset = latest_log_offset
-        # The list of DLC job logs returned in this query.
+        # The list of DLC job logs returned in the current query.
         self.logs = logs
         # The number of log lines returned in the current query.
         self.max_lines = max_lines
-        # The ID of the pod that generates the logs to be queried.
+        # The ID of the task node to which the queried logs belong.
         self.pod_id = pod_id
         # The list of requested pod UIDs.
         self.pod_uids = pod_uids
         # The request ID used for troubleshooting and diagnostics.
         self.request_id = request_id
         # Specifies whether the logs are sorted in descending order. Valid values:
-        # 
         # - **true**: The logs are sorted in descending order.
         # - **false**: The logs are sorted in ascending order.
         self.reverse = reverse

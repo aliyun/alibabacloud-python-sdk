@@ -84,7 +84,7 @@ class JobItem(DaraModel):
         self.credential_config = credential_config
         # The list of all datasource configs used by the job.
         self.data_sources = data_sources
-        # The display name of the job.
+        # The job name.
         self.display_name = display_name
         # The job runtime in seconds.
         self.duration = duration
@@ -96,7 +96,7 @@ class JobItem(DaraModel):
         self.enabled_debugger = enabled_debugger
         # The environment variables injected when the job runs.
         self.envs = envs
-        # The time when the job was created, in UTC format.
+        # The time when the job was created, in UTC.
         self.gmt_create_time = gmt_create_time
         # The job failure time (UTC).
         self.gmt_failed_time = gmt_failed_time
@@ -104,13 +104,13 @@ class JobItem(DaraModel):
         self.gmt_finish_time = gmt_finish_time
         # The job modification time (UTC).
         self.gmt_modified_time = gmt_modified_time
-        # The time when the job started to run, in UTC format.
+        # The time when the job started to run, in UTC.
         self.gmt_running_time = gmt_running_time
         # The job stop time (UTC).
         self.gmt_stopped_time = gmt_stopped_time
-        # The time when the job was submitted, in UTC format.
+        # The time when the job was submitted, in UTC.
         self.gmt_submitted_time = gmt_submitted_time
-        # The time when the job was successfully completed, in UTC format.
+        # The time when the job was successfully completed, in UTC.
         self.gmt_successed_time = gmt_successed_time
         # Indicates whether the job is deleted.
         self.is_deleted = is_deleted
@@ -159,7 +159,7 @@ class JobItem(DaraModel):
         self.resource_level = resource_level
         # The name of the resource where the job runs.
         self.resource_name = resource_name
-        # The resource quota name.
+        # The name of the resource quota.
         self.resource_quota_name = resource_quota_name
         # The resource type. Valid values include ECS, Lingjun, and ACS.
         self.resource_type = resource_type
@@ -167,7 +167,7 @@ class JobItem(DaraModel):
         self.restart_times = restart_times
         # The number of retries configured for the job.
         self.retry_count = retry_count
-        # The job scheduling strategy.
+        # The scheduling strategy for the job.
         self.scheduling_strategy = scheduling_strategy
         # The additional job parameters.
         self.settings = settings
@@ -175,9 +175,9 @@ class JobItem(DaraModel):
         # - Succeeded
         # - Failed
         self.status = status
-        # The job status transition information.
+        # The status history of the job.
         self.status_history = status_history
-        # The job substatus, such as the preemption retry status.
+        # The sub-status of the job, such as the preemption retry status.
         self.sub_status = sub_status
         # The job success policy.
         self.success_policy = success_policy
@@ -189,13 +189,13 @@ class JobItem(DaraModel):
         self.template_name = template_name
         # The tenant ID.
         self.tenant_id = tenant_id
-        # The directory where the requirements.txt file for third-party libraries is located.
+        # The directory where the requirements.txt file is located.
         self.thirdparty_lib_dir = thirdparty_lib_dir
         # The list of third-party Python libraries installed before the job runs.
         self.thirdparty_libs = thirdparty_libs
-        # Specifies whether the job uses idle resources.
+        # Specifies whether the job uses oversold resources.
         self.use_oversold_resource = use_oversold_resource
-        # The startup command run by each node of the job.
+        # The startup command run on each node of the job.
         self.user_command = user_command
         # The UID of the user to whom the job belongs.
         self.user_id = user_id
@@ -203,7 +203,7 @@ class JobItem(DaraModel):
         self.user_script = user_script
         # The user VPC.
         self.user_vpc = user_vpc
-        # The username of the user who submitted the job.
+        # The username of the job submitter.
         self.username = username
         # The working directory.
         self.working_dir = working_dir
@@ -675,8 +675,8 @@ class JobItemUserVpc(DaraModel):
         vpc_id: str = None,
     ):
         # The default routing. Valid values:
-        # - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-        # - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+        # - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+        # - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
         self.default_route = default_route
         # The extended CIDR blocks to connect.
         self.extended_cidrs = extended_cidrs

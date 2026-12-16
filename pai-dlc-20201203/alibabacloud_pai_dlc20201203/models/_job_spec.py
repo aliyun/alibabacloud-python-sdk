@@ -28,6 +28,7 @@ class JobSpec(DaraModel):
         quota_id: str = None,
         resource_config: main_models.ResourceConfig = None,
         restart_policy: str = None,
+        restart_scope: str = None,
         service_spec: main_models.ServiceSpec = None,
         spot_spec: main_models.SpotSpec = None,
         startup_dependencies: List[main_models.StartupDependency] = None,
@@ -36,29 +37,29 @@ class JobSpec(DaraModel):
         use_spot_instance: bool = None,
         user_command: str = None,
     ):
-        # The specified node scheduling configuration.
+        # The designated node scheduling configuration.
         self.assign_node_spec = assign_node_spec
-        # The auto scaling configuration.
+        # The automatic scaling configuration.
         self.auto_scaling_spec = auto_scaling_spec
         # Specifies whether to consider this role when determining job success. This parameter takes effect only when the success policy is set to Partial.
         self.consider_in_success_policy = consider_in_success_policy
         # The GPU driver version used by the job.
         self.driver = driver
-        # The hardware specifications of the worker. For a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
+        # The hardware specifications of the worker. For a detailed list of specifications, refer to [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
         self.ecs_spec = ecs_spec
-        # The list of candidate instance types for this role to participate in elastic spot bidding.
+        # The list of candidate instance specifications for elastic spot bidding for this role.
         self.elastic_spot_specs = elastic_spot_specs
         # The additional pod configuration.
         self.extra_pod_spec = extra_pod_spec
         # The hypernode scheduling configuration for this role.
         self.hyper_node_scheduling_config = hyper_node_scheduling_config
-        # The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a public third-party image.
+        # The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a third-party public image.
         self.image = image
         # The private image configuration.
         self.image_config = image_config
-        # **[Deprecated]** This field is misspelled and deprecated.
+        # **[Deprecated]** This field is deprecated due to a spelling error.
         self.is_cheif = is_cheif
-        # Specifies whether this role is the chief role. Only one chief role is allowed.
+        # Specifies whether this role is the Chief role. Only one Chief role is allowed.
         self.is_chief = is_chief
         # The list of local mount configurations.
         self.local_mount_specs = local_mount_specs
@@ -72,6 +73,12 @@ class JobSpec(DaraModel):
         self.resource_config = resource_config
         # The restart policy. Valid values: Always, Never, OnFailure, and ExitCode.
         self.restart_policy = restart_policy
+        # Applies only to asynchronous CustomJobs. Valid values:
+        # - Pod: Rebuilds only the failed pod.
+        # - Role: Rebuilds all pods of the failed role.
+        # - Job: Rebuilds the entire job.
+        # If you do not specify this parameter, the job-level recovery behavior is used.
+        self.restart_scope = restart_scope
         # The service configuration.
         self.service_spec = service_spec
         # The spot instance configuration.
@@ -80,7 +87,7 @@ class JobSpec(DaraModel):
         self.startup_dependencies = startup_dependencies
         # The system cloud disk configuration for the job replicas.
         self.system_disk = system_disk
-        # The type is closely related to the job type. Different job types support different worker types.
+        # The type. The type is closely related to the job type. Different job types support different worker types.
         # 
         # - **TFJob**: Supports Chief, PS, Worker, Evaluator, and GraphLearn.
         # 
@@ -91,7 +98,7 @@ class JobSpec(DaraModel):
         # - **ElasticBatch**: Supports Worker and Master.
         # - **RayJob**: Supports Head, Worker, and Worker[-xxx].
         # 
-        # The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.
+        # The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.
         self.type = type
         # Specifies whether to use spot instances.
         self.use_spot_instance = use_spot_instance
@@ -193,6 +200,9 @@ class JobSpec(DaraModel):
         if self.restart_policy is not None:
             result['RestartPolicy'] = self.restart_policy
 
+        if self.restart_scope is not None:
+            result['RestartScope'] = self.restart_scope
+
         if self.service_spec is not None:
             result['ServiceSpec'] = self.service_spec.to_map()
 
@@ -285,6 +295,9 @@ class JobSpec(DaraModel):
 
         if m.get('RestartPolicy') is not None:
             self.restart_policy = m.get('RestartPolicy')
+
+        if m.get('RestartScope') is not None:
+            self.restart_scope = m.get('RestartScope')
 
         if m.get('ServiceSpec') is not None:
             temp_model = main_models.ServiceSpec()

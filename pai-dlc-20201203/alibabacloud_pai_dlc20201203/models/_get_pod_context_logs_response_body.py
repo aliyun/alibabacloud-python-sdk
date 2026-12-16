@@ -19,9 +19,9 @@ class GetPodContextLogsResponseBody(DaraModel):
         self.job_id = job_id
         # The list of DLC job logs returned by this query.
         self.logs = logs
-        # The ID of the node to which the log to be queried belongs.
+        # The ID of the task node to which the log to be queried belongs.
         self.pod_id = pod_id
-        # The ID of the request.
+        # The ID of the request, which is used for diagnostics and troubleshooting.
         self.request_id = request_id
 
     def validate(self):

@@ -17,13 +17,13 @@ class UpdateJobTemplateRequest(DaraModel):
         template_name: str = None,
         version: int = None,
     ):
-        # The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated separately.
+        # The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated independently.
         self.constraints = constraints
         # The configuration content of the task template. It supports all parameter fields of the CreateJob operation and must be passed in JSON format. A new version is created when this parameter is provided.
         self.content = content
         # The description of the task template.
         self.description = description
-        # The user-defined key-value metadata.
+        # The user-defined key-value pair metadata.
         self.metadata = metadata
         # Specifies whether to set the new version as the default version when a new version is created.
         self.set_as_default = set_as_default

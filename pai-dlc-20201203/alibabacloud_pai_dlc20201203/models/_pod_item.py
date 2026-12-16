@@ -27,7 +27,7 @@ class PodItem(DaraModel):
     ):
         # The time when the pod was created (UTC).
         self.gmt_create_time = gmt_create_time
-        # The time when the pod was completed (UTC).
+        # The time when the pod finished (UTC).
         self.gmt_finish_time = gmt_finish_time
         # The time when the pod was started (UTC).
         self.gmt_start_time = gmt_start_time
@@ -41,17 +41,17 @@ class PodItem(DaraModel):
         self.pod_id = pod_id
         # The IP address of the pod.
         self.pod_ip = pod_ip
-        # The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.
+        # The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.
         self.pod_ips = pod_ips
         # Pod Uid
         self.pod_uid = pod_uid
-        # The status of the pod.
+        # The pod status.
         self.status = status
         # The substatus of the pod.
         self.sub_status = sub_status
-        # The type of the pod.
+        # The pod type.
         self.type = type
-        # The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
+        # The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
         self.supported_profiling_types = supported_profiling_types
 
     def validate(self):

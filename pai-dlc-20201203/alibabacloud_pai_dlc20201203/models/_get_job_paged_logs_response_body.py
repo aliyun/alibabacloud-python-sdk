@@ -23,31 +23,31 @@ class GetJobPagedLogsResponseBody(DaraModel):
         start_time: str = None,
         total_logs_count: int = None,
     ):
-        # The container information associated with the node.
+        # The information about the containers that may be associated with the node.
         self.container_info = container_info
         # The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
         self.containers = containers
-        # The end time of the current log query. The time is in UTC.
+        # The end time of the log query. The time is in UTC.
         self.end_time = end_time
         # The job ID.
         self.job_id = job_id
-        # The offset of the last log entry in the current query.
+        # The offset of the last log entry in this query.
         self.latest_log_offset = latest_log_offset
         # The list of DLC job logs returned in this query.
         self.logs = logs
-        # The number of logs returned in the current query.
+        # The number of logs returned in this query.
         self.max_lines = max_lines
         # The list of requested pod IDs.
         self.pods = pods
-        # The request ID, which is used for diagnostics and troubleshooting.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the logs are sorted in descending order. Valid values:
+        # Specifies whether the logs are sorted in descending order. Valid values:
         # - **true**: The logs are sorted in descending order.
         # - **false**: The logs are sorted in ascending order.
         self.reverse = reverse
         # The start time of the aggregated logs. The time is in UTC.
         self.start_time = start_time
-        # The total number of aggregated log entries that match the current query.
+        # The total number of aggregated logs that match this query.
         self.total_logs_count = total_logs_count
 
     def validate(self):

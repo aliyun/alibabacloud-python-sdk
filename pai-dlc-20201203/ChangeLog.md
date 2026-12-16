@@ -1,3 +1,8 @@
+2026-12-16 Version: 1.14.3
+- Update API GetJob: add response parameters Body.RestartRecord.$.RestartPods.
+- Update API GetJob: add response parameters Body.RestartRecord.$.RestartRoles.
+
+
 2026-12-11 Version: 1.14.2
 - Update API GetJob: add response parameters Body.SuccessPolicy.
 

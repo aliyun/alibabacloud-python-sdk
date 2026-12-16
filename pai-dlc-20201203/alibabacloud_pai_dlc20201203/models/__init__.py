@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ._aimaster_message import AIMasterMessage
+from ._access_denied_detail import AccessDeniedDetail
 from ._agent_platform_job import AgentPlatformJob
 from ._agent_sandbox_info import AgentSandboxInfo
 from ._aliyun_accounts import AliyunAccounts
@@ -52,6 +53,11 @@ from ._metric import Metric
 from ._model_config import ModelConfig
 from ._model_template import ModelTemplate
 from ._node_metric import NodeMetric
+from ._pai_dashboard import PaiDashboard
+from ._pai_dashboard_import_mount import PaiDashboardImportMount
+from ._pai_dashboard_import_mount_input import PaiDashboardImportMountInput
+from ._pai_dashboard_import_mount_summary import PaiDashboardImportMountSummary
+from ._pai_dashboard_pod_resources import PaiDashboardPodResources
 from ._pod_item import PodItem
 from ._pod_metric import PodMetric
 from ._pod_network_interface import PodNetworkInterface
@@ -328,6 +334,7 @@ from ._tag_resources_request import TagResourcesRequestTag
 
 __all__ = [
     AIMasterMessage,
+    AccessDeniedDetail,
     AgentPlatformJob,
     AgentSandboxInfo,
     AliyunAccounts,
@@ -377,6 +384,11 @@ __all__ = [
     ModelConfig,
     ModelTemplate,
     NodeMetric,
+    PaiDashboard,
+    PaiDashboardImportMount,
+    PaiDashboardImportMountInput,
+    PaiDashboardImportMountSummary,
+    PaiDashboardPodResources,
     PodItem,
     PodMetric,
     PodNetworkInterface,
