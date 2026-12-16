@@ -1,3 +1,8 @@
+2026-12-16 Version: 9.8.1
+- Update API CreateBatchConsumer: add request parameters ExpireTime.
+- Update API CreateBatchConsumer: add request parameters Points.
+
+
 2026-12-15 Version: 9.8.0
 - Support API DescribeDBClusterBranches.
 

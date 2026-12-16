@@ -17,7 +17,7 @@ class ItemsEngineConfigsValue(DaraModel):
         self.command_preview = command_preview
         # The explicitly overridden model startup command. This parameter is empty if not configured.
         self.direct_command = direct_command
-        # The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.
+        # The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.
         self.model_params = model_params
 
     def validate(self):

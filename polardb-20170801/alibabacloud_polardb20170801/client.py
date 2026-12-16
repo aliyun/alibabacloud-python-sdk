@@ -5016,8 +5016,12 @@ class Client(OpenApiClient):
             query['CreditToken'] = request.credit_token
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.expire_time):
+            query['ExpireTime'] = request.expire_time
         if not DaraCore.is_null(request.gw_cluster_id):
             query['GwClusterId'] = request.gw_cluster_id
+        if not DaraCore.is_null(request.points):
+            query['Points'] = request.points
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(
@@ -5056,8 +5060,12 @@ class Client(OpenApiClient):
             query['CreditToken'] = request.credit_token
         if not DaraCore.is_null(request.description):
             query['Description'] = request.description
+        if not DaraCore.is_null(request.expire_time):
+            query['ExpireTime'] = request.expire_time
         if not DaraCore.is_null(request.gw_cluster_id):
             query['GwClusterId'] = request.gw_cluster_id
+        if not DaraCore.is_null(request.points):
+            query['Points'] = request.points
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         req = open_api_util_models.OpenApiRequest(

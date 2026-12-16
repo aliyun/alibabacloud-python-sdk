@@ -79,19 +79,19 @@ class DescribeModelClassListResponseBodyItems(DaraModel):
         self.class_code = class_code
         # The number of CPU cores for the specification.
         self.cpu = cpu
-        # The default model capacity for the specification.
+        # The default model capacity of the specification.
         self.default_capacity = default_capacity
         # The default inference engine used for the specification.
         self.default_engine = default_engine
         # The startup configurations indexed by inference engine name.
         self.engine_configs = engine_configs
-        # The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.
+        # The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.
         self.hourly_converted_price = hourly_converted_price
         # The memory size of the specification, in GB.
         self.memory_class = memory_class
-        # The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.
+        # The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.
         self.monthly_discount_price = monthly_discount_price
-        # The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.
+        # The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.
         self.monthly_original_price = monthly_original_price
         # The list of inference engines supported by the specification.
         self.supported_engines = supported_engines
