@@ -20,7 +20,7 @@ class CreateCloudResourceShrinkRequest(DaraModel):
     ):
         # The ID of the WAF instance.
         # 
-        # > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of your WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -42,7 +42,7 @@ class CreateCloudResourceShrinkRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The list of tags. A maximum of 20 tags can be specified.
+        # The list of tags. You can add up to 20 tags.
         self.tag = tag
 
     def validate(self):

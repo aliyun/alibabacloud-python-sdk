@@ -13,9 +13,9 @@ class DescribeResourceLogDeliveryStatusResponseBody(DaraModel):
         log_configs: List[main_models.DescribeResourceLogDeliveryStatusResponseBodyLogConfigs] = None,
         request_id: str = None,
     ):
-        # The log forwarding configurations for the protected objects.
+        # The list of log delivery configurations for protected objects.
         self.log_configs = log_configs
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -60,20 +60,20 @@ class DescribeResourceLogDeliveryStatusResponseBodyLogConfigs(DaraModel):
         resource: str = None,
         status: bool = None,
     ):
-        # The name of the log forwarding configuration.
+        # The name of the log delivery configuration.
         self.delivery_name = delivery_name
-        # The log forwarding type for the protected object. Valid values:
+        # The log delivery type of the protected object. Valid values:
         # 
-        # - **syslog**: syslog service.
-        # - **kafka**: Kafka service.
+        # - **syslog**: delivers logs to a syslog service.
+        # - **kafka**: delivers logs to a Kafka service.
         self.delivery_type = delivery_type
         # The protected object.
         self.resource = resource
         # The log delivery status of the protected object. Valid values:
         # 
-        # - **true**: Enabled.
+        # - **true**: enabled.
         # 
-        # - **false**: shutdown.
+        # - **false**: disabled.
         self.status = status
 
     def validate(self):

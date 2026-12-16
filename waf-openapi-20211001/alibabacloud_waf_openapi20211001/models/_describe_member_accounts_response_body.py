@@ -13,9 +13,9 @@ class DescribeMemberAccountsResponseBody(DaraModel):
         account_infos: List[main_models.DescribeMemberAccountsResponseBodyAccountInfos] = None,
         request_id: str = None,
     ):
-        # The information about the member accounts.
+        # The information about the queried member accounts.
         self.account_infos = account_infos
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -67,15 +67,15 @@ class DescribeMemberAccountsResponseBodyAccountInfos(DaraModel):
         self.account_name = account_name
         # The status of the member accounts. Valid values:
         # 
-        # - **enabled**: The member accounts is managed.
+        # - **enabled**: The member accounts are managed.
         # 
-        # - **disabled**: The member accounts is not managed.
+        # - **disabled**: The member accounts are not managed.
         # 
-        # - **disabling**: The member accounts is being deleted.
+        # - **disabling**: The member accounts are being deleted.
         self.account_status = account_status
         # The description of the member accounts.
         self.description = description
-        # The time when the member accounts was added.
+        # The time when the member accounts were added.
         self.gmt_create = gmt_create
 
     def validate(self):

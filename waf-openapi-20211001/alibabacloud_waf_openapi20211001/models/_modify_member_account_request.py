@@ -14,13 +14,13 @@ class ModifyMemberAccountRequest(DaraModel):
         resource_manager_resource_group_id: str = None,
         source_ip: str = None,
     ):
-        # The description of the WAF member accounts. The value is 1 to 256 characters in length and can contain Chinese characters, letters, digits, periods (.), underscores (_), hyphens (-), and asterisks (*).
+        # The description of the WAF member accounts. The description must be 1 to 256 characters in length, and can contain Chinese characters, letters, digits, periods (.), underscores (_), hyphens (-), and asterisks (*).
         # 
         # This parameter is required.
         self.description = description
         # The ID of the WAF instance.
         # 
-        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -28,7 +28,7 @@ class ModifyMemberAccountRequest(DaraModel):
         # 
         # This parameter is required.
         self.member_account_id = member_account_id
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
         # - **cn-hangzhou**: the Chinese mainland.
         # 
@@ -36,7 +36,7 @@ class ModifyMemberAccountRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the IP address.
         self.source_ip = source_ip
 
     def validate(self):

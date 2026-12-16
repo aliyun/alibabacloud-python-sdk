@@ -1,3 +1,7 @@
+2026-12-16 Version: 7.10.4
+- Update API ModifyUserWafLogStatus: add response parameters Body.Project.
+
+
 2026-12-04 Version: 7.10.3
 - Update API CreatePostpaidInstance: add request parameters SaleSpec.
 - Update API DescribeCommonLogFields: add response parameters Body.LogFieldList.$.LogKeyStatus.

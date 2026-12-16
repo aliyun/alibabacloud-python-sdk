@@ -17,15 +17,15 @@ class CreateMemberAccountsRequest(DaraModel):
     ):
         # Instance ID of the WAF instance.
         # 
-        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of your current WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to view instance ID of your WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The list of WAF member account IDs to manage. You can add up to 10 member accounts at a time.
+        # The IDs of the WAF member accounts to be managed. You can add up to 10 member accounts at a time.
         # 
         # This parameter is required.
         self.member_account_ids = member_account_ids
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
         # - **cn-hangzhou**: the Chinese mainland.
         # 
@@ -33,7 +33,7 @@ class CreateMemberAccountsRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
         self.source_ip = source_ip
 
     def validate(self):

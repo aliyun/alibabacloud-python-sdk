@@ -17,41 +17,41 @@ class ModifyApisecLogDeliveryRequest(DaraModel):
     ):
         # The log subscription type. Valid values:
         # 
-        # - **risk**: risk information.
-        # - **event**: attack event information.
-        # - **asset**: asset information.
+        # - **risk**: risk information
+        # - **event**: attack event information
+        # - **asset**: asset information
         # 
         # This parameter is required.
         self.assert_key = assert_key
         # Instance ID of the WAF instance.
         # 
-        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the current WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The region ID for log storage.
+        # The ID of the log storage region.
         # 
-        # > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query available log storage regions.
+        # > You can invoke the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query the active log storage regions for the user.
         # 
         # This parameter is required.
         self.log_region_id = log_region_id
         # The name of the SLS Logstore.
         # 
-        # > You can call the [DescribeApisecSlsLogStores](https://help.aliyun.com/document_detail/2932935.html) operation to query available Logstores.
+        # > You can call the [DescribeApisecSlsLogStores](https://help.aliyun.com/document_detail/2932935.html) operation to query the available Logstores.
         # 
         # This parameter is required.
         self.log_store_name = log_store_name
         # The name of the SLS project.
         # 
-        # > You can call the [DescribeApisecSlsProjects](https://help.aliyun.com/document_detail/2932936.html) operation to query available projects.
+        # > You can call the [DescribeApisecSlsProjects](https://help.aliyun.com/document_detail/2932936.html) operation to query the available projects.
         # 
         # This parameter is required.
         self.project_name = project_name
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
-        # - **cn-hangzhou**: the Chinese mainland.
+        # - **cn-hangzhou**: the Chinese mainland
         # 
-        # - **ap-southeast-1**: outside the Chinese mainland.
+        # - **ap-southeast-1**: outside the Chinese mainland
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id

@@ -19,7 +19,7 @@ class DescribeMemberAccountsRequest(DaraModel):
         # 
         # - **disabled**: The member account is not managed.
         # 
-        # - **disabling**: The member account is being removed.
+        # - **disabling**: The member account is being deleted.
         self.account_status = account_status
         # Instance ID of the WAF instance.
         # 
@@ -27,7 +27,7 @@ class DescribeMemberAccountsRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
         # - **cn-hangzhou**: the Chinese mainland.
         # 
@@ -35,7 +35,7 @@ class DescribeMemberAccountsRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.
         self.source_ip = source_ip
 
     def validate(self):

@@ -29,7 +29,7 @@ class CreateDomainShrinkRequest(DaraModel):
         # >
         # > If the value is **hybrid_cloud_cname** and public cloud disaster recovery is disabled, you do not need to authenticate the domain name ownership and can directly invoke this operation.
         self.access_type = access_type
-        # The name of the domain name.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain = domain
@@ -56,7 +56,7 @@ class CreateDomainShrinkRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The list of tags. A maximum of 20 tags are supported.
+        # The list of tags. You can specify up to 20 tags.
         self.tag = tag
 
     def validate(self):

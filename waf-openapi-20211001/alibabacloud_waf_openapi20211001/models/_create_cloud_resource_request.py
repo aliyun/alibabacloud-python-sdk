@@ -20,7 +20,7 @@ class CreateCloudResourceRequest(DaraModel):
     ):
         # The ID of the WAF instance.
         # 
-        # > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of your WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -42,7 +42,7 @@ class CreateCloudResourceRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The list of tags. A maximum of 20 tags can be specified.
+        # The list of tags. You can add up to 20 tags.
         self.tag = tag
 
     def validate(self):
@@ -166,52 +166,52 @@ class CreateCloudResourceRequestRedirect(DaraModel):
         xff_headers: List[str] = None,
         xff_proto: bool = None,
     ):
-        # Specifies whether to enable persistent connections. Valid values:
+        # Specifies whether to maintain persistent connections. Valid values:
         # 
-        # - **true** (default): Persistent connections are enabled.
+        # - **true** (default): maintains persistent connections.
         # 
-        # - **false**: Persistent connections are not enabled.
+        # - **false**: does not maintain persistent connections.
         self.keepalive = keepalive
-        # The number of requests that can reuse a persistent connection. Valid values: 60 to 1000.
+        # The number of requests that reuse a persistent connection. Valid values: 60 to 1000.
         # 
-        # > After persistent connections are enabled, this parameter specifies how many requests can reuse a persistent connection.
+        # > The number of requests that can be processed over a single persistent connection after persistent connections are enabled.
         self.keepalive_requests = keepalive_requests
-        # The idle timeout period for persistent connections. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.
+        # The timeout period for idle persistent connections. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.
         # 
-        # > Specifies how long an idle persistent connection remains open before it is released.
+        # > The period of time after which an idle persistent connection is released.
         self.keepalive_timeout = keepalive_timeout
-        # The maximum request body size. Valid values: 2 to 10. Default value: 2. Unit: GB.
-        # > Only the Ultimate Edition supports this parameter.
+        # The maximum size of the request body. Valid values: 2 to 10. Default value: 2. Unit: GB.
+        # > This parameter is supported only by the Ultimate Edition.
         self.max_body_size = max_body_size
         # The read timeout period. Unit: seconds.
         # Valid values: 1 to 3600.
         self.read_timeout = read_timeout
-        # The value of this parameter is in the format of [**{"k":"_key_","v":"_value_"}**], where **_key_** specifies the custom request header field and **_value_** specifies the value set for the field.
+        # The value format of this parameter is [**{"k":"_key_","v":"_value_"}**]. **_key_** specifies the custom request header field, and **_value_** specifies the value set for the field.
         # 
         # > If the custom header field already exists in the request, the system overwrites the value of the custom field in the request with the specified traffic mark value.
         self.request_headers = request_headers
         # The write timeout period. Unit: seconds.
         # Valid values: 1 to 3600.
         self.write_timeout = write_timeout
-        # The method that WAF uses to obtain the originating IP address of the client. Valid values:
+        # The method that WAF uses to obtain the actual IP address of the client. Valid values:
         # 
-        # - **0**: No Layer 7 proxy is deployed in front of WAF.
+        # - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
         # 
-        # - **1**: WAF reads the first value in the X-Forwarded-For (XFF) header as the client IP address.
+        # - **1**: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.
         # 
-        # - **2**: WAF reads the value of a custom header field that you specify as the client IP address.
+        # - **2**: WAF reads the value of the custom field that you specified in the request header as the client IP address.
         # 
-        # - **3**: WAF reads the Client IP from the Proxy Protocol header as the client IP address.
+        # - **3**: WAF reads the Client IP address in the Proxy Protocol header as the client IP address.
         self.xff_header_mode = xff_header_mode
-        # The list of custom header fields used to obtain the client IP address, in the format of [**"header1","header2",……**].
+        # The list of custom fields used to obtain the client IP address. The format is [**"header1","header2",...**].
         # 
-        # > This parameter is required only when **XffHeaderMode** is set to 2, which indicates that WAF reads the value of a custom header field that you specify as the client IP address.
+        # > This parameter is required only when **XffHeaderMode** is set to 2, which indicates that WAF reads the value of the custom field that you specified in the request header as the client IP address.
         self.xff_headers = xff_headers
-        # Specifies whether to use X-Forward-For-Proto to pass the protocol used by WAF. Valid values:
+        # Specifies whether to pass the WAF protocol in the X-Forwarded-Proto header. Valid values:
         # 
-        # - **true** (default): The protocol used by WAF is passed.
+        # - **true** (default): passes the WAF protocol.
         # 
-        # - **false**: The protocol used by WAF is not passed.
+        # - **false**: does not pass the WAF protocol.
         self.xff_proto = xff_proto
 
     def validate(self):
@@ -302,7 +302,7 @@ class CreateCloudResourceRequestRedirectRequestHeaders(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The custom request header field.
+        # The specified custom request header field.
         self.key = key
         # The value set for the custom request header field.
         self.value = value
@@ -353,58 +353,58 @@ class CreateCloudResourceRequestListen(DaraModel):
         self.certificates = certificates
         # The type of cipher suite to add. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
         # 
-        # - **1**: all cipher suites.
+        # - **1**: adds all cipher suites.
         # 
-        # - **2**: strong cipher suites. This value is available only when **TLSVersion** is set to **tlsv1.2**.
+        # - **2**: adds strong cipher suites. This value is available only when **TLSVersion** is set to **tlsv1.2**.
         # 
-        # - **99**: custom cipher suites. This value is available only when TLSVersion is not set to tlsv1.3.
+        # - **99**: adds custom cipher suites. This value is available only when **TLSVersion** is not set to tlsv1.3.
         self.cipher_suite = cipher_suite
         # The specific custom cipher suites to add. This parameter is used only when **CipherSuite** is set to **99**.
         self.custom_ciphers = custom_ciphers
-        # The domain name to connect to WAF.
-        # > This parameter is required only when the cloud service type is ddos. For other service types, leave this field empty.
-        # > Refer to the Anti-DDoS connection documentation listed in the operation description for the applicable scope of domain names.
+        # The domain name that is onboarded to WAF.
+        # > This parameter is required only when the cloud service type is ddos. For other service types, leave this parameter empty.
+        # > For the applicable scope of domain names, see the Anti-DDoS onboarding document listed in the operation description.
         self.domain = domain
-        # Specifies whether TLS 1.3 is supported. Valid values:
+        # Specifies whether to support TLS 1.3. Valid values:
         # 
-        # - **true**: TLS 1.3 is supported.
+        # - **true**: supports TLS 1.3.
         # 
-        # - **false**: TLS 1.3 is not supported.
+        # - **false**: does not support TLS 1.3.
         # 
-        # > This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this value must be true.
+        # > This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this parameter must be set to true.
         self.enable_tlsv_3 = enable_tlsv_3
         # Specifies whether to enable HTTP/2. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
         # 
-        # - **true**: HTTP/2 is enabled.
+        # - **true**: enables HTTP/2.
         # 
-        # - **false** (default): HTTP/2 is not enabled.
+        # - **false** (default): disables HTTP/2.
         self.http_2enabled = http_2enabled
-        # The port of the cloud service connected to WAF.
+        # The port of the cloud service that is onboarded to WAF.
         self.port = port
         # The protocol type.
         self.protocol = protocol
         # The ID of the cloud service instance.
         # 
-        # > The instance must meet the applicable scope of the corresponding cloud service (instance specifications, region, etc.). Refer to the corresponding product connection documentation listed in the operation description.
+        # > The instance must meet the applicable scope for onboarding the corresponding cloud service, such as instance specifications and region. For more information, see the onboarding document for the corresponding service listed in the operation description.
         # >
         # > This parameter is required when **ResourceProduct** is set to **ecs**, **clb4**, **clb7**, or **nlb**.
         self.resource_instance_id = resource_instance_id
-        # The cloud service type.
+        # The type of the cloud service.
         # 
         # This parameter is required.
         self.resource_product = resource_product
-        # The region ID of the cloud service.
+        # Instance ID of the region where the cloud service resides.
         # 
         # 
         # 
-        # > This parameter is required when the instance ID to be connected has not been synchronized to WAF.
-        # > Call [SyncProductInstance](https://help.aliyun.com/document_detail/2743902.html) to synchronize ECS, CLB, and NLB assets, and call [DescribeProductInstances](https://help.aliyun.com/document_detail/2743168.html) to query the synchronized cloud service assets and their region IDs.
+        # > This parameter is required when instance ID of the instance to be onboarded is not synchronized to WAF.
+        # > You can call the [SyncProductInstance](https://help.aliyun.com/document_detail/2743902.html) operation to synchronize ECS, CLB, and NLB assets, and call the [DescribeProductInstances](https://help.aliyun.com/document_detail/2743168.html) operation to query the synchronized cloud service assets and their region IDs.
         self.resource_region_id = resource_region_id
         # The TLS version to add. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
-        # - **tlsv1**: TLS 1.0 and later. Highest compatibility, lower security.
-        # - **tlsv1.1**: TLS 1.1 and later. Good compatibility, good security.
-        # - **tlsv1.2**: TLS 1.2 and later. Good compatibility, highest security.
-        # - **tlsv1.3**: TLS 1.3 only. Highest security, lower compatibility.
+        # - **tlsv1**: supports TLS 1.0 and later versions. This value provides the highest compatibility but lower security.
+        # - **tlsv1.1**: supports TLS 1.1 and later versions. This value provides good compatibility and security.
+        # - **tlsv1.2**: supports TLS 1.2 and later versions. This value provides good compatibility and the highest security.
+        # - **tlsv1.3**: supports only TLS 1.3. This value provides the highest security but lower compatibility.
         self.tlsversion = tlsversion
 
     def validate(self):
@@ -509,15 +509,15 @@ class CreateCloudResourceRequestListenCertificates(DaraModel):
         applied_type: str = None,
         certificate_id: str = None,
     ):
-        # The certificate type for the HTTPS protocol. Valid values:
+        # The certificate type for HTTPS. Valid values:
         # 
-        # - **default**: default certificate.
+        # - **default**: the default certificate.
         # 
-        # - **extension**: extension certificate.
+        # - **extension**: the extension certificate.
         self.applied_type = applied_type
         # The ID of the certificate to add.
         # 
-        # > Call [DescribeResourceInstanceCerts](https://help.aliyun.com/document_detail/2718120.html) to query the IDs of all SSL certificates associated with the cloud service instance.
+        # > You can call the [DescribeResourceInstanceCerts](https://help.aliyun.com/document_detail/2718120.html) operation to query the IDs of all SSL certificates associated with the cloud service instance.
         self.certificate_id = certificate_id
 
     def validate(self):

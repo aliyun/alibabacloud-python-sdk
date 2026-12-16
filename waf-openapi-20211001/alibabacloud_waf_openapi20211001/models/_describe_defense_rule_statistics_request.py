@@ -20,7 +20,7 @@ class DescribeDefenseRuleStatisticsRequest(DaraModel):
         self.fourth_key = fourth_key
         # The ID of the WAF instance.
         # 
-        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -40,7 +40,7 @@ class DescribeDefenseRuleStatisticsRequest(DaraModel):
         self.secondary_key = secondary_key
         # The ID of the protection template to query.
         # 
-        # > This operation supports querying protection templates in the new Bot Management (**bot_manager**) and new Web Core Protection (**waf_base**) scenarios. You can call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation to query the protection scenario (DefenseScene) of the protection template.
+        # > This operation supports querying protection templates in the new Bot Management (**bot_manager**) and new Basic Web Protection (**waf_base**) protection scenarios. You can call the [DescribeDefenseTemplates](https://help.aliyun.com/document_detail/2712643.html) operation to query the protection scenario (DefenseScene) of a protection template.
         # 
         # This parameter is required.
         self.template_id = template_id

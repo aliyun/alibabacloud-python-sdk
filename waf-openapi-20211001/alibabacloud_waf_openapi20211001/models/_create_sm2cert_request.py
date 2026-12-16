@@ -16,11 +16,11 @@ class CreateSM2CertRequest(DaraModel):
         sign_certificate: str = None,
         sign_private_key: str = None,
     ):
-        # The certificate name.
+        # The name of the certificate.
         self.cert_name = cert_name
-        # The content of the ShangMi certificate.
+        # The content of the SM encryption certificate.
         self.encrypt_certificate = encrypt_certificate
-        # The content of the private key for the ShangMi certificate.
+        # The private key content of the SM encryption certificate.
         self.encrypt_private_key = encrypt_private_key
         # Instance ID of the WAF instance.
         # 
@@ -36,9 +36,9 @@ class CreateSM2CertRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The content of the signing certificate for the ShangMi certificate.
+        # The content of the SM signing certificate.
         self.sign_certificate = sign_certificate
-        # The content of the private key for the signing certificate of the ShangMi certificate.
+        # The private key content of the SM signing certificate.
         self.sign_private_key = sign_private_key
 
     def validate(self):

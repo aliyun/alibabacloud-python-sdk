@@ -14,34 +14,27 @@ class ModifyUserWafLogStatusRequest(DaraModel):
         resource_manager_resource_group_id: str = None,
     ):
         # The ID of the WAF instance.
-        # 
-        # > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
+        # > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the log storage region. If this parameter is not specified, Simple Log Service is enabled in the region where the WAF instance resides.
+        # The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.
+        # - **cn-hangzhou**: the default log storage region for WAF instances in the Chinese mainland.
+        # - **ap-southeast-1**: the default log storage region for WAF instances outside the Chinese mainland.
         # 
-        # - **cn-hangzhou**: the default region where Simple Log Service is enabled for a WAF instance in the Chinese mainland.
-        # 
-        # - **ap-southeast-1**: the default region where Simple Log Service is enabled for a WAF instance outside the Chinese mainland.
-        # 
-        # > Call [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) to query the available log storage regions.
+        # > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query the regions available for log storage.
         self.log_region_id = log_region_id
-        # Indicates whether Simple Log Service is enabled. Valid values:
-        # 
-        # - **0**: Simple Log Service is disabled.
-        # 
-        # - **1**: Simple Log Service is enabled.
+        # The enabling status of Simple Log Service for WAF. Valid values:
+        # - **0**: shutdown.
+        # - **1**: enabled.
         # 
         # This parameter is required.
         self.log_status = log_status
         # The region where the WAF instance resides. Valid values:
-        # 
         # - **cn-hangzhou**: the Chinese mainland.
-        # 
         # - **ap-southeast-1**: outside the Chinese mainland.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
 
     def validate(self):

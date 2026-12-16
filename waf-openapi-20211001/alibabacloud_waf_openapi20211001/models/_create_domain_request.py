@@ -29,7 +29,7 @@ class CreateDomainRequest(DaraModel):
         # >
         # > If the value is **hybrid_cloud_cname** and public cloud disaster recovery is disabled, you do not need to authenticate the domain name ownership and can directly invoke this operation.
         self.access_type = access_type
-        # The name of the domain name.
+        # The domain name.
         # 
         # This parameter is required.
         self.domain = domain
@@ -56,7 +56,7 @@ class CreateDomainRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The list of tags. A maximum of 20 tags are supported.
+        # The list of tags. You can specify up to 20 tags.
         self.tag = tag
 
     def validate(self):
@@ -221,33 +221,33 @@ class CreateDomainRequestRedirect(DaraModel):
         # Valid values: 1 to 3600.
         # Default value: 5.
         self.connect_timeout = connect_timeout
-        # Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+        # Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
         # 
-        # - **true**: enables forced HTTP back-to-origin.
+        # - **true**: enables force back-to-origin over HTTP.
         # 
-        # - **false**: disables forced HTTP back-to-origin.
+        # - **false**: disables force back-to-origin over HTTP.
         self.focus_http_backend = focus_http_backend
-        # Specifies whether to enable HTTP/2 back-to-origin. Valid values:
+        # Specifies whether to enable back-to-origin over HTTP/2. Valid values:
         # 
-        # - **true**: enables HTTP/2 back-to-origin.
+        # - **true**: enables back-to-origin over HTTP/2.
         # 
-        # - **false**: disables HTTP/2 back-to-origin.
+        # - **false**: disables back-to-origin over HTTP/2.
         self.http_2origin = http_2origin
-        # The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.
+        # The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.
         self.http_2origin_max_concurrency = http_2origin_max_concurrency
-        # Specifies whether to maintain persistent connections. Valid values:
+        # Specifies whether to keep persistent connections alive. Valid values:
         # 
-        # - **true** (default): maintains persistent connections.
+        # - **true** (default): keeps persistent connections alive.
         # 
-        # - **false**: does not maintain persistent connections.
+        # - **false**: does not keep persistent connections alive.
         self.keepalive = keepalive
-        # The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.
+        # The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.
         # 
         # > The number of requests that can reuse a persistent connection after persistent connections are enabled.
         self.keepalive_requests = keepalive_requests
         # The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.
         # 
-        # > The duration after which an idle persistent connection is released.
+        # > The duration after which an idle reused persistent connection is released.
         self.keepalive_timeout = keepalive_timeout
         # The load balancing algorithm used for back-to-origin requests. Valid values:
         # 
@@ -262,9 +262,9 @@ class CreateDomainRequestRedirect(DaraModel):
         # The maximum request body size. Valid values: 2 to 10. Default value: 2. Unit: GB.
         # > This parameter is supported only by the Ultimate Edition.
         self.max_body_size = max_body_size
-        # Specifies whether to enable the feature of preserving the client source IP address. Valid values:
-        # - **true**: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.
-        # - **false**: disables the feature.
+        # Specifies whether the feature to preserve the originating IP address of the client is enabled.
+        # - **true**: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.
+        # - **false**: The feature is disabled.
         self.proxy_protocol = proxy_protocol
         # The read timeout period. Unit: seconds.
         # Valid values: 1 to 3600.
@@ -283,7 +283,7 @@ class CreateDomainRequestRedirect(DaraModel):
         # The hybrid cloud forwarding rules. The value is a string transformed from a JSON array. Each element in the JSON array is a struct that contains the following fields:
         # - **rs**: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.
         # 
-        # - **backupRs**: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.
+        # - **backupRs**: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.
         # 
         # - **location**: String | The name of the protection node.
         # 
@@ -296,39 +296,39 @@ class CreateDomainRequestRedirect(DaraModel):
         # - **false** (default): disables back-to-origin SNI.
         self.sni_enabled = sni_enabled
         # The value of the custom SNI extension field. If you do not specify this parameter, the value of the **Host** field in the request header is used as the value of the SNI extension field by default.
-        # In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.
+        # In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.
         # 
         # > This parameter is required only when **SniEnabled** is set to **true**, which indicates that back-to-origin SNI is enabled.
         self.sni_host = sni_host
-        # Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:
+        # Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:
         # 
-        # - **true** (default): allows WAF to overwrite WL-Proxy-Client-IP.
+        # - **true** (default): allows WAF to overwrite the header.
         # 
-        # - **false**: does not allow WAF to overwrite WL-Proxy-Client-IP.
+        # - **false**: does not allow WAF to overwrite the header.
         self.wlproxy_client_ip = wlproxy_client_ip
-        # Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:
+        # Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:
         # 
-        # - **true** (default): allows WAF to overwrite Web-Server-Type.
+        # - **true** (default): allows WAF to overwrite the header.
         # 
-        # - **false**: does not allow WAF to overwrite Web-Server-Type.
+        # - **false**: does not allow WAF to overwrite the header.
         self.web_server_type = web_server_type
         # The write timeout period. Unit: seconds.
         # Valid values: 1 to 3600.
         # Default value: 120.
         self.write_timeout = write_timeout
-        # Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:
+        # Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:
         # 
-        # - **true** (default): allows WAF to overwrite X-Client-IP.
+        # - **true** (default): allows WAF to overwrite the header.
         # 
-        # - **false**: does not allow WAF to overwrite X-Client-IP.
+        # - **false**: does not allow WAF to overwrite the header.
         self.xclient_ip = xclient_ip
-        # Specifies whether to allow WAF to overwrite X-True-IP. Valid values:
+        # Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:
         # 
-        # - **true** (default): allows WAF to overwrite X-True-IP.
+        # - **true** (default): allows WAF to overwrite the header.
         # 
-        # - **false**: does not allow WAF to overwrite X-True-IP.
+        # - **false**: does not allow WAF to overwrite the header.
         self.xtrue_ip = xtrue_ip
-        # Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:
+        # Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:
         # 
         # - **true** (default): passes the WAF protocol.
         # 
@@ -543,7 +543,7 @@ class CreateDomainRequestRedirectRequestHeaders(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The custom request header field.
+        # The specified custom request header field.
         self.key = key
         # The value set for the custom request header field.
         self.value = value
@@ -587,9 +587,9 @@ class CreateDomainRequestRedirectBackendPorts(DaraModel):
         self.listen_port = listen_port
         # The protocol of the listening port. Valid values:
         # 
-        # - **http**: the HTTP protocol.
+        # - **http**: The protocol of the listening port is HTTP.
         # 
-        # - **https**: the HTTPS protocol.
+        # - **https**: The protocol of the listening port is HTTPS.
         self.protocol = protocol
 
     def validate(self):
@@ -711,23 +711,23 @@ class CreateDomainRequestListen(DaraModel):
         # 
         # - **false** (default): disables an exclusive IP address.
         self.exclusive_ip = exclusive_ip
-        # Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
+        # Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
         # 
-        # - **true**: enables forced HTTPS redirection.
+        # - **true**: enables force redirect to HTTPS.
         # 
-        # - **false**: disables forced HTTPS redirection.
+        # - **false**: disables force redirect to HTTPS.
         self.focus_https = focus_https
         # Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:
         # 
-        # - **true**: includes subdomains.
+        # - **true**: enabled.
         # 
-        # - **false**: does not include subdomains.
+        # - **false**: disabled.
         self.hsts_include_sub_domain = hsts_include_sub_domain
-        # The HSTS expiration time. Unit: seconds.
+        # The expiration time of HSTS, in seconds.
         self.hsts_max_age = hsts_max_age
-        # Specifies whether to enable HSTS preload. Default value: false. Valid values:
-        # - true: enables HSTS preload.
-        # - false: disables HSTS preload.
+        # Specifies whether to enable HSTS preload. Default value: disabled. Valid values:
+        # - true: enabled.
+        # - false: disabled.
         self.hsts_preload = hsts_preload
         # Specifies whether to enable HTTP/2. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
         # 
@@ -735,9 +735,9 @@ class CreateDomainRequestListen(DaraModel):
         # 
         # - **false** (default): disables HTTP/2.
         self.http_2enabled = http_2enabled
-        # The listening ports for the HTTP protocol.
+        # The HTTP listening ports.
         self.http_ports = http_ports
-        # The listening ports for the HTTPS protocol.
+        # The HTTPS listening ports.
         self.https_ports = https_ports
         # Specifies whether to enable IPv6. Valid values:
         # 
@@ -745,7 +745,7 @@ class CreateDomainRequestListen(DaraModel):
         # 
         # - **false** (default): disables IPv6.
         self.ipv_6enabled = ipv_6enabled
-        # The type of protection resource to be used. Valid values:
+        # The type of protection resource to use. Valid values:
         # 
         # - **share** (default): uses a shared cluster.
         # 
@@ -767,7 +767,7 @@ class CreateDomainRequestListen(DaraModel):
         # - **tlsv1.2**: supports TLS 1.2 and later versions. This value provides good compatibility and the highest security.
         # - **tlsv1.3**: supports only TLS 1.3. This value provides the highest security but lower compatibility.
         self.tlsversion = tlsversion
-        # The method used by WAF to obtain the actual IP address of the client. Valid values:
+        # The method that WAF uses to obtain the actual IP address of the client. Valid values:
         # 
         # - **0** (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
         # 

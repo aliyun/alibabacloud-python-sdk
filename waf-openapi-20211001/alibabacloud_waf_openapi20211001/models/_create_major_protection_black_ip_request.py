@@ -18,8 +18,8 @@ class CreateMajorProtectionBlackIpRequest(DaraModel):
     ):
         # The description of the IP blacklist.
         self.description = description
-        # The expiration timestamp, in seconds.
-        # > If the value is **0**, the rule takes effect permanently.
+        # The expiration timestamp of the rule. Unit: seconds.
+        # > A value of **0** indicates that the rule takes effect permanently.
         # 
         # This parameter is required.
         self.expired_time = expired_time
@@ -27,12 +27,12 @@ class CreateMajorProtectionBlackIpRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The IP addresses to add to the IP blacklist. Custom IP addresses and CIDR blocks are supported. Both IPv4 and IPv6 are supported. Separate multiple IP addresses with commas (,).
+        # The IP blacklist to be added. You can specify custom IP addresses or CIDR blocks for the IP blacklist. Both IPv4 and IPv6 addresses are supported. Separate multiple IP addresses with commas (,).
         # For more information, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
         # 
         # This parameter is required.
         self.ip_list = ip_list
-        # The region where the WAF instance is deployed. Valid values:
+        # The region where the WAF instance resides. Valid values:
         # 
         # - **cn-hangzhou**: the Chinese mainland.
         # 
@@ -40,15 +40,15 @@ class CreateMajorProtectionBlackIpRequest(DaraModel):
         self.region_id = region_id
         # The ID of the Alibaba Cloud resource group.
         self.resource_manager_resource_group_id = resource_manager_resource_group_id
-        # The ID of the critical event protection IP blacklist rule.
+        # The ID of the IP blacklist rule for critical event protection.
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # The ID of the critical event protection rule template.
+        # The ID of the protection rule template for critical event protection.
         # 
-        # > This parameter requires the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase the critical event protection upgrade.
+        # > You must set this parameter to the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase critical event protection through a separate upgrade.
         # >
-        # > For more information about how to enable critical event protection and create a critical event protection rule template, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
+        # > For more information about how to enable critical event protection and create a protection rule template for critical event protection, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
         # 
         # This parameter is required.
         self.template_id = template_id
