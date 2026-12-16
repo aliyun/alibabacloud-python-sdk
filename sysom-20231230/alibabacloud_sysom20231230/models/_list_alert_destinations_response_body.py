@@ -18,22 +18,22 @@ class ListAlertDestinationsResponseBody(DaraModel):
         total: int = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization was successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If code is Success, the authorization succeeds.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the message field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
-        # The maximum number of records to retrieve in a single request.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If code is Success, this field is empty.
+        # - Otherwise, this field contains the error information of the request.
         self.message = message
         # The pagination token for the next request.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The maximum number of records returned by MaxResults for this request.
+        # The maximum number of records returned in the current request.
         self.total = total
 
     def validate(self):

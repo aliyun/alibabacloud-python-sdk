@@ -19,14 +19,14 @@ class ListAgentInstallRecordsResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
-        # The returned result.
+        # The returned results.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the error information of the request.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
         # The total number of records.
         self.total = total
@@ -99,7 +99,7 @@ class ListAgentInstallRecordsResponseBodyData(DaraModel):
         self.instance_id = instance_id
         # The component ID.
         self.plugin_id = plugin_id
-        # The plug-in version.
+        # The plugin version.
         self.plugin_version = plugin_version
         # The component status.
         self.status = status

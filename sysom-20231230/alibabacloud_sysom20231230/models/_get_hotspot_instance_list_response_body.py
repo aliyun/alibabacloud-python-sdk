@@ -70,9 +70,9 @@ class GetHotspotInstanceListResponseBodyData(DaraModel):
         columns: List[str] = None,
         values: List[str] = None,
     ):
-        # The field names.
+        # The column names.
         self.columns = columns
-        # The instance list.
+        # The list of instances.
         self.values = values
 
     def validate(self):

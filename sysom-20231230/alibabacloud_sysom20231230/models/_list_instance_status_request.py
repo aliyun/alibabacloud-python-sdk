@@ -13,15 +13,15 @@ class ListInstanceStatusRequest(DaraModel):
         region: str = None,
         status: str = None,
     ):
-        # The current page number (starting from 1). This field is present when pagination is used.
+        # The current page number for pagination. Pages start from 1.
         self.current = current
         # The instance ID.
         self.instance = instance
-        # The number of entries per page. Default value: 10.
+        # The number of entries to return per page. Default value: 10.
         self.page_size = page_size
         # The region ID.
         self.region = region
-        # The instance status used to filter the instance list. If this parameter is specified, only instances in the specified status are returned.
+        # Filters the instance list by status. If this parameter is specified, only instances in the specified status are returned.
         self.status = status
 
     def validate(self):

@@ -19,13 +19,13 @@ class ListInstanceInfoResponseBody(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The returned data.
+        # The returned results.
         self.data = data
-        # The maximum number of records returned in a single request.
+        # The maximum number of records returned per request.
         self.max_results = max_results
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the error message of the request.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # The pagination token for the next request.
         self.next_token = next_token

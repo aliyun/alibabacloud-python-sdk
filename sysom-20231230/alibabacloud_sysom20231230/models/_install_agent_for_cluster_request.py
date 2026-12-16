@@ -19,11 +19,11 @@ class InstallAgentForClusterRequest(DaraModel):
         self.agent_version = agent_version
         # The cluster ID.
         # 
-        # > Pass the ID of the ACK cluster for this parameter.
+        # > You must specify the ID of an ACK cluster.
         self.cluster_id = cluster_id
         # The component configuration ID.
         self.config_id = config_id
-        # The canary release environment.
+        # The grayscale configuration.
         self.grayscale_config = grayscale_config
 
     def validate(self):

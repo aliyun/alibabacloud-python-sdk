@@ -16,16 +16,16 @@ class GetAlertDestinationResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault message.
+        # - `code == Success`: Authorization succeeded.
+        # - Other status codes: Authorization failed. Check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -82,9 +82,9 @@ class GetAlertDestinationResponseBodyData(DaraModel):
     ):
         # The creation time.
         self.created_at = created_at
-        # The alert contact ID.
+        # The ID of the alert contact.
         self.id = id
-        # The alert contact name.
+        # The name of the alert contact.
         self.name = name
         # The configuration parameters.
         self.params = params
@@ -92,7 +92,7 @@ class GetAlertDestinationResponseBodyData(DaraModel):
         self.source = source
         # The alert push target. Currently, only DingTalk chatbots are supported.
         self.target = target
-        # The user ID.
+        # The ID of the user.
         self.uid = uid
         # The update time.
         self.updated_at = updated_at

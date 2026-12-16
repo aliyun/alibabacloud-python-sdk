@@ -17,7 +17,7 @@ class GetAlertStrategyResponseBody(DaraModel):
     ):
         # The status code.
         # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault information.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
@@ -86,7 +86,7 @@ class GetAlertStrategyResponseBodyData(DaraModel):
         self.enabled = enabled
         # The alert policy ID.
         self.id = id
-        # The K8s labels.
+        # The k8s labels.
         self.k_8s_label = k_8s_label
         # The policy name.
         self.name = name
@@ -173,7 +173,7 @@ class GetAlertStrategyResponseBodyDataStrategy(DaraModel):
         self.clusters = clusters
         # The alert contacts.
         self.destinations = destinations
-        # The list of anomaly items that receive alerts.
+        # The list of anomaly items that trigger alerts.
         self.items = items
         # The collection of alert levels.
         self.levels = levels

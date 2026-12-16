@@ -15,7 +15,7 @@ class GetGpuClusterTopologyResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
+        # The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
         self.code = code
         # The data returned by the operation.
         self.data = data
@@ -111,7 +111,7 @@ class GetGpuClusterTopologyResponseBodyDataData(DaraModel):
     ):
         # The edge data in the topology structure.
         self.edges = edges
-        # The node data in the topology structure.
+        # The node data in the topology data.
         self.nodes = nodes
 
     def validate(self):

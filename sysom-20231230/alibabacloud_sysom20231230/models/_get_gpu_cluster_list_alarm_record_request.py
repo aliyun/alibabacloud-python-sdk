@@ -16,15 +16,15 @@ class GetGpuClusterListAlarmRecordRequest(DaraModel):
         page_size: int = None,
         status: str = None,
     ):
-        # The cluster to query. Specify a cluster, such as "cluster1". To query multiple clusters, separate them with commas, such as "cluster1,cluster2,cluster3".
+        # The cluster to query, such as cluster1. To query multiple clusters, separate the cluster IDs with commas, such as cluster1,cluster2,cluster3.
         self.alarm_cluster = alarm_cluster
-        # The instance ID or container used to filter anomalies.
+        # Filters anomalies by instance ID or container.
         self.alarm_ext_info = alarm_ext_info
-        # The task to query. Specify a task, such as "task1". To query multiple tasks, separate them with commas, such as "task1,task2,task3".
+        # The task to query, such as task1. To query multiple tasks, separate the task IDs with commas, such as task1,task2,task3.
         self.alarm_task = alarm_task
-        # The specific time or time range to query. Specify a specific time, such as "2025-08-22 18:16:25". To specify a time range, use the "start,end" format, such as "2025-08-22 18:16:25,2025-08-23 18:16:25".
+        # The specific time to query, such as 2025-08-22 18:16:25. To query a time range, use the start,end format, such as 2025-08-22 18:16:25,2025-08-23 18:16:25.
         self.alarm_time = alarm_time
-        # The anomaly type used to filter results, such as GPU memory access out of bounds or task hang.
+        # The anomaly type used to filter results, such as GPU memory out-of-bounds access or task hang.
         self.alarm_type = alarm_type
         # The current page number for pagination.
         # 
@@ -34,7 +34,7 @@ class GetGpuClusterListAlarmRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.page_size = page_size
-        # The task status used to filter results. Valid values: blocking, running, exited, and restart.
+        # The task status used to filter results, such as blocking, running, exited, and restart.
         self.status = status
 
     def validate(self):

@@ -13,15 +13,15 @@ class ListCopilotSessionsRequest(DaraModel):
         scheduled_task_id: int = None,
         session_type: str = None,
     ):
-        # The Agent ID. If this parameter is not specified, all Agent sessions of the current user are queried.
+        # The agent ID. If you do not specify this parameter, the system queries all agent sessions of the current user.
         self.agent_id = agent_id
         # The maximum number of entries per page. Default value: 50. Valid values: 1 to 1000.
         self.max_results = max_results
-        # The pagination token for the next page. Do not specify this parameter for the first query.
+        # The pagination token for the next page. Do not specify this parameter in the first request.
         self.next_token = next_token
-        # The scheduled task ID, which must be a positive integer. If this parameter is specified, sessionType must be omitted or set to cron.
+        # The scheduled task ID, which must be a positive integer. If you specify this parameter, sessionType must be omitted or set to cron.
         self.scheduled_task_id = scheduled_task_id
-        # The session source. If this parameter is not specified, sessions are not filtered by source.
+        # The session source. If you do not specify this parameter, sessions are not filtered by source.
         self.session_type = session_type
 
     def validate(self):

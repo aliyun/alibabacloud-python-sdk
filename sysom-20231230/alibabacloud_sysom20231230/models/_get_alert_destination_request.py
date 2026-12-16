@@ -9,7 +9,7 @@ class GetAlertDestinationRequest(DaraModel):
         self,
         id: int = None,
     ):
-        # The alert contact ID.
+        # The ID of the alert contact.
         self.id = id
 
     def validate(self):

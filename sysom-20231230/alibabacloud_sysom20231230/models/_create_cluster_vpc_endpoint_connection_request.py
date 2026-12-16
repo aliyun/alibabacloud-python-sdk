@@ -11,7 +11,7 @@ class CreateClusterVpcEndpointConnectionRequest(DaraModel):
         dry_run: bool = None,
         region: str = None,
     ):
-        # The ACK cluster ID.
+        # The ID of the ACK cluster.
         # 
         # This parameter is required.
         self.cluster_id = cluster_id

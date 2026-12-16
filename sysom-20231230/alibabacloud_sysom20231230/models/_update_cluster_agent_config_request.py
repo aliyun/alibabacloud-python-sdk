@@ -19,7 +19,7 @@ class UpdateClusterAgentConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.cluster_id = cluster_id
-        # The ID of the component configuration to be installed on the cluster.
+        # The ID of the component configuration to install on the cluster.
         # 
         # This parameter is required.
         self.config_id = config_id

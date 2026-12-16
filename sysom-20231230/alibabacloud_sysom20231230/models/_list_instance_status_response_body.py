@@ -19,14 +19,14 @@ class ListInstanceStatusResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization was successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - `code == Success` indicates that the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
         # The total number of records.
         self.total = total
@@ -100,7 +100,7 @@ class ListInstanceStatusResponseBodyData(DaraModel):
         # 
         # 
         # 
-        # > An instance in the Offline status indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
+        # > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. This does not mean that the corresponding ECS instance is not running.
         self.status = status
 
     def validate(self):

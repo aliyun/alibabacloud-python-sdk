@@ -13,15 +13,15 @@ class ListAlertDestinationsRequest(DaraModel):
         next_token: str = None,
         page_size: int = None,
     ):
-        # The current page number (starting from 1).
+        # The current page number, starting from 1.
         self.current = current
-        # The maximum number of records to retrieve in a single request.
+        # The maximum number of records to return in a single request.
         self.max_results = max_results
         # The name of the alert contact.
         self.name = name
         # The pagination token for the next request.
         self.next_token = next_token
-        # The number of records per page.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

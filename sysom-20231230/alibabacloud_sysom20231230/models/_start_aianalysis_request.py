@@ -24,35 +24,33 @@ class StartAIAnalysisRequest(DaraModel):
         timeout: int = None,
         uid: str = None,
     ):
-        # The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.
+        # The analysis tool. This parameter is not required when you call the operation by using OpenAPI.
         self.analysis_tool = analysis_tool
-        # The data richness.
+        # The data enrichment.
         self.analysis_params = analysis_params
         # The channel name.
         self.channel = channel
-        # The process name. This parameter is optional.
+        # The process names. This parameter is optional.
         self.comms = comms
-        # The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.
+        # The creator. This parameter is not required when you call the operation by using OpenAPI.
         self.created_by = created_by
         # The instance ID.
         self.instance = instance
-        # The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.
+        # The instance type. This parameter is not required when you call the operation by using OpenAPI.
         self.instance_type = instance_type
         # The iteration entry function. This parameter is required only in iteration mode and can be left empty.
         self.iteration_func = iteration_func
         # The iteration entry module. This parameter is required only in iteration mode and can be left empty.
         self.iteration_mod = iteration_mod
-        # The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.
+        # The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).
         self.iteration_range = iteration_range
-        # The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).
+        # The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.
         self.pids = pids
         # The region ID.
         self.region = region
-        # The AI Infra analysis duration.
-        # Unit: milliseconds.
-        # Default value: 2000.
+        # The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.
         self.timeout = timeout
-        # The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.
+        # The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.
         self.uid = uid
 
     def validate(self):

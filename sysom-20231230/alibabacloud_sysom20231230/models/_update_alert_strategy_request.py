@@ -24,9 +24,9 @@ class UpdateAlertStrategyRequest(DaraModel):
         # 
         # This parameter is required.
         self.id = id
-        # The Kubernetes labels.
+        # The k8s labels.
         self.k_8s_label = k_8s_label
-        # The alerting Policy Name.
+        # The alert policy name.
         # 
         # This parameter is required.
         self.name = name
@@ -89,13 +89,13 @@ class UpdateAlertStrategyRequestStrategy(DaraModel):
         items: List[str] = None,
         levels: List[str] = None,
     ):
-        # The list of clusters that receive alerts.
+        # The collection of clusters that receive alerts.
         self.clusters = clusters
         # The alert contacts.
         self.destinations = destinations
-        # The list of anomaly items that trigger alerts.
+        # The collection of anomaly items that trigger alerts.
         self.items = items
-        # The list of alert severity levels.
+        # The collection of alert levels.
         self.levels = levels
 
     def validate(self):

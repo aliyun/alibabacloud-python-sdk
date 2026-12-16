@@ -9,7 +9,7 @@ class GetVmcoreDiagnosisTaskRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The task ID.
+        # The ID of the task.
         # 
         # This parameter is required.
         self.task_id = task_id

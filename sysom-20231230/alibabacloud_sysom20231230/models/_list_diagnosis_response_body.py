@@ -16,21 +16,21 @@ class ListDiagnosisResponseBody(DaraModel):
         message: str = None,
         total: int = None,
     ):
-        # The request ID, which can be used for end-to-end diagnostics.
+        # The request ID. It can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code` is `Success`, the authorization is successful.
+        # - Any other status code indicates that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If `code` is `Success`, this field is empty.
+        # - Otherwise, this field contains the request error message.
         # 
         # This parameter is required.
         self.message = message
-        # The total number of records.
+        # The total count.
         self.total = total
 
     def validate(self):
@@ -100,7 +100,7 @@ class ListDiagnosisResponseBodyData(DaraModel):
         updated_at: str = None,
         url: str = None,
     ):
-        # The diagnostic error code. A value of 0 indicates no error.
+        # The diagnostic error code. A value of 0 indicates no errors.
         self.code = code
         # The diagnostic command.
         self.command = command
@@ -114,9 +114,7 @@ class ListDiagnosisResponseBodyData(DaraModel):
         self.result = result
         # The diagnostic type.
         self.service_name = service_name
-        # The execution status of the diagnostic task.
-        # 
-        # Valid values:
+        # The execution status of the diagnostic task. Valid values:
         # - **Ready**: Ready.
         # - **Running**: Running.
         # - **Success**: Succeeded.
@@ -126,7 +124,7 @@ class ListDiagnosisResponseBodyData(DaraModel):
         self.task_id = task_id
         # The update time.
         self.updated_at = updated_at
-        # The URL of the diagnostic details.
+        # The URL for diagnostic details.
         self.url = url
 
     def validate(self):

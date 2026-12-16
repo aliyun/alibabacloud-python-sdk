@@ -18,7 +18,7 @@ class GetAbnormalEventsCountResponseBody(DaraModel):
         self.code = code
         # The returned data.
         self.data = data
-        # The business error message. This parameter is not empty when success is false.
+        # The business error message. This value is not empty when success is false.
         self.message = message
 
     def validate(self):
@@ -68,11 +68,11 @@ class GetAbnormalEventsCountResponseBodyData(DaraModel):
         type: str = None,
         value: int = None,
     ):
-        # The list of abnormal events.
+        # The list of anomaly events.
         self.event_list = event_list
-        # The type of the abnormality.
+        # The anomaly type.
         self.type = type
-        # The number of abnormalities of this type.
+        # The number of anomalies of the type.
         self.value = value
 
     def validate(self):

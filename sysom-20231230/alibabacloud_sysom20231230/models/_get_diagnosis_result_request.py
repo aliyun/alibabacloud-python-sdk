@@ -9,7 +9,7 @@ class GetDiagnosisResultRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The diagnostic task ID.
+        # The ID of the diagnostic task.
         # 
         # This parameter is required.
         self.task_id = task_id

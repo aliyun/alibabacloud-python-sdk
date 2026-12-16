@@ -14,8 +14,8 @@ class InstallAgentWithTypeResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+        # - If `code` is `Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message to identify the fault.
         self.code = code
         # The returned data.
         self.data = data
@@ -69,9 +69,7 @@ class InstallAgentWithTypeResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The task ID.
-        # 
-        # You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
+        # The task ID. You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
         self.task_id = task_id
 
     def validate(self):

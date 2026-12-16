@@ -15,13 +15,13 @@ class ListAlertStrategiesRequest(DaraModel):
     ):
         # The current page number, starting from 1.
         self.current = current
-        # The maximum number of records to return in a single request.
+        # The maximum number of records to return per request.
         self.max_results = max_results
         # The alert policy name.
         self.name = name
         # The pagination token for the next request.
         self.next_token = next_token
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
 
     def validate(self):

@@ -21,7 +21,7 @@ class CreateAlertStrategyRequest(DaraModel):
         self.enabled = enabled
         # The Kubernetes labels.
         self.k_8s_label = k_8s_label
-        # The alert policy name.
+        # The Policy Name of the alerting policy.
         # 
         # This parameter is required.
         self.name = name
@@ -78,13 +78,13 @@ class CreateAlertStrategyRequestStrategy(DaraModel):
         items: List[str] = None,
         levels: List[str] = None,
     ):
-        # The list of clusters that receive alerts.
+        # The collection of clusters that receive alerts.
         self.clusters = clusters
         # The alert contacts.
         self.destinations = destinations
-        # The list of exception items that receive alerts.
+        # The collection of anomaly metrics that trigger alerts.
         self.items = items
-        # The list of alert levels.
+        # The collection of alert levels.
         self.levels = levels
 
     def validate(self):

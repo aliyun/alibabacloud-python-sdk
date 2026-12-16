@@ -22,13 +22,13 @@ class GetAbnormalEventsCountRequest(DaraModel):
         self.end = end
         # The instance ID.
         self.instance = instance
-        # The severity level of the abnormal event.
+        # The level of the anomaly events.
         self.level = level
-        # The namespace of the pod.
+        # The namespace where the pod resides.
         self.namespace = namespace
         # The pod name.
         self.pod = pod
-        # Specifies whether to display abnormal events of the pod.
+        # Specifies whether to display anomaly events for pods.
         self.show_pod = show_pod
         # The start time.
         self.start = start

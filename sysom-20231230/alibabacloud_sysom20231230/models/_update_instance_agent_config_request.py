@@ -14,11 +14,11 @@ class UpdateInstanceAgentConfigRequest(DaraModel):
         config_id: str = None,
         instances: List[main_models.UpdateInstanceAgentConfigRequestInstances] = None,
     ):
-        # The ID of the component whose configuration is to be updated.
+        # The ID of the agent corresponding to the configuration to update.
         # 
         # This parameter is required.
         self.agent_id = agent_id
-        # The ID of the component configuration to be applied to the instance.
+        # The ID of the component configuration to apply to the instance.
         # 
         # This parameter is required.
         self.config_id = config_id

@@ -16,15 +16,15 @@ class ListInstancesRequest(DaraModel):
     ):
         # The cluster ID.
         self.cluster_id = cluster_id
-        # The current page number. This field is present when pagination is used.
+        # The current page number for pagination.
         self.current = current
-        # The ECS instance ID used to filter results.
+        # The ECS instance ID used to filter instances.
         self.instance = instance
         # The number of entries per page. Default value: 20. Valid values: 1 to 100.
         self.page_size = page_size
-        # Filters instances by region.
+        # The region used to filter instances.
         self.region = region
-        # Filters instances by status.
+        # The instance status used to filter instances.
         self.status = status
 
     def validate(self):

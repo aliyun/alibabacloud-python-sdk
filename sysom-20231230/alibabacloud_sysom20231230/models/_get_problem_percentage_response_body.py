@@ -17,18 +17,18 @@ class GetProblemPercentageResponseBody(DaraModel):
         total: int = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code` is `Success`, the authorization succeeds.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If `code` is `Success`, this field is empty.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The total amount of data.
+        # The total count.
         self.total = total
 
     def validate(self):
@@ -91,7 +91,7 @@ class GetProblemPercentageResponseBodyData(DaraModel):
     ):
         # The anomaly item type.
         self.type = type
-        # The number of anomaly items of this type.
+        # The number of anomalies of this type.
         self.value = value
 
     def validate(self):

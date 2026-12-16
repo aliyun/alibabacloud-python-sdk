@@ -17,11 +17,9 @@ class GetCopilotHistoryResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The list of chat records. The length equals the requested number. If the actual chat records are fewer than the requested number, the actual number is returned. Format: [{"user":"","content":"".question,"time":""},{...}]
+        # The list of chat records. The length of the list is equal to the requested number. If the actual number of chat records is less than the requested number, the list contains only the actual chat records. Format: [{"user":"","content":"","question":"","time":""},{...}].
         self.data = data
-        # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error message.
+        # The error message. If code is Success, this field is empty. Otherwise, this field contains the error message of the request.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -79,13 +77,11 @@ class GetCopilotHistoryResponseBodyData(DaraModel):
         time: str = None,
         user: str = None,
     ):
-        # The chat content text.
+        # The text content of the chat.
         self.content = content
-        # The chat record time, of the string type.
+        # The time of the chat record. The value is a string.
         self.time = time
-        # The role identifier. Valid values:
-        # - user: the user.
-        # - copilot: the bot.
+        # The sender of the message. Valid values: user (the user) and copilot (the chatbot).
         self.user = user
 
     def validate(self):

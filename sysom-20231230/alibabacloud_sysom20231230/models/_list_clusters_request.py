@@ -15,24 +15,26 @@ class ListClustersRequest(DaraModel):
         name: str = None,
         page_size: int = None,
     ):
-        # The cluster ID used to filter clusters.
+        # Filters clusters by cluster ID.
         # 
-        # > This cluster ID is not the ACK cluster ID. It is the `id` field returned by this operation.
+        # > This cluster ID is not the ACK cluster ID, but the id field in the data returned by this operation.
         self.cluster_id = cluster_id
+        # The cluster status. Valid values:
         # - `Running`: The cluster is managed normally.
         # - `Installing`: An installation task is in progress for the cluster.
         # - `Uninstalling`: An uninstallation task is in progress for the cluster.
         # - `Upgrading`: An update task is in progress for the cluster.
         # - `Offline`: The cluster is offline and management is abnormal.
         self.cluster_status = cluster_status
+        # The cluster type. Valid values:
         # - `ACK`: ACK cluster.
-        # - `CUSTOM`: Custom cluster. The default cluster belongs to the custom cluster type.
+        # - `CUSTOM`: Custom cluster. Default clusters are custom clusters.
         self.cluster_type = cluster_type
-        # The current page number (starting from page 1).
+        # The current page number, starting from 1.
         self.current = current
-        # **[Deprecated]** Use the cluster_id parameter to filter clusters.
+        # **[Deprecated]** This field is deprecated. Use the cluster_id parameter to filter data.
         self.id = id
-        # The name of the plug-in used to filter plug-ins.
+        # Filters clusters by name.
         self.name = name
         # The number of entries per page.
         self.page_size = page_size

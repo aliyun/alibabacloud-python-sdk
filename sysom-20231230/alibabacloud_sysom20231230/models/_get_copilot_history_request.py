@@ -9,7 +9,7 @@ class GetCopilotHistoryRequest(DaraModel):
         self,
         count: int = None,
     ):
-        # The number of historical chat records to request, generally fewer than 100.
+        # The number of historical chat records to request. Typically, this value is less than 100.
         # 
         # This parameter is required.
         self.count = count

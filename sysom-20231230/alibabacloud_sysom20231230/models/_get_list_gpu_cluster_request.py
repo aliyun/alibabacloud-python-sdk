@@ -12,9 +12,9 @@ class GetListGpuClusterRequest(DaraModel):
         region_id: str = None,
         time_region: Any = None,
     ):
-        # The ID of the region to query.
+        # The ID of the target region.
         self.region_id = region_id
-        # The time range to query. Unit: milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
+        # The time range for the query, in milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
         self.time_region = time_region
 
     def validate(self):

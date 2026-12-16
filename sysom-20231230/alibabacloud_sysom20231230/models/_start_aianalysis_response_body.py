@@ -15,7 +15,7 @@ class StartAIAnalysisResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The error message.
         self.message = message

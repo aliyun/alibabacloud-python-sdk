@@ -14,7 +14,7 @@ class ListPodsOfInstanceRequest(DaraModel):
     ):
         # The cluster identifier.
         self.cluster_id = cluster_id
-        # The current page number (starting from 1).
+        # The current page number, starting from 1.
         self.current = current
         # The instance ID.
         self.instance = instance

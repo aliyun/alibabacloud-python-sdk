@@ -14,7 +14,7 @@ class GetAIQueryResultResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The response data. The data volume can be large.
+        # The returned results. The data volume is large.
         self.data = data
         # The error message.
         self.message = message

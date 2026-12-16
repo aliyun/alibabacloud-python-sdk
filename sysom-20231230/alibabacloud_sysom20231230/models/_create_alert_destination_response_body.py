@@ -86,7 +86,7 @@ class CreateAlertDestinationResponseBodyData(DaraModel):
         self.params = params
         # The configuration source.
         self.source = source
-        # The push target. Currently, only DingTalk bots are supported.
+        # The push target. Currently, only DingTalk chatbots are supported.
         self.target = target
         # The user ID.
         self.uid = uid
@@ -169,9 +169,9 @@ class CreateAlertDestinationResponseBodyDataParams(DaraModel):
         self.email = email
         # The phone number.
         self.phone = phone
-        # The secret key of the bot.
+        # The secret key of the chatbot.
         self.sec = sec
-        # The webhook URL of the bot.
+        # The webhook URL of the chatbot.
         self.webhook = webhook
 
     def validate(self):

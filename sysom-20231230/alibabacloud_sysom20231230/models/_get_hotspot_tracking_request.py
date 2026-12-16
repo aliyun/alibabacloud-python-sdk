@@ -30,7 +30,7 @@ class GetHotspotTrackingRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance = instance
-        # The process PID.
+        # The process ID.
         self.pid = pid
         # The name of the table to query.
         # 

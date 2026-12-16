@@ -15,19 +15,19 @@ class ListAgentInstallRecordsRequest(DaraModel):
         region: str = None,
         status: str = None,
     ):
-        # The current page number. Pages start from page 1.
+        # The current page number. Pages start from 1.
         self.current = current
-        # The instance ID. If you specify this parameter, only the Agent installation records for the specified instance are returned.
+        # Filters the installation records by instance ID.
         self.instance_id = instance_id
         # The number of entries per page.
         self.page_size = page_size
-        # The Agent ID. If you specify this parameter, only the installation records for the specified Agent are returned. You can use this parameter together with the plugin_version parameter.
+        # Filters the installation records by agent ID. You can use this parameter together with the plugin_version parameter.
         self.plugin_id = plugin_id
-        # The Agent version. This parameter cannot be used alone. Use it together with the plugin_id parameter to filter the installation records for a specific version of the specified Agent.
+        # Filters the installation records by agent version. This parameter cannot be used alone and must be used together with the plugin_id parameter.
         self.plugin_version = plugin_version
         # The region ID.
         self.region = region
-        # The status used to filter component installation records.
+        # Filters the component installation records by status.
         self.status = status
 
     def validate(self):

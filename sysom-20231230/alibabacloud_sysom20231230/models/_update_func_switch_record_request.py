@@ -149,21 +149,21 @@ class UpdateFuncSwitchRecordRequestParamsArgs(DaraModel):
         pid: int = None,
         system_profiling: str = None,
     ):
-        # The configuration process.
+        # The process to configure.
         self.add_cmd = add_cmd
-        # The ONCPU tracing switch.
+        # The on-CPU tracing switch.
         self.cpu = cpu
-        # The start duration, in seconds (s).
+        # The duration, in seconds.
         self.duration = duration
         # The storage path.
         self.java_store_path = java_store_path
         # The lock tracing switch.
         self.locks = locks
-        # The tracing cycle.
+        # The tracing period.
         self.loop = loop
         # The memory tracing switch.
         self.mem = mem
-        # The process PID.
+        # The process ID.
         self.pid = pid
         # The system tracing switch.
         self.system_profiling = system_profiling

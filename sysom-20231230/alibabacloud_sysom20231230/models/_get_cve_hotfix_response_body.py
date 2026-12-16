@@ -17,7 +17,7 @@ class GetCveHotfixResponseBody(DaraModel):
     ):
         # The status code.
         # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
         # The returned data.
         self.data = data
@@ -128,7 +128,7 @@ class GetCveHotfixResponseBodyDataHotfix(DaraModel):
         self.hotfix_name = hotfix_name
         # The module name of the hotfix.
         self.module_name = module_name
-        # The list of published packages that meet the kernel conditions.
+        # The list of published packages that meet the kernel requirements.
         self.packages = packages
         # The version of the hotfix.
         self.version = version
@@ -195,9 +195,9 @@ class GetCveHotfixResponseBodyDataHotfixPackages(DaraModel):
     ):
         # The architecture.
         self.arch = arch
-        # The distribution. The value is null if the distribution is not registered.
+        # The distribution. This value is null if the distribution is not registered.
         self.distro = distro
-        # The adapted full kernel version.
+        # The compatible full kernel version.
         self.kernel_version = kernel_version
         # The RPM package identifier.
         self.rpm_nevra = rpm_nevra

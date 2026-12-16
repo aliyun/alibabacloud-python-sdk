@@ -17,13 +17,13 @@ class DescribeMetricListResponseBody(DaraModel):
     ):
         # The status code.
         # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
         self.code = code
         # The response data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If the value of code is Success, this field is empty.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -81,9 +81,9 @@ class DescribeMetricListResponseBodyData(DaraModel):
         metric_name: str = None,
         values: List[List[str]] = None,
     ):
-        # The metric labels.
+        # The labels of the metric.
         self.labels = labels
-        # The metric name.
+        # The name of the metric.
         self.metric_name = metric_name
         # The metric data.
         self.values = values

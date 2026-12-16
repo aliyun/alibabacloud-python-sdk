@@ -24,11 +24,10 @@ class InstallAgentRequest(DaraModel):
         # This parameter is required.
         self.agent_version = agent_version
         # The installation type. Valid values:
-        # 
-        # - InstallAndUpgrade: installs the component if it does not exist, or updates it if it exists.
-        # - OnlyInstallNotHasAgent: installs the component if it does not exist, or takes no action if it exists.
-        # - OnlyUpgradeHasAgent: takes no action if the component does not exist, or updates it if it exists.
-        # - OnlyInstallWithoutStart: only installs the component without starting the service.
+        # - InstallAndUpgrade: Installs the component if it does not exist, or updates it if it exists.
+        # - OnlyInstallNotHasAgent: Installs the component if it does not exist, and performs no operation if it exists.
+        # - OnlyUpgradeHasAgent: Performs no operation if the component does not exist, or updates it if it exists.
+        # - OnlyInstallWithoutStart: Only installs the component without starting the service.
         # 
         # This parameter is required.
         self.install_type = install_type

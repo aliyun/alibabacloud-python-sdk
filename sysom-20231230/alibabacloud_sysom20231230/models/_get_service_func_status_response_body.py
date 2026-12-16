@@ -14,13 +14,13 @@ class GetServiceFuncStatusResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - If `code == Success`, the authorization succeeds.
-        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+        # - If `code == Success`, the authorization succeeded.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
         self.code = code
-        # The returned results.
+        # The returned result.
         self.data = data
         # The error message.
-        # - If code is Success, this field is empty.
+        # - If `code == Success`, this field is empty.
         # - Otherwise, this field contains the request error message.
         self.message = message
         # Id of the request
@@ -109,13 +109,13 @@ class GetServiceFuncStatusResponseBodyDataArgs(DaraModel):
     ):
         # The configuration process.
         self.add_cmd = add_cmd
-        # The ONCPU tracing switch.
+        # The on-CPU tracing switch.
         self.cpu = cpu
         # The storage path.
         self.java_store_path = java_store_path
         # The lock tracing switch.
         self.locks = locks
-        # The tracing interval.
+        # The tracing cycle.
         self.loop = loop
         # The memory tracing switch.
         self.mem = mem

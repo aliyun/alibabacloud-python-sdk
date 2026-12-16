@@ -13,12 +13,12 @@ class StartAIDiffAnalysisResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - If code is Success, the authorization is successful.
-        # - Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.
+        # - If `code == Success`, the authorization succeeds.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
-        # The AI differential analysis result data.
+        # The result data of the AI differential analysis.
         self.data = data
-        # The error code description. This field is empty if no error occurs.
+        # The error code description. This field is empty if no errors occur.
         self.message = message
         # Id of the request
         self.request_id = request_id

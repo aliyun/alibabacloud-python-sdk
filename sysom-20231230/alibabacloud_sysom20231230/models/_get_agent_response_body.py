@@ -15,17 +15,17 @@ class GetAgentResponseBody(DaraModel):
         data: main_models.GetAgentResponseBodyData = None,
         message: str = None,
     ):
-        # The request ID, which can be used for end-to-end diagnostics.
+        # The request ID. You can use this ID for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the error information of the request.
+        # - Otherwise, this field contains the request error message.
         self.message = message
 
     def validate(self):
@@ -82,19 +82,19 @@ class GetAgentResponseBodyData(DaraModel):
     ):
         # The time when the component was created.
         self.created_at = created_at
-        # The description of the component.
+        # The component description.
         self.description = description
         # The component ID.
         self.id = id
-        # The name of the component.
+        # The component name.
         self.name = name
-        # The supported architecture.
+        # The supported architectures.
         self.support_arch = support_arch
         # The agent type.
         self.type = type
-        # The time when the component was last updated.
+        # The update time.
         self.updated_at = updated_at
-        # The version information of the component.
+        # The component version information.
         self.versions = versions
 
     def validate(self):
@@ -179,15 +179,15 @@ class GetAgentResponseBodyDataVersions(DaraModel):
     ):
         # The time when the agent version was created.
         self.created_at = created_at
-        # The installation script for this agent version.
+        # The installation script for the agent version.
         self.install_script = install_script
-        # The uninstallation script for this agent version.
+        # The uninstallation script for the agent version.
         self.uninstall_script = uninstall_script
-        # The time when the agent version was last updated.
+        # The time when the agent version was updated.
         self.updated_at = updated_at
-        # The upgrade script for this agent version.
+        # The update script for the agent version.
         self.upgrade_script = upgrade_script
-        # The version number of the agent.
+        # The agent version number.
         self.version = version
 
     def validate(self):

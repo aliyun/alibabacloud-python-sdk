@@ -14,7 +14,7 @@ class CheckInstanceSupportRequest(DaraModel):
     ):
         # The list of instance IDs to check.
         self.instances = instances
-        # The region to which the instances belong. Make sure that all instance IDs specified in instances belong to the same region.
+        # The region to which the instance belongs. Make sure that all instance IDs passed in the instances parameter belong to the same region.
         self.region = region
 
     def validate(self):

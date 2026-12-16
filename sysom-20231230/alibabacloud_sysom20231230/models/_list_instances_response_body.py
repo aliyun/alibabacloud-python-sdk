@@ -18,13 +18,13 @@ class ListInstancesResponseBody(DaraModel):
     ):
         # The status code.
         # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
         self.code = code
-        # The returned result.
+        # The returned results.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -105,7 +105,7 @@ class ListInstancesResponseBodyData(DaraModel):
         self.instance = instance
         # The current kernel version of the instance.
         self.kernel_version = kernel_version
-        # The instance metadata.
+        # The metadata of the instance.
         self.meta = meta
         # The architecture of the ECS instance.
         self.os_arch = os_arch

@@ -14,8 +14,8 @@ class DeleteAgentConfigResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - `code == Success`: Authorization succeeded.
-        # - Other status codes indicate that authorization failed. If authorization failed, check the `message` field for detailed error messages.
+        # - If `code == Success`, the authorization succeeded.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data

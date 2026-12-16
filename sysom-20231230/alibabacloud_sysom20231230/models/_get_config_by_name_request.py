@@ -21,9 +21,9 @@ class GetConfigByNameRequest(DaraModel):
         # 
         # This parameter is required.
         self.config_type = config_type
-        # The entity ID. Default value: "default".
+        # The entity ID. Default value: default.
         self.entity_id = entity_id
-        # Specifies whether to use a global UID.
+        # Specifies whether to use the global UID.
         self.use_global_uid = use_global_uid
         # The version ID.
         self.version_id = version_id

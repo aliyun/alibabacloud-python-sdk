@@ -20,7 +20,7 @@ class GetListRecordResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The status code description.
+        # The description of the status code.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -92,7 +92,7 @@ class GetListRecordResponseBodyData(DaraModel):
         self.analysis_id = analysis_id
         # The analysis time.
         self.analysis_time = analysis_time
-        # The parameters for the AI job analysis.
+        # The analysis parameters for the AI job.
         self.arguments = arguments
         # The analysis failure log.
         self.failed_log = failed_log

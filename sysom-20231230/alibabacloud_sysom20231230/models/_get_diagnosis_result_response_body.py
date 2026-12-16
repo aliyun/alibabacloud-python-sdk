@@ -16,14 +16,14 @@ class GetDiagnosisResultResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization was successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code` is `Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If code is Success, this field is empty.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -95,21 +95,19 @@ class GetDiagnosisResultResponseBodyData(DaraModel):
         self.params = params
         # The diagnostic results.
         self.result = result
-        # The diagnostic type.
+        # The diagnosis type.
         self.service_name = service_name
-        # The execution status of the diagnostic task.
-        # 
-        # Valid values:
-        # - **Ready**: Ready.
-        # - **Running**: Running.
-        # - **Success**: Succeeded.
-        # - **Fail**: Failed.
+        # The execution status of the diagnostic task. Valid values:
+        # - **Ready**: ready
+        # - **Running**: running
+        # - **Success**: successful
+        # - **Fail**: failed
         self.status = status
-        # The task ID.
+        # The ID of the task.
         self.task_id = task_id
         # The update time.
         self.updated_at = updated_at
-        # The URL of the diagnostic details.
+        # The URL for diagnostic details.
         self.url = url
 
     def validate(self):

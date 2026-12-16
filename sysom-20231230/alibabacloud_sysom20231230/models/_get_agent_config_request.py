@@ -22,9 +22,9 @@ class GetAgentConfigRequest(DaraModel):
         self.config_id = config_id
         # The name of the configuration.
         self.config_name = config_name
-        # The current page number. This parameter is available only when pagination by page number is used.
+        # The current page number when page-based pagination is used.
         self.current = current
-        # The number of entries to return on each page. Default value: 10.
+        # The number of entries to return per page. Default value: 10.
         self.page_size = page_size
         # The region ID.
         self.region = region

@@ -26,11 +26,11 @@ class ListAllInstancesResponseBody(DaraModel):
         self.max_results = max_results
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error message.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
-        # The pagination cursor.
+        # The pagination token.
         # 
-        # > A non-empty value indicates that more data is available.
+        # > If this parameter is not empty, more data is available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -172,8 +172,6 @@ class ListAllInstancesResponseBodyData(DaraModel):
         # The running status of the instance. Valid values:
         # - **Running**: The instance is running.
         # - **Offline**: The instance is offline.
-        # 
-        # 
         # 
         # > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
         self.status = status

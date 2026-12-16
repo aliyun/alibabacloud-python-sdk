@@ -9,7 +9,7 @@ class GetInspectionReportRequest(DaraModel):
         self,
         report_id: str = None,
     ):
-        # The inspection report ID.
+        # The ID of the inspection report.
         self.report_id = report_id
 
     def validate(self):

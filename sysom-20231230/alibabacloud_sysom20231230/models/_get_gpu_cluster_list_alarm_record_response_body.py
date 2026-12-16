@@ -20,7 +20,7 @@ class GetGpuClusterListAlarmRecordResponseBody(DaraModel):
         self.code = code
         # The list of alert data.
         self.data = data
-        # The error message returned when the code is not Success.
+        # The error message returned when the response code is not Success.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -93,7 +93,7 @@ class GetGpuClusterListAlarmRecordResponseBodyData(DaraModel):
         status: str = None,
         uid: str = None,
     ):
-        # The cluster where the alert is triggered.
+        # The cluster where the alert occurred.
         self.alarm_cluster = alarm_cluster
         # The extended information of the alert.
         self.alarm_ext_info = alarm_ext_info
@@ -103,7 +103,7 @@ class GetGpuClusterListAlarmRecordResponseBodyData(DaraModel):
         self.alarm_log = alarm_log
         # The ID of the task where the anomaly occurred.
         self.alarm_task = alarm_task
-        # The date and time when the alert is triggered.
+        # The time when the alert was triggered.
         self.alarm_time = alarm_time
         # The topology snapshot.
         self.alarm_topology = alarm_topology
@@ -111,7 +111,7 @@ class GetGpuClusterListAlarmRecordResponseBodyData(DaraModel):
         self.alarm_type = alarm_type
         # The status of the task.
         self.status = status
-        # The UUID of the cloud account.
+        # The UUID of the Alibaba Cloud account.
         self.uid = uid
 
     def validate(self):

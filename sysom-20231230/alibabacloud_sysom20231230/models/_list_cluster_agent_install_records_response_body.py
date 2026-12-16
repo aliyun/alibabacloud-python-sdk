@@ -19,16 +19,16 @@ class ListClusterAgentInstallRecordsResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success`: The authorization succeeded.
-        # - Other status codes: The authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+        # - If the value is `Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
-        # The returned result.
+        # The returned results.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error message.
+        # - If the value of `code` is `Success`, this field is empty.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
-        # The total number of query results.
+        # The total number of queried entries.
         self.total = total
 
     def validate(self):
@@ -95,9 +95,9 @@ class ListClusterAgentInstallRecordsResponseBodyData(DaraModel):
         plugin_version: str = None,
         updated_at: str = None,
     ):
-        # The component configuration ID.
+        # The ID of the component configuration.
         self.agent_config_id = agent_config_id
-        # The component configuration name.
+        # The name of the component configuration.
         self.agent_config_name = agent_config_name
         # The cluster ID.
         # 
@@ -107,7 +107,7 @@ class ListClusterAgentInstallRecordsResponseBodyData(DaraModel):
         self.created_at = created_at
         # The grayscale configuration.
         self.grayscale_config = grayscale_config
-        # The component ID.
+        # The plug-in ID.
         self.plugin_id = plugin_id
         # The plug-in version.
         self.plugin_version = plugin_version

@@ -9,7 +9,7 @@ class CpuHighAgentStreamResponseRequest(DaraModel):
         self,
         llm_param_string: str = None,
     ):
-        # The input parameter for the CPU high agent service. Refer to the standard LLM API input parameter dict. Convert it to a string and pass it in llmParamString.
+        # Specifies the input parameters for the high CPU agent service. Convert the standard LLM API input parameter dictionary to a string and pass it in the llmParamString parameter.
         self.llm_param_string = llm_param_string
 
     def validate(self):

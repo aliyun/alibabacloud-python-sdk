@@ -16,7 +16,7 @@ class DescribeMetricListRequest(DaraModel):
         self.end_time = end_time
         # The instance ID.
         self.instance = instance
-        # The metric name.
+        # The name of the metric.
         self.metric_name = metric_name
         # The start time. The value is a UNIX timestamp in seconds.
         self.start_time = start_time

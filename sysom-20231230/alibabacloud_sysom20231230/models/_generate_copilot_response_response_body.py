@@ -14,9 +14,9 @@ class GenerateCopilotResponseResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The data returned by the LLM service in string type. If the data is a dict, convert and parse it yourself.
+        # The data returned by the LLM service. The value is a string. If the data is a dictionary, you must parse and convert it manually.
         self.data = data
-        # The error code description. This value is empty if no error occurs.
+        # The error message. This parameter is empty if no error occurs.
         self.massage = massage
         # Id of the request
         self.request_id = request_id

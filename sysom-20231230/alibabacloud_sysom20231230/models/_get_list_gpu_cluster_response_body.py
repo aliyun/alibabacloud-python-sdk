@@ -15,15 +15,15 @@ class GetListGpuClusterResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The code. Valid values: Success and Sysom.ACKClusterNotFound.
+        # The response code. Valid values: Success, Sysom.ACKClusterNotFound.
         self.code = code
-        # The list of clusters.
+        # The list of returned clusters.
         self.data = data
-        # The error message. If the code is not success, the message is the error information.
+        # The error message returned when the code is not Success.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # The total number of returned entries.
+        # The total number of returned items.
         self.total = total
 
     def validate(self):

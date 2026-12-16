@@ -15,11 +15,11 @@ class GetGpuClusterArgsOptionsResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The response code, which is Success or Sysom.ServerError.
+        # The response code. Valid values: Success and Sysom.ServerError.
         self.code = code
-        # The result of the parameter retrieval.
+        # The returned data for the parameter query.
         self.data = data
-        # The error message returned when the code is not Success.
+        # The error message returned when the response code is not Success.
         self.message = message
         # Id of the request
         self.request_id = request_id

@@ -18,35 +18,35 @@ class GetHotspotCompareRequest(DaraModel):
         pid_2: int = None,
         table: str = None,
     ):
-        # The end time 1.
+        # The first end time.
         # 
         # This parameter is required.
         self.beg_1end = beg_1end
-        # The start time 1.
+        # The first start time.
         # 
         # This parameter is required.
         self.beg_1start = beg_1start
-        # The end time 2.
+        # The second end time.
         # 
         # This parameter is required.
         self.beg_2end = beg_2end
-        # The start time 2.
+        # The second start time.
         # 
         # This parameter is required.
         self.beg_2start = beg_2start
         # The hot spot type.
         self.hot_type = hot_type
-        # The instance 1.
+        # The first instance.
         # 
         # This parameter is required.
         self.instance_1 = instance_1
-        # The instance 2.
+        # The second instance.
         # 
         # This parameter is required.
         self.instance_2 = instance_2
-        # The process of instance 1.
+        # The process of the first instance.
         self.pid_1 = pid_1
-        # The process of instance 2.
+        # The process of the second instance.
         self.pid_2 = pid_2
         # The name of the table to query.
         # 

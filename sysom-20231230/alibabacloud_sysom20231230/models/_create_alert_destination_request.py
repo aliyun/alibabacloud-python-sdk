@@ -19,13 +19,13 @@ class CreateAlertDestinationRequest(DaraModel):
         source: str = None,
         target: str = None,
     ):
-        # The ID of the IM bot.
+        # The ID of the IM chatbot.
         self.app_id = app_id
-        # The secret key of the IM bot.
+        # The secret key of the IM chatbot.
         self.app_secret = app_secret
-        # The ID of the group.
+        # The group ID.
         self.group_id = group_id
-        # Specifies whether the IM bot is enabled.
+        # Specifies whether the IM chatbot is enabled.
         self.imbot = imbot
         # The name of the alert contact.
         self.name = name
@@ -33,7 +33,7 @@ class CreateAlertDestinationRequest(DaraModel):
         self.params = params
         # The configuration source.
         self.source = source
-        # The push target. Currently, only DingTalk bots are supported.
+        # The push target. Currently, only DingTalk chatbots are supported.
         self.target = target
 
     def validate(self):
@@ -112,9 +112,9 @@ class CreateAlertDestinationRequestParams(DaraModel):
         self.email = email
         # The phone number.
         self.phone = phone
-        # The secret key of the bot.
+        # The secret key of the chatbot.
         self.sec = sec
-        # The webhook URL of the bot.
+        # The webhook URL of the chatbot.
         self.webhook = webhook
 
     def validate(self):

@@ -74,7 +74,7 @@ class GetAifgResultResponseBodyData(DaraModel):
         task_id: str = None,
         trace_task_id: str = None,
     ):
-        # The diagnostic results.
+        # The diagnostic result.
         self.result = result
         # The service name.
         self.service_name = service_name

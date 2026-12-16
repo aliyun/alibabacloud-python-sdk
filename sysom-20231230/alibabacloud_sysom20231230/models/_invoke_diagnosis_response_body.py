@@ -14,14 +14,14 @@ class InvokeDiagnosisResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
         self.code = code
         # The returned result.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error message.
+        # - Otherwise, this field contains the error message of the request.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -71,7 +71,7 @@ class InvokeDiagnosisResponseBodyData(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The diagnostic task ID. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnostic result.
+        # The ID of the diagnostic task. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnosis result.
         self.task_id = task_id
 
     def validate(self):

@@ -16,8 +16,8 @@ class UpdateEventsAttentionResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
         # The returned data.
         self.data = data
@@ -69,7 +69,7 @@ class UpdateEventsAttentionResponseBodyData(DaraModel):
         self,
         mode: int = None,
     ):
-        # The updated attention level value.
+        # The updated attention level.
         self.mode = mode
 
     def validate(self):

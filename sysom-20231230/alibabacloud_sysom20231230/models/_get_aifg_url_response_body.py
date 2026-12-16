@@ -14,9 +14,9 @@ class GetAifgUrlResponseBody(DaraModel):
     ):
         # Id of the request
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
-        # The status code description.
+        # The description of the status code.
         self.message = message
 
     def validate(self):
@@ -58,7 +58,7 @@ class GetAifgUrlResponseBodyData(DaraModel):
         self,
         url: str = None,
     ):
-        # The URL for diagnostic details.
+        # The URL of the diagnostic details.
         self.url = url
 
     def validate(self):

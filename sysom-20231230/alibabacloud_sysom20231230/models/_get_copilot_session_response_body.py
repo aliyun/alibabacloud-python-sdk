@@ -18,10 +18,10 @@ class GetCopilotSessionResponseBody(DaraModel):
         # The returned data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
+        # - If code is Success, this field is empty.
         # - Otherwise, this field contains the request error message.
         self.message = message
-        # The request ID. You can use it for end-to-end diagnostics.
+        # The request ID. It can be used for end-to-end diagnostics.
         self.request_id = request_id
 
     def validate(self):
@@ -80,30 +80,30 @@ class GetCopilotSessionResponseBodyData(DaraModel):
     ):
         # The execution information of the turn that currently occupies the session.
         self.active_turn = active_turn
-        # The time when the session was created, in ISO 8601 format.
+        # The creation time of the session, in ISO 8601 format.
         self.created_at = created_at
         # The cursor of the latest persisted event in the current session.
         self.cursor = cursor
-        # The information about the most recent execution turn.
+        # The information of the most recent execution.
         self.last_turn = last_turn
         # The session title.
         self.name = name
-        # The snapshot information captured when the scheduled task was triggered.
+        # The snapshot information when the scheduled task is triggered.
         self.scheduled_task = scheduled_task
         # The session ID.
         self.session_id = session_id
         # The session source. Valid values:
-        # - openapi: API call.
-        # - cron: Scheduled task.
-        # - im_dingtalk: DingTalk.
-        # - im_feishu: Lark.
-        # - alert: Alert.
+        # - openapi: proactive call
+        # - cron: scheduled task
+        # - im_dingtalk: DingTalk
+        # - im_feishu: Lark
+        # - alert: alert
         self.session_type = session_type
         # The session status. Valid values:
-        # - active: The session is not archived.
-        # - archived: The session is archived.
+        # - active: Not archived.
+        # - archived: Archived.
         self.status = status
-        # The time when the session was last updated, in ISO 8601 format.
+        # The last update time of the session, in ISO 8601 format.
         self.updated_at = updated_at
 
     def validate(self):
@@ -198,15 +198,15 @@ class GetCopilotSessionResponseBodyDataScheduledTask(DaraModel):
         task_name: str = None,
         timezone: str = None,
     ):
-        # The ID of this scheduled execution. It is used to associate with the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.
+        # The ID of this scheduled execution, which is used to associate the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.
         self.run_id = run_id
-        # The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.
+        # The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.
         self.scheduled_at = scheduled_at
-        # The time when the processing of this schedule started, in ISO 8601 format with a time zone.
+        # The time when the processing of this schedule starts, in ISO 8601 format with a time zone.
         self.started_at = started_at
         # The ID of the associated scheduled task.
         self.task_id = task_id
-        # The name of the scheduled task when this trigger occurred. Subsequent changes to the task name do not change this snapshot.
+        # The name of the scheduled task at the time of this trigger. Subsequent changes to the task name do not affect this snapshot.
         self.task_name = task_name
         # The scheduling time zone of the scheduled task.
         self.timezone = timezone
@@ -273,21 +273,21 @@ class GetCopilotSessionResponseBodyDataLastTurn(DaraModel):
         turn_id: str = None,
         updated_at: str = None,
     ):
-        # The time when the execution turn was created, in ISO 8601 format.
+        # The creation time of the current execution turn, in ISO 8601 format.
         self.created_at = created_at
-        # The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.
+        # The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.
         self.finished_at = finished_at
-        # The cumulative number of input tokens in this execution turn.
+        # The cumulative number of input tokens for the current turn.
         self.input_tokens = input_tokens
-        # The cumulative number of output tokens in this execution turn.
+        # The cumulative number of output tokens for the current turn.
         self.output_tokens = output_tokens
-        # The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.
+        # The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.
         self.pending_input_id = pending_input_id
         # The execution status.
         self.status = status
-        # The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.
+        # The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.
         self.turn_id = turn_id
-        # The time when the execution turn was last updated, in ISO 8601 format.
+        # The last update time of the current execution turn, in ISO 8601 format.
         self.updated_at = updated_at
 
     def validate(self):
@@ -364,21 +364,21 @@ class GetCopilotSessionResponseBodyDataActiveTurn(DaraModel):
         turn_id: str = None,
         updated_at: str = None,
     ):
-        # The time when the execution turn was created, in ISO 8601 format.
+        # The creation time of the current execution turn, in ISO 8601 format.
         self.created_at = created_at
-        # The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.
+        # The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.
         self.finished_at = finished_at
-        # The cumulative number of input tokens in this execution turn.
+        # The cumulative number of input tokens for the current turn.
         self.input_tokens = input_tokens
-        # The cumulative number of output tokens in this execution turn.
+        # The cumulative number of output tokens for the current turn.
         self.output_tokens = output_tokens
-        # The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.
+        # The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.
         self.pending_input_id = pending_input_id
         # The execution status.
         self.status = status
-        # The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.
+        # The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.
         self.turn_id = turn_id
-        # The time when the execution turn was last updated, in ISO 8601 format.
+        # The last update time of the current execution turn, in ISO 8601 format.
         self.updated_at = updated_at
 
     def validate(self):

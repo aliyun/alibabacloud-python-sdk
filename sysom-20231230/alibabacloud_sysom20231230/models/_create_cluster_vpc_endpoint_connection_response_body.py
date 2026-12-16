@@ -15,9 +15,9 @@ class CreateClusterVpcEndpointConnectionResponseBody(DaraModel):
     ):
         # The error code.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The description of the error code. This parameter is empty if no error occurs.
+        # The error message. This parameter is empty if no error occurs.
         self.message = message
         # Id of the request
         self.request_id = request_id

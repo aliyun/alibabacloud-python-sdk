@@ -21,7 +21,7 @@ class ListAbnormalyEventsRequest(DaraModel):
     ):
         # The cluster ID.
         self.cluster = cluster
-        # The current page number. This field exists when pagination is used.
+        # The current page number. This parameter is required when pagination is used.
         self.current = current
         # The end time.
         self.end = end
@@ -31,13 +31,13 @@ class ListAbnormalyEventsRequest(DaraModel):
         self.instance = instance
         # The level of the anomaly event.
         self.level = level
-        # The namespace of the pod.
+        # The namespace of the Pod.
         self.namespace = namespace
-        # The number of entries per page. Default value: 5. Valid values: 1 to 100.
+        # The number of entries per page. Valid values: 1 to 100. Default value: 5.
         self.page_size = page_size
-        # The pod name.
+        # The Pod name.
         self.pod = pod
-        # Specifies whether to display anomaly events of the pod.
+        # Specifies whether to display the anomaly events of the Pod.
         self.show_pod = show_pod
         # The start time.
         self.start = start

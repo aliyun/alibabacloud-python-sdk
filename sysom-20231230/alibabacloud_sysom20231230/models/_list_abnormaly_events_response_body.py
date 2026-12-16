@@ -16,12 +16,12 @@ class ListAbnormalyEventsResponseBody(DaraModel):
         total: int = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
         self.code = code
-        # The returned result.
+        # The response data.
         self.data = data
-        # The error code description. This field is empty if no error occurs.
+        # The error message. If no error occurs, this field is empty.
         self.message = message
         # The total number of records.
         self.total = total
@@ -92,9 +92,14 @@ class ListAbnormalyEventsResponseBodyData(DaraModel):
     ):
         # The creation time.
         self.created_at = created_at
-        # The description of the anomaly item.
+        # The detailed description of the anomaly item.
         self.description = description
-        # The diagnostic status. Valid values: 1: the diagnosis is ready. 2: the diagnosis is running. 3: the diagnosis is complete. 4: the item is not diagnosable. 5: the diagnosis failed.
+        # The diagnostic status. Valid values:
+        # - 1: Diagnostics ready.
+        # - 2: Diagnostics running.
+        # - 3: Diagnostics completed.
+        # - 4: Diagnostics unavailable.
+        # - 5: Diagnostics failed.
         self.diag_status = diag_status
         # The end time of the anomaly event.
         self.end_at = end_at
@@ -104,11 +109,11 @@ class ListAbnormalyEventsResponseBodyData(DaraModel):
         self.item = item
         # The level of the anomaly item.
         self.level = level
-        # The namespace of the pod.
+        # The namespace of the Pod.
         self.namespace = namespace
         # The list of operations for the anomaly item.
         self.opts = opts
-        # The pod name.
+        # The Pod name.
         self.pod = pod
         # The raw metrics.
         self.raw_metrics = raw_metrics
@@ -330,7 +335,7 @@ class ListAbnormalyEventsResponseBodyDataOptsResult(DaraModel):
     ):
         # The diagnostic status.
         self.status = status
-        # The URL of the diagnostic details.
+        # The URL for diagnostic details.
         self.url = url
 
     def validate(self):

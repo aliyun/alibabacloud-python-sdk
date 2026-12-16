@@ -17,7 +17,7 @@ class CreateInstanceInspectionRequest(DaraModel):
     ):
         # The instance ID.
         self.instance = instance
-        # The anomaly items.
+        # The exception items.
         self.items = items
         # The metric source.
         self.metric_source = metric_source

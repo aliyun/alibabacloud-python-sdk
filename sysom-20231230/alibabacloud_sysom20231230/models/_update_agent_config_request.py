@@ -15,7 +15,7 @@ class UpdateAgentConfigRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_id = agent_id
-        # The ID of the component configuration to update.
+        # The ID of the component configuration to be updated.
         # 
         # This parameter is required.
         self.config_id = config_id

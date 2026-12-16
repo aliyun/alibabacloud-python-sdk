@@ -65,15 +65,15 @@ class StartAIDiffAnalysisRequestTask2(DaraModel):
         # 
         # This parameter is required.
         self.analysis_id = analysis_id
-        # The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+        # The process IDs of the AI job. You can specify multiple IDs separated by commas.
         # 
         # This parameter is required.
         self.pids = pids
-        # The step end time, calculated based on the selected step number.
+        # The end time of the step, calculated based on the selected step number.
         # 
         # This parameter is required.
         self.step_end = step_end
-        # The step start time, calculated based on the selected step number.
+        # The start time of the step, calculated based on the selected step number.
         # 
         # This parameter is required.
         self.step_start = step_start
@@ -126,11 +126,11 @@ class StartAIDiffAnalysisRequestTask1(DaraModel):
     ):
         # The AI analysis ID.
         self.analysis_id = analysis_id
-        # The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+        # The process IDs of the AI job. You can specify multiple IDs separated by commas.
         self.pids = pids
-        # The step end time, calculated based on the selected step number.
+        # The end time of the step, calculated based on the selected step number.
         self.step_end = step_end
-        # The step start time, calculated based on the selected step number.
+        # The start time of the step, calculated based on the selected step number.
         self.step_start = step_start
 
     def validate(self):

@@ -26,7 +26,7 @@ class ListPodsOfInstanceResponseBody(DaraModel):
         # 
         # This parameter is required.
         self.message = message
-        # The maximum number of records returned in this request.
+        # The maximum number of records returned by this request.
         self.total = total
 
     def validate(self):

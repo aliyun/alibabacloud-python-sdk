@@ -9,7 +9,7 @@ class InvokeAnomalyDiagnosisRequest(DaraModel):
         self,
         uuid: str = None,
     ):
-        # The UUID of the anomaly event.
+        # The UUID of the exception event.
         self.uuid = uuid
 
     def validate(self):

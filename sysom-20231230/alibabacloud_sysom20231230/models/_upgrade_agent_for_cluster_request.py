@@ -17,7 +17,7 @@ class UpgradeAgentForClusterRequest(DaraModel):
         self.agent_version = agent_version
         # The cluster ID.
         # 
-        # > Pass the ID of the ACK cluster for this parameter.
+        # > Specify the ID of an ACK cluster.
         self.cluster_id = cluster_id
 
     def validate(self):

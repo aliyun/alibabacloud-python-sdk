@@ -17,7 +17,7 @@ class UninstallAgentForClusterRequest(DaraModel):
         self.agent_version = agent_version
         # The cluster ID.
         # 
-        # > This parameter must be set to the ID of an ACK cluster.
+        # > You must specify the ID of an ACK cluster.
         self.cluster_id = cluster_id
 
     def validate(self):

@@ -22,7 +22,7 @@ class GetAgentConfigResponseBody(DaraModel):
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the error message of the request.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -96,7 +96,7 @@ class GetAgentConfigResponseBodyData(DaraModel):
         self.config_id = config_id
         # The name of the configuration.
         self.config_name = config_name
-        # The type of the configuration.
+        # The configuration type.
         self.config_type = config_type
         # The text of the chat content.
         self.content = content

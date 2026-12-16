@@ -1,3 +1,15 @@
+2026-12-16 Version: 3.3.2
+- Update API GetHotSpotUniqList: add response parameters Body.data.cgroup.
+- Update API GetHotSpotUniqList: add response parameters Body.data.podScope.
+- Update API GetHotSpotUniqList: add response parameters Body.data.table.
+- Update API GetHotspotPidList: add response parameters Body.data.cgroup.
+- Update API GetHotspotPidList: add response parameters Body.data.podScope.
+- Update API GetHotspotPidList: add response parameters Body.data.table.
+- Update API GetHotspotTracking: add response parameters Body.data.cgroup.
+- Update API GetHotspotTracking: add response parameters Body.data.podScope.
+- Update API GetHotspotTracking: add response parameters Body.data.table.
+
+
 2026-11-12 Version: 3.3.1
 - Generated python 2023-12-30 for SysOM.
 

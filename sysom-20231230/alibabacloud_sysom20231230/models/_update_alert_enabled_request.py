@@ -10,9 +10,9 @@ class UpdateAlertEnabledRequest(DaraModel):
         enabled: bool = None,
         id: int = None,
     ):
-        # Specifies whether the alert policy is enabled.
+        # Specifies whether the alert push policy is enabled.
         self.enabled = enabled
-        # The ID of the alert policy.
+        # The ID of the alert push policy.
         self.id = id
 
     def validate(self):

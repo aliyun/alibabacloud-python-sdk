@@ -21,7 +21,7 @@ class ListInstanceInfoRequest(DaraModel):
         self.instance_type = instance_type
         # The managed type.
         self.managed_type = managed_type
-        # The number of entries per page.
+        # The maximum number of results per page.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token

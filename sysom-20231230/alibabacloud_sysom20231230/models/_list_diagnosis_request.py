@@ -15,15 +15,13 @@ class ListDiagnosisRequest(DaraModel):
     ):
         # The current page number.
         self.current = current
-        # The number of entries per page.
+        # The number of items per page.
         self.page_size = page_size
-        # The diagnostic parameters. Different diagnostic types require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.
+        # The diagnostic parameters. Different diagnostic types require different parameters. You can use this field to filter records that match specific parameter values.
         self.params = params
         # The diagnostic type.
         self.service_name = service_name
-        # The execution status of the diagnostic task.
-        # 
-        # Valid values:
+        # The execution status of the diagnostic task. Valid values:
         # - **Ready**: Ready.
         # - **Running**: Running.
         # - **Success**: Succeeded.

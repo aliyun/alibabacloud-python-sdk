@@ -17,18 +17,16 @@ class GetHotSpotUniqListResponseBody(DaraModel):
         success: str = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+        # - `code == Success`: The authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
-        # The returned data.
+        # The response data.
         self.data = data
-        # The returned message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API call is successful. Valid values:
-        # - true: The API call is successful.
-        # - false: The API call failed.
+        # Indicates whether the API call is successful.
         self.success = success
 
     def validate(self):
@@ -80,11 +78,20 @@ class GetHotSpotUniqListResponseBody(DaraModel):
 class GetHotSpotUniqListResponseBodyData(DaraModel):
     def __init__(
         self,
+        cgroup: str = None,
         columns: List[str] = None,
+        pod_scope: str = None,
+        table: str = None,
         values: List[str] = None,
     ):
+        # The name of the queried pod.
+        self.cgroup = cgroup
         # The list of data names.
         self.columns = columns
+        # The scope of the queried pods.
+        self.pod_scope = pod_scope
+        # The name of the queried table.
+        self.table = table
         # The list of data values.
         self.values = values
 
@@ -96,8 +103,17 @@ class GetHotSpotUniqListResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.cgroup is not None:
+            result['cgroup'] = self.cgroup
+
         if self.columns is not None:
             result['columns'] = self.columns
+
+        if self.pod_scope is not None:
+            result['podScope'] = self.pod_scope
+
+        if self.table is not None:
+            result['table'] = self.table
 
         if self.values is not None:
             result['values'] = self.values
@@ -106,8 +122,17 @@ class GetHotSpotUniqListResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('cgroup') is not None:
+            self.cgroup = m.get('cgroup')
+
         if m.get('columns') is not None:
             self.columns = m.get('columns')
+
+        if m.get('podScope') is not None:
+            self.pod_scope = m.get('podScope')
+
+        if m.get('table') is not None:
+            self.table = m.get('table')
 
         if m.get('values') is not None:
             self.values = m.get('values')

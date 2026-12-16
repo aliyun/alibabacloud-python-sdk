@@ -16,14 +16,14 @@ class InitialSysomResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed error message.
+        # - If `code` is `Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
         self.code = code
         # The returned result.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If `code` is `Success`, this field is empty.
+        # - Otherwise, this field contains the request error message.
         self.message = message
 
     def validate(self):

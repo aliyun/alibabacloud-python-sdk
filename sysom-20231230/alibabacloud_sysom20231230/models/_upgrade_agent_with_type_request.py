@@ -19,13 +19,13 @@ class UpgradeAgentWithTypeRequest(DaraModel):
         # 
         # This parameter is required.
         self.agent_id = agent_id
-        # The version to which the component is updated.
+        # The version of the component to update.
         # 
         # This parameter is required.
         self.agent_version = agent_version
         # The instance type.
         self.instance_type = instance_type
-        # The list of instances on which to update the component.
+        # The list of instances for which you want to update the component.
         # 
         # This parameter is required.
         self.instances = instances

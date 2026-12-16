@@ -20,7 +20,9 @@ class ListAifgJobsRequest(DaraModel):
         self.current = current
         # The maximum number of records to retrieve at a time.
         self.max_results = max_results
-        # The pagination cursor. A non-empty value indicates that more data is available.
+        # The pagination cursor.
+        # 
+        # > A non-empty value indicates that more data is available.
         self.next_token = next_token
         # The number of entries per page.
         # 

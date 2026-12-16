@@ -24,9 +24,7 @@ class GetHotspotCompareResponseBody(DaraModel):
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # Indicates whether the API call was successful. Valid values:
-        # - true: The API call was successful.
-        # - false: The API call failed.
+        # Indicates whether the API call is successful. Valid values: true: The API call is successful. false: The API call failed.
         self.success = success
 
     def validate(self):
@@ -84,9 +82,9 @@ class GetHotspotCompareResponseBodyData(DaraModel):
     ):
         # The differential flame graph data.
         self.flame = flame
-        # The hot spot time series 1.
+        # The first hot spot time series.
         self.series_instance_1 = series_instance_1
-        # The hot spot time series 2.
+        # The second hot spot time series.
         self.series_instance_2 = series_instance_2
 
     def validate(self):

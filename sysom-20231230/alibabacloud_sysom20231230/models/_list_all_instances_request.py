@@ -25,12 +25,12 @@ class ListAllInstancesRequest(DaraModel):
         self.instance_type = instance_type
         # The management type.
         self.managed_type = managed_type
-        # The maximum number of records to return in a single request.
+        # The maximum number of entries to return per request.
         self.max_results = max_results
-        # The pagination cursor.
-        # > If this parameter is not empty, it indicates that more data is available.
+        # The pagination token.
+        # > If this parameter is not empty, more data is available.
         self.next_token = next_token
-        # The number of entries to return on each page. Default value: 10.
+        # The number of entries to return per page. Default value: 10.
         self.page_size = page_size
         # The plugin ID.
         self.plugin_id = plugin_id

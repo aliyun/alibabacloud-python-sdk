@@ -24,11 +24,13 @@ class ListAifgJobsResponseBody(DaraModel):
         self.data = data
         # The maximum number of records to retrieve at a time.
         self.max_results = max_results
-        # Indicates the read position returned by the current call. An empty value indicates that all data has been read.
+        # The position returned by the current call. An empty value indicates that all data has been read.
         # 
         # This parameter is required.
         self.message = message
-        # The pagination cursor. A non-empty value indicates that more data is available.
+        # The pagination cursor.
+        # 
+        # > A non-empty value indicates that more data is available.
         self.next_token = next_token
         # The unique identifier of the request.
         self.request_id = request_id
@@ -127,9 +129,9 @@ class ListAifgJobsResponseBodyData(DaraModel):
         self.status = status
         # The sub-status of data item 0.
         self.sub_status = sub_status
-        # The time when the data was submitted.
+        # The data submission time.
         self.submit_time = submit_time
-        # The ID of the task.
+        # The task ID.
         self.task_id = task_id
         # The unique identifier of the trace task.
         self.trace_task_id = trace_task_id

@@ -17,14 +17,14 @@ class ListVmcoreDiagnosisTaskResponseBody(DaraModel):
         total: int = None,
     ):
         # The status code.
-        # - `code == Success`: The authorization is successful.
-        # - Other status codes: The authorization failed. Check the `message` field for the detailed fault information.
+        # - `code == Success` indicates that the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # Id of the request
         self.request_id = request_id

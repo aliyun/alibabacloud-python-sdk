@@ -14,11 +14,11 @@ class AuthDiagnosisRequest(DaraModel):
         auto_install_agent: bool = None,
         instances: List[main_models.AuthDiagnosisRequestInstances] = None,
     ):
-        # Specifies whether to enable automatic creation of the service-linked role.
+        # Specifies whether to automatically create the service-linked role.
         self.auto_create_role = auto_create_role
-        # Specifies whether to automatically install the latest version of the agent if it is not already installed.
+        # Specifies whether to automatically install the latest version of the agent if the agent is not installed.
         self.auto_install_agent = auto_install_agent
-        # The list of instances authorized for diagnostics.
+        # The list of instances to authorize for diagnosis.
         self.instances = instances
 
     def validate(self):

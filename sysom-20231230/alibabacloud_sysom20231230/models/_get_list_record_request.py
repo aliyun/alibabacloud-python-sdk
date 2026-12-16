@@ -13,10 +13,11 @@ class GetListRecordRequest(DaraModel):
         page_size: int = None,
         region: str = None,
     ):
-        # The ID of the specified analysis record.
+        # The ID of the analysis record.
         self.analysis_id = analysis_id
         # The current page number.
         self.current = current
+        # **[Deprecated]** This parameter is deprecated.
         self.custom_id = custom_id
         # The number of entries per page.
         self.page_size = page_size

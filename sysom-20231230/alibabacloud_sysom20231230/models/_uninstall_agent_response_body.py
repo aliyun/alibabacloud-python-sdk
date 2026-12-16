@@ -16,14 +16,14 @@ class UninstallAgentResponseBody(DaraModel):
         # The request ID, which can be used for end-to-end diagnostics.
         self.request_id = request_id
         # The status code.
-        # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization succeeded.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field to obtain the detailed error information.
         self.code = code
-        # The response data.
+        # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - Otherwise, this field contains the request error message.
         self.message = message
 
     def validate(self):

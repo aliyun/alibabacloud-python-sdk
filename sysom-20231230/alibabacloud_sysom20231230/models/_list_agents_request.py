@@ -12,13 +12,13 @@ class ListAgentsRequest(DaraModel):
         page_size: int = None,
         type: str = None,
     ):
-        # The current page number. Pages start from page 1.
+        # The current page number. Pages start from 1.
         self.current = current
-        # Filters plug-ins by plug-in name.
+        # Filters plugins by name.
         self.name = name
         # The number of entries per page.
         self.page_size = page_size
-        # Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.
+        # Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.
         self.type = type
 
     def validate(self):

@@ -28,7 +28,7 @@ class UpdateAlertDestinationRequest(DaraModel):
         self.group_id = group_id
         # The ID of the alert contact.
         self.id = id
-        # Specifies whether the contact is an IM chatbot.
+        # Specifies whether the chatbot is an IM chatbot.
         self.imbot = imbot
         # The name of the alert contact.
         self.name = name
@@ -121,7 +121,7 @@ class UpdateAlertDestinationRequestParams(DaraModel):
         self.email = email
         # The phone number.
         self.phone = phone
-        # The secret of the chatbot.
+        # The chatbot secret.
         self.sec = sec
         # The webhook URL of the chatbot.
         self.webhook = webhook

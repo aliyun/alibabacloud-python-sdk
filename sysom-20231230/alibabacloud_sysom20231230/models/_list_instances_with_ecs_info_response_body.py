@@ -124,9 +124,7 @@ class ListInstancesWithEcsInfoResponseBodyData(DaraModel):
         # - **Running**: The instance is running.
         # - **Offline**: The instance is offline.
         # 
-        # 
-        # 
-        # > An instance in the Offline state indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
+        # > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. This does not mean that the corresponding ECS instance is not running.
         self.status = status
 
     def validate(self):

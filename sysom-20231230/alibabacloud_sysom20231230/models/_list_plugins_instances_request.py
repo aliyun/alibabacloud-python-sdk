@@ -15,19 +15,19 @@ class ListPluginsInstancesRequest(DaraModel):
         plugin_id: str = None,
         region: str = None,
     ):
-        # The page number for paginated queries. This field indicates the current page.
+        # The current page number. This field is available when page number-based pagination is used.
         self.current = current
         # Filters instances by instance ID or instance name. Fuzzy match is supported.
         self.instance_id_name = instance_id_name
         # Filters instances by instance tag.
         self.instance_tag = instance_tag
-        # Filters instances by plug-in installation status.
+        # Filters instances by the plugin installation status.
         # 
         # This parameter is required.
         self.operation_type = operation_type
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # Specifies the agent ID to filter the instance list for the specified agent.
+        # Filters instances by the specified agent.
         # 
         # This parameter is required.
         self.plugin_id = plugin_id

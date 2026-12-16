@@ -20,13 +20,13 @@ class ListClustersResponseBody(DaraModel):
         self.request_id = request_id
         # The status code.
         # - If `code == Success`, the authorization is successful.
-        # - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
-        # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the request error information.
+        # - If code == Success, this field is empty.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # The total number of records.
         self.total = total
@@ -97,17 +97,19 @@ class ListClustersResponseBodyData(DaraModel):
     ):
         # The actual cluster ID.
         # 
-        # > - For `ACK` clusters, this cluster ID is the ACK cluster ID.
-        # > - For `CUSTOM` clusters, this cluster ID serves as a unique identifier and has no additional meaning.
+        # > - For `ACK` clusters, this cluster ID is the ID of the ACK cluster.
+        # > - For `CUSTOM` clusters, this cluster ID serves as a unique identifier and has no other additional meaning.
         self.cluster_id = cluster_id
+        # The cluster status. Valid values:
         # - `Running`: The cluster is managed normally.
         # - `Installing`: An installation task is in progress for the cluster.
         # - `Uninstalling`: An uninstallation task is in progress for the cluster.
         # - `Upgrading`: An update task is in progress for the cluster.
         # - `Offline`: The cluster is offline and management is abnormal.
         self.cluster_status = cluster_status
+        # The cluster type. Valid values:
         # - `ACK`: ACK cluster.
-        # - `CUSTOM`: Custom cluster. The default cluster belongs to the custom cluster type.
+        # - `CUSTOM`: Custom cluster. Default clusters are custom clusters.
         self.cluster_type = cluster_type
         # The creation time.
         self.created_at = created_at

@@ -16,8 +16,8 @@ class GetHotfixTaskResponseBody(DaraModel):
         request_id: str = None,
     ):
         # The status code.
-        # - If `code` is `Success`, the authorization is successful.
-        # - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+        # - If `code` is `Success`, the authorization succeeds.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
         self.code = code
         # The returned data.
         self.data = data
@@ -87,7 +87,7 @@ class GetHotfixTaskResponseBodyData(DaraModel):
         self.finished_at = finished_at
         # The list of instance tasks.
         self.jobs = jobs
-        # The operation type of the task.
+        # The type of the task operation.
         self.operation = operation
         # The status of the task.
         self.status = status
@@ -172,7 +172,7 @@ class GetHotfixTaskResponseBodyDataJobs(DaraModel):
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The hotfix status.
+        # The status of the hotfix.
         self.hotfix_status = hotfix_status
         # The ID of the instance.
         self.instance = instance

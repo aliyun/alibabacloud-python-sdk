@@ -14,7 +14,7 @@ class CheckAgentConfigSupportedRequest(DaraModel):
         content: str = None,
         instances: str = None,
     ):
-        # The ID of the component to update. You can obtain the component ID from the ListAgents operation.
+        # The ID of the component to update. You can obtain the component ID from ListAgents.
         # 
         # This parameter is required.
         self.agent_id = agent_id
@@ -28,7 +28,7 @@ class CheckAgentConfigSupportedRequest(DaraModel):
         self.config_id = config_id
         # The configuration content.
         self.content = content
-        # The list of instances. Separate multiple instance IDs with commas (,).
+        # The list of instances. Separate multiple instances with commas (,).
         self.instances = instances
 
     def validate(self):

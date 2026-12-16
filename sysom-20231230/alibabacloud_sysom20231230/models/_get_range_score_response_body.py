@@ -17,18 +17,18 @@ class GetRangeScoreResponseBody(DaraModel):
         total: float = None,
     ):
         # The status code.
-        # - `code == Success` indicates that the authorization is successful.
-        # - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+        # - If `code == Success`, the authorization is successful.
+        # - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
         self.code = code
         # The returned data.
         self.data = data
         # The error message.
         # - If `code == Success`, this field is empty.
-        # - Otherwise, this field contains the error message of the request.
+        # - Otherwise, this field contains the request error message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The total data volume.
+        # The total number of data entries.
         self.total = total
 
     def validate(self):
@@ -90,7 +90,7 @@ class GetRangeScoreResponseBodyData(DaraModel):
         type: str = None,
         value: int = None,
     ):
-        # The point in time.
+        # The timestamp.
         self.time = time
         # The metric type.
         self.type = type

@@ -30,7 +30,7 @@ class GetHotSpotUniqListRequest(DaraModel):
         self.pid = pid
         # The table name.
         self.table = table
-        # The identifier flag.
+        # The flag.
         # 
         # This parameter is required.
         self.uniq = uniq

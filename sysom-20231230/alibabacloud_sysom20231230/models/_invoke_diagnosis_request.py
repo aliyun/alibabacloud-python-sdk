@@ -11,17 +11,17 @@ class InvokeDiagnosisRequest(DaraModel):
         params: str = None,
         service_name: str = None,
     ):
-        # The diagnostic channel. Currently fixed to the ECS channel.
+        # The diagnosis channel. Currently, this parameter is fixed to the ECS channel.
         # 
         # This parameter is required.
         self.channel = channel
-        # The diagnostic parameters. Different diagnostic types require different parameters. For the parameters required by each diagnostic type, see the supplementary description of request parameters below.
+        # The diagnosis parameters. Different types of diagnoses require different parameters. For the parameters required by each diagnosis type, refer to the supplementary description of request parameters below.
         # 
-        # >Notice: Pass a JSON-formatted string.
+        # >Notice: Pass a JSON-formatted string.</notice>
         # 
         # This parameter is required.
         self.params = params
-        # The diagnostic type. Specifies the type of diagnostic to perform.
+        # The diagnosis type, which is used to distinguish between different types of diagnoses.
         # 
         # This parameter is required.
         self.service_name = service_name
