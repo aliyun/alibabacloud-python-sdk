@@ -16,7 +16,7 @@ class ListBatchExportTasksRequest(DaraModel):
         start_time: str = None,
         statuses: str = None,
     ):
-        # The end time of the creation time range. Format: yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+        # The end time of the creation time range. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.end_time = end_time
         # The instance ID of the gateway. If specified, only tasks under this gateway are returned.
         self.gateway_id = gateway_id
@@ -28,7 +28,7 @@ class ListBatchExportTasksRequest(DaraModel):
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The start time of the creation time range. Format: yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+        # The start time of the creation time range. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.start_time = start_time
         # The list of task statuses. Separate multiple statuses with commas (,).
         self.statuses = statuses

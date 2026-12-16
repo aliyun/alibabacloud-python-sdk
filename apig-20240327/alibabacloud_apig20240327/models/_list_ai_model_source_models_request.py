@@ -17,7 +17,7 @@ class ListAiModelSourceModelsRequest(DaraModel):
         # 
         # This parameter is required.
         self.gateway_id = gateway_id
-        # The query keyword used to match resources by name or identifier.
+        # The search keyword used to match resources by name or identifier.
         self.keyword = keyword
         # The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
         # 
@@ -25,7 +25,7 @@ class ListAiModelSourceModelsRequest(DaraModel):
         self.max_results = max_results
         # The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
         self.model_source_id = model_source_id
-        # The pagination token returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
+        # The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted for the last page.
         self.next_token = next_token
 
     def validate(self):

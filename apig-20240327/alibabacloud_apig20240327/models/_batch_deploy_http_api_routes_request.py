@@ -13,11 +13,11 @@ class BatchDeployHttpApiRoutesRequest(DaraModel):
         deploy_all: bool = None,
         route_ids: List[str] = None,
     ):
-        # Specifies whether to publish routes asynchronously. Default value: true. If set to true, the acceptance results of the routes are returned. If set to false, the system waits for the batch processing to complete and returns the final results and statistics for each route.
+        # Specifies whether to publish asynchronously. Default value: true, which returns the acceptance result of each route. If set to false, the system waits for the batch processing to complete and returns the final results and statistics of each route.
         self.async_ = async_
-        # Specifies whether to publish all routes visible to the current user under the API. Default value: false. If you set this parameter to true, all visible routes are published and the routeIds parameter is ignored.
+        # Specifies whether to publish all routes visible to the current user under this API. Default value: false. If set to true, all visible routes are targeted and routeIds is ignored.
         self.deploy_all = deploy_all
-        # The list of route IDs to publish. If deployAll is omitted or set to false, at least one route ID must be provided. If any route does not exist or belongs to another API, the entire batch request is rejected.
+        # The list of route IDs to be published. If deployAll is omitted or set to false, at least one route ID must be provided. If any route does not exist or belongs to another API, the entire batch request is rejected.
         self.route_ids = route_ids
 
     def validate(self):

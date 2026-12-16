@@ -18,15 +18,15 @@ class CreateAndAttachPolicyRequest(DaraModel):
         gateway_id: str = None,
         name: str = None,
     ):
-        # The list of target resource IDs to attach.
+        # The IDs of the target resources to which the policy is attached.
         # 
         # This parameter is required.
         self.attach_resource_ids = attach_resource_ids
-        # The type of the target resource to attach.
+        # The type of the target resource to which the policy is attached.
         # 
         # This parameter is required.
         self.attach_resource_type = attach_resource_type
-        # The policy type.
+        # The type of the policy.
         # 
         # This parameter is required.
         self.class_name = class_name
@@ -34,13 +34,13 @@ class CreateAndAttachPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.config = config
-        # The policy description.
+        # The description of the policy.
         self.description = description
         # The environment ID.
         self.environment_id = environment_id
         # The gateway ID.
         self.gateway_id = gateway_id
-        # The policy name. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance specified by gatewayId under the current account. If the name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must use a new name. Resubmitting the same name will always fail. For other className values such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy, this parameter is optional, used only for display purposes, and can be omitted.
+        # Policy Name of the policy. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance (gatewayId) under the current account. If Policy Name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must specify a new name. Resubmitting the same name will always fail. For other className values, such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy, this parameter is optional and used only for display purposes. You can omit it.
         self.name = name
 
     def validate(self):

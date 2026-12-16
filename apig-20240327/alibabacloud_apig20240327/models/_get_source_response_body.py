@@ -68,6 +68,7 @@ class GetSourceResponseBodyData(DaraModel):
         association_reason: str = None,
         association_status: str = None,
         create_timestamp: int = None,
+        force_delete_supported: bool = None,
         gateway_id: str = None,
         k_8ssource_info: main_models.GetSourceResponseBodyDataK8SSourceInfo = None,
         nacos_source_info: main_models.GetSourceResponseBodyDataNacosSourceInfo = None,
@@ -83,6 +84,8 @@ class GetSourceResponseBodyData(DaraModel):
         self.association_status = association_status
         # The creation timestamp.
         self.create_timestamp = create_timestamp
+        # Specifies whether a force delete preview is supported for the ACK source.
+        self.force_delete_supported = force_delete_supported
         # The gateway ID.
         self.gateway_id = gateway_id
         # The Kubernetes source information.
@@ -120,6 +123,9 @@ class GetSourceResponseBodyData(DaraModel):
         if self.create_timestamp is not None:
             result['createTimestamp'] = self.create_timestamp
 
+        if self.force_delete_supported is not None:
+            result['forceDeleteSupported'] = self.force_delete_supported
+
         if self.gateway_id is not None:
             result['gatewayId'] = self.gateway_id
 
@@ -156,6 +162,9 @@ class GetSourceResponseBodyData(DaraModel):
 
         if m.get('createTimestamp') is not None:
             self.create_timestamp = m.get('createTimestamp')
+
+        if m.get('forceDeleteSupported') is not None:
+            self.force_delete_supported = m.get('forceDeleteSupported')
 
         if m.get('gatewayId') is not None:
             self.gateway_id = m.get('gatewayId')
@@ -236,7 +245,7 @@ class GetSourceResponseBodyDataK8SSourceInfo(DaraModel):
         self,
         cluster_id: str = None,
     ):
-        # The Container Service cluster ID.
+        # The container service cluster ID.
         self.cluster_id = cluster_id
 
     def validate(self):

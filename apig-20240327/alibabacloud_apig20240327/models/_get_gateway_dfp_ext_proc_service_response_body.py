@@ -17,9 +17,9 @@ class GetGatewayDfpExtProcServiceResponseBody(DaraModel):
         self.code = code
         # The binding information of the gateway dynamic forwarding ExtProc service.
         self.data = data
-        # The request result message. If the request fails, this parameter contains the error message.
+        # The request result description, which contains the fault message if the request fails.
         self.message = message
-        # The request ID, which is used for troubleshooting.
+        # The request ID used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):

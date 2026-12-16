@@ -9,7 +9,7 @@ class DeleteModelGroupRequest(DaraModel):
         self,
         expected_version: int = None,
     ):
-        # The expected version. Only this version is deleted. API saved-state references prevent deletion, and authorization references are cleared.
+        # Deletes only this version. API saved-state references prevent deletion, and authorization references are cleared.
         # 
         # This parameter is required.
         self.expected_version = expected_version

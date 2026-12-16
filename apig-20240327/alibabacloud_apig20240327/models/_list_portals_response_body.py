@@ -25,7 +25,7 @@ class ListPortalsResponseBody(DaraModel):
         self.max_results = max_results
         # The response message.
         self.message = message
-        # The pagination token for the next page.
+        # The cursor token for the next page.
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
@@ -90,11 +90,11 @@ class ListPortalsResponseBodyData(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The portal list. The list element is named portalConfig, and each element contains the information of a HiMarket developer portal.
+        # The portal list. The list element is named portalConfig, and each element represents a HiMarket developer portal.
         self.content = content
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
         # The total number of entries.
         self.total_count = total_count
@@ -162,11 +162,11 @@ class ListPortalsResponseBodyDataContent(DaraModel):
         self.description = description
         # The portal name, which is the Name property of the portal resource.
         self.name = name
-        # The portal domain name configuration list. The list element is named domainConfig.
+        # The list of portal domain name configurations. The list element is named domainConfig.
         self.portal_domain_config = portal_domain_config
         # The portal ID, which is the primary ID of the portal resource. It can be used in GetPortal, UpdatePortal, and DeletePortal to locate the portal at /himarket/v1/portals/{portalId}.
         self.portal_id = portal_id
-        # The portal settings, including whether to enable username and password authentication, whether to automatically approve developer registrations, and whether to automatically approve subscription requests.
+        # The portal configuration, which includes whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
         self.portal_setting_config = portal_setting_config
         # The region ID, which corresponds to the RegionId property of the portal resource.
         self.region_id = region_id

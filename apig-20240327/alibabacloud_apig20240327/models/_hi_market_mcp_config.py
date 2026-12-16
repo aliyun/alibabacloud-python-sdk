@@ -15,9 +15,9 @@ class HiMarketMcpConfig(DaraModel):
         meta: main_models.HiMarketMcpConfigMeta = None,
         tools: str = None,
     ):
-        # The MCP server configuration.
+        # The MCP Server configuration.
         self.mcp_server_config = mcp_server_config
-        # The MCP server name.
+        # The MCP Server name.
         self.mcp_server_name = mcp_server_name
         # The metadata.
         self.meta = meta

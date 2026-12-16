@@ -23,27 +23,27 @@ class AddGatewayQuotaRuleRequest(DaraModel):
         timezone: str = None,
         window_alignment: str = None,
     ):
-        # The conflict snapshot hash, which is used to prevent concurrent dirty overwrites when you confirm to overwrite. You can obtain this value by first setting dryRun to true and extracting it from the response.
+        # The conflict snapshot hash, used to prevent concurrent dirty overwrites when confirming an overwrite. You can obtain this value by first executing a dry run with dryRun=true and extracting it from the returned data.
         # 
-        # You do not need to specify this parameter in the following scenarios: no conflicts exist; you only perform a dry run by setting dryRun to true; or you do not confirm overwriting by setting overwrite to false.
+        # You do not need to specify this parameter in the following scenarios: no conflicts exist, you are only performing a dry run with dryRun=true, or overwrite=false, meaning you do not confirm the overwrite.
         # 
-        # If you set dryRun to false and overwrite to true but do not specify this parameter or the parameter expires and does not match, the backend returns accepted=false along with a new conflict preview. In this case, you must perform a dry run again to confirm the new conflicts.
+        # If dryRun=false and overwrite=true but this parameter is not provided or has expired and does not match, the backend returns accepted=false along with a new conflict preview. You must perform a dry run again to confirm the new conflicts.
         self.conflict_hash = conflict_hash
-        # The IDs of the consumer groups to which the rule is bound. This parameter is used when subjectType is set to consumer_group and cannot be specified together with consumerIds.
+        # The list of consumer group IDs to which the rule is bound.
         self.consumer_group_ids = consumer_group_ids
-        # The IDs of the consumers to which the rule is bound. You can specify up to 1,000 consumers in a single request.
+        # The list of consumer IDs to which the rule is bound. You can specify up to 1,000 consumers in a single request.
         self.consumer_ids = consumer_ids
-        # Specifies whether to perform only a dry run without saving or delivering the actual configuration. This is used to check whether conflicting rules exist on the bound consumption subjects. A single consumption subject cannot be configured with two natural period quotas of the same period. For example, a consumption subject that already has a natural day quota cannot be added with another natural day quota rule.
+        # Specifies whether to perform only a dry run without saving the configuration to the database or delivering it. This is used to check whether conflicting rules exist on the bound consumption subjects. A single consumption subject cannot be configured with two natural period quotas of the same period. For example, you cannot add another natural day quota rule to a consumption subject that already has a natural day quota.
         self.dry_run = dry_run
         # Specifies whether to allow overwriting when a conflict occurs. If overwriting is allowed, the conflicting subjects (consumers or consumer groups) are unbound from the old rule and bound to the new rule.
         self.overwrite = overwrite
-        # The period multiplier in days. This parameter is required for custom period rules and applies when windowAlignment is set to epoch. Valid values: 1 to 106751. Do not set this parameter for natural periods.
+        # The period multiplier. This parameter applies to custom period rules.
         self.period_multiplier = period_multiplier
-        # The period type. For natural periods, valid values are day, week, and month. For custom periods, only day is supported.
+        # The period type. For a natural period, valid values are day, week, and month. For a custom period, only day is supported.
         # 
         # This parameter is required.
         self.period_type = period_type
-        # The quota dimension or limit type. Valid values: token, credit.
+        # The quota dimension or limit type. Valid values: token and credit.
         # 
         # This parameter is required.
         self.quota_dimension = quota_dimension
@@ -55,11 +55,11 @@ class AddGatewayQuotaRuleRequest(DaraModel):
         # 
         # This parameter is required.
         self.rule_name = rule_name
-        # The subject type of the rule. Valid values: consumer, consumer_group. Default value: consumer.
+        # The subject type of the rule. Valid values: consumer and consumer_group. Default value: consumer.
         self.subject_type = subject_type
-        # The time zone for the natural period in UTC+x format.
+        # The time zone for the natural period, in UTC+x format.
         self.timezone = timezone
-        # The reset period type. A natural period starts from the beginning of a natural day, week, or month. A custom period starts when the rule is delivered. Valid values: calendar, epoch.
+        # The reset period type. A value of calendar indicates a natural period, which takes effect from the start of a natural day, month, or week. A value of epoch indicates a custom period, which takes effect when the rule is delivered.
         self.window_alignment = window_alignment
 
     def validate(self):

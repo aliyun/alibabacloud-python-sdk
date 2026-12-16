@@ -24,13 +24,13 @@ class UpdateHttpApiRouteRequest(DaraModel):
         self.backend_config = backend_config
         # The route description.
         self.description = description
-        # The ExtProc service selection for fixed DFP routes. You can only edit mounted routes. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
+        # The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
         self.dfp_config = dfp_config
         # The list of domain name IDs.
         self.domain_ids = domain_ids
         # The environment ID.
         self.environment_id = environment_id
-        # The gateway ID. This parameter is used to replace the deprecated environment ID for verifying the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.
+        # The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.
         self.gateway_id = gateway_id
         # The route match rule.
         self.match = match
@@ -178,7 +178,7 @@ class UpdateHttpApiRouteRequestDfpConfig(DaraModel):
         self,
         service_id: str = None,
     ):
-        # The ID of the ExtProc service mounted to the current route. When updating a fixed DFP route, this ID must match the existing service. Service switching is not supported.
+        # The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.
         self.service_id = service_id
 
     def validate(self):
@@ -262,17 +262,17 @@ class UpdateHttpApiRouteRequestBackendConfigServices(DaraModel):
     ):
         # The service group. Used for HTTP-to-Dubbo conversion scenarios.
         self.group_name = group_name
-        # The HTTP-to-Dubbo protocol conversion configuration. Only SingleService MSE_NACOS DUBBO backends of HTTP APIs are supported.
+        # The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
         self.http_dubbo_transcoder = http_dubbo_transcoder
-        # The target model name. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+        # The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
         self.model_name = model_name
         # The service namespace. Used for HTTP-to-Dubbo conversion scenarios.
         self.namespace = namespace
         # The service port. Do not specify this parameter for dynamic ports.
         self.port = port
         # The service protocol. Valid values:
-        # - HTTP
-        # - HTTPS
+        # - HTTP.
+        # - HTTPS.
         self.protocol = protocol
         # The service ID.
         self.service_id = service_id

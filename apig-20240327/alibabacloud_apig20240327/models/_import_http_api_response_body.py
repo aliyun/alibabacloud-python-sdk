@@ -71,7 +71,7 @@ class ImportHttpApiResponseBodyData(DaraModel):
         http_api_id: str = None,
         name: str = None,
     ):
-        # The dry run result.
+        # The dry run results.
         self.dry_run_info = dry_run_info
         # The unique ID of the HTTP API.
         self.http_api_id = http_api_id
@@ -126,7 +126,7 @@ class ImportHttpApiResponseBodyDataDryRunInfo(DaraModel):
         success_routes: List[main_models.ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes] = None,
         warning_messages: List[str] = None,
     ):
-        # The error messages. If the error messages are not empty, the API cannot be imported successfully.
+        # The error messages. If this field is not empty, the API cannot be imported successfully.
         self.error_messages = error_messages
         # The existing API information. If this field is not empty, the import operation will update the API.
         self.exist_http_api_info = exist_http_api_info
@@ -144,7 +144,7 @@ class ImportHttpApiResponseBodyDataDryRunInfo(DaraModel):
         self.success_operations = success_operations
         # The list of successfully imported routes.
         self.success_routes = success_routes
-        # The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
+        # The warning messages. If this field is not empty, some operations or data structures may fail to import.
         self.warning_messages = warning_messages
 
     def validate(self):
@@ -322,7 +322,7 @@ class ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations(DaraModel):
         name: str = None,
         path: str = None,
     ):
-        # The action to perform after the dry run.
+        # The action to be performed after the dry run.
         # - Create: Create.
         # - Update: Update.
         self.action = action
@@ -377,7 +377,7 @@ class ImportHttpApiResponseBodyDataDryRunInfoSuccessComponents(DaraModel):
         action: str = None,
         name: str = None,
     ):
-        # The action to perform after the dry run.
+        # The action to be performed after the dry run.
         # - Create: Create.
         # - Update: Update.
         self.action = action

@@ -32,17 +32,17 @@ class CreateHttpApiRouteRequest(DaraModel):
         self.dfp_config = dfp_config
         # The domain name IDs.
         self.domain_ids = domain_ids
-        # The ID of the environment.
+        # The environment ID.
         self.environment_id = environment_id
         # The ID of the gateway. This parameter replaces the deprecated environment ID to specify the gateway to which the route belongs. If only this parameter is passed, the server uses the unique valid default environment of the gateway. If this parameter and environmentId are passed at the same time, the environment must belong to this gateway.
         self.gateway_id = gateway_id
-        # The match rules of the route.
+        # The match rule of the route.
         self.match = match
         # The MCP route configuration.
         self.mcp_route_config = mcp_route_config
         # The name of the route.
         self.name = name
-        # The policy types.
+        # The policy type.
         self.policy_configs = policy_configs
 
     def validate(self):
@@ -238,10 +238,10 @@ class CreateHttpApiRouteRequestBackendConfig(DaraModel):
         services: List[main_models.CreateHttpApiRouteRequestBackendConfigServices] = None,
     ):
         # The backend service scenario. Valid values:
-        # - SingleService: single service.
-        # - MultiServiceByRatio: canary release for multiple services by ratio.
-        # - Mock: mock service.
-        # - Redirect: redirect service.
+        # - SingleService: Single service.
+        # - MultiServiceByRatio: Canary release of multiple services by ratio.
+        # - Mock: Mock service.
+        # - Redirect: Redirect service.
         self.scene = scene
         # The list of backend services.
         self.services = services
@@ -294,21 +294,21 @@ class CreateHttpApiRouteRequestBackendConfigServices(DaraModel):
         version: str = None,
         weight: int = None,
     ):
-        # The group of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+        # The service group. This parameter is used in HTTP-to-Dubbo conversion scenarios.
         self.group_name = group_name
         # The HTTP-to-Dubbo protocol conversion configuration. This parameter is supported only for SingleService MSE_NACOS DUBBO backends of HTTP APIs.
         self.http_dubbo_transcoder = http_dubbo_transcoder
         # The name of the target model. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
         self.model_name = model_name
-        # The namespace of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+        # The service namespace. This parameter is used in HTTP-to-Dubbo conversion scenarios.
         self.namespace = namespace
-        # The service port. Do not pass this parameter for dynamic ports.
+        # The service port. Do not specify this parameter for dynamic ports.
         self.port = port
         # The service protocol. Valid values:
         # - HTTP.
         # - HTTPS.
         self.protocol = protocol
-        # The ID of the service.
+        # The service ID.
         self.service_id = service_id
         # The source type of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
         self.source_type = source_type

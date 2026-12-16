@@ -21,31 +21,31 @@ class ListHttpApiOperationsRequest(DaraModel):
         with_consumer_info_by_id: str = None,
         with_plugin_attachment_by_plugin_id: str = None,
     ):
-        # Filters API operations by a specific consumer authorization rule ID. The response includes only authorized API operations.
+        # Filters the API list by a specific consumer authorization rule ID. The API list in the response includes only authorized APIs.
         self.consumer_authorization_rule_id = consumer_authorization_rule_id
         # Specifies whether to enable the authentication filter.
         self.enable_auth = enable_auth
         # Specifies whether the request is for a deployment scenario.
         self.for_deploy = for_deploy
-        # The ID of the gateway used to filter API operations.
+        # The gateway ID filter.
         self.gateway_id = gateway_id
-        # Filters API operations by HTTP method.
+        # Filters APIs by HTTP method.
         self.method = method
-        # Searches for API operations by exact name.
+        # Searches for APIs by exact name match.
         self.name = name
-        # Searches for API operations by name prefix.
+        # Searches for APIs by API name prefix.
         self.name_like = name_like
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # Searches for API operations by path prefix.
+        # Searches for APIs by matching the path prefix.
         self.path_like = path_like
-        # The ID of the environment. The response includes the list of authorization rules for the specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.
+        # The environment ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInfoById field.
         self.with_consumer_in_environment_id = with_consumer_in_environment_id
-        # The ID of the consumer. The response includes the list of authorization rules for this consumer in the specified environment for each API operation. You must also specify the withConsumerInEnvironmentId parameter.
+        # The consumer ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInEnvironmentId field.
         self.with_consumer_info_by_id = with_consumer_info_by_id
-        # The ID of the plugin. Retrieves the plugin release information based on this plugin ID.
+        # The ID of the plug-in. Retrieves the plug-in publishing information based on the plug-in ID.
         self.with_plugin_attachment_by_plugin_id = with_plugin_attachment_by_plugin_id
 
     def validate(self):

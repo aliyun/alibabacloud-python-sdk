@@ -16,7 +16,7 @@ class AuthorizeConsumerModelCardGrantsRequest(DaraModel):
     ):
         # The collection of selected model card IDs for this API. This parameter can be empty or omitted, but at least one of modelCardIds and modelGroupIds must be non-empty.
         self.model_card_ids = model_card_ids
-        # The actual model group IDs of the current instance. The modelCardIds parameter can be empty only when group licenses are granted. Group licenses allow zero intersection with the current API, but principal relationships with both target types empty cannot be saved.
+        # The actual model group IDs of the current instance. modelCardIds can be empty only when group licenses are granted. Group licenses allow zero intersection with the current API, but principal relationships with both target types empty cannot be saved.
         self.model_group_ids = model_group_ids
         # The immutable ID of the authorization principal, not the name.
         # 

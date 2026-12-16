@@ -73,7 +73,7 @@ class ListConsumersResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The expiration reminder count for all consumers under the same account and gateway type. This count is not affected by name filters, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
+        # The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
         self.expiration_summary = expiration_summary
         # The list of consumer information.
         self.items = items
@@ -149,6 +149,7 @@ class ListConsumersResponseBodyDataItems(DaraModel):
         enable: bool = None,
         expire_at: int = None,
         expire_status: str = None,
+        ext_info: str = None,
         name: str = None,
         update_timestamp: int = None,
     ):
@@ -164,8 +165,10 @@ class ListConsumersResponseBodyDataItems(DaraModel):
         self.enable = enable
         # The expiration time of the consumer, in UTC UNIX seconds. A null value indicates that the consumer is permanently valid.
         self.expire_at = expire_at
-        # The validity status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining time of exactly seven days is classified as AboutToExpire, and an exact expiration time is classified as Expired.
+        # The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.
         self.expire_status = expire_status
+        # The saved extended information of the consumer.
+        self.ext_info = ext_info
         # The consumer name.
         self.name = name
         # The update timestamp.
@@ -200,6 +203,9 @@ class ListConsumersResponseBodyDataItems(DaraModel):
         if self.expire_status is not None:
             result['expireStatus'] = self.expire_status
 
+        if self.ext_info is not None:
+            result['extInfo'] = self.ext_info
+
         if self.name is not None:
             result['name'] = self.name
 
@@ -231,6 +237,9 @@ class ListConsumersResponseBodyDataItems(DaraModel):
         if m.get('expireStatus') is not None:
             self.expire_status = m.get('expireStatus')
 
+        if m.get('extInfo') is not None:
+            self.ext_info = m.get('extInfo')
+
         if m.get('name') is not None:
             self.name = m.get('name')
 
@@ -245,7 +254,7 @@ class ListConsumersResponseBodyDataExpirationSummary(DaraModel):
         about_to_expire: int = None,
         expired: int = None,
     ):
-        # The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.
+        # The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.
         self.about_to_expire = about_to_expire
         # The number of expired consumers, including those that are manually disabled.
         self.expired = expired

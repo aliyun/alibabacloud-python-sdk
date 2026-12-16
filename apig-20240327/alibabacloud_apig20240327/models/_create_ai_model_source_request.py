@@ -7,12 +7,15 @@ from darabonba.model import DaraModel
 class CreateAiModelSourceRequest(DaraModel):
     def __init__(
         self,
+        call_name_prefix: str = None,
         display_name: str = None,
         gateway_id: str = None,
         provider: str = None,
         service_id: str = None,
         client_token: str = None,
     ):
+        # The prefix used when calling the model. You can set this prefix starting from the first model source. If this parameter is omitted or contains only whitespace, the provider identifier is used. A custom prefix must be 1 to 32 characters in length, start with a lowercase letter or a digit, and can contain lowercase letters, digits, hyphens (-), underscores (_), and periods (.). The value aigw is reserved. If the prefix is already in use when you create a model source within the same instance, the Conflict.AiModelSourceCallNamePrefixInUse error is returned. The prefix cannot be modified after creation.
+        self.call_name_prefix = call_name_prefix
         # The display name of the model source or model provider.
         # 
         # This parameter is required.
@@ -25,7 +28,7 @@ class CreateAiModelSourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.provider = provider
-        # The ID of the AI service bound to the model source.
+        # The ID of the actual AI service bound to the model source.
         # 
         # This parameter is required.
         self.service_id = service_id
@@ -40,6 +43,9 @@ class CreateAiModelSourceRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.call_name_prefix is not None:
+            result['callNamePrefix'] = self.call_name_prefix
+
         if self.display_name is not None:
             result['displayName'] = self.display_name
 
@@ -59,6 +65,9 @@ class CreateAiModelSourceRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('callNamePrefix') is not None:
+            self.call_name_prefix = m.get('callNamePrefix')
+
         if m.get('displayName') is not None:
             self.display_name = m.get('displayName')
 

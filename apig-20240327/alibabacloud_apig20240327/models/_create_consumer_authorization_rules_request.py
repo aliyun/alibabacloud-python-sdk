@@ -58,13 +58,13 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRules(DaraModel):
         self.consumer_group_id = consumer_group_id
         # The ID of the consumer.
         self.consumer_id = consumer_id
-        # The expiration mode. Only LongTerm is supported.
+        # The expiration mode. Currently, only LongTerm is supported.
         self.expire_mode = expire_mode
         # The expiration timestamp. Unit: milliseconds.
         self.expire_timestamp = expire_timestamp
         # The type of the authorized principal.
         self.principal_type = principal_type
-        # The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.
+        # The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
         self.resource_identifier = resource_identifier
         # The type of the resource.
         self.resource_type = resource_type
@@ -131,12 +131,15 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifie
     def __init__(
         self,
         environment_id: str = None,
+        gateway_id: str = None,
         parent_resource_id: str = None,
         resource_id: str = None,
         resources: List[str] = None,
     ):
         # The ID of the environment.
         self.environment_id = environment_id
+        # The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+        self.gateway_id = gateway_id
         # The ID of the parent resource.
         self.parent_resource_id = parent_resource_id
         # The ID of the target resource to be authorized. The required ID type is determined by resourceType, and the prefix must match.
@@ -155,6 +158,9 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifie
         if self.environment_id is not None:
             result['environmentId'] = self.environment_id
 
+        if self.gateway_id is not None:
+            result['gatewayId'] = self.gateway_id
+
         if self.parent_resource_id is not None:
             result['parentResourceId'] = self.parent_resource_id
 
@@ -170,6 +176,9 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifie
         m = m or dict()
         if m.get('environmentId') is not None:
             self.environment_id = m.get('environmentId')
+
+        if m.get('gatewayId') is not None:
+            self.gateway_id = m.get('gatewayId')
 
         if m.get('parentResourceId') is not None:
             self.parent_resource_id = m.get('parentResourceId')

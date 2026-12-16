@@ -17,10 +17,11 @@ class UpdateConsumerRequest(DaraModel):
         enable: bool = None,
         enable_after_renewal: bool = None,
         expire_at: int = None,
+        ext_info: str = None,
         jwt_identity_config: main_models.JwtIdentityConfig = None,
         renew: bool = None,
     ):
-        # The list of AK/SK identity authentication configurations.
+        # The list of AccessKey pair identity authentication configurations.
         self.ak_sk_identity_configs = ak_sk_identity_configs
         # The API key identity authentication configuration.
         self.apikey_identity_config = apikey_identity_config
@@ -28,15 +29,17 @@ class UpdateConsumerRequest(DaraModel):
         self.clear_expire_at = clear_expire_at
         # The description.
         self.description = description
-        # Specifies whether to enable the consumer.
+        # Specifies whether the consumer is enabled.
         self.enable = enable
-        # Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled state and does not implicitly enable a manually disabled consumer.
+        # Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled status and does not implicitly enable a manually disabled consumer.
         self.enable_after_renewal = enable_after_renewal
-        # The expiration time of the consumer, in UTC UNIX seconds. It must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must be later than the original unexpired expiration time. If the configuration is saved but fails to be delivered, a retry with the original expiration time is allowed, but shortening the expiration time is still prohibited.
+        # The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must also be later than the original expiration time that has not expired. If the configuration is saved but fails to be delivered, retries with the original expiration time are allowed, but shortening the expiration time is still prohibited.
         self.expire_at = expire_at
+        # The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted or set to null, the original value is retained. An empty string clears the value.
+        self.ext_info = ext_info
         # The JWT identity authentication configuration.
         self.jwt_identity_config = jwt_identity_config
-        # Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and you cannot specify identity configurations or description. The default value is false, which retains the original consumer update semantics.
+        # Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and cannot include identity configurations or description. The default value is false, which retains the original consumer update semantics.
         self.renew = renew
 
     def validate(self):
@@ -77,6 +80,9 @@ class UpdateConsumerRequest(DaraModel):
         if self.expire_at is not None:
             result['expireAt'] = self.expire_at
 
+        if self.ext_info is not None:
+            result['extInfo'] = self.ext_info
+
         if self.jwt_identity_config is not None:
             result['jwtIdentityConfig'] = self.jwt_identity_config.to_map()
 
@@ -111,6 +117,9 @@ class UpdateConsumerRequest(DaraModel):
 
         if m.get('expireAt') is not None:
             self.expire_at = m.get('expireAt')
+
+        if m.get('extInfo') is not None:
+            self.ext_info = m.get('extInfo')
 
         if m.get('jwtIdentityConfig') is not None:
             temp_model = main_models.JwtIdentityConfig()

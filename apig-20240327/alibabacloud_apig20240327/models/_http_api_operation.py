@@ -20,33 +20,36 @@ class HttpApiOperation(DaraModel):
         path: str = None,
         request: main_models.HttpApiRequestContract = None,
         response: main_models.HttpApiResponseContract = None,
+        system_parameters: main_models.HttpApiSystemParameters = None,
     ):
         # The authentication configuration.
         self.auth_config = auth_config
-        # The deployment configuration.
+        # The deployment configurations.
         self.deploy_configs = deploy_configs
-        # The operation description.
+        # The API description.
         self.description = description
-        # Indicates whether authentication is enabled.
+        # Specifies whether authentication is enabled.
         self.enable_auth = enable_auth
         # The method.
         # 
         # This parameter is required.
         self.method = method
-        # The mock configuration of the operation. This configuration takes effect only when the API is published in Mock mode.
+        # The API mock configuration. This configuration takes effect only when the API publishing scenario is Mock.
         self.mock = mock
-        # The operation name.
+        # The API name.
         # 
         # This parameter is required.
         self.name = name
-        # The operation path.
+        # The API path.
         # 
         # This parameter is required.
         self.path = path
-        # The request parameter definition of the operation.
+        # The request parameter definition.
         self.request = request
-        # The response parameter definition of the operation.
+        # The response parameter definition.
         self.response = response
+        # The system parameter configuration. This is supported only for operations of standard REST APIs. If you omit this parameter or set it to null during creation, no configuration is applied. If you omit this parameter or set it to null during an update, the original configuration is retained. To clear the configuration, explicitly pass an object without mappings, such as {}. Saving only modifies the draft, and the changes take effect after publishing.
+        self.system_parameters = system_parameters
 
     def validate(self):
         if self.auth_config:
@@ -61,6 +64,8 @@ class HttpApiOperation(DaraModel):
             self.request.validate()
         if self.response:
             self.response.validate()
+        if self.system_parameters:
+            self.system_parameters.validate()
 
     def to_map(self):
         result = dict()
@@ -98,6 +103,9 @@ class HttpApiOperation(DaraModel):
 
         if self.response is not None:
             result['response'] = self.response.to_map()
+
+        if self.system_parameters is not None:
+            result['systemParameters'] = self.system_parameters.to_map()
 
         return result
 
@@ -139,6 +147,10 @@ class HttpApiOperation(DaraModel):
         if m.get('response') is not None:
             temp_model = main_models.HttpApiResponseContract()
             self.response = temp_model.from_map(m.get('response'))
+
+        if m.get('systemParameters') is not None:
+            temp_model = main_models.HttpApiSystemParameters()
+            self.system_parameters = temp_model.from_map(m.get('systemParameters'))
 
         return self
 

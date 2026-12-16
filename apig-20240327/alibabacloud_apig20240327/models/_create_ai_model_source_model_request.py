@@ -20,7 +20,7 @@ class CreateAiModelSourceModelRequest(DaraModel):
     ):
         # The protocols and invocation paths supported by the model.
         self.available_paths = available_paths
-        # The credit pricing configuration of the model.
+        # The credit pricing configuration for the model.
         self.credit = credit
         # The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
         self.features = features
@@ -179,11 +179,11 @@ class CreateAiModelSourceModelRequestCredit(DaraModel):
         output_cost: float = None,
         type: str = None,
     ):
-        # The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates free.
+        # The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
         self.cache_cost = cache_cost
-        # The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates free.
+        # The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
         self.input_cost = input_cost
-        # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates free.
+        # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
         self.output_cost = output_cost
         # The pricing method. Valid values: fixed (fixed credit pricing).
         self.type = type

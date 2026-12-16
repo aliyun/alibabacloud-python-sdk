@@ -13,6 +13,7 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
         consumer_id: str = None,
         consumer_name_like: str = None,
         environment_id: str = None,
+        gateway_id: str = None,
         group_by_api: bool = None,
         page_number: int = None,
         page_size: int = None,
@@ -24,31 +25,33 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
     ):
         # The API name.
         self.api_name_like = api_name_like
-        # The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+        # The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
         self.consumer_group_id = consumer_group_id
-        # The keyword for fuzzy match of the consumer group name.
+        # The consumer group name for fuzzy match.
         self.consumer_group_name_like = consumer_group_name_like
-        # The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+        # The consumer ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
         self.consumer_id = consumer_id
         # The consumer name.
         self.consumer_name_like = consumer_name_like
         # The environment ID.
         self.environment_id = environment_id
-        # Specifies whether to group by API.
+        # The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+        self.gateway_id = gateway_id
+        # Specifies whether to group the results by API.
         self.group_by_api = group_by_api
         # The page number.
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+        # The parent resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
         self.parent_resource_id = parent_resource_id
-        # The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+        # The principal type. Valid values: Consumer and ConsumerGroup.
         self.principal_type = principal_type
-        # The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified.
+        # The resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
         self.resource_id = resource_id
         # The resource type.
         self.resource_type = resource_type
-        # The service source types.
+        # The service source type.
         self.resource_types = resource_types
 
     def validate(self):
@@ -76,6 +79,9 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
 
         if self.environment_id is not None:
             result['environmentId'] = self.environment_id
+
+        if self.gateway_id is not None:
+            result['gatewayId'] = self.gateway_id
 
         if self.group_by_api is not None:
             result['groupByApi'] = self.group_by_api
@@ -122,6 +128,9 @@ class QueryConsumerAuthorizationRulesRequest(DaraModel):
 
         if m.get('environmentId') is not None:
             self.environment_id = m.get('environmentId')
+
+        if m.get('gatewayId') is not None:
+            self.gateway_id = m.get('gatewayId')
 
         if m.get('groupByApi') is not None:
             self.group_by_api = m.get('groupByApi')

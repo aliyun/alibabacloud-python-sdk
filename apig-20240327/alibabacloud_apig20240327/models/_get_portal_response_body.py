@@ -81,11 +81,11 @@ class GetPortalResponseBodyData(DaraModel):
         self.description = description
         # The portal name, which is the Name property of the portal resource.
         self.name = name
-        # The list of portal domain name configurations. The list element is named domainConfig.
+        # The portal domain name configuration list. The list element is named domainConfig.
         self.portal_domain_config = portal_domain_config
         # The portal ID, which is the primary ID of the portal resource and points to the same portal as the portalId request parameter.
         self.portal_id = portal_id
-        # The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
+        # The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
         self.portal_setting_config = portal_setting_config
         # The region ID, which is the RegionId property of the portal resource.
         self.region_id = region_id

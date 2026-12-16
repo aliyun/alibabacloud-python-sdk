@@ -106,13 +106,16 @@ class ListGatewayFeaturesResponseBodyDataItems(DaraModel):
         constraints: main_models.ListGatewayFeaturesResponseBodyDataItemsConstraints = None,
         definition: main_models.ListGatewayFeaturesResponseBodyDataItemsDefinition = None,
         value: str = None,
+        value_state: str = None,
     ):
-        # The runtime constraints calculated based on the current gateway form. Only returned for specific features.
+        # The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
         self.constraints = constraints
         # The parameter definition.
         self.definition = definition
         # The parameter value.
         self.value = value
+        # The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+        self.value_state = value_state
 
     def validate(self):
         if self.constraints:
@@ -134,6 +137,9 @@ class ListGatewayFeaturesResponseBodyDataItems(DaraModel):
         if self.value is not None:
             result['value'] = self.value
 
+        if self.value_state is not None:
+            result['valueState'] = self.value_state
+
         return result
 
     def from_map(self, m: dict = None):
@@ -148,6 +154,9 @@ class ListGatewayFeaturesResponseBodyDataItems(DaraModel):
 
         if m.get('value') is not None:
             self.value = m.get('value')
+
+        if m.get('valueState') is not None:
+            self.value_state = m.get('valueState')
 
         return self
 
@@ -177,39 +186,39 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinition(DaraModel):
         # The display name of the parameter.
         self.display_name = display_name
         # The parameter group. Valid values:
-        # - Telemetry: An observability parameter.
-        # - Engine: An engine parameter.
+        # - Telemetry: Observability parameters.
+        # - Engine: Engine parameters.
         self.group = group
         # The input type of the parameter. Valid values:
-        # - Trigger: Toggle.
-        # - Input: Text input.
-        # - SingleSelect: Single-select.
-        # - MultiSelect: Multi-select.
+        # - Trigger: Switch.
+        # - Input: Input field.
+        # - SingleSelect: Single selection.
+        # - MultiSelect: Multiple selection.
         self.input_type = input_type
-        # The maximum length supported by the parameter value. This is valid only when the value type is string.
+        # The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
         self.max_length = max_length
-        # The maximum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+        # The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
         self.max_value = max_value
-        # The minimum length supported by the parameter value. This is valid only when the value type is string.
+        # The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
         self.min_length = min_length
-        # The minimum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+        # The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
         self.min_value = min_value
         # The parameter name.
         self.name = name
         # Indicates whether the parameter is read-only.
         self.read_only = read_only
-        # The regular expression that the parameter value must match. This is valid only when the parameter value type is string.
+        # The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
         self.regex = regex
-        # The list of options supported by the parameter value.
+        # The list of supported options for the parameter value.
         self.value_options = value_options
-        # The type supported by the parameter value. Valid values:
+        # The supported types of the parameter value. Valid values:
         # - bool: Boolean.
         # - string: String.
         # - int32: 32-bit integer.
         # - int64: 64-bit integer.
         # - json: JSON format.
         # - array: JSON array format.
-        # - float: Floating-point.
+        # - float: Floating-point number.
         self.value_type = value_type
         # The unit.
         self.value_unit = value_unit
@@ -332,7 +341,7 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions(DaraModel):
         key: str = None,
         label: str = None,
     ):
-        # The pass parameter key.
+        # The key used to pass the parameter.
         self.key = key
         # The display value.
         self.label = label
@@ -368,7 +377,7 @@ class ListGatewayFeaturesResponseBodyDataItemsConstraints(DaraModel):
         self,
         body_max_size_limit: int = None,
     ):
-        # The maximum body collection size per request, in bytes. This value is returned based on the managed form of the gateway deployment cluster. Only the log-request-response feature returns this field.
+        # The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
         self.body_max_size_limit = body_max_size_limit
 
     def validate(self):

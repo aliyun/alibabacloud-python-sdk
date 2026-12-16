@@ -28,27 +28,27 @@ class HttpApiPublishRevisionInfo(DaraModel):
         self.backend_scene = backend_scene
         # The backend type.
         self.backend_type = backend_type
-        # The cloud product configuration.
+        # The cloud service configuration.
         self.cloud_product_config = cloud_product_config
-        # The publish timestamp.
+        # The release timestamp.
         self.create_timestamp = create_timestamp
         # The list of custom domain names.
         self.custom_domains = custom_domains
-        # The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+        # The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
         self.dns_configs = dns_configs
         # The environment context.
         self.environment_info = environment_info
         # Indicates whether this is the current version.
         self.is_current_version = is_current_version
-        # The API operation list.
+        # The API operations.
         self.operations = operations
         # The version number of the API release.
         self.revision_id = revision_id
-        # The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.
+        # The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
         self.service_configs = service_configs
         # The list of default domain names for the environment.
         self.sub_domains = sub_domains
-        # The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+        # The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
         self.vip_configs = vip_configs
 
     def validate(self):
@@ -211,9 +211,9 @@ class HttpApiPublishRevisionInfoVipConfigs(DaraModel):
     ):
         # The list of fixed addresses.
         self.endpoints = endpoints
-        # The match condition. This parameter takes effect only in the by content scenario.
+        # The match condition. This parameter takes effect only in the content-based scenario.
         self.match = match
-        # The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+        # The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
         self.weight = weight
 
     def validate(self):
@@ -428,9 +428,9 @@ class HttpApiPublishRevisionInfoDnsConfigs(DaraModel):
     ):
         # The list of DNS domain names.
         self.dns_list = dns_list
-        # The match condition. This parameter takes effect only in the by content scenario.
+        # The match condition. This parameter takes effect only in the content-based scenario.
         self.match = match
-        # The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+        # The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
         self.weight = weight
 
     def validate(self):
@@ -475,13 +475,13 @@ class HttpApiPublishRevisionInfoCloudProductConfig(DaraModel):
         function_configs: List[main_models.HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs] = None,
         mse_nacos_configs: List[main_models.HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs] = None,
     ):
-        # The cloud product type.
+        # The cloud service type.
         self.cloud_product_type = cloud_product_type
-        # The container service configuration.
+        # The container service configurations.
         self.container_service_configs = container_service_configs
-        # The FC configuration.
+        # The Function Compute configurations.
         self.function_configs = function_configs
-        # The MSE Nacos configuration.
+        # The MSE Nacos configurations.
         self.mse_nacos_configs = mse_nacos_configs
 
     def validate(self):
@@ -710,7 +710,7 @@ class HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs(DaraMo
         self.namespace = namespace
         # The service port.
         self.port = port
-        # The terms of service.
+        # The protocol.
         self.protocol = protocol
         # The service weight.
         self.weight = weight

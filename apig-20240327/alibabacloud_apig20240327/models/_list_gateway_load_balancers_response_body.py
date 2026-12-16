@@ -68,9 +68,12 @@ class ListGatewayLoadBalancersResponseBodyData(DaraModel):
     def __init__(
         self,
         items: List[main_models.ListGatewayLoadBalancersResponseBodyDataItems] = None,
+        pvl_connection_info_supported: bool = None,
     ):
         # The instances.
         self.items = items
+        # Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.
+        self.pvl_connection_info_supported = pvl_connection_info_supported
 
     def validate(self):
         if self.items:
@@ -88,6 +91,9 @@ class ListGatewayLoadBalancersResponseBodyData(DaraModel):
             for k1 in self.items:
                 result['items'].append(k1.to_map() if k1 else None)
 
+        if self.pvl_connection_info_supported is not None:
+            result['pvlConnectionInfoSupported'] = self.pvl_connection_info_supported
+
         return result
 
     def from_map(self, m: dict = None):
@@ -98,6 +104,9 @@ class ListGatewayLoadBalancersResponseBodyData(DaraModel):
                 temp_model = main_models.ListGatewayLoadBalancersResponseBodyDataItems()
                 self.items.append(temp_model.from_map(k1))
 
+        if m.get('pvlConnectionInfoSupported') is not None:
+            self.pvl_connection_info_supported = m.get('pvlConnectionInfoSupported')
+
         return self
 
 class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
@@ -105,6 +114,7 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
         self,
         default_gateway_ingress: bool = None,
         edit_enable: bool = None,
+        enable_pvl_connection_info: bool = None,
         gateway_id: str = None,
         load_balancer_address: str = None,
         load_balancer_address_ip_version: str = None,
@@ -122,10 +132,12 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
         v_server_group_meta_info: str = None,
         virtual_server_group_list: List[main_models.ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList] = None,
     ):
-        # Indicates whether the load balancer is the default ingress of the gateway.
+        # Indicates whether the load balancer is the default ingress for the gateway.
         self.default_gateway_ingress = default_gateway_ingress
-        # Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.
+        # Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.
         self.edit_enable = edit_enable
+        # Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.
+        self.enable_pvl_connection_info = enable_pvl_connection_info
         # The gateway ID.
         self.gateway_id = gateway_id
         # The load balancer address, which can be an IP address or a domain name.
@@ -142,9 +154,9 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
         self.load_balancer_mode = load_balancer_mode
         # The load balancer name.
         self.load_balancer_name = load_balancer_name
-        # The load balancer specification.
+        # The load balancer specifications.
         self.load_balancer_spec = load_balancer_spec
-        # The association status.
+        # The relationship status.
         self.load_balancer_status = load_balancer_status
         # The load balancer type.
         self.load_balancer_type = load_balancer_type
@@ -152,7 +164,7 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
         self.load_balancer_zone_mappings = load_balancer_zone_mappings
         # The list of listener ports.
         self.ports = ports
-        # The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.
+        # The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.
         self.service_weight = service_weight
         # The metadata of the vServer group.
         self.v_server_group_meta_info = v_server_group_meta_info
@@ -183,6 +195,9 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
 
         if self.edit_enable is not None:
             result['editEnable'] = self.edit_enable
+
+        if self.enable_pvl_connection_info is not None:
+            result['enablePvlConnectionInfo'] = self.enable_pvl_connection_info
 
         if self.gateway_id is not None:
             result['gatewayId'] = self.gateway_id
@@ -247,6 +262,9 @@ class ListGatewayLoadBalancersResponseBodyDataItems(DaraModel):
 
         if m.get('editEnable') is not None:
             self.edit_enable = m.get('editEnable')
+
+        if m.get('enablePvlConnectionInfo') is not None:
+            self.enable_pvl_connection_info = m.get('enablePvlConnectionInfo')
 
         if m.get('gatewayId') is not None:
             self.gateway_id = m.get('gatewayId')
@@ -316,7 +334,7 @@ class ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList(DaraMo
     ):
         # The list of associated listeners.
         self.listeners = listeners
-        # The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.
+        # The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.
         self.virtual_service_group_id = virtual_service_group_id
         # The name of the group.
         self.virtual_service_group_name = virtual_service_group_name
@@ -369,7 +387,7 @@ class ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupListListene
     ):
         # The listener port.
         self.port = port
-        # The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
+        # The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
         self.protocol = protocol
 
     def validate(self):
@@ -511,7 +529,7 @@ class ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappingsLoadB
         private_ipv_6hc_status: str = None,
         public_ipv_4address: str = None,
     ):
-        # The EIP allocation ID corresponding to the public IP address.
+        # The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.
         self.allocation_id = allocation_id
         # The ID of the elastic network interface controller (NIC).
         self.eni_id = eni_id

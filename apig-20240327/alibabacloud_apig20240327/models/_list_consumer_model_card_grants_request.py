@@ -13,15 +13,15 @@ class ListConsumerModelCardGrantsRequest(DaraModel):
         principal_id: str = None,
         principal_type: str = None,
     ):
-        # Filters results by model card ID.
+        # Filters by model card ID for reverse lookup.
         self.model_card_id = model_card_id
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 10.
         self.page_size = page_size
-        # Filters results by principal ID. This parameter must be specified together with principalType.
+        # Filters by principal ID. This parameter must be paired with principalType.
         self.principal_id = principal_id
-        # Filters results by principal type. Valid values: Consumer and ConsumerGroup. This parameter must be specified together with principalId.
+        # Filters by principal type. Valid values: Consumer and ConsumerGroup. This parameter must be paired with principalId.
         self.principal_type = principal_type
 
     def validate(self):

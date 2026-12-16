@@ -17,11 +17,11 @@ class ListPortalsRequest(DaraModel):
         self.max_results = max_results
         # The portal name, which is the Name property of the portal resource. This corresponds to the name field in the response list items.
         self.name = name
-        # The pagination token for the next page.
+        # The cursor token for the next page.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
-        # The page size.
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

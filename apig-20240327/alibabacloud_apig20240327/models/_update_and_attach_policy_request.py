@@ -22,7 +22,6 @@ class UpdateAndAttachPolicyRequest(DaraModel):
         # This parameter is required.
         self.attach_resource_ids = attach_resource_ids
         # The mount point types supported by the policy. Valid values:
-        # 
         # - HttpApi: HTTP API
         # - Operation: operation of the HTTP API
         # - GatewayRoute: gateway route

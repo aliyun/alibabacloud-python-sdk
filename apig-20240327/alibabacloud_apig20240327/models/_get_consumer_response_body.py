@@ -77,17 +77,18 @@ class GetConsumerResponseBodyData(DaraModel):
         enable: bool = None,
         expire_at: int = None,
         expire_status: str = None,
+        ext_info: str = None,
         jwt_identity_config: main_models.JwtIdentityConfig = None,
         name: str = None,
         update_timestamp: int = None,
     ):
-        # The AccessKey pair identity authentication configuration.
+        # The AK/SK identity authentication configurations.
         self.ak_sk_identity_configs = ak_sk_identity_configs
         # The API key identity authentication configuration.
         self.api_key_identity_config = api_key_identity_config
         # The list of consumer groups to which the consumer belongs.
         self.consumer_groups = consumer_groups
-        # The ID of the consumer.
+        # The consumer ID.
         self.consumer_id = consumer_id
         # The creation timestamp.
         self.create_timestamp = create_timestamp
@@ -97,13 +98,19 @@ class GetConsumerResponseBodyData(DaraModel):
         self.description = description
         # Specifies whether the consumer is enabled.
         self.enable = enable
-        # The expiration time of the consumer in UTC Unix seconds. A null value indicates permanent validity and does not affect the enable or disable semantics of the enable parameter.
+        # The consumer expiration time in UTC Unix seconds. A null value indicates that the consumer is permanently valid and does not change the start or stop semantics of the enable parameter.
         self.expire_at = expire_at
-        # The validity status calculated based on the current time. Valid values: Permanent: permanently valid. InEffect: more than seven days remaining. AboutToExpire: more than zero and up to seven days remaining. Expired: the expiration time has been reached.
+        # The validity status calculated based on the current time. Valid values:
+        # - Permanent: Permanently valid.
+        # - InEffect: More than seven days remaining.
+        # - AboutToExpire: More than zero but no more than seven days remaining.
+        # - Expired: The expiration time has been reached.
         self.expire_status = expire_status
+        # The saved consumer extension information.
+        self.ext_info = ext_info
         # The JWT identity authentication configuration.
         self.jwt_identity_config = jwt_identity_config
-        # The name of the consumer.
+        # The consumer name.
         self.name = name
         # The update timestamp.
         self.update_timestamp = update_timestamp
@@ -161,6 +168,9 @@ class GetConsumerResponseBodyData(DaraModel):
         if self.expire_status is not None:
             result['expireStatus'] = self.expire_status
 
+        if self.ext_info is not None:
+            result['extInfo'] = self.ext_info
+
         if self.jwt_identity_config is not None:
             result['jwtIdentityConfig'] = self.jwt_identity_config.to_map()
 
@@ -211,6 +221,9 @@ class GetConsumerResponseBodyData(DaraModel):
         if m.get('expireStatus') is not None:
             self.expire_status = m.get('expireStatus')
 
+        if m.get('extInfo') is not None:
+            self.ext_info = m.get('extInfo')
+
         if m.get('jwtIdentityConfig') is not None:
             temp_model = main_models.JwtIdentityConfig()
             self.jwt_identity_config = temp_model.from_map(m.get('jwtIdentityConfig'))
@@ -231,13 +244,13 @@ class GetConsumerResponseBodyDataConsumerGroups(DaraModel):
         join_timestamp: int = None,
         name: str = None,
     ):
-        # The ID of the consumer group.
+        # The consumer group ID.
         self.consumer_group_id = consumer_group_id
-        # The description of the consumer group.
+        # The consumer group description.
         self.description = description
-        # The time when the consumer joined the consumer group, as a Unix timestamp in milliseconds.
+        # The time when the consumer joined the consumer group, in Unix milliseconds.
         self.join_timestamp = join_timestamp
-        # The name of the consumer group.
+        # The consumer group name.
         self.name = name
 
     def validate(self):

@@ -21,13 +21,13 @@ class ListBatchImportTasksResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The maximum number of records returned in the current request.
+        # The maximum number of records returned in this request.
         self.max_results = max_results
         # The response message.
         self.message = message
-        # The pagination token for the next query. This parameter is empty if no more results are available.
+        # The starting token for the next query. This parameter is empty if no more results are available.
         self.next_token = next_token
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -90,13 +90,13 @@ class ListBatchImportTasksResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The list of tasks. Tasks are returned in descending order of creation time, with the latest tasks first.
+        # The list of tasks. The tasks are returned in descending order of creation time, with the latest tasks first.
         self.items = items
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The total number of tasks.
+        # The total number of entries.
         self.total_size = total_size
 
     def validate(self):
@@ -157,7 +157,7 @@ class ListBatchImportTasksResponseBodyDataItems(DaraModel):
         task_type: str = None,
         total_count: int = None,
     ):
-        # The time when the task was created.
+        # The time when the task was created. The time is in UTC and follows the RFC 3339 standard.
         self.create_time = create_time
         # The error message.
         self.error_message = error_message
@@ -171,7 +171,7 @@ class ListBatchImportTasksResponseBodyDataItems(DaraModel):
         self.task_id = task_id
         # The type of the task.
         self.task_type = task_type
-        # The total number of tasks.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

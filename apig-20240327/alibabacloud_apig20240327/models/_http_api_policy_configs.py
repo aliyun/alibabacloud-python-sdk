@@ -8,6 +8,7 @@ from darabonba.model import DaraModel
 class HttpApiPolicyConfigs(DaraModel):
     def __init__(
         self,
+        ai_basic_guardrail_config: main_models.AiBasicGuardrailConfig = None,
         ai_cache_config: main_models.AiCacheConfig = None,
         ai_fallback_config: main_models.AiFallbackConfig = None,
         ai_network_search_config: main_models.AiNetworkSearchConfig = None,
@@ -20,30 +21,34 @@ class HttpApiPolicyConfigs(DaraModel):
         semantic_router_config: main_models.HttpApiPolicyConfigsSemanticRouterConfig = None,
         type: str = None,
     ):
+        # The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+        self.ai_basic_guardrail_config = ai_basic_guardrail_config
         # The AI cache configuration.
         self.ai_cache_config = ai_cache_config
         # The AI fallback configuration.
         self.ai_fallback_config = ai_fallback_config
         # The AI web search configuration.
         self.ai_network_search_config = ai_network_search_config
-        # The AI security protection configuration.
+        # The AI security Protection Settings.
         self.ai_security_guard_config = ai_security_guard_config
         # The AI statistics configuration.
         self.ai_statistics_config = ai_statistics_config
-        # The AI token rate limiting configuration.
+        # The AI token rate limit configuration.
         self.ai_token_rate_limit_config = ai_token_rate_limit_config
         # The AI tool selection configuration.
         self.ai_tool_selection_config = ai_tool_selection_config
-        # Indicates whether the feature is enabled.
+        # Specifies whether the policy is enabled.
         self.enable = enable
-        # The read-only compatible reference. GetHttpApi returns the policyId and policyAttachmentId for ModelAPI AiTokenRateLimit. This field must be stripped before write-path persistence and is not used as a bind or unbind instruction.
+        # The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
         self.policy_reference = policy_reference
         # The semantic routing configuration.
         self.semantic_router_config = semantic_router_config
-        # The policy template type.
+        # The policy templatetype.
         self.type = type
 
     def validate(self):
+        if self.ai_basic_guardrail_config:
+            self.ai_basic_guardrail_config.validate()
         if self.ai_cache_config:
             self.ai_cache_config.validate()
         if self.ai_fallback_config:
@@ -68,6 +73,9 @@ class HttpApiPolicyConfigs(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.ai_basic_guardrail_config is not None:
+            result['aiBasicGuardrailConfig'] = self.ai_basic_guardrail_config.to_map()
+
         if self.ai_cache_config is not None:
             result['aiCacheConfig'] = self.ai_cache_config.to_map()
 
@@ -105,6 +113,10 @@ class HttpApiPolicyConfigs(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('aiBasicGuardrailConfig') is not None:
+            temp_model = main_models.AiBasicGuardrailConfig()
+            self.ai_basic_guardrail_config = temp_model.from_map(m.get('aiBasicGuardrailConfig'))
+
         if m.get('aiCacheConfig') is not None:
             temp_model = main_models.AiCacheConfig()
             self.ai_cache_config = temp_model.from_map(m.get('aiCacheConfig'))
@@ -154,7 +166,7 @@ class HttpApiPolicyConfigsSemanticRouterConfig(DaraModel):
         self,
         timeout_millisecond: int = None,
     ):
-        # The timeout period, in milliseconds.
+        # The timeout period in milliseconds.
         self.timeout_millisecond = timeout_millisecond
 
     def validate(self):

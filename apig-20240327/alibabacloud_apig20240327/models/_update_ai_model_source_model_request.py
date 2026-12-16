@@ -170,9 +170,9 @@ class UpdateAiModelSourceModelRequestCredit(DaraModel):
     ):
         # The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
         self.cache_cost = cache_cost
-        # The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that input is free of charge.
+        # The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
         self.input_cost = input_cost
-        # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that output is free of charge.
+        # The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
         self.output_cost = output_cost
         # The pricing method. Valid value: fixed (fixed credit pricing).
         self.type = type

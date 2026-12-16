@@ -13,9 +13,9 @@ class CreateAiModelSourceResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. Ok is returned for success, and a specific business error code is returned for failure.
+        # The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
         self.code = code
-        # The business result returned for the model source operation.
+        # The business result returned by the model source operation.
         self.data = data
         # The response message that describes the request processing result.
         self.message = message
@@ -65,6 +65,7 @@ class CreateAiModelSourceResponseBody(DaraModel):
 class CreateAiModelSourceResponseBodyData(DaraModel):
     def __init__(
         self,
+        call_name_prefix: str = None,
         display_name: str = None,
         gateway_id: str = None,
         model_count: int = None,
@@ -74,6 +75,8 @@ class CreateAiModelSourceResponseBodyData(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
+        # The valid invoke name prefix of the model source. You can specify this prefix during model creation. By default, the provider identity is used. The prefix cannot be modified after creation.
+        self.call_name_prefix = call_name_prefix
         # The display name of the model source or model provider.
         self.display_name = display_name
         # The ID of the AI gateway instance to which the resource belongs.
@@ -84,11 +87,11 @@ class CreateAiModelSourceResponseBodyData(DaraModel):
         self.model_source_id = model_source_id
         # The stable identifier of the model provider.
         self.provider = provider
-        # The ID of the AI service bound to the model source.
+        # The ID of the actual AI service bound to the model source.
         self.service_id = service_id
         # The time of the last business update, in RFC 3339 format and the UTC time zone.
         self.update_time = update_time
-        # The current version of the object, used for conditional checks during update or delete operations.
+        # The current version of the object, which is used for conditional checks during updates or deletions.
         self.version = version
 
     def validate(self):
@@ -99,6 +102,9 @@ class CreateAiModelSourceResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.call_name_prefix is not None:
+            result['callNamePrefix'] = self.call_name_prefix
+
         if self.display_name is not None:
             result['displayName'] = self.display_name
 
@@ -127,6 +133,9 @@ class CreateAiModelSourceResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('callNamePrefix') is not None:
+            self.call_name_prefix = m.get('callNamePrefix')
+
         if m.get('displayName') is not None:
             self.display_name = m.get('displayName')
 

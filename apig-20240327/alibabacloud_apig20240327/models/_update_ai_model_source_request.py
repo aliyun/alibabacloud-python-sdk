@@ -17,7 +17,7 @@ class UpdateAiModelSourceRequest(DaraModel):
         # 
         # This parameter is required.
         self.expected_version = expected_version
-        # The ID of the actual AI service bound to the model source.
+        # The ID of the actual AI service that is bound to the model source.
         self.service_id = service_id
 
     def validate(self):

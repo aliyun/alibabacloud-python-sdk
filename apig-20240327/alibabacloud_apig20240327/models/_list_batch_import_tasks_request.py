@@ -16,21 +16,21 @@ class ListBatchImportTasksRequest(DaraModel):
         start_time: str = None,
         statuses: str = None,
     ):
-        # The end time of the creation time range. Specify the time in RFC 3339 format.
+        # The end time for creation. The time is in RFC 3339 format.
         self.end_time = end_time
-        # The gateway instance ID. If specified, only tasks under this gateway are returned.
+        # The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.
         self.gateway_id = gateway_id
-        # The maximum number of tasks to return in a single request.
+        # The maximum number of tasks to return in a single query.
         self.max_results = max_results
-        # The start mark for the paging query.
+        # The starting token for the paging query.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The start time of the creation time range. Specify the time in RFC 3339 format.
+        # The start time for creation. The time is in RFC 3339 format.
         self.start_time = start_time
-        # The list of task statuses. Separate multiple statuses with commas (,).
+        # The list of task statuses. Separate multiple statuses with commas.
         self.statuses = statuses
 
     def validate(self):

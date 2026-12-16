@@ -76,7 +76,7 @@ class GetBatchExportTaskResponseBodyData(DaraModel):
         task_type: str = None,
         total_count: int = None,
     ):
-        # The task creation time. Format: yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+        # The task creation time. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
         self.create_time = create_time
         # The error message.
         self.error_message = error_message

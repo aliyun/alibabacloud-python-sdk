@@ -17,9 +17,9 @@ class GetModelTokenRateLimitResponseBody(DaraModel):
     ):
         # The result code of the request. The value is Ok if the request is successful.
         self.code = code
-        # The saved quotas, versions, and rule IDs for the current model.
+        # The saved quotas, versions, and rule IDs of the current model.
         self.data = data
-        # The cause of the error. This parameter is omitted if the request is successful.
+        # The cause of the error. This field can be omitted if the request is successful.
         self.message = message
         # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
@@ -68,6 +68,8 @@ class GetModelTokenRateLimitResponseBodyData(DaraModel):
     def __init__(
         self,
         applied_revision: int = None,
+        consumer_group_rule_ids: Dict[str, str] = None,
+        consumer_groups: List[main_models.GetModelTokenRateLimitResponseBodyDataConsumerGroups] = None,
         consumer_rule_ids: Dict[str, str] = None,
         consumers: List[main_models.GetModelTokenRateLimitResponseBodyDataConsumers] = None,
         gateway_id: str = None,
@@ -76,24 +78,32 @@ class GetModelTokenRateLimitResponseBodyData(DaraModel):
         model_id: str = None,
         revision: int = None,
     ):
-        # The most recent configuration revision successfully delivered to the control plane.
+        # The configuration version that was most recently delivered to the control plane.
         self.applied_revision = applied_revision
-        # The mapping from consumer IDs to model throttling rule IDs.
+        # The mapping between API consumer group IDs and model throttling rule IDs.
+        self.consumer_group_rule_ids = consumer_group_rule_ids
+        # The list of per-member quotas for API consumer groups. Members of the same group are counted independently.
+        self.consumer_groups = consumer_groups
+        # The mapping between API consumer IDs and model throttling rule IDs.
         self.consumer_rule_ids = consumer_rule_ids
-        # The list of configured consumer quotas for this model.
+        # The list of configured API consumer quotas for this model.
         self.consumers = consumers
-        # The instance ID of the dedicated AI gateway.
+        # The ID of the dedicated AI gateway instance.
         self.gateway_id = gateway_id
-        # The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global quota is configured.
+        # The rule ID for the global model quota. This ID corresponds to the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.
         self.global_rule_id = global_rule_id
-        # The maximum number of tokens per minute (TPM) shared by all consumers for this model within the instance.
+        # The maximum number of tokens per minute (TPM) shared by all API consumers for this model within the instance.
         self.global_tpm = global_tpm
-        # The actual model card ID (prefixed with msc-) or the logical model ID (prefixed with vm-).
+        # The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).
         self.model_id = model_id
-        # The saved revision of the model throttling configuration. Pass this value as expectedRevision in subsequent modification requests.
+        # The saved version of the model throttling configuration. Pass this value as expectedRevision in subsequent modification requests.
         self.revision = revision
 
     def validate(self):
+        if self.consumer_groups:
+            for v1 in self.consumer_groups:
+                 if v1:
+                    v1.validate()
         if self.consumers:
             for v1 in self.consumers:
                  if v1:
@@ -106,6 +116,14 @@ class GetModelTokenRateLimitResponseBodyData(DaraModel):
             result = _map
         if self.applied_revision is not None:
             result['appliedRevision'] = self.applied_revision
+
+        if self.consumer_group_rule_ids is not None:
+            result['consumerGroupRuleIds'] = self.consumer_group_rule_ids
+
+        result['consumerGroups'] = []
+        if self.consumer_groups is not None:
+            for k1 in self.consumer_groups:
+                result['consumerGroups'].append(k1.to_map() if k1 else None)
 
         if self.consumer_rule_ids is not None:
             result['consumerRuleIds'] = self.consumer_rule_ids
@@ -136,6 +154,15 @@ class GetModelTokenRateLimitResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('appliedRevision') is not None:
             self.applied_revision = m.get('appliedRevision')
+
+        if m.get('consumerGroupRuleIds') is not None:
+            self.consumer_group_rule_ids = m.get('consumerGroupRuleIds')
+
+        self.consumer_groups = []
+        if m.get('consumerGroups') is not None:
+            for k1 in m.get('consumerGroups'):
+                temp_model = main_models.GetModelTokenRateLimitResponseBodyDataConsumerGroups()
+                self.consumer_groups.append(temp_model.from_map(k1))
 
         if m.get('consumerRuleIds') is not None:
             self.consumer_rule_ids = m.get('consumerRuleIds')
@@ -169,9 +196,9 @@ class GetModelTokenRateLimitResponseBodyDataConsumers(DaraModel):
         consumer_id: str = None,
         tpm: int = None,
     ):
-        # The ID of the consumer.
+        # The ID of the API consumer.
         self.consumer_id = consumer_id
-        # The maximum number of tokens per minute (TPM) for this consumer using this model.
+        # The maximum number of tokens per minute (TPM) allowed for this API consumer when using this model.
         self.tpm = tpm
 
     def validate(self):
@@ -194,6 +221,43 @@ class GetModelTokenRateLimitResponseBodyDataConsumers(DaraModel):
         m = m or dict()
         if m.get('consumerId') is not None:
             self.consumer_id = m.get('consumerId')
+
+        if m.get('tpm') is not None:
+            self.tpm = m.get('tpm')
+
+        return self
+
+class GetModelTokenRateLimitResponseBodyDataConsumerGroups(DaraModel):
+    def __init__(
+        self,
+        consumer_group_id: str = None,
+        tpm: int = None,
+    ):
+        # The ID of the API consumer group.
+        self.consumer_group_id = consumer_group_id
+        # The maximum number of tokens per minute (TPM) allowed for each member of this group when using this model.
+        self.tpm = tpm
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.consumer_group_id is not None:
+            result['consumerGroupId'] = self.consumer_group_id
+
+        if self.tpm is not None:
+            result['tpm'] = self.tpm
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('consumerGroupId') is not None:
+            self.consumer_group_id = m.get('consumerGroupId')
 
         if m.get('tpm') is not None:
             self.tpm = m.get('tpm')

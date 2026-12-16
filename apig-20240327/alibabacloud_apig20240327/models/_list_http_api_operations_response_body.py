@@ -17,11 +17,11 @@ class ListHttpApiOperationsResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The list of API operations.
+        # The API list.
         self.data = data
         # The response message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class ListHttpApiOperationsResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The list of API operations.
+        # The API list.
         self.items = items
         # The page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size.
         self.page_size = page_size
-        # The total number of entries.
+        # The total count.
         self.total_size = total_size
 
     def validate(self):

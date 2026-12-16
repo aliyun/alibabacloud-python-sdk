@@ -7,6 +7,7 @@ from ._agent_authorization_principal import AgentAuthorizationPrincipal
 from ._agent_info import AgentInfo
 from ._agent_model_access_config import AgentModelAccessConfig
 from ._agent_service_config import AgentServiceConfig
+from ._ai_basic_guardrail_config import AiBasicGuardrailConfig
 from ._ai_cache_config import AiCacheConfig
 from ._ai_fallback_config import AiFallbackConfig
 from ._ai_network_config_search_engine import AiNetworkConfigSearchEngine
@@ -72,6 +73,8 @@ from ._http_api_policy_reference import HttpApiPolicyReference
 from ._http_api_publish_revision_info import HttpApiPublishRevisionInfo
 from ._http_api_request_contract import HttpApiRequestContract
 from ._http_api_response_contract import HttpApiResponseContract
+from ._http_api_system_parameter_mapping import HttpApiSystemParameterMapping
+from ._http_api_system_parameters import HttpApiSystemParameters
 from ._http_api_version_config import HttpApiVersionConfig
 from ._http_api_version_info import HttpApiVersionInfo
 from ._http_dubbo_transcoder import HttpDubboTranscoder
@@ -101,6 +104,7 @@ from ._service_info import ServiceInfo
 from ._service_linked_role import ServiceLinkedRole
 from ._ssl_cert_meta_info import SslCertMetaInfo
 from ._sub_domain_info import SubDomainInfo
+from ._task_scenario_routing import TaskScenarioRouting
 from ._tls_cipher_suites_config import TlsCipherSuitesConfig
 from ._transport_certificate_info import TransportCertificateInfo
 from ._transport_encryption_info import TransportEncryptionInfo
@@ -126,6 +130,9 @@ from ._batch_add_consumer_group_consumers_response import BatchAddConsumerGroupC
 from ._batch_delete_consumer_authorization_rule_request import BatchDeleteConsumerAuthorizationRuleRequest
 from ._batch_delete_consumer_authorization_rule_response_body import BatchDeleteConsumerAuthorizationRuleResponseBody
 from ._batch_delete_consumer_authorization_rule_response import BatchDeleteConsumerAuthorizationRuleResponse
+from ._batch_delete_http_api_routes_request import BatchDeleteHttpApiRoutesRequest
+from ._batch_delete_http_api_routes_response_body import BatchDeleteHttpApiRoutesResponseBody
+from ._batch_delete_http_api_routes_response import BatchDeleteHttpApiRoutesResponse
 from ._batch_deploy_http_api_routes_request import BatchDeployHttpApiRoutesRequest
 from ._batch_deploy_http_api_routes_response_body import BatchDeployHttpApiRoutesResponseBody
 from ._batch_deploy_http_api_routes_response import BatchDeployHttpApiRoutesResponse
@@ -138,9 +145,15 @@ from ._batch_import_http_apis_response import BatchImportHttpApisResponse
 from ._batch_remove_consumer_group_consumers_request import BatchRemoveConsumerGroupConsumersRequest
 from ._batch_remove_consumer_group_consumers_response_body import BatchRemoveConsumerGroupConsumersResponseBody
 from ._batch_remove_consumer_group_consumers_response import BatchRemoveConsumerGroupConsumersResponse
+from ._batch_undeploy_http_api_routes_request import BatchUndeployHttpApiRoutesRequest
+from ._batch_undeploy_http_api_routes_response_body import BatchUndeployHttpApiRoutesResponseBody
+from ._batch_undeploy_http_api_routes_response import BatchUndeployHttpApiRoutesResponse
 from ._batch_update_http_api_operation_request import BatchUpdateHttpApiOperationRequest
 from ._batch_update_http_api_operation_response_body import BatchUpdateHttpApiOperationResponseBody
 from ._batch_update_http_api_operation_response import BatchUpdateHttpApiOperationResponse
+from ._change_gateway_spec_request import ChangeGatewaySpecRequest
+from ._change_gateway_spec_response_body import ChangeGatewaySpecResponseBody
+from ._change_gateway_spec_response import ChangeGatewaySpecResponse
 from ._change_resource_group_request import ChangeResourceGroupRequest
 from ._change_resource_group_response_body import ChangeResourceGroupResponseBody
 from ._change_resource_group_response import ChangeResourceGroupResponse
@@ -353,9 +366,15 @@ from ._describe_regions_response import DescribeRegionsResponse
 from ._detach_and_delete_policy_request import DetachAndDeletePolicyRequest
 from ._detach_and_delete_policy_response_body import DetachAndDeletePolicyResponseBody
 from ._detach_and_delete_policy_response import DetachAndDeletePolicyResponse
+from ._detect_http_api_conflicts_request import DetectHttpApiConflictsRequest
+from ._detect_http_api_conflicts_response_body import DetectHttpApiConflictsResponseBody
+from ._detect_http_api_conflicts_response import DetectHttpApiConflictsResponse
 from ._export_http_api_request import ExportHttpApiRequest
 from ._export_http_api_response_body import ExportHttpApiResponseBody
 from ._export_http_api_response import ExportHttpApiResponse
+from ._force_delete_source_request import ForceDeleteSourceRequest
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBody
+from ._force_delete_source_response import ForceDeleteSourceResponse
 from ._get_ai_model_card_request import GetAiModelCardRequest
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBody
 from ._get_ai_model_card_response import GetAiModelCardResponse
@@ -465,6 +484,9 @@ from ._get_model_api_response import GetModelApiResponse
 from ._get_model_group_request import GetModelGroupRequest
 from ._get_model_group_response_body import GetModelGroupResponseBody
 from ._get_model_group_response import GetModelGroupResponse
+from ._get_model_request_rate_limit_request import GetModelRequestRateLimitRequest
+from ._get_model_request_rate_limit_response_body import GetModelRequestRateLimitResponseBody
+from ._get_model_request_rate_limit_response import GetModelRequestRateLimitResponse
 from ._get_model_token_rate_limit_request import GetModelTokenRateLimitRequest
 from ._get_model_token_rate_limit_response_body import GetModelTokenRateLimitResponseBody
 from ._get_model_token_rate_limit_response import GetModelTokenRateLimitResponse
@@ -873,6 +895,9 @@ from ._update_model_api_response import UpdateModelApiResponse
 from ._update_model_group_request import UpdateModelGroupRequest
 from ._update_model_group_response_body import UpdateModelGroupResponseBody
 from ._update_model_group_response import UpdateModelGroupResponse
+from ._update_model_request_rate_limit_request import UpdateModelRequestRateLimitRequest
+from ._update_model_request_rate_limit_response_body import UpdateModelRequestRateLimitResponseBody
+from ._update_model_request_rate_limit_response import UpdateModelRequestRateLimitResponse
 from ._update_model_token_rate_limit_request import UpdateModelTokenRateLimitRequest
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBody
 from ._update_model_token_rate_limit_response import UpdateModelTokenRateLimitResponse
@@ -1021,6 +1046,12 @@ from ._model_api_api_info import ModelApiApiInfoModelApiInfoResolvedModelSelecti
 from ._model_api_api_info import ModelApiApiInfoModelApiInfo
 from ._model_api_api_info import ModelApiApiInfoModelCardRuntimeDiagnostics
 from ._model_api_api_info import ModelApiApiInfoPublishedEndpoints
+from ._model_api_api_info import ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks
+from ._model_api_api_info import ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets
+from ._model_api_api_info import ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons
+from ._model_api_api_info import ModelApiApiInfoPublishedExecutionEndpointsEntries
+from ._model_api_api_info import ModelApiApiInfoPublishedExecutionEndpoints
+from ._model_api_api_info import ModelApiApiInfoPublishedExecution
 from ._model_api_list_api_info import ModelApiListApiInfoEnvironmentsGatewayInfo
 from ._model_api_list_api_info import ModelApiListApiInfoEnvironmentsServiceConfigs
 from ._model_api_list_api_info import ModelApiListApiInfoEnvironmentsSubDomains
@@ -1043,6 +1074,9 @@ from ._service import ServiceVersions
 from ._service_info import ServiceInfoPorts
 from ._service_info import ServiceInfoVersionsLabels
 from ._service_info import ServiceInfoVersions
+from ._task_scenario_routing import TaskScenarioRoutingFallbackModel
+from ._task_scenario_routing import TaskScenarioRoutingScenariosTarget
+from ._task_scenario_routing import TaskScenarioRoutingScenarios
 from ._tls_cipher_suites_config import TlsCipherSuitesConfigTlsCipherSuite
 from ._add_gateway_quota_rule_response_body import AddGatewayQuotaRuleResponseBodyDataConflictPreviewItems
 from ._add_gateway_quota_rule_response_body import AddGatewayQuotaRuleResponseBodyDataConflictPreview
@@ -1050,13 +1084,16 @@ from ._add_gateway_quota_rule_response_body import AddGatewayQuotaRuleResponseBo
 from ._authorize_consumer_model_card_grants_response_body import AuthorizeConsumerModelCardGrantsResponseBodyDataEntitlementState
 from ._authorize_consumer_model_card_grants_response_body import AuthorizeConsumerModelCardGrantsResponseBodyData
 from ._batch_add_consumer_group_consumers_response_body import BatchAddConsumerGroupConsumersResponseBodyData
+from ._batch_delete_http_api_routes_response_body import BatchDeleteHttpApiRoutesResponseBodyData
 from ._batch_deploy_http_api_routes_response_body import BatchDeployHttpApiRoutesResponseBodyData
 from ._batch_export_http_apis_request import BatchExportHttpApisRequestExtensionConfig
 from ._batch_export_http_apis_response_body import BatchExportHttpApisResponseBodyData
 from ._batch_import_http_apis_request import BatchImportHttpApisRequestSpecOssConfig
 from ._batch_import_http_apis_response_body import BatchImportHttpApisResponseBodyData
 from ._batch_remove_consumer_group_consumers_response_body import BatchRemoveConsumerGroupConsumersResponseBodyData
+from ._batch_undeploy_http_api_routes_response_body import BatchUndeployHttpApiRoutesResponseBodyData
 from ._batch_update_http_api_operation_request import BatchUpdateHttpApiOperationRequestAuthConfig
+from ._change_gateway_spec_response_body import ChangeGatewaySpecResponseBodyData
 from ._check_commodity_status_response_body import CheckCommodityStatusResponseBodyCommodities
 from ._create_ai_model_card_request import CreateAiModelCardRequestAvailablePaths
 from ._create_ai_model_card_request import CreateAiModelCardRequestCredit
@@ -1161,8 +1198,17 @@ from ._deploy_http_api_request import DeployHttpApiRequestRestApiConfigOperation
 from ._deploy_http_api_request import DeployHttpApiRequestRestApiConfig
 from ._deploy_http_api_response_body import DeployHttpApiResponseBodyData
 from ._describe_regions_response_body import DescribeRegionsResponseBodyData
+from ._detect_http_api_conflicts_request import DetectHttpApiConflictsRequestRestApiConfigServiceConfigs
+from ._detect_http_api_conflicts_request import DetectHttpApiConflictsRequestRestApiConfig
+from ._detect_http_api_conflicts_response_body import DetectHttpApiConflictsResponseBodyData
 from ._export_http_api_request import ExportHttpApiRequestExtensionConfig
 from ._export_http_api_response_body import ExportHttpApiResponseBodyData
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDataRemainingSources
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDataRoutes
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDataServicesPorts
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDataServices
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyDataSource
+from ._force_delete_source_response_body import ForceDeleteSourceResponseBodyData
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataAvailablePaths
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataCredit
 from ._get_ai_model_card_response_body import GetAiModelCardResponseBodyDataMeta
@@ -1208,6 +1254,9 @@ from ._get_consumer_access_overview_response_body import GetConsumerAccessOvervi
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpactsAuthorizationCounts
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpactsGateway
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpacts
+from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups
+from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelRpmLimits
+from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelTpmLimits
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataQuotas
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataResourcesEntitlementState
@@ -1295,6 +1344,10 @@ from ._get_migration_task_response_body import GetMigrationTaskResponseBodyData
 from ._get_model_group_response_body import GetModelGroupResponseBodyDataConfigurationDeployment
 from ._get_model_group_response_body import GetModelGroupResponseBodyDataEntitlementState
 from ._get_model_group_response_body import GetModelGroupResponseBodyData
+from ._get_model_request_rate_limit_response_body import GetModelRequestRateLimitResponseBodyDataConsumerGroups
+from ._get_model_request_rate_limit_response_body import GetModelRequestRateLimitResponseBodyDataConsumers
+from ._get_model_request_rate_limit_response_body import GetModelRequestRateLimitResponseBodyData
+from ._get_model_token_rate_limit_response_body import GetModelTokenRateLimitResponseBodyDataConsumerGroups
 from ._get_model_token_rate_limit_response_body import GetModelTokenRateLimitResponseBodyDataConsumers
 from ._get_model_token_rate_limit_response_body import GetModelTokenRateLimitResponseBodyData
 from ._get_plugin_attachment_response_body import GetPluginAttachmentResponseBodyData
@@ -1341,6 +1394,8 @@ from ._list_ai_model_providers_response_body import ListAiModelProvidersResponse
 from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyDataItemsModelCardsMeta
 from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyDataItemsModelCards
 from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyDataItems
+from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths
+from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyDataTaskScenarioModels
 from ._list_ai_model_providers_response_body import ListAiModelProvidersResponseBodyData
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths
 from ._list_ai_model_source_models_response_body import ListAiModelSourceModelsResponseBodyDataItemsCredit
@@ -1608,7 +1663,14 @@ from ._update_migration_task_request import UpdateMigrationTaskRequestVirtualSer
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyDataConfigurationDeployment
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyDataEntitlementState
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyData
+from ._update_model_request_rate_limit_request import UpdateModelRequestRateLimitRequestConsumerGroups
+from ._update_model_request_rate_limit_request import UpdateModelRequestRateLimitRequestConsumers
+from ._update_model_request_rate_limit_response_body import UpdateModelRequestRateLimitResponseBodyDataConsumerGroups
+from ._update_model_request_rate_limit_response_body import UpdateModelRequestRateLimitResponseBodyDataConsumers
+from ._update_model_request_rate_limit_response_body import UpdateModelRequestRateLimitResponseBodyData
+from ._update_model_token_rate_limit_request import UpdateModelTokenRateLimitRequestConsumerGroups
 from ._update_model_token_rate_limit_request import UpdateModelTokenRateLimitRequestConsumers
+from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyDataConsumerGroups
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyDataConsumers
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyData
 from ._update_portal_response_body import UpdatePortalResponseBodyData
@@ -1625,6 +1687,7 @@ __all__ = [
     AgentInfo,
     AgentModelAccessConfig,
     AgentServiceConfig,
+    AiBasicGuardrailConfig,
     AiCacheConfig,
     AiFallbackConfig,
     AiNetworkConfigSearchEngine,
@@ -1690,6 +1753,8 @@ __all__ = [
     HttpApiPublishRevisionInfo,
     HttpApiRequestContract,
     HttpApiResponseContract,
+    HttpApiSystemParameterMapping,
+    HttpApiSystemParameters,
     HttpApiVersionConfig,
     HttpApiVersionInfo,
     HttpDubboTranscoder,
@@ -1719,6 +1784,7 @@ __all__ = [
     ServiceLinkedRole,
     SslCertMetaInfo,
     SubDomainInfo,
+    TaskScenarioRouting,
     TlsCipherSuitesConfig,
     TransportCertificateInfo,
     TransportEncryptionInfo,
@@ -1744,6 +1810,9 @@ __all__ = [
     BatchDeleteConsumerAuthorizationRuleRequest,
     BatchDeleteConsumerAuthorizationRuleResponseBody,
     BatchDeleteConsumerAuthorizationRuleResponse,
+    BatchDeleteHttpApiRoutesRequest,
+    BatchDeleteHttpApiRoutesResponseBody,
+    BatchDeleteHttpApiRoutesResponse,
     BatchDeployHttpApiRoutesRequest,
     BatchDeployHttpApiRoutesResponseBody,
     BatchDeployHttpApiRoutesResponse,
@@ -1756,9 +1825,15 @@ __all__ = [
     BatchRemoveConsumerGroupConsumersRequest,
     BatchRemoveConsumerGroupConsumersResponseBody,
     BatchRemoveConsumerGroupConsumersResponse,
+    BatchUndeployHttpApiRoutesRequest,
+    BatchUndeployHttpApiRoutesResponseBody,
+    BatchUndeployHttpApiRoutesResponse,
     BatchUpdateHttpApiOperationRequest,
     BatchUpdateHttpApiOperationResponseBody,
     BatchUpdateHttpApiOperationResponse,
+    ChangeGatewaySpecRequest,
+    ChangeGatewaySpecResponseBody,
+    ChangeGatewaySpecResponse,
     ChangeResourceGroupRequest,
     ChangeResourceGroupResponseBody,
     ChangeResourceGroupResponse,
@@ -1971,9 +2046,15 @@ __all__ = [
     DetachAndDeletePolicyRequest,
     DetachAndDeletePolicyResponseBody,
     DetachAndDeletePolicyResponse,
+    DetectHttpApiConflictsRequest,
+    DetectHttpApiConflictsResponseBody,
+    DetectHttpApiConflictsResponse,
     ExportHttpApiRequest,
     ExportHttpApiResponseBody,
     ExportHttpApiResponse,
+    ForceDeleteSourceRequest,
+    ForceDeleteSourceResponseBody,
+    ForceDeleteSourceResponse,
     GetAiModelCardRequest,
     GetAiModelCardResponseBody,
     GetAiModelCardResponse,
@@ -2083,6 +2164,9 @@ __all__ = [
     GetModelGroupRequest,
     GetModelGroupResponseBody,
     GetModelGroupResponse,
+    GetModelRequestRateLimitRequest,
+    GetModelRequestRateLimitResponseBody,
+    GetModelRequestRateLimitResponse,
     GetModelTokenRateLimitRequest,
     GetModelTokenRateLimitResponseBody,
     GetModelTokenRateLimitResponse,
@@ -2491,6 +2575,9 @@ __all__ = [
     UpdateModelGroupRequest,
     UpdateModelGroupResponseBody,
     UpdateModelGroupResponse,
+    UpdateModelRequestRateLimitRequest,
+    UpdateModelRequestRateLimitResponseBody,
+    UpdateModelRequestRateLimitResponse,
     UpdateModelTokenRateLimitRequest,
     UpdateModelTokenRateLimitResponseBody,
     UpdateModelTokenRateLimitResponse,
@@ -2639,6 +2726,12 @@ __all__ = [
     ModelApiApiInfoModelApiInfo,
     ModelApiApiInfoModelCardRuntimeDiagnostics,
     ModelApiApiInfoPublishedEndpoints,
+    ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks,
+    ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets,
+    ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons,
+    ModelApiApiInfoPublishedExecutionEndpointsEntries,
+    ModelApiApiInfoPublishedExecutionEndpoints,
+    ModelApiApiInfoPublishedExecution,
     ModelApiListApiInfoEnvironmentsGatewayInfo,
     ModelApiListApiInfoEnvironmentsServiceConfigs,
     ModelApiListApiInfoEnvironmentsSubDomains,
@@ -2661,6 +2754,9 @@ __all__ = [
     ServiceInfoPorts,
     ServiceInfoVersionsLabels,
     ServiceInfoVersions,
+    TaskScenarioRoutingFallbackModel,
+    TaskScenarioRoutingScenariosTarget,
+    TaskScenarioRoutingScenarios,
     TlsCipherSuitesConfigTlsCipherSuite,
     AddGatewayQuotaRuleResponseBodyDataConflictPreviewItems,
     AddGatewayQuotaRuleResponseBodyDataConflictPreview,
@@ -2668,13 +2764,16 @@ __all__ = [
     AuthorizeConsumerModelCardGrantsResponseBodyDataEntitlementState,
     AuthorizeConsumerModelCardGrantsResponseBodyData,
     BatchAddConsumerGroupConsumersResponseBodyData,
+    BatchDeleteHttpApiRoutesResponseBodyData,
     BatchDeployHttpApiRoutesResponseBodyData,
     BatchExportHttpApisRequestExtensionConfig,
     BatchExportHttpApisResponseBodyData,
     BatchImportHttpApisRequestSpecOssConfig,
     BatchImportHttpApisResponseBodyData,
     BatchRemoveConsumerGroupConsumersResponseBodyData,
+    BatchUndeployHttpApiRoutesResponseBodyData,
     BatchUpdateHttpApiOperationRequestAuthConfig,
+    ChangeGatewaySpecResponseBodyData,
     CheckCommodityStatusResponseBodyCommodities,
     CreateAiModelCardRequestAvailablePaths,
     CreateAiModelCardRequestCredit,
@@ -2779,8 +2878,17 @@ __all__ = [
     DeployHttpApiRequestRestApiConfig,
     DeployHttpApiResponseBodyData,
     DescribeRegionsResponseBodyData,
+    DetectHttpApiConflictsRequestRestApiConfigServiceConfigs,
+    DetectHttpApiConflictsRequestRestApiConfig,
+    DetectHttpApiConflictsResponseBodyData,
     ExportHttpApiRequestExtensionConfig,
     ExportHttpApiResponseBodyData,
+    ForceDeleteSourceResponseBodyDataRemainingSources,
+    ForceDeleteSourceResponseBodyDataRoutes,
+    ForceDeleteSourceResponseBodyDataServicesPorts,
+    ForceDeleteSourceResponseBodyDataServices,
+    ForceDeleteSourceResponseBodyDataSource,
+    ForceDeleteSourceResponseBodyData,
     GetAiModelCardResponseBodyDataAvailablePaths,
     GetAiModelCardResponseBodyDataCredit,
     GetAiModelCardResponseBodyDataMeta,
@@ -2826,6 +2934,9 @@ __all__ = [
     GetConsumerAccessOverviewResponseBodyDataImpactsAuthorizationCounts,
     GetConsumerAccessOverviewResponseBodyDataImpactsGateway,
     GetConsumerAccessOverviewResponseBodyDataImpacts,
+    GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups,
+    GetConsumerAccessOverviewResponseBodyDataModelRpmLimits,
+    GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups,
     GetConsumerAccessOverviewResponseBodyDataModelTpmLimits,
     GetConsumerAccessOverviewResponseBodyDataQuotas,
     GetConsumerAccessOverviewResponseBodyDataResourcesEntitlementState,
@@ -2913,6 +3024,10 @@ __all__ = [
     GetModelGroupResponseBodyDataConfigurationDeployment,
     GetModelGroupResponseBodyDataEntitlementState,
     GetModelGroupResponseBodyData,
+    GetModelRequestRateLimitResponseBodyDataConsumerGroups,
+    GetModelRequestRateLimitResponseBodyDataConsumers,
+    GetModelRequestRateLimitResponseBodyData,
+    GetModelTokenRateLimitResponseBodyDataConsumerGroups,
     GetModelTokenRateLimitResponseBodyDataConsumers,
     GetModelTokenRateLimitResponseBodyData,
     GetPluginAttachmentResponseBodyData,
@@ -2959,6 +3074,8 @@ __all__ = [
     ListAiModelProvidersResponseBodyDataItemsModelCardsMeta,
     ListAiModelProvidersResponseBodyDataItemsModelCards,
     ListAiModelProvidersResponseBodyDataItems,
+    ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths,
+    ListAiModelProvidersResponseBodyDataTaskScenarioModels,
     ListAiModelProvidersResponseBodyData,
     ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths,
     ListAiModelSourceModelsResponseBodyDataItemsCredit,
@@ -3226,7 +3343,14 @@ __all__ = [
     UpdateModelGroupResponseBodyDataConfigurationDeployment,
     UpdateModelGroupResponseBodyDataEntitlementState,
     UpdateModelGroupResponseBodyData,
+    UpdateModelRequestRateLimitRequestConsumerGroups,
+    UpdateModelRequestRateLimitRequestConsumers,
+    UpdateModelRequestRateLimitResponseBodyDataConsumerGroups,
+    UpdateModelRequestRateLimitResponseBodyDataConsumers,
+    UpdateModelRequestRateLimitResponseBodyData,
+    UpdateModelTokenRateLimitRequestConsumerGroups,
     UpdateModelTokenRateLimitRequestConsumers,
+    UpdateModelTokenRateLimitResponseBodyDataConsumerGroups,
     UpdateModelTokenRateLimitResponseBodyDataConsumers,
     UpdateModelTokenRateLimitResponseBodyData,
     UpdatePortalResponseBodyData,

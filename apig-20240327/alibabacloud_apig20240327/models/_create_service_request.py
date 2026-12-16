@@ -16,23 +16,23 @@ class CreateServiceRequest(DaraModel):
         source_type: str = None,
         client_token: str = None,
     ):
-        # The ID of the gateway.
+        # The gateway ID.
         self.gateway_id = gateway_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The list of service configurations. At least one service configuration must be included.
         self.service_configs = service_configs
-        # The source of the service. Valid values:
-        # - MSE_NACOS: Services in MSE Nacos.
-        # - K8S: Services in Kubernetes clusters of Container Service.
-        # - VIP: Fixed-address services.
-        # - DNS: DNS domain name services.
-        # - FC3: Services in Function Compute.
-        # - SAE_K8S_SERVICE: SAE Kubernetes services.
-        # - AI: AI services.
-        # - AGENT: Agent services.
+        # The service source. Valid values:
+        # - MSE_NACOS: Services in MSE Nacos
+        # - K8S: Services in a Container Service for Kubernetes cluster
+        # - VIP: Fixed address services
+        # - DNS: DNS domain name services
+        # - FC3: Services in Function Compute
+        # - SAE_K8S_SERVICE: SAE Kubernetes services
+        # - AI: AI services
+        # - AGENT: Agent services
         self.source_type = source_type
-        # The client token.
+        # The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.
         self.client_token = client_token
 
     def validate(self):
@@ -101,35 +101,36 @@ class CreateServiceRequestServiceConfigs(DaraModel):
         namespace: str = None,
         qualifier: str = None,
         source_id: str = None,
+        use_socks_5proxy: bool = None,
         validation_options: main_models.CreateServiceRequestServiceConfigsValidationOptions = None,
     ):
         # The list of domain names or fixed addresses.
         self.addresses = addresses
-        # The agent service configuration. This parameter is required when the source type is AGENT.
+        # The Agent service configuration. This parameter is required when sourceType is set to AGENT.
         self.agent_service_config = agent_service_config
-        # The AI service configuration. This parameter is required when the source type is AI.
+        # The AI service configuration. This parameter is required when sourceType is set to AI.
         self.ai_service_config = ai_service_config
         # The list of DNS server addresses.
         self.dns_servers = dns_servers
         # The service expression type, which identifies the special type or mode of the service.
         self.express_type = express_type
-        # The name of the service group. This parameter is required when the source type is MSE_NACOS.
+        # The service group name. This parameter is required when sourceType is set to MSE_NACOS.
         self.group_name = group_name
-        # The ID of the model provider. This parameter is applicable only to AI services.
+        # The model provider ID. This parameter is applicable only to AI services.
         self.model_provider_id = model_provider_id
-        # The name of the service. This parameter is required when the source type is FC3.
+        # The service name. This parameter is required for FC3.
         self.name = name
-        # The namespace of the service:
-        # 
-        # - If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.
-        # - If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.
-        # 
-        # This parameter is required when the source type is K8S or MSE_NACOS.
+        # The namespace of the service.
+        # - If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.
+        # - If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
+        # This parameter is required when sourceType is set to K8S or MSE_NACOS.
         self.namespace = namespace
         # The function version or alias.
         self.qualifier = qualifier
-        # The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.
+        # The service source ID. This parameter is required in scenarios with multiple Nacos instances.
         self.source_id = source_id
+        # Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.
+        self.use_socks_5proxy = use_socks_5proxy
         # The validation options, which include configuration options related to service validation.
         self.validation_options = validation_options
 
@@ -179,6 +180,9 @@ class CreateServiceRequestServiceConfigs(DaraModel):
         if self.source_id is not None:
             result['sourceId'] = self.source_id
 
+        if self.use_socks_5proxy is not None:
+            result['useSocks5Proxy'] = self.use_socks_5proxy
+
         if self.validation_options is not None:
             result['validationOptions'] = self.validation_options.to_map()
 
@@ -220,6 +224,9 @@ class CreateServiceRequestServiceConfigs(DaraModel):
 
         if m.get('sourceId') is not None:
             self.source_id = m.get('sourceId')
+
+        if m.get('useSocks5Proxy') is not None:
+            self.use_socks_5proxy = m.get('useSocks5Proxy')
 
         if m.get('validationOptions') is not None:
             temp_model = main_models.CreateServiceRequestServiceConfigsValidationOptions()

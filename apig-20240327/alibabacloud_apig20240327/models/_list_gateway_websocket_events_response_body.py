@@ -17,11 +17,11 @@ class ListGatewayWebsocketEventsResponseBody(DaraModel):
     ):
         # The business response code.
         self.code = code
-        # The query results.
+        # The query result.
         self.data = data
         # The error message.
         self.message = message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -75,13 +75,13 @@ class ListGatewayWebsocketEventsResponseBodyData(DaraModel):
     ):
         # The data basis.
         self.basis = basis
-        # Indicates whether there is a next page.
+        # Indicates whether there are more pages.
         self.has_more = has_more
         # The observability events.
         self.items = items
         # The actual number of results per page.
         self.max_results = max_results
-        # The pagination token for the next page.
+        # The token used to retrieve the next page.
         self.next_token = next_token
 
     def validate(self):

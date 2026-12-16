@@ -73,7 +73,7 @@ class GetGatewayWebsocketUsageResponseBodyData(DaraModel):
     ):
         # The data basis.
         self.basis = basis
-        # Indicates whether a next page is available.
+        # Indicates whether there is a next page.
         self.has_more = has_more
         # The cycle usage.
         self.items = items

@@ -30,7 +30,7 @@ class UpdateHttpApiRequest(DaraModel):
         self.agent_protocols = agent_protocols
         # The list of AI protocols.
         self.ai_protocols = ai_protocols
-        # The authentication configuration.
+        # The permission authentication configuration.
         self.auth_config = auth_config
         # The base path of the API, which must start with a forward slash (/).
         self.base_path = base_path
@@ -38,23 +38,23 @@ class UpdateHttpApiRequest(DaraModel):
         self.deploy_configs = deploy_configs
         # The description of the API.
         self.description = description
-        # Specifies whether to enable authentication.
+        # Specifies whether to enable permission authentication.
         self.enable_auth = enable_auth
-        # The first byte timeout period, in seconds.
+        # The time-to-first-byte timeout, in seconds.
         self.first_byte_timeout = first_byte_timeout
         # The configuration information of the HTTP Ingress API.
         self.ingress_config = ingress_config
-        # Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
+        # Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
         self.only_change_config = only_change_config
         # The list of API access protocols.
         self.protocols = protocols
         # Specifies whether to remove the base path during forwarding.
         self.remove_base_path_on_forward = remove_base_path_on_forward
-        # The versioning configuration of the API.
+        # The API versioning configuration.
         self.version_config = version_config
-        # The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.
+        # The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.
         self.client_token = client_token
-        # Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.
+        # Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.
         self.dry_run = dry_run
 
     def validate(self):
@@ -182,6 +182,7 @@ class UpdateHttpApiRequestIngressConfig(DaraModel):
     def __init__(
         self,
         environment_id: str = None,
+        gateway_id: str = None,
         ingress_class: str = None,
         override_ingress_ip: bool = None,
         source_id: str = None,
@@ -189,9 +190,11 @@ class UpdateHttpApiRequestIngressConfig(DaraModel):
     ):
         # The environment ID.
         self.environment_id = environment_id
-        # The Ingress class to listen to.
+        # The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.
+        self.gateway_id = gateway_id
+        # The Ingress class to listen on.
         self.ingress_class = ingress_class
-        # Specifies whether to update the address in the Ingress status.
+        # Specifies whether to update the IP address in the Ingress status.
         self.override_ingress_ip = override_ingress_ip
         # The source ID.
         self.source_id = source_id
@@ -208,6 +211,9 @@ class UpdateHttpApiRequestIngressConfig(DaraModel):
             result = _map
         if self.environment_id is not None:
             result['environmentId'] = self.environment_id
+
+        if self.gateway_id is not None:
+            result['gatewayId'] = self.gateway_id
 
         if self.ingress_class is not None:
             result['ingressClass'] = self.ingress_class
@@ -227,6 +233,9 @@ class UpdateHttpApiRequestIngressConfig(DaraModel):
         m = m or dict()
         if m.get('environmentId') is not None:
             self.environment_id = m.get('environmentId')
+
+        if m.get('gatewayId') is not None:
+            self.gateway_id = m.get('gatewayId')
 
         if m.get('ingressClass') is not None:
             self.ingress_class = m.get('ingressClass')

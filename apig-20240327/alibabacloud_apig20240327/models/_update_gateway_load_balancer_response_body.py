@@ -68,6 +68,7 @@ class UpdateGatewayLoadBalancerResponseBodyData(DaraModel):
     def __init__(
         self,
         edit_enable: bool = None,
+        enable_pvl_connection_info: bool = None,
         load_balancer_address: str = None,
         load_balancer_id: str = None,
         load_balancer_name: str = None,
@@ -78,21 +79,23 @@ class UpdateGatewayLoadBalancerResponseBodyData(DaraModel):
         status_description: str = None,
         virtual_service_list: List[main_models.UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList] = None,
     ):
-        # Specifies whether the load balancer being migrated can be edited.
+        # Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.
         self.edit_enable = edit_enable
-        # The load balancer address.
+        # The PVL connection information pass-through settings configured in this request.
+        self.enable_pvl_connection_info = enable_pvl_connection_info
+        # The address of the load balancer.
         self.load_balancer_address = load_balancer_address
-        # The load balancer instance ID.
+        # The ID of the load balancer instance.
         self.load_balancer_id = load_balancer_id
-        # The load balancer name.
+        # The name of the load balancer.
         self.load_balancer_name = load_balancer_name
-        # The load balancer type.
+        # The type of the load balancer.
         self.load_balancer_type = load_balancer_type
         # The network type.
         self.network_type = network_type
         # The port information.
         self.ports = ports
-        # The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.
+        # The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.
         self.service_weight = service_weight
         # The status description.
         self.status_description = status_description
@@ -112,6 +115,9 @@ class UpdateGatewayLoadBalancerResponseBodyData(DaraModel):
             result = _map
         if self.edit_enable is not None:
             result['editEnable'] = self.edit_enable
+
+        if self.enable_pvl_connection_info is not None:
+            result['enablePvlConnectionInfo'] = self.enable_pvl_connection_info
 
         if self.load_balancer_address is not None:
             result['loadBalancerAddress'] = self.load_balancer_address
@@ -148,6 +154,9 @@ class UpdateGatewayLoadBalancerResponseBodyData(DaraModel):
         m = m or dict()
         if m.get('editEnable') is not None:
             self.edit_enable = m.get('editEnable')
+
+        if m.get('enablePvlConnectionInfo') is not None:
+            self.enable_pvl_connection_info = m.get('enablePvlConnectionInfo')
 
         if m.get('loadBalancerAddress') is not None:
             self.load_balancer_address = m.get('loadBalancerAddress')
@@ -191,11 +200,11 @@ class UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList(DaraModel):
     ):
         # The port. When an NLB is bound, ports 80 and 443 are fixed and returned as placeholders.
         self.port = port
-        # The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.
+        # The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.
         self.protocol = protocol
         # The VServerGroup or ServerGroup ID. When an NLB is bound, an empty string is returned as a placeholder.
         self.virtual_service_group_id = virtual_service_group_id
-        # The group name. When an NLB is bound, an empty string is returned as a placeholder.
+        # The name of the group. When an NLB is bound, an empty string is returned as a placeholder.
         self.virtual_service_group_name = virtual_service_group_name
 
     def validate(self):

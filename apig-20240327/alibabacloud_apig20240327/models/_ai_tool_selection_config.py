@@ -13,13 +13,13 @@ class AiToolSelectionConfig(DaraModel):
         query_rewriting: main_models.AiToolSelectionConfigQueryRewriting = None,
         tool_reranking: main_models.AiToolSelectionConfigToolReranking = None,
     ):
-        # The enable condition configuration that controls when the overall feature is triggered.
+        # The enable conditions configuration that controls when the overall feature is triggered.
         self.enable_conditions = enable_conditions
         # The plug-in running status.
         self.plugin_status = plugin_status
         # The query rewrite configuration that rewrites user queries before tool reranking to improve matching precision.
         self.query_rewriting = query_rewriting
-        # The tool reranking configuration that uses a model to sort and filter candidate tools.
+        # The tool reranking configuration that uses a model to rank and filter candidate tools.
         self.tool_reranking = tool_reranking
 
     def validate(self):
@@ -209,7 +209,7 @@ class AiToolSelectionConfigQueryRewriting(DaraModel):
         self.enabled = enabled
         # The fallback strategy.
         self.fallback_strategy = fallback_strategy
-        # The maximum number of output tokens for the rewriting result.
+        # The maximum number of output tokens for rewriting.
         self.max_output_tokens = max_output_tokens
         # The rewriting model service configuration.
         self.model_service = model_service
@@ -290,7 +290,7 @@ class AiToolSelectionConfigQueryRewritingTriggerConditions(DaraModel):
         self,
         message_count_threshold: int = None,
     ):
-        # The conversation turn threshold. Rewriting is triggered when the number of conversation turns exceeds this value.
+        # The number of conversation turns after which query rewriting is triggered.
         self.message_count_threshold = message_count_threshold
 
     def validate(self):
@@ -404,7 +404,7 @@ class AiToolSelectionConfigQueryRewritingContextSelection(DaraModel):
     ):
         # The context selection method.
         self.type = type
-        # The number of retained messages or characters.
+        # The number of messages or characters to retain.
         self.value = value
 
     def validate(self):

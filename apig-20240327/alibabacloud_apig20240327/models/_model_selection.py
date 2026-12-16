@@ -18,11 +18,11 @@ class ModelSelection(DaraModel):
     ):
         # Specifies whether to enable convenience aliases. When enabled, all selected model names must be unique.
         self.convenience_alias_enabled = convenience_alias_enabled
-        # The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.
+        # The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.
         self.endpoints = endpoints
         # The ordered fallback chains configured by endpoint and initial model.
         self.fallback_chains = fallback_chains
-        # The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.
+        # The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.
         self.model_group_ids = model_group_ids
         # The selected model collection.
         self.models = models
@@ -132,7 +132,7 @@ class ModelSelectionFallbackChains(DaraModel):
         fallback_model_card_ids: List[str] = None,
         source_model_card_id: str = None,
     ):
-        # The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.
+        # The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.
         self.endpoint = endpoint
         # The ordered collection of fallback model card IDs.
         self.fallback_model_card_ids = fallback_model_card_ids

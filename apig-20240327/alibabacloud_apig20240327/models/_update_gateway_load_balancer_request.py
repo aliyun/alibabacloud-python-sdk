@@ -14,9 +14,9 @@ class UpdateGatewayLoadBalancerRequest(DaraModel):
         option: str = None,
         ports: List[main_models.UpdateGatewayLoadBalancerRequestPorts] = None,
     ):
-        # The load balancer operation DTO.
+        # The load balancer operation data transfer object (DTO).
         self.load_balancer_dto = load_balancer_dto
-        # The operation type. If this parameter is empty or not specified, only the ports are updated based on the ports parameter.
+        # The operation type. If this parameter is empty or not specified, only the ports are updated.
         self.option = option
         # The list of ports.
         self.ports = ports
@@ -72,7 +72,7 @@ class UpdateGatewayLoadBalancerRequestPorts(DaraModel):
     ):
         # The listener ports.
         self.gateway_load_balancer_ports = gateway_load_balancer_ports
-        # The load balancer type.
+        # The type of the load balancer.
         self.type = type
 
     def validate(self):
@@ -115,7 +115,7 @@ class UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts(DaraModel):
         port: int = None,
         protocol: str = None,
     ):
-        # The listener port. Valid values: 0 to 65535. A maximum of 50 custom ports can be configured on the frontend.
+        # The listener port. Valid values: 0 to 65535. You can configure up to 50 custom ports on the frontend.
         self.port = port
         # The protocol.
         self.protocol = protocol
@@ -149,15 +149,18 @@ class UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts(DaraModel):
 class UpdateGatewayLoadBalancerRequestLoadBalancerDTO(DaraModel):
     def __init__(
         self,
+        enable_pvl_connection_info: bool = None,
         load_balancer_id: str = None,
         load_balancer_type: str = None,
         network_type: str = None,
         service_weight: int = None,
         virtual_service_list: List[main_models.UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList] = None,
     ):
-        # The load balancer instance ID.
+        # Specifies whether to enable PVL connection information pass-through. This feature is disabled by default when you bind an idle custom NLB. For the Edit operation, you must explicitly specify this parameter.
+        self.enable_pvl_connection_info = enable_pvl_connection_info
+        # The ID of the load balancer instance.
         self.load_balancer_id = load_balancer_id
-        # The load balancer type.
+        # The type of the load balancer.
         self.load_balancer_type = load_balancer_type
         # The network type.
         self.network_type = network_type
@@ -177,6 +180,9 @@ class UpdateGatewayLoadBalancerRequestLoadBalancerDTO(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.enable_pvl_connection_info is not None:
+            result['enablePvlConnectionInfo'] = self.enable_pvl_connection_info
+
         if self.load_balancer_id is not None:
             result['loadBalancerId'] = self.load_balancer_id
 
@@ -198,6 +204,9 @@ class UpdateGatewayLoadBalancerRequestLoadBalancerDTO(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('enablePvlConnectionInfo') is not None:
+            self.enable_pvl_connection_info = m.get('enablePvlConnectionInfo')
+
         if m.get('loadBalancerId') is not None:
             self.load_balancer_id = m.get('loadBalancerId')
 
@@ -228,11 +237,11 @@ class UpdateGatewayLoadBalancerRequestLoadBalancerDTOVirtualServiceList(DaraMode
     ):
         # The port number. Valid values: 1 to 65535. If the value is invalid, an error is reported.
         self.port = port
-        # The protocol. This parameter is required for CLB. If this parameter is missing for CLB, a "protocol is missing for CLB" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
+        # The protocol. This parameter is required for CLB. If this parameter is missing for CLB, the \"protocol is missing for CLB\" error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.
         self.protocol = protocol
         # The CLB VServerGroupId or NLB ServerGroupId. This parameter is required. If the same group ID is duplicated, a group conflict error is reported.
         self.virtual_service_group_id = virtual_service_group_id
-        # The group name. This parameter is required. If this parameter is missing, a "virtual service parameter is missing" error is reported.
+        # The name of the group. This parameter is required. If this parameter is missing, the \"virtual service parameter is missing\" error is reported.
         self.virtual_service_group_name = virtual_service_group_name
 
     def validate(self):

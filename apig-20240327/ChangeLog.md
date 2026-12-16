@@ -1,3 +1,34 @@
+2026-12-16 Version: 11.15.0
+- Support API ChangeGatewaySpec.
+- Support API ForceDeleteSource.
+- Support API GetModelRequestRateLimit.
+- Support API UpdateModelRequestRateLimit.
+- Update API CreateConsumerAuthorizationRules: add request parameters body.authorizationRules.$.resourceIdentifier.gatewayId.
+- Update API CreateHttpApi: add request parameters body.ingressConfig.gatewayId.
+- Update API CreateService: add request parameters body.serviceConfigs.$.useSocks5Proxy.
+- Update API GetConsumerAccessOverview: add request parameters includeModelRpm.
+- Update API GetConsumerAccessOverview: add response parameters Body.data.modelRpmLimits.
+- Update API GetConsumerAccessOverview: add response parameters Body.data.modelTpmLimits.$.consumerGroups.
+- Update API GetConsumerAccessOverview: add response parameters Body.data.modelTpmLimits.$.effectiveTpm.
+- Update API GetModelTokenRateLimit: add response parameters Body.data.consumerGroupRuleIds.
+- Update API GetModelTokenRateLimit: add response parameters Body.data.consumerGroups.
+- Update API GetSource: add response parameters Body.data.forceDeleteSupported.
+- Update API ListAiModelProviders: add request parameters includeTaskScenarioModels.
+- Update API ListAiModelProviders: add response parameters Body.data.taskScenarioModels.
+- Update API ListGatewayFeatures: add response parameters Body.data.items.$.valueState.
+- Update API ListGatewayLoadBalancers: add response parameters Body.data.pvlConnectionInfoSupported.
+- Update API ListGatewayLoadBalancers: add response parameters Body.data.items.$.enablePvlConnectionInfo.
+- Update API ListSources: add response parameters Body.data.items.$.forceDeleteSupported.
+- Update API QueryConsumerAuthorizationRules: add request parameters gatewayId.
+- Update API UpdateGatewayLoadBalancer: add request parameters body.loadBalancerDTO.enablePvlConnectionInfo.
+- Update API UpdateGatewayLoadBalancer: add response parameters Body.data.enablePvlConnectionInfo.
+- Update API UpdateHttpApi: add request parameters body.ingressConfig.gatewayId.
+- Update API UpdateModelTokenRateLimit: add request parameters body.consumerGroups.
+- Update API UpdateModelTokenRateLimit: add response parameters Body.data.consumerGroupRuleIds.
+- Update API UpdateModelTokenRateLimit: add response parameters Body.data.consumerGroups.
+- Update API UpdateService: add request parameters body.useSocks5Proxy.
+
+
 2026-11-24 Version: 11.13.0
 - Support API BatchDeployHttpApiRoutes.
 - Support API ListBatchImportTasks.

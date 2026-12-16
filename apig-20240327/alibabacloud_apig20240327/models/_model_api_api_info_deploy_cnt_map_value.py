@@ -10,9 +10,9 @@ class ModelApiApiInfoDeployCntMapValue(DaraModel):
         deployed_cnt: int = None,
         cnt: int = None,
     ):
-        # The number of deployed APIs.
+        # The number of published operations.
         self.deployed_cnt = deployed_cnt
-        # The total number of APIs.
+        # The total number of operations.
         self.cnt = cnt
 
     def validate(self):

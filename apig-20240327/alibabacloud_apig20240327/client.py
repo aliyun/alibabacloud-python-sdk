@@ -511,6 +511,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.batch_delete_consumer_authorization_rule_with_options_async(request, headers, runtime)
 
+    def batch_delete_http_api_routes_with_options(
+        self,
+        http_api_id: str,
+        request: main_models.BatchDeleteHttpApiRoutesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteHttpApiRoutesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.delete_all):
+            body['deleteAll'] = request.delete_all
+        if not DaraCore.is_null(request.route_ids):
+            body['routeIds'] = request.route_ids
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteHttpApiRoutes',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/routes/batch-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteHttpApiRoutesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_delete_http_api_routes_with_options_async(
+        self,
+        http_api_id: str,
+        request: main_models.BatchDeleteHttpApiRoutesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchDeleteHttpApiRoutesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.delete_all):
+            body['deleteAll'] = request.delete_all
+        if not DaraCore.is_null(request.route_ids):
+            body['routeIds'] = request.route_ids
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchDeleteHttpApiRoutes',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/routes/batch-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchDeleteHttpApiRoutesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_delete_http_api_routes(
+        self,
+        http_api_id: str,
+        request: main_models.BatchDeleteHttpApiRoutesRequest,
+    ) -> main_models.BatchDeleteHttpApiRoutesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.batch_delete_http_api_routes_with_options(http_api_id, request, headers, runtime)
+
+    async def batch_delete_http_api_routes_async(
+        self,
+        http_api_id: str,
+        request: main_models.BatchDeleteHttpApiRoutesRequest,
+    ) -> main_models.BatchDeleteHttpApiRoutesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.batch_delete_http_api_routes_with_options_async(http_api_id, request, headers, runtime)
+
     def batch_deploy_http_api_routes_with_options(
         self,
         http_api_id: str,
@@ -883,6 +967,94 @@ class Client(OpenApiClient):
         headers = {}
         return await self.batch_remove_consumer_group_consumers_with_options_async(consumer_group_id, request, headers, runtime)
 
+    def batch_undeploy_http_api_routes_with_options(
+        self,
+        http_api_id: str,
+        request: main_models.BatchUndeployHttpApiRoutesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUndeployHttpApiRoutesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.async_):
+            body['async'] = request.async_
+        if not DaraCore.is_null(request.route_ids):
+            body['routeIds'] = request.route_ids
+        if not DaraCore.is_null(request.undeploy_all):
+            body['undeployAll'] = request.undeploy_all
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUndeployHttpApiRoutes',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/routes/batch-undeploy',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUndeployHttpApiRoutesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_undeploy_http_api_routes_with_options_async(
+        self,
+        http_api_id: str,
+        request: main_models.BatchUndeployHttpApiRoutesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchUndeployHttpApiRoutesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.async_):
+            body['async'] = request.async_
+        if not DaraCore.is_null(request.route_ids):
+            body['routeIds'] = request.route_ids
+        if not DaraCore.is_null(request.undeploy_all):
+            body['undeployAll'] = request.undeploy_all
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchUndeployHttpApiRoutes',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/routes/batch-undeploy',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchUndeployHttpApiRoutesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_undeploy_http_api_routes(
+        self,
+        http_api_id: str,
+        request: main_models.BatchUndeployHttpApiRoutesRequest,
+    ) -> main_models.BatchUndeployHttpApiRoutesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.batch_undeploy_http_api_routes_with_options(http_api_id, request, headers, runtime)
+
+    async def batch_undeploy_http_api_routes_async(
+        self,
+        http_api_id: str,
+        request: main_models.BatchUndeployHttpApiRoutesRequest,
+    ) -> main_models.BatchUndeployHttpApiRoutesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.batch_undeploy_http_api_routes_with_options_async(http_api_id, request, headers, runtime)
+
     def batch_update_http_api_operation_with_options(
         self,
         http_api_id: str,
@@ -970,6 +1142,86 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.batch_update_http_api_operation_with_options_async(http_api_id, request, headers, runtime)
+
+    def change_gateway_spec_with_options(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewaySpecRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ChangeGatewaySpecResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.spec):
+            body['spec'] = request.spec
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChangeGatewaySpec',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/spec-orders',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ChangeGatewaySpecResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def change_gateway_spec_with_options_async(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewaySpecRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ChangeGatewaySpecResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.spec):
+            body['spec'] = request.spec
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ChangeGatewaySpec',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/spec-orders',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ChangeGatewaySpecResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def change_gateway_spec(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewaySpecRequest,
+    ) -> main_models.ChangeGatewaySpecResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.change_gateway_spec_with_options(gateway_id, request, headers, runtime)
+
+    async def change_gateway_spec_async(
+        self,
+        gateway_id: str,
+        request: main_models.ChangeGatewaySpecRequest,
+    ) -> main_models.ChangeGatewaySpecResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.change_gateway_spec_with_options_async(gateway_id, request, headers, runtime)
 
     def change_resource_group_with_options(
         self,
@@ -1338,6 +1590,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}
+        if not DaraCore.is_null(request.call_name_prefix):
+            body['callNamePrefix'] = request.call_name_prefix
         if not DaraCore.is_null(request.display_name):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.gateway_id):
@@ -1378,6 +1632,8 @@ class Client(OpenApiClient):
         if not DaraCore.is_null(request.client_token):
             query['clientToken'] = request.client_token
         body = {}
+        if not DaraCore.is_null(request.call_name_prefix):
+            body['callNamePrefix'] = request.call_name_prefix
         if not DaraCore.is_null(request.display_name):
             body['displayName'] = request.display_name
         if not DaraCore.is_null(request.gateway_id):
@@ -1738,6 +1994,8 @@ class Client(OpenApiClient):
             body['enable'] = request.enable
         if not DaraCore.is_null(request.expire_at):
             body['expireAt'] = request.expire_at
+        if not DaraCore.is_null(request.ext_info):
+            body['extInfo'] = request.ext_info
         if not DaraCore.is_null(request.gateway_type):
             body['gatewayType'] = request.gateway_type
         if not DaraCore.is_null(request.jwt_identity_config):
@@ -1788,6 +2046,8 @@ class Client(OpenApiClient):
             body['enable'] = request.enable
         if not DaraCore.is_null(request.expire_at):
             body['expireAt'] = request.expire_at
+        if not DaraCore.is_null(request.ext_info):
+            body['extInfo'] = request.ext_info
         if not DaraCore.is_null(request.gateway_type):
             body['gatewayType'] = request.gateway_type
         if not DaraCore.is_null(request.jwt_identity_config):
@@ -7527,6 +7787,90 @@ class Client(OpenApiClient):
         headers = {}
         return await self.detach_and_delete_policy_with_options_async(policy_id, request, headers, runtime)
 
+    def detect_http_api_conflicts_with_options(
+        self,
+        http_api_id: str,
+        request: main_models.DetectHttpApiConflictsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DetectHttpApiConflictsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.rest_api_config):
+            body['restApiConfig'] = request.rest_api_config
+        if not DaraCore.is_null(request.route_id):
+            body['routeId'] = request.route_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DetectHttpApiConflicts',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/detect-conflicts',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DetectHttpApiConflictsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def detect_http_api_conflicts_with_options_async(
+        self,
+        http_api_id: str,
+        request: main_models.DetectHttpApiConflictsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DetectHttpApiConflictsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.rest_api_config):
+            body['restApiConfig'] = request.rest_api_config
+        if not DaraCore.is_null(request.route_id):
+            body['routeId'] = request.route_id
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DetectHttpApiConflicts',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/http-apis/{DaraURL.percent_encode(http_api_id)}/detect-conflicts',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DetectHttpApiConflictsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def detect_http_api_conflicts(
+        self,
+        http_api_id: str,
+        request: main_models.DetectHttpApiConflictsRequest,
+    ) -> main_models.DetectHttpApiConflictsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.detect_http_api_conflicts_with_options(http_api_id, request, headers, runtime)
+
+    async def detect_http_api_conflicts_async(
+        self,
+        http_api_id: str,
+        request: main_models.DetectHttpApiConflictsRequest,
+    ) -> main_models.DetectHttpApiConflictsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.detect_http_api_conflicts_with_options_async(http_api_id, request, headers, runtime)
+
     def export_http_api_with_options(
         self,
         http_api_id: str,
@@ -7614,6 +7958,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.export_http_api_with_options_async(http_api_id, request, headers, runtime)
+
+    def force_delete_source_with_options(
+        self,
+        source_id: str,
+        request: main_models.ForceDeleteSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ForceDeleteSourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.confirmation_token):
+            body['confirmationToken'] = request.confirmation_token
+        if not DaraCore.is_null(request.dry_run):
+            body['dryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ForceDeleteSource',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/sources/{DaraURL.percent_encode(source_id)}/force-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ForceDeleteSourceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def force_delete_source_with_options_async(
+        self,
+        source_id: str,
+        request: main_models.ForceDeleteSourceRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ForceDeleteSourceResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.confirmation_token):
+            body['confirmationToken'] = request.confirmation_token
+        if not DaraCore.is_null(request.dry_run):
+            body['dryRun'] = request.dry_run
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ForceDeleteSource',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/sources/{DaraURL.percent_encode(source_id)}/force-delete',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ForceDeleteSourceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def force_delete_source(
+        self,
+        source_id: str,
+        request: main_models.ForceDeleteSourceRequest,
+    ) -> main_models.ForceDeleteSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.force_delete_source_with_options(source_id, request, headers, runtime)
+
+    async def force_delete_source_async(
+        self,
+        source_id: str,
+        request: main_models.ForceDeleteSourceRequest,
+    ) -> main_models.ForceDeleteSourceResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.force_delete_source_with_options_async(source_id, request, headers, runtime)
 
     def get_ai_model_card_with_options(
         self,
@@ -8352,6 +8780,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_model_rpm):
+            query['includeModelRpm'] = request.include_model_rpm
         if not DaraCore.is_null(request.include_model_tpm):
             query['includeModelTpm'] = request.include_model_tpm
         req = open_api_util_models.OpenApiRequest(
@@ -8385,6 +8815,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_model_rpm):
+            query['includeModelRpm'] = request.include_model_rpm
         if not DaraCore.is_null(request.include_model_tpm):
             query['includeModelTpm'] = request.include_model_tpm
         req = open_api_util_models.OpenApiRequest(
@@ -10495,6 +10927,82 @@ class Client(OpenApiClient):
         headers = {}
         return await self.get_model_group_with_options_async(model_group_id, request, headers, runtime)
 
+    def get_model_request_rate_limit_with_options(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelRequestRateLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelRequestRateLimitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelRequestRateLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-rpm/{DaraURL.percent_encode(model_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelRequestRateLimitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_model_request_rate_limit_with_options_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelRequestRateLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelRequestRateLimitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelRequestRateLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-rpm/{DaraURL.percent_encode(model_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelRequestRateLimitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_model_request_rate_limit(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelRequestRateLimitRequest,
+    ) -> main_models.GetModelRequestRateLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_model_request_rate_limit_with_options(gateway_id, model_id, request, headers, runtime)
+
+    async def get_model_request_rate_limit_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelRequestRateLimitRequest,
+    ) -> main_models.GetModelRequestRateLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_model_request_rate_limit_with_options_async(gateway_id, model_id, request, headers, runtime)
+
     def get_model_token_rate_limit_with_options(
         self,
         gateway_id: str,
@@ -12349,6 +12857,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_task_scenario_models):
+            query['includeTaskScenarioModels'] = request.include_task_scenario_models
         if not DaraCore.is_null(request.page_number):
             query['pageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
@@ -12385,6 +12895,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_task_scenario_models):
+            query['includeTaskScenarioModels'] = request.include_task_scenario_models
         if not DaraCore.is_null(request.page_number):
             query['pageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
@@ -19017,6 +19529,8 @@ class Client(OpenApiClient):
             query['consumerNameLike'] = request.consumer_name_like
         if not DaraCore.is_null(request.environment_id):
             query['environmentId'] = request.environment_id
+        if not DaraCore.is_null(request.gateway_id):
+            query['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.group_by_api):
             query['groupByApi'] = request.group_by_api
         if not DaraCore.is_null(request.page_number):
@@ -19073,6 +19587,8 @@ class Client(OpenApiClient):
             query['consumerNameLike'] = request.consumer_name_like
         if not DaraCore.is_null(request.environment_id):
             query['environmentId'] = request.environment_id
+        if not DaraCore.is_null(request.gateway_id):
+            query['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.group_by_api):
             query['groupByApi'] = request.group_by_api
         if not DaraCore.is_null(request.page_number):
@@ -21088,6 +21604,8 @@ class Client(OpenApiClient):
             body['enableAfterRenewal'] = request.enable_after_renewal
         if not DaraCore.is_null(request.expire_at):
             body['expireAt'] = request.expire_at
+        if not DaraCore.is_null(request.ext_info):
+            body['extInfo'] = request.ext_info
         if not DaraCore.is_null(request.jwt_identity_config):
             body['jwtIdentityConfig'] = request.jwt_identity_config
         if not DaraCore.is_null(request.renew):
@@ -21135,6 +21653,8 @@ class Client(OpenApiClient):
             body['enableAfterRenewal'] = request.enable_after_renewal
         if not DaraCore.is_null(request.expire_at):
             body['expireAt'] = request.expire_at
+        if not DaraCore.is_null(request.ext_info):
+            body['extInfo'] = request.ext_info
         if not DaraCore.is_null(request.jwt_identity_config):
             body['jwtIdentityConfig'] = request.jwt_identity_config
         if not DaraCore.is_null(request.renew):
@@ -23153,6 +23673,102 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_model_group_with_options_async(model_group_id, request, headers, runtime)
 
+    def update_model_request_rate_limit_with_options(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelRequestRateLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateModelRequestRateLimitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
+        if not DaraCore.is_null(request.consumers):
+            body['consumers'] = request.consumers
+        if not DaraCore.is_null(request.expected_revision):
+            body['expectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.global_rpm):
+            body['globalRpm'] = request.global_rpm
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateModelRequestRateLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-rpm/{DaraURL.percent_encode(model_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateModelRequestRateLimitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_model_request_rate_limit_with_options_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelRequestRateLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateModelRequestRateLimitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
+        if not DaraCore.is_null(request.consumers):
+            body['consumers'] = request.consumers
+        if not DaraCore.is_null(request.expected_revision):
+            body['expectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.global_rpm):
+            body['globalRpm'] = request.global_rpm
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateModelRequestRateLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-rpm/{DaraURL.percent_encode(model_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateModelRequestRateLimitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_model_request_rate_limit(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelRequestRateLimitRequest,
+    ) -> main_models.UpdateModelRequestRateLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_model_request_rate_limit_with_options(gateway_id, model_id, request, headers, runtime)
+
+    async def update_model_request_rate_limit_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelRequestRateLimitRequest,
+    ) -> main_models.UpdateModelRequestRateLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_model_request_rate_limit_with_options_async(gateway_id, model_id, request, headers, runtime)
+
     def update_model_token_rate_limit_with_options(
         self,
         gateway_id: str,
@@ -23163,6 +23779,8 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateModelTokenRateLimitResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
         if not DaraCore.is_null(request.consumers):
             body['consumers'] = request.consumers
         if not DaraCore.is_null(request.expected_revision):
@@ -23199,6 +23817,8 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateModelTokenRateLimitResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
         if not DaraCore.is_null(request.consumers):
             body['consumers'] = request.consumers
         if not DaraCore.is_null(request.expected_revision):
@@ -23980,6 +24600,8 @@ class Client(OpenApiClient):
             body['agentServiceConfig'] = request.agent_service_config
         if not DaraCore.is_null(request.ai_service_config):
             body['aiServiceConfig'] = request.ai_service_config
+        if not DaraCore.is_null(request.api_key_index_to_remove):
+            body['apiKeyIndexToRemove'] = request.api_key_index_to_remove
         if not DaraCore.is_null(request.api_key_references_to_add):
             body['apiKeyReferencesToAdd'] = request.api_key_references_to_add
         if not DaraCore.is_null(request.api_keys_to_add):
@@ -24000,6 +24622,8 @@ class Client(OpenApiClient):
             body['ports'] = request.ports
         if not DaraCore.is_null(request.protocol):
             body['protocol'] = request.protocol
+        if not DaraCore.is_null(request.use_socks_5proxy):
+            body['useSocks5Proxy'] = request.use_socks_5proxy
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -24035,6 +24659,8 @@ class Client(OpenApiClient):
             body['agentServiceConfig'] = request.agent_service_config
         if not DaraCore.is_null(request.ai_service_config):
             body['aiServiceConfig'] = request.ai_service_config
+        if not DaraCore.is_null(request.api_key_index_to_remove):
+            body['apiKeyIndexToRemove'] = request.api_key_index_to_remove
         if not DaraCore.is_null(request.api_key_references_to_add):
             body['apiKeyReferencesToAdd'] = request.api_key_references_to_add
         if not DaraCore.is_null(request.api_keys_to_add):
@@ -24055,6 +24681,8 @@ class Client(OpenApiClient):
             body['ports'] = request.ports
         if not DaraCore.is_null(request.protocol):
             body['protocol'] = request.protocol
+        if not DaraCore.is_null(request.use_socks_5proxy):
+            body['useSocks5Proxy'] = request.use_socks_5proxy
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)

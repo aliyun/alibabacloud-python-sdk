@@ -21,7 +21,7 @@ class ListProductsResponseBody(DaraModel):
         self.code = code
         # The response data.
         self.data = data
-        # The maximum number of entries returned in the current request.
+        # The maximum number of entries returned in this request.
         self.max_results = max_results
         # The response message.
         self.message = message
@@ -162,31 +162,31 @@ class ListProductsResponseBodyDataContent(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The agent-related configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
+        # The agent configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).
         self.agent_config = agent_config
-        # Indicates whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the Product resource.
+        # Specifies whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the API product resource.
         self.auto_approve = auto_approve
         # The list of product categories to which the API product belongs. The list element is named category.
         self.categories = categories
-        # The description of the API product. This corresponds to the Description property of the Product resource.
+        # The description of the API product. This corresponds to the Description property of the API product resource.
         self.description = description
-        # The documentation of the API product. This corresponds to the Document property of the Product resource.
+        # The documentation of the API product. This corresponds to the Document property of the API product resource.
         self.document = document
         # The capability configurations of the API product. Currently, this includes only the modelFeature member, which contains model, maxTokens, temperature, streaming, webSearch, enableThinking, and enableMultiModal.
         self.feature = feature
-        # The icon of the API product. This corresponds to the Icon property of the Product resource and consists of two fields: icon type (type) and icon information (value).
+        # The icon of the API product. This corresponds to the Icon property of the API product resource and consists of two fields: the icon type (type) and the icon information (value).
         self.icon = icon
-        # The MCP-related configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations (mcpServerConfig, which includes path and domains), and metadata (meta, which includes protocol).
+        # The Model Context Protocol (MCP) configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations including path and domains (mcpServerConfig), and metadata including protocol (meta).
         self.mcp_config = mcp_config
-        # The model API-related configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
+        # The model API configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).
         self.model_config = model_config
-        # The name of the API product. This corresponds to the Name property of the Product resource.
+        # The name of the API product. This corresponds to the Name property of the API product resource.
         self.name = name
-        # The ID of the API product. This is the primary ID of the Product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
+        # The ID of the API product, which is the primary ID of the API product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.
         self.product_id = product_id
-        # The status of the API product. This corresponds to the Status property of the Product resource. Valid values: Pending, Ready, Published.
+        # The status of the API product. This corresponds to the Status property of the API product resource. Valid values: Pending, Ready, and Published.
         self.status = status
-        # The type of the API product. This corresponds to the Type property of the Product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
+        # The type of the API product. This corresponds to the Type property of the API product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.
         self.type = type
 
     def validate(self):

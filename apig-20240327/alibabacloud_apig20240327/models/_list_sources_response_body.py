@@ -133,6 +133,7 @@ class ListSourcesResponseBodyDataItems(DaraModel):
         association_reason: str = None,
         association_status: str = None,
         create_timestamp: int = None,
+        force_delete_supported: bool = None,
         k_8s_source_info: main_models.ListSourcesResponseBodyDataItemsK8sSourceInfo = None,
         nacos_source_info: main_models.ListSourcesResponseBodyDataItemsNacosSourceInfo = None,
         name: str = None,
@@ -146,11 +147,13 @@ class ListSourcesResponseBodyDataItems(DaraModel):
         self.association_status = association_status
         # The creation timestamp. Unit: milliseconds.
         self.create_timestamp = create_timestamp
-        # The container service source information.
+        # Specifies whether a force delete preview is supported for the ACK source.
+        self.force_delete_supported = force_delete_supported
+        # The Container Service source information.
         self.k_8s_source_info = k_8s_source_info
         # The MSE Nacos source information.
         self.nacos_source_info = nacos_source_info
-        # The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
+        # The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
         self.name = name
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
@@ -178,6 +181,9 @@ class ListSourcesResponseBodyDataItems(DaraModel):
 
         if self.create_timestamp is not None:
             result['createTimestamp'] = self.create_timestamp
+
+        if self.force_delete_supported is not None:
+            result['forceDeleteSupported'] = self.force_delete_supported
 
         if self.k_8s_source_info is not None:
             result['k8sSourceInfo'] = self.k_8s_source_info.to_map()
@@ -209,6 +215,9 @@ class ListSourcesResponseBodyDataItems(DaraModel):
 
         if m.get('createTimestamp') is not None:
             self.create_timestamp = m.get('createTimestamp')
+
+        if m.get('forceDeleteSupported') is not None:
+            self.force_delete_supported = m.get('forceDeleteSupported')
 
         if m.get('k8sSourceInfo') is not None:
             temp_model = main_models.ListSourcesResponseBodyDataItemsK8sSourceInfo()
@@ -283,7 +292,7 @@ class ListSourcesResponseBodyDataItemsK8sSourceInfo(DaraModel):
         self,
         cluster_id: str = None,
     ):
-        # The ID of the container service cluster.
+        # The ID of the Container Service cluster.
         self.cluster_id = cluster_id
 
     def validate(self):

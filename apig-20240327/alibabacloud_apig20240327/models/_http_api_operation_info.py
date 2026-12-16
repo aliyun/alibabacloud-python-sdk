@@ -23,33 +23,36 @@ class HttpApiOperationInfo(DaraModel):
         request: main_models.HttpApiRequestContract = None,
         response: main_models.HttpApiResponseContract = None,
         status: str = None,
+        system_parameters: main_models.HttpApiSystemParameters = None,
     ):
-        # The authentication configuration.
+        # The permission authentication configuration.
         self.auth_config = auth_config
         # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The backend service deployment information for the operation.
+        # The API operation backend service deployment information.
         self.deploy_configs = deploy_configs
         # The description.
         self.description = description
         # Specifies whether authentication is enabled.
         self.enable_auth = enable_auth
-        # The operation method.
+        # The API operation method.
         self.method = method
-        # The operation mock parameter settings.
+        # The API operation mock parameter settings.
         self.mock = mock
-        # The operation name.
+        # The API operation name.
         self.name = name
-        # The operation ID.
+        # The API operation ID.
         self.operation_id = operation_id
-        # The operation path.
+        # The API operation path.
         self.path = path
-        # The operation request parameter definition.
+        # The API operation request parameter definition.
         self.request = request
-        # The operation response parameter definition.
+        # The API operation response parameter definition.
         self.response = response
-        # The publish status of the operation on the gateway.
+        # The publish status of the API operation on the gateway.
         self.status = status
+        # Maps the system parameters of the current API operation to backend request headers or query parameters. Each source can be configured only once across the two locations.
+        self.system_parameters = system_parameters
 
     def validate(self):
         if self.auth_config:
@@ -64,6 +67,8 @@ class HttpApiOperationInfo(DaraModel):
             self.request.validate()
         if self.response:
             self.response.validate()
+        if self.system_parameters:
+            self.system_parameters.validate()
 
     def to_map(self):
         result = dict()
@@ -110,6 +115,9 @@ class HttpApiOperationInfo(DaraModel):
 
         if self.status is not None:
             result['status'] = self.status
+
+        if self.system_parameters is not None:
+            result['systemParameters'] = self.system_parameters.to_map()
 
         return result
 
@@ -160,6 +168,10 @@ class HttpApiOperationInfo(DaraModel):
 
         if m.get('status') is not None:
             self.status = m.get('status')
+
+        if m.get('systemParameters') is not None:
+            temp_model = main_models.HttpApiSystemParameters()
+            self.system_parameters = temp_model.from_map(m.get('systemParameters'))
 
         return self
 

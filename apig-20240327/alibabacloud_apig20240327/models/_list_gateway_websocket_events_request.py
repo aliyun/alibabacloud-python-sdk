@@ -17,9 +17,9 @@ class ListGatewayWebsocketEventsRequest(DaraModel):
         start_time: int = None,
         turn_id: str = None,
     ):
-        # The connection identifier.
+        # The connection ID.
         self.connection_id = connection_id
-        # The end time. The value is a UNIX timestamp in seconds since the UTC epoch. Example: 1793919600.
+        # The end time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793919600.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -27,17 +27,17 @@ class ListGatewayWebsocketEventsRequest(DaraModel):
         self.max_results = max_results
         # The model.
         self.model = model
-        # The pagination token for the next page.
+        # The token used to retrieve the next page of results.
         self.next_token = next_token
         # The provider.
         self.provider = provider
         # The log source.
         self.source = source
-        # The start time. The value is a UNIX timestamp in seconds since the UTC epoch. Example: 1793916000.
+        # The start time. The value is a UNIX timestamp in seconds since the UTC epoch, such as 1793916000.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The turn identifier.
+        # The turn ID.
         self.turn_id = turn_id
 
     def validate(self):

@@ -33,14 +33,16 @@ class Service(DaraModel):
         resource_group_id: str = None,
         runtime_detail_error_code: str = None,
         runtime_detail_status: str = None,
+        service_fqdn: str = None,
         service_id: str = None,
         service_meta_data: main_models.ServiceServiceMetaData = None,
         source_type: str = None,
         unhealthy_endpoints: List[str] = None,
         update_timestamp: int = None,
+        use_socks_5proxy: bool = None,
         versions: List[main_models.ServiceVersions] = None,
     ):
-        # The address information, such as IP addresses or domain names.
+        # The address information, such as an IP address or domain name list.
         self.addresses = addresses
         # The agent service configuration.
         self.agent_service_config = agent_service_config
@@ -50,52 +52,56 @@ class Service(DaraModel):
         self.create_timestamp = create_timestamp
         # The list of DNS servers.
         self.dns_servers = dns_servers
-        # The execution method of CloudFlow.
+        # The CloudFlow execution method.
         self.express_type = express_type
         # The gateway instance ID.
         self.gateway_id = gateway_id
-        # The name of the service group.
+        # The service group name.
         self.group_name = group_name
         # The health check configuration.
         self.health_check = health_check
-        # The monitoring check status.
+        # The health check status. Valid values: Healthy and Unhealthy.
         self.health_status = health_status
         # The healthy panic threshold.
         self.healthy_panic_threshold = healthy_panic_threshold
         # The label information of the service.
         self.label_details = label_details
-        # The resource ID of the model provider.
+        # The model provider resource ID.
         self.model_provider_id = model_provider_id
-        # The name of the service.
+        # The service name.
         self.name = name
         # The namespace.
         self.namespace = namespace
-        # The outlier detection configuration.
+        # The outlier instance ejection configuration.
         self.outlier_detection = outlier_detection
         # The ejected endpoints.
         self.outlier_endpoints = outlier_endpoints
         # The list of port information.
         self.ports = ports
-        # The service protocol.
+        # The Terms of Service.
         self.protocol = protocol
-        # The qualifier of the function.
+        # The function qualifier.
         self.qualifier = qualifier
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The masked error code in the runtime details.
         self.runtime_detail_error_code = runtime_detail_error_code
         # The runtime detail status.
         self.runtime_detail_status = runtime_detail_status
-        # The unique ID of the service.
+        # The fully qualified domain name (FQDN) of the service.
+        self.service_fqdn = service_fqdn
+        # The unique service ID.
         self.service_id = service_id
-        # The ExtProc reference status in the service list. This field is not returned if the relationship read fails.
+        # The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.
         self.service_meta_data = service_meta_data
-        # The source type of the service.
+        # The service source type.
         self.source_type = source_type
         # The unhealthy endpoints.
         self.unhealthy_endpoints = unhealthy_endpoints
         # The update time.
         self.update_timestamp = update_timestamp
+        # Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.
+        self.use_socks_5proxy = use_socks_5proxy
         # The list of service versions.
         self.versions = versions
 
@@ -201,6 +207,9 @@ class Service(DaraModel):
         if self.runtime_detail_status is not None:
             result['runtimeDetailStatus'] = self.runtime_detail_status
 
+        if self.service_fqdn is not None:
+            result['serviceFQDN'] = self.service_fqdn
+
         if self.service_id is not None:
             result['serviceId'] = self.service_id
 
@@ -215,6 +224,9 @@ class Service(DaraModel):
 
         if self.update_timestamp is not None:
             result['updateTimestamp'] = self.update_timestamp
+
+        if self.use_socks_5proxy is not None:
+            result['useSocks5Proxy'] = self.use_socks_5proxy
 
         result['versions'] = []
         if self.versions is not None:
@@ -304,6 +316,9 @@ class Service(DaraModel):
         if m.get('runtimeDetailStatus') is not None:
             self.runtime_detail_status = m.get('runtimeDetailStatus')
 
+        if m.get('serviceFQDN') is not None:
+            self.service_fqdn = m.get('serviceFQDN')
+
         if m.get('serviceId') is not None:
             self.service_id = m.get('serviceId')
 
@@ -319,6 +334,9 @@ class Service(DaraModel):
 
         if m.get('updateTimestamp') is not None:
             self.update_timestamp = m.get('updateTimestamp')
+
+        if m.get('useSocks5Proxy') is not None:
+            self.use_socks_5proxy = m.get('useSocks5Proxy')
 
         self.versions = []
         if m.get('versions') is not None:
@@ -416,9 +434,9 @@ class ServiceServiceMetaData(DaraModel):
         dfp_referenced: bool = None,
         ext_proc: bool = None,
     ):
-        # Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.
+        # Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.
         self.dfp_referenced = dfp_referenced
-        # Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.
+        # Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.
         self.ext_proc = ext_proc
 
     def validate(self):
@@ -454,11 +472,11 @@ class ServicePorts(DaraModel):
         port: int = None,
         protocol: str = None,
     ):
-        # The name of the port.
+        # The port name.
         self.name = name
         # The port number.
         self.port = port
-        # The protocol.
+        # The protocol. Valid values: TCP and UDP.
         self.protocol = protocol
 
     def validate(self):
@@ -506,7 +524,7 @@ class ServiceOutlierDetection(DaraModel):
         self.base_ejection_time = base_ejection_time
         # Specifies whether to enable the feature.
         self.enable = enable
-        # The minimum number of hosts. Valid values: 0 or greater.
+        # The minimum number of hosts. The value must be greater than or equal to 0.
         self.failure_percentage_minimum_hosts = failure_percentage_minimum_hosts
         # The failure percentage threshold. Valid values: 1 to 100.
         self.failure_percentage_threshold = failure_percentage_threshold

@@ -17,11 +17,11 @@ class ListModelApisRequest(DaraModel):
     ):
         # The gateway instance ID used to filter results.
         self.gateway_id = gateway_id
-        # Specifies whether to return legacy model APIs created by scenario. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned on the same page, excluding common HTTP, MCP, or Agent APIs.
+        # Specifies whether to return legacy model APIs created by scenario at the same time. If this parameter is omitted or set to false, only APIs created by selecting a model are returned. If this parameter is set to true, APIs created by both methods are returned in the same page, excluding common HTTP, MCP, or Agent APIs.
         self.include_legacy = include_legacy
-        # The search keyword. Supports fuzzy search by API name or exact search by API ID.
+        # The search keyword. Fuzzy search by API name or exact search by API ID is supported.
         self.keyword = keyword
-        # The API name for exact search.
+        # The name for exact search.
         self.name = name
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number

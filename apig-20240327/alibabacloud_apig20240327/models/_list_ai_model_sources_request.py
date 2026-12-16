@@ -17,13 +17,13 @@ class ListAiModelSourcesRequest(DaraModel):
         # 
         # This parameter is required.
         self.gateway_id = gateway_id
-        # The search keyword used to match resources by name or identifier.
+        # The query keyword used to match resources by name or identifier.
         self.keyword = keyword
-        # The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Do not use pageNumber or pageSize for token-based pagination.
+        # The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
         # 
         # This parameter is required.
         self.max_results = max_results
-        # The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted on the last page.
+        # The query position returned from the previous page. Omit this parameter for the first page. For the last page, this parameter is empty or omitted.
         self.next_token = next_token
         # The stable identifier of the model provider.
         self.provider = provider

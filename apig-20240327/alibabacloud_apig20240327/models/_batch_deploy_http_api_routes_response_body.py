@@ -15,13 +15,13 @@ class BatchDeployHttpApiRoutesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code of the API call. For the acceptance or publishing results of each route, see data.results.
+        # The response code of this API call. For the acceptance or publishing results of each route, see data.results.
         self.code = code
-        # The per-route results of the batch publishing operation. Synchronous publishing also returns the numbers of successful and failed routes, whereas asynchronous publishing returns only the per-route acceptance results.
+        # The per-route results of batch publishing. Synchronous publishing also returns the number of successes and failures, while asynchronous publishing only returns the per-route acceptance results.
         self.data = data
-        # The response message of the API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
+        # The response message of this API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.
         self.message = message
-        # The request ID of the API call. You can use the ID to locate the request.
+        # The request ID of this API call, which can be used to locate this request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,11 +71,11 @@ class BatchDeployHttpApiRoutesResponseBodyData(DaraModel):
         results: Dict[str, main_models.DataResultsValue] = None,
         success_count: int = None,
     ):
-        # The number of routes that failed to be published in the batch. This parameter is returned only for synchronous publishing and can be 0.
+        # The number of routes that failed to be published in this batch. This parameter is returned only for synchronous publishing and can be 0.
         self.failed_count = failed_count
-        # A result map with route IDs as keys. If some routes in the same batch fail, the routes that have been successfully published remain valid.
+        # The result map with route IDs as keys. If other routes in the same batch fail, the routes that have been successfully published remain valid.
         self.results = results
-        # The number of routes successfully published in the batch. This parameter is returned only for synchronous publishing and can be 0.
+        # The number of routes successfully published in this batch. This parameter is returned only for synchronous publishing and can be 0.
         self.success_count = success_count
 
     def validate(self):
