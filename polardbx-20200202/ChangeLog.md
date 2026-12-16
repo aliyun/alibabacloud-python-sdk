@@ -1,3 +1,9 @@
+2026-12-16 Version: 3.15.3
+- Update API DescribeBackupPolicy: add response parameters Body.Data.EnableImmutableBackup.
+- Update API UpdateBackupPolicy: add request parameters EnableImmutableBackup.
+- Update API UpdateBackupPolicy: add response parameters Body.Data.EnableImmutableBackup.
+
+
 2026-12-13 Version: 3.15.2
 - Update API CreateDBInstance: add request parameters CpuType.
 - Update API CreateDBInstance: add request parameters ServerlessConfiguration.

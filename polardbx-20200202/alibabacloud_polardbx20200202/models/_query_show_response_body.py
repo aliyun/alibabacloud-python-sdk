@@ -19,21 +19,21 @@ class QueryShowResponseBody(DaraModel):
         success: bool = None,
         total_number: int = None,
     ):
-        # The diagnostic details returned when the request is denied by permission verification.
+        # The diagnostic details returned when the request is denied by the permission check.
         self.access_denied_detail = access_denied_detail
-        # The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string `"null"`. An empty array is returned when the result is empty.
+        # The results on the current page. Each object in the array represents a row, and the field names are the column names returned by the kernel. The columns vary based on the query type and Milvus version. SQL NULL values are represented as the character string `"null"`. If no results are found, an empty array is returned.
         self.data = data
-        # The description of the call result. It can be an empty string when the call is successful.
+        # The message returned for the call. This parameter can be an empty string if the call is successful.
         self.message = message
-        # The page number returned in this call.
+        # The page number returned in the current response.
         self.page_number = page_number
-        # The maximum number of rows per page for this request.
+        # The maximum number of rows per page for the current request.
         self.page_size = page_size
-        # The request ID, used to troubleshoot this call.
+        # The request ID, which is used to troubleshoot the call.
         self.request_id = request_id
         # Indicates whether the call was successful.
         self.success = success
-        # The total number of rows for this query.
+        # The total number of rows returned for the current query.
         self.total_number = total_number
 
     def validate(self):
@@ -109,15 +109,15 @@ class QueryShowResponseBodyAccessDeniedDetail(DaraModel):
         no_permission_type: str = None,
         policy_type: str = None,
     ):
-        # The operation checked in this authentication.
+        # The operation checked during authentication.
         self.auth_action = auth_action
-        # The identity type that initiated the call.
+        # The type of the identity that initiated the call.
         self.auth_principal_type = auth_principal_type
-        # The encoded information used for RAM permission diagnostics.
+        # The encoded message used for RAM permission diagnostics.
         self.encoded_diagnostic_message = encoded_diagnostic_message
-        # The permission denial type.
+        # The type of the permission denial.
         self.no_permission_type = no_permission_type
-        # The policy type that caused the denial.
+        # The type of the policy that caused the denial.
         self.policy_type = policy_type
 
     def validate(self):

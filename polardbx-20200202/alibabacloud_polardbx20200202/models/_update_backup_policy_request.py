@@ -19,6 +19,7 @@ class UpdateBackupPolicyRequest(DaraModel):
         cross_region_log_backup_retention: int = None,
         dbinstance_name: str = None,
         dest_cross_region: str = None,
+        enable_immutable_backup: bool = None,
         force_clean_on_high_space_usage: int = None,
         is_cross_region_data_backup_enabled: bool = None,
         is_cross_region_log_backup_enabled: bool = None,
@@ -29,7 +30,7 @@ class UpdateBackupPolicyRequest(DaraModel):
         region_id: str = None,
         remove_log_retention: int = None,
     ):
-        # The backup cycle. Specify at least two days. The value is a 7-digit string, where each digit from left to right represents whether backups are enabled for Monday through Sunday. A value of 0 indicates that backups are disabled, and a value of 1 indicates that backups are enabled:
+        # The backup cycle. You must specify at least two days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
         # 
         # - First digit: Monday
         # - Second digit: Tuesday
@@ -39,24 +40,24 @@ class UpdateBackupPolicyRequest(DaraModel):
         # - Sixth digit: Saturday
         # - Seventh digit: Sunday
         self.backup_period = backup_period
-        # The time when the daily backup starts, in UTC.
+        # The daily backup start time in UTC.
         self.backup_plan_begin = backup_plan_begin
-        # The retention period of the backup set, in days.
+        # The retention period of backup sets, in days.
         self.backup_set_retention = backup_set_retention
-        # The backup type. Currently, only 0 is supported, which indicates a quick backup.
+        # The backup type. Only 0 is supported, which indicates quick backup.
         self.backup_type = backup_type
         # The backup method. Valid values:
         # 
         # - **P**: physical backup
         # - **L**: logical backup
         self.backup_way = backup_way
-        # The interval at which cold data is backed up, in days. Valid values: 1 to 59.
+        # The interval for cold data backups, in days. Valid values: 1 to 59.
         self.cold_data_backup_interval = cold_data_backup_interval
         # The retention period of cold data backups, in days. Valid values: 30 to 730.
         self.cold_data_backup_retention = cold_data_backup_retention
         # The retention period of cross-region data backups, in days.
         self.cross_region_data_backup_retention = cross_region_data_backup_retention
-        # The number of days selected for cross-region backups.
+        # The number of days selected for cross-region backup.
         self.cross_region_filter_value = cross_region_filter_value
         # The retention period of cross-region log backups, in days.
         self.cross_region_log_backup_retention = cross_region_log_backup_retention
@@ -64,24 +65,26 @@ class UpdateBackupPolicyRequest(DaraModel):
         # 
         # This parameter is required.
         self.dbinstance_name = dbinstance_name
-        # The destination region for cross-region backups.
+        # The destination region for cross-region backup.
         self.dest_cross_region = dest_cross_region
-        # Specifies whether to forcibly clear binary logs when the total storage usage of the instance exceeds 80% or the remaining storage is less than 50 GB. The system clears the earliest binary logs until the total storage usage drops below 80% and the remaining storage is greater than 50 GB. Valid values:
+        # Specifies whether to enable immutable backup. Set the value to true to enable this feature. After it is enabled, it cannot be disabled. If it is already enabled, you cannot set the value to false. If you do not specify this parameter, the current state is maintained. After this feature is enabled, you cannot cancel the original backup days or shorten the backup retention period.
+        self.enable_immutable_backup = enable_immutable_backup
+        # Specifies whether to forcibly clear binary logs when the total space usage of the instance exceeds 80% or the remaining space is less than 50 GB. The system clears the earliest binary logs until the total space usage drops below 80% and the remaining space is greater than 50 GB. Valid values:
         # 
         # - **1**: yes
         # - **0**: no
         self.force_clean_on_high_space_usage = force_clean_on_high_space_usage
-        # Specifies whether to enable cross-region data backups. Default value: false.
+        # Specifies whether to enable cross-region data backup. Default value: false.
         self.is_cross_region_data_backup_enabled = is_cross_region_data_backup_enabled
-        # Specifies whether to enable cross-region log backups. Default value: false.
+        # Specifies whether to enable cross-region log backup. Default value: false.
         self.is_cross_region_log_backup_enabled = is_cross_region_log_backup_enabled
-        # Specifies whether to enable backups. The fixed value is 1, which indicates that backups are enabled.
+        # Specifies whether to enable backup. The value is fixed to 1, which indicates that backup is enabled.
         self.is_enabled = is_enabled
-        # The local retention period of log backups, in hours. Valid values: 0 to 168. A value of 0 indicates that log backups are not retained. Default value: 7.
+        # The local retention period of log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.
         self.local_log_retention = local_log_retention
         # The number of local binary logs to retain. Valid values: 6 to 100. Default value: 60.
         self.local_log_retention_number = local_log_retention_number
-        # The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
+        # The maximum space usage of local binary logs. The parameter size is 0 to 50. This is a loop space. Default value: 30.
         self.log_local_retention_space = log_local_retention_space
         # The region ID.
         # 
@@ -133,6 +136,9 @@ class UpdateBackupPolicyRequest(DaraModel):
 
         if self.dest_cross_region is not None:
             result['DestCrossRegion'] = self.dest_cross_region
+
+        if self.enable_immutable_backup is not None:
+            result['EnableImmutableBackup'] = self.enable_immutable_backup
 
         if self.force_clean_on_high_space_usage is not None:
             result['ForceCleanOnHighSpaceUsage'] = self.force_clean_on_high_space_usage
@@ -200,6 +206,9 @@ class UpdateBackupPolicyRequest(DaraModel):
 
         if m.get('DestCrossRegion') is not None:
             self.dest_cross_region = m.get('DestCrossRegion')
+
+        if m.get('EnableImmutableBackup') is not None:
+            self.enable_immutable_backup = m.get('EnableImmutableBackup')
 
         if m.get('ForceCleanOnHighSpaceUsage') is not None:
             self.force_clean_on_high_space_usage = m.get('ForceCleanOnHighSpaceUsage')

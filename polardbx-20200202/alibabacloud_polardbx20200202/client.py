@@ -18696,6 +18696,8 @@ class Client(OpenApiClient):
             query['DBInstanceName'] = request.dbinstance_name
         if not DaraCore.is_null(request.dest_cross_region):
             query['DestCrossRegion'] = request.dest_cross_region
+        if not DaraCore.is_null(request.enable_immutable_backup):
+            query['EnableImmutableBackup'] = request.enable_immutable_backup
         if not DaraCore.is_null(request.force_clean_on_high_space_usage):
             query['ForceCleanOnHighSpaceUsage'] = request.force_clean_on_high_space_usage
         if not DaraCore.is_null(request.is_cross_region_data_backup_enabled):
@@ -18764,6 +18766,8 @@ class Client(OpenApiClient):
             query['DBInstanceName'] = request.dbinstance_name
         if not DaraCore.is_null(request.dest_cross_region):
             query['DestCrossRegion'] = request.dest_cross_region
+        if not DaraCore.is_null(request.enable_immutable_backup):
+            query['EnableImmutableBackup'] = request.enable_immutable_backup
         if not DaraCore.is_null(request.force_clean_on_high_space_usage):
             query['ForceCleanOnHighSpaceUsage'] = request.force_clean_on_high_space_usage
         if not DaraCore.is_null(request.is_cross_region_data_backup_enabled):
