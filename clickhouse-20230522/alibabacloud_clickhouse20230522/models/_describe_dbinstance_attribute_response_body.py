@@ -13,7 +13,7 @@ class DescribeDBInstanceAttributeResponseBody(DaraModel):
         data: main_models.DescribeDBInstanceAttributeResponseBodyData = None,
         request_id: str = None,
     ):
-        # The response result.
+        # The response data.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -98,8 +98,7 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         # 
         # - enterprise: Enterprise Edition.
         self.category = category
-        # The billing method. 
-        # Enterprise Edition clusters only support the pay-as-you-go billing method.
+        # The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.
         self.charge_type = charge_type
         # The status of the ClickObserve service.
         self.click_observe_service_status = click_observe_service_status
@@ -109,11 +108,12 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         self.dbinstance_id = dbinstance_id
         # Indicates whether release protection is enabled.
         self.deletion_protection = deletion_protection
-        # The zone deployment status of the cluster. Valid values:
+        # The zone deployment mode of the cluster. Valid values:
+        # 
         # - single_az: Servers are deployed in the primary zone specified by ZoneId.
         # - multi_az: Servers are deployed in multiple zones specified by MultiZones.
         # 
-        # Keeper nodes are always deployed in multiple zones specified by MultiZones.
+        # Keepers are always deployed in multiple zones specified by MultiZones.
         self.deploy_schema = deploy_schema
         # The cluster description.
         self.description = description
@@ -126,9 +126,9 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         # The database engine version.
         self.engine_version = engine_version
         # The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
-        # > Pay-as-you-go clusters do not have an expiration time. An empty value is returned.
+        # > This parameter is empty for pay-as-you-go clusters because they do not expire.
         self.expire_time = expire_time
-        # The Langfuse instance IDs.
+        # The list of Langfuse instance IDs.
         self.langfuse_instance_ids = langfuse_instance_ids
         # The latest minor engine version.
         self.latest_engine_minor_version = latest_engine_minor_version
@@ -136,9 +136,9 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         self.lock_mode = lock_mode
         # The lock reason.
         self.lock_reason = lock_reason
-        # The end time of the maintenance window.
+        # The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.
         self.maintain_end_time = maintain_end_time
-        # The start time of the maintenance window.
+        # The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.
         self.maintain_start_time = maintain_start_time
         # The multi-zone information.
         self.multi_zones = multi_zones
@@ -156,13 +156,13 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The maximum value for serverless elastic scaling.
+        # The maximum elastic scaling value for the serverless cluster.
         self.scale_max = scale_max
-        # The minimum value for serverless elastic scaling.
+        # The minimum elastic scaling value for the serverless cluster.
         self.scale_min = scale_min
         # The instance status.
         self.status = status
-        # The purchased storage quota, in GB.
+        # The storage quota in GB.
         self.storage_quota = storage_quota
         # The storage space size. Unit: GB.
         self.storage_size = storage_size
@@ -174,6 +174,7 @@ class DescribeDBInstanceAttributeResponseBodyData(DaraModel):
         self.v_switch_id = v_switch_id
         # The VPC ID.
         self.vpc_id = vpc_id
+        # The public network Source Network Address Translation (SNAT) status of the WebUI service.
         self.web_uisnat_status = web_uisnat_status
         # The zone ID.
         self.zone_id = zone_id

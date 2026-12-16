@@ -13,7 +13,7 @@ class DescribeDBInstancesResponseBody(DaraModel):
         data: main_models.DescribeDBInstancesResponseBodyData = None,
         request_id: str = None,
     ):
-        # The returned result.
+        # The returned results.
         self.data = data
         # The request ID.
         self.request_id = request_id
@@ -146,27 +146,27 @@ class DescribeDBInstancesResponseBodyDataDBInstances(DaraModel):
         # - PrePaid: subscription.
         # - PostPaid: pay-as-you-go.
         self.charge_type = charge_type
-        # The creation time.
+        # The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.create_time = create_time
         # The cluster ID.
         self.dbinstance_id = dbinstance_id
-        # Indicates whether deletion protection is enabled.
+        # Indicates whether release protection is enabled.
         self.deletion_protection = deletion_protection
-        # The parameter description.
+        # The description.
         self.description = description
         # The engine type.
         self.engine = engine
-        # The DPI engine version.
+        # The database engine version.
         self.engine_version = engine_version
-        # The expiration time.
+        # The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.expire_time = expire_time
         # The lock mode.
         self.lock_mode = lock_mode
         # The lock reason.
         self.lock_reason = lock_reason
-        # The end time of the maintenance window.
+        # The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.
         self.maintain_end_time = maintain_end_time
-        # The start time of the maintenance window.
+        # The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.
         self.maintain_start_time = maintain_start_time
         # The region ID.
         self.region_id = region_id
@@ -184,7 +184,7 @@ class DescribeDBInstancesResponseBodyDataDBInstances(DaraModel):
         self.tags = tags
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # VPC ID。
+        # The VPC ID.
         self.vpc_id = vpc_id
         # The zone ID.
         self.zone_id = zone_id

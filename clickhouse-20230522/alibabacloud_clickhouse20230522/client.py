@@ -778,6 +778,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_endpoint_with_options_async(request, runtime)
 
+    def create_langfuse_instance_with_options(
+        self,
+        request: main_models.CreateLangfuseInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLangfuseInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.click_house_instance_id):
+            query['ClickHouseInstanceId'] = request.click_house_instance_id
+        if not DaraCore.is_null(request.click_house_instance_type):
+            query['ClickHouseInstanceType'] = request.click_house_instance_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLangfuseInstance',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLangfuseInstanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_langfuse_instance_with_options_async(
+        self,
+        request: main_models.CreateLangfuseInstanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateLangfuseInstanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.click_house_instance_id):
+            query['ClickHouseInstanceId'] = request.click_house_instance_id
+        if not DaraCore.is_null(request.click_house_instance_type):
+            query['ClickHouseInstanceType'] = request.click_house_instance_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateLangfuseInstance',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateLangfuseInstanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_langfuse_instance(
+        self,
+        request: main_models.CreateLangfuseInstanceRequest,
+    ) -> main_models.CreateLangfuseInstanceResponse:
+        runtime = RuntimeOptions()
+        return self.create_langfuse_instance_with_options(request, runtime)
+
+    async def create_langfuse_instance_async(
+        self,
+        request: main_models.CreateLangfuseInstanceRequest,
+    ) -> main_models.CreateLangfuseInstanceResponse:
+        runtime = RuntimeOptions()
+        return await self.create_langfuse_instance_with_options_async(request, runtime)
+
     def create_langfuse_org_with_options(
         self,
         request: main_models.CreateLangfuseOrgRequest,
@@ -2952,6 +3034,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_langfuse_endpoints_with_options_async(request, runtime)
 
+    def describe_langfuse_instance_attribute_with_options(
+        self,
+        request: main_models.DescribeLangfuseInstanceAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLangfuseInstanceAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLangfuseInstanceAttribute',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLangfuseInstanceAttributeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_langfuse_instance_attribute_with_options_async(
+        self,
+        request: main_models.DescribeLangfuseInstanceAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLangfuseInstanceAttributeResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLangfuseInstanceAttribute',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLangfuseInstanceAttributeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_langfuse_instance_attribute(
+        self,
+        request: main_models.DescribeLangfuseInstanceAttributeRequest,
+    ) -> main_models.DescribeLangfuseInstanceAttributeResponse:
+        runtime = RuntimeOptions()
+        return self.describe_langfuse_instance_attribute_with_options(request, runtime)
+
+    async def describe_langfuse_instance_attribute_async(
+        self,
+        request: main_models.DescribeLangfuseInstanceAttributeRequest,
+    ) -> main_models.DescribeLangfuseInstanceAttributeResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_langfuse_instance_attribute_with_options_async(request, runtime)
+
     def describe_langfuse_org_memberships_with_options(
         self,
         request: main_models.DescribeLangfuseOrgMembershipsRequest,
@@ -3287,6 +3443,80 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeLangfuseProjectsResponse:
         runtime = RuntimeOptions()
         return await self.describe_langfuse_projects_with_options_async(request, runtime)
+
+    def describe_langfuse_ssosettings_with_options(
+        self,
+        request: main_models.DescribeLangfuseSSOSettingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLangfuseSSOSettingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLangfuseSSOSettings',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLangfuseSSOSettingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_langfuse_ssosettings_with_options_async(
+        self,
+        request: main_models.DescribeLangfuseSSOSettingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeLangfuseSSOSettingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeLangfuseSSOSettings',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeLangfuseSSOSettingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_langfuse_ssosettings(
+        self,
+        request: main_models.DescribeLangfuseSSOSettingsRequest,
+    ) -> main_models.DescribeLangfuseSSOSettingsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_langfuse_ssosettings_with_options(request, runtime)
+
+    async def describe_langfuse_ssosettings_async(
+        self,
+        request: main_models.DescribeLangfuseSSOSettingsRequest,
+    ) -> main_models.DescribeLangfuseSSOSettingsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_langfuse_ssosettings_with_options_async(request, runtime)
 
     def describe_langfuse_security_iplist_with_options(
         self,
@@ -5049,6 +5279,92 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyDBInstanceConnectionStringResponse:
         runtime = RuntimeOptions()
         return await self.modify_dbinstance_connection_string_with_options_async(request, runtime)
+
+    def modify_langfuse_login_settings_with_options(
+        self,
+        request: main_models.ModifyLangfuseLoginSettingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyLangfuseLoginSettingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.disable_signup):
+            query['DisableSignup'] = request.disable_signup
+        if not DaraCore.is_null(request.disable_username_password):
+            query['DisableUsernamePassword'] = request.disable_username_password
+        if not DaraCore.is_null(request.login_endpoint_type):
+            query['LoginEndpointType'] = request.login_endpoint_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyLangfuseLoginSettings',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyLangfuseLoginSettingsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_langfuse_login_settings_with_options_async(
+        self,
+        request: main_models.ModifyLangfuseLoginSettingsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyLangfuseLoginSettingsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dbinstance_id):
+            query['DBInstanceId'] = request.dbinstance_id
+        if not DaraCore.is_null(request.disable_signup):
+            query['DisableSignup'] = request.disable_signup
+        if not DaraCore.is_null(request.disable_username_password):
+            query['DisableUsernamePassword'] = request.disable_username_password
+        if not DaraCore.is_null(request.login_endpoint_type):
+            query['LoginEndpointType'] = request.login_endpoint_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyLangfuseLoginSettings',
+            version = '2023-05-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyLangfuseLoginSettingsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_langfuse_login_settings(
+        self,
+        request: main_models.ModifyLangfuseLoginSettingsRequest,
+    ) -> main_models.ModifyLangfuseLoginSettingsResponse:
+        runtime = RuntimeOptions()
+        return self.modify_langfuse_login_settings_with_options(request, runtime)
+
+    async def modify_langfuse_login_settings_async(
+        self,
+        request: main_models.ModifyLangfuseLoginSettingsRequest,
+    ) -> main_models.ModifyLangfuseLoginSettingsResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_langfuse_login_settings_with_options_async(request, runtime)
 
     def modify_langfuse_org_membership_with_options(
         self,

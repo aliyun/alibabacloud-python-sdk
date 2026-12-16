@@ -1,3 +1,10 @@
+2026-12-16 Version: 3.3.0
+- Support API CreateLangfuseInstance.
+- Support API DescribeLangfuseInstanceAttribute.
+- Support API DescribeLangfuseSSOSettings.
+- Support API ModifyLangfuseLoginSettings.
+
+
 2026-11-25 Version: 3.2.1
 - Generated python 2023-05-22 for clickhouse.
 

@@ -25,6 +25,9 @@ from ._create_dbinstance_response import CreateDBInstanceResponse
 from ._create_endpoint_request import CreateEndpointRequest
 from ._create_endpoint_response_body import CreateEndpointResponseBody
 from ._create_endpoint_response import CreateEndpointResponse
+from ._create_langfuse_instance_request import CreateLangfuseInstanceRequest
+from ._create_langfuse_instance_response_body import CreateLangfuseInstanceResponseBody
+from ._create_langfuse_instance_response import CreateLangfuseInstanceResponse
 from ._create_langfuse_org_request import CreateLangfuseOrgRequest
 from ._create_langfuse_org_response_body import CreateLangfuseOrgResponseBody
 from ._create_langfuse_org_response import CreateLangfuseOrgResponse
@@ -106,6 +109,9 @@ from ._describe_endpoints_response import DescribeEndpointsResponse
 from ._describe_langfuse_endpoints_request import DescribeLangfuseEndpointsRequest
 from ._describe_langfuse_endpoints_response_body import DescribeLangfuseEndpointsResponseBody
 from ._describe_langfuse_endpoints_response import DescribeLangfuseEndpointsResponse
+from ._describe_langfuse_instance_attribute_request import DescribeLangfuseInstanceAttributeRequest
+from ._describe_langfuse_instance_attribute_response_body import DescribeLangfuseInstanceAttributeResponseBody
+from ._describe_langfuse_instance_attribute_response import DescribeLangfuseInstanceAttributeResponse
 from ._describe_langfuse_org_memberships_request import DescribeLangfuseOrgMembershipsRequest
 from ._describe_langfuse_org_memberships_response_body import DescribeLangfuseOrgMembershipsResponseBody
 from ._describe_langfuse_org_memberships_response import DescribeLangfuseOrgMembershipsResponse
@@ -118,6 +124,9 @@ from ._describe_langfuse_project_memberships_response import DescribeLangfusePro
 from ._describe_langfuse_projects_request import DescribeLangfuseProjectsRequest
 from ._describe_langfuse_projects_response_body import DescribeLangfuseProjectsResponseBody
 from ._describe_langfuse_projects_response import DescribeLangfuseProjectsResponse
+from ._describe_langfuse_ssosettings_request import DescribeLangfuseSSOSettingsRequest
+from ._describe_langfuse_ssosettings_response_body import DescribeLangfuseSSOSettingsResponseBody
+from ._describe_langfuse_ssosettings_response import DescribeLangfuseSSOSettingsResponse
 from ._describe_langfuse_security_iplist_request import DescribeLangfuseSecurityIPListRequest
 from ._describe_langfuse_security_iplist_response_body import DescribeLangfuseSecurityIPListResponseBody
 from ._describe_langfuse_security_iplist_response import DescribeLangfuseSecurityIPListResponse
@@ -182,6 +191,9 @@ from ._modify_dbinstance_config_response import ModifyDBInstanceConfigResponse
 from ._modify_dbinstance_connection_string_request import ModifyDBInstanceConnectionStringRequest
 from ._modify_dbinstance_connection_string_response_body import ModifyDBInstanceConnectionStringResponseBody
 from ._modify_dbinstance_connection_string_response import ModifyDBInstanceConnectionStringResponse
+from ._modify_langfuse_login_settings_request import ModifyLangfuseLoginSettingsRequest
+from ._modify_langfuse_login_settings_response_body import ModifyLangfuseLoginSettingsResponseBody
+from ._modify_langfuse_login_settings_response import ModifyLangfuseLoginSettingsResponse
 from ._modify_langfuse_org_membership_request import ModifyLangfuseOrgMembershipRequest
 from ._modify_langfuse_org_membership_response_body import ModifyLangfuseOrgMembershipResponseBody
 from ._modify_langfuse_org_membership_response import ModifyLangfuseOrgMembershipResponse
@@ -230,6 +242,7 @@ from ._create_dbinstance_request import CreateDBInstanceRequestMultiZone
 from ._create_dbinstance_request import CreateDBInstanceRequestTags
 from ._create_dbinstance_shrink_request import CreateDBInstanceShrinkRequestTags
 from ._create_dbinstance_response_body import CreateDBInstanceResponseBodyData
+from ._create_langfuse_instance_response_body import CreateLangfuseInstanceResponseBodyData
 from ._create_langfuse_org_response_body import CreateLangfuseOrgResponseBodyData
 from ._create_langfuse_org_member_response_body import CreateLangfuseOrgMemberResponseBodyData
 from ._create_langfuse_project_response_body import CreateLangfuseProjectResponseBodyData
@@ -271,6 +284,8 @@ from ._describe_endpoints_response_body import DescribeEndpointsResponseBodyData
 from ._describe_langfuse_endpoints_response_body import DescribeLangfuseEndpointsResponseBodyDataEndpointsPorts
 from ._describe_langfuse_endpoints_response_body import DescribeLangfuseEndpointsResponseBodyDataEndpoints
 from ._describe_langfuse_endpoints_response_body import DescribeLangfuseEndpointsResponseBodyData
+from ._describe_langfuse_instance_attribute_response_body import DescribeLangfuseInstanceAttributeResponseBodyDataMultiZones
+from ._describe_langfuse_instance_attribute_response_body import DescribeLangfuseInstanceAttributeResponseBodyData
 from ._describe_langfuse_org_memberships_response_body import DescribeLangfuseOrgMembershipsResponseBodyDataMemberships
 from ._describe_langfuse_org_memberships_response_body import DescribeLangfuseOrgMembershipsResponseBodyData
 from ._describe_langfuse_orgs_response_body import DescribeLangfuseOrgsResponseBodyDataOrganizations
@@ -279,6 +294,8 @@ from ._describe_langfuse_project_memberships_response_body import DescribeLangfu
 from ._describe_langfuse_project_memberships_response_body import DescribeLangfuseProjectMembershipsResponseBodyData
 from ._describe_langfuse_projects_response_body import DescribeLangfuseProjectsResponseBodyDataProjects
 from ._describe_langfuse_projects_response_body import DescribeLangfuseProjectsResponseBodyData
+from ._describe_langfuse_ssosettings_response_body import DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs
+from ._describe_langfuse_ssosettings_response_body import DescribeLangfuseSSOSettingsResponseBodyData
 from ._describe_langfuse_security_iplist_response_body import DescribeLangfuseSecurityIPListResponseBodyDataGroupItems
 from ._describe_langfuse_security_iplist_response_body import DescribeLangfuseSecurityIPListResponseBodyData
 from ._describe_langfuse_user_response_body import DescribeLangfuseUserResponseBodyDataMembershipsProjects
@@ -360,6 +377,9 @@ __all__ = [
     CreateEndpointRequest,
     CreateEndpointResponseBody,
     CreateEndpointResponse,
+    CreateLangfuseInstanceRequest,
+    CreateLangfuseInstanceResponseBody,
+    CreateLangfuseInstanceResponse,
     CreateLangfuseOrgRequest,
     CreateLangfuseOrgResponseBody,
     CreateLangfuseOrgResponse,
@@ -441,6 +461,9 @@ __all__ = [
     DescribeLangfuseEndpointsRequest,
     DescribeLangfuseEndpointsResponseBody,
     DescribeLangfuseEndpointsResponse,
+    DescribeLangfuseInstanceAttributeRequest,
+    DescribeLangfuseInstanceAttributeResponseBody,
+    DescribeLangfuseInstanceAttributeResponse,
     DescribeLangfuseOrgMembershipsRequest,
     DescribeLangfuseOrgMembershipsResponseBody,
     DescribeLangfuseOrgMembershipsResponse,
@@ -453,6 +476,9 @@ __all__ = [
     DescribeLangfuseProjectsRequest,
     DescribeLangfuseProjectsResponseBody,
     DescribeLangfuseProjectsResponse,
+    DescribeLangfuseSSOSettingsRequest,
+    DescribeLangfuseSSOSettingsResponseBody,
+    DescribeLangfuseSSOSettingsResponse,
     DescribeLangfuseSecurityIPListRequest,
     DescribeLangfuseSecurityIPListResponseBody,
     DescribeLangfuseSecurityIPListResponse,
@@ -517,6 +543,9 @@ __all__ = [
     ModifyDBInstanceConnectionStringRequest,
     ModifyDBInstanceConnectionStringResponseBody,
     ModifyDBInstanceConnectionStringResponse,
+    ModifyLangfuseLoginSettingsRequest,
+    ModifyLangfuseLoginSettingsResponseBody,
+    ModifyLangfuseLoginSettingsResponse,
     ModifyLangfuseOrgMembershipRequest,
     ModifyLangfuseOrgMembershipResponseBody,
     ModifyLangfuseOrgMembershipResponse,
@@ -565,6 +594,7 @@ __all__ = [
     CreateDBInstanceRequestTags,
     CreateDBInstanceShrinkRequestTags,
     CreateDBInstanceResponseBodyData,
+    CreateLangfuseInstanceResponseBodyData,
     CreateLangfuseOrgResponseBodyData,
     CreateLangfuseOrgMemberResponseBodyData,
     CreateLangfuseProjectResponseBodyData,
@@ -606,6 +636,8 @@ __all__ = [
     DescribeLangfuseEndpointsResponseBodyDataEndpointsPorts,
     DescribeLangfuseEndpointsResponseBodyDataEndpoints,
     DescribeLangfuseEndpointsResponseBodyData,
+    DescribeLangfuseInstanceAttributeResponseBodyDataMultiZones,
+    DescribeLangfuseInstanceAttributeResponseBodyData,
     DescribeLangfuseOrgMembershipsResponseBodyDataMemberships,
     DescribeLangfuseOrgMembershipsResponseBodyData,
     DescribeLangfuseOrgsResponseBodyDataOrganizations,
@@ -614,6 +646,8 @@ __all__ = [
     DescribeLangfuseProjectMembershipsResponseBodyData,
     DescribeLangfuseProjectsResponseBodyDataProjects,
     DescribeLangfuseProjectsResponseBodyData,
+    DescribeLangfuseSSOSettingsResponseBodyDataSsoConfigs,
+    DescribeLangfuseSSOSettingsResponseBodyData,
     DescribeLangfuseSecurityIPListResponseBodyDataGroupItems,
     DescribeLangfuseSecurityIPListResponseBodyData,
     DescribeLangfuseUserResponseBodyDataMembershipsProjects,
