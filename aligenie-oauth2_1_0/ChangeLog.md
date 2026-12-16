@@ -1,3 +1,7 @@
+2026-12-16 Version: 2.0.1
+- Update API QueryDeviceList: add response parameters Body.DeviceList.$.Model.
+
+
 2025-09-18 Version: 2.0.0
 - Support API ExecuteSmartHomeScene.
 - Support API GetSmartHomeSceneList.
