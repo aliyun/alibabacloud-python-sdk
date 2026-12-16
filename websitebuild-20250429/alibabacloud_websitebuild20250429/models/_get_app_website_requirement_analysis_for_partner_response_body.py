@@ -51,15 +51,15 @@ class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule(DaraModel):
         analysis_status: str = None,
         input_revision: str = None,
     ):
-        # The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.
+        # The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.
         self.analysis_detail = analysis_detail
         # The analysis status. Valid values:
-        # - READY: The analysis is completed.
-        # - EMPTY: No customer history is available.
-        # - PENDING: The analysis is in progress. You can query the same instance later.
-        # - FAILED: The analysis failed.
+        # - READY: Completed.
+        # - EMPTY: No customer history.
+        # - PENDING: Analysis in progress. You can query the same instance later.
+        # - FAILED: Analysis failed.
         self.analysis_status = analysis_status
-        # The customer input revision identifier. This field is returned only when the status is READY.
+        # The customer input revision identifier. Returned only when the status is READY.
         self.input_revision = input_revision
 
     def validate(self):

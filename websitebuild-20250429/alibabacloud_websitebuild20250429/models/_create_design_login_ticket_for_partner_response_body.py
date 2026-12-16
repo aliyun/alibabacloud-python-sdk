@@ -11,9 +11,9 @@ class CreateDesignLoginTicketForPartnerResponseBody(DaraModel):
         module: main_models.CreateDesignLoginTicketForPartnerResponseBodyModule = None,
         request_id: str = None,
     ):
-        # The short-term passwordless login information for the designer that is returned upon successful issuance.
+        # The short-term password-free login information for the designer returned when the link is successfully issued.
         self.module = module
-        # The unique identifier of the OpenAPI request, which is used for log troubleshooting and joint debugging.
+        # The unique identifier of the current OpenAPI request. This ID is used for log troubleshooting and joint debugging.
         self.request_id = request_id
 
     def validate(self):
@@ -49,7 +49,7 @@ class CreateDesignLoginTicketForPartnerResponseBodyModule(DaraModel):
         self,
         login_url: str = None,
     ):
-        # The full HTTPS passwordless login URL of the designer workspace, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.
+        # The complete HTTPS password-free login URL of the designer workbench, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.
         self.login_url = login_url
 
     def validate(self):

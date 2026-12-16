@@ -2640,6 +2640,8 @@ class Client(OpenApiClient):
             query['ArticleId'] = request.article_id
         if not DaraCore.is_null(request.channels_shrink):
             query['Channels'] = request.channels_shrink
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -2674,6 +2676,8 @@ class Client(OpenApiClient):
             query['ArticleId'] = request.article_id
         if not DaraCore.is_null(request.channels_shrink):
             query['Channels'] = request.channels_shrink
+        if not DaraCore.is_null(request.website_id):
+            query['WebsiteId'] = request.website_id
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -4640,6 +4644,80 @@ class Client(OpenApiClient):
     ) -> main_models.ExportRbacConfigResponse:
         runtime = RuntimeOptions()
         return await self.export_rbac_config_with_options_async(request, runtime)
+
+    def generate_app_instance_share_url_for_partner_with_options(
+        self,
+        request: main_models.GenerateAppInstanceShareUrlForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateAppInstanceShareUrlForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateAppInstanceShareUrlForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateAppInstanceShareUrlForPartnerResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def generate_app_instance_share_url_for_partner_with_options_async(
+        self,
+        request: main_models.GenerateAppInstanceShareUrlForPartnerRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GenerateAppInstanceShareUrlForPartnerResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.publish_order_id):
+            query['PublishOrderId'] = request.publish_order_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GenerateAppInstanceShareUrlForPartner',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GenerateAppInstanceShareUrlForPartnerResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def generate_app_instance_share_url_for_partner(
+        self,
+        request: main_models.GenerateAppInstanceShareUrlForPartnerRequest,
+    ) -> main_models.GenerateAppInstanceShareUrlForPartnerResponse:
+        runtime = RuntimeOptions()
+        return self.generate_app_instance_share_url_for_partner_with_options(request, runtime)
+
+    async def generate_app_instance_share_url_for_partner_async(
+        self,
+        request: main_models.GenerateAppInstanceShareUrlForPartnerRequest,
+    ) -> main_models.GenerateAppInstanceShareUrlForPartnerResponse:
+        runtime = RuntimeOptions()
+        return await self.generate_app_instance_share_url_for_partner_with_options_async(request, runtime)
 
     def get_aistaff_preview_url_with_options(
         self,

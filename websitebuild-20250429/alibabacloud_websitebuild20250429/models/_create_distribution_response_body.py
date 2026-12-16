@@ -22,7 +22,7 @@ class CreateDistributionResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed cause of access denial.
+        # The detailed reason for access denial.
         self.access_denied_detail = access_denied_detail
         # Specifies whether retries are allowed. Valid values:
         # - false: Retries are not allowed.
@@ -141,7 +141,7 @@ class CreateDistributionResponseBodyModule(DaraModel):
         self.article_id = article_id
         # The distribution batch ID.
         self.batch_id = batch_id
-        # The creation time, in milliseconds.
+        # The creation time. The value is a millisecond timestamp.
         self.create_time = create_time
         # The list of channel drafts in the batch.
         self.drafts = drafts
@@ -238,9 +238,9 @@ class CreateDistributionResponseBodyModuleDrafts(DaraModel):
         self.external_url = external_url
         # The reason for the failure.
         self.fail_reason = fail_reason
-        # The channel-specific publishing fields in JSON format.
+        # The JSON string of channel-specific publishing fields.
         self.publish_config = publish_config
-        # The publish time, in milliseconds.
+        # The publishing time. The value is a millisecond timestamp.
         self.published_at = published_at
         # The status. Valid values: EDITING, PUBLISHING, SUCCESS, and FAILED.
         self.status = status

@@ -17,13 +17,13 @@ class SaveChannelDraftRequest(DaraModel):
         draft_id: str = None,
         website_nav_name: str = None,
     ):
-        # The content of the channel (outside China only).
+        # The channel content (outside China only).
         self.adapted_content = adapted_content
-        # The title of the channel.
+        # The channel title.
         self.adapted_title = adapted_title
-        # The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+        # The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
         self.channel_account_name = channel_account_name
-        # The collection of cover images for the channel. This parameter overwrites all existing cover images.
+        # The collection of channel cover images (full overwrite).
         self.cover_images = cover_images
         # The ID of the channel draft.
         # 
@@ -97,13 +97,13 @@ class SaveChannelDraftRequestCoverImages(DaraModel):
         material_file_id: str = None,
         sort_order: int = None,
     ):
-        # The URL of the image.
+        # The image URL.
         # 
         # This parameter is required.
         self.image_url = image_url
-        # The ID of the file in the material center. This parameter is optional.
+        # The file ID in the material center (optional).
         self.material_file_id = material_file_id
-        # The sort order.
+        # The ordinal number.
         # 
         # This parameter is required.
         self.sort_order = sort_order

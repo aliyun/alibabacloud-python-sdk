@@ -14,13 +14,13 @@ class SaveChannelDraftShrinkRequest(DaraModel):
         draft_id: str = None,
         website_nav_name: str = None,
     ):
-        # The content of the channel (outside China only).
+        # The channel content (outside China only).
         self.adapted_content = adapted_content
-        # The title of the channel.
+        # The channel title.
         self.adapted_title = adapted_title
-        # The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+        # The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
         self.channel_account_name = channel_account_name
-        # The collection of cover images for the channel. This parameter overwrites all existing cover images.
+        # The collection of channel cover images (full overwrite).
         self.cover_images_shrink = cover_images_shrink
         # The ID of the channel draft.
         # 

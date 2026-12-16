@@ -11,6 +11,7 @@ class CreateDistributionRequest(DaraModel):
         self,
         article_id: str = None,
         channels: List[str] = None,
+        website_id: str = None,
     ):
         # The article ID.
         # 
@@ -20,6 +21,8 @@ class CreateDistributionRequest(DaraModel):
         # 
         # This parameter is required.
         self.channels = channels
+        # The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.
+        self.website_id = website_id
 
     def validate(self):
         pass
@@ -35,6 +38,9 @@ class CreateDistributionRequest(DaraModel):
         if self.channels is not None:
             result['Channels'] = self.channels
 
+        if self.website_id is not None:
+            result['WebsiteId'] = self.website_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -44,6 +50,9 @@ class CreateDistributionRequest(DaraModel):
 
         if m.get('Channels') is not None:
             self.channels = m.get('Channels')
+
+        if m.get('WebsiteId') is not None:
+            self.website_id = m.get('WebsiteId')
 
         return self
 

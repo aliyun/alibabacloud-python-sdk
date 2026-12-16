@@ -16,10 +16,15 @@ class QueryAppDatabaseRecordsResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The error code returned when the request fails.
         self.code = code
+        # The result of the paging query for site content records.
         self.data = data
+        # The error message returned when the request fails.
         self.message = message
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -78,11 +83,17 @@ class QueryAppDatabaseRecordsResponseBodyData(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
+        # Indicates whether there is a next page.
         self.has_more = has_more
+        # The list of records on the current page. An empty list is returned if no records match.
         self.items = items
+        # The cursor returned when there is a next page. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
         self.next_cursor = next_cursor
+        # The current page number. This parameter is returned only for standard pagination.
         self.page = page
+        # The number of records per page used for this query.
         self.page_size = page_size
+        # The total number of records that meet the conditions. This parameter may not be returned if the total count is not requested.
         self.total = total
 
     def validate(self):

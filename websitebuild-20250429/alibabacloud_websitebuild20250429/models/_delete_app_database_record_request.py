@@ -13,10 +13,15 @@ class DeleteAppDatabaseRecordRequest(DaraModel):
         id: str = None,
         table: str = None,
     ):
+        # The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.
         self.biz_id = biz_id
+        # Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.
         self.check_references = check_references
+        # Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
         self.expected_revision = expected_revision
+        # The UUID of the target record.
         self.id = id
+        # The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.
         self.table = table
 
     def validate(self):

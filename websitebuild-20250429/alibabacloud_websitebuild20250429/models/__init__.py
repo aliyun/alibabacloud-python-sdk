@@ -228,6 +228,9 @@ from ._export_material_file_response import ExportMaterialFileResponse
 from ._export_rbac_config_request import ExportRbacConfigRequest
 from ._export_rbac_config_response_body import ExportRbacConfigResponseBody
 from ._export_rbac_config_response import ExportRbacConfigResponse
+from ._generate_app_instance_share_url_for_partner_request import GenerateAppInstanceShareUrlForPartnerRequest
+from ._generate_app_instance_share_url_for_partner_response_body import GenerateAppInstanceShareUrlForPartnerResponseBody
+from ._generate_app_instance_share_url_for_partner_response import GenerateAppInstanceShareUrlForPartnerResponse
 from ._get_aistaff_preview_url_request import GetAIStaffPreviewUrlRequest
 from ._get_aistaff_preview_url_response_body import GetAIStaffPreviewUrlResponseBody
 from ._get_aistaff_preview_url_response import GetAIStaffPreviewUrlResponse
@@ -767,6 +770,7 @@ from ._delete_app_plugin_response_body import DeleteAppPluginResponseBodyModule
 from ._describe_app_domain_dns_record_response_body import DescribeAppDomainDnsRecordResponseBodyModule
 from ._dispatch_console_apifor_partner_response_body import DispatchConsoleAPIForPartnerResponseBodyModule
 from ._export_material_file_response_body import ExportMaterialFileResponseBodyModule
+from ._generate_app_instance_share_url_for_partner_response_body import GenerateAppInstanceShareUrlForPartnerResponseBodyModule
 from ._get_aistaff_preview_url_response_body import GetAIStaffPreviewUrlResponseBodyModule
 from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIdentityForPartnerResponseBodyDataCredentials
 from ._get_akless_tmp_identity_for_partner_response_body import GetAklessTmpIdentityForPartnerResponseBodyData
@@ -1207,6 +1211,9 @@ __all__ = [
     ExportRbacConfigRequest,
     ExportRbacConfigResponseBody,
     ExportRbacConfigResponse,
+    GenerateAppInstanceShareUrlForPartnerRequest,
+    GenerateAppInstanceShareUrlForPartnerResponseBody,
+    GenerateAppInstanceShareUrlForPartnerResponse,
     GetAIStaffPreviewUrlRequest,
     GetAIStaffPreviewUrlResponseBody,
     GetAIStaffPreviewUrlResponse,
@@ -1746,6 +1753,7 @@ __all__ = [
     DescribeAppDomainDnsRecordResponseBodyModule,
     DispatchConsoleAPIForPartnerResponseBodyModule,
     ExportMaterialFileResponseBodyModule,
+    GenerateAppInstanceShareUrlForPartnerResponseBodyModule,
     GetAIStaffPreviewUrlResponseBodyModule,
     GetAklessTmpIdentityForPartnerResponseBodyDataCredentials,
     GetAklessTmpIdentityForPartnerResponseBodyData,

@@ -14,10 +14,15 @@ class DeleteAppDatabaseRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The error code returned when the request fails.
         self.code = code
+        # The result of soft deleting the site content record.
         self.data = data
+        # The error message returned when the request fails.
         self.message = message
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
+        # Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -75,10 +80,15 @@ class DeleteAppDatabaseRecordResponseBodyData(DaraModel):
         id: str = None,
         revision: int = None,
     ):
+        # Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
         self.already_deleted = already_deleted
+        # Indicates whether a soft delete was performed in this request.
         self.deleted = deleted
+        # The time when the record was first soft deleted.
         self.deleted_at = deleted_at
+        # The UUID of the processed record.
         self.id = id
+        # The record version number after the operation is completed, which can be used for the next version check.
         self.revision = revision
 
     def validate(self):

@@ -25,33 +25,33 @@ class SubmitImageGenerationTaskForPartnerResponseBody(DaraModel):
         success: bool = None,
         synchro: bool = None,
     ):
-        # The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.
+        # The detailed cause of access denial. Returned only in scenarios such as RAM authentication failures.
         self.access_denied_detail = access_denied_detail
         # Indicates whether the caller is allowed to retry the current request.
         self.allow_retry = allow_retry
         # The name of the application that generated the error code.
         self.app_name = app_name
-        # The dynamic error code returned by the platform to supplement the specific error.
+        # The dynamic error code returned by the platform, which is used to supplement the specific error.
         self.dynamic_code = dynamic_code
-        # The dynamic error message used to replace parameter placeholders in the error message.
+        # The dynamic error message, which is used to replace parameter placeholders in the error message.
         self.dynamic_message = dynamic_message
-        # The list of error parameters returned to describe the parameters involved in the error.
+        # The list of error parameters returned, which is used to describe the parameters involved in the error.
         self.error_args = error_args
-        # The error code returned when the request fails. This parameter is empty when the request is successful.
+        # The error code returned when the request fails. Empty when the request is successful.
         self.error_code = error_code
-        # The error message returned when the request fails. This parameter is empty when the request is successful.
+        # The error message returned when the request fails. Empty when the request is successful.
         self.error_msg = error_msg
         # The business response data, which includes the ID, status, and total number of accepted images of the accepted task.
         self.module = module
-        # The unique identifier of the request, which is used to locate and troubleshoot call issues.
+        # The unique identifier of the request, which is used to locate and troubleshoot issues.
         self.request_id = request_id
-        # The root cause error code used to troubleshoot downstream or internal service exceptions.
+        # The root cause error code, which is used to troubleshoot downstream or internal service exceptions.
         self.root_error_code = root_error_code
-        # The root cause error message used to troubleshoot downstream or internal service exceptions.
+        # The root cause error message, which is used to troubleshoot downstream or internal service exceptions.
         self.root_error_msg = root_error_msg
-        # Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.
+        # Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the images are generated.
         self.success = success
-        # The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.
+        # The synchronous processing identifier compatible with the existing result structure. It does not indicate that the image generation task is synchronously completed.
         self.synchro = synchro
 
     def validate(self):
@@ -161,7 +161,7 @@ class SubmitImageGenerationTaskForPartnerResponseBodyModule(DaraModel):
         task_id: str = None,
         total_count: int = None,
     ):
-        # The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.
+        # The status is PENDING upon initial acceptance. Idempotent replay returns the current execution status of the original task. Refer to the query API snapshot for image and partial failure details.
         self.status = status
         # The UUID of the persisted task. Idempotent replay uses the original ID for querying.
         self.task_id = task_id

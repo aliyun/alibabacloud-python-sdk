@@ -16,10 +16,15 @@ class CreateAppDatabaseRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
+        # The error code returned when the request fails.
         self.code = code
+        # The result of creating the site content record.
         self.data = data
+        # The error message returned when the request fails.
         self.message = message
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
+        # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -74,7 +79,9 @@ class CreateAppDatabaseRecordResponseBodyData(DaraModel):
         created: bool = None,
         record: Dict[str, Any] = None,
     ):
+        # Indicates whether a new record was created.
         self.created = created
+        # The record returned by this operation. The fields depend on the target table.
         self.record = record
 
     def validate(self):
