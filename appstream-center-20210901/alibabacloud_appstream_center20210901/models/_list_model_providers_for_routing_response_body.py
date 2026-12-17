@@ -13,9 +13,9 @@ class ListModelProvidersForRoutingResponseBody(DaraModel):
         data: main_models.ListModelProvidersForRoutingResponseBodyData = None,
         request_id: str = None,
     ):
-        # The candidate results of the current query.
+        # The candidate results for this query.
         self.data = data
-        # The request ID, which uniquely identifies the request.
+        # The unique ID that identifies the request.
         self.request_id = request_id
 
     def validate(self):
@@ -91,7 +91,7 @@ class ListModelProvidersForRoutingResponseBodyDataProviderList(DaraModel):
     ):
         # The display name of the provider.
         self.name = name
-        # The provider code used to query candidate models.
+        # The provider code, which is used to query candidate models.
         self.provider_name = provider_name
         # The type of the provider.
         self.provider_type = provider_type

@@ -2942,6 +2942,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteWuyingServerResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.product_type):
+            body['ProductType'] = request.product_type
         if not DaraCore.is_null(request.wuying_server_id):
             body['WuyingServerId'] = request.wuying_server_id
         req = open_api_util_models.OpenApiRequest(
@@ -2970,6 +2972,8 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteWuyingServerResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.product_type):
+            body['ProductType'] = request.product_type
         if not DaraCore.is_null(request.wuying_server_id):
             body['WuyingServerId'] = request.wuying_server_id
         req = open_api_util_models.OpenApiRequest(

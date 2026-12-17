@@ -1,3 +1,13 @@
+2026-12-17 Version: 5.19.1
+- Update API CreateWuyingServer: add request parameters ModelConfig.ServerRunConfigMap.
+- Update API DeleteWuyingServer: add request parameters ProductType.
+- Update API DescribeWuyingServer: add response parameters Body.Data.ServerModelInfo.RunConfig.
+- Update API ListNodeInstanceType: add response parameters Body.NodeInstanceTypeModels.$.WuyingServerModelMetaInfo.DisplayProperties.
+- Update API ListNodeInstanceType: add response parameters Body.NodeInstanceTypeModels.$.WuyingServerModelMetaInfo.RunConfigDefaults.
+- Update API ListNodeInstanceType: add response parameters Body.NodeInstanceTypeModels.$.WuyingServerModelMetaInfo.RunConfigOptions.
+- Update API ListWuyingServer: add response parameters Body.WuyingServerList.$.ServerModelInfo.RunConfig.
+
+
 2026-12-10 Version: 5.19.0
 - Support API AddProviderTemplateToModelTemplate.
 - Support API ListModelProvidersForRouting.

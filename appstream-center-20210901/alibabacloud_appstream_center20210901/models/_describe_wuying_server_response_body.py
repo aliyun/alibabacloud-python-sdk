@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict, Any
 
 from alibabacloud_appstream_center20210901 import models as main_models
 from darabonba.model import DaraModel
@@ -78,11 +78,11 @@ class DescribeWuyingServerResponseBodyData(DaraModel):
         self.biz_region_id = biz_region_id
         # The billing method.
         self.charge_type = charge_type
-        # The creation time in the US English date and time format, using the 12-hour clock.
+        # The creation time, in the 12-hour US English date and time format.
         self.create_time = create_time
         # The maximum number of private IP addresses per elastic network interface (ENI), including the primary IP address.
         self.eni_private_ip_address_quantity = eni_private_ip_address_quantity
-        # The expiration time in the US English date and time format, using the 12-hour clock.
+        # The expiration time, in the 12-hour US English date and time format.
         self.expired_time = expired_time
         # The image ID.
         self.image_id = image_id
@@ -289,6 +289,7 @@ class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
         model_name: str = None,
         model_service_inference_status: str = None,
         output_modalities: List[str] = None,
+        run_config: Dict[str, Any] = None,
         served_model_name: str = None,
     ):
         # The default inference engine in the deployment configuration.
@@ -299,7 +300,9 @@ class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
         self.max_model_len = max_model_len
         # The maximum concurrency in the runtime configuration.
         self.max_num_seqs = max_num_seqs
-        # The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+        # The model access method. Valid values:
+        # - Normal: Standard access.
+        # - Lan: Local area network (LAN) access.
         self.model_access_method = model_access_method
         # The real model ID associated with the workstation.
         self.model_id = model_id
@@ -309,7 +312,9 @@ class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
         self.model_service_inference_status = model_service_inference_status
         # The list of output modalities for the model.
         self.output_modalities = output_modalities
-        # The custom model ID used when integrating with the model service.
+        # The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.
+        self.run_config = run_config
+        # The custom model ID used when connecting to the model service.
         self.served_model_name = served_model_name
 
     def validate(self):
@@ -347,6 +352,9 @@ class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
         if self.output_modalities is not None:
             result['OutputModalities'] = self.output_modalities
 
+        if self.run_config is not None:
+            result['RunConfig'] = self.run_config
+
         if self.served_model_name is not None:
             result['ServedModelName'] = self.served_model_name
 
@@ -381,6 +389,9 @@ class DescribeWuyingServerResponseBodyDataServerModelInfo(DaraModel):
         if m.get('OutputModalities') is not None:
             self.output_modalities = m.get('OutputModalities')
 
+        if m.get('RunConfig') is not None:
+            self.run_config = m.get('RunConfig')
+
         if m.get('ServedModelName') is not None:
             self.served_model_name = m.get('ServedModelName')
 
@@ -400,11 +411,11 @@ class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo(DaraModel):
         self.cpu = cpu
         # The number of GPUs, represented as a string.
         self.gpu = gpu
-        # The GPU memory size of the instance type, in MB.
+        # The GPU memory size in MB.
         self.gpu_memory = gpu_memory
         # The description of the GPU specifications.
         self.gpu_spec = gpu_spec
-        # The memory size. Unit: MB.
+        # The memory size in MB.
         self.memory = memory
         # The instance type.
         self.server_instance_type = server_instance_type
@@ -465,7 +476,9 @@ class DescribeWuyingServerResponseBodyDataPrivateIpSets(DaraModel):
         primary: bool = None,
         private_ip_address: str = None,
     ):
-        # Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
+        # Indicates whether the IP address is the primary private IP address. Valid values:
+        # - true: The IP address is the primary private IP address.
+        # - false: The IP address is a secondary private IP address.
         self.primary = primary
         # The private IP address.
         self.private_ip_address = private_ip_address

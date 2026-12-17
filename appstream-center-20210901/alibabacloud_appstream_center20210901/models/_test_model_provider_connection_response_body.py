@@ -9,7 +9,7 @@ class TestModelProviderConnectionResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The request ID of the connection test.
+        # The request ID for this connection test.
         self.request_id = request_id
 
     def validate(self):

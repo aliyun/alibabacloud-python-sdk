@@ -40,13 +40,13 @@ class ListWuyingServerRequest(DaraModel):
         self.biz_type = biz_type
         # The billing method.
         self.charge_type = charge_type
-        # The end time of the creation time range in ISO 8601 format, exclusive.
+        # The end time of the creation time range, in ISO 8601 format. This time is excluded.
         self.create_time_end = create_time_end
-        # The start time of the creation time range in ISO 8601 format, inclusive.
+        # The start time of the creation time range, in ISO 8601 format. This time is included.
         self.create_time_start = create_time_start
-        # The end time of the expiration time range in ISO 8601 format, exclusive.
+        # The end time of the expiration time range, in ISO 8601 format. This time is excluded.
         self.expired_time_end = expired_time_end
-        # The start time of the expiration time range in ISO 8601 format, inclusive.
+        # The start time of the expiration time range, in ISO 8601 format. This time is included.
         self.expired_time_start = expired_time_start
         # The image ID.
         self.image_id = image_id
@@ -62,7 +62,7 @@ class ListWuyingServerRequest(DaraModel):
         self.page_size = page_size
         # The product type.
         self.product_type = product_type
-        # The workstation specifications.
+        # The workstation specification.
         self.server_instance_type = server_instance_type
         # The workstation status.
         self.status = status

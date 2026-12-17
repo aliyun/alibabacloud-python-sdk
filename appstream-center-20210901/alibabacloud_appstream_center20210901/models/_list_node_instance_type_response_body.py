@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict, Any
 
 from alibabacloud_appstream_center20210901 import models as main_models
 from darabonba.model import DaraModel
@@ -18,7 +18,7 @@ class ListNodeInstanceTypeResponseBody(DaraModel):
     ):
         # The list of resource specifications.
         self.node_instance_type_models = node_instance_type_models
-        # The page number of the current query results.
+        # The current page number of the query results.
         self.page_number = page_number
         # The number of query results per page.
         self.page_size = page_size
@@ -97,15 +97,15 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
     ):
         # The number of vCPUs.
         self.cpu = cpu
-        # The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+        # The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
         self.ecs_gpu_memory = ecs_gpu_memory
         # The number of GPUs.
         self.gpu = gpu
         # The size of the GPU memory, in MB.
         self.gpu_memory = gpu_memory
-        # The GPU model for model configuration specifications.
+        # The GPU model for specifications with optional models.
         self.gpu_spec = gpu_spec
-        # The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+        # The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
         # 
         # - appstreaming.general.2c4g: 1.
         # - appstreaming.general.4c8g: 1 to 2.
@@ -134,7 +134,7 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels(DaraModel):
         self.node_type_name = node_type_name
         # The request ID.
         self.request_id = request_id
-        # The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+        # The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
         self.wuying_server_model_meta_info = wuying_server_model_meta_info
 
     def validate(self):
@@ -230,6 +230,7 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         self,
         default_inference_engine: str = None,
         description: str = None,
+        display_properties: Dict[str, Any] = None,
         first_token_latency_seconds: float = None,
         image_id: str = None,
         input_modalities: List[str] = None,
@@ -245,26 +246,30 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         output_modalities: List[str] = None,
         recommended: bool = None,
         recommended_max_num_seqs: int = None,
+        run_config_defaults: Dict[str, Any] = None,
+        run_config_options: Dict[str, List[Any]] = None,
     ):
-        # The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+        # The default inference engine for the model under the current specification. This parameter is empty if not configured.
         self.default_inference_engine = default_inference_engine
-        # The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+        # The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
         self.description = description
-        # The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+        # The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+        self.display_properties = display_properties
+        # The reference first token latency, in seconds. This parameter is empty if not evaluated.
         self.first_token_latency_seconds = first_token_latency_seconds
         # The ID of the central image used by the model for the current specification.
         self.image_id = image_id
         # The list of input modalities.
         self.input_modalities = input_modalities
-        # The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+        # The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
         self.machine_input_tokens_per_second = machine_input_tokens_per_second
-        # The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+        # The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
         self.machine_output_tokens_per_second = machine_output_tokens_per_second
         # The default maximum context, in tokens.
         self.max_model_len = max_model_len
-        # The upper limit of the configurable maximum contextual length, in tokens, including the border.
+        # The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
         self.max_model_len_max = max_model_len_max
-        # The lower limit of the configurable maximum contextual length, in tokens, including the border.
+        # The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
         self.max_model_len_min = max_model_len_min
         # The upper limit of the configurable maximum concurrency. The boundary value is included.
         self.max_num_seqs_max = max_num_seqs_max
@@ -276,10 +281,14 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         self.model_name = model_name
         # The list of output modalities.
         self.output_modalities = output_modalities
-        # Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+        # Specifies whether the current specification is recommended for the model. The default value is false if not configured.
         self.recommended = recommended
         # The recommended maximum concurrency.
         self.recommended_max_num_seqs = recommended_max_num_seqs
+        # The model runtime parameters and their default values for the current specification.
+        self.run_config_defaults = run_config_defaults
+        # The list of available values for each runtime parameter. Only parameters configured with enumerations are returned, and the JSON value types of the options are preserved.
+        self.run_config_options = run_config_options
 
     def validate(self):
         pass
@@ -294,6 +303,9 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
 
         if self.description is not None:
             result['Description'] = self.description
+
+        if self.display_properties is not None:
+            result['DisplayProperties'] = self.display_properties
 
         if self.first_token_latency_seconds is not None:
             result['FirstTokenLatencySeconds'] = self.first_token_latency_seconds
@@ -340,6 +352,12 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
         if self.recommended_max_num_seqs is not None:
             result['RecommendedMaxNumSeqs'] = self.recommended_max_num_seqs
 
+        if self.run_config_defaults is not None:
+            result['RunConfigDefaults'] = self.run_config_defaults
+
+        if self.run_config_options is not None:
+            result['RunConfigOptions'] = self.run_config_options
+
         return result
 
     def from_map(self, m: dict = None):
@@ -349,6 +367,9 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
 
         if m.get('Description') is not None:
             self.description = m.get('Description')
+
+        if m.get('DisplayProperties') is not None:
+            self.display_properties = m.get('DisplayProperties')
 
         if m.get('FirstTokenLatencySeconds') is not None:
             self.first_token_latency_seconds = m.get('FirstTokenLatencySeconds')
@@ -394,6 +415,12 @@ class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMet
 
         if m.get('RecommendedMaxNumSeqs') is not None:
             self.recommended_max_num_seqs = m.get('RecommendedMaxNumSeqs')
+
+        if m.get('RunConfigDefaults') is not None:
+            self.run_config_defaults = m.get('RunConfigDefaults')
+
+        if m.get('RunConfigOptions') is not None:
+            self.run_config_options = m.get('RunConfigOptions')
 
         return self
 

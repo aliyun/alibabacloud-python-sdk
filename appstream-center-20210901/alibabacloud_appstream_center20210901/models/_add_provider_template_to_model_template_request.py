@@ -10,7 +10,7 @@ class AddProviderTemplateToModelTemplateRequest(DaraModel):
         model_template_id: str = None,
         provider_template_id: str = None,
     ):
-        # The ID of the target model group. If the configuration has already been added, repeated calls return a success response.
+        # The ID of the target model group. If the configuration is already added, repeated calls return a success response.
         # 
         # This parameter is required.
         self.model_template_id = model_template_id

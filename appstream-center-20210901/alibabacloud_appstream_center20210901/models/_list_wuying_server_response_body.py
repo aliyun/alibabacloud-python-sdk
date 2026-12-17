@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict, Any
 
 from alibabacloud_appstream_center20210901 import models as main_models
 from darabonba.model import DaraModel
@@ -126,13 +126,13 @@ class ListWuyingServerResponseBodyWuyingServerList(DaraModel):
         wuying_server_name: str = None,
         zone_id: str = None,
     ):
-        # The status of joining a virtual node pool.
+        # The status of adding the instance to a virtual node pool.
         self.add_virtual_node_pool_status = add_virtual_node_pool_status
         # The tenant UID.
         self.ali_uid = ali_uid
-        # The bandwidth in Mbit/s.
+        # The bandwidth in Mbps.
         self.bandwidth = bandwidth
-        # The region.
+        # The region ID.
         self.biz_region_id = biz_region_id
         # The billing method.
         self.charge_type = charge_type
@@ -152,9 +152,9 @@ class ListWuyingServerResponseBodyWuyingServerList(DaraModel):
         self.image_id = image_id
         # The image name.
         self.image_name = image_name
-        # The list of workspace instance information.
+        # The list of workspace instances.
         self.instance_info_list = instance_info_list
-        # The maximum price of a spot instance.
+        # The maximum price for a spot instance.
         self.max_price = max_price
         # The internal IP address.
         self.network_interface_ip = network_interface_ip
@@ -174,7 +174,7 @@ class ListWuyingServerResponseBodyWuyingServerList(DaraModel):
         self.resource_session_status = resource_session_status
         # The list of security group IDs.
         self.security_group_ids = security_group_ids
-        # The instance type information.
+        # The instance specifications.
         self.server_instance_type_info = server_instance_type_info
         # The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
         self.server_model_info = server_model_info
@@ -182,11 +182,11 @@ class ListWuyingServerResponseBodyWuyingServerList(DaraModel):
         self.sessions = sessions
         # The workstation status.
         self.status = status
-        # The sub-payment type.
+        # The sub-payment method.
         self.sub_pay_type = sub_pay_type
         # Whether ASP streaming connection is supported.
         self.support_asp = support_asp
-        # The system cloud disk type.
+        # The system cloud disk category.
         self.system_disk_category = system_disk_category
         # The ID of the system cloud disk.
         self.system_disk_id = system_disk_id
@@ -202,7 +202,7 @@ class ListWuyingServerResponseBodyWuyingServerList(DaraModel):
         self.virtual_kubelet_ip = virtual_kubelet_ip
         # The virtual node pool ID.
         self.virtual_node_pool_id = virtual_node_pool_id
-        # Specifies whether a Virtual Kubelet upgrade is required.
+        # Indicates whether a Virtual Kubelet upgrade is required.
         self.vk_upgrade_needed = vk_upgrade_needed
         # The Virtual Kubelet version.
         self.vk_version = vk_version
@@ -534,7 +534,7 @@ class ListWuyingServerResponseBodyWuyingServerListSessions(DaraModel):
     ):
         # The start time of the session in ISO 8601 format.
         self.resource_session_start_time = resource_session_start_time
-        # The ID of the user.
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):
@@ -575,26 +575,29 @@ class ListWuyingServerResponseBodyWuyingServerListServerModelInfo(DaraModel):
         model_name: str = None,
         model_service_inference_status: str = None,
         output_modalities: List[str] = None,
+        run_config: Dict[str, Any] = None,
         served_model_name: str = None,
     ):
         # The default inference engine in the deployment configuration.
         self.inference_engine = inference_engine
         # The list of model input modalities.
         self.input_modalities = input_modalities
-        # The maximum context length in the runtime configuration, in tokens.
+        # The maximum context length in the runtime configuration, measured in tokens.
         self.max_model_len = max_model_len
         # The maximum concurrency in the runtime configuration.
         self.max_num_seqs = max_num_seqs
-        # The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+        # The model access method. Valid values: Normal for standard access and Lan for LAN access.
         self.model_access_method = model_access_method
         # The ID of the real model associated with the workspace.
         self.model_id = model_id
         # The display name of the model.
         self.model_name = model_name
-        # The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+        # The model service inference status reported by the unique persistent session of the workspace. This field is omitted when no status is available.
         self.model_service_inference_status = model_service_inference_status
         # The list of model output modalities.
         self.output_modalities = output_modalities
+        # The model runtime parameters saved during workspace creation. The key names and JSON value types are returned based on the purchased specifications.
+        self.run_config = run_config
         # The custom model ID used when accessing the model service.
         self.served_model_name = served_model_name
 
@@ -633,6 +636,9 @@ class ListWuyingServerResponseBodyWuyingServerListServerModelInfo(DaraModel):
         if self.output_modalities is not None:
             result['OutputModalities'] = self.output_modalities
 
+        if self.run_config is not None:
+            result['RunConfig'] = self.run_config
+
         if self.served_model_name is not None:
             result['ServedModelName'] = self.served_model_name
 
@@ -667,6 +673,9 @@ class ListWuyingServerResponseBodyWuyingServerListServerModelInfo(DaraModel):
         if m.get('OutputModalities') is not None:
             self.output_modalities = m.get('OutputModalities')
 
+        if m.get('RunConfig') is not None:
+            self.run_config = m.get('RunConfig')
+
         if m.get('ServedModelName') is not None:
             self.served_model_name = m.get('ServedModelName')
 
@@ -688,11 +697,11 @@ class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo(DaraMod
         self.gpu = gpu
         # The GPU memory size in MB.
         self.gpu_memory = gpu_memory
-        # The GPU specification description.
+        # The GPU specifications.
         self.gpu_spec = gpu_spec
         # The memory size in MB.
         self.memory = memory
-        # The workstation specifications.
+        # The workstation specification.
         self.server_instance_type = server_instance_type
 
     def validate(self):
@@ -751,7 +760,7 @@ class ListWuyingServerResponseBodyWuyingServerListPrivateIpSets(DaraModel):
         primary: bool = None,
         private_ip_address: str = None,
     ):
-        # Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
+        # Indicates whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
         self.primary = primary
         # The private IP address.
         self.private_ip_address = private_ip_address
@@ -790,7 +799,7 @@ class ListWuyingServerResponseBodyWuyingServerListInstanceInfoList(DaraModel):
     ):
         # The instance ID.
         self.instance_id = instance_id
-        # The ID of the elastic network interface.
+        # The ID of the elastic network interface (ENI).
         self.network_interface_id = network_interface_id
 
     def validate(self):
@@ -828,7 +837,7 @@ class ListWuyingServerResponseBodyWuyingServerListDataDisk(DaraModel):
         data_disk_performance_level: str = None,
         data_disk_size: int = None,
     ):
-        # The data cloud disk type.
+        # The data cloud disk category.
         self.data_disk_category = data_disk_category
         # The data cloud disk ID.
         self.data_disk_id = data_disk_id
