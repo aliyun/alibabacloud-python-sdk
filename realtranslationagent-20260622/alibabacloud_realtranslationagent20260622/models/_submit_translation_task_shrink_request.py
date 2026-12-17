@@ -13,21 +13,21 @@ class SubmitTranslationTaskShrinkRequest(DaraModel):
         custom_terms_shrink: str = None,
         task_id: str = None,
     ):
-        # The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.
+        # The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
         self.apikey = apikey
-        # The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.
-        # - You must pass in either this parameter or TaskId.
+        # The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
+        # - Specify either this parameter or TaskId.
         self.base_task_id = base_task_id
         # The translation configuration.
         # 
         # This parameter is required.
         self.config_shrink = config_shrink
         # The custom terms.
-        # >Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice>
+        # >Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice>
         self.custom_terms_shrink = custom_terms_shrink
         # The translation task ID.
-        # - Obtained from the TaskId returned by UploadTranslationFile.
-        # - You must pass in either this parameter or BaseTaskId.
+        # - The task ID obtained from UploadTranslationFile.
+        # - Specify either this parameter or BaseTaskId.
         self.task_id = task_id
 
     def validate(self):

@@ -76,6 +76,9 @@ class GetTranslationTaskResponseBody(DaraModel):
 class GetTranslationTaskResponseBodyData(DaraModel):
     def __init__(
         self,
+        agent_request_id: str = None,
+        agent_session_id: str = None,
+        agent_trace_id: str = None,
         base_task_id: str = None,
         config: main_models.GetTranslationTaskResponseBodyDataConfig = None,
         cost_credits: float = None,
@@ -98,49 +101,54 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         word_count: int = None,
         work_space_id: str = None,
     ):
-        # The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.
+        # The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+        self.agent_request_id = agent_request_id
+        # The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+        self.agent_session_id = agent_session_id
+        # The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+        self.agent_trace_id = agent_trace_id
+        # The ID of the original translation task. This field is returned when a translation task is resubmitted.
         self.base_task_id = base_task_id
         # The translation configuration.
         self.config = config
-        # The credits consumed by this task.
+        # The number of credits consumed by the task.
         self.cost_credits = cost_credits
         # The time consumed, in milliseconds.
         self.cost_time = cost_time
-        # The error message when the task fails.
+        # The error message returned when the task fails.
         self.error_message = error_message
-        # The estimated credits to be consumed.
+        # The estimated number of credits to be consumed.
         self.estimated_cost_credits = estimated_cost_credits
         # The estimated translation time, in **seconds**.
         self.estimated_time = estimated_time
-        # The terms used in this task.
+        # The terms used in the task.
         self.extracted_terms = extracted_terms
         # The parsed file format.
         self.file_format = file_format
-        # The file name.
+        # The name of the file.
         self.file_name = file_name
-        # The task completion time, expressed as a 13-digit timestamp.
+        # The time when the task was completed. The value is a 13-digit timestamp.
         self.finished_at = finished_at
-        # The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.
+        # The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
         self.fonts = fonts
-        # The organization ID.
+        # The ID of the organization to which the task belongs.
         self.org_id = org_id
-        # The source file address.
+        # The URL of the source file.
         self.original_file_name = original_file_name
         # The page count of the uploaded file.
         self.page_count = page_count
-        # The progress, expressed as a percentage number.
+        # The progress of the task, represented as a percentage.
         self.progress = progress
-        # The task status.
+        # The status of the task.
         self.status = status
-        # The translation task ID.
+        # The ID of the translation task.
         self.task_id = task_id
-        # The task type.
-        # 
-        # - DOCUMENT: Document type.
+        # The type of the task. Valid values:
+        # - DOCUMENT: Document.
         self.task_type = task_type
         # The word count of the uploaded document.
         self.word_count = word_count
-        # The workspace ID.
+        # The ID of the workspace to which the task belongs.
         self.work_space_id = work_space_id
 
     def validate(self):
@@ -156,6 +164,15 @@ class GetTranslationTaskResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_request_id is not None:
+            result['AgentRequestId'] = self.agent_request_id
+
+        if self.agent_session_id is not None:
+            result['AgentSessionId'] = self.agent_session_id
+
+        if self.agent_trace_id is not None:
+            result['AgentTraceId'] = self.agent_trace_id
+
         if self.base_task_id is not None:
             result['BaseTaskId'] = self.base_task_id
 
@@ -225,6 +242,15 @@ class GetTranslationTaskResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AgentRequestId') is not None:
+            self.agent_request_id = m.get('AgentRequestId')
+
+        if m.get('AgentSessionId') is not None:
+            self.agent_session_id = m.get('AgentSessionId')
+
+        if m.get('AgentTraceId') is not None:
+            self.agent_trace_id = m.get('AgentTraceId')
+
         if m.get('BaseTaskId') is not None:
             self.base_task_id = m.get('BaseTaskId')
 
@@ -302,7 +328,7 @@ class GetTranslationTaskResponseBodyDataExtractedTerms(DaraModel):
     ):
         # The source term.
         self.source_term = source_term
-        # The translated term.
+        # The target term.
         self.target_term = target_term
 
     def validate(self):
@@ -340,19 +366,19 @@ class GetTranslationTaskResponseBodyDataConfig(DaraModel):
         target_language: str = None,
         template: str = None,
     ):
-        # The security level.
+        # The confidentiality level. Valid values:
         # - public: Standard confidentiality.
         self.security_level = security_level
-        # The source file language.
+        # The source language of the file.
         self.source_language = source_language
-        # The translation style. This parameter takes effect only when the translation file is a PPT file.
-        # - normal: Standard. The original information is fully preserved.
-        # - minimal: More concise information with a more visually appealing layout.
+        # The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
+        # - normal: Standard. Complete original information is preserved.
+        # - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
         self.style = style
         # The target language.
         self.target_language = target_language
-        # The translation template.
-        # - common: General-purpose.
+        # The translation template. Valid values:
+        # - common: General.
         self.template = template
 
     def validate(self):
