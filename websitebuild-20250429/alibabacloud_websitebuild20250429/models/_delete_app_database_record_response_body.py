@@ -20,9 +20,9 @@ class DeleteAppDatabaseRecordResponseBody(DaraModel):
         self.data = data
         # The error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used for troubleshooting.
+        # The unique identifier of the request. You can use this ID for troubleshooting.
         self.request_id = request_id
-        # Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+        # Indicates whether the request is successful. For batch operations, also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -80,15 +80,15 @@ class DeleteAppDatabaseRecordResponseBodyData(DaraModel):
         id: str = None,
         revision: int = None,
     ):
-        # Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
+        # Indicates whether the record was already soft-deleted before the request. Repeated deletions do not update the version or deletion time.
         self.already_deleted = already_deleted
-        # Indicates whether a soft delete was performed in this request.
+        # Indicates whether the soft delete operation is performed in the current request.
         self.deleted = deleted
-        # The time when the record was first soft deleted.
+        # The time when the record was first soft-deleted.
         self.deleted_at = deleted_at
         # The UUID of the processed record.
         self.id = id
-        # The record version number after the operation is completed, which can be used for the next version check.
+        # The version number of the record after the operation is completed. You can use this version number for the next version check.
         self.revision = revision
 
     def validate(self):

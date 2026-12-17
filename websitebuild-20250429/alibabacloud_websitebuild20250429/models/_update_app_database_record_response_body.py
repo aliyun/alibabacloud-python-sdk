@@ -16,15 +16,15 @@ class UpdateAppDatabaseRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code returned when the request fails.
+        # The error code returned if the request fails.
         self.code = code
         # The result of updating the site content record.
         self.data = data
-        # The error message returned when the request fails.
+        # The error message returned if the request fails.
         self.message = message
-        # The unique identifier of the request, which can be used for troubleshooting.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+        # Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -79,9 +79,9 @@ class UpdateAppDatabaseRecordResponseBodyData(DaraModel):
         record: Dict[str, Any] = None,
         updated: bool = None,
     ):
-        # The record returned by this operation. The fields depend on the target table.
+        # The record returned by the operation. The fields depend on the destination table.
         self.record = record
-        # Indicates whether the record was updated by this request.
+        # Indicates whether the record was updated by the request.
         self.updated = updated
 
     def validate(self):

@@ -14,13 +14,13 @@ class CreateAppDatabaseRecordRequest(DaraModel):
         record: Dict[str, Any] = None,
         table: str = None,
     ):
-        # The business ID of the target site. Use a site that is managed by the current account and initialized with the standard CMS.
+        # The business ID of the target site. Use a site that the current account has permission to manage and that has standard CMS initialized.
         self.biz_id = biz_id
-        # The idempotency token used to identify a specific creation request. Keep the token and request content unchanged when you retry the request.
+        # The idempotency token used to identify the same creation request. Keep the token and request content unchanged when you retry the request.
         self.client_token = client_token
-        # The record to be created. The keys are writable column names, and the values must match the data types of the columns. To add a product, you must provide the title and slug.
+        # The record in JSON format. The fields must be included in the write whitelist.
         self.record = record
-        # The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents product data.
+        # The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products refers to the products table.
         self.table = table
 
     def validate(self):

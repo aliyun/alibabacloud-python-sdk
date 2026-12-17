@@ -24,7 +24,7 @@ class CreateAppDatabaseRecordResponseBody(DaraModel):
         self.message = message
         # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+        # Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
         self.success = success
 
     def validate(self):

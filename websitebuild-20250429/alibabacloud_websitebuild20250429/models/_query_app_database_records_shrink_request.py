@@ -23,29 +23,29 @@ class QueryAppDatabaseRecordsShrinkRequest(DaraModel):
     ):
         # The business ID of the target site. Specify a site that the current account has permissions to manage and that has standard CMS initialized.
         self.biz_id = biz_id
-        # The starting point for cursor pagination. Do not specify this parameter for the first query. For subsequent queries, pass the NextCursor value returned from the previous page exactly as it is, retaining the six decimal places for the UTC time.
+        # The cursor object that consists of UpdatedAt and Id.
         self.cursor_shrink = cursor_shrink
-        # The list of filter conditions. Each condition specifies a field, an operator, and a comparison value.
+        # The array of filters.
         self.filters_shrink = filters_shrink
-        # The associated data to return together with the main records. For products, you can expand product_skus and product_category_links.
+        # The array of relations to expand.
         self.include_shrink = include_shrink
         # Specifies whether to include soft-deleted primary records. Default value: false.
         self.include_deleted = include_deleted
         # Specifies whether to include soft-deleted child records when expanding associated data. Default value: false.
         self.include_deleted_children = include_deleted_children
-        # Specifies whether to calculate the total number of records that match the filter conditions. By default, this is calculated for offset pagination but not for cursor pagination.
+        # Specifies whether to calculate the total number of records that meet the filter conditions. By default, standard pagination calculates the total number, whereas cursor pagination does not.
         self.need_total = need_total
-        # The sorting rules for offset paging. The Direction property can be set to asc or desc. Cursor paging always sorts records by update time and primary key in ascending order.
+        # The sort array.
         self.order_by_shrink = order_by_shrink
-        # The page number for offset pagination. Pages start from 1.
+        # The page number for standard pagination. The value starts from 1.
         self.page = page
-        # The number of records per page. Default value: 20. The maximum value is 200 for offset pagination and 500 for cursor pagination.
+        # The number of records per page. Default value: 20. The maximum value is 200 for standard pagination and 500 for cursor pagination.
         self.page_size = page_size
-        # The pagination mode. Set the value to offset to query by page number, or cursor to query by cursor. Default value: offset.
+        # The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.
         self.pagination_mode = pagination_mode
-        # The list of field names to return. When synchronizing versioned records, include id, revision, and updated_at.
+        # The array of public API field projections.
         self.select_shrink = select_shrink
-        # The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
+        # The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents items.
         self.table = table
 
     def validate(self):

@@ -18,13 +18,13 @@ class BatchUpdateAppDatabaseRecordsResponseBody(DaraModel):
     ):
         # The error code returned when the request fails.
         self.code = code
-        # The result of batch updating site content records.
+        # The results of the batch update of site content records.
         self.data = data
         # The error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request. You can use this ID for troubleshooting.
+        # The unique identifier of the request. You can use this ID to troubleshoot issues.
         self.request_id = request_id
-        # Indicates whether the request is successful. For batch operations, also check the processing result of each record.
+        # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
         self.success = success
 
     def validate(self):
@@ -80,11 +80,11 @@ class BatchUpdateAppDatabaseRecordsResponseBodyData(DaraModel):
         failed_items: List[Dict[str, Any]] = None,
         updated_ids: List[str] = None,
     ):
-        # The number of records that are successfully updated.
+        # The number of records that were successfully updated.
         self.affected_count = affected_count
-        # The list of records that fail to be updated, including the original index, record identifier, and cause of failure.
+        # The list of records that failed to update, including the original sequence number, record identifier, and failure cause.
         self.failed_items = failed_items
-        # The UUIDs of the records that are successfully updated.
+        # The UUIDs of the records that were successfully updated.
         self.updated_ids = updated_ids
 
     def validate(self):

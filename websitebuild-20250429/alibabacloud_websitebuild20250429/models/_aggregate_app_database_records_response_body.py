@@ -18,11 +18,11 @@ class AggregateAppDatabaseRecordsResponseBody(DaraModel):
     ):
         # The error code returned when the request fails.
         self.code = code
-        # The aggregation results of the site content records.
+        # The results of aggregating site content records.
         self.data = data
         # The error message returned when the request fails.
         self.message = message
-        # The unique identifier of the request. You can use this ID to troubleshoot issues.
+        # The unique identifier of the request, which can be used for troubleshooting.
         self.request_id = request_id
         # Indicates whether the request was successful. For batch operations, also check the processing result of each record.
         self.success = success
@@ -80,9 +80,9 @@ class AggregateAppDatabaseRecordsResponseBodyData(DaraModel):
         specs: List[Dict[str, Any]] = None,
         values: List[Any] = None,
     ):
-        # The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+        # The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.
         self.rows = rows
-        # The list of available values summarized by product specification name.
+        # The list of available values summarized by item specification name.
         self.specs = specs
         # The list of distinct values for the specified field.
         self.values = values

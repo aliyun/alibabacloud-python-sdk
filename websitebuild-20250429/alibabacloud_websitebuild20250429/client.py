@@ -158,22 +158,24 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.distinct_field):
             query['DistinctField'] = request.distinct_field
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.group_by_shrink):
-            query['GroupBy'] = request.group_by_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
-        if not DaraCore.is_null(request.metrics_shrink):
-            query['Metrics'] = request.metrics_shrink
         if not DaraCore.is_null(request.mode):
             query['Mode'] = request.mode
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            body['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.metrics_shrink):
+            body['Metrics'] = request.metrics_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'AggregateAppDatabaseRecords',
@@ -210,22 +212,24 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.distinct_field):
             query['DistinctField'] = request.distinct_field
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.group_by_shrink):
-            query['GroupBy'] = request.group_by_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
-        if not DaraCore.is_null(request.metrics_shrink):
-            query['Metrics'] = request.metrics_shrink
         if not DaraCore.is_null(request.mode):
             query['Mode'] = request.mode
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.group_by_shrink):
+            body['GroupBy'] = request.group_by_shrink
+        if not DaraCore.is_null(request.metrics_shrink):
+            body['Metrics'] = request.metrics_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'AggregateAppDatabaseRecords',
@@ -604,20 +608,22 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.expected_revisions_shrink):
-            query['ExpectedRevisions'] = request.expected_revisions_shrink
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.ids_shrink):
-            query['Ids'] = request.ids_shrink
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
-        if not DaraCore.is_null(request.patch_shrink):
-            query['Patch'] = request.patch_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.expected_revisions_shrink):
+            body['ExpectedRevisions'] = request.expected_revisions_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.ids_shrink):
+            body['Ids'] = request.ids_shrink
+        if not DaraCore.is_null(request.patch_shrink):
+            body['Patch'] = request.patch_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'BatchUpdateAppDatabaseRecords',
@@ -654,20 +660,22 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.expected_revisions_shrink):
-            query['ExpectedRevisions'] = request.expected_revisions_shrink
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.ids_shrink):
-            query['Ids'] = request.ids_shrink
         if not DaraCore.is_null(request.limit):
             query['Limit'] = request.limit
-        if not DaraCore.is_null(request.patch_shrink):
-            query['Patch'] = request.patch_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.expected_revisions_shrink):
+            body['ExpectedRevisions'] = request.expected_revisions_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.ids_shrink):
+            body['Ids'] = request.ids_shrink
+        if not DaraCore.is_null(request.patch_shrink):
+            body['Patch'] = request.patch_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'BatchUpdateAppDatabaseRecords',
@@ -718,12 +726,14 @@ class Client(OpenApiClient):
             query['Limit'] = request.limit
         if not DaraCore.is_null(request.on_existing):
             query['OnExisting'] = request.on_existing
-        if not DaraCore.is_null(request.records_shrink):
-            query['Records'] = request.records_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.records_shrink):
+            body['Records'] = request.records_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'BatchUpsertAppDatabaseRecords',
@@ -760,12 +770,14 @@ class Client(OpenApiClient):
             query['Limit'] = request.limit
         if not DaraCore.is_null(request.on_existing):
             query['OnExisting'] = request.on_existing
-        if not DaraCore.is_null(request.records_shrink):
-            query['Records'] = request.records_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.records_shrink):
+            body['Records'] = request.records_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'BatchUpsertAppDatabaseRecords',
@@ -1864,12 +1876,14 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
-        if not DaraCore.is_null(request.record_shrink):
-            query['Record'] = request.record_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.record_shrink):
+            body['Record'] = request.record_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'CreateAppDatabaseRecord',
@@ -1902,12 +1916,14 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
-        if not DaraCore.is_null(request.record_shrink):
-            query['Record'] = request.record_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.record_shrink):
+            body['Record'] = request.record_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'CreateAppDatabaseRecord',
@@ -5098,18 +5114,20 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
-        if not DaraCore.is_null(request.include_shrink):
-            query['Include'] = request.include_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.include_deleted_children):
             query['IncludeDeletedChildren'] = request.include_deleted_children
-        if not DaraCore.is_null(request.lookup_key_shrink):
-            query['LookupKey'] = request.lookup_key_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.include_shrink):
+            body['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.lookup_key_shrink):
+            body['LookupKey'] = request.lookup_key_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'GetAppDatabaseRecord',
@@ -5144,18 +5162,20 @@ class Client(OpenApiClient):
             query['BizId'] = request.biz_id
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
-        if not DaraCore.is_null(request.include_shrink):
-            query['Include'] = request.include_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.include_deleted_children):
             query['IncludeDeletedChildren'] = request.include_deleted_children
-        if not DaraCore.is_null(request.lookup_key_shrink):
-            query['LookupKey'] = request.lookup_key_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.include_shrink):
+            body['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.lookup_key_shrink):
+            body['LookupKey'] = request.lookup_key_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'GetAppDatabaseRecord',
@@ -12048,32 +12068,34 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.cursor_shrink):
-            query['Cursor'] = request.cursor_shrink
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.include_shrink):
-            query['Include'] = request.include_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.include_deleted_children):
             query['IncludeDeletedChildren'] = request.include_deleted_children
         if not DaraCore.is_null(request.need_total):
             query['NeedTotal'] = request.need_total
-        if not DaraCore.is_null(request.order_by_shrink):
-            query['OrderBy'] = request.order_by_shrink
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.pagination_mode):
             query['PaginationMode'] = request.pagination_mode
-        if not DaraCore.is_null(request.select_shrink):
-            query['Select'] = request.select_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.cursor_shrink):
+            body['Cursor'] = request.cursor_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.include_shrink):
+            body['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.order_by_shrink):
+            body['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.select_shrink):
+            body['Select'] = request.select_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'QueryAppDatabaseRecords',
@@ -12112,32 +12134,34 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.cursor_shrink):
-            query['Cursor'] = request.cursor_shrink
-        if not DaraCore.is_null(request.filters_shrink):
-            query['Filters'] = request.filters_shrink
-        if not DaraCore.is_null(request.include_shrink):
-            query['Include'] = request.include_shrink
         if not DaraCore.is_null(request.include_deleted):
             query['IncludeDeleted'] = request.include_deleted
         if not DaraCore.is_null(request.include_deleted_children):
             query['IncludeDeletedChildren'] = request.include_deleted_children
         if not DaraCore.is_null(request.need_total):
             query['NeedTotal'] = request.need_total
-        if not DaraCore.is_null(request.order_by_shrink):
-            query['OrderBy'] = request.order_by_shrink
         if not DaraCore.is_null(request.page):
             query['Page'] = request.page
         if not DaraCore.is_null(request.page_size):
             query['PageSize'] = request.page_size
         if not DaraCore.is_null(request.pagination_mode):
             query['PaginationMode'] = request.pagination_mode
-        if not DaraCore.is_null(request.select_shrink):
-            query['Select'] = request.select_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.cursor_shrink):
+            body['Cursor'] = request.cursor_shrink
+        if not DaraCore.is_null(request.filters_shrink):
+            body['Filters'] = request.filters_shrink
+        if not DaraCore.is_null(request.include_shrink):
+            body['Include'] = request.include_shrink
+        if not DaraCore.is_null(request.order_by_shrink):
+            body['OrderBy'] = request.order_by_shrink
+        if not DaraCore.is_null(request.select_shrink):
+            body['Select'] = request.select_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'QueryAppDatabaseRecords',
@@ -14894,24 +14918,26 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.category_ids_shrink):
-            query['CategoryIds'] = request.category_ids_shrink
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.expected_revision):
             query['ExpectedRevision'] = request.expected_revision
         if not DaraCore.is_null(request.external_sync_key):
             query['ExternalSyncKey'] = request.external_sync_key
-        if not DaraCore.is_null(request.product_shrink):
-            query['Product'] = request.product_shrink
         if not DaraCore.is_null(request.product_id):
             query['ProductId'] = request.product_id
-        if not DaraCore.is_null(request.skus_shrink):
-            query['Skus'] = request.skus_shrink
         if not DaraCore.is_null(request.sync_mode):
             query['SyncMode'] = request.sync_mode
+        body = {}
+        if not DaraCore.is_null(request.category_ids_shrink):
+            body['CategoryIds'] = request.category_ids_shrink
+        if not DaraCore.is_null(request.product_shrink):
+            body['Product'] = request.product_shrink
+        if not DaraCore.is_null(request.skus_shrink):
+            body['Skus'] = request.skus_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'SaveAppProductAtomic',
@@ -14946,24 +14972,26 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.biz_id):
             query['BizId'] = request.biz_id
-        if not DaraCore.is_null(request.category_ids_shrink):
-            query['CategoryIds'] = request.category_ids_shrink
         if not DaraCore.is_null(request.client_token):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.expected_revision):
             query['ExpectedRevision'] = request.expected_revision
         if not DaraCore.is_null(request.external_sync_key):
             query['ExternalSyncKey'] = request.external_sync_key
-        if not DaraCore.is_null(request.product_shrink):
-            query['Product'] = request.product_shrink
         if not DaraCore.is_null(request.product_id):
             query['ProductId'] = request.product_id
-        if not DaraCore.is_null(request.skus_shrink):
-            query['Skus'] = request.skus_shrink
         if not DaraCore.is_null(request.sync_mode):
             query['SyncMode'] = request.sync_mode
+        body = {}
+        if not DaraCore.is_null(request.category_ids_shrink):
+            body['CategoryIds'] = request.category_ids_shrink
+        if not DaraCore.is_null(request.product_shrink):
+            body['Product'] = request.product_shrink
+        if not DaraCore.is_null(request.skus_shrink):
+            body['Skus'] = request.skus_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'SaveAppProductAtomic',
@@ -16454,12 +16482,14 @@ class Client(OpenApiClient):
             query['ExpectedRevision'] = request.expected_revision
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
-        if not DaraCore.is_null(request.patch_shrink):
-            query['Patch'] = request.patch_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.patch_shrink):
+            body['Patch'] = request.patch_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'UpdateAppDatabaseRecord',
@@ -16494,12 +16524,14 @@ class Client(OpenApiClient):
             query['ExpectedRevision'] = request.expected_revision
         if not DaraCore.is_null(request.id):
             query['Id'] = request.id
-        if not DaraCore.is_null(request.patch_shrink):
-            query['Patch'] = request.patch_shrink
         if not DaraCore.is_null(request.table):
             query['Table'] = request.table
+        body = {}
+        if not DaraCore.is_null(request.patch_shrink):
+            body['Patch'] = request.patch_shrink
         req = open_api_util_models.OpenApiRequest(
-            query = Utils.query(query)
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
         )
         params = open_api_util_models.Params(
             action = 'UpdateAppDatabaseRecord',

@@ -85,15 +85,15 @@ class QueryAppDatabaseRecordsResponseBodyData(DaraModel):
     ):
         # Indicates whether a next page exists.
         self.has_more = has_more
-        # The list of records on the current page. An empty list is returned if no records match the conditions.
+        # The list of records on the current page. An empty list is returned if no records match.
         self.items = items
-        # The cursor returned when a next page exists. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
+        # The cursor returned when a next page exists. The cursor includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
         self.next_cursor = next_cursor
-        # The current page number. This parameter is returned only for offset pagination.
+        # The current page number. This field is returned only for standard pagination.
         self.page = page
-        # The number of records per page used in the current query.
+        # The number of records per page used in this query.
         self.page_size = page_size
-        # The total number of records that match the conditions. This parameter may not be returned if the total count is not requested.
+        # The total number of records that meet the conditions. This field may not be returned if the total count is not requested.
         self.total = total
 
     def validate(self):
