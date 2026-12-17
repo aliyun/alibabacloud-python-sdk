@@ -73,7 +73,7 @@ class GetMezzanineInfoResponseBodyMezzanine(DaraModel):
         self.audio_stream_list = audio_stream_list
         # The bitrate of the file. Unit: Kbps.
         self.bitrate = bitrate
-        # The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         self.creation_time = creation_time
         # The file duration. Unit: seconds.
         self.duration = duration
@@ -87,26 +87,26 @@ class GetMezzanineInfoResponseBodyMezzanine(DaraModel):
         self.fps = fps
         # The height of the file. Unit: pixels.
         self.height = height
-        # The output URL type. Valid values:
+        # The type of the output URL. Valid values:
         # 
         # - **oss**: the back-to-origin URL.
         # - **cdn** (default): the accelerated URL.
         # 
-        # > Only OSS URLs for MP4 playback are supported.
+        # > Only OSS URLs for MP4 files are supported.
         self.output_type = output_type
         # The preprocessing status. Valid values:
         # 
-        # - **UnPreprocess**: Not preprocessed.
-        # - **Preprocessing**: Being preprocessed.
-        # - **PreprocessSucceed**: Preprocessed.
-        # - **PreprocessFailed**: Preprocessing failed.
+        # - **UnPreprocess**: The file is not preprocessed.
+        # - **Preprocessing**: The file is being preprocessed.
+        # - **PreprocessSucceed**: The file is preprocessed.
+        # - **PreprocessFailed**: The file fails to be preprocessed.
         self.preprocess_status = preprocess_status
         # The expiration time of the media asset restoration.
         self.restore_expiration = restore_expiration
-        # The media asset restoration status. Valid values:
+        # The restoration status of the media asset. Valid values:
         # - **Processing**: Restoring.
         # - **Success**: Restored.
-        # - **Failed**: Restoration failed.
+        # - **Failed**: The restoration failed.
         self.restore_status = restore_status
         # The file size. Unit: bytes.
         self.size = size
@@ -117,13 +117,13 @@ class GetMezzanineInfoResponseBodyMezzanine(DaraModel):
         # - **UploadFail**: The file fails to be uploaded.
         # - **Deleted**: The file is deleted.
         self.status = status
-        # The media asset storage class. Valid values:
+        # The storage class of the media asset. Valid values:
         # 
         # - **Standard**: Standard.
-        # - **IA**: Infrequent Access for media assets.
+        # - **IA**: Infrequent access for media assets.
         # - **Archive**: Archive for media assets.
         # - **ColdArchive**: Cold Archive for media assets.
-        # - **SourceIA**: Infrequent Access for source files.
+        # - **SourceIA**: Infrequent access for source files.
         # - **SourceArchive**: Archive for source files.
         # - **SourceColdArchive**: Cold Archive for source files.
         # - **Changing**: The storage class of the media asset is being changed.
@@ -313,7 +313,7 @@ class GetMezzanineInfoResponseBodyMezzanineVideoStreamList(DaraModel):
         self.avg_fps = avg_fps
         # The bitrate of the file. Unit: Kbps.
         self.bitrate = bitrate
-        # The long name of the codec format.
+        # The full name of the codec format.
         self.codec_long_name = codec_long_name
         # The short name of the codec format.
         self.codec_name = codec_name
@@ -351,7 +351,7 @@ class GetMezzanineInfoResponseBodyMezzanineVideoStreamList(DaraModel):
         self.rotate = rotate
         # The sample aspect ratio.
         self.sar = sar
-        # The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         self.start_time = start_time
         # The time base.
         self.timebase = timebase
@@ -545,7 +545,7 @@ class GetMezzanineInfoResponseBodyMezzanineAudioStreamList(DaraModel):
         self.channel_layout = channel_layout
         # The number of sound channels.
         self.channels = channels
-        # The long name of the codec format.
+        # The full name of the codec format.
         self.codec_long_name = codec_long_name
         # The short name of the codec format.
         self.codec_name = codec_name
@@ -567,7 +567,7 @@ class GetMezzanineInfoResponseBodyMezzanineAudioStreamList(DaraModel):
         self.sample_fmt = sample_fmt
         # The sample rate.
         self.sample_rate = sample_rate
-        # The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         self.start_time = start_time
         # The time base.
         self.timebase = timebase

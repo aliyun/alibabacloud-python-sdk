@@ -17,40 +17,40 @@ class SubmitEditMediaManifestJobRequest(DaraModel):
         video_id: str = None,
         video_tracks: str = None,
     ):
-        # The list of audio tracks to be added. The value is a JSON string array. Each element contains the following fields:
+        # The list of audio tracks to add, specified as a JSON string array. Each element contains the following fields:
         # - **Language**: the language identifier of the audio track.
         # - **Name**: the display name of the track. If this field is not specified, the default value is audio-{Language}.
-        # - **AudioUrl**: the URL of the audio file, which is an OSS object URL.
+        # - **AudioUrl**: the URL of the audio file, which is an OSS file URL.
         self.audio_tracks = audio_tracks
         # The job ID of the target AUTO stream.
         # 
         # This parameter is required.
         self.auto_stream_job_id = auto_stream_job_id
-        # The output configuration. The value is a JSON string. It contains the following fields:
-        # - **OutputDir**: the output directory. By default, this field is set to the same directory as the source manifest.
+        # The output configuration, specified as a JSON string. It contains the following fields:
+        # - **OutputDir**: the output directory. The default value is the same directory as the source manifest.
         # - **ManifestName**: the file name of the output master playlist. Default value: master. The .m3u8 extension is not allowed.
         self.output_config = output_config
-        # The configuration of tracks to be removed. The value is a JSON string. It contains the following fields:
+        # The configuration of tracks to remove, specified as a JSON string. It contains the following fields:
         # - **AudioLanguages**: the list of audio language identifiers for which the entire audio tracks are to be removed.
         # - **SubtitleLanguages**: the list of subtitle language identifiers for which the entire subtitle tracks are to be removed.
         self.remove_tracks = remove_tracks
-        # The list of subtitle tracks to be added. The value is a JSON string array. Each element contains the following fields:
+        # The list of subtitle tracks to add, specified as a JSON string array. Each element contains the following fields:
         # - **Language**: the language identifier of the subtitle track. If this field is not specified, the subtitle track is ignored.
-        # - **SubtitleUrl**: the URL of the subtitle file in WebVTT format, which is an OSS object URL.
+        # - **SubtitleUrl**: the URL of the subtitle file (WebVTT), which is an OSS file URL.
         self.subtitles = subtitles
-        # The manifest editing template ID, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
+        # The ID of the manifest editing template, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
         # 
         # This parameter is required.
         self.template_id = template_id
         # The custom pass-through data.
         self.user_data = user_data
-        # **The target video ID**, used for authentication isolation and consistency verification.
+        # The **target video ID** used for authentication isolation and consistency verification.
         # 
         # This parameter is required.
         self.video_id = video_id
-        # The list of video tracks to be added. The value is a JSON string array. Each element contains the following fields:
+        # The list of video tracks to add, specified as a JSON string array. Each element contains the following fields:
         # - **Name**: the display name of the track. If this field is not specified, the video track is ignored.
-        # - **VideoUrl**: the URL of the video stream manifest file, which is an OSS object URL.
+        # - **VideoUrl**: the URL of the video stream manifest file, which is an OSS file URL.
         self.video_tracks = video_tracks
 
     def validate(self):

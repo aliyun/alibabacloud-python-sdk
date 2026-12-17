@@ -10,15 +10,15 @@ class BatchGetMediaInfosRequest(DaraModel):
         media_ids: str = None,
         reference_ids: str = None,
     ):
-        # The media asset IDs, namely the audio or video IDs (VideoId). Separate multiple IDs with commas (,). A maximum of 20 IDs are supported. You can obtain the IDs by using one of the following methods:
+        # The media asset IDs, which are the audio or video IDs (VideoId). Separate multiple IDs with commas (,). You can specify up to 20 IDs. You can obtain the IDs by using one of the following methods:
         # 
-        # - For audio or video files uploaded through the console, log on to the ApsaraVideo VOD console and choose Media Library > Audio/Video to view the audio or video IDs.
-        # - When you call the operation to obtain the upload URL and credential for an audio or video file, the ID is the value of the VideoId response parameter.
-        # - After an audio or video file is uploaded, you can call the operation to search for media asset information. The ID is the value of the VideoId response parameter.
+        # - For audio and video files uploaded in the console, log on to the ApsaraVideo VOD console and choose Media Assets > Audio and Video to view the audio or video IDs.
+        # - When you call the operation to obtain the upload URL and credential for an audio or video file, the value of the VideoId response parameter is the media asset ID.
+        # - After an audio or video file is uploaded, you can call the operation for searching media asset information to query the ID. The value of the VideoId response parameter is the media asset ID.
         # 
         # This parameter is required.
         self.media_ids = media_ids
-        # The custom ID list. It consists of one or more custom IDs. Separate multiple IDs with commas (,). A maximum of 20 IDs are supported.
+        # The list of custom IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.
         self.reference_ids = reference_ids
 
     def validate(self):

@@ -18,15 +18,15 @@ class ListManifestEditTemplateResponseBody(DaraModel):
     ):
         # The maximum number of entries returned for the current request.
         self.max_results = max_results
-        # The position returned by the current call. An empty value indicates that all data has been retrieved.
+        # The position to which the current call returns. An empty value indicates that all data has been retrieved.
         # 
         # This parameter is required.
         self.next_token = next_token
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The list of ManifestEdit templates.
         self.template_list = template_list
-        # The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+        # The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
         self.total_count = total_count
 
     def validate(self):
@@ -93,15 +93,15 @@ class ListManifestEditTemplateResponseBodyTemplateList(DaraModel):
     ):
         # The application ID. Default value: **app-1000000**. For more information, see [Multiple applications](https://help.aliyun.com/document_detail/113600.html).
         self.app_id = app_id
-        # The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The creation time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         self.creation_time = creation_time
-        # The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        # The modification time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         self.modify_time = modify_time
         # The name of the track template group.
         self.name = name
-        # The template status. A value of **1** indicates enabled, and a value of **0** indicates disabled.
+        # The status of the template. Valid values: **1** (enabled) and **0** (disabled).
         self.status = status
-        # The ManifestEdit template ID.
+        # The ID of the ManifestEdit template.
         self.template_id = template_id
 
     def validate(self):

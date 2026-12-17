@@ -59,7 +59,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJob(DaraModel):
         status: str = None,
         type: str = None,
     ):
-        # The job error code. Check this field when the job status is fail.
+        # The job error code. This field is applicable when the status is fail.
         self.code = code
         # The end time of the job. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
         self.complete_time = complete_time
@@ -71,12 +71,12 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJob(DaraModel):
         self.job_id = job_id
         # The video ID.
         self.media_id = media_id
-        # The job error message. Check this field when the job status is fail.
+        # The job error message. This field is applicable when the status is fail.
         self.message = message
         # The job status. Valid values:
         # 
-        # - **success**: Succeeded.
-        # - **fail**: Failed.
+        # - **success**: Success.
+        # - **fail**: Failure.
         # - **init**: Initialized.
         # - **processing**: Processing.
         self.status = status
@@ -184,10 +184,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobData(DaraModel):
         # - **audio**: Audio anti-spam.
         # - **normal**: Normal.
         self.label = label
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
         # The text review result.
@@ -294,7 +294,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult(DaraModel):
     ):
         # The ad review result.
         self.ad_result = ad_result
-        # The GreenEnhanced moderation result.
+        # The moderation result of the GreenEnhanced route.
         self.green_enhanced_result = green_enhanced_result
         # The review result category. Valid values:
         # - **porn**: Pornographic content.
@@ -308,12 +308,12 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult(DaraModel):
         self.live_result = live_result
         # The logo moderation result.
         self.logo_result = logo_result
-        # The pornography detection result.
+        # The pornography detection review result.
         self.porn_result = porn_result
-        # The video review suggestion. Valid values:
+        # The video review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
         # The terrorist and political content review result.
@@ -422,9 +422,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResult(
         # - **weapon**: Weapon.
         # - **politics**: Political content.
         # - **violence**: Violence.
-        # - **crowd**: Crowd.
+        # - **crowd**: Crowd gathering.
         # - **parade**: Parade.
-        # - **carcrash**: Car crash.
+        # - **carcrash**: Car crash scene.
         # - **flag**: Flag.
         # - **location**: Landmark.
         # - **others**: Others.
@@ -434,10 +434,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResult(
         # The terrorist and political content review suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
-        # The information about the video snapshots with the highest scores for the hit label.
+        # The information about the video snapshots with the highest scores under the hit label.
         self.top_list = top_list
 
     def validate(self):
@@ -525,9 +525,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultT
         # - **weapon**: Weapon.
         # - **politics**: Political content.
         # - **violence**: Violence.
-        # - **crowd**: Crowd.
+        # - **crowd**: Crowd gathering.
         # - **parade**: Parade.
-        # - **carcrash**: Car crash.
+        # - **carcrash**: Car crash scene.
         # - **flag**: Flag.
         # - **location**: Landmark.
         # - **others**: Others.
@@ -594,9 +594,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultC
         # - **weapon**: Weapon.
         # - **politics**: Political content.
         # - **violence**: Violence.
-        # - **crowd**: Crowd.
+        # - **crowd**: Crowd gathering.
         # - **parade**: Parade.
-        # - **carcrash**: Car crash.
+        # - **carcrash**: Car crash scene.
         # - **flag**: Flag.
         # - **location**: Landmark.
         # - **others**: Others.
@@ -642,7 +642,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult(DaraM
         self.average_score = average_score
         # The categories of the review results and the number of video snapshots for each category.
         self.counter_list = counter_list
-        # The pornography detection result. Valid values:
+        # The pornography detection review result. Valid values:
         # 
         # - **porn**: Pornographic.
         # - **sexy**: Sexy.
@@ -650,13 +650,13 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult(DaraM
         self.label = label
         # The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
         self.max_score = max_score
-        # The pornography detection suggestion. Valid values:
+        # The pornography detection review suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
-        # The information about the video snapshots with the highest scores for the hit label.
+        # The information about the video snapshots with the highest scores under the hit label.
         self.top_list = top_list
 
     def validate(self):
@@ -734,7 +734,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopLis
         timestamp: str = None,
         url: str = None,
     ):
-        # The pornography detection result. Valid values:
+        # The pornography detection review result. Valid values:
         # 
         # - **porn**: Pornographic.
         # - **sexy**: Sexy.
@@ -793,7 +793,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCounte
     ):
         # The number of video snapshots.
         self.count = count
-        # The pornography detection result. Valid values:
+        # The pornography detection review result. Valid values:
         # 
         # - **porn**: Pornographic.
         # - **sexy**: Sexy.
@@ -838,21 +838,21 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult(DaraM
     ):
         # The average score of the video snapshots that hit the label.
         self.average_score = average_score
-        # The moderation categories and the number of video snapshots for each category.
+        # The categories of the moderation result and the number of video snapshots for each category.
         self.counter_list = counter_list
-        # The logo moderation category. Valid values:
+        # The category of the logo moderation result. Valid values:
         # - **normal**: normal
-        # - **TV**: the image contains a regulated logo
-        # - **trademark**: the image contains a trademark
+        # - **TV**: contains a regulated logo
+        # - **trademark**: contains a trademark
         self.label = label
         # The highest score of the video snapshots that hit the label.
         self.max_score = max_score
-        # The logo moderation suggestion. Valid values:
+        # The suggestion for the logo moderation. Valid values:
         # - **block**: The content violates regulations.
-        # - **review**: The content is suspected of violating regulations.
-        # - **pass**: The content passes the moderation.
+        # - **review**: The content is suspected of a violation.
+        # - **pass**: The content passed the moderation.
         self.suggestion = suggestion
-        # The information about the video snapshots with the highest scores for the hit label.
+        # The information about the video snapshots with the highest scores under the hit label.
         self.top_list = top_list
 
     def validate(self):
@@ -930,10 +930,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopLis
         timestamp: str = None,
         url: str = None,
     ):
-        # The logo moderation category. Valid values:
+        # The category of the logo moderation result. Valid values:
         # - **normal**: normal
-        # - **TV**: the image contains a regulated logo
-        # - **trademark**: the image contains a trademark
+        # - **TV**: contains a regulated logo
+        # - **trademark**: contains a trademark
         self.label = label
         # The score of the video snapshot that hits the label.
         self.score = score
@@ -988,10 +988,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCounte
     ):
         # The number of video snapshots.
         self.count = count
-        # The logo moderation category. Valid values:
+        # The category of the logo moderation result. Valid values:
         # - **normal**: normal
-        # - **TV**: the image contains a regulated logo
-        # - **trademark**: the image contains a trademark
+        # - **TV**: contains a regulated logo
+        # - **trademark**: contains a trademark
         self.label = label
 
     def validate(self):
@@ -1032,23 +1032,23 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResult(DaraM
     ):
         # The average score of the moderation result.
         self.average_score = average_score
-        # The moderation categories and the number of video snapshots for each category.
+        # The categories of the moderation result and the number of video snapshots for each category.
         self.counter_list = counter_list
-        # The moderation category. Valid values:
+        # The category of the moderation result. Valid values:
         # - **normal**: normal
-        # - **meaningless**: the image contains no content, such as a black or white screen
+        # - **meaningless**: no content in the image, such as a black or white screen
         # - **PIP**: Picture-in-Picture (PiP)
         # - **smoking**: smoking
-        # - **drivelive**: live streaming inside a vehicle
+        # - **drivelive**: in-car live streaming
         self.label = label
         # The highest review score.
         self.max_score = max_score
-        # The moderation suggestion. Valid values:
+        # The suggestion for the moderation result. Valid values:
         # - **block**: The content violates regulations.
-        # - **review**: The content is suspected of violating regulations.
-        # - **pass**: The content passes the moderation.
+        # - **review**: The content is suspected of a violation.
+        # - **pass**: The content passed the moderation.
         self.suggestion = suggestion
-        # The information about the video snapshots with the highest scores for the hit label.
+        # The information about the video snapshots with the highest scores under the hit label.
         self.top_list = top_list
 
     def validate(self):
@@ -1126,12 +1126,12 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopLis
         timestamp: str = None,
         url: str = None,
     ):
-        # The moderation category. Valid values:
+        # The category of the moderation result. Valid values:
         # - **normal**: normal
-        # - **meaningless**: the image contains no content, such as a black or white screen
+        # - **meaningless**: no content in the image, such as a black or white screen
         # - **PIP**: Picture-in-Picture (PiP)
         # - **smoking**: smoking
-        # - **drivelive**: live streaming inside a vehicle
+        # - **drivelive**: in-car live streaming
         self.label = label
         # The score of the video snapshot that hits the label.
         self.score = score
@@ -1186,12 +1186,12 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCounte
     ):
         # The number of video snapshots.
         self.count = count
-        # The moderation category. Valid values:
+        # The category of the moderation result. Valid values:
         # - **normal**: normal
-        # - **meaningless**: the image contains no content, such as a black or white screen
+        # - **meaningless**: no content in the image, such as a black or white screen
         # - **PIP**: Picture-in-Picture (PiP)
         # - **smoking**: smoking
-        # - **drivelive**: live streaming inside a vehicle
+        # - **drivelive**: in-car live streaming
         self.label = label
 
     def validate(self):
@@ -1232,15 +1232,15 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedRes
     ):
         # The average confidence score of the hit frames. This parameter is not returned if no frames are hit.
         self.average_score = average_score
-        # The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).
+        # The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.
         self.counter_list = counter_list
-        # The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.
+        # The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.
         self.label = label
         # The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.
         self.max_score = max_score
         # The image moderation conclusion, which is mapped from frameResult.riskLevel: high to block, medium or low to review, and none to pass.
         self.suggestion = suggestion
-        # The details of the hit frames, sorted in descending order of confidence score.
+        # The details of the hit frames, sorted by confidence score in descending order.
         self.top_list = top_list
 
     def validate(self):
@@ -1318,9 +1318,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedRes
         timestamp: str = None,
         url: str = None,
     ):
-        # The moderation category.
+        # The category of the moderation result.
         self.label = label
-        # The confidence score of the video snapshot that hits the label.
+        # The confidence score of the video snapshot that hit the label.
         self.score = score
         # The position of the video snapshot in the video.
         self.timestamp = timestamp
@@ -1371,9 +1371,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedRes
         count: int = None,
         label: str = None,
     ):
-        # The number of video frames that correspond to the label.
+        # The number of video frames for the corresponding tag.
         self.count = count
-        # The moderation result label.
+        # The category of the moderation result.
         self.label = label
 
     def validate(self):
@@ -1431,13 +1431,13 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult(DaraMod
         self.label = label
         # The highest review score.
         self.max_score = max_score
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
-        # The information about the video snapshots with the highest scores for the hit label.
+        # The information about the video snapshots with the highest scores under the hit label.
         self.top_list = top_list
 
     def validate(self):
@@ -1637,7 +1637,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult(DaraModel):
         # - **spam**: Spam content.
         # - **ad**: Ad.
         # - **abuse**: Abuse.
-        # - **flood**: Flooding.
+        # - **flood**: Spam flooding.
         # - **contraband**: Contraband.
         # - **meaningless**: Meaningless.
         # - **normal**: Normal.
@@ -1646,10 +1646,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult(DaraModel):
         self.scene = scene
         # The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
         self.score = score
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
         # The text categorization. Valid value: **title** (title).
@@ -1725,10 +1725,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResult(DaraModel):
         self.label = label
         # The image review result details.
         self.result = result
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
         # The image category. Valid value: **cover** (thumbnail).
@@ -1814,9 +1814,9 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult(DaraModel
         # - **weapon**: Weapon.
         # - **politics**: Political content.
         # - **violence**: Violence.
-        # - **crowd**: Crowd.
+        # - **crowd**: Crowd gathering.
         # - **parade**: Parade.
-        # - **carcrash**: Car crash.
+        # - **carcrash**: Car crash scene.
         # - **flag**: Flag.
         # - **location**: Landmark.
         # - **others**: Others.
@@ -1844,7 +1844,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult(DaraModel
         # 
         # When the scene is **logo**, valid values:
         # - **normal**: Normal.
-        # - **TV**: Regulated logo included.
+        # - **TV**: Controlled logo included.
         # - **trademark**: Trademark included.
         self.label = label
         # The review scene. Valid values:
@@ -1857,10 +1857,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult(DaraModel
         self.scene = scene
         # The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
         self.score = score
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
 
@@ -1919,7 +1919,7 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult(DaraModel):
         # - **terrorism**: Terrorist content.
         # - **abuse**: Abuse.
         # - **porn**: Pornographic content.
-        # - **flood**: Flooding.
+        # - **flood**: Spam flooding.
         # - **contraband**: Contraband.
         # - **meaningless**: Meaningless.
         self.label = label
@@ -1927,10 +1927,10 @@ class GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult(DaraModel):
         self.scene = scene
         # The result score.
         self.score = score
-        # The review suggestion. Valid values:
+        # The review result suggestion. Valid values:
         # 
         # - **block**: Violation.
-        # - **review**: Suspected violation.
+        # - **review**: Suspected.
         # - **pass**: Passed.
         self.suggestion = suggestion
 

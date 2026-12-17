@@ -15,7 +15,8 @@ class GetEditingProjectMaterialsRequest(DaraModel):
         resource_owner_id: str = None,
         type: str = None,
     ):
-        # The material type. Valid values:
+        # The type of the material. Valid values:
+        # 
         # - **video**: video
         # - **audio**: audio-only
         # - **image**: image
@@ -23,14 +24,15 @@ class GetEditingProjectMaterialsRequest(DaraModel):
         self.owner_account = owner_account
         self.owner_id = owner_id
         # The ID of the online editing project. You can obtain the ID by using one of the following methods:
-        # - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production center** > **Video editing**, and view the ID.
-        # - The value of the ProjectId response parameter returned when you create a project by calling the **Create an online editing project** operation.
+        # - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production Center** > **video editing**, and view the ID.
+        # - The value of the ProjectId response parameter returned when you call the **Create an online editing project** operation.
         # 
         # This parameter is required.
         self.project_id = project_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The material type. Valid values:
+        # The type of the material. Valid values:
+        # 
         # - **video**: video
         # - **audio**: audio-only
         self.type = type

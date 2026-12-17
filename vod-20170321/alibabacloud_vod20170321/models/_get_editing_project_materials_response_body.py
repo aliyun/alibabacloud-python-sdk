@@ -14,7 +14,7 @@ class GetEditingProjectMaterialsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.material_list = material_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

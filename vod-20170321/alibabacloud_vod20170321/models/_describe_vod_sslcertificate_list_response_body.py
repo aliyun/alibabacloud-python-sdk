@@ -57,9 +57,9 @@ class DescribeVodSSLCertificateListResponseBodyCertificateListModel(DaraModel):
         self.cert_list = cert_list
         # The number of certificates.
         self.count = count
-        # The current page number. The start value is 1. Default value: 1.
+        # The current page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The page size. Valid values: any integer from 1 to 1000.
+        # The number of entries per page. Valid values: any integer from 1 to 1000.
         self.page_size = page_size
 
     def validate(self):

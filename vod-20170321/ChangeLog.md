@@ -1,3 +1,7 @@
+2026-12-17 Version: 3.14.1
+- Update API SetDefaultTranscodeTemplateGroup: add request parameters AppId.
+
+
 2026-11-25 Version: 3.13.0
 - Generated python 2017-03-21 for vod.
 

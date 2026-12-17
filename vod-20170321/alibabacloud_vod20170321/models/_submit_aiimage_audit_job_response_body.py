@@ -10,7 +10,7 @@ class SubmitAIImageAuditJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The image review task ID.
+        # The ID of the image review task.
         self.job_id = job_id
         # The request ID.
         self.request_id = request_id

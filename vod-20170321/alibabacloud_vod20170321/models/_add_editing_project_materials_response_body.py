@@ -91,19 +91,19 @@ class AddEditingProjectMaterialsResponseBodyMaterialList(DaraModel):
         self.material_id = material_id
         # The type of the media asset. Valid values:
         # 
-        # - **video**: video
-        # - **audio**: audio-only
-        # - **image**: image
+        # - **video**: video.
+        # - **audio**: audio-only.
+        # - **image**: image.
         self.material_type = material_type
         # The time when the media asset was updated. The time follows the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format. The time is displayed in UTC.
         self.modify_time = modify_time
         # The file size.
         self.size = size
-        # The array of snapshot URLs for the media asset.
+        # The URLs of the media asset snapshots.
         self.snapshots = snapshots
-        # The sprite configuration.
+        # The sprite configurations.
         self.sprite_config = sprite_config
-        # The array of sprite URLs for the media asset.
+        # The URLs of the media asset sprites.
         self.sprites = sprites
         # The status of the media asset. Valid values:
         # 

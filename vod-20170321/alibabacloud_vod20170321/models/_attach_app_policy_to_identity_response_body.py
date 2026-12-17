@@ -13,7 +13,7 @@ class AttachAppPolicyToIdentityResponseBody(DaraModel):
         non_exist_policy_names: List[str] = None,
         request_id: str = None,
     ):
-        # The Policy Name of the failed policy.
+        # The failed policy names.
         self.failed_policy_names = failed_policy_names
         # The list of non-existent policy names.
         self.non_exist_policy_names = non_exist_policy_names

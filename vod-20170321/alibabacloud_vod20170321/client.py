@@ -516,6 +516,92 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.add_manifest_edit_template_with_options_async(request, runtime)
 
+    def add_media_convert_template_group_with_options(
+        self,
+        request: main_models.AddMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.group_config):
+            query['GroupConfig'] = request.group_config
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        if not DaraCore.is_null(request.transcode_template_list):
+            query['TranscodeTemplateList'] = request.transcode_template_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddMediaConvertTemplateGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def add_media_convert_template_group_with_options_async(
+        self,
+        request: main_models.AddMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.AddMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
+        if not DaraCore.is_null(request.group_config):
+            query['GroupConfig'] = request.group_config
+        if not DaraCore.is_null(request.name):
+            query['Name'] = request.name
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        if not DaraCore.is_null(request.transcode_template_list):
+            query['TranscodeTemplateList'] = request.transcode_template_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'AddMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.AddMediaConvertTemplateGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def add_media_convert_template_group(
+        self,
+        request: main_models.AddMediaConvertTemplateGroupRequest,
+    ) -> main_models.AddMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return self.add_media_convert_template_group_with_options(request, runtime)
+
+    async def add_media_convert_template_group_async(
+        self,
+        request: main_models.AddMediaConvertTemplateGroupRequest,
+    ) -> main_models.AddMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.add_media_convert_template_group_with_options_async(request, runtime)
+
     def add_transcode_template_group_with_options(
         self,
         request: main_models.AddTranscodeTemplateGroupRequest,
@@ -2831,6 +2917,84 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteManifestEditTemplateResponse:
         runtime = RuntimeOptions()
         return await self.delete_manifest_edit_template_with_options_async(request, runtime)
+
+    def delete_media_convert_template_group_with_options(
+        self,
+        request: main_models.DeleteMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force_del_group):
+            query['ForceDelGroup'] = request.force_del_group
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        if not DaraCore.is_null(request.transcode_template_id_list):
+            query['TranscodeTemplateIdList'] = request.transcode_template_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMediaConvertTemplateGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_media_convert_template_group_with_options_async(
+        self,
+        request: main_models.DeleteMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.force_del_group):
+            query['ForceDelGroup'] = request.force_del_group
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        if not DaraCore.is_null(request.transcode_template_id_list):
+            query['TranscodeTemplateIdList'] = request.transcode_template_id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteMediaConvertTemplateGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_media_convert_template_group(
+        self,
+        request: main_models.DeleteMediaConvertTemplateGroupRequest,
+    ) -> main_models.DeleteMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return self.delete_media_convert_template_group_with_options(request, runtime)
+
+    async def delete_media_convert_template_group_async(
+        self,
+        request: main_models.DeleteMediaConvertTemplateGroupRequest,
+    ) -> main_models.DeleteMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_media_convert_template_group_with_options_async(request, runtime)
 
     def delete_message_callback_with_options(
         self,
@@ -9358,6 +9522,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_media_audit_result_timeline_with_options_async(request, runtime)
 
+    def get_media_convert_template_group_with_options(
+        self,
+        request: main_models.GetMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMediaConvertTemplateGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_media_convert_template_group_with_options_async(
+        self,
+        request: main_models.GetMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.transcode_template_group_id):
+            query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetMediaConvertTemplateGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_media_convert_template_group(
+        self,
+        request: main_models.GetMediaConvertTemplateGroupRequest,
+    ) -> main_models.GetMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return self.get_media_convert_template_group_with_options(request, runtime)
+
+    async def get_media_convert_template_group_async(
+        self,
+        request: main_models.GetMediaConvertTemplateGroupRequest,
+    ) -> main_models.GetMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.get_media_convert_template_group_with_options_async(request, runtime)
+
     def get_media_dnaresult_with_options(
         self,
         request: main_models.GetMediaDNAResultRequest,
@@ -11464,6 +11698,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_manifest_edit_template_with_options_async(request, runtime)
 
+    def list_media_convert_template_group_with_options(
+        self,
+        request: main_models.ListMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMediaConvertTemplateGroupResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_media_convert_template_group_with_options_async(
+        self,
+        request: main_models.ListMediaConvertTemplateGroupRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListMediaConvertTemplateGroupResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListMediaConvertTemplateGroup',
+            version = '2017-03-21',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListMediaConvertTemplateGroupResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_media_convert_template_group(
+        self,
+        request: main_models.ListMediaConvertTemplateGroupRequest,
+    ) -> main_models.ListMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return self.list_media_convert_template_group_with_options(request, runtime)
+
+    async def list_media_convert_template_group_async(
+        self,
+        request: main_models.ListMediaConvertTemplateGroupRequest,
+    ) -> main_models.ListMediaConvertTemplateGroupResponse:
+        runtime = RuntimeOptions()
+        return await self.list_media_convert_template_group_with_options_async(request, runtime)
+
     def list_snapshots_with_options(
         self,
         request: main_models.ListSnapshotsRequest,
@@ -13117,6 +13425,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetDefaultTranscodeTemplateGroupResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
         if not DaraCore.is_null(request.transcode_template_group_id):
             query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
         req = open_api_util_models.OpenApiRequest(
@@ -13145,6 +13455,8 @@ class Client(OpenApiClient):
     ) -> main_models.SetDefaultTranscodeTemplateGroupResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.app_id):
+            query['AppId'] = request.app_id
         if not DaraCore.is_null(request.transcode_template_group_id):
             query['TranscodeTemplateGroupId'] = request.transcode_template_group_id
         req = open_api_util_models.OpenApiRequest(

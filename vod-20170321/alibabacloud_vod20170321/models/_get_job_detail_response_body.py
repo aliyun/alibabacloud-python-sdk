@@ -15,17 +15,17 @@ class GetJobDetailResponseBody(DaraModel):
         transcode_job_detail: main_models.GetJobDetailResponseBodyTranscodeJobDetail = None,
         workflow_task_detail: main_models.GetJobDetailResponseBodyWorkflowTaskDetail = None,
     ):
-        # The details of the AI task. This field has a value only when TaskType is AI.
+        # The detailed information about the AI task. This field has a value only when TaskType is set to AI.
         self.aijob_detail = aijob_detail
         # The task type.
         self.job_type = job_type
-        # The unique ID of the request.
+        # The unique identifier of the request.
         self.request_id = request_id
-        # The details of the snapshot task. This field has a value only when JobType is Snapshot.
+        # The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.
         self.snapshot_job_detail = snapshot_job_detail
-        # The details of the transcoding task. This field has a value only when JobType is Transcode.
+        # The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.
         self.transcode_job_detail = transcode_job_detail
-        # The details of the workflow task. This field has a value only when TaskType is Workflow.
+        # The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.
         self.workflow_task_detail = workflow_task_detail
 
     def validate(self):
@@ -116,7 +116,7 @@ class GetJobDetailResponseBodyWorkflowTaskDetail(DaraModel):
         # - Canceled: The task is canceled.
         # - Skip: The task is skipped.
         self.status = status
-        # The job ID.
+        # The task ID.
         self.task_id = task_id
         # The media asset information.
         self.task_input = task_input
@@ -213,7 +213,7 @@ class GetJobDetailResponseBodyWorkflowTaskDetailWorkflow(DaraModel):
         # - Inactive: The workflow is not activated.
         # - Deleted: The workflow is deleted.
         self.status = status
-        # The workflow type. By default, this field is not populated.
+        # The workflow type. This field is not populated by default.
         self.type = type
         # The workflow ID.
         self.workflow_id = workflow_id
@@ -292,15 +292,15 @@ class GetJobDetailResponseBodyTranscodeJobDetail(DaraModel):
         self.create_time = create_time
         # The definition.
         self.definition = definition
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
         # The task status. Valid values:
         # 
         # - Submitted: The task is submitted.
         # - Transcoding: The task is being transcoded.
-        # - TranscodeSuccess: Transcoding succeeded.
-        # - TranscodeFail: Transcoding failed.
-        # - TranscodeCancelled: Transcoding is canceled.
+        # - TranscodeSuccess: The task is transcoded.
+        # - TranscodeFail: The task failed to be transcoded.
+        # - TranscodeCancelled: The transcoding task is canceled.
         self.status = status
         # The template ID.
         self.template_id = template_id
@@ -388,7 +388,7 @@ class GetJobDetailResponseBodySnapshotJobDetail(DaraModel):
         self.complete_time = complete_time
         # The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:MM:SSZ format.
         self.create_time = create_time
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
         # The normal snapshot configuration.
         self.normal_config = normal_config
@@ -402,8 +402,8 @@ class GetJobDetailResponseBodySnapshotJobDetail(DaraModel):
         self.status = status
         # The trigger method. Valid values:
         # 
-        # - Auto: Automatically triggered by a workflow.
-        # - Manual: Manually submitted.
+        # - Auto: The task is automatically triggered by a workflow.
+        # - Manual: The task is manually submitted.
         self.trigger = trigger
         # The ID of the user who initiated the task.
         self.user_id = user_id
@@ -495,7 +495,7 @@ class GetJobDetailResponseBodyAIJobDetail(DaraModel):
         self.complete_time = complete_time
         # The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:MM:SSZ format.
         self.create_time = create_time
-        # The job ID.
+        # The task ID.
         self.job_id = job_id
         # The AI task type.
         self.job_type = job_type
@@ -513,8 +513,8 @@ class GetJobDetailResponseBodyAIJobDetail(DaraModel):
         self.template_config = template_config
         # The trigger method. Valid values:
         # 
-        # - Auto: Automatically triggered by a workflow.
-        # - Manual: Manually submitted.
+        # - Auto: The task is automatically triggered by a workflow.
+        # - Manual: The task is manually submitted.
         self.trigger = trigger
         # The ID of the user who initiated the task.
         self.user_id = user_id

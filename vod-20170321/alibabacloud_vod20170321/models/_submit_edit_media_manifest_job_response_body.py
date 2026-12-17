@@ -10,7 +10,7 @@ class SubmitEditMediaManifestJobResponseBody(DaraModel):
         manifest_edit_job_id: str = None,
         request_id: str = None,
     ):
-        # The manifest editing task ID, which is the MediaConvert pipeline task ID.
+        # The ID of the manifest editing task, which is the task ID of the MediaConvert pipeline.
         self.manifest_edit_job_id = manifest_edit_job_id
         # The request ID.
         self.request_id = request_id

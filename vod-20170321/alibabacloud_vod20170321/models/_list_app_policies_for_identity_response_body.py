@@ -67,17 +67,17 @@ class ListAppPoliciesForIdentityResponseBodyAppPolicyList(DaraModel):
     ):
         # The application ID.
         self.app_id = app_id
-        # The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+        # The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
         self.creation_time = creation_time
         # The policy description.
         self.description = description
-        # The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+        # The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
         self.modification_time = modification_time
         # The policy name.
         self.policy_name = policy_name
         # The policy type. Valid values:
-        # - **System**: system policy.
-        # - **Custom**: user-defined policy.
+        # - **System**: system policy
+        # - **Custom**: custom policy
         self.policy_type = policy_type
         # The policy value.
         self.policy_value = policy_value

@@ -15,12 +15,12 @@ class ListAppPoliciesForIdentityRequest(DaraModel):
         self.app_id = app_id
         # The identity name.
         # 
-        # - If IdentityType is set to RamUser, specify the Resource Access Management (RAM) user ID.
-        # - If IdentityType is set to RamRole, specify the role name.
+        # - If the type is RamUser, specify the RAM user ID.
+        # - If the type is RamRole, specify the role name.
         self.identity_name = identity_name
         # The identity type. Valid values:
-        # - **RamUser**: Resource Access Management (RAM) user.
-        # - **RamRole**: RAM role.
+        # - **RamUser**: RAM user
+        # - **RamRole**: RAM role
         self.identity_type = identity_type
 
     def validate(self):

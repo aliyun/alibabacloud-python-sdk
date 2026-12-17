@@ -10,11 +10,13 @@ class AddManifestEditTemplateRequest(DaraModel):
         name: str = None,
         templates: str = None,
     ):
-        # The name of the template. Spaces are allowed.
+        # The name of the track template group.
+        # 
+        # - Required.
+        # - The name must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.
         # 
         # This parameter is required.
         self.name = name
-        # The video encoding configuration, such as `{"Codec":"H.264","Bitrate":"5000000"}`.
         self.templates = templates
 
     def validate(self):

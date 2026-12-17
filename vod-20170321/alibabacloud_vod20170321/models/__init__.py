@@ -19,6 +19,9 @@ from ._add_editing_project_materials_response import AddEditingProjectMaterialsR
 from ._add_manifest_edit_template_request import AddManifestEditTemplateRequest
 from ._add_manifest_edit_template_response_body import AddManifestEditTemplateResponseBody
 from ._add_manifest_edit_template_response import AddManifestEditTemplateResponse
+from ._add_media_convert_template_group_request import AddMediaConvertTemplateGroupRequest
+from ._add_media_convert_template_group_response_body import AddMediaConvertTemplateGroupResponseBody
+from ._add_media_convert_template_group_response import AddMediaConvertTemplateGroupResponse
 from ._add_transcode_template_group_request import AddTranscodeTemplateGroupRequest
 from ._add_transcode_template_group_response_body import AddTranscodeTemplateGroupResponseBody
 from ._add_transcode_template_group_response import AddTranscodeTemplateGroupResponse
@@ -103,6 +106,9 @@ from ._delete_image_response import DeleteImageResponse
 from ._delete_manifest_edit_template_request import DeleteManifestEditTemplateRequest
 from ._delete_manifest_edit_template_response_body import DeleteManifestEditTemplateResponseBody
 from ._delete_manifest_edit_template_response import DeleteManifestEditTemplateResponse
+from ._delete_media_convert_template_group_request import DeleteMediaConvertTemplateGroupRequest
+from ._delete_media_convert_template_group_response_body import DeleteMediaConvertTemplateGroupResponseBody
+from ._delete_media_convert_template_group_response import DeleteMediaConvertTemplateGroupResponse
 from ._delete_message_callback_request import DeleteMessageCallbackRequest
 from ._delete_message_callback_response_body import DeleteMessageCallbackResponseBody
 from ._delete_message_callback_response import DeleteMessageCallbackResponse
@@ -340,6 +346,9 @@ from ._get_media_audit_result_detail_response import GetMediaAuditResultDetailRe
 from ._get_media_audit_result_timeline_request import GetMediaAuditResultTimelineRequest
 from ._get_media_audit_result_timeline_response_body import GetMediaAuditResultTimelineResponseBody
 from ._get_media_audit_result_timeline_response import GetMediaAuditResultTimelineResponse
+from ._get_media_convert_template_group_request import GetMediaConvertTemplateGroupRequest
+from ._get_media_convert_template_group_response_body import GetMediaConvertTemplateGroupResponseBody
+from ._get_media_convert_template_group_response import GetMediaConvertTemplateGroupResponse
 from ._get_media_dnaresult_request import GetMediaDNAResultRequest
 from ._get_media_dnaresult_response_body import GetMediaDNAResultResponseBody
 from ._get_media_dnaresult_response import GetMediaDNAResultResponse
@@ -421,6 +430,9 @@ from ._list_live_record_video_response import ListLiveRecordVideoResponse
 from ._list_manifest_edit_template_request import ListManifestEditTemplateRequest
 from ._list_manifest_edit_template_response_body import ListManifestEditTemplateResponseBody
 from ._list_manifest_edit_template_response import ListManifestEditTemplateResponse
+from ._list_media_convert_template_group_request import ListMediaConvertTemplateGroupRequest
+from ._list_media_convert_template_group_response_body import ListMediaConvertTemplateGroupResponseBody
+from ._list_media_convert_template_group_response import ListMediaConvertTemplateGroupResponse
 from ._list_snapshots_request import ListSnapshotsRequest
 from ._list_snapshots_response_body import ListSnapshotsResponseBody
 from ._list_snapshots_response import ListSnapshotsResponse
@@ -777,6 +789,8 @@ from ._get_media_audit_result_timeline_response_body import GetMediaAuditResultT
 from ._get_media_audit_result_timeline_response_body import GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimelinePorn
 from ._get_media_audit_result_timeline_response_body import GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimelineTerrorism
 from ._get_media_audit_result_timeline_response_body import GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimeline
+from ._get_media_convert_template_group_response_body import GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTranscodeTemplateList
+from ._get_media_convert_template_group_response_body import GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup
 from ._get_media_dnaresult_response_body import GetMediaDNAResultResponseBodyDNAResultVideoDNADetailDuplication
 from ._get_media_dnaresult_response_body import GetMediaDNAResultResponseBodyDNAResultVideoDNADetailInput
 from ._get_media_dnaresult_response_body import GetMediaDNAResultResponseBodyDNAResultVideoDNADetail
@@ -825,6 +839,7 @@ from ._list_live_record_video_response_body import ListLiveRecordVideoResponseBo
 from ._list_live_record_video_response_body import ListLiveRecordVideoResponseBodyLiveRecordVideoListLiveRecordVideo
 from ._list_live_record_video_response_body import ListLiveRecordVideoResponseBodyLiveRecordVideoList
 from ._list_manifest_edit_template_response_body import ListManifestEditTemplateResponseBodyTemplateList
+from ._list_media_convert_template_group_response_body import ListMediaConvertTemplateGroupResponseBodyTemplateGroupList
 from ._list_snapshots_response_body import ListSnapshotsResponseBodyMediaSnapshotSnapshotsSnapshot
 from ._list_snapshots_response_body import ListSnapshotsResponseBodyMediaSnapshotSnapshots
 from ._list_snapshots_response_body import ListSnapshotsResponseBodyMediaSnapshot
@@ -882,6 +897,9 @@ __all__ = [
     AddManifestEditTemplateRequest,
     AddManifestEditTemplateResponseBody,
     AddManifestEditTemplateResponse,
+    AddMediaConvertTemplateGroupRequest,
+    AddMediaConvertTemplateGroupResponseBody,
+    AddMediaConvertTemplateGroupResponse,
     AddTranscodeTemplateGroupRequest,
     AddTranscodeTemplateGroupResponseBody,
     AddTranscodeTemplateGroupResponse,
@@ -966,6 +984,9 @@ __all__ = [
     DeleteManifestEditTemplateRequest,
     DeleteManifestEditTemplateResponseBody,
     DeleteManifestEditTemplateResponse,
+    DeleteMediaConvertTemplateGroupRequest,
+    DeleteMediaConvertTemplateGroupResponseBody,
+    DeleteMediaConvertTemplateGroupResponse,
     DeleteMessageCallbackRequest,
     DeleteMessageCallbackResponseBody,
     DeleteMessageCallbackResponse,
@@ -1203,6 +1224,9 @@ __all__ = [
     GetMediaAuditResultTimelineRequest,
     GetMediaAuditResultTimelineResponseBody,
     GetMediaAuditResultTimelineResponse,
+    GetMediaConvertTemplateGroupRequest,
+    GetMediaConvertTemplateGroupResponseBody,
+    GetMediaConvertTemplateGroupResponse,
     GetMediaDNAResultRequest,
     GetMediaDNAResultResponseBody,
     GetMediaDNAResultResponse,
@@ -1284,6 +1308,9 @@ __all__ = [
     ListManifestEditTemplateRequest,
     ListManifestEditTemplateResponseBody,
     ListManifestEditTemplateResponse,
+    ListMediaConvertTemplateGroupRequest,
+    ListMediaConvertTemplateGroupResponseBody,
+    ListMediaConvertTemplateGroupResponse,
     ListSnapshotsRequest,
     ListSnapshotsResponseBody,
     ListSnapshotsResponse,
@@ -1640,6 +1667,8 @@ __all__ = [
     GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimelinePorn,
     GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimelineTerrorism,
     GetMediaAuditResultTimelineResponseBodyMediaAuditResultTimeline,
+    GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroupTranscodeTemplateList,
+    GetMediaConvertTemplateGroupResponseBodyTranscodeTemplateGroup,
     GetMediaDNAResultResponseBodyDNAResultVideoDNADetailDuplication,
     GetMediaDNAResultResponseBodyDNAResultVideoDNADetailInput,
     GetMediaDNAResultResponseBodyDNAResultVideoDNADetail,
@@ -1688,6 +1717,7 @@ __all__ = [
     ListLiveRecordVideoResponseBodyLiveRecordVideoListLiveRecordVideo,
     ListLiveRecordVideoResponseBodyLiveRecordVideoList,
     ListManifestEditTemplateResponseBodyTemplateList,
+    ListMediaConvertTemplateGroupResponseBodyTemplateGroupList,
     ListSnapshotsResponseBodyMediaSnapshotSnapshotsSnapshot,
     ListSnapshotsResponseBodyMediaSnapshotSnapshots,
     ListSnapshotsResponseBodyMediaSnapshot,

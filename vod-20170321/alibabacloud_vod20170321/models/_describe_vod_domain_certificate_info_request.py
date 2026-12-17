@@ -15,6 +15,7 @@ class DescribeVodDomainCertificateInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.domain_name = domain_name
+        # The internal version control parameter.
         self.hera_api_auto_version = hera_api_auto_version
         self.owner_id = owner_id
 

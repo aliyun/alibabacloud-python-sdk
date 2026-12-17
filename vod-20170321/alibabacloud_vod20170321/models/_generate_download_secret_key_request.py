@@ -13,17 +13,17 @@ class GenerateDownloadSecretKeyRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The custom encryption private key string. The string must be 16 to 32 characters in length, consist of letters and digits, and contain uppercase letters, lowercase letters, and digits.
+        # The custom private key string for encryption. The string must be 16 to 32 characters in length and can contain letters and digits. It must contain uppercase letters, lowercase letters, and digits.
         # 
         # This parameter is required.
         self.app_decrypt_key = app_decrypt_key
-        # The unique app identifier.
+        # The unique identifier of the app.
         # 
         # - Android: the SHA-1 value of the keystore file. The obtained SHA-1 value must be a string that contains colons.
-        # - iOS: the app bundle ID.
+        # - iOS: the bundle ID of the app.
         # - Windows: the serial number of the digital signature certificate.
         # 
-        # For more information about how to obtain the unique app identifier, see [Obtain the unique app identifier](~~86107#section-wtj-9d7-lg2~~).
+        # For more information about how to obtain the unique identifier of the app, see [Obtain the unique identifier of an app](~~86107#section-wtj-9d7-lg2~~).
         # 
         # This parameter is required.
         self.app_identification = app_identification

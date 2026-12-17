@@ -15,23 +15,25 @@ class SetVodDomainCertificateRequest(DaraModel):
         sslpub: str = None,
         security_token: str = None,
     ):
-        # The certificate name.
+        # The name of the certificate.
         self.cert_name = cert_name
-        # The accelerated domain name to which the certificate belongs. The domain name must be of the HTTPS acceleration type.
+        # The accelerated domain name to which the certificate belongs. The domain name must use HTTPS acceleration.
+        # 
+        # The domain name must be an accelerated domain name that is added to ApsaraVideo VOD under the current account. You can call the [DescribeVodUserDomains](~~DescribeVodUserDomains~~) operation to query the domain name. If the domain name is not added, you must call the [AddVodDomain](~~AddVodDomain~~) operation to add the domain name. Before you add the domain name, you must complete the ICP filing and pass the domain name ownership verification.
         # 
         # This parameter is required.
         self.domain_name = domain_name
         self.owner_id = owner_id
-        # The content of the private key. If you do not enable the certificate, you do not need to enter this parameter. If you configure a certificate, enter the private key content.
+        # The content of the private key. This parameter is not required if the certificate is disabled. If you configure a certificate, enter the private key content.
         self.sslpri = sslpri
         # Specifies whether to enable the HTTPS certificate. Valid values:
         # 
-        # - **on**: enabled.
-        # - **off** (default): disabled.
+        # - **on**: enables the HTTPS certificate.
+        # - **off**: disables the HTTPS certificate. This is the default value.
         # 
         # This parameter is required.
         self.sslprotocol = sslprotocol
-        # The content of the security certificate. If you do not enable the certificate, you do not need to enter this parameter. If you configure a certificate, enter the certificate content.
+        # The content of the security certificate. This parameter is not required if the certificate is disabled. If you configure a certificate, enter the certificate content.
         self.sslpub = sslpub
         self.security_token = security_token
 
