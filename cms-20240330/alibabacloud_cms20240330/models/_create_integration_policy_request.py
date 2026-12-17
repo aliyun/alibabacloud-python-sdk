@@ -11,6 +11,7 @@ class CreateIntegrationPolicyRequest(DaraModel):
     def __init__(
         self,
         api_version: str = None,
+        dry_run: bool = None,
         entity_group: main_models.CreateIntegrationPolicyRequestEntityGroup = None,
         policy_name: str = None,
         policy_type: str = None,
@@ -18,13 +19,15 @@ class CreateIntegrationPolicyRequest(DaraModel):
         tags: List[main_models.CreateIntegrationPolicyRequestTags] = None,
         workspace: str = None,
     ):
-        # The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.
+        # The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.
         self.api_version = api_version
+        # Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.
+        self.dry_run = dry_run
         # The entity group used to create the policy. You can quickly create the policy by using the entity group. The clusterId and vpcId parameters are independent of each other.
         self.entity_group = entity_group
         # The policy name.
         self.policy_name = policy_name
-        # The policy type, such as CS, ECS, or Cloud.
+        # The policy type. Valid values: CS, ECS, and Cloud.
         # 
         # This parameter is required.
         self.policy_type = policy_type
@@ -32,7 +35,7 @@ class CreateIntegrationPolicyRequest(DaraModel):
         self.resource_group_id = resource_group_id
         # The resource tags.
         self.tags = tags
-        # The workspace. If you do not specify this parameter, a default workspace is created or used.
+        # The workspace.
         self.workspace = workspace
 
     def validate(self):
@@ -50,6 +53,9 @@ class CreateIntegrationPolicyRequest(DaraModel):
             result = _map
         if self.api_version is not None:
             result['apiVersion'] = self.api_version
+
+        if self.dry_run is not None:
+            result['dryRun'] = self.dry_run
 
         if self.entity_group is not None:
             result['entityGroup'] = self.entity_group.to_map()
@@ -77,6 +83,9 @@ class CreateIntegrationPolicyRequest(DaraModel):
         m = m or dict()
         if m.get('apiVersion') is not None:
             self.api_version = m.get('apiVersion')
+
+        if m.get('dryRun') is not None:
+            self.dry_run = m.get('dryRun')
 
         if m.get('entityGroup') is not None:
             temp_model = main_models.CreateIntegrationPolicyRequestEntityGroup()
@@ -108,9 +117,9 @@ class CreateIntegrationPolicyRequestTags(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key.
+        # The key of the tag.
         self.key = key
-        # The tag value.
+        # The value of the tag.
         self.value = value
 
     def validate(self):
@@ -156,7 +165,7 @@ class CreateIntegrationPolicyRequestEntityGroup(DaraModel):
         self.cluster_id = cluster_id
         # The namespace where the probe is deployed.
         self.cluster_namespace = cluster_namespace
-        # Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.
+        # Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.
         self.disable_policy_share = disable_policy_share
         # The entity group ID.
         self.entity_group_id = entity_group_id

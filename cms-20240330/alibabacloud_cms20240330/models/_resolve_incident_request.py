@@ -19,7 +19,7 @@ class ResolveIncidentRequest(DaraModel):
         self.operator_name = operator_name
         # The root cause category.
         self.root_cause_category = root_cause_category
-        # The description of the Solutions.
+        # The Solutions description.
         self.solution = solution
         # The name of the workspace.
         self.workspace = workspace

@@ -68,9 +68,9 @@ class GetIntegrationPolicyResponseBodyPolicy(DaraModel):
         self.addon_names = addon_names
         # The policy version.
         self.api_version = api_version
-        # The bound resource information.
+        # The information about the bound resources.
         self.bind_resource = bind_resource
-        # The installation status of umodel in the container environment.
+        # The umodel installation status in the container environment.
         self.cs_umodel_status = cs_umodel_status
         # The entity group.
         self.entity_group = entity_group
@@ -302,7 +302,7 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroup(DaraModel):
         self.entity_group_name = entity_group_name
         # The entity rules.
         self.entity_rules = entity_rules
-        # The query condition.
+        # Used for queries.
         self.query = query
         # The region ID.
         self.region_id = region_id
@@ -392,11 +392,11 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules(DaraModel):
         self.annotations = annotations
         # The list of entity types.
         self.entity_types = entity_types
-        # The list of property rules.
+        # The list of field rules.
         self.field_rules = field_rules
         # The instance IDs.
         self.instance_ids = instance_ids
-        # The IP address matching rule.
+        # The IP match rule.
         self.ip_match_rule = ip_match_rule
         # The labels.
         self.labels = labels
@@ -520,7 +520,7 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags(DaraModel
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The operation performed.
+        # The operation to perform.
         self.op = op
         # The tag key of the instance.
         self.tag_key = tag_key
@@ -566,7 +566,7 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels(DaraMod
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The operation performed.
+        # The operation to perform.
         self.op = op
         # The tag key of the instance.
         self.tag_key = tag_key
@@ -613,7 +613,7 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule(Da
     ):
         # The IP CIDR block.
         self.ip_cidr = ip_cidr
-        # The key of the IP address field.
+        # The key of the IP field.
         self.ip_field_key = ip_field_key
 
     def validate(self):
@@ -651,9 +651,9 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRules(Dar
     ):
         # The unique identifier of the field.
         self.field_key = field_key
-        # The field content.
+        # The field values.
         self.field_values = field_values
-        # The operation performed.
+        # The operation to perform.
         self.op = op
 
     def validate(self):
@@ -695,7 +695,7 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations(Da
         tag_key: str = None,
         tag_values: List[str] = None,
     ):
-        # The operation performed.
+        # The operation to perform.
         self.op = op
         # The tag key.
         self.tag_key = tag_key
@@ -737,17 +737,20 @@ class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations(Da
 class GetIntegrationPolicyResponseBodyPolicyBindResource(DaraModel):
     def __init__(
         self,
+        api_server_access: main_models.GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess = None,
         cluster_id: str = None,
         cluster_type: str = None,
         entity_user_id: str = None,
         vpc_cidr: str = None,
         vpc_id: str = None,
     ):
+        # The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.
+        self.api_server_access = api_server_access
         # The cluster ID.
         self.cluster_id = cluster_id
         # The cluster type.
         self.cluster_type = cluster_type
-        # The UID of the actual owner of the bound resource in cross-account scenarios.
+        # The actual owner UID of the bound resource in cross-account scenarios.
         self.entity_user_id = entity_user_id
         # The VPC CIDR block.
         self.vpc_cidr = vpc_cidr
@@ -755,13 +758,17 @@ class GetIntegrationPolicyResponseBodyPolicyBindResource(DaraModel):
         self.vpc_id = vpc_id
 
     def validate(self):
-        pass
+        if self.api_server_access:
+            self.api_server_access.validate()
 
     def to_map(self):
         result = dict()
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.api_server_access is not None:
+            result['apiServerAccess'] = self.api_server_access.to_map()
+
         if self.cluster_id is not None:
             result['clusterId'] = self.cluster_id
 
@@ -781,6 +788,10 @@ class GetIntegrationPolicyResponseBodyPolicyBindResource(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('apiServerAccess') is not None:
+            temp_model = main_models.GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess()
+            self.api_server_access = temp_model.from_map(m.get('apiServerAccess'))
+
         if m.get('clusterId') is not None:
             self.cluster_id = m.get('clusterId')
 
@@ -795,6 +806,74 @@ class GetIntegrationPolicyResponseBodyPolicyBindResource(DaraModel):
 
         if m.get('vpcId') is not None:
             self.vpc_id = m.get('vpcId')
+
+        return self
+
+class GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess(DaraModel):
+    def __init__(
+        self,
+        acl_type: str = None,
+        control_plane_accessible: bool = None,
+        data_plane_accessible: bool = None,
+        entries: List[str] = None,
+        load_balancer_id: str = None,
+    ):
+        # The access control type of the Classic Load Balancer (CLB) listener. Valid values:
+        # - off: Disabled.
+        # - white: Whitelist.
+        # - black: Blacklist.
+        # This field is omitted for Network Load Balancer (NLB) instances.
+        self.acl_type = acl_type
+        # Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+        self.control_plane_accessible = control_plane_accessible
+        # Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+        self.data_plane_accessible = data_plane_accessible
+        # The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.
+        self.entries = entries
+        # The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.
+        self.load_balancer_id = load_balancer_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.acl_type is not None:
+            result['aclType'] = self.acl_type
+
+        if self.control_plane_accessible is not None:
+            result['controlPlaneAccessible'] = self.control_plane_accessible
+
+        if self.data_plane_accessible is not None:
+            result['dataPlaneAccessible'] = self.data_plane_accessible
+
+        if self.entries is not None:
+            result['entries'] = self.entries
+
+        if self.load_balancer_id is not None:
+            result['loadBalancerId'] = self.load_balancer_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('aclType') is not None:
+            self.acl_type = m.get('aclType')
+
+        if m.get('controlPlaneAccessible') is not None:
+            self.control_plane_accessible = m.get('controlPlaneAccessible')
+
+        if m.get('dataPlaneAccessible') is not None:
+            self.data_plane_accessible = m.get('dataPlaneAccessible')
+
+        if m.get('entries') is not None:
+            self.entries = m.get('entries')
+
+        if m.get('loadBalancerId') is not None:
+            self.load_balancer_id = m.get('loadBalancerId')
 
         return self
 

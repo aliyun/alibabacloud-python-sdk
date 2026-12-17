@@ -28,7 +28,7 @@ class UpdateDigitalEmployeeSkillRequest(DaraModel):
         # 
         # This parameter is required.
         self.files = files
-        # The remarks.
+        # The remark.
         self.remark = remark
 
     def validate(self):

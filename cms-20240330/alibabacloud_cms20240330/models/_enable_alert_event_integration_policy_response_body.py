@@ -10,7 +10,7 @@ class EnableAlertEventIntegrationPolicyResponseBody(DaraModel):
         alert_event_integration_policy_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the integration.
+        # The returned integration ID.
         self.alert_event_integration_policy_id = alert_event_integration_policy_id
         # Id of the request
         self.request_id = request_id

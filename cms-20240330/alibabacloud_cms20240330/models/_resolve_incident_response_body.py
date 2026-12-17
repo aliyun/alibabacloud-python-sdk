@@ -11,7 +11,7 @@ class ResolveIncidentResponseBody(DaraModel):
         data: main_models.IncidentForView = None,
         request_id: str = None,
     ):
-        # The single alert template object.
+        # The alert template object.
         self.data = data
         # The request ID.
         self.request_id = request_id

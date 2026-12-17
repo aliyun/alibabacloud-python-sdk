@@ -9,7 +9,7 @@ class DeleteTransformerRequest(DaraModel):
         self,
         workspace: str = None,
     ):
-        # The name of the workspace.
+        # The workspace name.
         # 
         # This parameter is required.
         self.workspace = workspace

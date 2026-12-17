@@ -12,7 +12,7 @@ class CreateDigitalEmployeeSkillResponseBody(DaraModel):
     ):
         # Id of the request
         self.request_id = request_id
-        # The skill name.
+        # The name of the skill.
         self.skill_name = skill_name
 
     def validate(self):

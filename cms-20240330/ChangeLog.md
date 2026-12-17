@@ -1,3 +1,17 @@
+2026-12-17 Version: 10.15.0
+- Support API CountAlertHistoriesByFields.
+- Support API DescribeMetricDataForAlertPreview.
+- Support API GetServiceDictionary.
+- Support API ListAlertMetricGroups.
+- Support API ListAlertMetrics.
+- Support API ListArtifacts.
+- Support API ListSubscriptionAndNotifyStrategies.
+- Support API UpdateTransformerSortId.
+- Update API CreateIntegrationPolicy: add request parameters body.dryRun.
+- Update API DeleteAddonRelease: add request parameters dryRun.
+- Update API GetIntegrationPolicy: add response parameters Body.policy.bindResource.apiServerAccess.
+
+
 2026-12-15 Version: 10.14.0
 - Support API CreateDigitalEmployeeSkill.
 - Support API CreateNotifyStrategy.

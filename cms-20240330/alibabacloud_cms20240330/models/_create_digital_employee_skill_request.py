@@ -17,7 +17,7 @@ class CreateDigitalEmployeeSkillRequest(DaraModel):
         remark: str = None,
         skill_name: str = None,
     ):
-        # The skill description.
+        # The description of the skill.
         self.description = description
         # The display name of the skill.
         self.display_name = display_name
@@ -27,9 +27,9 @@ class CreateDigitalEmployeeSkillRequest(DaraModel):
         # 
         # This parameter is required.
         self.files = files
-        # The remark.
+        # The remarks.
         self.remark = remark
-        # The skill name.
+        # The name of the skill.
         # 
         # This parameter is required.
         self.skill_name = skill_name

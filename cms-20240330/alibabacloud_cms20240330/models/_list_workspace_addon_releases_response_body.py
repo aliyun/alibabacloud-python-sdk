@@ -15,9 +15,9 @@ class ListWorkspaceAddonReleasesResponseBody(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.
+        # The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.
         self.next_token = next_token
-        # The add-on releases on the current page. Use the nextToken value in the response to query the next page.
+        # The add-on releases on the current page. To query the next page, use the nextToken value in the response.
         self.releases = releases
         # The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
         self.request_id = request_id
@@ -89,7 +89,7 @@ class ListWorkspaceAddonReleasesResponseBodyReleases(DaraModel):
         self.addon_name = addon_name
         # The ID of the entity group used by this release to deliver data. The primary release and sub-releases installed in the same batch share this entity group.
         self.entity_group_id = entity_group_id
-        # The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
+        # The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
         self.entity_queries = entity_queries
         # The environment type to which this release belongs, which is the same as the envType in the request.
         self.env_type = env_type
@@ -101,7 +101,7 @@ class ListWorkspaceAddonReleasesResponseBodyReleases(DaraModel):
         self.release_id = release_id
         # The name of the add-on release.
         self.release_name = release_name
-        # The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
+        # The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
         self.status = status
         # The storage instances associated with this release.
         self.storages = storages
@@ -294,11 +294,11 @@ class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus(DaraModel):
         self.instance_id = instance_id
         # The public network access endpoint of the storage instance.
         self.inter_url = inter_url
-        # The internal network endpoint of the storage instance.
+        # The internal network access endpoint of the storage instance.
         self.intra_url = intra_url
         # The name of the storage status record.
         self.name = name
-        # The project to which data is actually written.
+        # The actual project to which data is written.
         self.project = project
         # The name of the Prometheus metric store. This field is empty for non-Prometheus storage.
         self.prom_metric_store = prom_metric_store
@@ -520,9 +520,9 @@ class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries(DaraModel):
         entity_type: str = None,
         spl: str = None,
     ):
-        # The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+        # The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
         self.entity_type = entity_type
-        # The SPL used to query this entity type. Filter conditions are retained in this statement.
+        # The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
         self.spl = spl
 
     def validate(self):

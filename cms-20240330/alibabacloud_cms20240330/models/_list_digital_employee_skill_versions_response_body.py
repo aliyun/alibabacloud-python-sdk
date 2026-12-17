@@ -72,7 +72,7 @@ class ListDigitalEmployeeSkillVersionsResponseBodyData(DaraModel):
         self.description = description
         # The display name.
         self.display_name = display_name
-        # Indicates whether it is enabled.
+        # Indicates whether the skill version is enabled.
         self.enable = enable
         # The remark.
         self.remark = remark
