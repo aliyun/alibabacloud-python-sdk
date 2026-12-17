@@ -30,8 +30,8 @@ class DescribeExporterRuleListResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:  
-        # - `true`: The request was successful.
-        # - `false`: The request failed.
+        # - `true`: Successful.
+        # - `false`: Failed.
         self.success = success
         # The total number of entries.
         self.total = total

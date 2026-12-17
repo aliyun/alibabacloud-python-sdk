@@ -33,6 +33,7 @@ class Client(OpenApiClient):
             'ap-northeast-2': 'metrics.ap-northeast-2.aliyuncs.com',
             'ap-northeast-1': 'metrics.ap-northeast-1.aliyuncs.com',
             'ap-southeast-1': 'metrics.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-2': 'metrics.ap-southeast-2.aliyuncs.com',
             'ap-southeast-3': 'metrics.ap-southeast-3.aliyuncs.com',
             'ap-southeast-5': 'metrics.ap-southeast-5.aliyuncs.com',
             'ap-southeast-6': 'metrics.ap-southeast-6.aliyuncs.com',
@@ -45,6 +46,8 @@ class Client(OpenApiClient):
             'cn-shanghai': 'metrics.cn-shanghai.aliyuncs.com',
             'cn-hongkong': 'metrics.cn-hongkong.aliyuncs.com',
             'cn-shenzhen': 'metrics.cn-shenzhen.aliyuncs.com',
+            'cn-nanjing': 'metrics.cn-nanjing.aliyuncs.com',
+            'cn-fuzhou': 'metrics.cn-fuzhou.aliyuncs.com',
             'cn-chengdu': 'metrics.cn-chengdu.aliyuncs.com',
             'cn-guangzhou': 'metrics.cn-guangzhou.aliyuncs.com',
             'cn-huhehaote': 'metrics.cn-huhehaote.aliyuncs.com',
@@ -52,8 +55,10 @@ class Client(OpenApiClient):
             'us-southeast-1': 'metrics.us-southeast-1.aliyuncs.com',
             'eu-west-1': 'metrics.eu-west-1.aliyuncs.com',
             'eu-west-2': 'metrics.eu-west-2.aliyuncs.com',
+            'eu-west-3': 'metrics.eu-west-3.aliyuncs.com',
             'eu-central-1': 'metrics.eu-central-1.aliyuncs.com',
             'us-east-1': 'metrics.us-east-1.aliyuncs.com',
+            'sa-east-1': 'metrics.sa-east-1.aliyuncs.com',
             'us-west-1': 'metrics.us-west-1.aliyuncs.com',
             'na-south-1': 'metrics.na-south-1.aliyuncs.com',
             'me-east-1': 'metrics.me-east-1.aliyuncs.com',
@@ -7405,6 +7410,66 @@ class Client(OpenApiClient):
     ) -> main_models.DescribeMetricTopResponse:
         runtime = RuntimeOptions()
         return await self.describe_metric_top_with_options_async(request, runtime)
+
+    def describe_metric_unit_list_with_options(
+        self,
+        request: main_models.DescribeMetricUnitListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeMetricUnitListResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'DescribeMetricUnitList',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeMetricUnitListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_metric_unit_list_with_options_async(
+        self,
+        request: main_models.DescribeMetricUnitListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeMetricUnitListResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest()
+        params = open_api_util_models.Params(
+            action = 'DescribeMetricUnitList',
+            version = '2019-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeMetricUnitListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_metric_unit_list(
+        self,
+        request: main_models.DescribeMetricUnitListRequest,
+    ) -> main_models.DescribeMetricUnitListResponse:
+        runtime = RuntimeOptions()
+        return self.describe_metric_unit_list_with_options(request, runtime)
+
+    async def describe_metric_unit_list_async(
+        self,
+        request: main_models.DescribeMetricUnitListRequest,
+    ) -> main_models.DescribeMetricUnitListResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_metric_unit_list_with_options_async(request, runtime)
 
     def describe_monitor_group_categories_with_options(
         self,

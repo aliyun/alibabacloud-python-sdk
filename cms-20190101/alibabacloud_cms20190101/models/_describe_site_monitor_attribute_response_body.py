@@ -492,6 +492,10 @@ class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson(DaraModel):
         # Specifies whether to perform SSE probing.
         self.sse = sse
         self.steps = steps
+        # Specifies whether page elements are allowed to fail to load. Valid values:
+        # 
+        # - `false`: Page elements are allowed to fail to load.
+        # - `true`: Page elements are not allowed to fail to load.
         self.strict_mode = strict_mode
         # The supported cipher suites.
         self.supported_cipher_suits = supported_cipher_suits
