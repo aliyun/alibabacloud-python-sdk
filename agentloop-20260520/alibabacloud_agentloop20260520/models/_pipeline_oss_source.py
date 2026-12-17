@@ -15,29 +15,18 @@ class PipelineOssSource(DaraModel):
         role_arn: str = None,
         uri: str = None,
     ):
-        # The OSS data format. LeRobot identifies the data version from meta/info.json and supports v2.1 in the initial release. MCAP imports exact objects or directories.
+        # The OSS data format. `media` represents audio and video, and `mcap` represents MCAP. Each file generates one record. `lerobot` represents LeRobot. Each episode generates one record. The server identifies v2.1 or v3.0 based on `codebase_version` in `meta/info.json` and supports mixed import of both versions.
         self.format = format
-        # Optional. If omitted or set to {}, the default configurations are used.
-        # 
-        # The following example shows the structure of mcap_mapping, where the key is the camera view and the value is the MCAP topic path.
-        # 
-        # ```json
-        # {
-        #   "formatOptions": {
-        #     "mcap_mapping": {
-        #       "video_camera_right": "/example/camera/right",
-        #       "video_camera_left": "/example/camera/left",
-        #       "video_camera_head": "/example/camera/head"
-        #     }
-        #   }
-        # }
-        # ```
+        # Optional. All formats currently use the default import rules. Omit `formatOptions` or pass an empty object `{}`. Passing a non-empty object or other JSON type returns a parameter error. Query pipelines omit empty configurations.
         self.format_options = format_options
-        # The region where the OSS bucket is located.
+        # The region where the OSS bucket resides.
         self.region = region
         # The ARN of the RAM role used to access OSS. The role must belong to the current authenticated account and have the required OSS access permissions for the target data.
         self.role_arn = role_arn
-        # The OSS URI in the format of oss://<bucket>/<path>. LeRobot accepts package directories or parent directories, and the batch scope includes direct candidate packages in the first batch of OSS list results. MCAP accepts exact object keys ending with .mcap or directories ending with /, where directories match only direct .mcap objects.
+        # The OSS address in the format `oss://<bucket>/<path>`.
+        # 
+        # - `media` and `mcap` support a single file or a directory ending with `/`. Directories match only files at the current level and do not recursively scan subdirectories. Audio and video addresses must not contain `?` or `#`. File extensions are case-insensitive. MCAP file names must end with lowercase `.mcap`.
+        # - `lerobot` supports a single dataset package directory or a parent directory. When a parent directory is specified, only dataset packages in its immediate subdirectories are checked.
         self.uri = uri
 
     def validate(self):

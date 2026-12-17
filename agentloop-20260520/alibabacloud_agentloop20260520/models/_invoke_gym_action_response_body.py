@@ -13,13 +13,13 @@ class InvokeGymActionResponseBody(DaraModel):
         request_id: str = None,
         trigger_id: str = None,
     ):
-        # The name of the accepted gym action.
+        # Accepted gym action name
         self.action = action
-        # The snapshot of the gym resource after the action is accepted. The assets are omitted.
+        # Gym resource snapshot after accepting the action (assets omitted)
         self.gym = gym
-        # The request ID.
+        # Request ID
         self.request_id = request_id
-        # The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
+        # Trigger ID for this action, used to correlate and query execution results in gym.actions of the GetGym response
         self.trigger_id = trigger_id
 
     def validate(self):

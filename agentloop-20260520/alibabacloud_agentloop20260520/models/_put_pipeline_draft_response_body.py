@@ -18,13 +18,13 @@ class PutPipelineDraftResponseBody(DaraModel):
         summary: Any = None,
         update_time: str = None,
     ):
-        # The creation time of the draft, in UTC RFC 3339 format.
+        # The creation time of the draft in UTC RFC 3339 format.
         self.create_time = create_time
         # The draft ID after saving. For published snapshots, the value is published:<pipelineName>.
         self.draft_id = draft_id
         # The draft type after saving. DRAFT indicates an unpublished draft, and PUBLISHED indicates a published snapshot.
         self.draft_type = draft_type
-        # The full JSON content of the draft after saving, used to restore the edit state.
+        # The full JSON content of the draft after saving, used to restore the editing state.
         self.payload = payload
         # The associated pipeline name. An empty string is returned for newly created drafts.
         self.pipeline_name = pipeline_name
@@ -32,7 +32,7 @@ class PutPipelineDraftResponseBody(DaraModel):
         self.request_id = request_id
         # The lightweight JSON summary after saving, used for list display.
         self.summary = summary
-        # The time when the draft was last saved, in UTC RFC 3339 format.
+        # The time when the draft was last saved in UTC RFC 3339 format.
         self.update_time = update_time
 
     def validate(self):

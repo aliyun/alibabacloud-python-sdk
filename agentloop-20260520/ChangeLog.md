@@ -1,3 +1,17 @@
+2026-12-17 Version: 2.11.0
+- Support API CreateOptimizationProject.
+- Support API DeleteOptimizationProject.
+- Support API GetOptimizationProject.
+- Support API ListOptimizationProjects.
+- Support API UpdateOptimizationProject.
+- Update API ListOptimizeRuns: add request parameters filters.
+- Update API ListOptimizeRuns: add response parameters Body.extra.
+- Update API ListOptimizeTasks: add request parameters hasActiveRun.
+- Update API ListOptimizeTasks: add request parameters namePrefix.
+- Update API UpdateOptimizeTask: add request parameters body.expectedUpdateTime.
+- Update API UpdateOptimizeTask: add response parameters Body.extra.
+
+
 2026-12-11 Version: 2.10.0
 - Support API DeletePipelineDraft.
 - Support API GetPipelineDraft.

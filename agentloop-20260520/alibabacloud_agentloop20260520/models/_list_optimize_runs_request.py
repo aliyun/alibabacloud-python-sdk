@@ -2,22 +2,27 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import Dict
+
 from darabonba.model import DaraModel
 
 class ListOptimizeRunsRequest(DaraModel):
     def __init__(
         self,
+        filters: Dict[str, str] = None,
         max_results: int = None,
         next_token: str = None,
         status: str = None,
         window_start_time_begin: int = None,
         window_start_time_end: int = None,
     ):
+        # The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.
+        self.filters = filters
         # The maximum number of entries to return. Default value: 20. Maximum value: 100.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
-        # The status used to filter results.
+        # Filters the results by status.
         self.status = status
         # The lower bound of the window start time, in UNIX seconds.
         self.window_start_time_begin = window_start_time_begin
@@ -32,6 +37,9 @@ class ListOptimizeRunsRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.filters is not None:
+            result['filters'] = self.filters
+
         if self.max_results is not None:
             result['maxResults'] = self.max_results
 
@@ -51,6 +59,9 @@ class ListOptimizeRunsRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('filters') is not None:
+            self.filters = m.get('filters')
+
         if m.get('maxResults') is not None:
             self.max_results = m.get('maxResults')
 

@@ -80,9 +80,9 @@ class ListPipelineDraftsResponseBodyDrafts(DaraModel):
         summary: Any = None,
         update_time: str = None,
     ):
-        # The time when the draft was created. The time is in the UTC RFC 3339 format.
+        # The time when the draft was created. The time is in UTC RFC 3339 format.
         self.create_time = create_time
-        # The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.
+        # The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.
         self.draft_id = draft_id
         # The draft type. Valid values: DRAFT and PUBLISHED.
         self.draft_type = draft_type
@@ -90,7 +90,7 @@ class ListPipelineDraftsResponseBodyDrafts(DaraModel):
         self.pipeline_name = pipeline_name
         # The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and time.
         self.summary = summary
-        # The time when the draft was last saved. The time is in the UTC RFC 3339 format.
+        # The time when the draft was last saved. The time is in UTC RFC 3339 format.
         self.update_time = update_time
 
     def validate(self):

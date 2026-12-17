@@ -2,7 +2,7 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
-from typing import List, Dict, Any
+from typing import Dict, Any, List
 
 from alibabacloud_agentloop20260520 import models as main_models
 from darabonba.model import DaraModel
@@ -10,12 +10,15 @@ from darabonba.model import DaraModel
 class ListOptimizeRunsResponseBody(DaraModel):
     def __init__(
         self,
+        extra: Dict[str, Any] = None,
         max_results: int = None,
         next_token: str = None,
         optimize_runs: List[main_models.ListOptimizeRunsResponseBodyOptimizeRuns] = None,
         request_id: str = None,
         total_count: int = None,
     ):
+        # The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.
+        self.extra = extra
         # The maximum number of entries per page.
         self.max_results = max_results
         # The token for the next page.
@@ -38,6 +41,9 @@ class ListOptimizeRunsResponseBody(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.extra is not None:
+            result['extra'] = self.extra
+
         if self.max_results is not None:
             result['maxResults'] = self.max_results
 
@@ -59,6 +65,9 @@ class ListOptimizeRunsResponseBody(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('extra') is not None:
+            self.extra = m.get('extra')
+
         if m.get('maxResults') is not None:
             self.max_results = m.get('maxResults')
 
@@ -105,13 +114,13 @@ class ListOptimizeRunsResponseBodyOptimizeRuns(DaraModel):
         self.attempt_count = attempt_count
         # The creation time.
         self.create_time = create_time
-        # The current execution stage.
+        # The current run stage.
         self.current_stage = current_stage
         # The error code.
         self.error_code = error_code
         # The error message.
         self.error_message = error_message
-        # The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
+        # The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.
         self.extra = extra
         # The completion time.
         self.finish_time = finish_time
@@ -121,13 +130,13 @@ class ListOptimizeRunsResponseBodyOptimizeRuns(DaraModel):
         self.optimize_run_id = optimize_run_id
         # The name of the optimization task.
         self.optimize_task_name = optimize_task_name
-        # The current execution progress. The fields are defined by the task type.
+        # The current run progress. The fields are defined by the task type.
         self.progress = progress
         # The first start time.
         self.start_time = start_time
-        # The execution status.
+        # The run status.
         self.status = status
-        # The number of analyzed trajectories.
+        # The number of analysis trajectories.
         self.trajectory_count = trajectory_count
         # The trigger type.
         self.trigger_type = trigger_type

@@ -94,7 +94,7 @@ class ListOptimizeTasksResponseBodyOptimizeTasks(DaraModel):
     ):
         # The scheduling checkpoint, which stores states such as the general scheduling progress.
         self.checkpoint = checkpoint
-        # The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+        # The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
         self.config = config
         # The creation time.
         self.create_time = create_time

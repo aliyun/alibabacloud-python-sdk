@@ -16,9 +16,9 @@ class PutPipelineDraftRequest(DaraModel):
     ):
         # The draft type. DRAFT indicates an unpublished draft, and PUBLISHED indicates a published snapshot. If omitted, the default value is DRAFT.
         self.draft_type = draft_type
-        # The full JSON content of the draft used to restore the edit state. Maximum size: 2 MiB.
+        # The full JSON content of the draft used to restore the editing state. Maximum size: 2 MiB.
         self.payload = payload
-        # The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or set to an empty string for DRAFT.
+        # The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or left as an empty string for DRAFT.
         self.pipeline_name = pipeline_name
         # The optional JSON summary used to display information such as the source and field count. Maximum size: 16 KiB. If omitted, the server extracts it from the full content.
         self.summary = summary

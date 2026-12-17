@@ -1601,6 +1601,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_multi_modal_task_with_options_async(request, headers, runtime)
 
+    def create_optimization_project_with_options(
+        self,
+        agent_space: str,
+        request: main_models.CreateOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateOptimizationProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_optimization_project_with_options_async(
+        self,
+        agent_space: str,
+        request: main_models.CreateOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        if not DaraCore.is_null(request.project_name):
+            body['projectName'] = request.project_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateOptimizationProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_optimization_project(
+        self,
+        agent_space: str,
+        request: main_models.CreateOptimizationProjectRequest,
+    ) -> main_models.CreateOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_optimization_project_with_options(agent_space, request, headers, runtime)
+
+    async def create_optimization_project_async(
+        self,
+        agent_space: str,
+        request: main_models.CreateOptimizationProjectRequest,
+    ) -> main_models.CreateOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_optimization_project_with_options_async(agent_space, request, headers, runtime)
+
     def create_optimize_run_with_options(
         self,
         agent_space: str,
@@ -2880,6 +2980,90 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.delete_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
+
+    def delete_optimization_project_with_options(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.DeleteOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.retain_data):
+            query['retainData'] = request.retain_data
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteOptimizationProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_optimization_project_with_options_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.DeleteOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.retain_data):
+            query['retainData'] = request.retain_data
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'DELETE',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteOptimizationProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_optimization_project(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.DeleteOptimizationProjectRequest,
+    ) -> main_models.DeleteOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.delete_optimization_project_with_options(agent_space, project_name, request, headers, runtime)
+
+    async def delete_optimization_project_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.DeleteOptimizationProjectRequest,
+    ) -> main_models.DeleteOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.delete_optimization_project_with_options_async(agent_space, project_name, request, headers, runtime)
 
     def delete_optimize_task_with_options(
         self,
@@ -4276,6 +4460,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
+
+    def get_optimization_project_with_options(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.GetOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetOptimizationProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetOptimizationProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_optimization_project_with_options_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.GetOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetOptimizationProjectResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetOptimizationProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_optimization_project(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.GetOptimizationProjectRequest,
+    ) -> main_models.GetOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_optimization_project_with_options(agent_space, project_name, request, headers, runtime)
+
+    async def get_optimization_project_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.GetOptimizationProjectRequest,
+    ) -> main_models.GetOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_optimization_project_with_options_async(agent_space, project_name, request, headers, runtime)
 
     def get_optimize_run_with_options(
         self,
@@ -6025,16 +6285,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.list_gyms_with_options_async(agent_space, request, headers, runtime)
 
+    def list_optimization_projects_with_options(
+        self,
+        agent_space: str,
+        request: main_models.ListOptimizationProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOptimizationProjectsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOptimizationProjects',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOptimizationProjectsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_optimization_projects_with_options_async(
+        self,
+        agent_space: str,
+        request: main_models.ListOptimizationProjectsRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOptimizationProjectsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.max_results):
+            query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['nextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOptimizationProjects',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOptimizationProjectsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_optimization_projects(
+        self,
+        agent_space: str,
+        request: main_models.ListOptimizationProjectsRequest,
+    ) -> main_models.ListOptimizationProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_optimization_projects_with_options(agent_space, request, headers, runtime)
+
+    async def list_optimization_projects_async(
+        self,
+        agent_space: str,
+        request: main_models.ListOptimizationProjectsRequest,
+    ) -> main_models.ListOptimizationProjectsResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_optimization_projects_with_options_async(agent_space, request, headers, runtime)
+
     def list_optimize_runs_with_options(
         self,
         agent_space: str,
         optimize_task_name: str,
-        request: main_models.ListOptimizeRunsRequest,
+        tmp_req: main_models.ListOptimizeRunsRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.ListOptimizeRunsResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListOptimizeRunsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'filters', 'json')
         query = {}
+        if not DaraCore.is_null(request.filters_shrink):
+            query['filters'] = request.filters_shrink
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -6069,12 +6419,18 @@ class Client(OpenApiClient):
         self,
         agent_space: str,
         optimize_task_name: str,
-        request: main_models.ListOptimizeRunsRequest,
+        tmp_req: main_models.ListOptimizeRunsRequest,
         headers: Dict[str, str],
         runtime: RuntimeOptions,
     ) -> main_models.ListOptimizeRunsResponse:
-        request.validate()
+        tmp_req.validate()
+        request = main_models.ListOptimizeRunsShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.filters):
+            request.filters_shrink = Utils.array_to_string_with_specified_style(tmp_req.filters, 'filters', 'json')
         query = {}
+        if not DaraCore.is_null(request.filters_shrink):
+            query['filters'] = request.filters_shrink
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
         if not DaraCore.is_null(request.next_token):
@@ -6134,8 +6490,12 @@ class Client(OpenApiClient):
     ) -> main_models.ListOptimizeTasksResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.has_active_run):
+            query['hasActiveRun'] = request.has_active_run
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.name_prefix):
+            query['namePrefix'] = request.name_prefix
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
         if not DaraCore.is_null(request.status):
@@ -6171,8 +6531,12 @@ class Client(OpenApiClient):
     ) -> main_models.ListOptimizeTasksResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.has_active_run):
+            query['hasActiveRun'] = request.has_active_run
         if not DaraCore.is_null(request.max_results):
             query['maxResults'] = request.max_results
+        if not DaraCore.is_null(request.name_prefix):
+            query['namePrefix'] = request.name_prefix
         if not DaraCore.is_null(request.next_token):
             query['nextToken'] = request.next_token
         if not DaraCore.is_null(request.status):
@@ -8721,6 +9085,106 @@ class Client(OpenApiClient):
         headers = {}
         return await self.update_gym_with_options_async(agent_space, gym_id, request, headers, runtime)
 
+    def update_optimization_project_with_options(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.UpdateOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOptimizationProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_optimization_project_with_options_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.UpdateOptimizationProjectRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateOptimizationProjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['clientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.config):
+            body['config'] = request.config
+        if not DaraCore.is_null(request.description):
+            body['description'] = request.description
+        if not DaraCore.is_null(request.display_name):
+            body['displayName'] = request.display_name
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateOptimizationProject',
+            version = '2026-05-20',
+            protocol = 'HTTPS',
+            pathname = f'/agentspace/{DaraURL.percent_encode(agent_space)}/optimizationprojects/{DaraURL.percent_encode(project_name)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateOptimizationProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_optimization_project(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.UpdateOptimizationProjectRequest,
+    ) -> main_models.UpdateOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_optimization_project_with_options(agent_space, project_name, request, headers, runtime)
+
+    async def update_optimization_project_async(
+        self,
+        agent_space: str,
+        project_name: str,
+        request: main_models.UpdateOptimizationProjectRequest,
+    ) -> main_models.UpdateOptimizationProjectResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_optimization_project_with_options_async(agent_space, project_name, request, headers, runtime)
+
     def update_optimize_run_with_options(
         self,
         agent_space: str,
@@ -8836,6 +9300,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.config):
             body['config'] = request.config
+        if not DaraCore.is_null(request.expected_update_time):
+            body['expectedUpdateTime'] = request.expected_update_time
         if not DaraCore.is_null(request.status):
             body['status'] = request.status
         req = open_api_util_models.OpenApiRequest(
@@ -8874,6 +9340,8 @@ class Client(OpenApiClient):
         body = {}
         if not DaraCore.is_null(request.config):
             body['config'] = request.config
+        if not DaraCore.is_null(request.expected_update_time):
+            body['expectedUpdateTime'] = request.expected_update_time
         if not DaraCore.is_null(request.status):
             body['status'] = request.status
         req = open_api_util_models.OpenApiRequest(

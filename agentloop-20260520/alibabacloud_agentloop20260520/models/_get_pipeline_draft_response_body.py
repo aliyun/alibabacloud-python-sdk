@@ -18,21 +18,21 @@ class GetPipelineDraftResponseBody(DaraModel):
         summary: Any = None,
         update_time: str = None,
     ):
-        # The time when the draft was created, in UTC RFC 3339 format.
+        # The creation time of the draft in UTC RFC 3339 format.
         self.create_time = create_time
         # The unique identifier of the draft. For published snapshots, use published:<pipelineName>.
         self.draft_id = draft_id
         # The draft type. DRAFT indicates an unpublished draft, and PUBLISHED indicates a published snapshot.
         self.draft_type = draft_type
-        # The full JSON content of the draft, used to restore the editing state.
+        # The full JSON content of the draft, which is used to restore the editing state.
         self.payload = payload
-        # The name of the associated pipeline. An empty string is returned for new drafts.
+        # The name of the associated pipeline. An empty string is returned for newly created drafts.
         self.pipeline_name = pipeline_name
-        # The request ID used to trace this call.
+        # The request ID used to trace the call.
         self.request_id = request_id
-        # The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and timestamps.
+        # The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and time.
         self.summary = summary
-        # The time when the draft was last saved, in UTC RFC 3339 format.
+        # The time when the draft was last saved in UTC RFC 3339 format.
         self.update_time = update_time
 
     def validate(self):

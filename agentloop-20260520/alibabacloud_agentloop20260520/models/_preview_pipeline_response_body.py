@@ -14,11 +14,11 @@ class PreviewPipelineResponseBody(DaraModel):
         meta: main_models.PreviewPipelineResponseBodyMeta = None,
         request_id: str = None,
     ):
-        # The `data` field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
+        # The `data` parameter is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
         self.data = data
         # The query metadata.
         self.meta = meta
-        # The request ID used to locate the request during troubleshooting.
+        # The request ID, which is used to locate the request during troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -79,11 +79,11 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         terms: List[Dict[str, Any]] = None,
         where_query: str = None,
     ):
-        # The SPL statement for aggregation analysis.
+        # The Search Processing Language (SPL) statement for aggregation analysis.
         self.agg_query = agg_query
-        # The `meta.columnTypes` field provides a mapping from column names to data types, such as string, long, double, and json.
+        # The `meta.columnTypes` parameter provides a mapping from column names to data types, such as string, long, double, and json.
         self.column_types = column_types
-        # The number of matched log entries. For OSS sources, the actual number of sample rows is returned.
+        # The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
         self.count = count
         # The number of consumed CPU cores.
         self.cpu_cores = cpu_cores
@@ -91,15 +91,15 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         self.cpu_sec = cpu_sec
         # The query duration in milliseconds.
         self.elapsed_millisecond = elapsed_millisecond
-        # The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+        # The number of rows that failed to be processed in the preview sample. This parameter is omitted if it is not counted or the count is 0.
         self.failed_rows = failed_rows
-        # Specifies whether an SQL query is used.
+        # Indicates whether an SQL query is used.
         self.has_sql = has_sql
-        # Specifies whether nanosecond-level ordering is enabled.
+        # Indicates whether nanosecond-level ordering is enabled.
         self.is_accurate = is_accurate
         # The list of result column names.
         self.keys = keys
-        # The maximum number of rows returned in the result.
+        # The maximum number of rows in the returned results.
         self.limited = limited
         # The query mode identifier.
         self.mode = mode
@@ -107,13 +107,13 @@ class PreviewPipelineResponseBodyMeta(DaraModel):
         self.processed_bytes = processed_bytes
         # The number of processed log rows.
         self.processed_rows = processed_rows
-        # The SLS query progress. A value of Complete indicates that the query is completed.
+        # The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
         self.progress = progress
         # The number of bytes of scanned raw data.
         self.scan_bytes = scan_bytes
-        # The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.
+        # The dataset schema for the final output of the pipeline. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
         self.schema = schema
-        # The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+        # The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This parameter is omitted if it is not counted or the count is 0.
         self.skipped_rows = skipped_rows
         # The column types and aggregation information.
         self.terms = terms

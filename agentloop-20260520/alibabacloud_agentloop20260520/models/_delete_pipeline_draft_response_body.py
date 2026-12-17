@@ -10,9 +10,9 @@ class DeletePipelineDraftResponseBody(DaraModel):
         deleted: bool = None,
         request_id: str = None,
     ):
-        # Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not exist.
+        # Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not originally exist.
         self.deleted = deleted
-        # The request ID used to trace this call.
+        # The request ID used to trace the call.
         self.request_id = request_id
 
     def validate(self):

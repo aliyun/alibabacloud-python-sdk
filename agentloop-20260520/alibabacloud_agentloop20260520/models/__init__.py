@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ._analysis_task import AnalysisTask
+from ._audit_rule_config import AuditRuleConfig
 from ._audit_task_state import AuditTaskState
 from ._backfill_strategy import BackfillStrategy
 from ._batch_group import BatchGroup
@@ -20,6 +21,9 @@ from ._index_json_key import IndexJsonKey
 from ._index_key import IndexKey
 from ._model_parameters import ModelParameters
 from ._offline_experiment_config import OfflineExperimentConfig
+from ._optimization_project import OptimizationProject
+from ._optimization_project_resource import OptimizationProjectResource
+from ._optimization_project_summary import OptimizationProjectSummary
 from ._pipeline_oss_source import PipelineOssSource
 from ._prompt_template_item import PromptTemplateItem
 from ._run_strategies import RunStrategies
@@ -70,6 +74,9 @@ from ._create_gym_response import CreateGymResponse
 from ._create_multi_modal_task_request import CreateMultiModalTaskRequest
 from ._create_multi_modal_task_response_body import CreateMultiModalTaskResponseBody
 from ._create_multi_modal_task_response import CreateMultiModalTaskResponse
+from ._create_optimization_project_request import CreateOptimizationProjectRequest
+from ._create_optimization_project_response_body import CreateOptimizationProjectResponseBody
+from ._create_optimization_project_response import CreateOptimizationProjectResponse
 from ._create_optimize_run_request import CreateOptimizeRunRequest
 from ._create_optimize_run_response_body import CreateOptimizeRunResponseBody
 from ._create_optimize_run_response import CreateOptimizeRunResponse
@@ -115,6 +122,9 @@ from ._delete_experiment_run_response import DeleteExperimentRunResponse
 from ._delete_gym_request import DeleteGymRequest
 from ._delete_gym_response_body import DeleteGymResponseBody
 from ._delete_gym_response import DeleteGymResponse
+from ._delete_optimization_project_request import DeleteOptimizationProjectRequest
+from ._delete_optimization_project_response_body import DeleteOptimizationProjectResponseBody
+from ._delete_optimization_project_response import DeleteOptimizationProjectResponse
 from ._delete_optimize_task_request import DeleteOptimizeTaskRequest
 from ._delete_optimize_task_response_body import DeleteOptimizeTaskResponseBody
 from ._delete_optimize_task_response import DeleteOptimizeTaskResponse
@@ -166,6 +176,9 @@ from ._get_experiment_run_response import GetExperimentRunResponse
 from ._get_gym_request import GetGymRequest
 from ._get_gym_response_body import GetGymResponseBody
 from ._get_gym_response import GetGymResponse
+from ._get_optimization_project_request import GetOptimizationProjectRequest
+from ._get_optimization_project_response_body import GetOptimizationProjectResponseBody
+from ._get_optimization_project_response import GetOptimizationProjectResponse
 from ._get_optimize_run_request import GetOptimizeRunRequest
 from ._get_optimize_run_response_body import GetOptimizeRunResponseBody
 from ._get_optimize_run_response import GetOptimizeRunResponse
@@ -225,7 +238,11 @@ from ._list_experiment_runs_response import ListExperimentRunsResponse
 from ._list_gyms_request import ListGymsRequest
 from ._list_gyms_response_body import ListGymsResponseBody
 from ._list_gyms_response import ListGymsResponse
+from ._list_optimization_projects_request import ListOptimizationProjectsRequest
+from ._list_optimization_projects_response_body import ListOptimizationProjectsResponseBody
+from ._list_optimization_projects_response import ListOptimizationProjectsResponse
 from ._list_optimize_runs_request import ListOptimizeRunsRequest
+from ._list_optimize_runs_shrink_request import ListOptimizeRunsShrinkRequest
 from ._list_optimize_runs_response_body import ListOptimizeRunsResponseBody
 from ._list_optimize_runs_response import ListOptimizeRunsResponse
 from ._list_optimize_tasks_request import ListOptimizeTasksRequest
@@ -307,6 +324,9 @@ from ._update_experiment_run_response import UpdateExperimentRunResponse
 from ._update_gym_request import UpdateGymRequest
 from ._update_gym_response_body import UpdateGymResponseBody
 from ._update_gym_response import UpdateGymResponse
+from ._update_optimization_project_request import UpdateOptimizationProjectRequest
+from ._update_optimization_project_response_body import UpdateOptimizationProjectResponseBody
+from ._update_optimization_project_response import UpdateOptimizationProjectResponse
 from ._update_optimize_run_request import UpdateOptimizeRunRequest
 from ._update_optimize_run_response_body import UpdateOptimizeRunResponseBody
 from ._update_optimize_run_response import UpdateOptimizeRunResponse
@@ -521,6 +541,7 @@ from ._update_pipeline_request import UpdatePipelineRequestSource
 
 __all__ = [
     AnalysisTask,
+    AuditRuleConfig,
     AuditTaskState,
     BackfillStrategy,
     BatchGroup,
@@ -538,6 +559,9 @@ __all__ = [
     IndexKey,
     ModelParameters,
     OfflineExperimentConfig,
+    OptimizationProject,
+    OptimizationProjectResource,
+    OptimizationProjectSummary,
     PipelineOssSource,
     PromptTemplateItem,
     RunStrategies,
@@ -588,6 +612,9 @@ __all__ = [
     CreateMultiModalTaskRequest,
     CreateMultiModalTaskResponseBody,
     CreateMultiModalTaskResponse,
+    CreateOptimizationProjectRequest,
+    CreateOptimizationProjectResponseBody,
+    CreateOptimizationProjectResponse,
     CreateOptimizeRunRequest,
     CreateOptimizeRunResponseBody,
     CreateOptimizeRunResponse,
@@ -633,6 +660,9 @@ __all__ = [
     DeleteGymRequest,
     DeleteGymResponseBody,
     DeleteGymResponse,
+    DeleteOptimizationProjectRequest,
+    DeleteOptimizationProjectResponseBody,
+    DeleteOptimizationProjectResponse,
     DeleteOptimizeTaskRequest,
     DeleteOptimizeTaskResponseBody,
     DeleteOptimizeTaskResponse,
@@ -684,6 +714,9 @@ __all__ = [
     GetGymRequest,
     GetGymResponseBody,
     GetGymResponse,
+    GetOptimizationProjectRequest,
+    GetOptimizationProjectResponseBody,
+    GetOptimizationProjectResponse,
     GetOptimizeRunRequest,
     GetOptimizeRunResponseBody,
     GetOptimizeRunResponse,
@@ -743,7 +776,11 @@ __all__ = [
     ListGymsRequest,
     ListGymsResponseBody,
     ListGymsResponse,
+    ListOptimizationProjectsRequest,
+    ListOptimizationProjectsResponseBody,
+    ListOptimizationProjectsResponse,
     ListOptimizeRunsRequest,
+    ListOptimizeRunsShrinkRequest,
     ListOptimizeRunsResponseBody,
     ListOptimizeRunsResponse,
     ListOptimizeTasksRequest,
@@ -825,6 +862,9 @@ __all__ = [
     UpdateGymRequest,
     UpdateGymResponseBody,
     UpdateGymResponse,
+    UpdateOptimizationProjectRequest,
+    UpdateOptimizationProjectResponseBody,
+    UpdateOptimizationProjectResponse,
     UpdateOptimizeRunRequest,
     UpdateOptimizeRunResponseBody,
     UpdateOptimizeRunResponse,
