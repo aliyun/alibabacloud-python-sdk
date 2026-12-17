@@ -614,6 +614,312 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_commission_detail_file_list_with_options_async(request, runtime)
 
+    def get_customer_basic_detail_with_options(
+        self,
+        request: main_models.GetCustomerBasicDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerBasicDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerBasicDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerBasicDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_customer_basic_detail_with_options_async(
+        self,
+        request: main_models.GetCustomerBasicDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerBasicDetailResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerBasicDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerBasicDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_customer_basic_detail(
+        self,
+        request: main_models.GetCustomerBasicDetailRequest,
+    ) -> main_models.GetCustomerBasicDetailResponse:
+        runtime = RuntimeOptions()
+        return self.get_customer_basic_detail_with_options(request, runtime)
+
+    async def get_customer_basic_detail_async(
+        self,
+        request: main_models.GetCustomerBasicDetailRequest,
+    ) -> main_models.GetCustomerBasicDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.get_customer_basic_detail_with_options_async(request, runtime)
+
+    def get_customer_invitation_list_with_options(
+        self,
+        request: main_models.GetCustomerInvitationListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerInvitationListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.record_id):
+            query['RecordId'] = request.record_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerInvitationList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerInvitationListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_customer_invitation_list_with_options_async(
+        self,
+        request: main_models.GetCustomerInvitationListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerInvitationListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.record_id):
+            query['RecordId'] = request.record_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerInvitationList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerInvitationListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_customer_invitation_list(
+        self,
+        request: main_models.GetCustomerInvitationListRequest,
+    ) -> main_models.GetCustomerInvitationListResponse:
+        runtime = RuntimeOptions()
+        return self.get_customer_invitation_list_with_options(request, runtime)
+
+    async def get_customer_invitation_list_async(
+        self,
+        request: main_models.GetCustomerInvitationListRequest,
+    ) -> main_models.GetCustomerInvitationListResponse:
+        runtime = RuntimeOptions()
+        return await self.get_customer_invitation_list_with_options_async(request, runtime)
+
+    def get_customer_list_with_options(
+        self,
+        tmp_req: main_models.GetCustomerListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerListResponse:
+        tmp_req.validate()
+        request = main_models.GetCustomerListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.global_consumption_tag):
+            request.global_consumption_tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.global_consumption_tag, 'GlobalConsumptionTag', 'json')
+        if not DaraCore.is_null(tmp_req.maas_consumption_tag):
+            request.maas_consumption_tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.maas_consumption_tag, 'MaasConsumptionTag', 'json')
+        query = {}
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.cash_balance_max):
+            query['CashBalanceMax'] = request.cash_balance_max
+        if not DaraCore.is_null(request.cash_balance_min):
+            query['CashBalanceMin'] = request.cash_balance_min
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_classification):
+            query['CustomerClassification'] = request.customer_classification
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.customer_rebate_type):
+            query['CustomerRebateType'] = request.customer_rebate_type
+        if not DaraCore.is_null(request.global_consumption_tag_shrink):
+            query['GlobalConsumptionTag'] = request.global_consumption_tag_shrink
+        if not DaraCore.is_null(request.is_new_customer):
+            query['IsNewCustomer'] = request.is_new_customer
+        if not DaraCore.is_null(request.maas_consumption_tag_shrink):
+            query['MaasConsumptionTag'] = request.maas_consumption_tag_shrink
+        if not DaraCore.is_null(request.maas_library_type):
+            query['MaasLibraryType'] = request.maas_library_type
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.payment_notification_status):
+            query['PaymentNotificationStatus'] = request.payment_notification_status
+        if not DaraCore.is_null(request.pending_invoice_amount_max):
+            query['PendingInvoiceAmountMax'] = request.pending_invoice_amount_max
+        if not DaraCore.is_null(request.pending_invoice_amount_min):
+            query['PendingInvoiceAmountMin'] = request.pending_invoice_amount_min
+        if not DaraCore.is_null(request.plan_release_date_end):
+            query['PlanReleaseDateEnd'] = request.plan_release_date_end
+        if not DaraCore.is_null(request.plan_release_date_start):
+            query['PlanReleaseDateStart'] = request.plan_release_date_start
+        if not DaraCore.is_null(request.plan_release_reason):
+            query['PlanReleaseReason'] = request.plan_release_reason
+        if not DaraCore.is_null(request.real_name):
+            query['RealName'] = request.real_name
+        if not DaraCore.is_null(request.report_type):
+            query['ReportType'] = request.report_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_customer_list_with_options_async(
+        self,
+        tmp_req: main_models.GetCustomerListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerListResponse:
+        tmp_req.validate()
+        request = main_models.GetCustomerListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.global_consumption_tag):
+            request.global_consumption_tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.global_consumption_tag, 'GlobalConsumptionTag', 'json')
+        if not DaraCore.is_null(tmp_req.maas_consumption_tag):
+            request.maas_consumption_tag_shrink = Utils.array_to_string_with_specified_style(tmp_req.maas_consumption_tag, 'MaasConsumptionTag', 'json')
+        query = {}
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.cash_balance_max):
+            query['CashBalanceMax'] = request.cash_balance_max
+        if not DaraCore.is_null(request.cash_balance_min):
+            query['CashBalanceMin'] = request.cash_balance_min
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_classification):
+            query['CustomerClassification'] = request.customer_classification
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.customer_rebate_type):
+            query['CustomerRebateType'] = request.customer_rebate_type
+        if not DaraCore.is_null(request.global_consumption_tag_shrink):
+            query['GlobalConsumptionTag'] = request.global_consumption_tag_shrink
+        if not DaraCore.is_null(request.is_new_customer):
+            query['IsNewCustomer'] = request.is_new_customer
+        if not DaraCore.is_null(request.maas_consumption_tag_shrink):
+            query['MaasConsumptionTag'] = request.maas_consumption_tag_shrink
+        if not DaraCore.is_null(request.maas_library_type):
+            query['MaasLibraryType'] = request.maas_library_type
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.payment_notification_status):
+            query['PaymentNotificationStatus'] = request.payment_notification_status
+        if not DaraCore.is_null(request.pending_invoice_amount_max):
+            query['PendingInvoiceAmountMax'] = request.pending_invoice_amount_max
+        if not DaraCore.is_null(request.pending_invoice_amount_min):
+            query['PendingInvoiceAmountMin'] = request.pending_invoice_amount_min
+        if not DaraCore.is_null(request.plan_release_date_end):
+            query['PlanReleaseDateEnd'] = request.plan_release_date_end
+        if not DaraCore.is_null(request.plan_release_date_start):
+            query['PlanReleaseDateStart'] = request.plan_release_date_start
+        if not DaraCore.is_null(request.plan_release_reason):
+            query['PlanReleaseReason'] = request.plan_release_reason
+        if not DaraCore.is_null(request.real_name):
+            query['RealName'] = request.real_name
+        if not DaraCore.is_null(request.report_type):
+            query['ReportType'] = request.report_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_customer_list(
+        self,
+        request: main_models.GetCustomerListRequest,
+    ) -> main_models.GetCustomerListResponse:
+        runtime = RuntimeOptions()
+        return self.get_customer_list_with_options(request, runtime)
+
+    async def get_customer_list_async(
+        self,
+        request: main_models.GetCustomerListRequest,
+    ) -> main_models.GetCustomerListResponse:
+        runtime = RuntimeOptions()
+        return await self.get_customer_list_with_options_async(request, runtime)
+
     def get_customer_order_list_with_options(
         self,
         tmp_req: main_models.GetCustomerOrderListRequest,
@@ -764,6 +1070,132 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_customer_order_list_with_options_async(request, runtime)
 
+    def get_customer_report_list_with_options(
+        self,
+        request: main_models.GetCustomerReportListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerReportListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.apply_type):
+            query['ApplyType'] = request.apply_type
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.report_invalid_time_end):
+            query['ReportInvalidTimeEnd'] = request.report_invalid_time_end
+        if not DaraCore.is_null(request.report_invalid_time_start):
+            query['ReportInvalidTimeStart'] = request.report_invalid_time_start
+        if not DaraCore.is_null(request.report_name):
+            query['ReportName'] = request.report_name
+        if not DaraCore.is_null(request.report_status):
+            query['ReportStatus'] = request.report_status
+        if not DaraCore.is_null(request.report_time_end):
+            query['ReportTimeEnd'] = request.report_time_end
+        if not DaraCore.is_null(request.report_time_start):
+            query['ReportTimeStart'] = request.report_time_start
+        if not DaraCore.is_null(request.scene_type):
+            query['SceneType'] = request.scene_type
+        if not DaraCore.is_null(request.submitted_by_account):
+            query['SubmittedByAccount'] = request.submitted_by_account
+        if not DaraCore.is_null(request.submitted_by_name):
+            query['SubmittedByName'] = request.submitted_by_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerReportList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerReportListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_customer_report_list_with_options_async(
+        self,
+        request: main_models.GetCustomerReportListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCustomerReportListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.apply_type):
+            query['ApplyType'] = request.apply_type
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.report_invalid_time_end):
+            query['ReportInvalidTimeEnd'] = request.report_invalid_time_end
+        if not DaraCore.is_null(request.report_invalid_time_start):
+            query['ReportInvalidTimeStart'] = request.report_invalid_time_start
+        if not DaraCore.is_null(request.report_name):
+            query['ReportName'] = request.report_name
+        if not DaraCore.is_null(request.report_status):
+            query['ReportStatus'] = request.report_status
+        if not DaraCore.is_null(request.report_time_end):
+            query['ReportTimeEnd'] = request.report_time_end
+        if not DaraCore.is_null(request.report_time_start):
+            query['ReportTimeStart'] = request.report_time_start
+        if not DaraCore.is_null(request.scene_type):
+            query['SceneType'] = request.scene_type
+        if not DaraCore.is_null(request.submitted_by_account):
+            query['SubmittedByAccount'] = request.submitted_by_account
+        if not DaraCore.is_null(request.submitted_by_name):
+            query['SubmittedByName'] = request.submitted_by_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCustomerReportList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCustomerReportListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_customer_report_list(
+        self,
+        request: main_models.GetCustomerReportListRequest,
+    ) -> main_models.GetCustomerReportListResponse:
+        runtime = RuntimeOptions()
+        return self.get_customer_report_list_with_options(request, runtime)
+
+    async def get_customer_report_list_async(
+        self,
+        request: main_models.GetCustomerReportListRequest,
+    ) -> main_models.GetCustomerReportListResponse:
+        runtime = RuntimeOptions()
+        return await self.get_customer_report_list_with_options_async(request, runtime)
+
     def get_intl_commission_detail_file_list_with_options(
         self,
         request: main_models.GetIntlCommissionDetailFileListRequest,
@@ -857,6 +1289,140 @@ class Client(OpenApiClient):
     ) -> main_models.GetIntlCommissionDetailFileListResponse:
         runtime = RuntimeOptions()
         return await self.get_intl_commission_detail_file_list_with_options_async(request, runtime)
+
+    def get_released_customer_list_with_options(
+        self,
+        request: main_models.GetReleasedCustomerListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetReleasedCustomerListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.actual_release_date_end):
+            query['ActualReleaseDateEnd'] = request.actual_release_date_end
+        if not DaraCore.is_null(request.actual_release_date_start):
+            query['ActualReleaseDateStart'] = request.actual_release_date_start
+        if not DaraCore.is_null(request.actual_release_reason):
+            query['ActualReleaseReason'] = request.actual_release_reason
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.cash_balance_max):
+            query['CashBalanceMax'] = request.cash_balance_max
+        if not DaraCore.is_null(request.cash_balance_min):
+            query['CashBalanceMin'] = request.cash_balance_min
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_classification):
+            query['CustomerClassification'] = request.customer_classification
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.customer_rebate_type):
+            query['CustomerRebateType'] = request.customer_rebate_type
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.payment_notification_status):
+            query['PaymentNotificationStatus'] = request.payment_notification_status
+        if not DaraCore.is_null(request.pending_invoice_amount_max):
+            query['PendingInvoiceAmountMax'] = request.pending_invoice_amount_max
+        if not DaraCore.is_null(request.pending_invoice_amount_min):
+            query['PendingInvoiceAmountMin'] = request.pending_invoice_amount_min
+        if not DaraCore.is_null(request.real_name):
+            query['RealName'] = request.real_name
+        if not DaraCore.is_null(request.report_type):
+            query['ReportType'] = request.report_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetReleasedCustomerList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetReleasedCustomerListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_released_customer_list_with_options_async(
+        self,
+        request: main_models.GetReleasedCustomerListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetReleasedCustomerListResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.actual_release_date_end):
+            query['ActualReleaseDateEnd'] = request.actual_release_date_end
+        if not DaraCore.is_null(request.actual_release_date_start):
+            query['ActualReleaseDateStart'] = request.actual_release_date_start
+        if not DaraCore.is_null(request.actual_release_reason):
+            query['ActualReleaseReason'] = request.actual_release_reason
+        if not DaraCore.is_null(request.business_relation_type):
+            query['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.cash_balance_max):
+            query['CashBalanceMax'] = request.cash_balance_max
+        if not DaraCore.is_null(request.cash_balance_min):
+            query['CashBalanceMin'] = request.cash_balance_min
+        if not DaraCore.is_null(request.customer_account):
+            query['CustomerAccount'] = request.customer_account
+        if not DaraCore.is_null(request.customer_classification):
+            query['CustomerClassification'] = request.customer_classification
+        if not DaraCore.is_null(request.customer_pk):
+            query['CustomerPk'] = request.customer_pk
+        if not DaraCore.is_null(request.customer_rebate_type):
+            query['CustomerRebateType'] = request.customer_rebate_type
+        if not DaraCore.is_null(request.page_num):
+            query['PageNum'] = request.page_num
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.payment_notification_status):
+            query['PaymentNotificationStatus'] = request.payment_notification_status
+        if not DaraCore.is_null(request.pending_invoice_amount_max):
+            query['PendingInvoiceAmountMax'] = request.pending_invoice_amount_max
+        if not DaraCore.is_null(request.pending_invoice_amount_min):
+            query['PendingInvoiceAmountMin'] = request.pending_invoice_amount_min
+        if not DaraCore.is_null(request.real_name):
+            query['RealName'] = request.real_name
+        if not DaraCore.is_null(request.report_type):
+            query['ReportType'] = request.report_type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetReleasedCustomerList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetReleasedCustomerListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_released_customer_list(
+        self,
+        request: main_models.GetReleasedCustomerListRequest,
+    ) -> main_models.GetReleasedCustomerListResponse:
+        runtime = RuntimeOptions()
+        return self.get_released_customer_list_with_options(request, runtime)
+
+    async def get_released_customer_list_async(
+        self,
+        request: main_models.GetReleasedCustomerListRequest,
+    ) -> main_models.GetReleasedCustomerListResponse:
+        runtime = RuntimeOptions()
+        return await self.get_released_customer_list_with_options_async(request, runtime)
 
     def get_renewal_rate_list_with_options(
         self,

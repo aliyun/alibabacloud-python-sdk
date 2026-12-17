@@ -1,3 +1,11 @@
+2026-12-17 Version: 1.6.0
+- Support API GetCustomerBasicDetail.
+- Support API GetCustomerInvitationList.
+- Support API GetCustomerList.
+- Support API GetCustomerReportList.
+- Support API GetReleasedCustomerList.
+
+
 2026-12-17 Version: 1.5.0
 - Support API IntelligenceDetail.
 - Support API IntelligenceFeedback.
