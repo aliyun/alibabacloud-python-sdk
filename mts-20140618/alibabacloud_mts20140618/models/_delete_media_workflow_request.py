@@ -13,7 +13,7 @@ class DeleteMediaWorkflowRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the media workflow that you want to delete. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+        # The ID of the media workflow to be deleted. You can obtain the ID by choosing **MPS console** > **Workflows** > **Workflow settings**.
         # 
         # This parameter is required.
         self.media_workflow_id = media_workflow_id

@@ -17,15 +17,27 @@ class SubmitTraceAbJobRequest(DaraModel):
         url: str = None,
         user_data: str = None,
     ):
+        # The URL for receiving callback notifications. Currently, only HTTP URLs are supported.
         self.call_back = call_back
+        # The Base64-encoded encryption key.
         self.cipher_base_64ed = cipher_base_64ed
+        # The Object Storage Service (OSS) location of the input video. The region of the OSS bucket must be the same as the region where you use Media Processing Service (MPS).
+        # 
+        # >
         self.input = input
+        # The watermark level. This parameter specifies the color channels for embedding the watermark. Valid values: 0 (U channel), 1 (UV channels), and 2 (YUV channels).
         self.level = level
+        # The Object Storage Service (OSS) location for the job output. You must specify the output directory by using the `Dir` parameter.
+        # 
         # This parameter is required.
         self.output = output
+        # The start time for embedding the watermark, in seconds.
         self.start_time = start_time
+        # The total duration for embedding the watermark, in seconds.
         self.total_time = total_time
+        # A publicly accessible URL of the video. This URL overrides the `Input` parameter.
         self.url = url
+        # The custom user data. The maximum length is 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

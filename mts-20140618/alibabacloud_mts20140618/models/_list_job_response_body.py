@@ -15,7 +15,7 @@ class ListJobResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.job_list = job_list
-        # The pagination token. It can be used in the next request to retrieve a new page of results.
+        # The token for the next page. Record this token and pass it in the next request.
         self.next_page_token = next_page_token
         # The request ID.
         self.request_id = request_id

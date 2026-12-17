@@ -10,9 +10,9 @@ class SubmitFpShotJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.
+        # The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.
         self.job_id = job_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -10,7 +10,9 @@ class CreateCustomGroupResponseBody(DaraModel):
         custom_group_id: str = None,
         request_id: str = None,
     ):
+        # The ID of the custom library. Save this ID for use in subsequent API calls.
         self.custom_group_id = custom_group_id
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

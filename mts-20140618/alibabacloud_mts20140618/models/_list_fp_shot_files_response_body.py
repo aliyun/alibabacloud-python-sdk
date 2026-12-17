@@ -15,9 +15,9 @@ class ListFpShotFilesResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.fp_shot_file_list = fp_shot_file_list
-        # The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+        # The token for the next page.
         self.next_page_token = next_page_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

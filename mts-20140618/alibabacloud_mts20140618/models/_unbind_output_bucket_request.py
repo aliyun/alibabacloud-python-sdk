@@ -13,7 +13,7 @@ class UnbindOutputBucketRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the request.
+        # The name of the output media bucket to detach. You can find it in the **MPS console** > **Workflow Management** > **Media Buckets**, or in the **OSS console** > **My Access Paths**.
         # 
         # This parameter is required.
         self.bucket = bucket

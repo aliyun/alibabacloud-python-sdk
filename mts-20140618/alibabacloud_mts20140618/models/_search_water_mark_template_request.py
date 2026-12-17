@@ -19,18 +19,18 @@ class SearchWaterMarkTemplateRequest(DaraModel):
         self.owner_id = owner_id
         # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page.
+        # The page size Settings for paging in a paged query.
         # 
-        # *   A maximum of **100** entries can be returned on each page.
-        # *   Default value: **10**.
+        # - Maximum value: **100**.
+        # - Default value: **10**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The state of the watermark templates that you want to query. Valid values:
+        # The status of the watermark template. Valid values:
         # 
-        # *   **All (default)**
-        # *   **Normal**
-        # *   **Deleted**
+        # - **All**: all templates. This is the default value.
+        # - **Normal**: normal templates.
+        # - **Deleted**: deleted templates.
         self.state = state
 
     def validate(self):

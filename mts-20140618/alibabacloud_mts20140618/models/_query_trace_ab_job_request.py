@@ -10,7 +10,9 @@ class QueryTraceAbJobRequest(DaraModel):
         job_id: str = None,
         media_id: str = None,
     ):
+        # The job ID. You can obtain the job ID from the response parameters returned when you submit a video tracing watermark A/B stream job.
         self.job_id = job_id
+        # The media ID.
         self.media_id = media_id
 
     def validate(self):

@@ -15,10 +15,20 @@ class DeleteCustomEntityRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The custom type. Valid values:
+        # 
+        # - landmark: custom landmark.
+        # 
+        # - object: custom object.
+        # 
         # This parameter is required.
         self.algorithm = algorithm
+        # The ID of the custom library entity.
+        # 
         # This parameter is required.
         self.custom_entity_id = custom_entity_id
+        # The ID of the custom library.
+        # 
         # This parameter is required.
         self.custom_group_id = custom_group_id
         self.owner_account = owner_account

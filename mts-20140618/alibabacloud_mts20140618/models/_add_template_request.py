@@ -18,29 +18,27 @@ class AddTemplateRequest(DaraModel):
         trans_config: str = None,
         video: str = None,
     ):
-        # The audio stream settings. The value must be a JSON object. For more information, see [Audio](https://help.aliyun.com/document_detail/29253.html).
+        # The audio stream configurations. The value is a JSON object. For more information, see [Audio details](https://help.aliyun.com/document_detail/29253.html).
         # 
-        # > If you do not specify this parameter, output files do not contain audio streams. This parameter is required if you want to retain the audio streams.
+        # > If you do not configure the Audio parameter, the transcoded output does not include the audio stream. To retain the audio stream, you must configure this parameter.
         self.audio = audio
-        # The container format. The value must be a JSON object that contains the Format parameter. If you do not specify this parameter, the transcoded media file is in MP4 format by default. This parameter is required if you want to use the transcoding template to generate media files in other formats. For more information, see [Container](https://help.aliyun.com/document_detail/29253.html).
+        # The container. The value is a JSON object that contains the Format parameter, which specifies the container format. If you do not configure the Container parameter, the default output format is MP4. To use other formats, you must configure this parameter. For more information, see [Container details](https://help.aliyun.com/document_detail/29253.html).
         # 
-        # *   Default value: MP4.
-        # *   Video transcoding supports the following formats: FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4).
+        # - Default value: MP4.
+        # 
+        # - Video transcoding supports FLV, MP4, HLS (M3U8+TS), and MPEG-DASH (MPD+fMP4).
         # 
         # > If the container format is FLV, the video codec cannot be set to H.265.
         # 
-        # *   Audio transcoding supports the following formats: MP3, MP4, OGG, FLAC, and M4A.
-        # *   Image transcoding supports the GIF and WebP formats.
+        # - Audio transcoding supports MP3, MP4, OGG, FLAC, and M4A.
         # 
-        # > 
+        # - Images support GIF and WebP.
         # 
-        # *   If the container format is GIF, the video codec must be set to GIF.
-        # 
-        # *   If the container format is WebP, the video codec must be set to WebP.
+        # > If the container format is GIF, the video codec can only be set to GIF. If the container format is WebP, the video codec can only be set to WebP.
         self.container = container
-        # The segment settings. The value must be a JSON object. For more information, see [MuxConfig](https://help.aliyun.com/document_detail/29253.html). If you do not specify this parameter, media segment files are not generated. This parameter is required if you want to generate media segment files.
+        # The segment configurations. The value is a JSON object. For more information, see [MuxConfig details](https://help.aliyun.com/document_detail/29253.html). If you do not configure the MuxConfig parameter, the transcoded output is not segmented. To segment the output, you must configure this parameter.
         self.mux_config = mux_config
-        # The name of the transcoding template. The name can be up to 128 bytes in length.
+        # The name of the template. The maximum length is 128 bytes.
         # 
         # This parameter is required.
         self.name = name
@@ -48,11 +46,11 @@ class AddTemplateRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The general transcoding settings. The value must be a JSON object. For more information, see [TransConfig](https://help.aliyun.com/document_detail/29253.html). If you do not specify this parameter, the default settings are used. This parameter is required if the default settings cannot meet your business requirements.
+        # The general transcoding configurations. The value is a JSON object. For more information, see [TransConfig details](https://help.aliyun.com/document_detail/29253.html). If you do not configure the TransConfig parameter, all transcoding configurations use default values. If the default values do not meet your transcoding requirements, you must configure this parameter as needed.
         self.trans_config = trans_config
-        # The video stream settings. The value must be a JSON object. For more information, see [Video](https://help.aliyun.com/document_detail/29253.html).
+        # The video stream configurations. The value is a JSON object. For more information, see [Video details](https://help.aliyun.com/document_detail/29253.html).
         # 
-        # > If you do not specify this parameter, output files do not contain video streams. This parameter is required if you want to retain the video streams.
+        # > If you do not configure the Video parameter, the transcoded output does not include the video stream. To retain the video stream, you must configure this parameter.
         self.video = video
 
     def validate(self):

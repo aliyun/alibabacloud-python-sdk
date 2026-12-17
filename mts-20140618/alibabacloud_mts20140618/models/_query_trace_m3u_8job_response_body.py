@@ -15,10 +15,13 @@ class QueryTraceM3u8JobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
+        # The returned data.
         self.data = data
+        # The returned message.
         self.message = message
         # Id of the request
         self.request_id = request_id
+        # The status code.
         self.status_code = status_code
 
     def validate(self):
@@ -80,14 +83,23 @@ class QueryTraceM3u8JobResponseBodyData(DaraModel):
         user_data: str = None,
         user_id: int = None,
     ):
+        # The creation time.
         self.gmt_create = gmt_create
+        # The update time.
         self.gmt_modified = gmt_modified
+        # The job ID.
         self.job_id = job_id
+        # The media ID.
         self.media_id = media_id
+        # The watermarked video output.
         self.output = output
+        # The status.
         self.status = status
+        # The watermark information.
         self.trace = trace
+        # The user data.
         self.user_data = user_data
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):

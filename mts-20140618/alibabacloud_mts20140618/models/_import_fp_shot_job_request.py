@@ -17,30 +17,31 @@ class ImportFpShotJobRequest(DaraModel):
         resource_owner_id: int = None,
         user_data: str = None,
     ):
-        # The ID of the text fingerprint library to which the text file is imported. You can specify only one job of importing text files to a text fingerprint library at a time. You can obtain the library ID from the response parameters of the [CreateFpShotDB](https://help.aliyun.com/document_detail/170149.html) operation.
+        # The ID of the DNA library. It is used to import text features in batches. A library can process only one import job in parallel. You can obtain the ID from the response parameters of [Submit a DNA library creation job](https://help.aliyun.com/document_detail/170149.html).
         # 
         # This parameter is required.
         self.fp_dbid = fp_dbid
-        # The job configurations. The value must be a JSON object. Example: `{"SaveType":"onlysave"}`. The `SaveType` field indicates the storage type. Valid values of the SaveType field:
+        # The import configuration. The value is a JSON object. Example: `{"SaveType":"onlysave"}`. The `SaveType` field specifies the storage type. Valid values:
         # 
-        # *   **save**: The fingerprints of the text file are saved to the text fingerprint library only if the text file is not duplicated with content in the text fingerprint library.
-        # *   **onlysave**: The fingerprints of the text file are saved to the text fingerprint library.
+        # - **save**: Deduplicates and imports data.
+        # 
+        # - **onlysave**: Imports data without deduplication.
         # 
         # This parameter is required.
         self.fp_import_config = fp_import_config
-        # The Object Storage Service (OSS) URL of the text file to be imported to the text fingerprint library. The value must be a JSON object. Example: {"Bucket":"example-bucket","Location":"oss-cn-shanghai","Object":"example.flv"}.
+        # The OSS address of the import file. The value is a JSON object. Example: `{"Bucket":"example-bucket","Location":"oss-cn-shanghai","Object":"example.txt"}`.
         # 
-        # > The OSS bucket must reside in the same region as your MPS service.
+        # > The region of the OSS bucket must be the same as the region where ApsaraVideo Media Processing (MPS) is deployed.
         # 
         # This parameter is required.
         self.input = input
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the ApsaraVideo Media Processing (MPS) queue. To view the ID of the MPS queue, perform the following steps: Log on to the **MPS console**. In the left-side navigation pane, choose **Global Settings** > **Pipelines**. The MPS queue is associated with a specified Message Service (MNS) topic. You can submit jobs for different services to different MPS queues. If you do not specify this parameter, the job is submitted to the default MPS queue and no MNS topic is associated with the MPS queue.
+        # The ID of the MPS queue. You can obtain the ID from the **MPS console** > **Global Settings** > **MPS Queues** page. It is used to distinguish business and bind message notifications. If this parameter is not specified, the default MPS queue is used and no message notification is bound.
         self.pipeline_id = pipeline_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The user-defined data. The value can contain letters, digits, and special characters. The value can be up to 128 bytes in length.
+        # The custom user data. It supports Chinese characters, English letters, digits, and special characters. The maximum length is 128 bytes.
         self.user_data = user_data
 
     def validate(self):

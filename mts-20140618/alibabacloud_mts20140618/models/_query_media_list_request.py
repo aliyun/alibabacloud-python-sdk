@@ -17,27 +17,35 @@ class QueryMediaListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # Specifies whether to include media information in the returned result.
+        # Specifies whether to include media information in the response. Valid values:
         # 
-        # *   Valid values: true and false.
-        # *   Default value: **false**.
+        # - true: yes
+        # - false: no
+        # 
+        # Default value: **false**.
         self.include_media_info = include_media_info
-        # Specifies whether to include playback information in the returned result.
+        # Specifies whether to include playback information in the response. Valid values:
         # 
-        # *   Valid values: true and false.
-        # *   Default value: **false**.
+        # - true: yes
+        # - false: no
+        # 
+        # Default value: **false**.
         self.include_play_list = include_play_list
-        # Specifies whether to include snapshot information in the returned result.
+        # Specifies whether to include snapshot information in the response. Valid values:
         # 
-        # *   Valid values: true and false.
-        # *   Default value: **false**.
+        # - true: yes
+        # - false: no
+        # 
+        # Default value: **false**.
         self.include_snapshot_list = include_snapshot_list
-        # Specifies whether to include summaries in the returned result.
+        # Specifies whether to include summaries in the response. Valid values:
         # 
-        # *   Valid values: true and false.
-        # *   Default value: **false**.
+        # - true: yes
+        # - false: no
+        # 
+        # Default value: **false**.
         self.include_summary_list = include_summary_list
-        # The IDs of the media files. To obtain the ID of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose **Media Management** > **Media List**. Find the required video and click Manage. The ID of the video is displayed on the Basics tab. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.
+        # The IDs of the media files to query. You can log on to the ApsaraVideo Media Processing console and obtain the IDs by choosing **Media Management** > **Media List**. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.
         # 
         # This parameter is required.
         self.media_ids = media_ids

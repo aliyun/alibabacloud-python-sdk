@@ -13,10 +13,21 @@ class SubmitTraceExtractJobRequest(DaraModel):
         url: str = None,
         user_data: str = None,
     ):
+        # The callback URL for job results. Only HTTP URLs are supported.
         self.call_back = call_back
+        # The OSS address of the input file for trace watermark extraction.
         self.input = input
+        # Parameters for the extraction job, specified as a JSON string. The following parameter is supported:
+        # 
+        # - m3u8Type: The algorithm type. Default: v1.
+        # 
+        #   - v1: Extracts an M3U8 file with an absolute path.
+        # 
+        #   - v2: Extracts an M3U8 file with a relative path.
         self.params = params
+        # A publicly accessible URL of the video file. If specified, this URL is used as the job input and takes precedence over the Input parameter.
         self.url = url
+        # User-defined data. Maximum length: 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

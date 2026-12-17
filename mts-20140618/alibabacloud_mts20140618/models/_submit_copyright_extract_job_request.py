@@ -13,10 +13,19 @@ class SubmitCopyrightExtractJobRequest(DaraModel):
         url: str = None,
         user_data: str = None,
     ):
+        # The callback URL for the node result. Only HTTP URLs are supported.
         self.call_back = call_back
+        # The input Object Storage Service (OSS) URL of the file from which the copyright watermark is to be extracted.
         self.input = input
+        # The watermark job parameters in JSON string format. The following parameters are supported:
+        # 
+        # - algoType: the algorithm type. Default value: v1.
+        #   - v1: long video copyright extraction.
+        #   - v2: short video copyright extraction.
         self.params = params
+        # The video URL that supports public network access. If you specify this parameter, it is preferentially used as the node input. Otherwise, the Input parameter is used.
         self.url = url
+        # The custom user data. The maximum length is 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

@@ -54,23 +54,25 @@ class UpdateMediaWorkflowResponseBodyMediaWorkflow(DaraModel):
         topology: str = None,
         trigger_mode: str = None,
     ):
-        # The time when the media workflow was created.
+        # The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The ID of the media workflow that is updated.
+        # The ID of the updated media workflow.
         self.media_workflow_id = media_workflow_id
         # The name of the media workflow.
         self.name = name
         # The state of the media workflow. Valid values:
         # 
-        # *   **Inactive**: The media workflow is disabled.
-        # *   **Active**: The media workflow is enabled.
+        # - **Inactive**: The workflow is disabled.
+        # 
+        # - **Active**: The workflow is enabled.
         self.state = state
         # The topology of the media workflow.
         self.topology = topology
-        # The trigger mode of the media workflow. Valid values:
+        # The trigger mode. Valid values:
         # 
-        # *   **OssAutoTrigger**: The media workflow is automatically triggered.
-        # *   **NotInAuto**: The media workflow is not automatically triggered.
+        # - **OssAutoTrigger**: Automatically triggers the workflow.
+        # 
+        # - **NotInAuto**: Does not automatically trigger the workflow.
         self.trigger_mode = trigger_mode
 
     def validate(self):

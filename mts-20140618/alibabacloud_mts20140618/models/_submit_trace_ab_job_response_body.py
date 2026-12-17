@@ -13,10 +13,13 @@ class SubmitTraceAbJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
+        # The returned data.
         self.data = data
+        # The response message.
         self.message = message
-        # Id of the request
+        # The ID of the request.
         self.request_id = request_id
+        # The status code.
         self.status_code = status_code
 
     def validate(self):
@@ -65,7 +68,9 @@ class SubmitTraceAbJobResponseBodyData(DaraModel):
         job_id: str = None,
         media_id: str = None,
     ):
+        # The job ID.
         self.job_id = job_id
+        # The media file ID.
         self.media_id = media_id
 
     def validate(self):

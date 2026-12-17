@@ -13,7 +13,7 @@ class QueryMediaWorkflowListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IDs of the media workflows that you want to query. To obtain the IDs of the media workflows, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane. You can query up to 10 media workflows at a time. Separate multiple IDs of media workflows with commas (,).
+        # The IDs of the media workflows. You can obtain the IDs by choosing **MPS console** > **Workflow management** > **Workflow settings**. Separate multiple IDs with commas (,). You can query up to 10 media workflows at a time.
         # 
         # This parameter is required.
         self.media_workflow_ids = media_workflow_ids

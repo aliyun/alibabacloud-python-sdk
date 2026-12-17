@@ -19,19 +19,21 @@ class UpdateTemplateRequest(DaraModel):
         trans_config: str = None,
         video: str = None,
     ):
-        # The transmuxing configurations. The value is a JSON object. For more information, see the [MuxConfig](https://help.aliyun.com/document_detail/29253.html) parameter of the "Parameter details" topic.
+        # The audio stream configuration. It is a JSON object. For more information, see [Audio details](https://help.aliyun.com/document_detail/29253.html).
         self.audio = audio
-        # The configurations of the video stream. The value is a JSON object. For more information, see the [Video](https://help.aliyun.com/document_detail/29253.html) parameter of the "Parameter details" topic.
+        # The container format. It is a JSON object. Default value: **mp4**.
+        # 
+        # - Video transcoding supports FLV, MP4, HLS (M3U8+TS), and MPEG-DASH (MPD+fMP4).
+        # 
+        # - Audio transcoding supports MP3, MP4, OGG, FLAC, and M4A.
+        # 
+        # - Image formats support GIF and WebP.
+        # 
+        # For more information, see [Container details](https://help.aliyun.com/document_detail/29253.html).
         self.container = container
-        # The general transcoding configurations. The value is a JSON object. For more information, see the [TransConfig](https://help.aliyun.com/document_detail/29253.html) parameter of the "Parameter details" topic.
+        # The muxing configuration. It is a JSON object. For more information, see [MuxConfig details](https://help.aliyun.com/document_detail/29253.html).
         self.mux_config = mux_config
-        # The container format. The value is a JSON object. Default format: **MP4**.
-        # 
-        # *   Video formats: FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4)
-        # *   Audio formats: MP3, MP4, OGG, FLAC, and M4A
-        # *   Images formats: GIF and WebP
-        # 
-        # For more information, see the [Container](https://help.aliyun.com/document_detail/29253.html) parameter of the "Parameter details" topic.
+        # The name of the template. The maximum length is 128 bytes.
         # 
         # This parameter is required.
         self.name = name
@@ -39,13 +41,13 @@ class UpdateTemplateRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The name of the template. The name can be up to 128 bytes in length.
+        # The ID of the template. You can obtain the ID from the response parameters of [Create a custom transcoding template](https://help.aliyun.com/document_detail/213306.html).
         # 
         # This parameter is required.
         self.template_id = template_id
-        # The ID of the request.
+        # The general transcoding configuration. It is a JSON object. For more information, see [TransConfig](https://help.aliyun.com/document_detail/29253.html).
         self.trans_config = trans_config
-        # The configurations of the audio stream. The value is a JSON object. For more information, see the [Audio](https://help.aliyun.com/document_detail/29253.html) parameter of the "Parameter details" topic.
+        # The video stream configuration. It is a JSON object. For more information, see [Video details](https://help.aliyun.com/document_detail/29253.html).
         self.video = video
 
     def validate(self):

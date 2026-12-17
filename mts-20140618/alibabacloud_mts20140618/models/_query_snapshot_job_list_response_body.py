@@ -15,10 +15,10 @@ class QuerySnapshotJobListResponseBody(DaraModel):
         request_id: str = None,
         snapshot_job_list: main_models.QuerySnapshotJobListResponseBodySnapshotJobList = None,
     ):
-        # The OSS object that is used as the input file.
+        # The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.
         self.next_page_token = next_page_token
         self.non_exist_snapshot_job_ids = non_exist_snapshot_job_ids
-        # The ID of the snapshot job.
+        # The request ID.
         self.request_id = request_id
         self.snapshot_job_list = snapshot_job_list
 

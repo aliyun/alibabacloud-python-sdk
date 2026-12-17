@@ -9,6 +9,8 @@ class QueryCopyrightExtractJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
+        # The job ID. You can obtain the ID from the response parameters of the operation that submits a copyright watermark extraction job.
+        # 
         # This parameter is required.
         self.job_id = job_id
 

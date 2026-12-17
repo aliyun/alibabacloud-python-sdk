@@ -17,20 +17,23 @@ class SearchMediaWorkflowRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The number of the page to return. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
         # The number of entries to return on each page.
         # 
-        # *   A maximum of **100** entries can be returned on each page.
-        # *   Default value: **10**.
+        # - Maximum value: **100**.
+        # 
+        # - Default value: **10**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The status of the media workflows that you want to query. You can specify multiple states. Separate multiple states with commas (,). Default value: **Inactive,Active,Deleted**. Valid values:
+        # The list of media workflow states. You can specify multiple states and separate them with commas (,). Default value: **Inactive,Active,Deleted**, which indicates all states. Valid values:
         # 
-        # *   **Inactive**: Deactivated media workflows are queried.
-        # *   **Active**: Activated media workflows are queried.
-        # *   **Deleted**: Deleted media workflows are queried.
+        # - **Inactive**: Inactive.
+        # 
+        # - **Active**: Active.
+        # 
+        # - **Deleted**: Deleted.
         self.state_list = state_list
 
     def validate(self):

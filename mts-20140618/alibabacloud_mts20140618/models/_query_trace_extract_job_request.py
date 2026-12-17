@@ -9,6 +9,8 @@ class QueryTraceExtractJobRequest(DaraModel):
         self,
         job_id: str = None,
     ):
+        # The job ID. You can obtain this ID from the response parameters of the API operation that submits a tracing watermark extraction job.
+        # 
         # This parameter is required.
         self.job_id = job_id
 

@@ -19,38 +19,42 @@ class QueryMediaCensorJobListRequest(DaraModel):
         start_of_job_created_time_range: str = None,
         state: str = None,
     ):
-        # The end of the time range within which the jobs to be queried were created.
+        # The latest time when the job was created.
         # 
-        # *   Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-        # *   The time must be in UTC.
+        # - Specify the time in the ISO 8601 standard. The time must be in UTC.
+        # - Format: YYYY-MM-DDThh:mm:ssZ.
         self.end_of_job_created_time_range = end_of_job_created_time_range
-        # The ID of the content moderation job. You can call the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/91779.html) operation to query the ID of the content moderation job. Separate multiple IDs with commas (,).
+        # The IDs of the content moderation jobs. You can obtain the IDs from the response parameters of the [Submit content moderation jobs](https://help.aliyun.com/document_detail/91779.html) operation. Separate multiple IDs with commas (,).
         self.job_ids = job_ids
-        # The maximum number of entries to return on each page.
+        # The maximum number of entries to return per page.
         # 
-        # *   Default value: **30**.
-        # *   Valid values: **1 to 300**.
+        # - Default value: **30**.
+        # - Valid values: **1 to 300**.
         self.maximum_page_size = maximum_page_size
-        # The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+        # The token used to retrieve the next page. Leave this parameter empty for the first request. The token is returned after the first query.
         self.next_page_token = next_page_token
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job. To obtain the ID of the MPS queue, perform the following steps: Log on to the [**MPS console**](https://mps.console.aliyun.com/overview). In the left-side navigation pane, choose **Global Settings** > **Pipelines**.
+        # The ID of the MPS queue. You can obtain the ID by choosing **Global Settings** > **MPS Queues and Callbacks** in the [**ApsaraVideo Media Processing console**](https://mps.console.aliyun.com/overview).
         self.pipeline_id = pipeline_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The beginning of the time range within which the jobs to be queried were created.
+        # The earliest time when the job was created.
         # 
-        # *   Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
-        # *   The time must be in UTC.
+        # - Specify the time in the ISO 8601 standard. The time must be in UTC.
+        # - Format: YYYY-MM-DDThh:mm:ssZ.
         self.start_of_job_created_time_range = start_of_job_created_time_range
-        # The status of the jobs to be queried. Valid values:
+        # The status of the jobs to query. Valid values:
         # 
-        # *   **All**: all jobs.
-        # *   **Queuing**: the jobs that are being queued.
-        # *   **Analysing**: the jobs that are in progress.
-        # *   **Fail**: failed jobs.
-        # *   **Success**: successful jobs.
+        # - **All**: All statuses.
+        # 
+        # - **Queuing**: Queuing.
+        # 
+        # - **Analysing**: Analyzing.
+        # 
+        # - **Fail**: Failed.
+        # 
+        # - **Success**: Succeeded.
         self.state = state
 
     def validate(self):

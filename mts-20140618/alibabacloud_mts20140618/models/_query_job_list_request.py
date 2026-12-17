@@ -13,9 +13,11 @@ class QueryJobListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IDs of transcoding jobs. Separate multiple IDs with commas (,). You can query a maximum of 10 transcoding jobs at a time. You can log on to the [ApsaraVideo Media Processing (MPS) console](https://mps.console.aliyun.com/overview) and click **Tasks** in the left-side navigation pane to obtain job IDs. Alternatively, you can obtain job IDs from the response to the [SubmitJobs](https://help.aliyun.com/document_detail/29226.html) operation.
+        # The IDs of the transcoding jobs.
+        # - You can specify up to 10 IDs at a time. Separate multiple IDs with commas (,).
+        # - You can obtain the IDs from **Job Management** in the [ApsaraVideo Media Processing console](https://mps.console.aliyun.com/overview) or from the response parameters of the [Submit a transcoding job](https://help.aliyun.com/document_detail/29226.html) operation.
         # 
-        # >  If you do not set the JobIds parameter, the `InvalidParameter` error code is returned.
+        # > If you do not specify this parameter, the `InvalidParameter` error code is returned.
         self.job_ids = job_ids
         self.owner_account = owner_account
         self.owner_id = owner_id

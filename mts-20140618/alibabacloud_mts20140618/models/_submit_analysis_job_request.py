@@ -17,28 +17,28 @@ class SubmitAnalysisJobRequest(DaraModel):
         resource_owner_id: int = None,
         user_data: str = None,
     ):
-        # The job configurations. Set this parameter as required. For more information, see the "AnalysisConfig" section of the [Parameter details](https://help.aliyun.com/document_detail/29253.html) topic.
+        # The configuration of the template analysis job. Set the parameters as needed. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
         self.analysis_config = analysis_config
-        # The input information about the preset template analysis job to be submitted. The value must be a JSON object. You must log on to the Object Storage Service (OSS) console to grant the read permissions on the specified OSS bucket to MPS. For more information, see the "Input" section of the [Parameter details](https://help.aliyun.com/document_detail/29253.html) topic.
+        # The job input, which is a JSON object. You must grant the read permissions on the bucket to ApsaraVideo Media Processing on the bucket authorization page in the OSS console. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
         # 
-        # > The OSS bucket must reside in the same region as your MPS service.
+        # > The region of the OSS bucket must be the same as the region of MPS.
         # 
         # This parameter is required.
         self.input = input
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the MPS queue to which the job is submitted. To view the ID of the MPS queue, log on to the **MPS console** and choose **Global Settings** > **Pipelines** in the left-side navigation pane. If you want to enable asynchronous notifications, make sure that the MPS queue is bound to a Message Service (MNS) topic.
+        # The ID of the MPS queue. You can view the ID by choosing **MPS Console** > **Global Settings** > **Pipelines**. If asynchronous notification is required, make sure that an available message topic is bound to this MPS queue.
         # 
         # This parameter is required.
         self.pipeline_id = pipeline_id
-        # The priority of the job in the MPS queue to which the job is submitted.
+        # The transcoding priority of the job in its corresponding MPS queue.
         # 
-        # *   Valid values: **1 to 10**. A value of 10 indicates the highest priority.
-        # *   Default value: **6**.
+        # - Valid values: **[1,10\]**. A value of 10 indicates the highest priority.
+        # - Default value: **6**.
         self.priority = priority
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The custom data. The custom data can contain letters, digits, and hyphens (-), and can be up to 1,024 bytes in length. The custom data cannot start with a special character.
+        # The custom user data. It can contain Chinese and English characters, digits, and hyphens (-). It cannot start with a special character. The maximum length is 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

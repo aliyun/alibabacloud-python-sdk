@@ -16,7 +16,7 @@ class QueryMediaListByURLResponseBody(DaraModel):
     ):
         self.media_list = media_list
         self.non_exist_file_urls = non_exist_file_urls
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -17,7 +17,7 @@ class QuerySmarttagTemplateListRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The ID of the template. You can obtain the template ID from the response of the [AddSmarttagTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you set this parameter to a specific value, the information about the corresponding template is returned. If you do not specify this parameter, the operation returns the information about all the templates that are created by the current RAM user.
+        # The template ID. You can obtain this value from the response of the [AddTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you specify this parameter, only the information about the specified template is returned. Otherwise, the information about all templates of the current RAM user is returned.
         self.template_id = template_id
 
     def validate(self):

@@ -11,9 +11,9 @@ class UpdateTemplateResponseBody(DaraModel):
         request_id: str = None,
         template: main_models.UpdateTemplateResponseBodyTemplate = None,
     ):
-        # The type of the transcoding template.
+        # The request ID.
         self.request_id = request_id
-        # The type of the transcoding template.
+        # The transcoding template type.
         self.template = template
 
     def validate(self):
@@ -56,30 +56,25 @@ class UpdateTemplateResponseBodyTemplate(DaraModel):
         trans_config: main_models.UpdateTemplateResponseBodyTemplateTransConfig = None,
         video: main_models.UpdateTemplateResponseBodyTemplateVideo = None,
     ):
-        # The audio codec settings.
+        # The audio codec configuration.
         self.audio = audio
-        # The container format.
+        # The container.
         self.container = container
-        # The container configurations.
+        # The transcoding template ID.
         self.id = id
-        # The transmuxing configurations for WebP.
+        # The transcoding muxing configuration.
         self.mux_config = mux_config
-        # The audio codec configurations.
+        # The template name.
         self.name = name
-        # The transmuxing configurations.
+        # The status of the template.
+        # 
+        # - **Normal**: Normal.
+        # 
+        # - **Deleted**: Deleted.
         self.state = state
-        # Indicates whether the audio bitrate is checked. If the bitrate of the output audio is greater than the bitrate of the input audio, the bitrate of the input audio is retained after transcoding. In this case, the specified audio bitrate does not take effect. This parameter has a lower priority than the IsCheckAudioBitrateFail parameter. Valid values:
-        # 
-        # *   **true**: The audio bitrate is checked.
-        # 
-        # *   **false**: The audio bitrate is not checked.
-        # 
-        # *   Default value:
-        # 
-        #     *   If the parameter is left empty and the codec of the output audio is different from that of the input audio, the default value is false.
-        #     *   If the parameter is left empty and the codec of the output audio is the same as that of the input audio, the default value is true.
+        # The general transcoding configuration.
         self.trans_config = trans_config
-        # The video codec configurations.
+        # The video codec configuration.
         self.video = video
 
     def validate(self):
@@ -186,92 +181,102 @@ class UpdateTemplateResponseBodyTemplateVideo(DaraModel):
         scan_mode: str = None,
         width: str = None,
     ):
-        # The maximum bitrate of the video. Unit: Kbit/s.
+        # The average video bitrate. Unit: Kbps.
         self.bitrate = bitrate
-        # The upper limit of the total bitrate. Unit: Kbit/s.
+        # The average video bitrate range.
         self.bitrate_bnd = bitrate_bnd
-        # The level of quality control on the video.
+        # The buffer size.
+        # 
+        # - Unit: Kb.
+        # - Default value: **6000**.
         self.bufsize = bufsize
-        # The height of the output video.
-        # 
-        # *   Unit: pixel.
-        # *   Default value: the height of the input video.
+        # The codec format. Default value: **H.264**.
         self.codec = codec
-        # Indicates whether the video stream is deleted. Valid values:
+        # The constant rate factor (CRF) for bitrate and quality control.
         # 
-        # *   **true**: The video stream is deleted.
-        # *   **false**: The video stream is retained.
-        # *   Default value: **false**.
+        # - Default value: If the encoding format is H.264, the default value is **23**. If the encoding format is H.265, the default value is **26**.
+        # - If Crf is specified, the Bitrate parameter becomes invalid.
         self.crf = crf
-        # The average bitrate of the video. Unit: Kbit/s.
+        # The video cropping mode. Two modes are supported:
+        # - **Automatic black border detection and cropping**: Set the value to "border".
+        # - **Custom cropping**: Crop the video by using a custom format. Parameter format: width:height:left:top. Example: 1280:800:0:140.
         self.crop = crop
-        # The average bitrate range of the video.
+        # The video quality control level.
         self.degrain = degrain
-        # The preset video algorithm. Default value: **medium**. Valid values:
+        # The frame rate.
         # 
-        # *   **veryfast**
-        # *   **fast**
-        # *   **medium**
-        # *   **slow**
-        # *   **slower**
+        # - If the frame rate of the input file exceeds 60, the value 60 is used.
+        # - Default value: **the frame rate of the input file**.
         self.fps = fps
-        # The width of the video.
-        # 
-        # *   Unit: pixel.
-        # *   Default value: **the width of the input video**.
+        # The maximum number of frames between keyframes. Default value: **250**.
         self.gop = gop
-        # Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.
+        # Specifies whether to enable the HDR to SDR conversion feature. When enabled, HDR videos are converted to SDR videos.
         self.hdr_2sdr = hdr_2sdr
-        # The level of the independent denoising algorithm.
+        # The height.
+        # 
+        # - Unit: px.
+        # - Default value: **the original height of the video**.
         self.height = height
-        # The size of the buffer.
+        # Specifies whether to enable the adaptive landscape and portrait mode (long and short edge mode).
         # 
-        # *   Unit: KB.
-        # *   Default value: **6000**.
+        # - The width of the transcoded output corresponds to the long edge of the input video (the height for portrait videos), and the height corresponds to the short edge (the width for portrait videos).
+        # - **true**: Enabled.
+        # - **false**: Disabled.
+        # - Default value: **false**.
         self.long_short_mode = long_short_mode
-        # The encoding profile. Valid values:
-        # 
-        # *   **baseline**: applicable to mobile devices.
-        # *   **main**: applicable to standard-definition devices.
-        # *   **high**: applicable to high-definition devices.
-        # *   Default value: **high**.
-        self.max_fps = max_fps
         # The maximum frame rate.
+        self.max_fps = max_fps
+        # The peak video bitrate. Unit: Kbps.
         self.maxrate = maxrate
         # The Narrowband HD settings.
         self.narrow_band = narrow_band
-        # The video codec. Default value: **H.264**.
-        self.pad = pad
-        # The black borders added to the video.
+        # The black border padding for the video.  
         # 
-        # *   Format: width:height:left:top.
-        # *   Example: 1280:800:0:140.
+        # - Parameter format: width:height:left:top.
+        # 
+        # - Example: 1280:800:0:140.
+        self.pad = pad
+        # The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.
         self.pix_fmt = pix_fmt
+        # The video algorithm preset. Default value: **medium**. Valid values:
+        # 
+        # - **veryfast**: ultra fast.
+        # 
+        # - **fast**: fast.
+        # 
+        # - **medium**: medium.
+        # 
+        # - **slow**: slow.
+        # 
+        # - **slower**: ultra slow.
+        self.preset = preset
+        # The encoding profile.
+        # 
+        # - **baseline**: For mobile devices.
+        # - **main**: For standard-resolution devices.
+        # - **high**: For high-resolution devices.
+        # - Default value: **high**.
+        self.profile = profile
+        # The intensity of the independent denoising algorithm.
+        self.qscale = qscale
+        # Specifies whether to delete the video stream.	
+        # 
+        # - **true**: Deletes the video stream.
+        # - **false**: Retains the video stream.
+        # - Default value: **false**.
+        self.remove = remove
+        # The resolution adjustment priority.
+        self.reso_priority = reso_priority
         # The scan mode. Valid values:
         # 
-        # *   **interlaced**: An interlaced scan is performed.
-        # *   **progressive**: A progressive scan is performed.
-        self.preset = preset
-        # The bitrate quality control factor.
+        # - **interlaced**: interlaced scan.
         # 
-        # *   Default value if the Codec parameter is set to H.264: **23**. Default value if the Codec parameter is set to H.265: **26**.
-        # *   If this parameter is returned, the setting of the Bitrate parameter is invalid.
-        self.profile = profile
-        # The method used to crop the video.
-        # 
-        # *   **border**: automatically detects and removes borders.
-        # *   Value in the width:height:left:top format: crops the video based on custom settings.**** Example: 1280:800:0:140.
-        self.qscale = qscale
-        # The maximum number of frames between two keyframes. Default value: **250**.
-        self.remove = remove
-        # The general transcoding configurations.
-        self.reso_priority = reso_priority
-        # The policy of resolution adjustment.
+        # - **progressive**: progressive scan.
         self.scan_mode = scan_mode
-        # The frame rate.
+        # The video width.
         # 
-        # *   A value of 60 is returned if the frame rate of the input video exceeds 60.
-        # *   Default value: the frame rate of the input video.
+        # - Unit: px.
+        # - Default value: **the original width of the video**.
         self.width = width
 
     def validate(self):
@@ -444,11 +449,11 @@ class UpdateTemplateResponseBodyTemplateVideoNarrowBand(DaraModel):
         max_abr_ratio: float = None,
         version: str = None,
     ):
-        # The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].
+        # The maximum dynamic bitrate. After this parameter is specified, the average bitrate ranges within (0, 1000000].
         self.abrmax = abrmax
-        # The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].
+        # The maximum multiplier for the upper bitrate limit. After this parameter is specified, the abrmax value does not exceed X times the bitrate of the source video. Valid values: (0, 1.0].
         self.max_abr_ratio = max_abr_ratio
-        # The Narrowband HD version. Only 1.0 may be returned.
+        # The Narrowband HD version. Valid values: 1.0.
         self.version = version
 
     def validate(self):
@@ -489,9 +494,9 @@ class UpdateTemplateResponseBodyTemplateVideoBitrateBnd(DaraModel):
         max: str = None,
         min: str = None,
     ):
-        # The lower limit of the total bitrate. Unit: Kbit/s.
+        # The maximum total bitrate. Unit: Kbps.
         self.max = max
-        # The pixel format. Valid values: standard pixel formats such as yuv420p and yuvj420p.
+        # The minimum total bitrate. Unit: Kbps.
         self.min = min
 
     def validate(self):
@@ -532,52 +537,55 @@ class UpdateTemplateResponseBodyTemplateTransConfig(DaraModel):
         is_check_video_bitrate_fail: str = None,
         trans_mode: str = None,
     ):
-        # Indicates whether the video bitrate is checked. If this parameter is set to true and the system detects that the video bitrate of the output file is greater than that of the input file, the video bitrate of the input file is retained after transcoding. Valid values:
+        # The resolution rewriting method. Default value: **none**. Valid values:
         # 
-        # *   **true**: The video bitrate is checked.
-        # *   **false**: The video bitrate is not checked.
-        # *   Default value: **false**.
+        # - rescale: range stretching
+        # 
+        # - crop: batch cropping
+        # 
+        # - none: no change.
         self.adj_dar_method = adj_dar_method
+        # Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the output audio bitrate is considered equal to the source audio bitrate, and the specified audio bitrate parameter does not take effect. The priority of this parameter is lower than that of IsCheckAudioBitrateFail.
+        # - **true**: Checks the audio bitrate.
+        # - **false**: Does not check the audio bitrate.
+        # - Default value:
+        #     - If the parameter is empty and the codec is different from that of the input source: false.
+        #     - If the parameter is empty and the codec is the same as that of the input source: true.
+        self.is_check_audio_bitrate = is_check_audio_bitrate
+        # Specifies whether to check the audio bitrate. The priority of this parameter is higher than that of IsCheckAudioBitrate.
+        # 
+        # - **true**: Checks the audio bitrate.
+        # - **false**: Does not check the audio bitrate.
+        # - Default value: **false**.
+        self.is_check_audio_bitrate_fail = is_check_audio_bitrate_fail
+        # Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), the output resolution is set to the input resolution.
+        # - **true**: Checks the resolution.
+        # - **false**: Does not check the resolution.
+        # - Default value: **false**.
+        self.is_check_reso = is_check_reso
+        # Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), a transcoding failure is returned.
+        # - **true**: Checks the resolution.
+        # - **false**: Does not check the resolution.
+        # - Default value: **false**.
+        self.is_check_reso_fail = is_check_reso_fail
+        # Specifies whether to check the video bitrate. If the output video bitrate is greater than the input video bitrate, the output video bitrate is set to the input video bitrate.
+        # - **true**: Checks the video bitrate.
+        # - **false**: Does not check the video bitrate.
+        # - Default value: **false**.
+        self.is_check_video_bitrate = is_check_video_bitrate
+        # Specifies whether to check the video bitrate. The priority of this parameter is higher than that of IsCheckVideoBitrate.
+        # 
+        # - **true**: Checks the video bitrate.
+        # - **false**: Does not check the video bitrate.
+        # - Default value: **false**.
+        self.is_check_video_bitrate_fail = is_check_video_bitrate_fail
         # The transcoding mode. Default value: **onepass**. Valid values:
         # 
-        # *   **onepass**
-        # *   **twopass**
-        # *   **CBR**
-        self.is_check_audio_bitrate = is_check_audio_bitrate
-        # The status of the template. Valid values:
+        # - **onepass**
         # 
-        # *   **Normal**: The template is normal.
-        # *   **Deleted**: The template is deleted.
-        self.is_check_audio_bitrate_fail = is_check_audio_bitrate_fail
-        # Indicates whether the video bitrate is checked. This parameter has a higher priority than the IsCheckVideoBitrate parameter. Valid values:
+        # - **twopass**
         # 
-        # *   **true**: The video bitrate is checked
-        # *   **false**: The video bitrate is not checked.
-        # *   Default value: **false**.
-        self.is_check_reso = is_check_reso
-        # Indicates whether the audio bitrate is checked. This parameter has a higher priority than the IsCheckAudioBitrate parameter. Valid values:
-        # 
-        # *   **true**: The audio bitrate is checked.
-        # *   **false**: The audio bitrate is not checked.
-        # *   Default value: **false**.
-        self.is_check_reso_fail = is_check_reso_fail
-        # Indicates whether the resolution is checked. If this parameter is set to true and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, an error that indicates a transcoding failure is returned. Valid values:
-        # 
-        # *   **true**: The resolution is checked.
-        # *   **false**: The resolution is not checked.
-        # *   Default value: **false**.
-        self.is_check_video_bitrate = is_check_video_bitrate
-        # The method of resolution adjustment. Default value: **none**. Valid values:
-        # 
-        # *   rescale: The input video is rescaled.
-        # *   crop: The input video is cropped.
-        # *   none: No change is made.
-        self.is_check_video_bitrate_fail = is_check_video_bitrate_fail
-        # Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained after transcoding. Valid values:
-        # 
-        # *   **true**: The resolution is checked.
-        # *   **false**: The resolution is not checked.
-        # *   Default value: **false**.
+        # - **CBR**
         self.trans_mode = trans_mode
 
     def validate(self):
@@ -649,11 +657,11 @@ class UpdateTemplateResponseBodyTemplateMuxConfig(DaraModel):
         segment: main_models.UpdateTemplateResponseBodyTemplateMuxConfigSegment = None,
         webp: main_models.UpdateTemplateResponseBodyTemplateMuxConfigWebp = None,
     ):
-        # The duration for which the final frame is paused. Unit: milliseconds.
+        # The muxing configuration for GIF.
         self.gif = gif
-        # The length of the segment. Unit: seconds.
+        # The segment configuration.
         self.segment = segment
-        # The loop count.
+        # The muxing configuration for WebP.
         self.webp = webp
 
     def validate(self):
@@ -701,7 +709,7 @@ class UpdateTemplateResponseBodyTemplateMuxConfigWebp(DaraModel):
         self,
         loop: str = None,
     ):
-        # The transmuxing configurations for GIF.
+        # The number of loops.
         self.loop = loop
 
     def validate(self):
@@ -729,7 +737,7 @@ class UpdateTemplateResponseBodyTemplateMuxConfigSegment(DaraModel):
         self,
         duration: str = None,
     ):
-        # The name of the template.
+        # The segment duration. Unit: seconds.
         self.duration = duration
 
     def validate(self):
@@ -760,13 +768,13 @@ class UpdateTemplateResponseBodyTemplateMuxConfigGif(DaraModel):
         is_custom_palette: str = None,
         loop: str = None,
     ):
-        # The loop count.
+        # The palette color dithering method. Valid values for the dithering algorithm: sierra and bayer.
         self.dither_mode = dither_mode
-        # The color dithering algorithm of the palette. Valid values: sierra and bayer.
+        # The pause duration of the last frame. Unit: milliseconds.
         self.final_delay = final_delay
-        # The segment configurations.
+        # The custom palette feature.
         self.is_custom_palette = is_custom_palette
-        # Indicates whether the custom palette is used.
+        # The number of loops.
         self.loop = loop
 
     def validate(self):
@@ -847,37 +855,50 @@ class UpdateTemplateResponseBodyTemplateAudio(DaraModel):
         samplerate: str = None,
         volume: main_models.UpdateTemplateResponseBodyTemplateAudioVolume = None,
     ):
-        # The ID of the transcoding template.
-        self.bitrate = bitrate
         # The audio bitrate of the output file.
         # 
-        # *   Valid values: 8 to 1000.****
-        # *   Unit: Kbit/s.
-        # *   Default value: **128**.
+        # - Valid values: **[8,1000\]**.
+        # - Unit: Kbps.
+        # - Default value: **128**.
+        self.bitrate = bitrate
+        # The number of audio channels. Default value: **2**.
         self.channels = channels
-        # The sampling rate.
-        # 
-        # *   Unit: Hz.
-        # *   Default value: **44100**.
-        self.codec = codec
-        # Indicates whether the audio stream is deleted.
-        # 
-        # *   **true**: The audio stream is deleted.
-        # *   **false**: The audio stream is retained.
-        # *   Default value: **false**.
-        self.profile = profile
-        # The number of sound channels. Default value: **2**.
-        self.qscale = qscale
         # The audio codec format. Default value: **aac**. Valid values:
         # 
-        # *   **aac**
-        # *   **mp3**
-        # *   **vorbis**
-        # *   **flac**
+        # - **aac**
+        # 
+        # - **mp3**
+        # 
+        # - **vorbis**
+        # 
+        # - **flac**
+        self.codec = codec
+        # The audio encoding preset. Valid values when **Codec** is set to **aac**:
+        # 
+        # - **aac_low**
+        # 
+        # - **aac_he**
+        # 
+        # - **aac_he_v2**
+        # 
+        # - **aac_ld**
+        # 
+        # - **aac_eld**
+        self.profile = profile
+        # The intensity of the independent denoising algorithm.
+        self.qscale = qscale
+        # Specifies whether to delete the audio stream.
+        # 
+        # - **true**: Deletes the audio stream.
+        # - **false**: Retains the audio stream.
+        # - Default value: **false**.
         self.remove = remove
-        # The level of the independent denoising algorithm.
+        # The sampling rate.
+        # 
+        # - Unit: Hz.
+        # - Default value: **44100**.
         self.samplerate = samplerate
-        # The volume control configurations.
+        # The volume control settings.
         self.volume = volume
 
     def validate(self):
@@ -954,47 +975,44 @@ class UpdateTemplateResponseBodyTemplateAudioVolume(DaraModel):
         peak_level: str = None,
         true_peak: str = None,
     ):
-        # The expected volume.
-        # 
-        # *   This parameter takes effect only if the value of Method is dynamic.
-        # *   Unit: decibel.
-        # *   Valid values: [-70,-5].
-        # *   Default value: -6.
+        # The target integrated loudness.
+        # - This parameter takes effect only when Method is set to dynamic.
+        # - Unit: dB.
+        # - Valid values: [-70,-5].
+        # - Default value: -6.
         self.integrated_loudness_target = integrated_loudness_target
-        # The increased volume relative to the volume of the input audio.
-        # 
-        # *   This parameter takes effect only if the value of Method is linear.
-        # *   Unit: decibel.
-        # *   Valid values: less than or equal to 20.
-        # *   Default value: -20.
+        # The volume increase relative to the input audio.
+        # - This parameter takes effect only when Method is set to linear.
+        # - Unit: dB.
+        # - Valid values: up to 20 dB.
+        # - Default value: -20 dB.
         self.level = level
-        # The range of the volume relative to the expected volume.
-        # 
-        # *   This parameter takes effect only if the value of Method is dynamic.
-        # *   Unit: decibel.
-        # *   Valid values: [1,20].
-        # *   Default value: 8.
+        # The loudness range relative to the target volume.
+        # - This parameter takes effect only when Method is set to dynamic.
+        # - Unit: dB.
+        # - Valid values: [1,20].
+        # - Default value: 8.
         self.loudness_range_target = loudness_range_target
         # The volume adjustment method. Valid values:
         # 
-        # *   **auto**
-        # *   **dynamic**
-        # *   **linear**
+        # - **auto**: automatic adjustment.
+        # - **dynamic**: dynamic adjustment.
+        # 
+        # - **linear**: linear adjustment.
         self.method = method
         # The volume adjustment coefficient.
         # 
-        # This parameter takes effect only if the value of Method is adaptive.
+        # This parameter takes effect only when Method is set to adaptive.
         # 
         # Valid values: [0,1].
         # 
         # Default value: 0.9.
         self.peak_level = peak_level
         # The peak volume.
-        # 
-        # *   This parameter takes effect only if the value of Method is dynamic.
-        # *   Unit: decibel.
-        # *   Valid values: [-9,0].
-        # *   Default value: -1.
+        # - This parameter takes effect only when Method is set to dynamic.
+        # - Unit: dB.
+        # - Valid values: [-9,0].
+        # - Default value: -1.
         self.true_peak = true_peak
 
     def validate(self):

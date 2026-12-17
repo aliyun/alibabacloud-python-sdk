@@ -17,10 +17,10 @@ class AddMediaWorkflowRequest(DaraModel):
     ):
         # The name of the media workflow.
         # 
-        # *   The value cannot be empty.
-        # *   The name cannot be the same as that of an existing media workflow within the current Alibaba Cloud account.
-        # *   The name can be up to 64 characters in length.
-        # *   The value must be encoded in the UTF-8 format.
+        # - It cannot be an empty string.
+        # - Workflow names must be unique within the same account.
+        # - It can be up to 64 characters in length.
+        # - It must be encoded in UTF-8.
         # 
         # This parameter is required.
         self.name = name
@@ -28,16 +28,17 @@ class AddMediaWorkflowRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The topology of the media workflow. The value must be a JSON object that contains the activities and activity dependencies. For more information, see the **Sample topology** section of this topic.
+        # The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies. For more information, see the **Topology example** section below. 
         # 
-        # >  The Object Storage Service (OSS) bucket must reside in the same region as your MPS service.
+        # > The region of OSS must be the same as the region of ApsaraVideo Media Processing.
         # 
         # This parameter is required.
         self.topology = topology
-        # The triggering mode of the media workflow. Valid values:
+        # The trigger mode. Valid values:
         # 
-        # *   **OssAutoTrigger**: The media workflow is automatically triggered.
-        # *   **NotInAuto**: The media workflow is not automatically triggered.
+        # - **OssAutoTrigger**: automatically triggered.
+        # 
+        # - **NotInAuto**: not automatically triggered.
         self.trigger_mode = trigger_mode
 
     def validate(self):

@@ -10,7 +10,9 @@ class AddSmarttagTemplateResponseBody(DaraModel):
         request_id: str = None,
         template_id: str = None,
     ):
+        # The request ID.
         self.request_id = request_id
+        # The template ID. We recommend that you save this ID for subsequent calls to other related operations.
         self.template_id = template_id
 
     def validate(self):

@@ -13,7 +13,7 @@ class QueryFpDBDeleteJobListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The IDs of the jobs of clearing or deleting a media fingerprint library. You can obtain the job IDs from the response parameters of the [SubmitFpDBDeleteJob](https://help.aliyun.com/document_detail/209341.html) operation. Separate multiple job IDs with commas (,). If you leave this parameter empty, the system returns the latest 20 jobs that are submitted.
+        # The IDs of the jobs that clear or delete DNA libraries. You can obtain the IDs from the response parameters of [Submit a job to clear or delete a DNA library](https://help.aliyun.com/document_detail/209341.html). Separate multiple IDs with commas (,). If this parameter is left empty, a list of the latest 20 jobs is returned.
         self.job_ids = job_ids
         self.owner_account = owner_account
         self.owner_id = owner_id

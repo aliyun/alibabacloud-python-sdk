@@ -16,14 +16,26 @@ class ListCustomEntitiesRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The custom type. Valid values:
+        # 
+        # - landmark: Custom landmark.
+        # 
+        # - object: Custom object.
+        # 
         # This parameter is required.
         self.algorithm = algorithm
+        # The ID of the custom library.
+        # 
         # This parameter is required.
         self.custom_group_id = custom_group_id
         self.owner_account = owner_account
         self.owner_id = owner_id
+        # The page number.
+        # 
         # This parameter is required.
         self.page_number = page_number
+        # The number of entries per page. Maximum value: 50.
+        # 
         # This parameter is required.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account

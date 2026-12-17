@@ -13,10 +13,13 @@ class SubmitTraceExtractJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
+        # The data returned in the response.
         self.data = data
+        # The response message.
         self.message = message
-        # Id of the request
+        # The ID of the request.
         self.request_id = request_id
+        # The status code.
         self.status_code = status_code
 
     def validate(self):
@@ -64,6 +67,7 @@ class SubmitTraceExtractJobResponseBodyData(DaraModel):
         self,
         job_id: str = None,
     ):
+        # The job ID.
         self.job_id = job_id
 
     def validate(self):

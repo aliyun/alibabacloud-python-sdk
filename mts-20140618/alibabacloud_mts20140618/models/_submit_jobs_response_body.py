@@ -14,7 +14,7 @@ class SubmitJobsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.job_result_list = job_result_list
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

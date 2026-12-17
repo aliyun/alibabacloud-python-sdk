@@ -17,13 +17,23 @@ class RegisterCustomViewRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The custom type. Valid values:
+        # - landmark: custom landmark.
+        # - object: custom object.
+        # 
         # This parameter is required.
         self.algorithm = algorithm
+        # The ID of the custom entity.
+        # 
         # This parameter is required.
         self.custom_entity_id = custom_entity_id
+        # The ID of the custom library.
+        # 
         # This parameter is required.
         self.custom_group_id = custom_group_id
+        # The URL of the image.
         self.image_url = image_url
+        # The custom label text prompt.
         self.label_prompt = label_prompt
         self.owner_account = owner_account
         self.owner_id = owner_id

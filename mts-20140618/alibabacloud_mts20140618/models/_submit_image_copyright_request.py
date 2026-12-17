@@ -11,9 +11,21 @@ class SubmitImageCopyrightRequest(DaraModel):
         output: str = None,
         params: str = None,
     ):
+        # The watermark information.
+        # 
         # This parameter is required.
         self.message = message
+        # The OSS output path for the watermarked image.
+        # 
+        # > The region of the OSS bucket must be the same as the region of MPS.
         self.output = output
+        # The watermark parameters. Metric description:
+        # 
+        # - width: the width of the output image.
+        # - height: the height of the output image.
+        # - afa: the transparent value of the watermark image. Valid values: 0 to 255.
+        # - type: the watermark type. Valid values: 0 (Algorithm 0, applicable to game rendering) and 1 (Algorithm 1, applicable to general app rendering).
+        # - version: the watermark version. Only 0 is supported.
         self.params = params
 
     def validate(self):

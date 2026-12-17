@@ -13,7 +13,7 @@ class AddPipelineResponseBody(DaraModel):
     ):
         # The MPS queue.
         self.pipeline = pipeline
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -60,9 +60,9 @@ class AddPipelineResponseBodyPipeline(DaraModel):
         self.id = id
         # The name of the MPS queue.
         self.name = name
-        # The MNS configuration.
+        # The MNS notification configuration.
         self.notify_config = notify_config
-        # The quota that is allocated to the MPS queue.
+        # The quota allocation of the MPS queue.
         self.quota_allocate = quota_allocate
         # The role.
         self.role = role
@@ -70,10 +70,10 @@ class AddPipelineResponseBodyPipeline(DaraModel):
         self.speed = speed
         # The level of the MPS queue.
         self.speed_level = speed_level
-        # The state of the MPS queue.
+        # The status of the MPS queue. Valid values:
         # 
-        # *   Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.
-        # *   Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.
+        # - Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.
+        # - Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.
         self.state = state
 
     def validate(self):
@@ -148,9 +148,9 @@ class AddPipelineResponseBodyPipelineNotifyConfig(DaraModel):
         queue_name: str = None,
         topic: str = None,
     ):
-        # The tag string.
+        # The MSMQ label.
         self.mq_tag = mq_tag
-        # The queue of messages that are received.
+        # The MSMQ topic.
         self.mq_topic = mq_topic
         # The name of the queue.
         self.queue_name = queue_name

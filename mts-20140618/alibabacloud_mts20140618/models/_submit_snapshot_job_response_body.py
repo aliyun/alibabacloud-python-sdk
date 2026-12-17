@@ -13,9 +13,9 @@ class SubmitSnapshotJobResponseBody(DaraModel):
         request_id: str = None,
         snapshot_job: main_models.SubmitSnapshotJobResponseBodySnapshotJob = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The information about the snapshot job.
+        # The snapshot job.
         self.snapshot_job = snapshot_job
 
     def validate(self):
@@ -62,34 +62,35 @@ class SubmitSnapshotJobResponseBodySnapshotJob(DaraModel):
         tile_count: str = None,
         user_data: str = None,
     ):
-        # The error code returned if the job fails. This parameter is not returned if the job is successful.
+        # The error code returned when the snapshot job fails. This parameter is not returned if the job is successful.
         self.code = code
-        # The number of snapshots that are captured.
+        # The number of captured snapshots.
         self.count = count
-        # The time when the job was created.
+        # The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The ID of the snapshot job.
+        # The snapshot job ID.
         self.id = id
-        # The information about the job input.
+        # The job input.
         self.input = input
-        # The message sent by MNS to notify the user of the job result.
+        # The result of the MNS notification for job completion.
         self.mnsmessage_result = mnsmessage_result
-        # The error message returned if the job fails. This parameter is not returned if the job is successful.
+        # The error message returned when the snapshot job fails. This parameter is not returned if the job is successful.
         self.message = message
-        # The ID of the MPS queue to which the snapshot job is submitted.
+        # The MPS queue ID.
         self.pipeline_id = pipeline_id
-        # The snapshot configurations.
+        # The snapshot configuration.
         self.snapshot_config = snapshot_config
-        # The status of the snapshot job. Valid values:
+        # The snapshot status. Valid values:
+        # - **Submitted**: The job is submitted.
+        # - **Snapshoting**: The snapshot is being taken.
         # 
-        # *   **Submitted**: The job is submitted.
-        # *   **Snapshoting**: The job is being processed.
-        # *   **Success**: The job is successful.
-        # *   **Fail**: The job fails.
+        # - **Success**: The snapshot job is successful.
+        # 
+        # - **Fail**: The snapshot job fails.
         self.state = state
-        # The number of single images that are contained in the tiled image.
+        # The number of images in the image sprite.
         self.tile_count = tile_count
-        # The custom data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -200,33 +201,32 @@ class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfig(DaraModel):
         time_array: main_models.SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTimeArray = None,
         width: str = None,
     ):
-        # The type of the snapshot. Default value: **Normal**. Valid values:
+        # The snapshot type. Default value: **normal**. Valid values:
+        # - **normal**: normal frame.
+        # - **intra**: I-frame (keyframe).
         # 
-        # *   **normal**: normal frames.
-        # *   **intra**: I-frames (keyframes).
-        # 
-        # > If the FrameType parameter is set to intra in the request, only keyframes are captured. If no keyframe is found at the specified point in time, the keyframe closest to the specified point in time is captured. Keyframes are captured faster than normal frames if the same snapshot rules are applied.
+        # > If the FrameType parameter Settings in the request parameter is I-frame (keyframe), only keyframes are captured. If the specified time point is not a keyframe, the nearest keyframe is captured. Under the same snapshot rules, capturing keyframes is faster than capturing normal frames.
         self.frame_type = frame_type
-        # The height of the output snapshot.
+        # The height of the output snapshot image.
         self.height = height
-        # The interval for capturing snapshots.
+        # The time interval between snapshots.
         # 
-        # *   If this parameter is specified in the request, snapshots are captured at intervals. The value must be greater than 0 in the request.
-        # *   Unit: seconds.
-        # *   Default value: **10**.
+        # - If this parameter is specified, sequential snapshots are taken, and the value must be greater than 0.
+        # - Unit: seconds.
+        # - Default value: **10**.
         self.interval = interval
-        # The number of snapshots. If the Num parameter is set in the request, snapshots are captured at intervals.
+        # The number of snapshots. If this parameter is specified, sequential snapshots are taken.
         self.num = num
-        # The information about the output file of the snapshot job.
+        # The OSS configuration for the snapshot output.
         self.output_file = output_file
-        # The tiling configurations.
+        # The image sprite configuration.
         self.tile_out = tile_out
-        # The information about the output file of the tiling job.
+        # The OSS configuration for the output image sprite.
         self.tile_output_file = tile_output_file
-        # The start time for capturing snapshots. Unit: milliseconds.
+        # The start time of the snapshot. Unit: milliseconds.
         self.time = time
         self.time_array = time_array
-        # The width of the output snapshot.
+        # The width of the output snapshot image.
         self.width = width
 
     def validate(self):
@@ -349,13 +349,13 @@ class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOutputFile(DaraM
         object: str = None,
         role_arn: str = None,
     ):
-        # The OSS bucket that stores the object.
+        # The OSS bucket where the output file is stored.
         self.bucket = bucket
-        # The ID of the region in which the OSS bucket that stores the object is located.
+        # The data center where the output OSS bucket resides (OSS location).
         self.location = location
-        # The OSS object that is generated as the output file of the tiling job.
+        # The output file (OSS object).
         self.object = object
-        # The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+        # The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
         self.role_arn = role_arn
 
     def validate(self):
@@ -409,38 +409,41 @@ class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigTileOut(DaraModel):
         margin: str = None,
         padding: str = None,
     ):
-        # The height of a single image. The default value is the height of the output snapshot.
+        # The height of a single image. Default value: the height of the snapshot output resolution.
         self.cell_height = cell_height
-        # The step for selecting a single image.
+        # The step size for selecting a single image.
         self.cell_sel_step = cell_sel_step
-        # The width of a single image. The default value is the width of the output snapshot.
+        # The width of a single image. Default value: the width of the snapshot output resolution.
         self.cell_width = cell_width
         # The background color.
+        # - Default value: **black**.
+        # - Valid values: **color keyword** and **random**.
         # 
-        # *   Default value: **black**.
-        # *   You can set the Color parameter to a **color keyword** or **random** in the request.
-        # 
-        # > If you want to set the background color to black, you can specify the color keyword in one of the following three formats: Black, black, and #000000.
+        # > A color keyword supports three formats. For example, black can be specified as Black, black, or #000000.
         self.color = color
-        # The number of columns that the tiled image contains. Default value: **10**.
+        # The number of columns in the image sprite. Default value: **10**.
         self.columns = columns
-        # Indicates whether the single images are retained. Valid values:
+        # Specifies whether to retain the single images. Valid values:
         # 
-        # *   **true**: The single images are retained.
-        # *   **false**: The single images are not retained.
-        # *   Default value: **true**.
+        # - **true**: Retains the single images.
+        # 
+        # - **false**: Does not retain the single images.
+        # 
+        # - Default value: **true**.
         self.is_keep_cell_pic = is_keep_cell_pic
-        # The number of rows that the tiled image contains. Default value: **10**.
+        # The number of rows in the image sprite. Default value: **10**.
         self.lines = lines
-        # The margin width of the tiled image.
+        # The width of the outer frame.
         # 
-        # *   Default value: **0**.
-        # *   Unit: pixel.
+        # - Default value: **0**.
+        # 
+        # - Unit: pixels.
         self.margin = margin
-        # The distance between two consecutive single images in the tiled image.
+        # The spacing between images.
         # 
-        # *   Default value: **0**.
-        # *   Unit: pixel.
+        # - Default value: **0**.
+        # 
+        # - Unit: pixels.
         self.padding = padding
 
     def validate(self):
@@ -519,13 +522,13 @@ class SubmitSnapshotJobResponseBodySnapshotJobSnapshotConfigOutputFile(DaraModel
         object: str = None,
         role_arn: str = None,
     ):
-        # The OSS bucket that stores the output snapshot.
+        # The OSS bucket where the output file is stored.
         self.bucket = bucket
-        # The OSS region in which the OSS bucket for storing the output snapshot resides.
+        # The data center where the output OSS bucket resides (OSS location).
         self.location = location
-        # The OSS object that is generated as the output file of the snapshot job.
+        # The output file (OSS object).
         self.object = object
-        # The Alibaba Cloud Resource Name (ARN) of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+        # The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
         self.role_arn = role_arn
 
     def validate(self):
@@ -573,11 +576,11 @@ class SubmitSnapshotJobResponseBodySnapshotJobMNSMessageResult(DaraModel):
         error_message: str = None,
         message_id: str = None,
     ):
-        # The error code returned if the job fails. This parameter is not returned if the job is successful.
+        # The error code returned when the notification fails. This parameter is not returned if the notification is successful.
         self.error_code = error_code
-        # The error message returned if the job fails. This parameter is not returned if the job is successful.
+        # The error message returned when the notification fails. This parameter is not returned if the notification is successful.
         self.error_message = error_message
-        # The ID of the message. This parameter is not returned if the job fails.
+        # The message ID returned when the notification is successful. This parameter is not returned if the notification fails.
         self.message_id = message_id
 
     def validate(self):
@@ -620,13 +623,13 @@ class SubmitSnapshotJobResponseBodySnapshotJobInput(DaraModel):
         object: str = None,
         role_arn: str = None,
     ):
-        # The OSS bucket that stores the object.
+        # The OSS bucket where the input file is stored.
         self.bucket = bucket
-        # The region in which the OSS bucket resides.
+        # The data center where the input OSS bucket resides (OSS location).
         self.location = location
-        # The OSS object that is used as the input file.
+        # The input file (OSS object).
         self.object = object
-        # The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+        # The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
         self.role_arn = role_arn
 
     def validate(self):

@@ -11,9 +11,9 @@ class CreateFpShotDBResponseBody(DaraModel):
         fp_shot_db: main_models.CreateFpShotDBResponseBodyFpShotDB = None,
         request_id: str = None,
     ):
-        # The details of the media fingerprint library.
+        # The details of the DNA library.
         self.fp_shot_db = fp_shot_db
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -54,17 +54,17 @@ class CreateFpShotDBResponseBodyFpShotDB(DaraModel):
         name: str = None,
         state: str = None,
     ):
-        # The configurations of the media fingerprint library.
+        # The configuration of the DNA library.
         self.config = config
-        # The description of the media fingerprint library.
+        # The description of the DNA library.
         self.description = description
-        # The ID of the media fingerprint library. We recommend that you keep this ID for subsequent operation calls.
+        # The ID of the DNA library. Save this ID for subsequent calls to related operations.
         self.fp_dbid = fp_dbid
-        # The model ID of the media fingerprint library.
+        # The model ID of the DNA library.
         self.model_id = model_id
-        # The name of the media fingerprint library.
+        # The name of the DNA library.
         self.name = name
-        # The status of the media fingerprint library. After the media fingerprint library is created, it enters the **offline** state. After the media fingerprint library is processed at the backend, it enters the **active** state.
+        # The status of the DNA library. After the DNA library is created, the default status is **offline**. The status automatically transforms to **active** after spooling is complete.
         self.state = state
 
     def validate(self):

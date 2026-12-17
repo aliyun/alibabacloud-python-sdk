@@ -18,6 +18,7 @@ class UpdatePipelineRequest(DaraModel):
         role: str = None,
         state: str = None,
     ):
+        # Extension configuration
         self.extend_config = extend_config
         # The new name of the MPS queue. The value can contain letters, digits, and special characters such as hyphens (-) and can be up to 128 bytes in size. The value cannot start with a special character.
         # 

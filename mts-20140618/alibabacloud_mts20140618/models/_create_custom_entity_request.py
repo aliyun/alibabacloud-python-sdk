@@ -16,11 +16,22 @@ class CreateCustomEntityRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The custom type. Valid values:
+        # 
+        # - landmark: custom landmark.
+        # 
+        # - object: custom object.
+        # 
         # This parameter is required.
         self.algorithm = algorithm
+        # The additional information about the custom entity. The value is a JSON string and can be up to 256 bytes in length.
         self.custom_entity_info = custom_entity_info
+        # The name of the custom entity. The name can be up to 64 bytes in length.
+        # 
         # This parameter is required.
         self.custom_entity_name = custom_entity_name
+        # The ID of the custom library.
+        # 
         # This parameter is required.
         self.custom_group_id = custom_group_id
         self.owner_account = owner_account

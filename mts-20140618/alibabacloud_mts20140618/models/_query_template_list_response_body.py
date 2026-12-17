@@ -15,7 +15,7 @@ class QueryTemplateListResponseBody(DaraModel):
         template_list: main_models.QueryTemplateListResponseBodyTemplateList = None,
     ):
         self.non_exist_tids = non_exist_tids
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.template_list = template_list
 

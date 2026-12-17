@@ -18,22 +18,21 @@ class UpdateMediaRequest(DaraModel):
         tags: str = None,
         title: str = None,
     ):
-        # The ID of the category to which the media file belongs. The value must be an integer.
-        # 
-        # *   If you do not specify this parameter, the value is NULL.
-        # *   The value cannot be negative.
+        # The category ID. The value must be an integer.
+        # - If you do not specify this parameter, the field is cleared.
+        # - The value cannot be a negative number.
         self.cate_id = cate_id
-        # The URL of the thumbnail. This parameter is used to specify the storage location of the thumbnail. To obtain the URL, you can log on to the **MPS console** and choose **Workflows** > **Media Buckets** in the left-side navigation pane. Alternatively, you can log on to the **OSS console** and click **Buckets** in the left-side navigation pane.
+        # The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the address from the **MPS console** > **workflow management** > **media bucket** or the **OSS console** > **my access paths**.
         # 
-        # *   The value can be up to 3,200 bytes in length.
-        # *   The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+        # - The value can be up to 3,200 bytes in size.
+        # - The URL must comply with RFC 2396 (UTF-8 encoded and URL-encoded). For more information, see [URL encoding description](https://help.aliyun.com/document_detail/423796.html).
         self.cover_url = cover_url
-        # The description of the media file. Multiple character types, such as letters and digits, are supported.
+        # The description of the media file. Chinese characters, English letters, and digits are supported.
         # 
-        # *   If you do not specify this parameter, the value is NULL.
-        # *   The value is encoded in UTF-8 and can be up to 1,024 bytes in length.
+        # - If you do not specify this parameter, the field is cleared.
+        # - The value must be UTF-8 encoded and can be up to 1,024 bytes in size.
         self.description = description
-        # The ID of the media file whose basic information you want to update. To obtain the ID of the media file, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Media Management** > **Media List** in the left-side navigation pane.
+        # The ID of the media file whose basic information you want to update. You can obtain the ID from the **MPS console** > **media management** > **media list**.
         # 
         # This parameter is required.
         self.media_id = media_id
@@ -41,16 +40,16 @@ class UpdateMediaRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tags that you want to add to the media file.
+        # The list of tags.
         # 
-        # *   You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).
-        # *   Each tag can be up to 32 bytes in length.
-        # *   The value is encoded in UTF-8.
+        # - Separate multiple tags with commas (,). You can specify up to 16 tags.
+        # - Each tag can be up to 32 bytes in size.
+        # - The value must be UTF-8 encoded.
         self.tags = tags
-        # The title of the media file. Multiple character types, such as letters and digits, are supported.
+        # The title of the media file. Chinese characters, English letters, and digits are supported.
         # 
-        # *   If you do not specify this parameter, the value is NULL.
-        # *   The value is encoded in UTF-8 and can be up to 128 bytes in length.
+        # - If you do not specify this parameter, the field is cleared.
+        # - The value must be UTF-8 encoded and can be up to 128 bytes in size.
         self.title = title
 
     def validate(self):

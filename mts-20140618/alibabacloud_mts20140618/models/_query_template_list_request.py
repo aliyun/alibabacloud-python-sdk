@@ -17,7 +17,7 @@ class QueryTemplateListRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The response parameters.
+        # The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).
         # 
         # This parameter is required.
         self.template_ids = template_ids

@@ -11,7 +11,7 @@ class AddMediaWorkflowResponseBody(DaraModel):
         media_workflow: main_models.AddMediaWorkflowResponseBodyMediaWorkflow = None,
         request_id: str = None,
     ):
-        # The information about the media workflow.
+        # The detailed information of the media workflow.
         self.media_workflow = media_workflow
         # The request ID.
         self.request_id = request_id
@@ -54,20 +54,21 @@ class AddMediaWorkflowResponseBodyMediaWorkflow(DaraModel):
         topology: str = None,
         trigger_mode: str = None,
     ):
-        # The time when the media workflow was created.
+        # The creation time. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         self.creation_time = creation_time
-        # The ID of the media workflow. We recommend that you keep this ID for later operations on this workflow.
+        # The ID of the media workflow. We recommend that you save this ID for subsequent operations on the workflow.
         self.media_workflow_id = media_workflow_id
         # The name of the media workflow.
         self.name = name
-        # The state of the media workflow. By default, the created workflow is in the **Active** state.
+        # The state of the media workflow. A newly created workflow is in the **Active** state by default.
         self.state = state
-        # The topology of the media workflow. The value is a JSON object that contains the activities and activity dependencies.
+        # The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies.
         self.topology = topology
-        # The triggering mode of the media workflow. Valid values:
+        # The trigger mode. Valid values:
         # 
-        # *   **OssAutoTrigger**: The media workflow is automatically triggered.
-        # *   **NotInAuto**: The media workflow is not automatically triggered.
+        # - **OssAutoTrigger**: automatically triggered.
+        # 
+        # - **NotInAuto**: not automatically triggered.
         self.trigger_mode = trigger_mode
 
     def validate(self):

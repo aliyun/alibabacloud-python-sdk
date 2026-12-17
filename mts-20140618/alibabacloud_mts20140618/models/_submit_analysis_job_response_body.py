@@ -13,9 +13,9 @@ class SubmitAnalysisJobResponseBody(DaraModel):
         analysis_job: main_models.SubmitAnalysisJobResponseBodyAnalysisJob = None,
         request_id: str = None,
     ):
-        # The information about the preset template analysis job that was submitted.
+        # The template analysis job for system preset templates.
         self.analysis_job = analysis_job
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -63,38 +63,36 @@ class SubmitAnalysisJobResponseBodyAnalysisJob(DaraModel):
         template_list: main_models.SubmitAnalysisJobResponseBodyAnalysisJobTemplateList = None,
         user_data: str = None,
     ):
-        # The job configurations.
+        # The job configuration.
         self.analysis_config = analysis_config
-        # The error code returned if the job failed. This parameter is not returned if the job was successful.
+        # The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
         self.code = code
-        # The time when the job was created.
+        # The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The ID of the template analysis job.
+        # The template analysis job ID.
         self.id = id
-        # The information about the job input.
+        # The job input.
         self.input_file = input_file
-        # The message sent by MNS to notify users of the job result.
+        # The result of the MNS notification sent to the user when the job is completed.
         self.mnsmessage_result = mnsmessage_result
-        # The error message returned if the job failed.
+        # The error message returned when the analysis fails.
         self.message = message
         # The transcoding progress.
         self.percent = percent
-        # The ID of the MPS queue to which the analysis job was submitted.
+        # The MPS queue ID.
         self.pipeline_id = pipeline_id
-        # The priority of the job in the MPS queue to which the job was submitted.
-        # 
-        # *   Valid values: **1 to 10**. A value of 10 indicates the highest priority.
-        # *   Default value: **10**.
+        # The priority of the job in the corresponding MPS queue.
+        # - Valid values: **[1,10\]**. A value of 10 indicates the highest priority.
+        # - Default value: **10**.
         self.priority = priority
-        # The status of the job. Valid values:
-        # 
-        # *   **Submitted**: The job is submitted.
-        # *   **Analyzing**: The job is being run.
-        # *   **Success**: The job is successful.
-        # *   **Fail**: The job fails.
+        # The job status. Valid values:
+        # - **Submitted**: The job is submitted.
+        # - **Analyzing**: The job is being analyzed.
+        # - **Success**: The analysis succeeded.
+        # - **Fail**: The analysis failed.
         self.state = state
         self.template_list = template_list
-        # The custom data.
+        # The user-defined data.
         self.user_data = user_data
 
     def validate(self):
@@ -746,11 +744,11 @@ class SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult(DaraModel):
         error_message: str = None,
         message_id: str = None,
     ):
-        # The error code returned if the job failed. This parameter is not returned if the job was successful.
+        # The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
         self.error_code = error_code
-        # The error message returned if the job failed. This parameter is not returned if the job was successful.
+        # The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.
         self.error_message = error_message
-        # The ID of the message returned if the job was successful. This parameter is not returned if the job failed.
+        # The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.
         self.message_id = message_id
 
     def validate(self):
@@ -792,11 +790,11 @@ class SubmitAnalysisJobResponseBodyAnalysisJobInputFile(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The name of the OSS bucket.
+        # The OSS bucket.
         self.bucket = bucket
-        # The ID of the OSS region.
+        # The OSS region.
         self.location = location
-        # The name of the OSS object that is used as the input file.
+        # The OSS object.
         self.object = object
 
     def validate(self):
@@ -837,9 +835,9 @@ class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig(DaraModel):
         properties_control: main_models.SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl = None,
         quality_control: main_models.SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl = None,
     ):
-        # The control on the attributes of the job output.
+        # The property control.
         self.properties_control = properties_control
-        # The quality control on the job output.
+        # The output quality control.
         self.quality_control = quality_control
 
     def validate(self):
@@ -879,13 +877,12 @@ class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl(DaraM
         method_streaming: str = None,
         rate_quality: str = None,
     ):
-        # The playback mode. Valid values:
-        # 
-        # *   **network**: online playback
-        # *   **local**: playback on local devices
-        # *   Default value: **network**.
+        # The playback method. Valid values:
+        # - **network**: Online.
+        # - **local**: Local.
+        # Default value: **network**.
         self.method_streaming = method_streaming
-        # The quality level of the output file.
+        # The output quality level.
         self.rate_quality = rate_quality
 
     def validate(self):
@@ -920,13 +917,12 @@ class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl(Da
         crop: main_models.SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop = None,
         deinterlace: str = None,
     ):
-        # The cropping configurations of video images.
+        # The video cropping configuration.
         self.crop = crop
-        # Indicates whether deinterlacing was forced to run. Valid values:
-        # 
-        # *   **Auto**: Deinterlacing was automatically run.
-        # *   **Force**: Deinterlacing was forced to run.
-        # *   **None**: Deinterlacing was forced not to run.
+        # The forced scan mode determination. Valid values:
+        # - **Auto**: Automatic.
+        # - **Force**: Forced deinterlacing.
+        # - **None**: No forced deinterlacing.
         self.deinterlace = deinterlace
 
     def validate(self):
@@ -966,27 +962,22 @@ class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCro
         top: str = None,
         width: str = None,
     ):
-        # The height of the video after the margins were cropped out.
-        # 
-        # > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+        # The height after cropping.
+        # > If **Mode** is set to Auto or None, this value does not take effect.
         self.height = height
-        # The left margin that was cropped out.
-        # 
-        # > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+        # The left margin for cropping.
+        # > If **Mode** is set to Auto or None, this value does not take effect.
         self.left = left
-        # The cropping mode. Valid values:
-        # 
-        # *   **Auto**: Cropping was automatically run. This is the default value.
-        # *   **Force**: Cropping was forced to run.
-        # *   **None**: Cropping was forced not to run.
+        # The cropping method. Valid values:
+        # - **Auto**: Automatic. This is the default value.
+        # - **Force**: Forced.
+        # - **None**: No forced cropping.
         self.mode = mode
-        # The top margin that was cropped out.
-        # 
-        # > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+        # The top margin for cropping.
+        # > If **Mode** is set to Auto or None, this value does not take effect.
         self.top = top
-        # The width of the video after the margins were cropped out.
-        # 
-        # > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+        # The width after cropping.
+        # > If **Mode** is set to Auto or None, this value does not take effect.
         self.width = width
 
     def validate(self):

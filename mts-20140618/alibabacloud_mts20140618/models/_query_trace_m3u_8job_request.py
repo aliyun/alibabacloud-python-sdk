@@ -13,10 +13,15 @@ class QueryTraceM3u8JobRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
+        # The end of the creation time range. The value is a UNIX timestamp.
         self.create_time_end = create_time_end
+        # The start of the creation time range. The value is a UNIX timestamp.
         self.create_time_start = create_time_start
+        # The job ID. You can obtain the job ID from the response parameters of the API operation used to submit a video tracing watermark M3U8 job.
         self.job_id = job_id
+        # The page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

@@ -15,7 +15,7 @@ class SubmitMediaInfoJobResponseBody(DaraModel):
     ):
         # The details of the media information analysis job.
         self.media_info_job = media_info_job
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -61,31 +61,31 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJob(DaraModel):
         state: str = None,
         user_data: str = None,
     ):
-        # Indicates whether the job is run in asynchronous mode.
+        # Specifies whether the job is asynchronous.
         self.async_ = async_
-        # The error code returned if the job fails.
+        # The error code returned when the media information analysis fails.
         self.code = code
-        # The time when the job was created.
+        # The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The information about the input media file.
+        # The job input.
         self.input = input
-        # The ID of the job.
+        # The ID of the media information analysis job.
         self.job_id = job_id
-        # The message sent by Message Service (MNS) to notify users of the job result.
+        # The result of the MNS notification sent upon job completion.
         self.mnsmessage_result = mnsmessage_result
-        # The error message returned if the job fails.
+        # The error message returned when the media information analysis fails.
         self.message = message
-        # The ID of the MPS queue to which the analysis job is submitted.
+        # The ID of the MPS queue.
         self.pipeline_id = pipeline_id
-        # The properties of the input media file.
+        # The properties of the media file.
         self.properties = properties
         # The status of the job. Valid values:
         # 
-        # *   **Success**: The job is successful.
-        # *   **Fail**: The job fails.
-        # *   **Analyzing**: The job is being run.
+        # - **Success**: The job succeeded.
+        # - **Fail**: The job failed.
+        # - **Analyzing**: The job is being analyzed.
         self.state = state
-        # The custom data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):
@@ -190,24 +190,25 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties(DaraModel):
         streams: main_models.SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreams = None,
         width: str = None,
     ):
-        # The bitrate. Unit: Kbit/s.
+        # The bitrate, in Kbps.
         self.bitrate = bitrate
-        # The duration of the input media file. Unit: seconds.
+        # The total duration, in seconds.
         self.duration = duration
-        # The format of the input media file.
+        # The file format.
         self.file_format = file_format
-        # The size of the file. Unit: bytes.
+        # The size of the file, in bytes.
         self.file_size = file_size
         # The format information.
         self.format = format
         # The frame rate.
         self.fps = fps
-        # The height of the video. Unit: pixel.
+        # The height of the video, in pixels.
         self.height = height
+        # The MD5 checksum of the media file.
         self.md5 = md5
-        # The media streams that are contained in the input media file.
+        # The stream information.
         self.streams = streams
-        # The width of the video. Unit: pixel.
+        # The width of the video, in pixels.
         self.width = width
 
     def validate(self):
@@ -894,6 +895,7 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamList
         index: str = None,
         lang: str = None,
         num_frames: str = None,
+        profile: str = None,
         sample_fmt: str = None,
         samplerate: str = None,
         start_time: str = None,
@@ -912,6 +914,7 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamList
         self.index = index
         self.lang = lang
         self.num_frames = num_frames
+        self.profile = profile
         self.sample_fmt = sample_fmt
         self.samplerate = samplerate
         self.start_time = start_time
@@ -963,6 +966,9 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamList
 
         if self.num_frames is not None:
             result['NumFrames'] = self.num_frames
+
+        if self.profile is not None:
+            result['Profile'] = self.profile
 
         if self.sample_fmt is not None:
             result['SampleFmt'] = self.sample_fmt
@@ -1019,6 +1025,9 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamList
         if m.get('NumFrames') is not None:
             self.num_frames = m.get('NumFrames')
 
+        if m.get('Profile') is not None:
+            self.profile = m.get('Profile')
+
         if m.get('SampleFmt') is not None:
             self.sample_fmt = m.get('SampleFmt')
 
@@ -1046,22 +1055,23 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat(DaraModel):
         start_time: str = None,
         tags: Dict[str, Any] = None,
     ):
-        # The total bitrate. Unit: Kbit/s.
+        # The total bitrate, in Kbps.
         self.bitrate = bitrate
-        # The duration of the input media file. Unit: seconds.
+        # The total duration, in seconds.
         self.duration = duration
-        # The full name of the container format.
+        # The long name of the container or wrapper format.
         self.format_long_name = format_long_name
-        # The short name of the container format. For more information about the parameters, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
+        # The short name of the container or wrapper format. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
         self.format_name = format_name
         # The total number of program streams.
         self.num_programs = num_programs
         # The total number of media streams.
         self.num_streams = num_streams
-        # The size of the file. Unit: bytes.
+        # The size of the file, in bytes.
         self.size = size
-        # The start time.
+        # The start time, in seconds.
         self.start_time = start_time
+        # The tag information of the media file format.
         self.tags = tags
 
     def validate(self):
@@ -1139,11 +1149,11 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult(DaraModel):
         error_message: str = None,
         message_id: str = None,
     ):
-        # The error code that is returned if the job fails. This parameter is not returned if the job is successful.
+        # The error code returned when the job fails. This parameter is not returned if the job succeeds.
         self.error_code = error_code
-        # The error message that is returned if the job fails. This parameter is not returned if the job is successful.
+        # The error message returned when the job fails. This parameter is not returned if the job succeeds.
         self.error_message = error_message
-        # The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.
+        # The message ID returned when the job succeeds. This parameter is not returned if the job fails.
         self.message_id = message_id
 
     def validate(self):
@@ -1185,11 +1195,11 @@ class SubmitMediaInfoJobResponseBodyMediaInfoJobInput(DaraModel):
         location: str = None,
         object: str = None,
     ):
-        # The name of the OSS bucket in which the input media file is stored.
+        # The OSS bucket of the input file.
         self.bucket = bucket
-        # The region in which the OSS bucket that stores the input media file resides.
+        # The OSS region of the input file.
         self.location = location
-        # The name of the OSS object that is used as the input media file.
+        # The OSS object of the input file.
         self.object = object
 
     def validate(self):

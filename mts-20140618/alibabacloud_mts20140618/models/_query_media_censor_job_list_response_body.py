@@ -16,7 +16,7 @@ class QueryMediaCensorJobListResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.media_censor_job_list = media_censor_job_list
-        # The token that is used to retrieve the next page of the query results. The value is a UUID that contains 32 characters. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.
+        # The token for the next page, which is a 32-character UUID. This parameter is returned when the query results exceed one page. The value is updated with each query.
         self.next_page_token = next_page_token
         self.non_exist_ids = non_exist_ids
         # The ID of the request.

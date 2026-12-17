@@ -11,8 +11,11 @@ class SubmitIProductionJobResponseBody(DaraModel):
         request_id: str = None,
         result: str = None,
     ):
+        # The job ID. Save this ID for use when calling other operations.
         self.job_id = job_id
+        # The request ID.
         self.request_id = request_id
+        # The returned result. The result varies depending on the algorithm. For more information, see [Supplementary description of intelligent production operation parameters](https://help.aliyun.com/document_detail/352026.html).
         self.result = result
 
     def validate(self):

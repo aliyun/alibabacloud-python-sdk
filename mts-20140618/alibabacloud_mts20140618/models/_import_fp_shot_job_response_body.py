@@ -10,7 +10,7 @@ class ImportFpShotJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the import job. We recommend that you save this ID for subsequent operations.
+        # The ID of the batch import job. Save this ID for use in subsequent API calls.
         self.job_id = job_id
         # The ID of the request.
         self.request_id = request_id

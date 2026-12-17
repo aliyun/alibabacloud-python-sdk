@@ -13,7 +13,7 @@ class DeactivateMediaWorkflowRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The ID of the media workflow that is deactivated.
+        # The ID of the media workflow to be deactivated. You can obtain the ID from the **ApsaraVideo Media Processing console** by choosing **Workflows** > **Workflow Settings**.
         # 
         # This parameter is required.
         self.media_workflow_id = media_workflow_id

@@ -15,9 +15,18 @@ class CreateCustomGroupRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The custom type. Valid values:
+        # 
+        # - landmark: custom landmark.
+        # 
+        # - object: custom object.
+        # 
         # This parameter is required.
         self.algorithm = algorithm
+        # The description of the custom library. The description can be up to 128 bytes in length.
         self.custom_group_description = custom_group_description
+        # The name of the custom library. The name can be up to 64 bytes in length.
+        # 
         # This parameter is required.
         self.custom_group_name = custom_group_name
         self.owner_account = owner_account

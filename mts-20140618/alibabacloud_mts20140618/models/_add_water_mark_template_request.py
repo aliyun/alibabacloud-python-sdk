@@ -16,7 +16,7 @@ class AddWaterMarkTemplateRequest(DaraModel):
     ):
         # The configuration of the watermark template. The value is a JSON object. For more information, see the "WaterMarks" section of the [Parameter details](https://help.aliyun.com/document_detail/29253.html) topic.
         # 
-        # > If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add `[\\"adaptive\\"]=true` to the TextWaterMark parameter.
+        # > If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add `[\"adaptive\"]=true` to the TextWaterMark parameter.
         # 
         # This parameter is required.
         self.config = config

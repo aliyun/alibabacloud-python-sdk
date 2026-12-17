@@ -16,12 +16,7 @@ class QueryAnalysisJobListResponseBody(DaraModel):
     ):
         self.analysis_job_list = analysis_job_list
         self.non_exist_analysis_job_ids = non_exist_analysis_job_ids
-        # The status of the job. Valid values:
-        # 
-        # *   **Submitted**: The job has been submitted.
-        # *   **Analyzing**: The job is being run.
-        # *   **Success**: The job is successful.
-        # *   **Fail**: The job fails.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

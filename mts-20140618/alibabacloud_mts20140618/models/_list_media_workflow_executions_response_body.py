@@ -15,9 +15,9 @@ class ListMediaWorkflowExecutionsResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.media_workflow_execution_list = media_workflow_execution_list
-        # The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+        # The token used to return the next page.
         self.next_page_token = next_page_token
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -18,21 +18,23 @@ class SubmitFpDBDeleteJobRequest(DaraModel):
     ):
         # The operation type. Valid values:
         # 
-        # *   **Purge**: clears the media fingerprint library. The content in the library is deleted, but the library is not deleted.
-        # *   **Delete**: deletes the media fingerprint library. Both the library and its content are deleted.
-        # *   Default value: **Purge**.
+        # - **Purge**: clears the DNA library. This removes all content in the DNA library without deleting the library itself.
+        # 
+        # - **Delete**: deletes the DNA library. New fingerprint libraries with a modelId in the range of [11, 14] only support this operation.
+        # 
+        # - Default value: **Purge**.
         self.del_type = del_type
-        # The ID of the media fingerprint library. You can obtain the library ID from the response parameters of the [CreateFpShotDB](https://help.aliyun.com/document_detail/170149.html) operation.
+        # The ID of the DNA library. You can obtain the ID from the response parameters of the [Submit a DNA library creation job](https://help.aliyun.com/document_detail/170149.html) operation.
         # 
         # This parameter is required.
         self.fp_dbid = fp_dbid
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the ApsaraVideo Media Processing (MPS) queue. This ID can be used to associate the job with a notification method. To view the MPS queue ID, log on to the **MPS console** and choose **Global Settings** > **Pipelines** in the left-side navigation pane.
+        # The ID of the MPS queue, which is used to bind message notifications. You can obtain the ID by choosing **MPS console** > **Global settings** > **MPS queues**.
         self.pipeline_id = pipeline_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The custom data. The value can contain letters and digits and can be up to 128 bytes in length.
+        # The custom data. It supports Chinese and English characters, digits, and other characters, and can be up to 128 bytes in length.
         self.user_data = user_data
 
     def validate(self):

@@ -17,28 +17,29 @@ class SubmitMediaInfoJobRequest(DaraModel):
         resource_owner_id: int = None,
         user_data: str = None,
     ):
-        # Specifies whether to enable the asynchronous mode for the job. We recommend that you set this parameter to true. Valid values:
+        # Specifies whether to submit an asynchronous job. Valid values:
         # 
-        # *   **true**: enables the asynchronous mode.
-        # *   **false**: does not enable the asynchronous mode.
+        # - **true**: submits an asynchronous job. This value is recommended.
+        # - **false**: does not submit an asynchronous job.
         self.async_ = async_
+        # The additional configuration for media information analysis, which is a JSON string. Currently, only the needMd5 field (Boolean) is supported. This field specifies whether to calculate and return the MD5 hash value of the input media file. This field takes effect only for asynchronous jobs (when Async is set to **true**). If this field is not configured, the MD5 hash value is not calculated.
         self.config = config
-        # The information about the input media file. The value is a JSON string. You must perform the following operations to add the OSS bucket in which the input media file is stored as a media bucket: Log on to the **MPS console**, choose **Workflows** > **Media Buckets** in the left-side navigation pane, and then click **Add Bucket**. After you add the OSS bucket as a media bucket, you must perform URL encoding for the OSS object. For example, `{"Bucket":"example-bucket","Location":"example-location","Object":"example%2Fexample.flv"}` indicates the `example-bucket.example-location.aliyuncs.com/example/example.flv` file.
+        # The job input. For more information, see [Input details](~~29253#section-f3p-d24-y2b~~).
         # 
-        # > The OSS bucket must reside in the same region as your MPS service.
+        # > - In ApsaraVideo Media Processing API operations, the Object parameter must be [URL-encoded](https://help.aliyun.com/document_detail/423796.html) based on UTF-8 before use.
+        # - The region of the OSS bucket must be the same as the region where MPS is deployed.
         # 
         # This parameter is required.
         self.input = input
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the MPS queue to which the job was submitted. For more information, see [Terms](https://help.aliyun.com/document_detail/29197.html).
-        # 
-        # *   To view the ID of the MPS queue, log on to the [MPS console](https://mps.console.aliyun.com/overview) and choose **Global Settings** > **MPS queue and Callback** in the left-side navigation pane. On the MPS queue and Callback page, you can view the ID of an MPS queue or create an MPS queue.
-        # *   If you want to receive asynchronous message notifications, associate an MNS queue or topic with the MPS queue. For more information, see [Receive message notifications](https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca).
+        # The ID of the MPS queue. For more information, see [Terms](https://help.aliyun.com/document_detail/29197.html).
+        # - Valid values: You can query and create MPS queues in the [MPS console](https://mps.console.aliyun.com/overview) by choosing **Global Settings** > **MPS Queues**.
+        # - If you need asynchronous notifications, attach an MNS message to the MPS queue. For more information, see <props="china">[Accept message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Accept message notifications](https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca).
         self.pipeline_id = pipeline_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The custom data. The custom data can contain letters, digits, and hyphens (-), and can be up to 1,024 bytes in length. The custom data cannot start with a special character.
+        # The custom user data. It can contain letters, digits, and hyphens (-), and cannot start with a special character. The maximum length is 1,024 bytes.
         self.user_data = user_data
 
     def validate(self):

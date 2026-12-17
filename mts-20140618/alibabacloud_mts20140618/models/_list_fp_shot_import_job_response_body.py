@@ -14,11 +14,11 @@ class ListFpShotImportJobResponseBody(DaraModel):
         non_exist_ids: List[str] = None,
         request_id: str = None,
     ):
-        # The jobs of importing text files to a text fingerprint library.
+        # The text fingerprint import jobs.
         self.fp_shot_import_job_list = fp_shot_import_job_list
-        # The job IDs that do not exist. This parameter is not returned if all specified job IDs exist.
+        # The list of non-existent job IDs. This parameter is not returned if no data is found.
         self.non_exist_ids = non_exist_ids
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -77,33 +77,35 @@ class ListFpShotImportJobResponseBodyFpShotImportJobList(DaraModel):
         status: str = None,
         user_data: str = None,
     ):
-        # The error code returned when the job fails.
+        # The error code of the import job.
         self.code = code
-        # The time when the job was created.
+        # The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.create_time = create_time
-        # The time when the job was completed.
+        # The time when the job was completed. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.finish_time = finish_time
-        # The ID of the text fingerprint library.
+        # The ID of the fingerprint library.
         self.fp_dbid = fp_dbid
-        # The import configuration.
+        # The import configurations.
         self.fp_import_config = fp_import_config
-        # The job ID.
+        # The ID of the import job.
         self.id = id
         # The input file.
         self.input = input
-        # The error message returned when the job fails.
+        # The error message of the import job.
         self.message = message
-        # The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted.
+        # The ID of the MPS queue.
         self.pipeline_id = pipeline_id
-        # The processing information of the job.
+        # The processing message of the import job.
         self.process_message = process_message
-        # The status of the job. Valid values:
+        # The status of the import job. Valid values:
         # 
-        # *   Processing: The job is in progress.
-        # *   Fail: The job fails.
-        # *   Success: The job is successful.
+        # - Processing: The job is being processed.
+        # 
+        # - Fail: The job failed.
+        # 
+        # - Success: The job succeeded.
         self.status = status
-        # The user-defined data.
+        # The custom user data.
         self.user_data = user_data
 
     def validate(self):

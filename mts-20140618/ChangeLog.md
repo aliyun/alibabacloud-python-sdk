@@ -1,3 +1,8 @@
+2026-12-17 Version: 6.0.4
+- Update API QueryMediaInfoJobList: add response parameters Body.MediaInfoJobList.$.Properties.Streams.AudioStreamList.$.Profile.
+- Update API SubmitMediaInfoJob: add response parameters Body.MediaInfoJob.Properties.Streams.AudioStreamList.$.Profile.
+
+
 2026-03-19 Version: 6.0.3
 - Update API QueryJobList: add response parameters Body.JobList.$.Output.Properties.FileMd5.
 

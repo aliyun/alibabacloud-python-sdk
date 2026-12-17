@@ -13,10 +13,13 @@ class QueryCopyrightExtractJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
+        # The response data.
         self.data = data
+        # The response message.
         self.message = message
         # Id of the request
         self.request_id = request_id
+        # The status code.
         self.status_code = status_code
 
     def validate(self):
@@ -64,6 +67,7 @@ class QueryCopyrightExtractJobResponseBodyData(DaraModel):
         self,
         message: str = None,
     ):
+        # The copyright watermark information.
         self.message = message
 
     def validate(self):

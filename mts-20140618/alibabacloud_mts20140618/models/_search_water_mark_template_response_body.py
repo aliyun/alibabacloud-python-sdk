@@ -16,26 +16,13 @@ class SearchWaterMarkTemplateResponseBody(DaraModel):
         total_count: int = None,
         water_mark_template_list: main_models.SearchWaterMarkTemplateResponseBodyWaterMarkTemplateList = None,
     ):
-        # The width of the watermark image in the output video. The value can be an integer or a decimal.
-        # 
-        # *   **Integer**: the width of the watermark image. This indicates the absolute position. Unit: pixel.
-        # *   **Decimal**: the ratio of the width of the watermark image to the width of the output video. The ratio varies based on the size of the video. Four decimal places are supported, such as 0.9999. More decimal places are discarded.
+        # The current page number.
         self.page_number = page_number
-        # The values of the Height, Width, Dx, and Dy parameters relative to the reference edges. If the values of the Height, Width, Dx, and Dy parameters are decimals between 0 and 1, the values are calculated by referring to the following edges in sequence:
-        # 
-        # *   **Width**: the width edge.
-        # *   **Height**: the height edge.
-        # *   **Long**: the long edge.
-        # *   **Short**: the short edge.
+        # The number of entries per page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The type of the watermark. Valid values:
-        # 
-        # *   Image: an image watermark.
-        # *   Text: a text watermark.
-        # 
-        # >  Only watermarks of the **Image** types are supported.
+        # The total number of entries.
         self.total_count = total_count
         self.water_mark_template_list = water_mark_template_list
 

@@ -10,7 +10,9 @@ class RegisterCustomViewResponseBody(DaraModel):
         custom_view_id: str = None,
         request_id: str = None,
     ):
+        # The ID of the view image for the custom entity.
         self.custom_view_id = custom_view_id
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):

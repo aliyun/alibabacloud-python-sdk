@@ -13,7 +13,9 @@ class QueryAnalysisJobListRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The template analysis job ID list.
+        # The IDs of the template analysis jobs.
+        # - You can query up to 10 jobs at a time.
+        # - Separate multiple IDs with commas (,).
         # 
         # This parameter is required.
         self.analysis_job_ids = analysis_job_ids

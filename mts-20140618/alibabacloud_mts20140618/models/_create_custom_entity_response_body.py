@@ -10,7 +10,9 @@ class CreateCustomEntityResponseBody(DaraModel):
         custom_entity_id: str = None,
         request_id: str = None,
     ):
+        # The ID of the custom entity.
         self.custom_entity_id = custom_entity_id
+        # The unique ID of the request.
         self.request_id = request_id
 
     def validate(self):

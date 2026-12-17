@@ -13,10 +13,24 @@ class SubmitTraceM3u8JobRequest(DaraModel):
         params: str = None,
         trace: str = None,
     ):
+        # The URI of the key server.
         self.key_uri = key_uri
+        # The media ID of the processed AB stream. You can obtain it from the response parameters of the operation for submitting a video tracing watermark AB stream.
         self.media_id = media_id
+        # The OSS output URL for the M3U8 file.
+        # 
+        # 
+        # > The region of the OSS bucket must be the same as the region of the current MPS service.
         self.output = output
+        # The watermark job parameters, in JSON string format. The following parameters are supported:
+        # 
+        # - m3u8Type: the algorithm type. Default value: v1.
+        # 
+        #   - v1: generates an M3U8 file with absolute paths, which can be played directly. The signature authentication is valid for 24 hours. After it expires, you must resubmit the job to obtain the M3U8 file.
+        # 
+        #   - v2: generates an M3U8 file with relative paths, which must be placed in the same path as the TS files.
         self.params = params
+        # The tracing watermark information.
         self.trace = trace
 
     def validate(self):

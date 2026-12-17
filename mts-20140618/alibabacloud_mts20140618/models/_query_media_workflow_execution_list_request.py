@@ -17,7 +17,7 @@ class QueryMediaWorkflowExecutionListRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The IDs of the media workflow execution instances. To obtain the instance ID, log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Execution Instances** in the left-side navigation pane. Separate multiple IDs with commas (,). You can query a maximum of 10 media workflow execution instances at a time.
+        # The list of media workflow execution instance IDs. You can obtain the IDs by choosing **MPS console** > **Workflow management** > **Execution instances**. Separate multiple IDs with commas (,). You can query up to 10 IDs at a time.
         # 
         # This parameter is required.
         self.run_ids = run_ids

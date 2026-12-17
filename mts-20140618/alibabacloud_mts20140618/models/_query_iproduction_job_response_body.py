@@ -18,15 +18,63 @@ class QueryIProductionJobResponseBody(DaraModel):
         state: str = None,
         user_data: str = None,
     ):
+        # The algorithm name. Valid values:
+        # 
+        # - **VideoH2V**: intelligent landscape-to-portrait.
+        # 
+        # - **VideoDelogo**: video logo removal.
+        # 
+        # - **Cover**: intelligent cover.
+        # 
+        # - **VideoClip**: video synopsis.
+        # 
+        # - **ImageH2V**: landscape-to-portrait.
+        # 
+        # - **ImageDelogo**: image logo removal.
+        # 
+        # - **CaptionExtraction**: caption extraction.
+        # 
+        # - **VideoDetext**: video caption removal.
+        # 
+        # - **VideoGreenScreenMatting**: image matting.
+        # 
+        # - **MusicSegmentDetect**: chorus detection.
+        # 
+        # - **AudioMixing**: audio mixing.
+        # 
+        # - **AudioBeatDetection**: beat detection.
+        # 
+        # - **ImageCartoonize**: 3D style and face stylization. To use the face stylization feature, contact the DingTalk account yuanzhigao1209.
+        # 
+        # - **AudioQualityAssessment**: audio quality assessment.
+        # 
+        #     > Audio quality assessment supports 16-bit quantized WAV audio files with mono or stereo channels and a sampling rate range of 8000 to 48000 Hz.
         self.function_name = function_name
+        # The OSS bucket of the input file.
         self.input = input
+        # The job ID.
         self.job_id = job_id
+        # The algorithm job parameters.
         self.job_params = job_params
+        # The OSS bucket of the output file.
         self.output = output
+        # The MPS queue ID.
         self.pipeline_id = pipeline_id
+        # The request ID.
         self.request_id = request_id
+        # The detailed information about the job result. For more information, see [Supplementary description of intelligent production operation parameters](https://help.aliyun.com/document_detail/352026.html).
         self.result = result
+        # The job status. Valid values:
+        # 
+        # - Queuing: The job is queued.
+        # 
+        # - Analysing: The job is being analyzed.
+        # 
+        # - Fail: The job failed.
+        # 
+        # - Success: The job succeeded.
         self.state = state
+        # The user business data.
         self.user_data = user_data
 
     def validate(self):

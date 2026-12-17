@@ -10,9 +10,9 @@ class SubmitMediaCensorJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the content moderation job. We recommend that you keep this ID for subsequent operation calls.
+        # The content moderation job ID. Save this ID for use when calling other operations.
         self.job_id = job_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -17,21 +17,25 @@ class SearchPipelineRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The number of the page to return. Default value: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page.
+        # The page size Settings for paging in a paged query.
         # 
-        # *   A maximum of **100** entries can be returned on each page.
-        # *   Default value: **10**.
+        # - Maximum value: **100**.
+        # 
+        # - Default value: **10**.
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.
+        # The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:
         # 
-        # *   **All**: queries all MPS queues.
-        # *   **Active**: queries the MPS queues that are active.
-        # *   **Paused**: queues the MPS queues that are paused.
-        # *   Default value: **All**.
+        # - **All**: all MPS queues.
+        # 
+        # - **Active**: the MPS queue is enabled.
+        # 
+        # - **Paused**: the MPS queue is paused.
+        # 
+        # - Default value: **All**.
         self.state = state
 
     def validate(self):

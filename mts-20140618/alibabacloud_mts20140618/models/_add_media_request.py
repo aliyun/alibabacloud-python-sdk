@@ -22,59 +22,63 @@ class AddMediaRequest(DaraModel):
         tags: str = None,
         title: str = None,
     ):
-        # The ID of the category to which the media file belongs. The value cannot be negative.
+        # The ID of the category to which the media file belongs. The ID cannot be a negative number.
         self.cate_id = cate_id
-        # The URL of the thumbnail. To obtain the URL, you can log on to the **MPS console** and choose **Workflows** > **Media Buckets**. Alternatively, you can log on to the **OSS console** and click **My OSS Paths**.
+        # The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the URL by choosing **MPS Console** > **Workflows** > **Media Buckets** or **OSS Console** > **My Access Paths**.
         # 
-        # *   The value can be up to 3,200 bytes in length.
-        # *   The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+        # - The URL cannot exceed 3,200 bytes in length.
+        # - The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
         self.cover_url = cover_url
-        # The description of the media file.
+        # The description.
         # 
-        # *   The description can be up to 1,024 bytes in length.
-        # *   The value must be encoded in UTF-8.
+        # - The description cannot exceed 1,024 bytes in length.
+        # - The description must be encoded in UTF-8.
         self.description = description
-        # The URL of the input file. You can obtain the URL in the MPS or OSS console. For more information, see the **Triggering and matching rule for a workflow** section of this topic.
+        # The path of the input file. You can obtain the path from the MPS or OSS console. For detailed trigger rules, see **Workflow trigger matching rules** below.
         # 
-        # *   Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.
-        # *   The value can be up to 3,200 bytes in size.
-        # *   The URL complies with RFC 2396 and is encoded in UTF-8. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+        # - Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.
+        # - The URL cannot exceed 3,200 bytes in length.
+        # - The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
         # 
         # This parameter is required.
         self.file_url = file_url
-        # Specifies whether to check if the media workflow supports the specified input path. We recommend that you set this parameter to true to prevent errors that may result from invalid paths. Valid values:
+        # Specifies whether to check whether the specified workflow supports the input path. We recommend that you set this parameter to true to avoid errors caused by incorrect paths. Valid values:
         # 
-        # *   **true**: checks whether the workflow supports the specified input path.
-        # *   **false**: does not check whether the workflow supports the specified input path.
+        # - **true**: checks the input path.
+        # 
+        # - **false**: does not check the input path.
         self.input_unbind = input_unbind
-        # The ID of the media workflow that you want to run for the media file. To query the ID of a media workflow, you can log on to the MPS console or call the [AddMediaWorkflow](https://help.aliyun.com/document_detail/44437.html) operation.
+        # The ID of the media workflow. You can obtain the ID from the MPS console or by calling the [Add a media workflow](https://help.aliyun.com/document_detail/44437.html) operation.
+        # > 
+        # > - The task for this parameter is an [asynchronous task](https://help.aliyun.com/document_detail/3027615.html). After the task is submitted, it is not completed immediately but queued for asynchronous execution in the background.
         self.media_workflow_id = media_workflow_id
-        # The custom data of the media workflow.
+        # The custom user data of the media workflow.
         # 
-        # *   The value can be up to 1,024 bytes in length.
-        # *   The value must be encoded in UTF-8.
+        # - The data cannot exceed 1,024 bytes in length.
+        # - The data must be encoded in UTF-8.
         self.media_workflow_user_data = media_workflow_user_data
-        # The subtitle settings that are used to overwrite the original settings.
+        # The override parameters.
         # 
-        # *   Example 1: Use `{"WebVTTSubtitleOverrides",[{"RefActivityName":"subtitleNode","WebVTTSubtitleURL":"http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt"}]}` to overwrite the original subtitle settings during HTTP Live Streaming (HLS) packaging.
-        # *   Example 2: Use `{"subtitleTransNodeName":{"InputConfig":{"Format":"stl","InputFile":{"URL":"http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl"}}}}` to overwrite the original subtitle settings during Dynamic Adaptive Streaming over HTTP (DASH) packaging.
+        # - Example 1: Override subtitles for HLS packaging: `{"WebVTTSubtitleOverrides",[{"RefActivityName":"subtitleNode","WebVTTSubtitleURL":"http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt"}]}`.
+        # - Example 2: Override subtitles for DASH packaging: `{"subtitleTransNodeName":{"InputConfig":{"Format":"stl","InputFile":{"URL":"http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl"}}}}`.
         self.override_params = override_params
         self.owner_account = owner_account
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The tags that you want to add to the media file.
+        # The list of tags.
         # 
-        # > In MPS, each tag that is specified for a media file is independent. You can search for all the media files that have the same tags in the Media Library.
+        # > In ApsaraVideo Media Processing, each tag of a media file is independent. You can search the Media Library to find all media files that have the same tag.
         # 
-        # *   You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).
-        # *   Each tag can be up to 32 bytes in size
-        # *   The value must be encoded in UTF-8.
+        # - Separate multiple tags with commas (,). You can specify up to 16 tags.
+        # - A single tag cannot exceed 32 bytes in length.
+        # 
+        # - The tags must be encoded in UTF-8.
         self.tags = tags
         # The title of the media file.
         # 
-        # *   The title can be up to 128 bytes in length.
-        # *   The value must be encoded in UTF-8.
+        # - The title cannot exceed 128 bytes in length.
+        # - The title must be encoded in UTF-8.
         self.title = title
 
     def validate(self):

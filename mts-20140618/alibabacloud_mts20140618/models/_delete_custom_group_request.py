@@ -14,14 +14,13 @@ class DeleteCustomGroupRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The custom type of the image library. Valid values:
-        # 
-        # *   landmark: custom landmarks.
-        # *   object: custom objects.
+        # The type of the custom library. Valid values:
+        # - landmark: custom landmark
+        # - object: custom object
         # 
         # This parameter is required.
         self.algorithm = algorithm
-        # The ID of the custom image library.
+        # The ID of the custom library.
         # 
         # This parameter is required.
         self.custom_group_id = custom_group_id

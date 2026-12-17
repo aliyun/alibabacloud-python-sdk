@@ -14,7 +14,7 @@ class UpdateMediaWorkflowTriggerModeRequest(DaraModel):
         resource_owner_id: int = None,
         trigger_mode: str = None,
     ):
-        # The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+        # The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS Console** > **Workflow Management** > **Workflow Settings**.
         # 
         # This parameter is required.
         self.media_workflow_id = media_workflow_id
@@ -22,10 +22,11 @@ class UpdateMediaWorkflowTriggerModeRequest(DaraModel):
         self.owner_id = owner_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The trigger mode of the media workflow. Valid values:
+        # The trigger mode. Valid values:
         # 
-        # *   **OssAutoTrigger**: automatically triggers the media workflow.
-        # *   **NotInAuto**: does not automatically trigger the media workflow.
+        # - **OssAutoTrigger**: Automatically triggered.
+        # 
+        # - **NotInAuto**: Not automatically triggered.
         # 
         # This parameter is required.
         self.trigger_mode = trigger_mode

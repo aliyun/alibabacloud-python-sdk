@@ -16,7 +16,7 @@ class QueryFpShotJobListResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.fp_shot_job_list = fp_shot_job_list
-        # The token that is used to retrieve the next page of the query results. The value is a 32-bit UUID. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.
+        # The token for the next page. Record this token and use it in the next request.
         self.next_page_token = next_page_token
         self.non_exist_ids = non_exist_ids
         # The ID of the request.

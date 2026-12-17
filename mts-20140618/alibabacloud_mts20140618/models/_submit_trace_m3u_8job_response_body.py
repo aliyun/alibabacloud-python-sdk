@@ -12,7 +12,9 @@ class SubmitTraceM3u8JobResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
+        # The response data.
         self.data = data
+        # The response message.
         self.message = message
         # Id of the request
         self.request_id = request_id
@@ -56,6 +58,7 @@ class SubmitTraceM3u8JobResponseBodyData(DaraModel):
         self,
         job_id: str = None,
     ):
+        # The job ID.
         self.job_id = job_id
 
     def validate(self):

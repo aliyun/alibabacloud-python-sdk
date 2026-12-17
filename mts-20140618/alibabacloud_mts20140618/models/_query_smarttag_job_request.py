@@ -14,10 +14,17 @@ class QuerySmarttagJobRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The ID of the smart tag job to query. You can obtain the ID from the response parameters of the [Submit a smart tag job](https://help.aliyun.com/document_detail/163486.html) operation.
+        # 
         # This parameter is required.
         self.job_id = job_id
         self.owner_account = owner_account
         self.owner_id = owner_id
+        # The additional request parameters, represented as a JSON string. Example: `{"labelResultType":"auto"}`. The labelResultType parameter is of the String type. Valid values:
+        # 
+        # - **auto**: machine tagging results.
+        # 
+        # - **hmi**: human-machine collaboration results.
         self.params = params
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

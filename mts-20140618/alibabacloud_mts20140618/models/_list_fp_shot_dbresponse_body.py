@@ -16,7 +16,7 @@ class ListFpShotDBResponseBody(DaraModel):
     ):
         self.fp_shot_dblist = fp_shot_dblist
         self.non_exist_ids = non_exist_ids
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

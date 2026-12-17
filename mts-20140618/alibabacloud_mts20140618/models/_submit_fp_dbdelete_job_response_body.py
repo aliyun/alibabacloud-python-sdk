@@ -10,9 +10,9 @@ class SubmitFpDBDeleteJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the job. We recommend that you keep this ID for subsequent operation calls.
+        # The ID of the job that clears or deletes the DNA library. Save this ID for use in subsequent API calls.
         self.job_id = job_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -16,7 +16,7 @@ class QueryMediaInfoJobListResponseBody(DaraModel):
     ):
         self.media_info_job_list = media_info_job_list
         self.non_exist_media_info_job_ids = non_exist_media_info_job_ids
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -942,6 +942,7 @@ class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStr
         index: str = None,
         lang: str = None,
         num_frames: str = None,
+        profile: str = None,
         sample_fmt: str = None,
         samplerate: str = None,
         start_time: str = None,
@@ -960,6 +961,7 @@ class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStr
         self.index = index
         self.lang = lang
         self.num_frames = num_frames
+        self.profile = profile
         self.sample_fmt = sample_fmt
         self.samplerate = samplerate
         self.start_time = start_time
@@ -1011,6 +1013,9 @@ class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStr
 
         if self.num_frames is not None:
             result['NumFrames'] = self.num_frames
+
+        if self.profile is not None:
+            result['Profile'] = self.profile
 
         if self.sample_fmt is not None:
             result['SampleFmt'] = self.sample_fmt
@@ -1066,6 +1071,9 @@ class QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStr
 
         if m.get('NumFrames') is not None:
             self.num_frames = m.get('NumFrames')
+
+        if m.get('Profile') is not None:
+            self.profile = m.get('Profile')
 
         if m.get('SampleFmt') is not None:
             self.sample_fmt = m.get('SampleFmt')

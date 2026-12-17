@@ -17,9 +17,13 @@ class ListCustomGroupsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.custom_groups = custom_groups
+        # The page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
+        # The unique request ID.
         self.request_id = request_id
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

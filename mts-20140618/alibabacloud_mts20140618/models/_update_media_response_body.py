@@ -13,7 +13,7 @@ class UpdateMediaResponseBody(DaraModel):
         media: main_models.UpdateMediaResponseBodyMedia = None,
         request_id: str = None,
     ):
-        # The information about the media file.
+        # The media information.
         self.media = media
         # The ID of the request.
         self.request_id = request_id
@@ -68,45 +68,46 @@ class UpdateMediaResponseBodyMedia(DaraModel):
         title: str = None,
         width: str = None,
     ):
-        # The bitrate of the media file.
+        # The bitrate.
         self.bitrate = bitrate
-        # The ID of the category to which the media file belongs.
+        # The category ID.
         self.cate_id = cate_id
-        # The review state of the media file. Valid values:
+        # The content moderation status of the video. Valid values:
         # 
-        # *   **Initiated**: The media file is uploaded but not reviewed.
-        # *   **Pass**: The media file is uploaded and passes the review.
+        # - **Initiated**: The video is uploaded, but moderation is not completed.
+        # 
+        # - **Pass**: The video is uploaded and has passed moderation.
         self.censor_state = censor_state
-        # The URL of the thumbnail.
+        # The URL of the cover image.
         self.cover_url = cover_url
-        # The time when the media file was created.
+        # The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
         # The description of the media file.
         self.description = description
-        # The duration of the media file.
+        # The duration.
         self.duration = duration
-        # The information about the input file.
+        # The source file.
         self.file = file
-        # The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.
+        # The format. Supported formats: mov, mp4, m4a, 3gp, 3g2, and mj2.
         self.format = format
-        # The frame rate of the media file.
+        # The frame rate.
         self.fps = fps
         # The height of the media file.
         self.height = height
         # The ID of the media file.
         self.media_id = media_id
-        # The publishing state of the media file. Valid values:
+        # The publish status of the media file, which indicates whether the media file is published. Valid values:
         # 
-        # *   **Initiated**: The media file is in the initial state.
-        # *   **UnPublish**: The media file has not been published, and the playback permission on the OSS object is Private.
-        # *   **Published**: The media file has been published, and the playback permission on the OSS object is Default.
-        # *   **Deleted**: The media file is deleted.
+        # - **Initiated**: initial state.
+        # - **UnPublish**: unpublished. The playback permission of the OSS file is Private.
+        # - **Published**: published. The playback permission of the OSS file is Default.
+        # - **Deleted**: deleted.
         self.publish_state = publish_state
         self.run_id_list = run_id_list
         # The size of the media file.
         self.size = size
         self.tags = tags
-        # The title of the media file.
+        # The title.
         self.title = title
         # The width of the media file.
         self.width = width
@@ -301,12 +302,13 @@ class UpdateMediaResponseBodyMediaFile(DaraModel):
         state: str = None,
         url: str = None,
     ):
-        # The state of the input file. Valid values:
+        # The status of the file. Valid values:
         # 
-        # *   **Normal**: The input file is normal.
-        # *   **Deleted**: The input file is deleted.
+        # - **Normal**: normal.
+        # 
+        # - **Deleted**: deleted.
         self.state = state
-        # The name of the OSS bucket in which the input media file is stored.
+        # The OSS bucket of the input file.
         self.url = url
 
     def validate(self):

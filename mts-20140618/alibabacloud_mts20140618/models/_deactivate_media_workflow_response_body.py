@@ -11,9 +11,9 @@ class DeactivateMediaWorkflowResponseBody(DaraModel):
         media_workflow: main_models.DeactivateMediaWorkflowResponseBodyMediaWorkflow = None,
         request_id: str = None,
     ):
-        # The topology of the media workflow.
+        # The detailed parameters of the media workflow.
         self.media_workflow = media_workflow
-        # The name of the media workflow that is deactivated.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -53,20 +53,15 @@ class DeactivateMediaWorkflowResponseBodyMediaWorkflow(DaraModel):
         state: str = None,
         topology: str = None,
     ):
-        # *   After you deactivate a media workflow, you can modify the workflow information.
-        # *   After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-        # 
-        # ## Limits on QPS
-        # 
-        # You can call this operation up to 100 times per second. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits](https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+        # The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The ID of the media workflow that you want to deactivate. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+        # The ID of the deactivated media workflow.
         self.media_workflow_id = media_workflow_id
-        # The details of the media workflow.
+        # The name of the deactivated media workflow.
         self.name = name
-        # The topology of the media workflow.The status of the media workflow. The value is **Inactive**.
+        # The state of the media workflow. The value is **Inactive**, which indicates that the media workflow is deactivated.
         self.state = state
-        # The status of the media workflow. The value is **Inactive**.
+        # The topology of the media workflow.
         self.topology = topology
 
     def validate(self):

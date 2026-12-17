@@ -11,9 +11,9 @@ class DeleteMediaWorkflowResponseBody(DaraModel):
         media_workflow: main_models.DeleteMediaWorkflowResponseBodyMediaWorkflow = None,
         request_id: str = None,
     ):
-        # The information about the media workflow.
+        # The detailed information about the media workflow.
         self.media_workflow = media_workflow
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -53,13 +53,13 @@ class DeleteMediaWorkflowResponseBodyMediaWorkflow(DaraModel):
         state: str = None,
         topology: str = None,
     ):
-        # The time when the media workflow was created.
+        # The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
         self.creation_time = creation_time
-        # The ID of the media workflow that is deleted.
+        # The ID of the deleted media workflow.
         self.media_workflow_id = media_workflow_id
-        # The name of the media workflow that is deleted.
+        # The name of the deleted media workflow.
         self.name = name
-        # The status of the media workflow. The value is **Deleted**.
+        # The state of the media workflow. The value is **Deleted**.
         self.state = state
         # The topology of the media workflow.
         self.topology = topology

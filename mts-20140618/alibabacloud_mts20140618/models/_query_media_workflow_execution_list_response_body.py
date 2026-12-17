@@ -16,7 +16,7 @@ class QueryMediaWorkflowExecutionListResponseBody(DaraModel):
     ):
         self.media_workflow_execution_list = media_workflow_execution_list
         self.non_exist_run_ids = non_exist_run_ids
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

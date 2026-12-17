@@ -13,7 +13,7 @@ class QuerySmarttagTemplateListResponseBody(DaraModel):
         request_id: str = None,
         templates: main_models.QuerySmarttagTemplateListResponseBodyTemplates = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         self.templates = templates
 

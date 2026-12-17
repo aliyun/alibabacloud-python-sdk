@@ -14,11 +14,17 @@ class QueryCopyrightJobRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
+        # The end creation time, in the UNIX timestamp format.
         self.create_time_end = create_time_end
+        # The start creation time, in the UNIX timestamp format.
         self.create_time_start = create_time_start
+        # The job ID.
         self.job_id = job_id
+        # The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).
         self.level = level
+        # The page number.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
 
     def validate(self):

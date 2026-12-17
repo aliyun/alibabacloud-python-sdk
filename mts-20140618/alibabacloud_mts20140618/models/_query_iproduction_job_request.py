@@ -13,6 +13,7 @@ class QueryIProductionJobRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
+        # The ID of the intelligent production job that you want to query. You can obtain the job ID from the response of the [SubmitMediaProducingJob](https://help.aliyun.com/document_detail/170216.html) operation.
         self.job_id = job_id
         self.owner_account = owner_account
         self.owner_id = owner_id

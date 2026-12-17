@@ -16,10 +16,22 @@ class QuerySmarttagJobResponseBody(DaraModel):
         results: main_models.QuerySmarttagJobResponseBodyResults = None,
         user_data: str = None,
     ):
+        # The status of the job. Valid values:
+        # 
+        # - **Success**: The job succeeded.
+        # 
+        # - **Fail**: The job failed.
+        # 
+        # - **Processing**: The job is being processed.
+        # 
+        # - **Submitted**: The job is submitted and pending processing.
         self.job_status = job_status
+        # The message about job processing.
         self.message = message
+        # The ID of the request.
         self.request_id = request_id
         self.results = results
+        # The information passed through when a callback is triggered by Message Service (MNS). For the message format, see the **Callback message format definition** section below.
         self.user_data = user_data
 
     def validate(self):

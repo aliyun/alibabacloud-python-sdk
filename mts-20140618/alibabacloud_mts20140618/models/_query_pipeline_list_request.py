@@ -15,7 +15,7 @@ class QueryPipelineListRequest(DaraModel):
     ):
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The IDs of the MPS queues that you want to query. To view the IDs, you can log on to the **MPS console** and choose **Global Settings** > **Pipelines** in the left-side navigation pane. You can query up to 10 MPS queues at a time. Separate multiple IDs of MPS queues with commas (,).
+        # The IDs of the MPS queues to query. You can obtain the IDs by choosing **MPS Console** > **Global Settings** > **MPS Queues** in the console. You can query up to 10 MPS queues at a time. Separate multiple IDs with commas (,).
         # 
         # This parameter is required.
         self.pipeline_ids = pipeline_ids

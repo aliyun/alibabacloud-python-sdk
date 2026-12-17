@@ -15,10 +15,13 @@ class QueryCopyrightJobResponseBody(DaraModel):
         request_id: str = None,
         status_code: int = None,
     ):
+        # The response data.
         self.data = data
+        # The response message.
         self.message = message
         # Id of the request
         self.request_id = request_id
+        # The status code.
         self.status_code = status_code
 
     def validate(self):
@@ -83,17 +86,29 @@ class QueryCopyrightJobResponseBodyData(DaraModel):
         user_data: str = None,
         user_id: int = None,
     ):
+        # The callback URL.
         self.callback = callback
+        # The creation time.
         self.gmt_create = gmt_create
+        # The update time.
         self.gmt_modified = gmt_modified
+        # The input video for watermarking.
         self.input = input
+        # The job ID.
         self.job_id = job_id
+        # The watermark level.
         self.level = level
+        # The watermark information.
         self.message = message
+        # The output video with the watermark.
         self.output = output
+        # The task result.
         self.result = result
+        # The status.
         self.status = status
+        # The user data.
         self.user_data = user_data
+        # The user ID.
         self.user_id = user_id
 
     def validate(self):
