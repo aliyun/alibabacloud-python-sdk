@@ -16,13 +16,13 @@ class DescribeSnapshotsResponseBody(DaraModel):
         snapshots: List[main_models.DescribeSnapshotsResponseBodySnapshots] = None,
         total_count: int = None,
     ):
-        # The page number of the current query.
+        # The number of the page to return.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The collection of snapshot details.
+        # The snapshot details.
         self.snapshots = snapshots
         # The total number of snapshots.
         self.total_count = total_count
@@ -96,33 +96,33 @@ class DescribeSnapshotsResponseBodySnapshots(DaraModel):
         source_snapshot_id: str = None,
         status: str = None,
     ):
-        # The creation time. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format. The time is displayed in UTC.
+        # The time when the snapshot was created. The time is displayed in UTC and follows the [ISO8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format.
         self.creation_time = creation_time
-        # The description.
+        # The description of the snapshot.
         self.description = description
         # The ID of the ENS edge zone.
         self.ens_region_id = ens_region_id
-        # The disk capacity. Unit: MiB.
+        # The size of the cloud disk. Unit: MiB.
         self.size = size
         # The snapshot ID.
         self.snapshot_id = snapshot_id
-        # The display name of the snapshot. This field is returned if a display name was specified when the snapshot was created.
+        # The display name of the snapshot. This parameter is returned only if a display name was specified when the snapshot was created.
         self.snapshot_name = snapshot_name
         # The snapshot type.
         self.snapshot_type = snapshot_type
-        # The disk type. Valid values:
+        # The cloud disk type. Valid values:
         # 
-        # - cloud_efficiency: ultra cloud disk.
-        # - cloud_ssd: all-flash cloud disk.
-        # - local_hdd: local HDD.
-        # - local_ssd: local SSD.
+        # - cloud_efficiency: ultra disk
+        # - cloud_ssd: all-flash cloud disk
+        # - local_hdd: local HDD
+        # - local_ssd: local SSD
         self.source_disk_category = source_disk_category
         # The ID of the source cloud disk. This field is retained even if the source cloud disk of the snapshot has been released.
         self.source_disk_id = source_disk_id
-        # The disk property. Valid values:
+        # The type of the cloud disk. Valid values:
         # 
-        # - 1: system cloud disk.
-        # - 2: data cloud disk.
+        # - 1: system cloud disk
+        # - 2: data cloud disk
         self.source_disk_type = source_disk_type
         # The ID of the source ENS edge zone.
         self.source_ens_region_id = source_ens_region_id
@@ -130,10 +130,10 @@ class DescribeSnapshotsResponseBodySnapshots(DaraModel):
         self.source_snapshot_id = source_snapshot_id
         # The snapshot status. Valid values:
         # 
-        # - creating: The snapshot is being created.
-        # - available: The snapshot is available.
-        # - deleting: The snapshot is being deleted.
-        # - error: An error occurred.
+        # - creating: creating
+        # - available: available
+        # - deleting: deleting
+        # - error: error
         self.status = status
 
     def validate(self):

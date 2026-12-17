@@ -14,19 +14,19 @@ class DescribeHistoryEventsShrinkRequest(DaraModel):
         page_size: int = None,
         resource_ids_shrink: str = None,
     ):
-        # The list of event levels.
+        # The event levels.
         self.event_levels_shrink = event_levels_shrink
-        # The list of event statuses.
+        # The event statuses.
         self.event_status_shrink = event_status_shrink
-        # The list of event types.
+        # The event types.
         # 
         # This parameter is required.
         self.event_types_shrink = event_types_shrink
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page for paging in a paged query.
         self.page_size = page_size
-        # The list of resource IDs.
+        # The resource IDs.
         self.resource_ids_shrink = resource_ids_shrink
 
     def validate(self):

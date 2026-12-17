@@ -17,15 +17,16 @@ class EventRedeployInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.event_id = event_id
-        # The type of the O&M task. Valid values:
+        # The O&M task type. Valid values:
         # 
         # - immediate: Executes the task immediately.
         # - scheduled: Executes the task at a scheduled time.
         # 
         # This parameter is required.
         self.ops_type = ops_type
-        # The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+        # **[Deprecated]** The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. Use PlanUtcTime instead.
         self.plan_time = plan_time
+        # The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
         self.plan_utc_time = plan_utc_time
         # The ID of the resource.
         # 

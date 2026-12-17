@@ -13,7 +13,7 @@ class DescribeServerLoadBalancerListenMonitorRequest(DaraModel):
         start_time: str = None,
         vport: str = None,
     ):
-        # The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+        # The end time in yyyy-MM-dd HH:mm:ss format. The maximum interval between StartTime and EndTime is 24 hours.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -21,13 +21,13 @@ class DescribeServerLoadBalancerListenMonitorRequest(DaraModel):
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
-        # The request protocol, such as http, https, and tcp.
+        # The request protocol, such as http, https, or tcp.
         self.proto = proto
-        # The start time in the format of yyyy-MM-dd HH:mm:ss.
+        # The start time in yyyy-MM-dd HH:mm:ss format.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The VIP port, such as 80, 8080, and 443.
+        # The VIP port, such as 80, 8080, or 443.
         self.vport = vport
 
     def validate(self):

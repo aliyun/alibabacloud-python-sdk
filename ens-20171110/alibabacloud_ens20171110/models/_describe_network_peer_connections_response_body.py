@@ -16,11 +16,11 @@ class DescribeNetworkPeerConnectionsResponseBody(DaraModel):
         request_id: str = None,
         total_count: str = None,
     ):
-        # A list of the network peering connections.
+        # The details of the queried network peer connections.
         self.network_peer_connects = network_peer_connects
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries per page during paging for a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -93,31 +93,28 @@ class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects(DaraModel):
         network_id: str = None,
         status: str = None,
     ):
-        # Details of the accepter network.
+        # The CIDR block information of the acceptor.
         self.accepting_network = accepting_network
-        # The network ID of the accepter.
+        # The network ID of the acceptor end of the network peer connection.
         self.accepting_network_id = accepting_network_id
         # The creation time in UTC.
         self.creation_time = creation_time
-        # The description of the network peering connection.
+        # The description.
         self.description = description
-        # The ID of the ENS node.
+        # The ENS edge zone ID.
         self.ens_region_id = ens_region_id
-        # The ID of the network peering connection.
+        # The instance ID of the network peer connection.
         self.instance_id = instance_id
-        # The name of the network peering connection.
+        # The name of the network peer connection instance.
         self.name = name
-        # Details of the requester network.
+        # The details of the initiator network instance.
         self.network = network
-        # The network ID of the requester.
+        # The network ID of the initiator end of the network peer connection.
         self.network_id = network_id
-        # The status of the network peering connection. Valid values:
-        # 
-        # - `Creating`: The connection is being created.
-        # 
-        # - `Activated`: The connection is active.
-        # 
-        # - `Deleting`: The connection is being deleted.
+        # The status of the network peer connection instance. Valid values:
+        # - Creating: The network peer connection is being created.
+        # - Activated: The network peer connection is activated.
+        # - Deleting: The network peer connection is being deleted.
         self.status = status
 
     def validate(self):
@@ -205,9 +202,9 @@ class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwork(DaraM
         ipv_4cidrs: List[str] = None,
         network_id: str = None,
     ):
-        # The CIDR blocks of the requester network.
+        # The IPv4 CIDR block information of the initiator.
         self.ipv_4cidrs = ipv_4cidrs
-        # The network ID of the requester.
+        # The network ID of the initiator.
         self.network_id = network_id
 
     def validate(self):
@@ -242,9 +239,9 @@ class DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingNetw
         ipv_4cidrs: List[str] = None,
         network_id: str = None,
     ):
-        # The CIDR blocks of the accepter network.
+        # The CIDR block information of the acceptor.
         self.ipv_4cidrs = ipv_4cidrs
-        # The network ID of the accepter.
+        # The network ID of the acceptor.
         self.network_id = network_id
 
     def validate(self):

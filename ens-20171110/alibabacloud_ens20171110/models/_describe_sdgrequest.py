@@ -14,14 +14,20 @@ class DescribeSDGRequest(DaraModel):
         sdgids: List[str] = None,
         same_disk_id: bool = None,
     ):
-        # The page number for paging.
+        # The page number of the paging query.
         self.page_number = page_number
-        # The number of rows per page in a paging query.
+        # The number of entries per page for the paging query.
         # 
         # Default value: 10.
         self.page_size = page_size
         # The IDs of the SDGs to query. By default, all SDGs are queried.
         self.sdgids = sdgids
+        # Specifies whether to query SDGs that use the same base disk as the specified SDG.
+        # 
+        # Valid values:
+        # 
+        # - **true**: Queries SDGs that use the same base disk. In this case, you must specify only one SDG ID in SDGIds.
+        # - **false** (default): Does not filter by base disk and queries based on SDGIds.
         self.same_disk_id = same_disk_id
 
     def validate(self):

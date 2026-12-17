@@ -18,19 +18,19 @@ class DescribeSnapshotsRequest(DaraModel):
     ):
         # The ID of the specified cloud disk.
         self.disk_id = disk_id
-        # The ID of the ENS edge zone. You can call [DescribeEnsRegions](https://help.aliyun.com/document_detail/2637662.html) to query edge zone IDs.
+        # The ID of the ENS edge zone. You can call the [DescribeEnsRegions](https://help.aliyun.com/document_detail/2637662.html) operation to query edge zone IDs.
         self.ens_region_id = ens_region_id
-        # The array of ENS edge zone IDs. Array length: 1 to 100.
+        # The array of ENS edge zone IDs. The array length ranges from 1 to 100.
         self.ens_region_ids = ens_region_ids
-        # The instance ID.
+        # The specified instance ID.
         self.instance_id = instance_id
-        # The page number of the current query.
+        # The number of the page to return.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries to return on each page for paging in a paged query.
         self.page_size = page_size
         # The snapshot ID. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).
         self.snapshot_id = snapshot_id
-        # The display name of the snapshot. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), or hyphens (-).
+        # The display name of the snapshot. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with `http://` or `https://`.
         self.snapshot_name = snapshot_name
 
     def validate(self):

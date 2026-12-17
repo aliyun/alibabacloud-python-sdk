@@ -15,27 +15,25 @@ class DescribeImagesRequest(DaraModel):
         snapshot_id: str = None,
         status: str = None,
     ):
-        # The ID of the Edge Node Service (ENS) node.
+        # The ENS edge zone ID.
         self.ens_region_id = ens_region_id
-        # The ID of the image. You can specify only one image ID.
-        # 
-        # Custom images and public images are supported.
+        # The image ID. Only a single ID is supported. Both custom and public images are supported.
         self.image_id = image_id
-        # The name of the custom image. The name must be 2 to 128 characters in length The name must start with a letter and cannot start with `acs:` or `aliyun`. The name cannot contain `http://` or `https://`. The name can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).
+        # The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
         # 
-        # By default, this parameter is left empty, which indicates that the original name is retained.
+        # Default value: empty, which indicates that the original name is retained.
         self.image_name = image_name
-        # The page number. Pages start from page **1**.
+        # The page number. The starting value is **1**.
         # 
         # Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: **50**.
+        # The paging Settings for the number of entries per page in a paged query. Maximum value: **50**.
         # 
         # Default value: **10**.
         self.page_size = page_size
-        # The ID of the snapshot.
+        # The snapshot ID.
         self.snapshot_id = snapshot_id
-        # This parameter is unavailable.
+        # This parameter is not used.
         self.status = status
 
     def validate(self):

@@ -15,7 +15,7 @@ class BatchEventMigrateInstanceResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The list of results.
+        # The result list.
         self.results = results
 
     def validate(self):
@@ -64,7 +64,7 @@ class BatchEventMigrateInstanceResponseBodyResults(DaraModel):
         self.code = code
         # The event ID.
         self.event_id = event_id
-        # The error message returned when Code is not 200.
+        # The specific error message returned when Code is not 200.
         self.message = message
         # The resource ID.
         self.resource_id = resource_id

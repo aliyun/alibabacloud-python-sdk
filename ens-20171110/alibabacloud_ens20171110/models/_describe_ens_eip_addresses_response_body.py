@@ -19,7 +19,7 @@ class DescribeEnsEipAddressesResponseBody(DaraModel):
         self.eip_addresses = eip_addresses
         # The page number. Valid values: greater than 0. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page in a paging query. Default value: 10. Valid values: **10** to **100**.
+        # The paging Settings for the number of entries per page in a paged query. Default value: 10. Valid values: **10** to **100**.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id

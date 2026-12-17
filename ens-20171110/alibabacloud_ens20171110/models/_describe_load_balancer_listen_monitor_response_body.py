@@ -13,7 +13,7 @@ class DescribeLoadBalancerListenMonitorResponseBody(DaraModel):
         load_balancer_monitor_listen_data: List[main_models.DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData] = None,
         request_id: str = None,
     ):
-        # The array of Layer 4 monitoring data for the load balancer.
+        # The array of Layer 4 monitoring data for ELB.
         self.load_balancer_monitor_listen_data = load_balancer_monitor_listen_data
         # Id of the request.
         self.request_id = request_id
@@ -79,7 +79,7 @@ class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData
     ):
         # The number of active connections.
         self.act_conns = act_conns
-        # The business time.
+        # The service time. Format: yyyy-MM-dd HH:mm:ss.
         self.biz_time = biz_time
         # The number of new connections.
         self.conns = conns
@@ -97,9 +97,9 @@ class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData
         self.in_drop_pkts = in_drop_pkts
         # The number of inbound packets.
         self.in_pkts = in_pkts
-        # The number of unavailable backend servers associated with the listener.
+        # The number of unavailable backend servers attached to the listener.
         self.in_valid_rs_num = in_valid_rs_num
-        # The load balancing instance.
+        # The load balancer instance.
         self.load_balancer_id = load_balancer_id
         # The outbound traffic.
         self.out_bytes = out_bytes
@@ -113,7 +113,7 @@ class DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData
         self.proto = proto
         # The VIP port of the instance.
         self.vport = vport
-        # The number of available backend servers associated with the listener.
+        # The number of available backend servers attached to the listener.
         self.valid_rs_num = valid_rs_num
         # The VIP of the instance.
         self.vip = vip

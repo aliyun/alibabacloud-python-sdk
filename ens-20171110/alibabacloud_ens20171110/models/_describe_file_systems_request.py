@@ -15,11 +15,11 @@ class DescribeFileSystemsRequest(DaraModel):
     ):
         # The edge zone ID.
         self.ens_region_id = ens_region_id
-        # The NAS file system ID.
+        # The ID of the NAS file system.
         self.file_system_id = file_system_id
-        # The NAS file system name.
+        # The name of the NAS file system.
         self.file_system_name = file_system_name
-        # The page number. Starting value: **1**. Default value: **1**.
+        # The page number. The starting value is **1**. Default value: **1**.
         self.page_number = page_number
         # The number of entries per page. Maximum value: **100**. Default value: **10**.
         self.page_size = page_size

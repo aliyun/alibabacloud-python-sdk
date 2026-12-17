@@ -11,7 +11,7 @@ class DescribeServerLoadBalancerMonitorRequest(DaraModel):
         load_balancer_id: str = None,
         start_time: str = None,
     ):
-        # The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+        # The end time. The maximum time interval between StartTime and EndTime cannot exceed 24 hours. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -19,7 +19,7 @@ class DescribeServerLoadBalancerMonitorRequest(DaraModel):
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
-        # The start time in the format of yyyy-MM-dd HH:mm:ss.
+        # The start time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time

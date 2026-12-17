@@ -16,17 +16,17 @@ class DescribeNetworkPeerConnectionsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The ID of the ENS node.
+        # The ENS edge zone ID.
         self.ens_region_id = ens_region_id
-        # The ID of the network peer connection.
+        # The instance ID of the network peer connection.
         self.instance_id = instance_id
         # The name of the network peer connection.
         self.name = name
-        # The IDs of the networks involved in the connection. The query does not distinguish between the requester and accepter.
+        # Filters the results by the network IDs of both ends, without distinguishing between the initiator and acceptor.
         self.network_ids = network_ids
-        # The page number for the returned results. Default: **1**.
+        # The page number. Default value: **1**.
         self.page_number = page_number
-        # The number of entries to return on each page. Default: **10**. Valid values: **10** to **100**.
+        # The number of entries per page in the paging Settings for a paged query. Default value: 10. Valid values: **10** to **100**.
         self.page_size = page_size
 
     def validate(self):

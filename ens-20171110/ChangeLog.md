@@ -1,3 +1,8 @@
+2026-12-17 Version: 12.2.2
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.InstancePpsRx.
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.QueueNumber.
+
+
 2026-11-12 Version: 12.2.1
 - Update API SetLoadBalancerTCPListenerAttribute: add request parameters BackendServerPort.
 - Update API SetLoadBalancerUDPListenerAttribute: add request parameters BackendServerPort.

@@ -12,7 +12,7 @@ class ModifyInstanceAttributeResponseBody(DaraModel):
     ):
         # The business return code. A value of 0 indicates success.
         self.code = code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

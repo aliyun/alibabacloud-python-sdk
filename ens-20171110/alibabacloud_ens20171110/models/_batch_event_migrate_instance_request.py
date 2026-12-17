@@ -12,7 +12,7 @@ class BatchEventMigrateInstanceRequest(DaraModel):
         self,
         event_infos: List[main_models.BatchEventMigrateInstanceRequestEventInfos] = None,
     ):
-        # The list of events.
+        # The event list.
         self.event_infos = event_infos
 
     def validate(self):
@@ -56,31 +56,26 @@ class BatchEventMigrateInstanceRequestEventInfos(DaraModel):
     ):
         # The data migration policy. Valid values:
         # - abandon: Does not migrate data. This is the default value.
-        # - force_transfer: Performs forcible migration of EPS resource data.
-        # - try_transfer: Migrates data on a best-effort basis.
+        # - force_transfer: Performs forcible migration of EPS resource.
+        # - try_transfer: Attempts to migrate data.
         self.data_policy = data_policy
-        # The event ID, in the format of e-*.
+        # The event ID.
         # 
         # This parameter is required.
         self.event_id = event_id
         # The O&M task type. Valid values:
-        # 
-        # - immediate: immediate execution.
-        # - scheduled: scheduled execution.
+        # - immediate: Executes the task immediately.
+        # - scheduled: Executes the task at a scheduled time.
         # 
         # This parameter is required.
         self.ops_type = ops_type
-        # The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
-        # 
-        # The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
-        # 
-        # Note: Password specification is not supported for scheduled execution.
+        # The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.
         self.password = password
-        # The scheduled execution time. The value is a timestamp in milliseconds.
-        # This parameter is required when OpsType is set to scheduled.
+        # The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
         self.plan_time = plan_time
+        # The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
         self.plan_utc_time = plan_utc_time
-        # The resource ID, in the format of i-*.
+        # The resource ID.
         # 
         # This parameter is required.
         self.resource_id = resource_id

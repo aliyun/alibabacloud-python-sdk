@@ -16,19 +16,19 @@ class DescribeHistoryEventsRequest(DaraModel):
         page_size: int = None,
         resource_ids: List[str] = None,
     ):
-        # The list of event levels.
+        # The event levels.
         self.event_levels = event_levels
-        # The list of event statuses.
+        # The event statuses.
         self.event_status = event_status
-        # The list of event types.
+        # The event types.
         # 
         # This parameter is required.
         self.event_types = event_types
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page for paging in a paged query.
         self.page_size = page_size
-        # The list of resource IDs.
+        # The resource IDs.
         self.resource_ids = resource_ids
 
     def validate(self):

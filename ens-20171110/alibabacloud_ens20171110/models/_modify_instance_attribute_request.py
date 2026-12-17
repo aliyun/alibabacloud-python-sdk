@@ -14,22 +14,26 @@ class ModifyInstanceAttributeRequest(DaraModel):
         password: str = None,
         user_data: str = None,
     ):
+        # Specifies whether to enable release protection for the instance. Valid values:
+        # 
+        # - true: Enables release protection for the instance.
+        # - false: Disables release protection for the instance.
         self.deletion_protection = deletion_protection
         # The hostname of the ECS instance. The hostname must be 2 to 64 characters in length. You can use periods (.) to separate the hostname into multiple segments. Each segment can contain letters, digits, and hyphens (-). Consecutive periods (.) or hyphens (-) are not allowed. The hostname cannot start or end with a period (.) or a hyphen (-).
         self.host_name = host_name
-        # The ID of the instance to modify. Only a single instance ID is supported.
+        # The ID of the instance. You can specify only one instance ID.
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The name of the instance.
+        # The name of the instance. 
         # 
         # The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
         self.instance_name = instance_name
         # The password of the instance.
         self.password = password
-        # The instance user data. The user data must be encoded in Base64.
+        # The instance user data, which must be Base64-encoded. 
         # 
-        # Before encoding, the raw data cannot exceed 16 KB in size. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information before you encode it in Base64, and then decrypt the information in the same way within the instance.
+        # The size of the raw data cannot exceed 16 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode the encrypted data in Base64, and then perform decryption in the same way within the instance.
         self.user_data = user_data
 
     def validate(self):

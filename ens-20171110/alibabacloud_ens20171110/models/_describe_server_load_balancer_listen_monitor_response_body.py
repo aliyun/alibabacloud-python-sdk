@@ -13,9 +13,9 @@ class DescribeServerLoadBalancerListenMonitorResponseBody(DaraModel):
         request_id: str = None,
         server_load_balancer_monitor_data: List[main_models.DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonitorData] = None,
     ):
-        # Id of the request。
+        # The ID of the request.
         self.request_id = request_id
-        # The array of objects.
+        # The array object.
         self.server_load_balancer_monitor_data = server_load_balancer_monitor_data
 
     def validate(self):
@@ -73,33 +73,33 @@ class DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonit
     ):
         # The total number of requests.
         self.acc = acc
-        # The log business time. The log collection granularity is 1 minute.
+        # The log business time in yyyy-MM-dd HH:mm:ss format. The log collection granularity is 1 minute.
         self.biz_time = biz_time
-        # The ID of the edge node.
+        # The ID of the edge zone.
         self.ens_region_id = ens_region_id
         # The load balancing instance ID.
         self.load_balancer_id = load_balancer_id
-        # The load balancing instance name.
+        # The name of the load balancing instance.
         self.load_balancer_name = load_balancer_name
-        # The load balancing instance specification.
+        # The specification of the load balancing instance.
         self.load_balancer_spec = load_balancer_spec
-        # The request protocol, such as http, https, and tcp.
+        # The request protocol, such as http, https, or tcp.
         self.proto = proto
-        # The number of 2xx status code responses.
+        # The number of requests with 2xx status codes.
         self.reqs_2xx = reqs_2xx
-        # The number of 3xx status code responses.
+        # The number of requests with 3xx status codes.
         self.reqs_3xx = reqs_3xx
-        # The number of 4xx status code responses.
+        # The number of requests with 4xx status codes.
         self.reqs_4xx = reqs_4xx
-        # The number of 5xx status code responses.
+        # The number of requests with 5xx status codes.
         self.reqs_5xx = reqs_5xx
-        # The average request latency in milliseconds.
+        # The average request duration in milliseconds.
         self.rt_avg = rt_avg
         # The VIP of the instance.
         self.vip = vip
         # The tunnel ID.
         self.vni = vni
-        # The VIP port, such as 80, 8080, and 443.
+        # The VIP port, such as 80, 8080, or 443.
         self.vport = vport
 
     def validate(self):

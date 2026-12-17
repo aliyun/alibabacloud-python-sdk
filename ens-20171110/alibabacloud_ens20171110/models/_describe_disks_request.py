@@ -24,63 +24,58 @@ class DescribeDisksRequest(DaraModel):
         type: str = None,
     ):
         # The category of the cloud disk. Valid values:
-        # 
-        # - cloud_efficiency: Ultra cloud disk.
-        # - cloud_ssd: All-flash cloud disk.
-        # - local_hdd: Local HDD.
-        # - local_ssd: Local SSD.
+        # - cloud_efficiency: ultra disk
+        # - cloud_ssd: standard SSD
+        # - local_hdd: local HDD
+        # - local_ssd: local SSD
         self.category = category
         # The billing method. Valid values:
-        # 
-        # - prepay: Subscription.
-        # - postpay: Pay-as-you-go.
+        # - prepay: subscription
+        # - postpay: pay-as-you-go
         self.disk_charge_type = disk_charge_type
-        # The cloud disk ID.
+        # The ID of the cloud disk.
         self.disk_id = disk_id
         # The IDs of the cloud disks.
         self.disk_ids = disk_ids
         # The name of the cloud disk.
         self.disk_name = disk_name
         # The purchase method of the cloud disk. Valid values:
-        # 
-        # - ServiceDisk: Created by Edge Node Service.
-        # - ResoureDisk: Purchased with an instance.
-        # - PostPayDisk: Purchased separately.
+        # - ServiceDisk: created by Edge Node Service
+        # - ResoureDisk: purchased with an instance
+        # - PostPayDisk: purchased separately
         self.disk_type = disk_type
         # The ID of the ENS edge zone.
         self.ens_region_id = ens_region_id
-        # The list of edge zone IDs.
+        # The list of edge zones.
         self.ens_region_ids = ens_region_ids
-        # The ID of the instance to which the cloud disk is attached.
+        # The ID of the instance to which the cloud disk is mounted.
         self.instance_id = instance_id
-        # The sorting parameter. Format example: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
+        # The sorting parameter. Example format: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
         self.order_by_params = order_by_params
-        # The page number of the query list. The minimum value is **1**.
+        # The page number of the query list. Pages start from **1**.
         # 
         # Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: **50**.
+        # The number of entries per page in a paged query. Maximum value: **50**.
         # 
         # Default value: **10**.
         self.page_size = page_size
-        # The snapshot ID.
+        # The ID of the snapshot.
         self.snapshot_id = snapshot_id
         # The status of the cloud disk. Valid values:
-        # 
-        # - In-use: In use.
-        # - Available: Unattached.
-        # - Attaching: Attaching.
-        # - Detaching: Detaching.
-        # - Creating: Creating.
-        # - ReIniting: Reinitializing.
-        # - Deleting: Releasing.
-        # - Deleted: Released.
-        # - Expiring: Expiring.
+        # - In-use: in use
+        # - Available: available for mounting
+        # - Attaching: being mounted
+        # - Detaching: being unmounted
+        # - Creating: being created
+        # - ReIniting: being reset
+        # - Deleting: being released
+        # - Deleted: released
+        # - Expiring: expiring
         self.status = status
         # The type of the cloud disk. Valid values:
-        # 
-        # - system: System cloud disk.
-        # - data: Data cloud disk.
+        # - system: system cloud disk
+        # - data: data cloud disk
         self.type = type
 
     def validate(self):

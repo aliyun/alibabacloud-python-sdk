@@ -16,13 +16,13 @@ class DescribeDeviceServiceRequest(DaraModel):
     ):
         # The application ID.
         self.app_id = app_id
-        # Invalid parameter.
+        # This parameter is invalid.
         self.ens_region_id = ens_region_id
         # The instance ID.
         self.instance_id = instance_id
         # The order ID.
         self.order_id = order_id
-        # The ID of the ENS edge node.
+        # The Edge Node Service (ENS) edge node ID.
         self.region_id = region_id
         # Service ID
         self.service_id = service_id

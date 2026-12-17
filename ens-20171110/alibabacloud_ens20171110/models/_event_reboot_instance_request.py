@@ -13,11 +13,11 @@ class EventRebootInstanceRequest(DaraModel):
         plan_utc_time: str = None,
         resource_id: str = None,
     ):
-        # The system event ID.
+        # The ID of the system event.
         # 
         # This parameter is required.
         self.event_id = event_id
-        # The O&M task type. Valid values:
+        # The type of the O&M task. Valid values:
         # 
         # - immediate: Executes the task immediately.
         # 
@@ -25,10 +25,12 @@ class EventRebootInstanceRequest(DaraModel):
         # 
         # This parameter is required.
         self.ops_type = ops_type
-        # The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+        # The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. **[Deprecated]** Use PlanUtcTime instead.
         self.plan_time = plan_time
+        # The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
+        # If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.
         self.plan_utc_time = plan_utc_time
-        # The resource ID.
+        # The ID of the resource.
         # 
         # This parameter is required.
         self.resource_id = resource_id

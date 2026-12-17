@@ -100,7 +100,7 @@ class DescribeSnatTableEntriesResponseBodySnatTableEntries(DaraModel):
         # 
         # - **1**: yes
         # 
-        # \\*\\*
+        # \*\*
         # 
         # **Description** After you enable EIP affinity, if multiple EIPs are associated with an SNAT entry, each client uses one EIP to access the Internet. If EIP affinity is disabled, each client uses a random EIP to access the Internet.
         self.eip_affinity = eip_affinity

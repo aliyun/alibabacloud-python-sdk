@@ -10,9 +10,9 @@ class DescribeSDGsShrinkRequest(DaraModel):
         instance_ids_shrink: str = None,
         sdgids_shrink: str = None,
     ):
-        # The list of AIC instance IDs to query.
+        # The instance ID of the AIC instances to query.
         self.instance_ids_shrink = instance_ids_shrink
-        # The list of SDG IDs to query.
+        # The IDs of the SDGs to query.
         self.sdgids_shrink = sdgids_shrink
 
     def validate(self):

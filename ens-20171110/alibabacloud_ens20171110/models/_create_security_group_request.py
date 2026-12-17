@@ -14,11 +14,11 @@ class CreateSecurityGroupRequest(DaraModel):
         permissions: List[main_models.CreateSecurityGroupRequestPermissions] = None,
         security_group_name: str = None,
     ):
-        # The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with `http://` or `https://`.
+        # The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://.
         self.description = description
-        # The rules of the security group. Valid values of N: 0 to 200.
+        # The security group rules. Array length: 0 to 200.
         self.permissions = permissions
-        # The name of the security group. The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`. By default, this parameter is empty.
+        # The name of the security group. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://. Default value: empty.
         self.security_group_name = security_group_name
 
     def validate(self):
@@ -76,47 +76,38 @@ class CreateSecurityGroupRequestPermissions(DaraModel):
         source_cidr_ip: str = None,
         source_port_range: str = None,
     ):
-        # The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         self.description = description
-        # The destination IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+        # The destination IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
         self.dest_cidr_ip = dest_cidr_ip
-        # The direction of the security group rule. Valid values:
-        # 
-        # - egress: outbound
-        # 
-        # - ingress: inbound
+        # The authorization direction. Valid values:
+        # - egress: outbound.
+        # - ingress: inbound.
         # 
         # This parameter is required.
         self.direction = direction
-        # The transport layer protocol. Valid values:
-        # 
-        # - TCP
-        # 
-        # - UDP
-        # 
-        # - ICMP
-        # 
-        # - ALL
+        # The protocol type. Valid values:
+        # - TCP: TCP.
+        # - UDP: UDP.
+        # - ICMP: ICMP.
+        # - ALL: all protocols.
         # 
         # This parameter is required.
         self.ip_protocol = ip_protocol
+        # The destination IPv6 address or CIDR block.
         self.ipv_6dest_cidr_ip = ipv_6dest_cidr_ip
+        # The source IPv6 address or CIDR block.
         self.ipv_6source_cidr_ip = ipv_6source_cidr_ip
-        # The policy of the security group rule. Valid values:
-        # 
-        # - Accept: allows access.
-        # 
-        # - Drop: denies access.
+        # The access permissions. Valid values:
+        # - Accept: allow access.
+        # - Drop: deny access.
         # 
         # This parameter is required.
         self.policy = policy
-        # The range of the destination ports for the security group rule. Valid values:
-        # 
-        # - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-        # 
-        # - If you set the IpProtocol to ICMP, the port range is -1/-1.
-        # 
-        # - If you set the IpProtocol to ALL, the port range is -1/-1.
+        # The destination port range for the protocol specified in the security group rule. Valid values:
+        # - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+        # - For ICMP: -1/-1.
+        # - For ALL: -1/-1.
         # 
         # This parameter is required.
         self.port_range = port_range
@@ -124,15 +115,12 @@ class CreateSecurityGroupRequestPermissions(DaraModel):
         # 
         # This parameter is required.
         self.priority = priority
-        # The source IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+        # The source IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
         self.source_cidr_ip = source_cidr_ip
-        # The range of the source ports for the security group rule. Valid values:
-        # 
-        # - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-        # 
-        # - If you set the IpProtocol to ICMP, the port range is -1/-1.
-        # 
-        # - If you set the IpProtocol to ALL, the port range is -1/-1.
+        # The source port range for the protocol specified in the security group rule. Valid values:
+        # - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+        # - For ICMP: -1/-1.
+        # - For ALL: -1/-1.
         self.source_port_range = source_port_range
 
     def validate(self):

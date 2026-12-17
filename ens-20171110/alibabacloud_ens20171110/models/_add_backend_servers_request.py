@@ -13,9 +13,9 @@ class AddBackendServersRequest(DaraModel):
         backend_servers: List[main_models.AddBackendServersRequestBackendServers] = None,
         load_balancer_id: str = None,
     ):
-        # The list of backend servers to add. You can add up to 20 backend servers per invoke.
+        # The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.
         # 
-        # > Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.
+        # > A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.
         # 
         # This parameter is required.
         self.backend_servers = backend_servers
@@ -77,11 +77,11 @@ class AddBackendServersRequestBackendServers(DaraModel):
         self.server_id = server_id
         # The backend server type. Valid values:
         # - **ens**: ENS instance.
-        # - **eni**: network interface controller (NIC) instance.
+        # - **eni**: network interface controller (NIC).
         self.type = type
         # The weight of the backend server. Default value: 100. Valid values: **0** to **100**.
         # 
-        # > A value of 0 indicates that no requests are forwarded to the backend server.
+        # > A value of 0 indicates that requests are not forwarded to the backend server.
         self.weight = weight
 
     def validate(self):

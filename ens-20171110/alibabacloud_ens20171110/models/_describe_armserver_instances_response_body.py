@@ -18,13 +18,13 @@ class DescribeARMServerInstancesResponseBody(DaraModel):
     ):
         # The page number of the instance list.
         self.page_number = page_number
-        # The number of entries per page that was specified in the request.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The array of ARM server and AIC instance information.
+        # The array of server and AIC instance information.
         self.servers = servers
-        # The total number of instances returned.
+        # The total number of queried instances.
         self.total_count = total_count
 
     def validate(self):
@@ -98,17 +98,17 @@ class DescribeARMServerInstancesResponseBodyServers(DaraModel):
     ):
         # The array of AIC instance information.
         self.aicinstances = aicinstances
-        # The time when the instance was created.
+        # The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.
         self.creation_time = creation_time
         # The ENS edge zone ID.
         self.ens_region_id = ens_region_id
-        # The time when the instance expires.
+        # The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.
         self.expired_time = expired_time
-        # The most recent operation.
+        # The latest operation.
         self.latest_action = latest_action
         # The server name.
         self.name = name
-        # The namespace of the cluster to which the card belongs.
+        # The name of the namespace of the cluster to which the board belongs.
         self.namespace = namespace
         # The billing method.
         self.pay_type = pay_type
@@ -117,20 +117,20 @@ class DescribeARMServerInstancesResponseBodyServers(DaraModel):
         # The server specification.
         self.spec_name = spec_name
         # The operation state of the server. Valid values:
-        # - **success**: Succeeded.
-        # - **failed**: Failed.
-        # - **creating**: Being created.
-        # - **releasing**: Being released.
-        # - **rebooting**: Being restarted.
-        # - **upgrading**: Being upgraded.
+        # - **success**: The operation succeeded.
+        # - **failed**: The operation failed.
+        # - **creating**: The server is being created.
+        # - **releasing**: The server is being released.
+        # - **rebooting**: The server is being restarted.
+        # - **upgrading**: The server is being upgraded.
         self.state = state
-        # The running status of the server. Valid values:
-        # - **running**: Running.
-        # - **stopping**: Being stopped.
-        # - **down**: Shut down.
-        # - **starting**: Being started.
+        # The running state of the server. Valid values:
+        # - **running**: The server is running.
+        # - **stopping**: The server is being stopped.
+        # - **down**: The server is shut down.
+        # - **starting**: The server is being started.
         self.status = status
-        # The collection of tags.
+        # The tag set.
         self.tags = tags
 
     def validate(self):
@@ -294,13 +294,13 @@ class DescribeARMServerInstancesResponseBodyServersAICInstances(DaraModel):
         state: str = None,
         status: str = None,
     ):
-        # The refresh rate of the AIC instance. Unit: Hz.
+        # The refresh rate of the AIC instance, in Hz.
         self.frequency = frequency
         # The AIC image ID.
         self.image_id = image_id
         # The AIC instance ID.
         self.instance_id = instance_id
-        # The most recent operation.
+        # The latest operation.
         self.latest_action = latest_action
         # The container name.
         self.name = name
@@ -308,22 +308,22 @@ class DescribeARMServerInstancesResponseBodyServersAICInstances(DaraModel):
         self.network_attributes = network_attributes
         # The resolution of the AIC instance.
         self.resolution = resolution
-        # The shared data group (SDG) information deployed on the instance.
+        # The information about the shared dataset (SDG) deployed on the instance.
         self.sdg_deploy_info = sdg_deploy_info
         # The specification of the AIC instance.
         self.spec = spec
         # The operation state of the AIC instance. Valid values:
-        # - **success**: Succeeded.
-        # - **failed**: Failed.
-        # - **creating**: Being created.
-        # - **releasing**: Being released.
-        # - **rebooting**: Being restarted.
-        # - **reseting**: Being reset.
+        # - **success**: The operation succeeded.
+        # - **failed**: The operation failed.
+        # - **creating**: The instance is being created.
+        # - **releasing**: The instance is being released.
+        # - **rebooting**: The instance is being restarted.
+        # - **reseting**: The instance is being reset.
         self.state = state
-        # The running status of the AIC instance. Valid values:
-        # - **running**: Running.
-        # - **pending**: Pending.
-        # - **terminating**: Being terminated.
+        # The running state of the AIC instance. Valid values:
+        # - **running**: The instance is running.
+        # - **pending**: The instance is pending.
+        # - **terminating**: The instance is being terminated.
         self.status = status
 
     def validate(self):
@@ -417,15 +417,15 @@ class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo(Dar
         sdgid: str = None,
         status: str = None,
     ):
-        # The ID of the SDG.
+        # The SDG ID.
         self.sdgid = sdgid
-        # The deployment status of the SDG. Valid values:
+        # The deployment state of the SDG. Valid values:
         # 
-        # - **sdg_deploying**: Being deployed.
+        # - **sdg_deploying**: The SDG is being deployed.
         # 
-        # - **failed**: Deployment failed.
+        # - **failed**: The deployment failed.
         # 
-        # - **success**: Deployment succeeded.
+        # - **success**: The deployment succeeded.
         self.status = status
 
     def validate(self):

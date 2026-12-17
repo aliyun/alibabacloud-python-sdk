@@ -16,15 +16,15 @@ class DescribeInstanceBandwidthDetailResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The collection of Internet bandwidth cap information.
+        # The Internet bandwidth limit information.
         self.bandwidths = bandwidths
-        # The page number.
+        # The current page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
-        # The total number of records.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -96,25 +96,23 @@ class DescribeInstanceBandwidthDetailResponseBodyBandwidths(DaraModel):
     ):
         # The user ID.
         self.ali_uid = ali_uid
-        # The bandwidth business time. The bandwidth calculation granularity is 5 minutes.
+        # The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.
         self.biz_time = biz_time
         # The node ID.
         self.ens_region_id = ens_region_id
-        # The bandwidth type. Valid values:
-        # - 1: public network.
-        # - 2: internal network.
+        # The bandwidth type. Valid values: 1: Internet. 2: Internal network.
         self.flow_type = flow_type
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type, such as vm, eip, single_tenant, or nc.
+        # The instance type, such as vm, eip, single_tenant, and nc.
         self.instance_type = instance_type
         # The IP address of the instance.
         self.ip = ip
-        # The Internet service provider (ISP) of the IP address.
+        # The ISP of the IP address.
         self.isp = isp
         # The inbound bandwidth. Unit: bit/s.
         self.rx_bw = rx_bw
-        # The service type, such as vm, eip, esk, or meta.
+        # The service type, such as vm, eip, esk, and meta.
         self.service_type = service_type
         # The outbound bandwidth. Unit: bit/s.
         self.tx_bw = tx_bw

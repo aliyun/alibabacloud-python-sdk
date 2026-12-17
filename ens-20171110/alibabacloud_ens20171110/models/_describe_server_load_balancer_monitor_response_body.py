@@ -13,9 +13,9 @@ class DescribeServerLoadBalancerMonitorResponseBody(DaraModel):
         request_id: str = None,
         server_load_balancer_monitor_data: List[main_models.DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData] = None,
     ):
-        # Id of the request。
+        # The ID of the request.
         self.request_id = request_id
-        # The array of objects.
+        # The array object.
         self.server_load_balancer_monitor_data = server_load_balancer_monitor_data
 
     def validate(self):
@@ -71,15 +71,15 @@ class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData
     ):
         # The total number of requests.
         self.acc = acc
-        # The log business time. The log collection granularity is 1 minute.
+        # The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.
         self.biz_time = biz_time
         # The ID of the edge zone.
         self.ens_region_id = ens_region_id
         # The load balancing instance ID.
         self.load_balancer_id = load_balancer_id
-        # The load balancing instance name.
+        # The name of the load balancing instance.
         self.load_balancer_name = load_balancer_name
-        # The load balancing instance specification.
+        # The specification of the load balancing instance.
         self.load_balancer_spec = load_balancer_spec
         # The number of requests with 2xx HTTP status codes.
         self.reqs_2xx = reqs_2xx
@@ -89,11 +89,11 @@ class DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData
         self.reqs_4xx = reqs_4xx
         # The number of requests with 5xx HTTP status codes.
         self.reqs_5xx = reqs_5xx
-        # The average request latency. Unit: milliseconds.
+        # The average request duration, in milliseconds.
         self.rt_avg = rt_avg
         # The virtual IP address (VIP) of the instance.
         self.vip = vip
-        # The tunnel ID.
+        # The tunnel identifier.
         self.vni = vni
 
     def validate(self):

@@ -17,13 +17,13 @@ class DescribeDataDistResultResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.dist_results = dist_results
-        # The page number for the paged query.
+        # The page number for a paging query.
         self.page_number = page_number
-        # The number of entries per page for the paged query.
+        # The number of entries returned per page in a paging query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries in the dataset.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

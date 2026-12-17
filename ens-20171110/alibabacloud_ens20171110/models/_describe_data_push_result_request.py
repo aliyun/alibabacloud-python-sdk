@@ -24,13 +24,13 @@ class DescribeDataPushResultRequest(DaraModel):
         self.data_names = data_names
         # The version numbers of the data files. This is a filter condition for the query. Multiple values are supported and separated by commas (,). By default, all versions are queried.
         self.data_versions = data_versions
-        # The end time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+        # The end time of the query, in the 2006-01-02 format. By default, no time limit is applied.
         self.max_date = max_date
-        # The start time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+        # The start time of the query, in the 2006-01-02 format. By default, no time limit is applied.
         self.min_date = min_date
         # The page number. Pages start from 1. This parameter is not required when you export all information.
         self.page_number = page_number
-        # The number of entries per page set in Settings for paging during a paged query. This parameter is not required when you export all entries.
+        # The number of entries per page in a paging query. This parameter is not required when you export all entries.
         self.page_size = page_size
         # The IDs of the edge nodes. This is a filter condition for the query. Multiple values are supported and separated by commas (,). By default, all edge nodes are queried.
         self.region_ids = region_ids

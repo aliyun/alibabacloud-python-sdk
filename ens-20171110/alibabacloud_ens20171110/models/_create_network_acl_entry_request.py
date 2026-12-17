@@ -24,7 +24,7 @@ class CreateNetworkAclEntryRequest(DaraModel):
         self.cidr_block = cidr_block
         # The description of the network ACL.
         # 
-        # The description must be 1 to 256 characters in length and cannot start with http\\:// or https\\://.
+        # The description must be 1 to 256 characters in length and cannot start with http\:// or https\://.
         self.description = description
         # The destination network.
         self.destination_cidr_block = destination_cidr_block
@@ -38,7 +38,7 @@ class CreateNetworkAclEntryRequest(DaraModel):
         self.direction = direction
         # The name of the rule.
         # 
-        # The name must be 1 to 128 characters in length and cannot start with http\\:// or https\\://.
+        # The name must be 1 to 128 characters in length and cannot start with http\:// or https\://.
         self.network_acl_entry_name = network_acl_entry_name
         # The ID of the network ACL.
         # 

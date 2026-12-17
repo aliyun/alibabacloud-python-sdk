@@ -17,13 +17,13 @@ class ListApplicationsResponseBody(DaraModel):
         total_count: int = None,
     ):
         self.applications = applications
-        # The page number.
+        # The page number of the paged query.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries per page for the paged query.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):

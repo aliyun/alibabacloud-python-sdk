@@ -18,7 +18,7 @@ class DescribeSDGResponseBody(DaraModel):
     ):
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page for the current query.
+        # The number of entries per page in the current query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -98,23 +98,23 @@ class DescribeSDGResponseBodySDGs(DaraModel):
         status: str = None,
         update_time: str = None,
     ):
-        # The list of edge zones where SDG snapshots exist.
+        # The list of edge zones where the SDG has snapshots.
         self.avaliable_region_ids = avaliable_region_ids
         # The billing cycle of the shared disk.
         self.billing_cycle = billing_cycle
-        # The billing type.
+        # The billing method.
         self.billing_type = billing_type
-        # The disk type of the source disk used to create the SDG.
+        # The disk type of the base disk used to create the SDG.
         self.creation_disk_type = creation_disk_type
-        # The instance ID of the instance from which the SDG was created.
+        # The instance ID used to create the SDG.
         self.creation_instance_id = creation_instance_id
         # The ID of the edge zone where the SDG was created.
         self.creation_region_id = creation_region_id
-        # The time when the SDG was first created.
+        # The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.
         self.creation_time = creation_time
         # The description of the SDG.
         self.description = description
-        # The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+        # The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
         self.parent_sdgid = parent_sdgid
         # The sharing ratio of the SDG.
         self.performance_level = performance_level
@@ -126,12 +126,12 @@ class DescribeSDGResponseBodySDGs(DaraModel):
         self.size = size
         # The creation status of the SDG. Valid values:
         # 
-        # - **sdg_making**: Being created.
-        # - **sdg_saving**: Being saved.
+        # - **sdg_making**: Creating.
+        # - **sdg_saving**: Saving.
         # - **failed**: Creation failed.
         # - **success**: Creation succeeded.
         self.status = status
-        # The time when the SDG was last updated.
+        # The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.
         self.update_time = update_time
 
     def validate(self):
@@ -265,17 +265,17 @@ class DescribeSDGResponseBodySDGsPreloadInfos(DaraModel):
         region_id: str = None,
         update_time: str = None,
     ):
-        # The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         self.creation_time = creation_time
-        # The disk type of the redundant shared disks.
+        # The disk type of the redundant shared disk.
         self.disk_type = disk_type
         # The namespace.
         self.namespace = namespace
-        # The number of redundant copies for fast shared mounting response.
+        # The number of redundant copies for fast response to shared disk mounting.
         self.redundant_num = redundant_num
         # The edge zone ID.
         self.region_id = region_id
-        # The most recent status update time.
+        # The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).
         self.update_time = update_time
 
     def validate(self):
@@ -336,7 +336,7 @@ class DescribeSDGResponseBodySDGsAvaliableRegionIds(DaraModel):
         snapshot_id: str = None,
         status: str = None,
     ):
-        # The creation time of the SDG in the edge zone.
+        # The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.
         self.creation_time = creation_time
         # The edge zone ID.
         self.region_id = region_id
@@ -344,9 +344,9 @@ class DescribeSDGResponseBodySDGsAvaliableRegionIds(DaraModel):
         self.snapshot_id = snapshot_id
         # The status of the SDG in the edge zone. Valid values:
         # 
-        # - **sdg_making**: Being created.
-        # - **sdg_saving**: Being saved.
-        # - **sdg_copying**: Being synchronized across edge zones.
+        # - **sdg_making**: Creating.
+        # - **sdg_saving**: Saving.
+        # - **sdg_copying**: Synchronizing across edge zones.
         # - **failed**: Creation failed.
         # - **success**: Creation succeeded.
         self.status = status

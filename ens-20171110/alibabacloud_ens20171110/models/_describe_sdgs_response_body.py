@@ -79,17 +79,17 @@ class DescribeSDGsResponseBodySDGs(DaraModel):
         self.billing_type = billing_type
         # The disk type of the source disk used to create the SDG.
         self.creation_disk_type = creation_disk_type
-        # The instance ID of the instance used to create the SDG.
+        # The instance ID used to create the SDG.
         self.creation_instance_id = creation_instance_id
-        # The edge zone ID where the SDG was created.
+        # The ID of the edge zone where the SDG was created.
         self.creation_region_id = creation_region_id
-        # The time when the SDG was first created.
+        # The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.creation_time = creation_time
         # The list of deployment status information.
         self.deployed_instance_ids = deployed_instance_ids
         # The description of the SDG.
         self.description = description
-        # The ID of the source SDG used for incremental creation. This is the **FromSDGId** parameter passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+        # The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
         self.parent_sdgid = parent_sdgid
         # The sharing ratio of the SDG.
         self.performance_level = performance_level
@@ -104,7 +104,7 @@ class DescribeSDGsResponseBodySDGs(DaraModel):
         # - **failed**: Creation failed.
         # - **success**: Creation succeeded.
         self.status = status
-        # The time when the SDG was last updated.
+        # The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.update_time = update_time
 
     def validate(self):
@@ -236,12 +236,12 @@ class DescribeSDGsResponseBodySDGsDeployedInstanceIds(DaraModel):
         instance_id: str = None,
         status: str = None,
     ):
-        # The time when the SDG was deployed on the instance.
+        # The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.creation_time = creation_time
         # The SDG deployment type. Valid values:
         # 
-        # - common: standard deployment
-        # - overlay: read/write splitting deployment
+        # - common: Common deployment.
+        # - overlay: Read/write splitting deployment.
         self.deployment_type = deployment_type
         # The AIC instance ID.
         self.instance_id = instance_id
@@ -298,7 +298,7 @@ class DescribeSDGsResponseBodySDGsAvaliableRegionIds(DaraModel):
         snapshot_id: str = None,
         status: str = None,
     ):
-        # The creation time of the SDG in the edge zone.
+        # The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.creation_time = creation_time
         # The edge zone ID.
         self.region_id = region_id

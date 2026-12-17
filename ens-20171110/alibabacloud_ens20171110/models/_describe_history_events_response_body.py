@@ -16,11 +16,11 @@ class DescribeHistoryEventsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The list of events.
+        # The events.
         self.events = events
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page in a paged query.
+        # The number of entries per page for paging in a paged query.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
@@ -96,7 +96,7 @@ class DescribeHistoryEventsResponseBodyEvents(DaraModel):
     ):
         # The event ID.
         self.event_id = event_id
-        # The event level. Valid values:
+        # The specific event level. Valid values:
         # - CRITICAL: Critical.
         # - WARN: Warning.
         # - INFO: Information.
@@ -111,25 +111,27 @@ class DescribeHistoryEventsResponseBodyEvents(DaraModel):
         # - Avoided: Avoided.
         self.event_status = event_status
         # The event type. Valid values:
-        # - Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.
+        # - Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.
         # - Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.
-        # - Instance:RegionNetworkDown: The edge zone network break.
-        # - Disk:Stalled: The disk performance is degraded.
+        # - Instance:RegionNetworkDown: Edge zone network break.
+        # - Disk:Stalled: The cloud disk performance is impaired.
         # - EnsRegion:NetworkMigration: Instance migration due to a system fault.
-        # - IP:SafeRisk: IP alerting.
+        # - IP:SafeRisk: IP address alerting.
         # - IP:SafeBan: The IP address is blocked.
-        # - Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.
-        # - Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.
+        # - Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.
+        # - Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.
         self.event_type = event_type
-        # The extended attribute.
+        # The extended attributes.
         self.extended_attribute = extended_attribute
         # The scheduled execution time of the event, in milliseconds.
         self.not_before = not_before
+        # The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
         self.not_before_utc_time = not_before_utc_time
-        # The publish time, in milliseconds.
+        # The time when the event was published, in milliseconds.
         self.publish_time = publish_time
+        # The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
         self.publish_utc_time = publish_utc_time
-        # The reason for the event.
+        # The cause of the event.
         self.reason = reason
         # The ID of the associated resource.
         self.resource_id = resource_id

@@ -12,13 +12,19 @@ class DescribeInstanceMonitorDataRequest(DaraModel):
         period: str = None,
         start_time: str = None,
     ):
-        # The end time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the seconds are not 00, the time is automatically rounded up to the next minute.
+        # The end time of the data to retrieve.
+        # 
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the seconds are not 00, the time is automatically rounded up to the next minute.
         self.end_time = end_time
-        # The instance ID. Only a single instance ID is supported.
+        # The ID of the instance. Only a single instance ID is supported.
         self.instance_id = instance_id
-        # The precision of the monitoring data to retrieve. Unit: seconds. Valid values: 60 (default), 300, 1200, 3600, and 14400. This parameter is actually required. If this parameter is not specified, the service returns a MissingParameter error.
+        # The precision of the monitoring data to retrieve. Unit: seconds. Valid values: 60 (default), 300, 1200, 3600, and 14400.
+        # 
+        # This parameter is required. If this parameter is not specified, the service returns a MissingParameter error.
         self.period = period
-        # The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the seconds are not 00, the time is automatically rounded up to the next minute.
+        # The start time of the data to retrieve.
+        # 
+        # Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. If the seconds are not 00, the time is automatically rounded up to the next minute.
         self.start_time = start_time
 
     def validate(self):

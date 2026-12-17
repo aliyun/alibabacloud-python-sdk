@@ -18,6 +18,7 @@ class DescribeMountTargetsResponseBody(DaraModel):
     ):
         # The collection of mount targets.
         self.mount_targets = mount_targets
+        # The page number.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size

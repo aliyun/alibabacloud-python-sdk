@@ -17,7 +17,7 @@ class DescribeInstanceMonitorDataResponseBody(DaraModel):
         # The business code. A value of 0 indicates success.
         self.code = code
         self.monitor_data = monitor_data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -13,7 +13,7 @@ class DetachKeyPairRequest(DaraModel):
         key_pair_id: str = None,
         key_pair_name: str = None,
     ):
-        # An array of instance IDs from which to detach the key pair.
+        # The IDs of the instances.
         # 
         # This parameter is required.
         self.instance_ids = instance_ids

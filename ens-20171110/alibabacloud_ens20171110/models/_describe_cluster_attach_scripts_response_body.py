@@ -12,7 +12,7 @@ class DescribeClusterAttachScriptsResponseBody(DaraModel):
     ):
         # The request ID.
         self.request_id = request_id
-        # The cluster onboarding script.
+        # The cluster access script.
         self.script = script
 
     def validate(self):

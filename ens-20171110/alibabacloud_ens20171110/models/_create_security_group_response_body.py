@@ -10,9 +10,9 @@ class CreateSecurityGroupResponseBody(DaraModel):
         request_id: str = None,
         security_group_id: str = None,
     ):
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the newly created security group.
+        # The security group ID.
         self.security_group_id = security_group_id
 
     def validate(self):

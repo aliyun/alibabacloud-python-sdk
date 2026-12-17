@@ -17,7 +17,7 @@ class DetachKeyPairResponseBody(DaraModel):
         results: List[main_models.DetachKeyPairResponseBodyResults] = None,
         total_count: int = None,
     ):
-        # The number of instances for which the detach operation failed.
+        # The number of instances from which the key pair failed to be detached.
         self.fail_count = fail_count
         # The ID of the key pair.
         self.key_pair_id = key_pair_id
@@ -25,9 +25,9 @@ class DetachKeyPairResponseBody(DaraModel):
         self.key_pair_name = key_pair_name
         # The request ID.
         self.request_id = request_id
-        # The results of the operation for each instance.
+        # The result set that indicates whether the key pair was successfully detached from the instances.
         self.results = results
-        # The total number of instances specified in the request.
+        # The total number of instances from which the key pair was detached.
         self.total_count = total_count
 
     def validate(self):
@@ -96,13 +96,13 @@ class DetachKeyPairResponseBodyResults(DaraModel):
         message: str = None,
         success: bool = None,
     ):
-        # The status code for the operation on a specific instance. A value of `200` indicates a successful operation.
+        # The status code returned for the operation. A value of 200 indicates that the operation was successful.
         self.code = code
         # The instance ID.
         self.instance_id = instance_id
-        # The response message for the operation. If the `Code` is `200`, the message is `successful`.
+        # The operation message. If the code is 200, the message is "successful".
         self.message = message
-        # Indicates whether the operation on the instance succeeded. Valid values: `true` and `false`.
+        # Indicates whether the operation was successful.
         self.success = success
 
     def validate(self):

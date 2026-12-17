@@ -21,21 +21,21 @@ class DescribeDataDistResultShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.app_id = app_id
-        # The data file names. This parameter is a filter condition. You can specify multiple names separated by commas (,). By default, all data files are queried.
+        # The names of the data files. This parameter is used as a filter condition for the query. You can specify multiple names separated by commas (,). By default, all data files are queried.
         self.data_names = data_names
-        # The data file version numbers. This parameter is a filter condition. You can specify multiple versions separated by commas (,). By default, all versions are queried.
+        # The version numbers of the data files. This parameter is used as a filter condition for the query. You can specify multiple version numbers separated by commas (,). By default, all versions are queried.
         self.data_versions = data_versions
-        # The list of ENS edge zone IDs.
+        # The IDs of the ENS edge zones.
         self.ens_region_ids_shrink = ens_region_ids_shrink
-        # The list of edge instance IDs. This parameter is a filter condition. You can specify multiple IDs separated by commas (,). By default, all instances are queried.
+        # The list of edge instance IDs. This parameter is used as a filter condition for the query. You can specify multiple instance IDs separated by commas (,). By default, all instance IDs are queried.
         self.instance_ids = instance_ids
-        # The end date of the query in the format "2006-01-02". By default, no time limit is applied.
+        # The end time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
         self.max_date = max_date
-        # The start date of the query in the format "2006-01-02". By default, no time limit is applied.
+        # The start time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
         self.min_date = min_date
-        # The page number, starting from 1. You do not need to specify this parameter when exporting all data.
+        # The page number. Pages start from 1. You do not need to specify this parameter when you export all information.
         self.page_number = page_number
-        # The number of entries per page for paging queries. This parameter is not required when exporting all data.
+        # The number of entries to return per page in a paging query. You do not need to specify this parameter when you export all entries.
         self.page_size = page_size
 
     def validate(self):

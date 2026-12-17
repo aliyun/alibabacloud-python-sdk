@@ -13,21 +13,21 @@ class DescribeLoadBalancerListenMonitorRequest(DaraModel):
         start_time: str = None,
         vport: str = None,
     ):
-        # The end time.
+        # The end time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The load balancer instance ID.
+        # The instance ID of the load balancer.
         # 
         # This parameter is required.
         self.load_balancer_id = load_balancer_id
         # The network protocol, such as TCP or UDP.
         self.proto = proto
-        # The start time.
+        # The start time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The VIP port of the load balancer instance.
+        # The virtual IP (VIP) port of the load balancer instance.
         # 
         # This parameter is required.
         self.vport = vport

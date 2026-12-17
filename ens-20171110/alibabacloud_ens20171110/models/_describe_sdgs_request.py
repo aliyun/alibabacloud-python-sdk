@@ -12,9 +12,9 @@ class DescribeSDGsRequest(DaraModel):
         instance_ids: List[str] = None,
         sdgids: List[str] = None,
     ):
-        # The list of AIC instance IDs to query.
+        # The instance ID of the AIC instances to query.
         self.instance_ids = instance_ids
-        # The list of SDG IDs to query.
+        # The IDs of the SDGs to query.
         self.sdgids = sdgids
 
     def validate(self):

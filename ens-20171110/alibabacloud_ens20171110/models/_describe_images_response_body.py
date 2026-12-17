@@ -17,14 +17,14 @@ class DescribeImagesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The returned service code. 0 indicates that the request was successful.
+        # The business status code. A value of 0 indicates success.
         self.code = code
         self.images = images
-        # The page number.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # The total number of images.
         self.total_count = total_count

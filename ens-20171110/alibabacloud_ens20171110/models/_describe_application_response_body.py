@@ -10,9 +10,9 @@ class DescribeApplicationResponseBody(DaraModel):
         application: str = None,
         request_id: str = None,
     ):
-        # The returned application information.
+        # The application information.
         self.application = application
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

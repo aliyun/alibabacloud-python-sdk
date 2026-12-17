@@ -10,12 +10,12 @@ class CreateApplicationRequest(DaraModel):
         template: str = None,
         timeout: int = None,
     ):
-        # The edge application template in JSON format. It contains the following information:
+        # The edge application template. It is a JSON-formatted string that includes:
         # 
         # - Basic information such as the application name.
         # - Resource specifications and network security configurations.
         # - Business configurations.
-        # - Resource requirements.
+        # - Required resource amounts.
         # 
         # This parameter is required.
         self.template = template

@@ -17,9 +17,9 @@ class DescribeDataDownloadURLResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The list of download URLs for data files.
+        # The list of download URLs for the data file.
         self.data = data
-        # The response message. A value of success indicates that the request was successful.
+        # The response message. The value is success if the request is successful.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -71,11 +71,11 @@ class DescribeDataDownloadURLResponseBodyData(DaraModel):
         server_list: List[main_models.DescribeDataDownloadURLResponseBodyDataServerList] = None,
         url: str = None,
     ):
-        # The expiration time of the download URL in UTC.
+        # The expiration time of the download URL, in UTC.
         self.expire_time = expire_time
         # The list of file servers.
         self.server_list = server_list
-        # The download URL of the file.
+        # The download URL path of the file.
         self.url = url
 
     def validate(self):
@@ -126,7 +126,7 @@ class DescribeDataDownloadURLResponseBodyDataServerList(DaraModel):
     ):
         # The host address of the file server.
         self.host = host
-        # The ID of the ENS edge node.
+        # The ID of the Edge Node Service (ENS) edge zone.
         self.region_id = region_id
 
     def validate(self):

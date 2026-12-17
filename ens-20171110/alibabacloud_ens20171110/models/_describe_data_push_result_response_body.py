@@ -16,9 +16,9 @@ class DescribeDataPushResultResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The page number for paging during a paged query.
+        # The page number of the paged query.
         self.page_number = page_number
-        # The number of entries per page set in Settings for paging during a paged query.
+        # The number of entries per page for the paged query.
         self.page_size = page_size
         self.push_results = push_results
         # The request ID.

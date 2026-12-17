@@ -16,7 +16,7 @@ class DescribeInstanceBandwidthDetailRequest(DaraModel):
         service_type: str = None,
         start_time: str = None,
     ):
-        # The end time. The maximum difference from the start time is 86400 seconds. The query range is left-closed and right-open. Format: yyyy-MM-dd HH:mm:ss.
+        # The end time. The maximum time difference between the start time and the end time is 86,400 seconds. The query range is inclusive of the start time and exclusive of the end time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -24,15 +24,15 @@ class DescribeInstanceBandwidthDetailRequest(DaraModel):
         self.ens_region_id = ens_region_id
         # The instance ID.
         self.instance_id = instance_id
-        # The instance type, such as vm, eip, single_tenant, or nc. You can leave this parameter empty if no special query is required.
+        # The instance type, such as vm, eip, single_tenant, and nc. You can leave this parameter empty for general queries.
         self.instance_type = instance_type
         # The page number. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Default value: 200.
         self.page_size = page_size
-        # The service type, such as vm, eip, esk, or meta.
+        # The service type, such as vm, eip, esk, and meta.
         self.service_type = service_type
-        # The start time in the yyyy-MM-dd HH:mm:ss format.
+        # The start time. Format: yyyy-MM-dd HH:mm:ss.
         # 
         # This parameter is required.
         self.start_time = start_time

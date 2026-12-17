@@ -13,7 +13,7 @@ class BatchEventRedeployInstanceResponseBody(DaraModel):
         request_id: str = None,
         results: List[main_models.BatchEventRedeployInstanceResponseBodyResults] = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The list of results.
         self.results = results
@@ -62,11 +62,11 @@ class BatchEventRedeployInstanceResponseBodyResults(DaraModel):
     ):
         # The status code.
         self.code = code
-        # The system event ID.
+        # The ID of the system event.
         self.event_id = event_id
-        # The operation message. When code is 200, the message is successful.
+        # The operation message. If Code is 200, the message is successful.
         self.message = message
-        # The resource ID.
+        # The ID of the resource.
         self.resource_id = resource_id
 
     def validate(self):

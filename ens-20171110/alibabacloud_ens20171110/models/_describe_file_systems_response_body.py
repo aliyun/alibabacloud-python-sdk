@@ -22,9 +22,9 @@ class DescribeFileSystemsResponseBody(DaraModel):
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total count.
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -97,40 +97,39 @@ class DescribeFileSystemsResponseBodyFileSystems(DaraModel):
     ):
         # The capacity. Unit: MiB.
         self.capacity = capacity
-        # The time when the file system was created.
+        # The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.
         self.creation_time = creation_time
         # The description.
         self.description = description
-        # The region ID.
+        # The edge zone ID.
         self.ens_region_id = ens_region_id
-        # The file system ID.
+        # The ID of the file system.
         self.file_system_id = file_system_id
-        # The file system name.
+        # The name of the file system.
         self.file_system_name = file_system_name
-        # The file system usage.
-        # Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.
+        # The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.
         self.metered_size = metered_size
         # The collection of mount target information.
         self.mount_targets = mount_targets
-        # The billing method. Valid values: PostPaid (pay-as-you-go).
+        # The billing method. Valid value: PostPaid (pay-as-you-go).
         self.pay_type = pay_type
-        # The file system protocol type. Valid values:
+        # The protocol type of the file system. Valid values:
         # 
         # - NFS: NFS protocol.
         # - SMB: SMB protocol.
         self.protocol_type = protocol_type
-        # The file system status. Valid values:
+        # The status of the file system. Valid values:
         # 
         # - pending: The file system is processing a node.
-        # - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.
+        # - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.
         # - stopped: The file system is unavailable.
-        # - extending: The file system is being expanded.
+        # - extending: The file system is being scaled out.
         # - stopping: The file system is being stopped.
         # - deleting: The file system is being deleted.
         self.status = status
         # The storage type. Valid values:
         # 
-        # - capacity: Storage-optimized.
+        # - capacity: Capacity.
         # - performance: Extreme.
         self.storage_type = storage_type
 
@@ -236,18 +235,18 @@ class DescribeFileSystemsResponseBodyFileSystemsMountTargets(DaraModel):
         net_work_id: str = None,
         status: str = None,
     ):
-        # The mount target path.
+        # The path of the mount target.
         self.mount_target_domain = mount_target_domain
-        # The mount target name.
+        # The name of the mount target.
         self.mount_target_name = mount_target_name
-        # The network ID.
+        # The ID of the network.
         self.net_work_id = net_work_id
-        # The mount target status. Valid values:
+        # The status of the mount target. Valid values:
         # 
         # - active: Available.
         # - inactive: Unavailable.
-        # - pending: Processing a task.
-        # - deleting: Being deleted.
+        # - pending: The task is being processed.
+        # - deleting: The mount target is being deleted.
         self.status = status
 
     def validate(self):

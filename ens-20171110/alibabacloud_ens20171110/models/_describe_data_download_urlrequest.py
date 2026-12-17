@@ -15,7 +15,7 @@ class DescribeDataDownloadURLRequest(DaraModel):
     ):
         # The application ID.
         # 
-        # You can call ListApplications to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URL.
+        # You can call the ListApplications operation to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URLs.
         # 
         # This parameter is required.
         self.app_id = app_id
@@ -23,13 +23,13 @@ class DescribeDataDownloadURLRequest(DaraModel):
         # 
         # This parameter is required.
         self.data_name = data_name
-        # The version number of the data.
+        # The data version number.
         # 
         # This parameter is required.
         self.data_version = data_version
-        # A reserved parameter.
+        # The reserved parameter.
         self.expire_timeout = expire_timeout
-        # The filter condition for file servers. Multiple canary release strategies are supported. By default, all file servers are queried.
+        # The filter conditions for file servers. Multiple canary release policies are supported. By default, all file servers are queried.
         self.server_filter_strategy = server_filter_strategy
 
     def validate(self):

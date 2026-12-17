@@ -17,16 +17,16 @@ class DescribeDisksResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The returned business code. A value of 0 indicates success.
+        # The business code returned. A value of 0 indicates success.
         self.code = code
         self.disks = disks
         # The current page number.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: **50**. Default value: **10**.
+        # The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
         self.page_size = page_size
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of pages.
+        # The total number of pages in a paged query.
         self.total_count = total_count
 
     def validate(self):

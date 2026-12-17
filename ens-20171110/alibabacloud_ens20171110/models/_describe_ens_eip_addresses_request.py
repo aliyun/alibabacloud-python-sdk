@@ -23,35 +23,37 @@ class DescribeEnsEipAddressesRequest(DaraModel):
         standby: str = None,
         status: str = None,
     ):
-        # The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).
+        # The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).
         self.allocation_id = allocation_id
         # The instance ID of the cloud service.
         self.associated_instance_id = associated_instance_id
         # The type of the cloud service instance to attach. Valid values: 
         # 
-        # - **EnsInstance**: ENS instance in a VPC.
+        # - **EnsInstance**: VPC-connected ENS instance.
         # 
         # - **SlbInstance**: load balancing instance.
         self.associated_instance_type = associated_instance_type
-        # The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).
+        # The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).
         self.eip_address = eip_address
         # The name of the EIP.
         self.eip_name = eip_name
         # The ID of the ENS edge zone.
         self.ens_region_id = ens_region_id
-        # The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.
+        # The array of ENS edge zone IDs. Array length: 1 to 100.
         self.ens_region_ids = ens_region_ids
         # Specifies whether to enable ICMP echo reply. Valid values:
         # 
-        # - **true**: ICMP echo reply is enabled. This is the default value.
-        # - **false**: ICMP echo reply is disabled.
+        # - **true** (default): Enabled.
+        # 
+        # - **false**: Disabled.
         self.icmp_reply_enabled = icmp_reply_enabled
         # The lock reason. Valid values:
-        # - **financial**: The EIP is locked due to an overdue payment.
+        # 
+        # - financial: The instance is locked due to overdue payments.
         self.lock_reason = lock_reason
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page in a paging query. Maximum value: 100. Default value: 10.
+        # The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
         self.page_size = page_size
         # Specifies whether the EIP is a standby EIP. Valid values:
         # 
@@ -61,10 +63,13 @@ class DescribeEnsEipAddressesRequest(DaraModel):
         self.standby = standby
         # The status of the EIP. Valid values:
         # 
-        # - **Associating**: The EIP is being associated.
-        # - **Unassociating**: The EIP is being disassociated.
-        # - **InUse**: The EIP is allocated.
-        # - **Available**: The EIP is available.
+        # - **Associating**: Being associated.
+        # 
+        # - **Unassociating**: Being disassociated.
+        # 
+        # - **InUse**: Allocated.
+        # 
+        # - **Available**: Available.
         self.status = status
 
     def validate(self):

@@ -14,7 +14,7 @@ class DescribeInstanceTypesResponseBody(DaraModel):
         instance_types: main_models.DescribeInstanceTypesResponseBodyInstanceTypes = None,
         request_id: str = None,
     ):
-        # The business code. A value of 0 indicates success. An error code is returned upon failure.
+        # The business code. Returns 0 for a successful call and an error code for a failed call.
         self.code = code
         self.instance_types = instance_types
         # The request ID.
@@ -95,18 +95,22 @@ class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType(DaraModel):
         cpu_core_count: int = None,
         instance_bandwidth_rx: int = None,
         instance_bandwidth_tx: int = None,
+        instance_pps_rx: int = None,
         instance_type: str = None,
         instance_type_id: str = None,
         instance_type_name: str = None,
         memory_size: int = None,
+        queue_number: int = None,
     ):
         self.cpu_core_count = cpu_core_count
         self.instance_bandwidth_rx = instance_bandwidth_rx
         self.instance_bandwidth_tx = instance_bandwidth_tx
+        self.instance_pps_rx = instance_pps_rx
         self.instance_type = instance_type
         self.instance_type_id = instance_type_id
         self.instance_type_name = instance_type_name
         self.memory_size = memory_size
+        self.queue_number = queue_number
 
     def validate(self):
         pass
@@ -125,6 +129,9 @@ class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType(DaraModel):
         if self.instance_bandwidth_tx is not None:
             result['InstanceBandwidthTx'] = self.instance_bandwidth_tx
 
+        if self.instance_pps_rx is not None:
+            result['InstancePpsRx'] = self.instance_pps_rx
+
         if self.instance_type is not None:
             result['InstanceType'] = self.instance_type
 
@@ -136,6 +143,9 @@ class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType(DaraModel):
 
         if self.memory_size is not None:
             result['MemorySize'] = self.memory_size
+
+        if self.queue_number is not None:
+            result['QueueNumber'] = self.queue_number
 
         return result
 
@@ -150,6 +160,9 @@ class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType(DaraModel):
         if m.get('InstanceBandwidthTx') is not None:
             self.instance_bandwidth_tx = m.get('InstanceBandwidthTx')
 
+        if m.get('InstancePpsRx') is not None:
+            self.instance_pps_rx = m.get('InstancePpsRx')
+
         if m.get('InstanceType') is not None:
             self.instance_type = m.get('InstanceType')
 
@@ -161,6 +174,9 @@ class DescribeInstanceTypesResponseBodyInstanceTypesInstanceType(DaraModel):
 
         if m.get('MemorySize') is not None:
             self.memory_size = m.get('MemorySize')
+
+        if m.get('QueueNumber') is not None:
+            self.queue_number = m.get('QueueNumber')
 
         return self
 

@@ -15,7 +15,7 @@ class DescribeElbAvailableResourceInfoResponseBody(DaraModel):
     ):
         # The collection of resource information.
         self.elb_available_resource_info = elb_available_resource_info
-        # The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
+        # The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.
         self.request_id = request_id
 
     def validate(self):
@@ -64,14 +64,15 @@ class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo(DaraM
         name: str = None,
         province: str = None,
     ):
+        # The product capabilities of the edge zone.
         self.ability = ability
         # The area.
         self.area = area
-        # The Quantity available for purchase.
+        # The purchasable quantity.
         self.can_buy_count = can_buy_count
         # The English name of the edge zone.
         self.en_name = en_name
-        # The edge zone ID.
+        # The ID of the Edge Node Service (ENS) edge zone.
         self.ens_region_id = ens_region_id
         # The specification of the load balancing instance.
         self.load_balancer_spec = load_balancer_spec

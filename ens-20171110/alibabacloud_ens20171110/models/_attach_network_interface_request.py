@@ -14,7 +14,7 @@ class AttachNetworkInterfaceRequest(DaraModel):
         # 
         # This parameter is required.
         self.instance_id = instance_id
-        # The ID of the elastic network interfaces (ENIs).
+        # The ID of the elastic network interfaces (ENIs), which identifies the network interface controller (NIC).
         # 
         # This parameter is required.
         self.network_interface_id = network_interface_id

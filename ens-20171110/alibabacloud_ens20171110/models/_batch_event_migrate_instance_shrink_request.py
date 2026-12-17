@@ -9,7 +9,7 @@ class BatchEventMigrateInstanceShrinkRequest(DaraModel):
         self,
         event_infos_shrink: str = None,
     ):
-        # The list of events.
+        # The event list.
         self.event_infos_shrink = event_infos_shrink
 
     def validate(self):
