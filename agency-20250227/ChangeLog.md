@@ -1,3 +1,15 @@
+2026-12-17 Version: 1.5.0
+- Support API IntelligenceDetail.
+- Support API IntelligenceFeedback.
+- Support API IntelligenceList.
+- Support API IntelligenceProcessRecords.
+- Support API LeadsDetail.
+- Support API LeadsList.
+- Support API LeadsProcessRecords.
+- Support API LeadsReportRecords.
+- Support API LeadsSubmitFeedback.
+
+
 2026-12-15 Version: 1.4.0
 - Support API OutboundQueryRecordList.
 

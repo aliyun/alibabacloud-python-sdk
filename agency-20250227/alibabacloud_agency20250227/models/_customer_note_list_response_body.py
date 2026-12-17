@@ -18,7 +18,7 @@ class CustomerNoteListResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
-        # The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+        # The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
         # The result code.
         self.code = code
@@ -106,7 +106,7 @@ class CustomerNoteListResponseBodyData(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
-        # The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+        # The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
         self.access_denied_detail = access_denied_detail
         # The result code.
         self.code = code
@@ -118,7 +118,7 @@ class CustomerNoteListResponseBodyData(DaraModel):
         self.message = message
         # The prompt message. This parameter is the same as Message.
         self.msg = msg
-        # **[Deprecated]** The pagination information compatible with the legacy fenxiao-service API.
+        # **[Deprecated]** The pagination information compatible with the legacy API.
         self.page_info = page_info
         # The current page number.
         self.page_no = page_no
@@ -287,13 +287,13 @@ class CustomerNoteListResponseBodyDataData(DaraModel):
         self.creator = creator
         # The logon name of the creator.
         self.creator_name = creator_name
-        # The creation time. Format: yyyy-MM-dd HH:mm:ss.
+        # The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.
         self.gmt_create = gmt_create
         # The content of the note.
         self.note_content = note_content
         # The note ID.
         self.note_id = note_id
-        # The note type. Valid value: CUSTOMER.
+        # The note type.
         self.note_type = note_type
         # The name of the note type.
         self.note_type_label = note_type_label

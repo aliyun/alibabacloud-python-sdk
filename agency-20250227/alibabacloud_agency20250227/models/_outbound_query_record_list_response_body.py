@@ -18,12 +18,19 @@ class OutboundQueryRecordListResponseBody(DaraModel):
         msg: str = None,
         request_id: str = None,
     ):
+        # The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
         self.access_denied_detail = access_denied_detail
+        # The return code. A value of 200 indicates success.
         self.code = code
+        # The paginated result of outbound call records.
         self.data = data
+        # The HTTP status code used in the response of the POP API.
         self.http_status_code = http_status_code
+        # The message. This is a compatibility field.
         self.message = message
+        # The message.
         self.msg = msg
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -99,16 +106,27 @@ class OutboundQueryRecordListResponseBodyData(DaraModel):
         request_id: str = None,
         total: int = None,
     ):
+        # The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
         self.access_denied_detail = access_denied_detail
+        # The return code. A value of 200 indicates success.
         self.code = code
+        # The list of outbound call records.
         self.data = data
+        # The HTTP status code used in the response of the POP API.
         self.http_status_code = http_status_code
+        # The message. This is a compatibility field.
         self.message = message
+        # The message.
         self.msg = msg
+        # The pagination information compatible with the legacy fenxiao-service API.
         self.page_info = page_info
+        # The current page number.
         self.page_no = page_no
+        # The number of entries per page.
         self.page_size = page_size
+        # The request ID.
         self.request_id = request_id
+        # The total number of records.
         self.total = total
 
     def validate(self):
@@ -209,8 +227,11 @@ class OutboundQueryRecordListResponseBodyDataPageInfo(DaraModel):
         page_size: int = None,
         total: int = None,
     ):
+        # The current page number.
         self.page = page
+        # The number of entries per page.
         self.page_size = page_size
+        # The total number of entries.
         self.total = total
 
     def validate(self):
@@ -269,25 +290,52 @@ class OutboundQueryRecordListResponseBodyDataData(DaraModel):
         recording_url: str = None,
         summary: str = None,
     ):
+        # The content of the ASR transcript.
         self.asr_text = asr_text
+        # The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
         self.asr_text_show = asr_text_show
+        # The duration of the call, in seconds.
         self.call_duration = call_duration
+        # The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
         self.call_end_time = call_end_time
+        # The start time of the call. Format: yyyy-MM-dd HH:mm:ss.
         self.call_start_time = call_start_time
+        # The call status. Valid values:
+        # - 1: Waiting for answer.
+        # - 2: Connecting.
+        # - 3: Call completed.
+        # - 4: No answer.
+        # - 5: Rejected.
+        # - 6: Call failed.
+        # - 7: Canceled by agent.
         self.call_status = call_status
+        # The Chinese name of the call status.
         self.call_status_name = call_status_name
+        # The name of the caller.
         self.caller_name = caller_name
+        # The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
         self.contact_name = contact_name
+        # The contact phone number. The phone number is masked by retaining only the last four digits.
         self.contact_phone = contact_phone
+        # The unique identifier of the CTI call.
         self.cti_id = cti_id
+        # The name of the customer account. The name is masked by retaining only the last four characters.
         self.customer_account_name = customer_account_name
+        # The name of the customer.
         self.customer_name = customer_name
+        # The UID of the customer. The UID is masked by retaining only the last four digits.
         self.customer_uid = customer_uid
+        # The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
         self.gmt_create = gmt_create
+        # Indicates whether an ASR transcript is available.
         self.has_asr_text = has_asr_text
+        # Indicates whether a recording is available.
         self.has_recording = has_recording
+        # The name of the lead.
         self.lead_name = lead_name
+        # The signed URL for recording playback. The URL is valid for 2 hours.
         self.recording_url = recording_url
+        # The summary of the call.
         self.summary = summary
 
     def validate(self):

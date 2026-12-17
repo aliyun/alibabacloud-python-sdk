@@ -22,21 +22,44 @@ class OutboundQueryRecordListRequest(DaraModel):
         view_partner_uid: int = None,
         view_ram_uid: int = None,
     ):
+        # The call status filter. Valid values:
+        # - 1: Waiting for answer.
+        # - 2: Connecting.
+        # - 3: Call completed.
+        # - 4: No answer.
+        # - 5: Rejected.
+        # - 6: Call failed.
+        # - 7: Canceled by agent.
         self.call_status = call_status
+        # The end time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.call_time_end = call_time_end
+        # The start time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.call_time_start = call_time_start
+        # The caller name for exact search.
         self.caller_name = caller_name
+        # The customer name for fuzzy search.
         self.customer_name = customer_name
+        # The language code for display.
         self.language = language
+        # The lead name for fuzzy search.
         self.lead_name = lead_name
+        # The page number. Pages start from 1.
+        # 
         # This parameter is required.
         self.page_num = page_num
+        # The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+        # 
         # This parameter is required.
         self.page_size = page_size
+        # The last four digits of the phone number.
         self.phone_last_4 = phone_last_4
+        # The field used for sorting. Valid value: callStartTime.
         self.sort_field = sort_field
+        # The sort order. Valid values: asc, desc.
         self.sort_order = sort_order
+        # The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
         self.view_partner_uid = view_partner_uid
+        # The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
         self.view_ram_uid = view_ram_uid
 
     def validate(self):

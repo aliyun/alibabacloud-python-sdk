@@ -1152,6 +1152,792 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_sub_partner_order_list_with_options_async(request, runtime)
 
+    def intelligence_detail_with_options(
+        self,
+        request: main_models.IntelligenceDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def intelligence_detail_with_options_async(
+        self,
+        request: main_models.IntelligenceDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def intelligence_detail(
+        self,
+        request: main_models.IntelligenceDetailRequest,
+    ) -> main_models.IntelligenceDetailResponse:
+        runtime = RuntimeOptions()
+        return self.intelligence_detail_with_options(request, runtime)
+
+    async def intelligence_detail_async(
+        self,
+        request: main_models.IntelligenceDetailRequest,
+    ) -> main_models.IntelligenceDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.intelligence_detail_with_options_async(request, runtime)
+
+    def intelligence_feedback_with_options(
+        self,
+        request: main_models.IntelligenceFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceFeedbackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.feedback_info):
+            body['FeedbackInfo'] = request.feedback_info
+        if not DaraCore.is_null(request.feedback_json):
+            body['FeedbackJson'] = request.feedback_json
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.opportunity_id):
+            body['OpportunityId'] = request.opportunity_id
+        if not DaraCore.is_null(request.opportunity_name):
+            body['OpportunityName'] = request.opportunity_name
+        if not DaraCore.is_null(request.target_status):
+            body['TargetStatus'] = request.target_status
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceFeedback',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceFeedbackResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def intelligence_feedback_with_options_async(
+        self,
+        request: main_models.IntelligenceFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceFeedbackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.feedback_info):
+            body['FeedbackInfo'] = request.feedback_info
+        if not DaraCore.is_null(request.feedback_json):
+            body['FeedbackJson'] = request.feedback_json
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        if not DaraCore.is_null(request.opportunity_id):
+            body['OpportunityId'] = request.opportunity_id
+        if not DaraCore.is_null(request.opportunity_name):
+            body['OpportunityName'] = request.opportunity_name
+        if not DaraCore.is_null(request.target_status):
+            body['TargetStatus'] = request.target_status
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceFeedback',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceFeedbackResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def intelligence_feedback(
+        self,
+        request: main_models.IntelligenceFeedbackRequest,
+    ) -> main_models.IntelligenceFeedbackResponse:
+        runtime = RuntimeOptions()
+        return self.intelligence_feedback_with_options(request, runtime)
+
+    async def intelligence_feedback_async(
+        self,
+        request: main_models.IntelligenceFeedbackRequest,
+    ) -> main_models.IntelligenceFeedbackResponse:
+        runtime = RuntimeOptions()
+        return await self.intelligence_feedback_with_options_async(request, runtime)
+
+    def intelligence_list_with_options(
+        self,
+        tmp_req: main_models.IntelligenceListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceListResponse:
+        tmp_req.validate()
+        request = main_models.IntelligenceListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.intelligence_status_list):
+            request.intelligence_status_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.intelligence_status_list, 'IntelligenceStatusList', 'json')
+        body = {}
+        if not DaraCore.is_null(request.account_name):
+            body['AccountName'] = request.account_name
+        if not DaraCore.is_null(request.business_relation_type):
+            body['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.employee_account_name):
+            body['EmployeeAccountName'] = request.employee_account_name
+        if not DaraCore.is_null(request.follow_days_max):
+            body['FollowDaysMax'] = request.follow_days_max
+        if not DaraCore.is_null(request.follow_days_min):
+            body['FollowDaysMin'] = request.follow_days_min
+        if not DaraCore.is_null(request.gmt_create_end):
+            body['GmtCreateEnd'] = request.gmt_create_end
+        if not DaraCore.is_null(request.gmt_create_start):
+            body['GmtCreateStart'] = request.gmt_create_start
+        if not DaraCore.is_null(request.intelligence_name):
+            body['IntelligenceName'] = request.intelligence_name
+        if not DaraCore.is_null(request.intelligence_status_list_shrink):
+            body['IntelligenceStatusList'] = request.intelligence_status_list_shrink
+        if not DaraCore.is_null(request.order_direction):
+            body['OrderDirection'] = request.order_direction
+        if not DaraCore.is_null(request.order_field):
+            body['OrderField'] = request.order_field
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def intelligence_list_with_options_async(
+        self,
+        tmp_req: main_models.IntelligenceListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceListResponse:
+        tmp_req.validate()
+        request = main_models.IntelligenceListShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.intelligence_status_list):
+            request.intelligence_status_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.intelligence_status_list, 'IntelligenceStatusList', 'json')
+        body = {}
+        if not DaraCore.is_null(request.account_name):
+            body['AccountName'] = request.account_name
+        if not DaraCore.is_null(request.business_relation_type):
+            body['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.employee_account_name):
+            body['EmployeeAccountName'] = request.employee_account_name
+        if not DaraCore.is_null(request.follow_days_max):
+            body['FollowDaysMax'] = request.follow_days_max
+        if not DaraCore.is_null(request.follow_days_min):
+            body['FollowDaysMin'] = request.follow_days_min
+        if not DaraCore.is_null(request.gmt_create_end):
+            body['GmtCreateEnd'] = request.gmt_create_end
+        if not DaraCore.is_null(request.gmt_create_start):
+            body['GmtCreateStart'] = request.gmt_create_start
+        if not DaraCore.is_null(request.intelligence_name):
+            body['IntelligenceName'] = request.intelligence_name
+        if not DaraCore.is_null(request.intelligence_status_list_shrink):
+            body['IntelligenceStatusList'] = request.intelligence_status_list_shrink
+        if not DaraCore.is_null(request.order_direction):
+            body['OrderDirection'] = request.order_direction
+        if not DaraCore.is_null(request.order_field):
+            body['OrderField'] = request.order_field
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def intelligence_list(
+        self,
+        request: main_models.IntelligenceListRequest,
+    ) -> main_models.IntelligenceListResponse:
+        runtime = RuntimeOptions()
+        return self.intelligence_list_with_options(request, runtime)
+
+    async def intelligence_list_async(
+        self,
+        request: main_models.IntelligenceListRequest,
+    ) -> main_models.IntelligenceListResponse:
+        runtime = RuntimeOptions()
+        return await self.intelligence_list_with_options_async(request, runtime)
+
+    def intelligence_process_records_with_options(
+        self,
+        request: main_models.IntelligenceProcessRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceProcessRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceProcessRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceProcessRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def intelligence_process_records_with_options_async(
+        self,
+        request: main_models.IntelligenceProcessRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.IntelligenceProcessRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.group_id):
+            body['GroupId'] = request.group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'IntelligenceProcessRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.IntelligenceProcessRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def intelligence_process_records(
+        self,
+        request: main_models.IntelligenceProcessRecordsRequest,
+    ) -> main_models.IntelligenceProcessRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.intelligence_process_records_with_options(request, runtime)
+
+    async def intelligence_process_records_async(
+        self,
+        request: main_models.IntelligenceProcessRecordsRequest,
+    ) -> main_models.IntelligenceProcessRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.intelligence_process_records_with_options_async(request, runtime)
+
+    def leads_detail_with_options(
+        self,
+        request: main_models.LeadsDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsDetailResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def leads_detail_with_options_async(
+        self,
+        request: main_models.LeadsDetailRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsDetailResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsDetail',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsDetailResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def leads_detail(
+        self,
+        request: main_models.LeadsDetailRequest,
+    ) -> main_models.LeadsDetailResponse:
+        runtime = RuntimeOptions()
+        return self.leads_detail_with_options(request, runtime)
+
+    async def leads_detail_async(
+        self,
+        request: main_models.LeadsDetailRequest,
+    ) -> main_models.LeadsDetailResponse:
+        runtime = RuntimeOptions()
+        return await self.leads_detail_with_options_async(request, runtime)
+
+    def leads_list_with_options(
+        self,
+        request: main_models.LeadsListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsListResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.assigned_emp_id):
+            body['AssignedEmpId'] = request.assigned_emp_id
+        if not DaraCore.is_null(request.business_relation_type):
+            body['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.gmt_create_end):
+            body['GmtCreateEnd'] = request.gmt_create_end
+        if not DaraCore.is_null(request.gmt_create_start):
+            body['GmtCreateStart'] = request.gmt_create_start
+        if not DaraCore.is_null(request.gmt_protection_end_end):
+            body['GmtProtectionEndEnd'] = request.gmt_protection_end_end
+        if not DaraCore.is_null(request.gmt_protection_end_start):
+            body['GmtProtectionEndStart'] = request.gmt_protection_end_start
+        if not DaraCore.is_null(request.leads_name):
+            body['LeadsName'] = request.leads_name
+        if not DaraCore.is_null(request.leads_status):
+            body['LeadsStatus'] = request.leads_status
+        if not DaraCore.is_null(request.leads_tag):
+            body['LeadsTag'] = request.leads_tag
+        if not DaraCore.is_null(request.order_direction):
+            body['OrderDirection'] = request.order_direction
+        if not DaraCore.is_null(request.order_field):
+            body['OrderField'] = request.order_field
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsListResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def leads_list_with_options_async(
+        self,
+        request: main_models.LeadsListRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsListResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.assigned_emp_id):
+            body['AssignedEmpId'] = request.assigned_emp_id
+        if not DaraCore.is_null(request.business_relation_type):
+            body['BusinessRelationType'] = request.business_relation_type
+        if not DaraCore.is_null(request.customer_name):
+            body['CustomerName'] = request.customer_name
+        if not DaraCore.is_null(request.gmt_create_end):
+            body['GmtCreateEnd'] = request.gmt_create_end
+        if not DaraCore.is_null(request.gmt_create_start):
+            body['GmtCreateStart'] = request.gmt_create_start
+        if not DaraCore.is_null(request.gmt_protection_end_end):
+            body['GmtProtectionEndEnd'] = request.gmt_protection_end_end
+        if not DaraCore.is_null(request.gmt_protection_end_start):
+            body['GmtProtectionEndStart'] = request.gmt_protection_end_start
+        if not DaraCore.is_null(request.leads_name):
+            body['LeadsName'] = request.leads_name
+        if not DaraCore.is_null(request.leads_status):
+            body['LeadsStatus'] = request.leads_status
+        if not DaraCore.is_null(request.leads_tag):
+            body['LeadsTag'] = request.leads_tag
+        if not DaraCore.is_null(request.order_direction):
+            body['OrderDirection'] = request.order_direction
+        if not DaraCore.is_null(request.order_field):
+            body['OrderField'] = request.order_field
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsList',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsListResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def leads_list(
+        self,
+        request: main_models.LeadsListRequest,
+    ) -> main_models.LeadsListResponse:
+        runtime = RuntimeOptions()
+        return self.leads_list_with_options(request, runtime)
+
+    async def leads_list_async(
+        self,
+        request: main_models.LeadsListRequest,
+    ) -> main_models.LeadsListResponse:
+        runtime = RuntimeOptions()
+        return await self.leads_list_with_options_async(request, runtime)
+
+    def leads_process_records_with_options(
+        self,
+        request: main_models.LeadsProcessRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsProcessRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsProcessRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsProcessRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def leads_process_records_with_options_async(
+        self,
+        request: main_models.LeadsProcessRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsProcessRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsProcessRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsProcessRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def leads_process_records(
+        self,
+        request: main_models.LeadsProcessRecordsRequest,
+    ) -> main_models.LeadsProcessRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.leads_process_records_with_options(request, runtime)
+
+    async def leads_process_records_async(
+        self,
+        request: main_models.LeadsProcessRecordsRequest,
+    ) -> main_models.LeadsProcessRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.leads_process_records_with_options_async(request, runtime)
+
+    def leads_report_records_with_options(
+        self,
+        request: main_models.LeadsReportRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsReportRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsReportRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsReportRecordsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def leads_report_records_with_options_async(
+        self,
+        request: main_models.LeadsReportRecordsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsReportRecordsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        if not DaraCore.is_null(request.page_no):
+            body['PageNo'] = request.page_no
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsReportRecords',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsReportRecordsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def leads_report_records(
+        self,
+        request: main_models.LeadsReportRecordsRequest,
+    ) -> main_models.LeadsReportRecordsResponse:
+        runtime = RuntimeOptions()
+        return self.leads_report_records_with_options(request, runtime)
+
+    async def leads_report_records_async(
+        self,
+        request: main_models.LeadsReportRecordsRequest,
+    ) -> main_models.LeadsReportRecordsResponse:
+        runtime = RuntimeOptions()
+        return await self.leads_report_records_with_options_async(request, runtime)
+
+    def leads_submit_feedback_with_options(
+        self,
+        request: main_models.LeadsSubmitFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsSubmitFeedbackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.feedback_info):
+            body['FeedbackInfo'] = request.feedback_info
+        if not DaraCore.is_null(request.feedback_json):
+            body['FeedbackJson'] = request.feedback_json
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        if not DaraCore.is_null(request.leads_status):
+            body['LeadsStatus'] = request.leads_status
+        if not DaraCore.is_null(request.no_intention_reason):
+            body['NoIntentionReason'] = request.no_intention_reason
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsSubmitFeedback',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsSubmitFeedbackResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def leads_submit_feedback_with_options_async(
+        self,
+        request: main_models.LeadsSubmitFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.LeadsSubmitFeedbackResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.feedback_info):
+            body['FeedbackInfo'] = request.feedback_info
+        if not DaraCore.is_null(request.feedback_json):
+            body['FeedbackJson'] = request.feedback_json
+        if not DaraCore.is_null(request.leads_id):
+            body['LeadsId'] = request.leads_id
+        if not DaraCore.is_null(request.leads_status):
+            body['LeadsStatus'] = request.leads_status
+        if not DaraCore.is_null(request.no_intention_reason):
+            body['NoIntentionReason'] = request.no_intention_reason
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'LeadsSubmitFeedback',
+            version = '2025-02-27',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.LeadsSubmitFeedbackResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def leads_submit_feedback(
+        self,
+        request: main_models.LeadsSubmitFeedbackRequest,
+    ) -> main_models.LeadsSubmitFeedbackResponse:
+        runtime = RuntimeOptions()
+        return self.leads_submit_feedback_with_options(request, runtime)
+
+    async def leads_submit_feedback_async(
+        self,
+        request: main_models.LeadsSubmitFeedbackRequest,
+    ) -> main_models.LeadsSubmitFeedbackResponse:
+        runtime = RuntimeOptions()
+        return await self.leads_submit_feedback_with_options_async(request, runtime)
+
     def outbound_query_record_list_with_options(
         self,
         request: main_models.OutboundQueryRecordListRequest,
