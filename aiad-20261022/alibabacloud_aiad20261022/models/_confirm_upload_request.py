@@ -9,7 +9,7 @@ class ConfirmUploadRequest(DaraModel):
         self,
         upload_record_id: str = None,
     ):
-        # 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+        # The upload record ID, which can be used to confirm the upload or reference the file.
         # 
         # This parameter is required.
         self.upload_record_id = upload_record_id

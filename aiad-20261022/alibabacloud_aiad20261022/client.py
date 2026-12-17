@@ -24,7 +24,10 @@ class Client(OpenApiClient):
         self._product_id = 'Aiad'
         gateway_client = GatewayClientClient()
         self._spi = gateway_client
-        self._endpoint_rule = ''
+        self._endpoint_rule = 'regional'
+        self._endpoint_map = {
+            'cn-shanghai': 'aiadinner-pre.cn-shanghai.aliyuncs.com'
+        }
         self.check_config(config)
         self._endpoint = self.get_endpoint('aiad', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
 
@@ -274,6 +277,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_oss_upload_with_options_async(request, runtime)
 
+    def get_ai_generation_with_super_resolution_job_with_options(
+        self,
+        request: main_models.GetAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAiGenerationWithSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAiGenerationWithSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_ai_generation_with_super_resolution_job_with_options_async(
+        self,
+        request: main_models.GetAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAiGenerationWithSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAiGenerationWithSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_ai_generation_with_super_resolution_job(
+        self,
+        request: main_models.GetAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.GetAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.get_ai_generation_with_super_resolution_job_with_options(request, runtime)
+
+    async def get_ai_generation_with_super_resolution_job_async(
+        self,
+        request: main_models.GetAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.GetAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.get_ai_generation_with_super_resolution_job_with_options_async(request, runtime)
+
     def get_media_info_with_options(
         self,
         request: main_models.GetMediaInfoRequest,
@@ -418,6 +499,186 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_video_auto_flip_job_with_options_async(request, runtime)
 
+    def get_video_super_resolution_job_with_options(
+        self,
+        request: main_models.GetVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVideoSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_video_super_resolution_job_with_options_async(
+        self,
+        request: main_models.GetVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetVideoSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_video_super_resolution_job(
+        self,
+        request: main_models.GetVideoSuperResolutionJobRequest,
+    ) -> main_models.GetVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.get_video_super_resolution_job_with_options(request, runtime)
+
+    async def get_video_super_resolution_job_async(
+        self,
+        request: main_models.GetVideoSuperResolutionJobRequest,
+    ) -> main_models.GetVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.get_video_super_resolution_job_with_options_async(request, runtime)
+
+    def list_ai_generation_with_super_resolution_job_with_options(
+        self,
+        tmp_req: main_models.ListAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAiGenerationWithSuperResolutionJobResponse:
+        tmp_req.validate()
+        request = main_models.ListAiGenerationWithSuperResolutionJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.statuses):
+            request.statuses_shrink = Utils.array_to_string_with_specified_style(tmp_req.statuses, 'Statuses', 'json')
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.statuses_shrink):
+            query['Statuses'] = request.statuses_shrink
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAiGenerationWithSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_ai_generation_with_super_resolution_job_with_options_async(
+        self,
+        tmp_req: main_models.ListAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListAiGenerationWithSuperResolutionJobResponse:
+        tmp_req.validate()
+        request = main_models.ListAiGenerationWithSuperResolutionJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.statuses):
+            request.statuses_shrink = Utils.array_to_string_with_specified_style(tmp_req.statuses, 'Statuses', 'json')
+        query = {}
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.statuses_shrink):
+            query['Statuses'] = request.statuses_shrink
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListAiGenerationWithSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_ai_generation_with_super_resolution_job(
+        self,
+        request: main_models.ListAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.ListAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.list_ai_generation_with_super_resolution_job_with_options(request, runtime)
+
+    async def list_ai_generation_with_super_resolution_job_async(
+        self,
+        request: main_models.ListAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.ListAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.list_ai_generation_with_super_resolution_job_with_options_async(request, runtime)
+
     def list_video_auto_flip_job_with_options(
         self,
         request: main_models.ListVideoAutoFlipJobRequest,
@@ -499,6 +760,214 @@ class Client(OpenApiClient):
     ) -> main_models.ListVideoAutoFlipJobResponse:
         runtime = RuntimeOptions()
         return await self.list_video_auto_flip_job_with_options_async(request, runtime)
+
+    def list_video_super_resolution_job_with_options(
+        self,
+        request: main_models.ListVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVideoSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_video_super_resolution_job_with_options_async(
+        self,
+        request: main_models.ListVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.team_id):
+            query['TeamId'] = request.team_id
+        if not DaraCore.is_null(request.yike_lang):
+            query['YikeLang'] = request.yike_lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListVideoSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_video_super_resolution_job(
+        self,
+        request: main_models.ListVideoSuperResolutionJobRequest,
+    ) -> main_models.ListVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.list_video_super_resolution_job_with_options(request, runtime)
+
+    async def list_video_super_resolution_job_async(
+        self,
+        request: main_models.ListVideoSuperResolutionJobRequest,
+    ) -> main_models.ListVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.list_video_super_resolution_job_with_options_async(request, runtime)
+
+    def submit_ai_generation_with_super_resolution_job_with_options(
+        self,
+        tmp_req: main_models.SubmitAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAiGenerationWithSuperResolutionJobResponse:
+        tmp_req.validate()
+        request = main_models.SubmitAiGenerationWithSuperResolutionJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input_assets):
+            request.input_assets_shrink = Utils.array_to_string_with_specified_style(tmp_req.input_assets, 'InputAssets', 'json')
+        if not DaraCore.is_null(tmp_req.job_params):
+            request.job_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_params, 'JobParams', 'json')
+        if not DaraCore.is_null(tmp_req.super_resolution):
+            request.super_resolution_shrink = Utils.array_to_string_with_specified_style(tmp_req.super_resolution, 'SuperResolution', 'json')
+        query = {}
+        if not DaraCore.is_null(request.aspect_ratio):
+            query['AspectRatio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.duration):
+            query['Duration'] = request.duration
+        if not DaraCore.is_null(request.input_assets_shrink):
+            query['InputAssets'] = request.input_assets_shrink
+        if not DaraCore.is_null(request.job_params_shrink):
+            query['JobParams'] = request.job_params_shrink
+        if not DaraCore.is_null(request.job_type):
+            query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.super_resolution_shrink):
+            query['SuperResolution'] = request.super_resolution_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAiGenerationWithSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_ai_generation_with_super_resolution_job_with_options_async(
+        self,
+        tmp_req: main_models.SubmitAiGenerationWithSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitAiGenerationWithSuperResolutionJobResponse:
+        tmp_req.validate()
+        request = main_models.SubmitAiGenerationWithSuperResolutionJobShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input_assets):
+            request.input_assets_shrink = Utils.array_to_string_with_specified_style(tmp_req.input_assets, 'InputAssets', 'json')
+        if not DaraCore.is_null(tmp_req.job_params):
+            request.job_params_shrink = Utils.array_to_string_with_specified_style(tmp_req.job_params, 'JobParams', 'json')
+        if not DaraCore.is_null(tmp_req.super_resolution):
+            request.super_resolution_shrink = Utils.array_to_string_with_specified_style(tmp_req.super_resolution, 'SuperResolution', 'json')
+        query = {}
+        if not DaraCore.is_null(request.aspect_ratio):
+            query['AspectRatio'] = request.aspect_ratio
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.duration):
+            query['Duration'] = request.duration
+        if not DaraCore.is_null(request.input_assets_shrink):
+            query['InputAssets'] = request.input_assets_shrink
+        if not DaraCore.is_null(request.job_params_shrink):
+            query['JobParams'] = request.job_params_shrink
+        if not DaraCore.is_null(request.job_type):
+            query['JobType'] = request.job_type
+        if not DaraCore.is_null(request.model):
+            query['Model'] = request.model
+        if not DaraCore.is_null(request.prompt):
+            query['Prompt'] = request.prompt
+        if not DaraCore.is_null(request.resolution):
+            query['Resolution'] = request.resolution
+        if not DaraCore.is_null(request.super_resolution_shrink):
+            query['SuperResolution'] = request.super_resolution_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitAiGenerationWithSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitAiGenerationWithSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_ai_generation_with_super_resolution_job(
+        self,
+        request: main_models.SubmitAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.SubmitAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.submit_ai_generation_with_super_resolution_job_with_options(request, runtime)
+
+    async def submit_ai_generation_with_super_resolution_job_async(
+        self,
+        request: main_models.SubmitAiGenerationWithSuperResolutionJobRequest,
+    ) -> main_models.SubmitAiGenerationWithSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_ai_generation_with_super_resolution_job_with_options_async(request, runtime)
 
     def submit_video_auto_flip_job_with_options(
         self,
@@ -585,3 +1054,93 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitVideoAutoFlipJobResponse:
         runtime = RuntimeOptions()
         return await self.submit_video_auto_flip_job_with_options_async(request, runtime)
+
+    def submit_video_super_resolution_job_with_options(
+        self,
+        request: main_models.SubmitVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.algo_type):
+            query['AlgoType'] = request.algo_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.media_id):
+            query['MediaId'] = request.media_id
+        if not DaraCore.is_null(request.strength):
+            query['Strength'] = request.strength
+        if not DaraCore.is_null(request.target_resolution):
+            query['TargetResolution'] = request.target_resolution
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitVideoSuperResolutionJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_video_super_resolution_job_with_options_async(
+        self,
+        request: main_models.SubmitVideoSuperResolutionJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitVideoSuperResolutionJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.algo_type):
+            query['AlgoType'] = request.algo_type
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.media_id):
+            query['MediaId'] = request.media_id
+        if not DaraCore.is_null(request.strength):
+            query['Strength'] = request.strength
+        if not DaraCore.is_null(request.target_resolution):
+            query['TargetResolution'] = request.target_resolution
+        if not DaraCore.is_null(request.user_data):
+            query['UserData'] = request.user_data
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitVideoSuperResolutionJob',
+            version = '2026-10-22',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitVideoSuperResolutionJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_video_super_resolution_job(
+        self,
+        request: main_models.SubmitVideoSuperResolutionJobRequest,
+    ) -> main_models.SubmitVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return self.submit_video_super_resolution_job_with_options(request, runtime)
+
+    async def submit_video_super_resolution_job_async(
+        self,
+        request: main_models.SubmitVideoSuperResolutionJobRequest,
+    ) -> main_models.SubmitVideoSuperResolutionJobResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_video_super_resolution_job_with_options_async(request, runtime)

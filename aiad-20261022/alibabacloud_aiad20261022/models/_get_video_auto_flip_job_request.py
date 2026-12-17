@@ -10,11 +10,11 @@ class GetVideoAutoFlipJobRequest(DaraModel):
         job_id: str = None,
         yike_lang: str = None,
     ):
-        # Submit 返回的任务 ID，不能为空白或含控制字符。
+        # The task ID returned by the Submit operation. The ID cannot be empty or contain control characters. It must be 1 to 64 characters in length.
         # 
         # This parameter is required.
         self.job_id = job_id
-        # 可选的展示错误语言，例如 zh-CN、en-US；只影响展示文案，不改变错误码或任务状态。
+        # The optional language for displaying error messages, such as zh-CN or en-US. This parameter only affects the displayed text and does not change the error code or task status.
         self.yike_lang = yike_lang
 
     def validate(self):

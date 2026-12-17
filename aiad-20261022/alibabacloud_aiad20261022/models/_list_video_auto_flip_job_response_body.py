@@ -17,27 +17,27 @@ class ListVideoAutoFlipJobResponseBody(DaraModel):
         success: bool = None,
         total: int = None,
     ):
-        # 当前页任务，按创建时间倒序；无数据返回空数组。
+        # The tasks on the current page, sorted in descending order of creation time. If no data is found, an empty array is returned.
         # 
         # This parameter is required.
         self.jobs = jobs
-        # 本次查询页码。
+        # The current page number. Pages start from 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # 本次查询每页数量。
+        # The number of entries returned per page.
         # 
         # This parameter is required.
         self.page_size = page_size
-        # 本次请求 ID，由平台生成并由后端回填。
+        # The ID of the request.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # 成功响应固定为 true
+        # Indicates whether the request is successful. A value of true indicates success.
         # 
         # This parameter is required.
         self.success = success
-        # 匹配条件的任务总数。
+        # The total number of tasks that match the query conditions.
         # 
         # This parameter is required.
         self.total = total
@@ -118,53 +118,53 @@ class ListVideoAutoFlipJobResponseBodyJobs(DaraModel):
         status: str = None,
         user_data: str = None,
     ):
-        # 当前任务步骤。
+        # The current task step of the node.
         # 
         # This parameter is required.
         self.current_step = current_step
-        # 仅 FAILED 时有值，可向用户展示，语言由本次查询的 YikeLang 决定。
+        # The error message that can be displayed to users. This parameter has a value only when the task status is FAILED. The language is determined by the YikeLang parameter in the current query.
         self.display_error_message = display_error_message
-        # 仅 FAILED 时有值，为任务错误码；不是请求级错误映射的根 ErrorCode。
+        # The error code returned when the task fails.
         self.error_code = error_code
-        # 仅 FAILED 时有值，任务失败的英文公共描述。
+        # The common English description of the task failure. This parameter has a value only when the task status is FAILED.
         self.error_message = error_message
-        # 创建时间，ISO-8601 UTC 字符串。
+        # The creation time in ISO 8601 format.
         # 
         # This parameter is required.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_create_time = gmt_create_time
-        # 最近修改时间，ISO-8601 UTC 字符串。
+        # The last update time in ISO 8601 format.
         # 
         # This parameter is required.
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # 任务业务 ID，由提交接口返回。
+        # The business ID of the task, which is returned by the submit operation.
         # 
         # This parameter is required.
         self.job_id = job_id
-        # 提交任务时的源视频媒资 ID。
+        # The media asset ID of the source video when the task is submitted.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # 输出视频高度（像素），必填正整数；无默认值。不限于竖屏或 9:16 比例。
+        # The height of the output video, in pixels. This parameter is required and must be a positive integer. No default value is provided. The value is not limited to portrait mode or a 9:16 aspect ratio.
         # 
         # This parameter is required.
         self.output_height = output_height
-        # 输出视频宽度（像素），必填正整数；无默认值。比例和实际处理能力由下游决定。
+        # The width of the output video, in pixels. This parameter is required and must be a positive integer. No default value is provided.
         # 
         # This parameter is required.
         self.output_width = output_width
-        # 仅 Status=FINISHED 时有值，其余为 null。
+        # The task result. This parameter has a value only when Status is FINISHED. Otherwise, the value is null.
         self.result = result
-        # 仅 FAILED 时有值，true 表示临时性错误；需要重做时换新的 ClientToken 提交，同 token 不复活任务。
+        # Indicates whether the task can be retried. This parameter is provided when the task fails. A value of true indicates that the task can be resubmitted. To re-execute the task, you must use a new ClientToken.
         self.retryable = retryable
-        # 业务任务状态。FINISHED 为成功，FAILED 为失败；查询成功不代表任务已成功。
+        # The business status of the task. A value of FINISHED indicates success, and a value of FAILED indicates failure. A successful query does not mean that the task is successful. Valid values: CREATED, EXECUTING, FINISHED, and FAILED.
         # 
         # This parameter is required.
         self.status = status
-        # 提交时保存的自定义 JSON 字符串，未传为 null。
+        # The custom JSON string saved when the task is submitted. If this parameter is not specified, the value is null.
         self.user_data = user_data
 
     def validate(self):
@@ -273,11 +273,11 @@ class ListVideoAutoFlipJobResponseBodyJobsResult(DaraModel):
         media_id: str = None,
         media_url: str = None,
     ):
-        # 产物视频的新媒资 ID；作为产物持久标识保存。
+        # The new media asset ID of the output video. This ID is saved as a persistent identifier for the output.
         # 
         # This parameter is required.
         self.media_id = media_id
-        # 产物播放/下载签名 URL，每次查询从媒资服务获取。不要持久化；媒资不可用或地址查询失败时为 null，可稍后重查或通过 MediaId 查询。
+        # The temporary playback or download URL of the output. If the media asset is temporarily unavailable, you can query it later by using MediaId.
         self.media_url = media_url
 
     def validate(self):

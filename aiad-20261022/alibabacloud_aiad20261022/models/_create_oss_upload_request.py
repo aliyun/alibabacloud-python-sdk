@@ -12,17 +12,17 @@ class CreateOssUploadRequest(DaraModel):
         file_name: str = None,
         file_type: str = None,
     ):
-        # 幂等提交键；同一次逻辑请求重试保持不变，新请求换新值。具体必填性见本行。
+        # The client token that is used to ensure idempotence. Keep the same value for retries of the same logical request, and use a new value for a new request. The value can be up to 128 characters in length.
         self.client_token = client_token
-        # 扩展名，按配置白名单校验，可使用 .png / .mp4 等。
+        # The file name extension, such as `.png` or `.mp4`.
         # 
         # This parameter is required.
         self.file_ext = file_ext
-        # 文件名；媒资查询结果中为可下载名称。
+        # The name of the file to be uploaded. The value can be up to 256 characters in length.
         # 
         # This parameter is required.
         self.file_name = file_name
-        # 业务用途标记，非空且最长 64 字符；不是 MIME Type 枚举。
+        # The business purpose tag of the file. The value must be 1 to 64 characters in length.
         # 
         # This parameter is required.
         self.file_type = file_type

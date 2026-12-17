@@ -9,7 +9,7 @@ class GetMediaInfoRequest(DaraModel):
         self,
         media_id: str = None,
     ):
-        # 媒资业务 ID。
+        # The business ID of the media asset.
         # 
         # This parameter is required.
         self.media_id = media_id

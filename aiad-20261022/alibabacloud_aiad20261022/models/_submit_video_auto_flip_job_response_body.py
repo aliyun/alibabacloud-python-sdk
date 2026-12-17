@@ -11,15 +11,15 @@ class SubmitVideoAutoFlipJobResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 已受理的任务 ID。返回 ID 不代表处理完成，请通过 Get/List 查询结果。
+        # The ID of the accepted job. A returned ID does not indicate that processing is complete. Query the result by using the Get or List operation.
         # 
         # This parameter is required.
         self.job_id = job_id
-        # 本次请求 ID，由平台生成并由后端回填。
+        # The ID of the request.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # 成功响应固定为 true
+        # Indicates whether the request is successful. The value is true if the request is successful.
         # 
         # This parameter is required.
         self.success = success

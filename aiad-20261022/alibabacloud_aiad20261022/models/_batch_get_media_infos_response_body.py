@@ -15,15 +15,15 @@ class BatchGetMediaInfosResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # 未能返回详情的媒资 ID 列表。
+        # The IDs of the media assets whose details are not returned in this request. The request can still be successful even if some IDs appear in this list.
         self.ignored_list = ignored_list
-        # 媒资详情列表。
+        # The media assets whose details can be returned, arranged in the relative order of the request. If the same visible media asset is requested multiple times, the corresponding duplicates appear in the result.
         self.media_infos = media_infos
-        # 本次请求标识。
+        # The ID of the request.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # 成功响应固定为 true
+        # Indicates whether the query is successful. If the value is true, some media assets may still be listed in IgnoredList.
         # 
         # This parameter is required.
         self.success = success
@@ -93,35 +93,35 @@ class BatchGetMediaInfosResponseBodyMediaInfos(DaraModel):
         watermark: main_models.BatchGetMediaInfosResponseBodyMediaInfosWatermark = None,
         width: int = None,
     ):
-        # 封面临时访问地址。
+        # The temporary access URL of the media asset cover. This is provided when the media asset status is Normal and a cover exists.
         self.cover_url = cover_url
-        # 创建时间，Unix 毫秒时间戳。 单位毫秒（宽高不在此列）。
+        # The creation time. It is a UNIX timestamp in milliseconds.
         self.creation_time = creation_time
-        # 媒体或灵感时长，毫秒。 单位毫秒（宽高不在此列）。
+        # The duration of the media asset in milliseconds. This can be empty if no duration is available.
         self.duration_ms = duration_ms
-        # 可见动态元数据；默认仅允许的产品字段，不是任意内部元数据。
+        # The additional attributes of the media asset. You can read the asset type through MediaAssetType, such as Image or Video. If this attribute is missing, treat it as a null value.
         self.dynamic_metadata = dynamic_metadata
-        # 文件名；媒资查询结果中为可下载名称。
+        # The recommended file name for downloading, which usually consists of the display title and the file extension.
         self.file_name = file_name
-        # 文件大小，字节。
+        # The file size in bytes.
         self.file_size = file_size
-        # 文件临时访问地址；不要视为永久 URL，失效后重新查询。
+        # The temporary access URL of the media asset file. This is provided only when the media asset status is Normal and an available URL exists. You can query it again after the URL expires.
         self.file_url = file_url
-        # 像素高度；尚未探测完成时可能为空。
+        # The height in pixels. This may be empty if detection is not completed.
         self.height = height
-        # 媒资业务 ID。
+        # The business ID of the media asset.
         self.media_id = media_id
-        # 媒体类型；模型配置使用 image/video，媒资返回值以实际上游为准。
+        # The media type, such as `image` or `video`.
         self.media_type = media_type
-        # 来源类型；取值按对应模块定义。
+        # The source of the media asset. For example, LocalUpload indicates local upload, RemoteImport indicates import by URL, and Generation indicates output from a generation task.
         self.source_type = source_type
-        # 状态；不同模块的枚举见状态说明。
+        # The current status of the media asset. For example, Normal indicates normal, Uploading indicates uploading, Processing indicates processing, and Blocked indicates restricted. For returned media assets that are not in the Normal status, the file URL, cover URL, and watermark information are unavailable.
         self.status = status
-        # 展示标题；媒资改名时不带扩展名。
+        # The display title. The extension is not included when the media asset is renamed.
         self.title = title
-        # 独立水印处理信息。POP 保留外层原始媒资并附带本对象；水印功能关闭或没有映射记录时省略。本对象的成功或失败不改变原任务计费结算。
+        # Returned when the original media asset is available and watermark processing information exists. If the status is PROCESSING, you can query it later. If the status is SUCCESS, you can read the watermarked version. If the status is FAILED, you can view the error message.
         self.watermark = watermark
-        # 像素宽度；尚未探测完成时可能为空。
+        # The width in pixels. This may be empty if detection is not completed.
         self.width = width
 
     def validate(self):
@@ -250,33 +250,33 @@ class BatchGetMediaInfosResponseBodyMediaInfosWatermark(DaraModel):
         title: str = None,
         width: int = None,
     ):
-        # 水印媒资封面地址，可能省略。
+        # The cover URL of the watermarked media asset. This may be omitted.
         self.cover_url = cover_url
-        # 水印失败的展示错误信息。
+        # The display error message for watermark failure.
         self.display_error_message = display_error_message
-        # 时长，毫秒。水印媒资可用且对应信息存在时返回。
+        # The duration of the watermarked version in milliseconds. This is returned when the watermark is available and the duration is obtained.
         self.duration_ms = duration_ms
-        # 水印失败的公共错误码，仅失败时返回。
+        # The common error code for watermark failure. This is returned only when the watermark processing fails.
         self.error_code = error_code
-        # 水印失败的公共英文错误信息。
+        # The common English error message for watermark failure.
         self.error_message = error_message
-        # 水印媒资文件名。
+        # The recommended download file name for the watermarked version. This is returned when the watermarked version is available.
         self.file_name = file_name
-        # 文件大小，字节。水印媒资可用且对应信息存在时返回。
+        # The file size in bytes. This is returned when the watermarked media asset is available and the corresponding information exists.
         self.file_size = file_size
-        # 水印文件临时访问地址，仅可用时返回，失效后重新查询。
+        # The temporary access URL of the watermarked file. This is returned only when it is available. Query it again after it expires.
         self.file_url = file_url
-        # 像素高度。水印媒资可用且对应信息存在时返回。
+        # The height in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
         self.height = height
-        # 水印媒资 ID；仅水印任务成功且原始/水印媒资均可用时返回。
+        # The ID of the watermarked media asset. This is returned only when the watermark task is successful and both the original and watermarked media assets are available.
         self.media_id = media_id
-        # 水印媒资类型，使用媒资服务的返回值。
+        # The media type of the watermarked version.
         self.media_type = media_type
-        # 水印交付状态：PROCESSING 处理中、SUCCESS 可用、FAILED 失败；与外层原始媒资状态独立。
+        # The watermark status. `PROCESSING` indicates that the watermark is being processed, `SUCCESS` indicates that the watermark is available, and `FAILED` indicates that the watermark processing failed.
         self.status = status
-        # 水印媒资展示标题。
+        # The display title of the watermarked media asset.
         self.title = title
-        # 像素宽度。水印媒资可用且对应信息存在时返回。
+        # The width in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
         self.width = width
 
     def validate(self):

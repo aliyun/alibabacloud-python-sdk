@@ -17,27 +17,27 @@ class ConfirmUploadResponseBody(DaraModel):
         success: bool = None,
         upload_record_id: str = None,
     ):
-        # 本次上传目标 Bucket；调用方使用签发结果，不自行指定。
+        # The destination bucket for the current upload.
         self.bucket = bucket
-        # 本次上传目标 OSS Endpoint。
+        # The destination OSS endpoint for the current upload.
         self.endpoint = endpoint
-        # 文件大小，字节。
+        # The file size, in bytes.
         self.file_size = file_size
-        # 媒资业务 ID。
+        # The media asset business ID.
         self.media_id = media_id
-        # 本次上传目标对象键。
+        # The destination object key for the current upload.
         self.object_key = object_key
-        # 本次请求标识。
+        # The ID of the request.
         # 
         # This parameter is required.
         self.request_id = request_id
-        # 状态；不同模块的枚举见状态说明。
+        # The current status.
         self.status = status
-        # POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+        # Indicates whether the request is successful. A value of `true` indicates that the request is successful.
         # 
         # This parameter is required.
         self.success = success
-        # 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+        # The upload record ID, which can be used to confirm the upload or reference the file.
         self.upload_record_id = upload_record_id
 
     def validate(self):
