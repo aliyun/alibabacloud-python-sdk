@@ -17,17 +17,17 @@ class DescribeResolverEndpointsResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The endpoints.
+        # The list of endpoints.
         self.endpoints = endpoints
-        # The page number.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
         # The total number of endpoints.
         self.total_items = total_items
-        # The total number of pages returned.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):
@@ -105,38 +105,38 @@ class DescribeResolverEndpointsResponseBodyEndpoints(DaraModel):
         vpc_region_id: str = None,
         vpc_region_name: str = None,
     ):
-        # The time when the endpoint was created.
+        # The creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
-        # The time when the endpoint was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The endpoint ID.
+        # The ID of the endpoint.
         self.id = id
-        # The source IP addresses of outbound traffic.
+        # The list of source IP addresses for outbound traffic.
         self.ip_configs = ip_configs
         # The name of the endpoint.
         self.name = name
         # The ID of the security group.
         self.security_group_id = security_group_id
-        # The state of the endpoint that you queried. Valid values:
+        # The status of the endpoint. Valid values:
         # 
-        # *   SUCCESS: The endpoint works as expected.
-        # *   INIT: The endpoint is being created.
-        # *   FAILED: The endpoint failed to be created.
-        # *   CHANGE_INIT: The endpoint is being modified.
-        # *   CHANGE_FAILED: The endpoint failed to be modified.
-        # *   EXCEPTION: The endpoint encountered an exception.
+        # - SUCCESS: Normal.
+        # - INIT: Creating.
+        # - FAILED: Creation failed.
+        # - CHANGE_INIT: Updating.
+        # - CHANGE_FAILED: Update failed.
+        # - EXCEPTION: Abnormal.
         self.status = status
-        # The time when the endpoint was updated.
+        # The update time. Format: yyyy-MM-dd HH:mm:ss.
         self.update_time = update_time
-        # The time when the endpoint was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The ID of the outbound VPC. All outbound Domain Name System (DNS) requests of the resolver are forwarded by this VPC.
+        # The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.
         self.vpc_id = vpc_id
         # The name of the outbound VPC.
         self.vpc_name = vpc_name
         # The region ID of the outbound VPC.
         self.vpc_region_id = vpc_region_id
-        # The name of the region where the VPC resides.
+        # The region name of the outbound VPC.
         self.vpc_region_name = vpc_region_name
 
     def validate(self):
@@ -247,11 +247,11 @@ class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs(DaraModel):
         ip: str = None,
         v_switch_id: str = None,
     ):
-        # The ID of the zone to which the vSwitch belongs.
+        # The zone ID of the vSwitch.
         self.az_id = az_id
-        # The IPv4 CIDR block of the vSwitch.
+        # The subnet mask and IPv4 CIDR block of the vSwitch.
         self.cidr_block = cidr_block
-        # The source IP address of outbound traffic. The IP address must be within the specified CIDR block.
+        # The IP address within the subnet mask range.
         self.ip = ip
         # The vSwitch ID.
         self.v_switch_id = v_switch_id

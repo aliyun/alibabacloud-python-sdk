@@ -12,20 +12,21 @@ class UpdateRecordRemarkRequest(DaraModel):
         record_id: int = None,
         remark: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The ID of the DNS record.
+        # The DNS record ID.
         # 
         # This parameter is required.
         self.record_id = record_id
-        # The description of the DNS record.
+        # The remark. The value can be up to 50 characters in length.
         self.remark = remark
 
     def validate(self):

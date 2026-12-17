@@ -26,20 +26,35 @@ class DescribePvtzStatisticsSummaryRequest(DaraModel):
         statistical_type: str = None,
         zone_name: str = None,
     ):
+        # The sort direction (ASC, DESC).
         self.direction = direction
+        # The domain name.
         self.domain_name = domain_name
+        # The end time (UNIX timestamp).
         self.end_timestamp = end_timestamp
+        # The report on subdomains with sudden increases or decreases in request volume.
         self.grow_type = grow_type
+        # The statistics module.
         self.module = module
+        # The network parameters.
         self.network_params = network_params
+        # The sort field. Sort by fluctuation rate: fluctuation_ratio.
         self.order_by = order_by
+        # The page number of the returned data.
         self.page_number = page_number
+        # The number of entries per page.
         self.page_size = page_size
+        # The statistical period.
         self.period = period
+        # The DNS response code.
         self.rcode = rcode
+        # The service region.
         self.server_region = server_region
+        # The start time (UNIX timestamp).
         self.start_timestamp = start_timestamp
+        # The collection statistics type.
         self.statistical_type = statistical_type
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):
@@ -162,10 +177,17 @@ class DescribePvtzStatisticsSummaryRequestNetworkParams(DaraModel):
         vpc_owner: str = None,
         vpc_type: str = None,
     ):
+        # The region ID.
         self.region_id = region_id
         # VPC ID。
         self.vpc_id = vpc_id
+        # The VPC owner.
         self.vpc_owner = vpc_owner
+        # The VPC type. Valid values:
+        # 
+        # - STANDARD: Standard VPC.
+        # 
+        # - EDS: WUYING Workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

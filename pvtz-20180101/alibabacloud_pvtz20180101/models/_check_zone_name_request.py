@@ -13,12 +13,13 @@ class CheckZoneNameRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
         # The name of the zone. This parameter is required.
         self.zone_name = zone_name

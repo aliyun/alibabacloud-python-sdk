@@ -20,62 +20,62 @@ class AddZoneRecordRequest(DaraModel):
         weight: int = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The DNS request source. Valid values:
+        # The source of the DNS query. Valid values:
         # 
-        # *   default: the default resolution line. The default line is equivalent to a global line. We recommend that you configure a default line to ensure that a DNS record can be returned if no intelligent line is matched.
-        # *   Alibaba Cloud lines: indicate that DNS requests are originated from Alibaba Cloud, including Alibaba Cloud public cloud, Alibaba Finance Cloud, and Alibaba Gov Cloud.
-        # *   Custom lines: You can configure custom lines so that Private DNS can return specific IP addresses for DNS requests that are originated from a specific CIDR block.
+        # - default: The default DNS line, which is equivalent to a global line. We recommend that you configure the default line as a fallback to ensure that a DNS record is returned when no intelligent line is matched.
+        # - Alibaba Cloud line: Indicates that the DNS query originates from Alibaba Cloud, including the public cloud, Finance Cloud, and Gov Cloud.
+        # - Custom line: Allows you to customize internal domain name resolution to return specific IP addresses for DNS queries from a specific CIDR block.
         # 
-        # > 
+        # > - Only domain names in built-in authoritative accelerated zones support adding DNS query source lines.
+        # > - To select the default resolution, enter default. For the Alibaba Cloud line and custom lines, you must enter the specified line code.
         # 
-        # *   Only built-in authoritative acceleration zones support custom lines.
-        # 
-        # *   Set Line to default if you want to choose the default line. Set Line to a specific line code if you want to choose an Alibaba Cloud line or a custom line. Example: aliyun_r_cn-beijing-a.
+        # Example: aliyun_r_cn-beijing-a.
         self.line = line
-        # The priority of the mail exchanger (MX) record. Valid values: **1 to 99**. A smaller value indicates a higher priority.
+        # The priority of the MX record. A smaller value indicates a higher priority. Valid values: **[1,99]**.
         self.priority = priority
-        # The description of the DNS record.
+        # The remark.
         self.remark = remark
-        # The hostname. The hostname is the prefix of the subdomain name for the zone. Example: www, @, \\* (used for wildcard DNS resolution), and mail (used for specifying the mail server that receives emails).
+        # The hostname record. The hostname record is the prefix of the domain name. Common values include www, @, * (wildcard DNS record), and mail (commonly used for email).
         # 
-        # For example, if you want to resolve the domain name @.exmaple.com, you must set Rr to @ instead of leaving Rr empty.
+        # For example, to resolve @.example.com, set the hostname record to @ instead of leaving it empty.
         # 
         # This parameter is required.
         self.rr = rr
-        # The time to live (TTL) period. Valid values: 5, 30, 60, 3600, 43200, and 86400. Unit: seconds. Default value: 60.
+        # The local cache time-to-live (TTL). Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Unit: seconds. Default value: 60.
         self.ttl = ttl
         # The type of the DNS record. Valid values:
         # 
-        # *   **A**: An A record maps a domain name to an IPv4 address in the dotted decimal notation format.
-        # *   **AAAA**: An AAAA record maps a domain name to an IPv6 address.
-        # *   **CNAME**: A canonical name (CNAME) record maps a domain name to another domain name.
-        # *   **TXT**: A text (TXT) record usually serves as a Sender Policy Framework (SPF) record to prevent email spam. The record value of the TXT record can be up to 255 characters in length.
-        # *   **MX**: A mail exchanger (MX) record maps a domain name to the domain name of a mail server.
-        # *   **PTR**: A pointer (PTR) record maps an IP address to a domain name.
-        # *   **SRV**: A service (SRV) record specifies a server that hosts a specific service. Enter a record value in the format of Priority Weight Port Destination domain name. Separate these items with spaces.
+        # - **A**: Maps the domain name to an IPv4 address in dotted-decimal format.
+        # - **AAAA**: Maps the domain name to an IPv6 address.
+        # - **CNAME**: Maps the domain name to another domain name.
+        # - **TXT**: Specifies a text string up to 255 characters in length. It is typically used for Sender Policy Framework (SPF) records to prevent spam.
+        # - **MX**: Maps the domain name to the domain name of a mail server.
+        # - **PTR**: Maps an IP address to a domain name.
+        # - **SRV**: Records the server that provides a specific service. The format is priority weight port target address, with each item separated by a space.
         # 
-        # >  Before you add a PTR record, you must configure a reverse lookup zone. For more information, see [Add PTR records](https://help.aliyun.com/document_detail/2592976.html).
+        # > Before adding a PTR record, you must configure a reverse resolution zone. For more information, see [Reverse resolution and PTR records](https://help.aliyun.com/document_detail/2592976.html).
         # 
         # This parameter is required.
         self.type = type
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
-        # The record value. You need to enter the record value based on the DNS record type.
+        # The record value. Specify the record value based on the DNS record type.
         # 
         # This parameter is required.
         self.value = value
-        # The weight value of the address. You can set a different weight value for each address. This way, addresses are returned based on the weight values for DNS requests. A weight value must be an integer that ranges from 1 to 100. Default value: 1.
+        # The weight value. The value must be an integer from 1 to 100. Default value: 1. You can set different weight values for each address so that DNS queries return addresses based on the weight ratio.
         self.weight = weight
-        # The zone ID. This ID uniquely identifies the zone.
+        # The zone ID, which is the unique identifier of the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id

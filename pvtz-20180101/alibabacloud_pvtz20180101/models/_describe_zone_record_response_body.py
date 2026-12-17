@@ -24,38 +24,37 @@ class DescribeZoneRecordResponseBody(DaraModel):
         weight: int = None,
         zone_id: str = None,
     ):
-        # The time when the DNS record was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The creation time in UTC. Format: yyyy-MM-ddTHH:mmZ.
         self.create_time = create_time
-        # The time when the DNS record was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The resolution line.
+        # The DNS line.
         self.line = line
-        # The priority of the mail exchanger (MX) record.
+        # The priority of the MX record.
         self.priority = priority
         # The ID of the DNS record.
         self.record_id = record_id
-        # The description of the DNS record.
+        # The remark.
         self.remark = remark
         # The request ID.
         self.request_id = request_id
-        # The hostname.
+        # The hostname record.
         self.rr = rr
-        # The state of the DNS record. Valid values:
-        # 
-        # *   **ENABLE**: The DNS record is enabled.
-        # *   **DISABLE**: The DNS record is disabled.
+        # The status of the DNS record. Valid values:
+        # - **ENABLE**: Enabled.                                 
+        # - **DISABLE**: Disabled.
         self.status = status
-        # The time to live (TTL) of the DNS record.
+        # The time-to-live (TTL).
         self.ttl = ttl
         # The type of the DNS record.
         self.type = type
-        # The time when the DNS record was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The update time in UTC. Format: yyyy-MM-ddTHH:mmZ.
         self.update_time = update_time
-        # The time when the DNS record was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
         # The record value.
         self.value = value
-        # The weight value of the DNS record.
+        # The weight of the DNS record.
         self.weight = weight
         # The zone ID.
         self.zone_id = zone_id

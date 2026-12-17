@@ -15,8 +15,9 @@ class UpdateCustomLineRequest(DaraModel):
         line_id: str = None,
         name: str = None,
     ):
+        # The network category. Valid values: INTERNET (public network) and INTRANET (internal network).
         self.dns_category = dns_category
-        # The IPv4 CIDR blocks.
+        # The list of IPv4 CIDR blocks.
         # 
         # This parameter is required.
         self.ipv_4s = ipv_4s

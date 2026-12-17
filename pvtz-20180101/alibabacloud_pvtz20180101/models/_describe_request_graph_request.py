@@ -16,38 +16,38 @@ class DescribeRequestGraphRequest(DaraModel):
         vpc_id: str = None,
         zone_id: str = None,
     ):
-        # The business ID. BizId is specified together with BizType.
+        # The data ID. This parameter is used together with BizType:
         # 
-        # *   If you set BizType to AUTH_ZONE, set BizId to a zone ID.
-        # *   If you set BizType to RESOLVER_RULE, set BizId to the ID of a forwarding rule.
+        # - If BizType is set to AUTH_ZONE, set this parameter to the zone ID.
+        # - If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.
         self.biz_id = biz_id
         # The business type. Valid values:
         # 
-        # *   AUTH_ZONE: authoritative zone
-        # *   RESOLVER_RULE: forwarding rule
+        # - AUTH_ZONE: Authoritative zone.
+        # - RESOLVER_RULE: Forwarding rule.
         self.biz_type = biz_type
-        # The end of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time (timestamp).
         # 
         # This parameter is required.
         self.end_timestamp = end_timestamp
-        # The language of the response. Valid values:
+        # The language of the returned values. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The beginning of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time (timestamp).
         # 
         # This parameter is required.
         self.start_timestamp = start_timestamp
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
-        # The ID of the virtual private cloud (VPC).
+        # The VPC ID.
         self.vpc_id = vpc_id
         # The zone ID.
-        # 
-        # >  To query the number of DNS requests for a zone, you can specify ZoneId or BizType and BizId.
+        # >When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.
         self.zone_id = zone_id
 
     def validate(self):

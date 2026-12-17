@@ -15,12 +15,19 @@ class DescribeIntranetUserCanAnalysisVpcsRequest(DaraModel):
         vpc_owner: int = None,
         vpc_type: str = None,
     ):
+        # The query type.
         self.network_type = network_type
+        # The current page number of the returned data.
         self.page_number = page_number
+        # The page size.
         self.page_size = page_size
+        # The query level, such as a specific VPC under an account.
         self.query_tree_level = query_tree_level
+        # The region ID, returned when the query level is region.
         self.region_id = region_id
+        # The VPC owner.
         self.vpc_owner = vpc_owner
+        # The VPC type, returned when the query level is VPC type.
         self.vpc_type = vpc_type
 
     def validate(self):

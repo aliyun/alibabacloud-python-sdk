@@ -16,8 +16,9 @@ class BindResolverRuleVpcRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
@@ -25,7 +26,7 @@ class BindResolverRuleVpcRequest(DaraModel):
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # The VPCs that you want to associate with the forwarding rule.
+        # The list of VPCs to associate.
         self.vpc = vpc
 
     def validate(self):
@@ -81,8 +82,9 @@ class BindResolverRuleVpcRequestVpc(DaraModel):
         self.vpc_id = vpc_id
         # The VPC type. Valid values:
         # 
-        # *   STANDARD: standard VPC
-        # *   EDS: Elastic Desktop Service (EDS) workspace VPC
+        # - STANDARD: standard VPC.
+        # 
+        # - EDS: Elastic Desktop Service workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

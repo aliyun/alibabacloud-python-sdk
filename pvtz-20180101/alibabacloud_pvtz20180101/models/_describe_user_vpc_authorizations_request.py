@@ -12,16 +12,15 @@ class DescribeUserVpcAuthorizationsRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The authorization scope. Valid values:
-        # 
-        # *   NORMAL: general authorization
-        # *   CLOUD_PRODUCT: cloud service-related authorization
+        # The authorization type. Valid values:
+        # - NORMAL: Regular authorization.
+        # - CLOUD_PRODUCT: Cloud service authorization.
         self.auth_type = auth_type
-        # The ID of the Alibaba Cloud account to which the permissions on the resources are granted.
+        # The ID of the Alibaba Cloud account to which the authorized resources belong.
         self.authorized_user_id = authorized_user_id
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.
         self.page_size = page_size
 
     def validate(self):

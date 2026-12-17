@@ -17,23 +17,24 @@ class UpdateSyncEcsHostTaskRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The regions to be synchronized.
+        # The list of regions to synchronize.
         # 
         # This parameter is required.
         self.region = region
-        # The state of the hostname synchronization task. Valid values:
+        # The status of the hostname synchronization task. Valid values:
         # 
-        # *   ON: The task is started.
-        # *   OFF: The task is ended.
+        # - ON: Enabled.
+        # - OFF: Disabled.
         # 
         # This parameter is required.
         self.status = status
-        # The zone ID. This ID uniquely identifies the zone.
+        # The zone ID.
         # 
         # This parameter is required.
         self.zone_id = zone_id
@@ -92,7 +93,7 @@ class UpdateSyncEcsHostTaskRequestRegion(DaraModel):
     ):
         # The region ID.
         self.region_id = region_id
-        # The user ID to which the region belongs. This parameter is used in cross-account synchronization scenarios.
+        # The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.
         self.user_id = user_id
 
     def validate(self):

@@ -10,9 +10,9 @@ class UpdateRecordRemarkResponseBody(DaraModel):
         record_id: int = None,
         request_id: str = None,
     ):
-        # The ID of the DNS record.
+        # The DNS record ID.
         self.record_id = record_id
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -17,11 +17,23 @@ class DescribePvtzStatisticsZoneOverviewRequest(DaraModel):
         overview_period: str = None,
         server_region: str = None,
     ):
+        # The supported language. Valid values:
+        # 
+        # - zh-CN: Chinese
+        # - en-US: English
+        # 
+        # Default value: en-US.
+        # >This parameter takes precedence over Lang.
         self.accept_language = accept_language
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
         self.client_token = client_token
+        # The statistics module.
         self.module = module
+        # The network parameters.
         self.network_params = network_params
+        # The statistical period.
         self.overview_period = overview_period
+        # The service region.
         self.server_region = server_region
 
     def validate(self):
@@ -90,10 +102,17 @@ class DescribePvtzStatisticsZoneOverviewRequestNetworkParams(DaraModel):
         vpc_owner: str = None,
         vpc_type: str = None,
     ):
+        # The region ID of the VPC.
         self.region_id = region_id
         # VPC ID。
         self.vpc_id = vpc_id
+        # The VPC owner.
         self.vpc_owner = vpc_owner
+        # The VPC type. Valid values:
+        # 
+        # - STANDARD: standard VPC.
+        # 
+        # - EDS: Wuying Workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

@@ -12,7 +12,7 @@ class AddResolverEndpointResponseBody(DaraModel):
     ):
         # The endpoint ID.
         self.endpoint_id = endpoint_id
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

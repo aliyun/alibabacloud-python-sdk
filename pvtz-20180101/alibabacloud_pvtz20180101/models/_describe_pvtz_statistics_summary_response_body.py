@@ -17,12 +17,17 @@ class DescribePvtzStatisticsSummaryResponseBody(DaraModel):
         total_page: int = None,
         total_size: int = None,
     ):
+        # The current page number.
         self.cur_page = cur_page
+        # The pagination data.
         self.page_data = page_data
+        # The number of entries per page for paging. Maximum value: **100**. Default value: **10**.
         self.page_size = page_size
         # Id of the request
         self.request_id = request_id
+        # The total number of pages.
         self.total_page = total_page
+        # The total number of entries.
         self.total_size = total_size
 
     def validate(self):
@@ -105,24 +110,43 @@ class DescribePvtzStatisticsSummaryResponseBodyPageData(DaraModel):
         zone_id: str = None,
         zone_name: str = None,
     ):
+        # The start time of the current period (the 0th second of the minute).
         self.aggr_timestamp = aggr_timestamp
+        # The total number of tasks.
         self.count = count
+        # The domain name.
         self.domain_name = domain_name
+        # The fluctuation rate.
         self.fluctuation_value = fluctuation_value
+        # The average resolution latency, in ms.
         self.latency = latency
+        # The resolution line.
         self.line = line
+        # The statistics module.
         self.module = module
+        # The value of the previous period.
         self.previous_count = previous_count
+        # The protocol type.
         self.protocol = protocol
+        # The request record type.
         self.qtype = qtype
+        # The success rate or ratio.
         self.ratio = ratio
+        # The DNS response code.
         self.rcode = rcode
+        # The request source IP address.
         self.source_ip = source_ip
+        # The ISP of the request source.
         self.source_isp = source_isp
+        # The source region of the product.
         self.source_region = source_region
         # VPC ID。
         self.vpc_id = vpc_id
+        # The zone ID. Whether this parameter is empty:<br>
+        # - If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br>
+        # - If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.
         self.zone_id = zone_id
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):

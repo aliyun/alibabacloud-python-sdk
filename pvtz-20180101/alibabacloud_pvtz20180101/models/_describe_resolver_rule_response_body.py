@@ -25,34 +25,35 @@ class DescribeResolverRuleResponseBody(DaraModel):
         update_timestamp: int = None,
         zone_name: str = None,
     ):
+        # The list of associated self-managed DNS clusters.
         self.bind_edge_dns_clusters = bind_edge_dns_clusters
-        # The virtual private clouds (VPCs) that are associated with the forwarding rule.
+        # The list of VPCs associated with the forwarding rule.
         self.bind_vpcs = bind_vpcs
-        # The time when the forwarding rule was created.
+        # The creation time. The format is yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
-        # The time when the forwarding rule was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The endpoint ID.
+        # The ID of the endpoint.
         self.endpoint_id = endpoint_id
-        # The endpoint name.
+        # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # The destination IP addresses.
+        # The list of destination IP addresses.
         self.forward_ips = forward_ips
         # The ID of the forwarding rule.
         self.id = id
         # The name of the forwarding rule.
         self.name = name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The type of the forwarding rule. Valid value:
+        # The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:
         # 
-        # OUTBOUND: outbound forwarding rule. This type of rule forwards Domain Name System (DNS) requests to one or more external IP addresses.
+        # OUTBOUND: forwards traffic to external IP addresses.
         self.type = type
-        # The time when the forwarding rule was updated.
+        # The update time. The format is yyyy-MM-dd HH:mm:ss.
         self.update_time = update_time
-        # The time when the forwarding rule was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The name of the forward zone.
+        # The name of the forwarding zone.
         self.zone_name = zone_name
 
     def validate(self):
@@ -187,7 +188,7 @@ class DescribeResolverRuleResponseBodyForwardIps(DaraModel):
     ):
         # The destination IP address.
         self.ip = ip
-        # The port number.
+        # The destination port number.
         self.port = port
 
     def validate(self):
@@ -226,20 +227,21 @@ class DescribeResolverRuleResponseBodyBindVpcs(DaraModel):
         vpc_type: str = None,
         vpc_user_id: str = None,
     ):
-        # The region ID.
+        # The ID of the region.
         self.region_id = region_id
-        # The region name.
+        # The name of the region.
         self.region_name = region_name
         # The VPC ID.
         self.vpc_id = vpc_id
-        # The VPC name.
+        # The name of the VPC.
         self.vpc_name = vpc_name
-        # The VPC type. Valid values:
+        # The type of the VPC. Valid values:
         # 
-        # *   STANDARD: standard VPC
-        # *   EDS: Elastic Desktop Service (EDS) workspace VPC
+        # - STANDARD: standard VPC.
+        # 
+        # - EDS: Elastic Desktop Service (EDS) workspace VPC.
         self.vpc_type = vpc_type
-        # The ID of the user to which the VPC belongs.
+        # The ID of the VPC owner.
         self.vpc_user_id = vpc_user_id
 
     def validate(self):
@@ -299,8 +301,11 @@ class DescribeResolverRuleResponseBodyBindEdgeDnsClusters(DaraModel):
         cluster_name: str = None,
         cluster_user_id: int = None,
     ):
+        # The ID of the self-managed DNS cluster.
         self.cluster_id = cluster_id
+        # The name of the self-managed DNS cluster.
         self.cluster_name = cluster_name
+        # The ID of the owner of the self-managed DNS cluster.
         self.cluster_user_id = cluster_user_id
 
     def validate(self):

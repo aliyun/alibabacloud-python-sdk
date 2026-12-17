@@ -13,7 +13,7 @@ class DescribeZoneVpcTreeResponseBody(DaraModel):
         request_id: str = None,
         zones: main_models.DescribeZoneVpcTreeResponseBodyZones = None,
     ):
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
         self.zones = zones
 

@@ -11,6 +11,7 @@ class DescribePvtzStatisticsGlobalOverviewResponseBody(DaraModel):
         data: main_models.DescribePvtzStatisticsGlobalOverviewResponseBodyData = None,
         request_id: str = None,
     ):
+        # The statistics result.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -53,11 +54,17 @@ class DescribePvtzStatisticsGlobalOverviewResponseBodyData(DaraModel):
         total_resolve_count: int = None,
         total_resolve_count_trend: int = None,
     ):
+        # The average resolution latency across all VPCs that have network traffic analysis enabled. The average resolution latency is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query request to when it generates and returns a resolution response.
         self.avg_resolve_latency = avg_resolve_latency
+        # The trend of the average resolution latency across all VPCs that have network traffic analysis enabled.
         self.avg_resolve_latency_trend = avg_resolve_latency_trend
+        # The average resolution success rate across all VPCs that have network traffic analysis enabled.
         self.avg_success_ratio = avg_success_ratio
+        # The trend of the average resolution success rate across all VPCs that have network traffic analysis enabled.
         self.avg_success_ratio_trend = avg_success_ratio_trend
+        # The total number of DNS resolutions across all VPCs that have network traffic analysis enabled.
         self.total_resolve_count = total_resolve_count
+        # The trend of DNS resolution volume across all VPCs that have network traffic analysis enabled.
         self.total_resolve_count_trend = total_resolve_count_trend
 
     def validate(self):

@@ -12,7 +12,7 @@ class UpdateCustomLineResponseBody(DaraModel):
     ):
         # The unique ID of the custom line.
         self.line_id = line_id
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

@@ -12,10 +12,11 @@ class DescribeZoneVpcTreeRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
         # 
-        # Default value: en.
+        # - en: English.
+        # 
+        # Default value: en
         self.lang = lang
         # The IP address of the client.
         self.user_client_ip = user_client_ip

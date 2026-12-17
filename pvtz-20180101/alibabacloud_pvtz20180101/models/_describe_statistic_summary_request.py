@@ -12,12 +12,13 @@ class DescribeStatisticSummaryRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The IP address of the client.
+        # The user\"s IP address.
         self.user_client_ip = user_client_ip
 
     def validate(self):

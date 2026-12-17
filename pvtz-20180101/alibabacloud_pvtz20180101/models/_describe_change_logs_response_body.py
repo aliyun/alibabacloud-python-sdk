@@ -18,15 +18,15 @@ class DescribeChangeLogsResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.change_logs = change_logs
-        # The page number.
+        # The current page number of the returned data.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of log entries.
         self.total_items = total_items
-        # The total number of pages returned.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):

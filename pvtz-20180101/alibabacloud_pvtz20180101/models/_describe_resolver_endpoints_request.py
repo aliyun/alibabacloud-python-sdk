@@ -14,31 +14,32 @@ class DescribeResolverEndpointsRequest(DaraModel):
         status: str = None,
         vpc_region_id: str = None,
     ):
-        # The keyword of the endpoint name, which is used for fuzzy searches.
+        # The keyword of the endpoint name. Fuzzy match is supported.
         self.keyword = keyword
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The page number. Pages start from page 1. Default value: 1.
+        # The paging settings for the page number in a paged query. The starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # The paging settings for the data volume per page in a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The state of the endpoint that you want to query. Valid values:
+        # The status of the endpoint. Valid values:
         # 
-        # *   SUCCESS: The endpoint works as expected.
-        # *   INIT: The endpoint is being created.
-        # *   FAILED: The endpoint failed to be created.
-        # *   CHANGE_INIT: The endpoint is being modified.
-        # *   CHANGE_FAILED: The endpoint failed to be modified.
-        # *   EXCEPTION: The endpoint encountered an exception.
+        # - SUCCESS: Normal.
+        # - INIT: Creating.
+        # - FAILED: Creation failed.
+        # - CHANGE_INIT: Updating.
+        # - CHANGE_FAILED: Update failed.
+        # - EXCEPTION: Abnormal.
         # 
-        # >  If you do not specify this parameter, endpoints in all states are returned.
+        # >If this parameter is not specified, all endpoints are queried. If this parameter is specified, only endpoints in the specified status are queried.
         self.status = status
-        # The region ID of the outbound virtual private cloud (VPC).
+        # The region ID of the outbound VPC.
         self.vpc_region_id = vpc_region_id
 
     def validate(self):

@@ -17,17 +17,17 @@ class DescribeUserVpcAuthorizationsResponseBody(DaraModel):
         total_pages: int = None,
         users: List[main_models.DescribeUserVpcAuthorizationsResponseBodyUsers] = None,
     ):
-        # The page number.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of authorizations.
         self.total_items = total_items
-        # The total number of returned pages.
+        # The total number of pages returned.
         self.total_pages = total_pages
-        # The Alibaba Cloud accounts to which the permissions on the resources are granted.
+        # The information about the Alibaba Cloud accounts to which the authorized resources belong.
         self.users = users
 
     def validate(self):
@@ -97,18 +97,17 @@ class DescribeUserVpcAuthorizationsResponseBodyUsers(DaraModel):
         create_time: str = None,
         create_timestamp: int = None,
     ):
-        # The authorization scope. Valid values:
-        # 
-        # *   NORMAL: general authorization
-        # *   CLOUD_PRODUCT: cloud service-related authorization
+        # The authorization type. Valid values:
+        # - NORMAL: Regular authorization.
+        # - CLOUD_PRODUCT: Cloud service authorization.
         self.auth_type = auth_type
-        # The name of the Alibaba Cloud account to which the permissions on the resources are granted.
+        # The name of the Alibaba Cloud account to which the authorized resources belong.
         self.authorized_aliyun_id = authorized_aliyun_id
-        # The ID of the Alibaba Cloud account to which the permissions on the resources are granted.
+        # The ID of the Alibaba Cloud account to which the authorized resources belong.
         self.authorized_user_id = authorized_user_id
-        # The time when the authorization was performed. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
-        # The time when the authorization was performed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
 
     def validate(self):

@@ -16,13 +16,13 @@ class DescribeTagsResponseBody(DaraModel):
         tags: List[main_models.DescribeTagsResponseBodyTags] = None,
         total_count: int = None,
     ):
-        # The page number.
+        # The returned page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The tags added to the resources.
+        # The list of resource tags.
         self.tags = tags
         # The total number of entries returned.
         self.total_count = total_count
@@ -85,9 +85,9 @@ class DescribeTagsResponseBodyTags(DaraModel):
         key: str = None,
         values: List[str] = None,
     ):
-        # The key of tag N added to the resource.
+        # The tag key of the resource.
         self.key = key
-        # The values of tags added to the resources.
+        # The list of tag values.
         self.values = values
 
     def validate(self):

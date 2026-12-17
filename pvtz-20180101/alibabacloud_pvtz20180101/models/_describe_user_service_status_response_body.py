@@ -10,14 +10,17 @@ class DescribeUserServiceStatusResponseBody(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # Current user\\"s service status:
+        # The service status of the current user:
         # 
-        # *  **CLOSED**: Not activated
-        # *  **OPENED**: Activated
-        # *  **IN_DEBT**: Overdue payment
-        # *  **IN_DEBT_OVER_DUE**: Payment overdue
+        # - **CLOSED**: The service is not activated.
+        # 
+        # - **OPENED**: The service is activated.
+        # 
+        # - **IN_DEBT**: The service has an overdue payment.
+        # 
+        # - **IN_DEBT_OVER_DUE**: The service is suspended due to an overdue payment.
         self.status = status
 
     def validate(self):

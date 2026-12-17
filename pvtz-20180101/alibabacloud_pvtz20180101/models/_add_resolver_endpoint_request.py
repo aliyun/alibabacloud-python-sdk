@@ -17,36 +17,37 @@ class AddResolverEndpointRequest(DaraModel):
         vpc_id: str = None,
         vpc_region_id: str = None,
     ):
-        # The source IP addresses of outbound traffic. You must add two to six source IP addresses.
+        # The list of source IP addresses for outbound traffic. You must add at least 2 and at most 6 IP addresses.
         # 
-        # >  You must add at least two source IP addresses for outbound traffic to ensure high availability. We recommend that you add two IP addresses that reside in different zones. You can add up to six source IP addresses.
+        # > To ensure high availability, an outbound endpoint requires at least two outbound source IP addresses. Assign these two IP addresses to different zones. You can add up to six outbound source IP addresses for an outbound endpoint.
         # 
         # This parameter is required.
         self.ip_config = ip_config
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The endpoint name. The name can be up to 20 characters in length. If the upper limit is exceeded, an error message is returned.
+        # The name of the endpoint. The name can be up to 20 characters in length. An error is returned if the limit is exceeded.
         # 
         # This parameter is required.
         self.name = name
-        # The ID of the security group. The security group rules are applied to the outbound VPC.
+        # The ID of the security group. The rules in the security group are applied to the outbound VPC.
         # 
-        # >  After you create the outbound endpoint, you cannot change the value of SecurityGroupId. This prevents the forwarding of DNS requests from being interrupted due to misoperations.
+        # > To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.
         # 
         # This parameter is required.
         self.security_group_id = security_group_id
-        # The outbound VPC ID. All outbound Domain Name System (DNS) requests of the resolver are forwarded by this VPC.
+        # The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.
         # 
-        # >  After you create the outbound endpoint, you cannot change the value of VpcId. This prevents the forwarding of DNS requests from being interrupted due to misoperations.
+        # > To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.
         # 
         # This parameter is required.
         self.vpc_id = vpc_id
-        # The region ID of the outbound virtual private cloud (VPC).
+        # The region ID of the outbound VPC.
         # 
         # This parameter is required.
         self.vpc_region_id = vpc_region_id
@@ -109,8 +110,6 @@ class AddResolverEndpointRequest(DaraModel):
 
         return self
 
-
-
 class AddResolverEndpointRequestIpConfig(DaraModel):
     def __init__(
         self,
@@ -119,15 +118,15 @@ class AddResolverEndpointRequestIpConfig(DaraModel):
         ip: str = None,
         v_switch_id: str = None,
     ):
-        # The ID of the zone to which the vSwitch belongs.
+        # The zone ID of the vSwitch.
         # 
         # This parameter is required.
         self.az_id = az_id
-        # The IPv4 CIDR block of the vSwitch.
+        # The subnet mask, which is the IPv4 CIDR block of the vSwitch.
         # 
         # This parameter is required.
         self.cidr_block = cidr_block
-        # The source IP address of outbound traffic. The IP address must be within the specified CIDR block. If you leave this parameter empty, the system automatically allocates an IP address.
+        # The IP address within the range specified by the subnet mask. If left empty, the system automatically assigns an IP address.
         self.ip = ip
         # The vSwitch ID.
         # 

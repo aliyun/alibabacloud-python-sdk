@@ -19,32 +19,34 @@ class AddResolverRuleRequest(DaraModel):
         vpcs: List[main_models.AddResolverRuleRequestVpcs] = None,
         zone_name: str = None,
     ):
+        # The list of self-managed DNS clusters associated with the forwarding rule.
         self.edge_dns_clusters = edge_dns_clusters
-        # The outbound endpoint ID. The outbound endpoint is used to forward the DNS requests to the specified destination IP addresses.
+        # The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.
         self.endpoint_id = endpoint_id
-        # The IP addresses and ports of the external DNS servers. Enter the IP addresses and ports of the destination servers to which the DNS requests are forwarded. You can enter up to **six** IP addresses and ports. Both private and public IP addresses are supported.
-        # 
-        # >  If you specify public IP addresses as the IP addresses of the external DNS servers and Elastic Compute Service (ECS) instances in the outbound VPC are not assigned public IP addresses, you need to activate NAT Gateway for the VPC and create and manage SNAT entries on a NAT gateway.
+        # The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to **6** IP addresses and ports. Both private and private IP addresses are supported.
+        # > If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.
         # 
         # This parameter is required.
         self.forward_ip = forward_ip
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The name of the forwarding rule. You can name the rule based on your business requirements.
+        # The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.
         self.name = name
-        # The type of the forwarding rule. The parameter value can only be OUTBOUND, which indicates that DNS requests are forwarded to one or more external IP addresses.
-        # 
-        # >  You cannot change the value of Type after you create the forwarding rule.
+        # The type of the forwarding rule. Valid values:
+        # - OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.
+        # > You cannot change this value after the forwarding rule is created.
         self.type = type
+        # The list of VPCs associated with the forwarding rule.
         self.vpcs = vpcs
-        # The zone for which you want to forward DNS requests.
+        # The domain name (zone) for which DNS resolution requests need to be forwarded.
         # 
-        # >  You cannot change the value of ZoneName after you create the forwarding rule.
+        # > You cannot change this value after the forwarding rule is created.
         # 
         # This parameter is required.
         self.zone_name = zone_name
@@ -145,9 +147,13 @@ class AddResolverRuleRequestVpcs(DaraModel):
         vpc_type: str = None,
         vpc_user_id: int = None,
     ):
+        # The ID of the region where the VPC resides.
         self.region_id = region_id
+        # The ID of the VPC.
         self.vpc_id = vpc_id
+        # The type of the VPC.
         self.vpc_type = vpc_type
+        # The ID of the user to which the VPC belongs.
         self.vpc_user_id = vpc_user_id
 
     def validate(self):
@@ -194,13 +200,12 @@ class AddResolverRuleRequestForwardIp(DaraModel):
         ip: str = None,
         port: int = None,
     ):
-        # The IP address of the destination server.
-        # 
-        # >  The following CIDR blocks are reserved by the system: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118. You cannot specify the IP addresses within these CIDR blocks for the external DNS servers.
+        # The IP address of the forwarding destination.
+        # > IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.
         # 
         # This parameter is required.
         self.ip = ip
-        # The port of the destination server.
+        # The port number of the forwarding destination.
         # 
         # This parameter is required.
         self.port = port
@@ -236,6 +241,7 @@ class AddResolverRuleRequestEdgeDnsClusters(DaraModel):
         self,
         cluster_id: str = None,
     ):
+        # The ID of the self-managed DNS cluster.
         self.cluster_id = cluster_id
 
     def validate(self):

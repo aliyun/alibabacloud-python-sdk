@@ -1,0 +1,237 @@
+# -*- coding: utf-8 -*-
+# This file is auto-generated, don't edit it. Thanks.
+from __future__ import annotations
+
+from typing import List
+
+from alibabacloud_pvtz20180101 import models as main_models
+from darabonba.model import DaraModel
+
+class DescribeInboundEndpointResponseBody(DaraModel):
+    def __init__(
+        self,
+        create_time: str = None,
+        create_timestamp: int = None,
+        endpoint_type: str = None,
+        id: str = None,
+        ip_configs: List[main_models.DescribeInboundEndpointResponseBodyIpConfigs] = None,
+        name: str = None,
+        request_id: str = None,
+        security_group_id: str = None,
+        spec_version: str = None,
+        status: str = None,
+        update_time: str = None,
+        update_timestamp: int = None,
+        vpc_id: str = None,
+        vpc_name: str = None,
+        vpc_region_id: str = None,
+    ):
+        # The creation time.
+        self.create_time = create_time
+        # The creation timestamp.
+        self.create_timestamp = create_timestamp
+        # The endpoint type. Valid values:
+        # 
+        # - **public**: Internet-facing endpoint. Currently, only public endpoints are supported.
+        self.endpoint_type = endpoint_type
+        # The endpoint ID, which uniquely identifies the endpoint.
+        self.id = id
+        # The list of IP configurations.
+        self.ip_configs = ip_configs
+        # The endpoint name.
+        self.name = name
+        # The request ID.
+        self.request_id = request_id
+        # The security group ID.
+        self.security_group_id = security_group_id
+        # The specification version.
+        # 
+        # - standard: Standard Edition.
+        self.spec_version = spec_version
+        # The endpoint status. Valid values:
+        # 
+        # - SUCCESS: Normal.
+        # - INIT: Creating.
+        # - FAILED: Creation failed.
+        # - CHANGE_INIT: Modifying.
+        # - CHANGE_FAILED: Modification failed.
+        # - EXCEPTION: Abnormal.
+        self.status = status
+        # The update time.
+        self.update_time = update_time
+        # The update timestamp.
+        self.update_timestamp = update_timestamp
+        # The inbound VPC ID.
+        self.vpc_id = vpc_id
+        # The inbound VPC name.
+        self.vpc_name = vpc_name
+        # The region ID of the inbound VPC.
+        self.vpc_region_id = vpc_region_id
+
+    def validate(self):
+        if self.ip_configs:
+            for v1 in self.ip_configs:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.create_time is not None:
+            result['CreateTime'] = self.create_time
+
+        if self.create_timestamp is not None:
+            result['CreateTimestamp'] = self.create_timestamp
+
+        if self.endpoint_type is not None:
+            result['EndpointType'] = self.endpoint_type
+
+        if self.id is not None:
+            result['Id'] = self.id
+
+        result['IpConfigs'] = []
+        if self.ip_configs is not None:
+            for k1 in self.ip_configs:
+                result['IpConfigs'].append(k1.to_map() if k1 else None)
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.request_id is not None:
+            result['RequestId'] = self.request_id
+
+        if self.security_group_id is not None:
+            result['SecurityGroupId'] = self.security_group_id
+
+        if self.spec_version is not None:
+            result['SpecVersion'] = self.spec_version
+
+        if self.status is not None:
+            result['Status'] = self.status
+
+        if self.update_time is not None:
+            result['UpdateTime'] = self.update_time
+
+        if self.update_timestamp is not None:
+            result['UpdateTimestamp'] = self.update_timestamp
+
+        if self.vpc_id is not None:
+            result['VpcId'] = self.vpc_id
+
+        if self.vpc_name is not None:
+            result['VpcName'] = self.vpc_name
+
+        if self.vpc_region_id is not None:
+            result['VpcRegionId'] = self.vpc_region_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('CreateTime') is not None:
+            self.create_time = m.get('CreateTime')
+
+        if m.get('CreateTimestamp') is not None:
+            self.create_timestamp = m.get('CreateTimestamp')
+
+        if m.get('EndpointType') is not None:
+            self.endpoint_type = m.get('EndpointType')
+
+        if m.get('Id') is not None:
+            self.id = m.get('Id')
+
+        self.ip_configs = []
+        if m.get('IpConfigs') is not None:
+            for k1 in m.get('IpConfigs'):
+                temp_model = main_models.DescribeInboundEndpointResponseBodyIpConfigs()
+                self.ip_configs.append(temp_model.from_map(k1))
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('RequestId') is not None:
+            self.request_id = m.get('RequestId')
+
+        if m.get('SecurityGroupId') is not None:
+            self.security_group_id = m.get('SecurityGroupId')
+
+        if m.get('SpecVersion') is not None:
+            self.spec_version = m.get('SpecVersion')
+
+        if m.get('Status') is not None:
+            self.status = m.get('Status')
+
+        if m.get('UpdateTime') is not None:
+            self.update_time = m.get('UpdateTime')
+
+        if m.get('UpdateTimestamp') is not None:
+            self.update_timestamp = m.get('UpdateTimestamp')
+
+        if m.get('VpcId') is not None:
+            self.vpc_id = m.get('VpcId')
+
+        if m.get('VpcName') is not None:
+            self.vpc_name = m.get('VpcName')
+
+        if m.get('VpcRegionId') is not None:
+            self.vpc_region_id = m.get('VpcRegionId')
+
+        return self
+
+class DescribeInboundEndpointResponseBodyIpConfigs(DaraModel):
+    def __init__(
+        self,
+        az_id: str = None,
+        cidr_block: str = None,
+        ip: str = None,
+        v_switch_id: str = None,
+    ):
+        # The zone ID of the vSwitch.
+        self.az_id = az_id
+        # The IPv4 CIDR block of the vSwitch.
+        self.cidr_block = cidr_block
+        # The IPv4 address.
+        self.ip = ip
+        # The vSwitch ID.
+        self.v_switch_id = v_switch_id
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.az_id is not None:
+            result['AzId'] = self.az_id
+
+        if self.cidr_block is not None:
+            result['CidrBlock'] = self.cidr_block
+
+        if self.ip is not None:
+            result['Ip'] = self.ip
+
+        if self.v_switch_id is not None:
+            result['VSwitchId'] = self.v_switch_id
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AzId') is not None:
+            self.az_id = m.get('AzId')
+
+        if m.get('CidrBlock') is not None:
+            self.cidr_block = m.get('CidrBlock')
+
+        if m.get('Ip') is not None:
+            self.ip = m.get('Ip')
+
+        if m.get('VSwitchId') is not None:
+            self.v_switch_id = m.get('VSwitchId')
+
+        return self
+

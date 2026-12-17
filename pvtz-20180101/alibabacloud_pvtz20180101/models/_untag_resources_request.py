@@ -15,29 +15,31 @@ class UntagResourcesRequest(DaraModel):
         resource_type: str = None,
         tag_key: List[str] = None,
     ):
-        # Specifies whether to remove all tags of the specified zones. Valid values:
+        # Specifies whether to remove all tags. Valid values:
         # 
-        # *   true: removes all tags of the specified zones.
-        # *   false: removes only the tags with the specified tag keys.
+        # - true: Removes all tags from the specified zones.
+        # 
+        # - false: Removes only the tags that have the specified tag keys (TagKey.N).
         # 
         # Default value: false.
         self.all = all
-        # The language of the response. Valid values:
+        # The language of the return value. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The resource IDs, which are zone IDs. You can specify up to 50 zone IDs.
+        # A list of resource IDs, which are the zone IDs. You can specify up to 50 resource IDs.
         # 
         # This parameter is required.
         self.resource_id = resource_id
-        # The resource type. The value of ResourceType can only be ZONE.
+        # The resource type. Set the value to ZONE.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The keys of tags that you want to remove. You can specify up to 20 tag keys.
+        # A list of tag keys. You can specify up to 20 tag keys.
         self.tag_key = tag_key
 
     def validate(self):

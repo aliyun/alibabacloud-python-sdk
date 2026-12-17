@@ -22,40 +22,41 @@ class DescribeZonesRequest(DaraModel):
         zone_tag: List[str] = None,
         zone_type: str = None,
     ):
-        # The keyword of the zone name. The value is not case-sensitive. You can set SearchMode to LIKE or EXACT. The default value of SearchMode is LIKE.
+        # The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.
         self.keyword = keyword
-        # The language of the response. Valid values:
+        # The language of the returned values. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: **1 to 100**. Default value: **20**.
+        # The number of entries per page Settings for paging in a paged query. Maximum value: **100**. Default value: **20**.
         self.page_size = page_size
-        # The region ID of the virtual private cloud (VPC) associated with the zone.
+        # The region ID of the VPC associated with the zone.
         self.query_region_id = query_region_id
         # The ID of the VPC associated with the zone.
         self.query_vpc_id = query_vpc_id
         # The ID of the resource group to which the zone belongs.
         self.resource_group_id = resource_group_id
-        # The tags added to the zone.
+        # The resource tags associated with the zone.
         self.resource_tag = resource_tag
-        # The search mode. The value of Keyword is the search scope. Valid values:
+        # The search mode that applies to the Keyword parameter. Valid values:
         # 
-        # *   **LIKE** (default): fuzzy search
-        # *   **EXACT**: exact search
+        # - **LIKE**: fuzzy search (default).
+        # - **EXACT**: exact search.
         # 
         # Default value: **LIKE**.
         self.search_mode = search_mode
-        # The types of cloud services.
+        # The list of cloud service types.
         self.zone_tag = zone_tag
-        # The zone type. Valid values:
+        # The type of zones to query. Valid values:
         # 
-        # *   **AUTH_ZONE**: authoritative zone
-        # *   **CLOUD_PRODUCT_ZONE**: authoritative zone for cloud services
+        # - **AUTH_ZONE**: authoritative zones.
+        # - **CLOUD_PRODUCT_ZONE**: zones used by cloud services.
         # 
         # Default value: **AUTH_ZONE**.
         self.zone_type = zone_type
@@ -154,9 +155,9 @@ class DescribeZonesRequestResourceTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag N added to the zone.
+        # The key of the resource tag.
         self.key = key
-        # The value of tag N added to the zone.
+        # The value of the resource tag.
         self.value = value
 
     def validate(self):

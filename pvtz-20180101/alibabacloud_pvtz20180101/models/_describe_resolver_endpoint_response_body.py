@@ -25,40 +25,40 @@ class DescribeResolverEndpointResponseBody(DaraModel):
         vpc_region_id: str = None,
         vpc_region_name: str = None,
     ):
-        # The time when the endpoint was created.
+        # The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.create_time = create_time
-        # The time when the endpoint was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The endpoint ID. This ID uniquely identifies the endpoint.
+        # The ID of the endpoint.
         self.id = id
-        # The configurations of the source IP addresses for outbound traffic.
+        # The list of source IP configurations for outbound traffic.
         self.ip_configs = ip_configs
         # The name of the endpoint.
         self.name = name
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The ID of the security group. The security group rules are applied to the outbound virtual private cloud (VPC).
+        # The ID of the security group whose rules are applied to the outbound VPC.
         self.security_group_id = security_group_id
-        # The state of the endpoint. Valid values:
+        # The status of the endpoint. Valid values:
         # 
-        # *   SUCCESS: The endpoint works as expected.
-        # *   INIT: The endpoint is being created.
-        # *   FAILED: The endpoint failed to be created.
-        # *   CHANGE_INIT: The endpoint is being modified.
-        # *   CHANGE_FAILED: The endpoint failed to be modified.
-        # *   EXCEPTION: The endpoint encountered an exception.
+        # - SUCCESS: The endpoint is working properly.
+        # - INIT: The endpoint is being created.
+        # - FAILED: The endpoint failed to be created.
+        # - CHANGE_INIT: The endpoint is being modified.
+        # - CHANGE_FAILED: The endpoint failed to be modified.
+        # - EXCEPTION: The endpoint is working abnormally.
         self.status = status
-        # The time when the endpoint was updated.
+        # The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
         self.update_time = update_time
-        # The time when the endpoint was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The ID of the outbound VPC. All outbound Domain Name System (DNS) requests of the resolver are forwarded by this VPC.
+        # The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.
         self.vpc_id = vpc_id
         # The name of the outbound VPC.
         self.vpc_name = vpc_name
-        # The region ID of the outbound VPC.
+        # The ID of the region where the outbound VPC is located.
         self.vpc_region_id = vpc_region_id
-        # The name of the region where the outbound VPC resides.
+        # The name of the region where the outbound VPC is located.
         self.vpc_region_name = vpc_region_name
 
     def validate(self):
@@ -177,11 +177,11 @@ class DescribeResolverEndpointResponseBodyIpConfigs(DaraModel):
     ):
         # The ID of the zone to which the vSwitch belongs.
         self.az_id = az_id
-        # The IPv4 CIDR block of the vSwitch.
+        # The subnet mask, which is the IPv4 CIDR block of the vSwitch.
         self.cidr_block = cidr_block
-        # The source IP address of outbound traffic. The IP address must be within the specified CIDR block. If this parameter is left empty, the system automatically allocates an IP address.
+        # The IP address within the range specified by the subnet mask. If this parameter is left empty, the system automatically assigns an IP address.
         self.ip = ip
-        # The vSwitch ID.
+        # The ID of the vSwitch.
         self.v_switch_id = v_switch_id
 
     def validate(self):

@@ -14,11 +14,11 @@ class ListTagResourcesResponseBody(DaraModel):
         request_id: str = None,
         tag_resources: List[main_models.ListTagResourcesResponseBodyTagResources] = None,
     ):
-        # A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+        # The token for the next query. If this parameter is empty, all results have been returned.
         self.next_token = next_token
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The tags added to the resources.
+        # The list of tagged resources.
         self.tag_resources = tag_resources
 
     def validate(self):
@@ -69,13 +69,13 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The resource ID, which is a zone ID.
+        # The resource ID. In this case, the zone ID.
         self.resource_id = resource_id
         # The resource type.
         self.resource_type = resource_type
-        # The key of tag N added to the resource.
+        # The tag key.
         self.tag_key = tag_key
-        # The value of tag N added to the resource.
+        # The tag value.
         self.tag_value = tag_value
 
     def validate(self):

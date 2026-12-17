@@ -10,14 +10,14 @@ class DeleteUserVpcAuthorizationRequest(DaraModel):
         auth_type: str = None,
         authorized_user_id: int = None,
     ):
-        # The authorization scope. Valid values:
+        # The authorization type. Valid values:
         # 
-        # *   NORMAL: general authorization
-        # *   NORMAL: cloud service-related authorization
+        # - NORMAL: standard authorization.
+        # - CLOUD_PRODUCT: cloud service authorization.
         # 
         # Default value: NORMAL.
         self.auth_type = auth_type
-        # The ID of the Alibaba Cloud account.
+        # The ID of the Alibaba Cloud account that owns the authorized resources.
         # 
         # This parameter is required.
         self.authorized_user_id = authorized_user_id

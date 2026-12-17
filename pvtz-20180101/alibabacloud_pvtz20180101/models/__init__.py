@@ -5,6 +5,9 @@ from __future__ import annotations
 from ._add_custom_line_request import AddCustomLineRequest
 from ._add_custom_line_response_body import AddCustomLineResponseBody
 from ._add_custom_line_response import AddCustomLineResponse
+from ._add_inbound_endpoint_request import AddInboundEndpointRequest
+from ._add_inbound_endpoint_response_body import AddInboundEndpointResponseBody
+from ._add_inbound_endpoint_response import AddInboundEndpointResponse
 from ._add_resolver_endpoint_request import AddResolverEndpointRequest
 from ._add_resolver_endpoint_response_body import AddResolverEndpointResponseBody
 from ._add_resolver_endpoint_response import AddResolverEndpointResponse
@@ -35,6 +38,9 @@ from ._check_zone_name_response import CheckZoneNameResponse
 from ._delete_custom_line_request import DeleteCustomLineRequest
 from ._delete_custom_line_response_body import DeleteCustomLineResponseBody
 from ._delete_custom_line_response import DeleteCustomLineResponse
+from ._delete_inbound_endpoint_request import DeleteInboundEndpointRequest
+from ._delete_inbound_endpoint_response_body import DeleteInboundEndpointResponseBody
+from ._delete_inbound_endpoint_response import DeleteInboundEndpointResponse
 from ._delete_resolver_endpoint_request import DeleteResolverEndpointRequest
 from ._delete_resolver_endpoint_response_body import DeleteResolverEndpointResponseBody
 from ._delete_resolver_endpoint_response import DeleteResolverEndpointResponse
@@ -59,6 +65,12 @@ from ._describe_custom_line_info_response import DescribeCustomLineInfoResponse
 from ._describe_custom_lines_request import DescribeCustomLinesRequest
 from ._describe_custom_lines_response_body import DescribeCustomLinesResponseBody
 from ._describe_custom_lines_response import DescribeCustomLinesResponse
+from ._describe_inbound_endpoint_request import DescribeInboundEndpointRequest
+from ._describe_inbound_endpoint_response_body import DescribeInboundEndpointResponseBody
+from ._describe_inbound_endpoint_response import DescribeInboundEndpointResponse
+from ._describe_inbound_endpoints_request import DescribeInboundEndpointsRequest
+from ._describe_inbound_endpoints_response_body import DescribeInboundEndpointsResponseBody
+from ._describe_inbound_endpoints_response import DescribeInboundEndpointsResponse
 from ._describe_intranet_user_can_analysis_vpcs_request import DescribeIntranetUserCanAnalysisVpcsRequest
 from ._describe_intranet_user_can_analysis_vpcs_response_body import DescribeIntranetUserCanAnalysisVpcsResponseBody
 from ._describe_intranet_user_can_analysis_vpcs_response import DescribeIntranetUserCanAnalysisVpcsResponse
@@ -137,6 +149,9 @@ from ._search_custom_lines_response import SearchCustomLinesResponse
 from ._set_proxy_pattern_request import SetProxyPatternRequest
 from ._set_proxy_pattern_response_body import SetProxyPatternResponseBody
 from ._set_proxy_pattern_response import SetProxyPatternResponse
+from ._set_zone_lba_status_request import SetZoneLbaStatusRequest
+from ._set_zone_lba_status_response_body import SetZoneLbaStatusResponseBody
+from ._set_zone_lba_status_response import SetZoneLbaStatusResponse
 from ._set_zone_record_status_request import SetZoneRecordStatusRequest
 from ._set_zone_record_status_response_body import SetZoneRecordStatusResponseBody
 from ._set_zone_record_status_response import SetZoneRecordStatusResponse
@@ -149,6 +164,13 @@ from ._untag_resources_response import UntagResourcesResponse
 from ._update_custom_line_request import UpdateCustomLineRequest
 from ._update_custom_line_response_body import UpdateCustomLineResponseBody
 from ._update_custom_line_response import UpdateCustomLineResponse
+from ._update_inbound_endpoint_request import UpdateInboundEndpointRequest
+from ._update_inbound_endpoint_response_body import UpdateInboundEndpointResponseBody
+from ._update_inbound_endpoint_response import UpdateInboundEndpointResponse
+from ._update_pvtz_global_alert_request import UpdatePvtzGlobalAlertRequest
+from ._update_pvtz_global_alert_shrink_request import UpdatePvtzGlobalAlertShrinkRequest
+from ._update_pvtz_global_alert_response_body import UpdatePvtzGlobalAlertResponseBody
+from ._update_pvtz_global_alert_response import UpdatePvtzGlobalAlertResponse
 from ._update_record_remark_request import UpdateRecordRemarkRequest
 from ._update_record_remark_response_body import UpdateRecordRemarkResponseBody
 from ._update_record_remark_response import UpdateRecordRemarkResponse
@@ -164,9 +186,13 @@ from ._update_sync_ecs_host_task_response import UpdateSyncEcsHostTaskResponse
 from ._update_zone_record_request import UpdateZoneRecordRequest
 from ._update_zone_record_response_body import UpdateZoneRecordResponseBody
 from ._update_zone_record_response import UpdateZoneRecordResponse
+from ._update_zone_record_weight_request import UpdateZoneRecordWeightRequest
+from ._update_zone_record_weight_response_body import UpdateZoneRecordWeightResponseBody
+from ._update_zone_record_weight_response import UpdateZoneRecordWeightResponse
 from ._update_zone_remark_request import UpdateZoneRemarkRequest
 from ._update_zone_remark_response_body import UpdateZoneRemarkResponseBody
 from ._update_zone_remark_response import UpdateZoneRemarkResponse
+from ._add_inbound_endpoint_request import AddInboundEndpointRequestIpConfig
 from ._add_resolver_endpoint_request import AddResolverEndpointRequestIpConfig
 from ._add_resolver_rule_request import AddResolverRuleRequestEdgeDnsClusters
 from ._add_resolver_rule_request import AddResolverRuleRequestForwardIp
@@ -178,6 +204,11 @@ from ._describe_change_logs_response_body import DescribeChangeLogsResponseBodyC
 from ._describe_custom_lines_response_body import DescribeCustomLinesResponseBodyCustomLinesCustomLineIpv4s
 from ._describe_custom_lines_response_body import DescribeCustomLinesResponseBodyCustomLinesCustomLine
 from ._describe_custom_lines_response_body import DescribeCustomLinesResponseBodyCustomLines
+from ._describe_inbound_endpoint_response_body import DescribeInboundEndpointResponseBodyIpConfigs
+from ._describe_inbound_endpoints_response_body import DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpointIpConfigsIpConfig
+from ._describe_inbound_endpoints_response_body import DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpointIpConfigs
+from ._describe_inbound_endpoints_response_body import DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpoint
+from ._describe_inbound_endpoints_response_body import DescribeInboundEndpointsResponseBodyInboundEndpoints
 from ._describe_intranet_user_can_analysis_vpcs_response_body import DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResultsUserCanAnalysisVpcsPopResult
 from ._describe_intranet_user_can_analysis_vpcs_response_body import DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults
 from ._describe_pvtz_statistics_global_overview_request import DescribePvtzStatisticsGlobalOverviewRequestNetworkParams
@@ -235,6 +266,8 @@ from ._search_custom_lines_response_body import SearchCustomLinesResponseBodyCus
 from ._search_custom_lines_response_body import SearchCustomLinesResponseBodyCustomLinesCustomLine
 from ._search_custom_lines_response_body import SearchCustomLinesResponseBodyCustomLines
 from ._tag_resources_request import TagResourcesRequestTag
+from ._update_inbound_endpoint_request import UpdateInboundEndpointRequestIpConfig
+from ._update_pvtz_global_alert_request import UpdatePvtzGlobalAlertRequestAlertConfig
 from ._update_resolver_endpoint_request import UpdateResolverEndpointRequestIpConfig
 from ._update_resolver_rule_request import UpdateResolverRuleRequestForwardIp
 from ._update_resolver_rule_request import UpdateResolverRuleRequestPriorityForwardConfigs
@@ -244,6 +277,9 @@ __all__ = [
     AddCustomLineRequest,
     AddCustomLineResponseBody,
     AddCustomLineResponse,
+    AddInboundEndpointRequest,
+    AddInboundEndpointResponseBody,
+    AddInboundEndpointResponse,
     AddResolverEndpointRequest,
     AddResolverEndpointResponseBody,
     AddResolverEndpointResponse,
@@ -274,6 +310,9 @@ __all__ = [
     DeleteCustomLineRequest,
     DeleteCustomLineResponseBody,
     DeleteCustomLineResponse,
+    DeleteInboundEndpointRequest,
+    DeleteInboundEndpointResponseBody,
+    DeleteInboundEndpointResponse,
     DeleteResolverEndpointRequest,
     DeleteResolverEndpointResponseBody,
     DeleteResolverEndpointResponse,
@@ -298,6 +337,12 @@ __all__ = [
     DescribeCustomLinesRequest,
     DescribeCustomLinesResponseBody,
     DescribeCustomLinesResponse,
+    DescribeInboundEndpointRequest,
+    DescribeInboundEndpointResponseBody,
+    DescribeInboundEndpointResponse,
+    DescribeInboundEndpointsRequest,
+    DescribeInboundEndpointsResponseBody,
+    DescribeInboundEndpointsResponse,
     DescribeIntranetUserCanAnalysisVpcsRequest,
     DescribeIntranetUserCanAnalysisVpcsResponseBody,
     DescribeIntranetUserCanAnalysisVpcsResponse,
@@ -376,6 +421,9 @@ __all__ = [
     SetProxyPatternRequest,
     SetProxyPatternResponseBody,
     SetProxyPatternResponse,
+    SetZoneLbaStatusRequest,
+    SetZoneLbaStatusResponseBody,
+    SetZoneLbaStatusResponse,
     SetZoneRecordStatusRequest,
     SetZoneRecordStatusResponseBody,
     SetZoneRecordStatusResponse,
@@ -388,6 +436,13 @@ __all__ = [
     UpdateCustomLineRequest,
     UpdateCustomLineResponseBody,
     UpdateCustomLineResponse,
+    UpdateInboundEndpointRequest,
+    UpdateInboundEndpointResponseBody,
+    UpdateInboundEndpointResponse,
+    UpdatePvtzGlobalAlertRequest,
+    UpdatePvtzGlobalAlertShrinkRequest,
+    UpdatePvtzGlobalAlertResponseBody,
+    UpdatePvtzGlobalAlertResponse,
     UpdateRecordRemarkRequest,
     UpdateRecordRemarkResponseBody,
     UpdateRecordRemarkResponse,
@@ -403,9 +458,13 @@ __all__ = [
     UpdateZoneRecordRequest,
     UpdateZoneRecordResponseBody,
     UpdateZoneRecordResponse,
+    UpdateZoneRecordWeightRequest,
+    UpdateZoneRecordWeightResponseBody,
+    UpdateZoneRecordWeightResponse,
     UpdateZoneRemarkRequest,
     UpdateZoneRemarkResponseBody,
     UpdateZoneRemarkResponse,
+    AddInboundEndpointRequestIpConfig,
     AddResolverEndpointRequestIpConfig,
     AddResolverRuleRequestEdgeDnsClusters,
     AddResolverRuleRequestForwardIp,
@@ -417,6 +476,11 @@ __all__ = [
     DescribeCustomLinesResponseBodyCustomLinesCustomLineIpv4s,
     DescribeCustomLinesResponseBodyCustomLinesCustomLine,
     DescribeCustomLinesResponseBodyCustomLines,
+    DescribeInboundEndpointResponseBodyIpConfigs,
+    DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpointIpConfigsIpConfig,
+    DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpointIpConfigs,
+    DescribeInboundEndpointsResponseBodyInboundEndpointsInboundEndpoint,
+    DescribeInboundEndpointsResponseBodyInboundEndpoints,
     DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResultsUserCanAnalysisVpcsPopResult,
     DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults,
     DescribePvtzStatisticsGlobalOverviewRequestNetworkParams,
@@ -474,6 +538,8 @@ __all__ = [
     SearchCustomLinesResponseBodyCustomLinesCustomLine,
     SearchCustomLinesResponseBodyCustomLines,
     TagResourcesRequestTag,
+    UpdateInboundEndpointRequestIpConfig,
+    UpdatePvtzGlobalAlertRequestAlertConfig,
     UpdateResolverEndpointRequestIpConfig,
     UpdateResolverRuleRequestForwardIp,
     UpdateResolverRuleRequestPriorityForwardConfigs,

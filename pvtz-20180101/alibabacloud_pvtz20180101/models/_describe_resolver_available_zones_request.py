@@ -15,8 +15,9 @@ class DescribeResolverAvailableZonesRequest(DaraModel):
         self.az_id = az_id
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang

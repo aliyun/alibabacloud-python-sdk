@@ -20,14 +20,23 @@ class DescribePvtzStatisticsHistoryRequest(DaraModel):
         statistical_type: str = None,
         zone_name: str = None,
     ):
+        # The domain name.
         self.domain_name = domain_name
+        # The end time (timestamp).
         self.end_timestamp = end_timestamp
+        # The statistics module.
         self.module = module
+        # The network parameters.
         self.network_params = network_params
+        # The DNS response code.
         self.rcode = rcode
+        # The service region.
         self.server_region = server_region
+        # The start time (timestamp).
         self.start_timestamp = start_timestamp
+        # The collection statistics type.
         self.statistical_type = statistical_type
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):
@@ -114,9 +123,17 @@ class DescribePvtzStatisticsHistoryRequestNetworkParams(DaraModel):
         vpc_owner: str = None,
         vpc_type: str = None,
     ):
+        # The region ID.
         self.region_id = region_id
+        # The VPC ID. The unique identifier of the VPC.
         self.vpc_id = vpc_id
+        # The VPC owner.
         self.vpc_owner = vpc_owner
+        # The VPC type. Valid values:
+        # 
+        # - STANDARD: standard VPC.
+        # 
+        # - EDS: EDS workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

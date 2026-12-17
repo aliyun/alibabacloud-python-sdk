@@ -10,7 +10,7 @@ class DescribeCustomLineInfoRequest(DaraModel):
         lang: str = None,
         line_id: str = None,
     ):
-        # The language of the response.
+        # The language.
         self.lang = lang
         # The unique ID of the custom line.
         # 

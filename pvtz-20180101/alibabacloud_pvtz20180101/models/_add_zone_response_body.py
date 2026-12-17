@@ -12,11 +12,11 @@ class AddZoneResponseBody(DaraModel):
         zone_id: str = None,
         zone_name: str = None,
     ):
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The zone ID. This ID uniquely identifies the zone.
+        # The ID of the zone, which is the unique identifier of the zone.
         self.zone_id = zone_id
         # The name of the zone.
         self.zone_name = zone_name

@@ -12,20 +12,21 @@ class DeleteZoneRequest(DaraModel):
         user_client_ip: str = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. You can generate a value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
-        # The zone ID. This ID uniquely identifies the zone.
+        # The zone ID, which uniquely identifies the zone.
         # 
-        # >  If you want to delete a built-in authoritative zone whose effective scope is configured, you must disassociate the zone from the effective scope first.
+        # > If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
         # 
         # This parameter is required.
         self.zone_id = zone_id

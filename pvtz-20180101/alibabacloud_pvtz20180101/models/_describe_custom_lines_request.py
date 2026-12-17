@@ -15,7 +15,7 @@ class DescribeCustomLinesRequest(DaraModel):
         self.lang = lang
         # The page number. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: **1 to 100**. Default value: **10**.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
         self.page_size = page_size
 
     def validate(self):

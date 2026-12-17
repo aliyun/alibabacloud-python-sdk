@@ -15,9 +15,9 @@ class AddCustomLineRequest(DaraModel):
         name: str = None,
         share_scope: str = None,
     ):
-        # This parameter is not available. You can ignore it.
+        # This parameter is not available to users. You do not need to specify this parameter.
         self.dns_category = dns_category
-        # The IPv4 CIDR blocks.
+        # The list of IPv4 CIDR blocks.
         # 
         # This parameter is required.
         self.ipv_4s = ipv_4s
@@ -27,7 +27,7 @@ class AddCustomLineRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # This parameter is not available. You can ignore it.
+        # This parameter is not available to users. You do not need to specify this parameter.
         self.share_scope = share_scope
 
     def validate(self):

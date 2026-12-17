@@ -16,22 +16,22 @@ class BindZoneVpcRequest(DaraModel):
         vpcs: List[main_models.BindZoneVpcRequestVpcs] = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The IP address of the client.
+        # The user IP address.
         self.user_client_ip = user_client_ip
-        # The VPCs.
-        # 
-        # >  If Vpcs is left empty, all VPCs that are associated with the zone are disassociated from the zone.
+        # The list of VPCs.
+        # >If this parameter is left empty, all VPCs are dissociated.
         self.vpcs = vpcs
-        # The zone ID. This ID uniquely identifies the zone.
+        # The ID of the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id
@@ -97,12 +97,13 @@ class BindZoneVpcRequestVpcs(DaraModel):
     ):
         # The region ID of the VPC.
         self.region_id = region_id
-        # The VPC ID. If the zone is already associated with VPCs and you do not specify this parameter, the associated VPCs are disassociated from the zone.
+        # The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.
         self.vpc_id = vpc_id
-        # The VPC type. Valid values:
+        # The type of the VPC. Valid values:
         # 
-        # *   **STANDARD**: standard VPC
-        # *   **EDS**: Elastic Desktop Service (EDS) workspace VPC
+        # - **STANDARD**: standard VPC.
+        # 
+        # - **EDS**: EDS workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

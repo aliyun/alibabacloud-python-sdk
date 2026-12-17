@@ -16,34 +16,35 @@ class DescribeZoneRecordsRequest(DaraModel):
         user_client_ip: str = None,
         zone_id: str = None,
     ):
-        # The keyword of the hostname. The value is not case-sensitive. You can set SearchMode to LIKE or EXACT. The default value of SearchMode is EXACT.
+        # The keyword for the hostname record. The keyword is case-insensitive. You can set SearchMode to switch between fuzzy match and exact match. The default search mode is exact match.
         self.keyword = keyword
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese
+        # 
+        # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # The page number. Pages start from page 1. Default value: 1.
+        # Settings for paging in a paged query: the page number. The starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # Settings for paging in a paged query: the data volume per page. Maximum value: 100. Default value: 20.
         self.page_size = page_size
         # The search mode. Valid values:
         # 
-        # *   **LIKE**: fuzzy search
-        # *   **EXACT** (default): exact search
+        # - **LIKE**: fuzzy match
+        # - **EXACT**: exact match (default)
         # 
-        # The value of Keyword is the search scope.
+        # This parameter takes effect only on the Keyword field.
         self.search_mode = search_mode
-        # The tag added to the DNS record. Valid values:
+        # The tag. Valid values:
         # 
-        # *   ecs: If you set Tag to ecs, the DNS records added to the hostnames of Elastic Compute Service (ECS) instances in the zone are queried.
-        # *   If Tag is left empty, the DNS records in the zone are queried.
+        # - ecs: Queries the ECS hostname records synchronized to the current zone.
+        # - Empty: Queries the DNS records of the current zone.
         self.tag = tag
         # The IP address of the client.
         self.user_client_ip = user_client_ip
-        # The zone ID. This ID uniquely identifies the zone.
+        # The zone ID, which is the unique identifier of the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id

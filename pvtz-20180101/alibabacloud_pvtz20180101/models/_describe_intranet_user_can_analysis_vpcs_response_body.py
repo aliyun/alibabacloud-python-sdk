@@ -17,10 +17,15 @@ class DescribeIntranetUserCanAnalysisVpcsResponseBody(DaraModel):
         total_size: int = None,
         user_can_analysis_vpcs_pop_results: main_models.DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults = None,
     ):
+        # The current page number.
         self.cur_page = cur_page
+        # The number of entries per page.
         self.page_size = page_size
+        # The request ID.
         self.request_id = request_id
+        # The total number of pages of the queried workspaces.
         self.total_page = total_page
+        # The total number of entries.
         self.total_size = total_size
         self.user_can_analysis_vpcs_pop_results = user_can_analysis_vpcs_pop_results
 

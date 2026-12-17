@@ -12,12 +12,13 @@ class DescribeSyncEcsHostTaskRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
         # 
-        # Default value: en.
+        # - en: English.
+        # 
+        # Default value: en
         self.lang = lang
-        # The zone ID. This ID uniquely identifies the zone.
+        # The unique ID of the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id

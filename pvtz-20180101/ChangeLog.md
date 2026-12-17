@@ -1,3 +1,12 @@
+2026-12-17 Version: 1.6.0
+- Support API AddInboundEndpoint.
+- Support API DeleteInboundEndpoint.
+- Support API DescribeInboundEndpoint.
+- Support API DescribeInboundEndpoints.
+- Support API UpdateInboundEndpoint.
+- Support API UpdatePvtzGlobalAlert.
+
+
 2026-04-22 Version: 1.4.0
 - Support API DescribeIntranetUserCanAnalysisVpcs.
 - Support API DescribePvtzStatisticsGlobalOverview.

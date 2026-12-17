@@ -13,9 +13,9 @@ class DescribeResolverAvailableZonesResponseBody(DaraModel):
         available_zones: List[main_models.DescribeResolverAvailableZonesResponseBodyAvailableZones] = None,
         request_id: str = None,
     ):
-        # The queried zones.
+        # A list of zones and their resource statuses.
         self.available_zones = available_zones
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -60,10 +60,11 @@ class DescribeResolverAvailableZonesResponseBodyAvailableZones(DaraModel):
     ):
         # The zone ID.
         self.az_id = az_id
-        # The state of resources in the zone. Valid values:
+        # The status of resources in the zone. Valid values:
         # 
-        # *   NORMAL: The resources are in the normal state.
-        # *   SOLD_OUT: The resources are sold out.
+        # - NORMAL: Normal
+        # 
+        # - SOLD_OUT: Sold out
         self.status = status
 
     def validate(self):

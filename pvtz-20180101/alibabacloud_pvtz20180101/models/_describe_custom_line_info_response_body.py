@@ -22,26 +22,25 @@ class DescribeCustomLineInfoResponseBody(DaraModel):
         update_time: str = None,
         update_timestamp: int = None,
     ):
-        # The time when the custom line was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
-        # The time when the custom line was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The creator of the custom line.
+        # The creator.
         self.creator = creator
         # The type of the creator. Valid values:
-        # 
-        # *   CUSTOM: Alibaba Cloud account
-        # *   SUB: RAM user
-        # *   STS: assumed role that obtains the Security Token Service (STS) token of a RAM role
-        # *   OTHER: other roles
+        # - CUSTOM: Alibaba Cloud account
+        # - SUB: RAM user
+        # - STS: role assumption
+        # - OTHER: other roles
         self.creator_sub_type = creator_sub_type
         # The role of the creator. Valid values:
-        # 
-        # *   USER: user
-        # *   SYSTEM: system
+        # - USER: user
+        # - SYSTEM: system
         self.creator_type = creator_type
+        # The network type. Valid values: INTERNET (public network) and INTRANET (internal network).
         self.dnscategory = dnscategory
-        # The IPv4 CIDR blocks.
+        # The list of IPv4 CIDR blocks.
         self.ipv_4s = ipv_4s
         # The unique ID of the custom line.
         self.line_id = line_id
@@ -49,9 +48,9 @@ class DescribeCustomLineInfoResponseBody(DaraModel):
         self.name = name
         # The request ID.
         self.request_id = request_id
-        # The time when the custom line was updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.update_time = update_time
-        # The time when the custom line was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
 
     def validate(self):

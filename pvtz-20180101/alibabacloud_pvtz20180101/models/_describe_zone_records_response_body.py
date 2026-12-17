@@ -17,16 +17,16 @@ class DescribeZoneRecordsResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number.
+        # The current page number.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
         self.records = records
-        # The request ID.
+        # The unique identifier of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of DNS records.
         self.total_items = total_items
-        # The total number of pages returned.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):

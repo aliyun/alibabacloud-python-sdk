@@ -20,11 +20,11 @@ class SearchCustomLinesRequest(DaraModel):
         update_timestamp_end: int = None,
         update_timestamp_start: int = None,
     ):
-        # The end of the time range during which the custom lines are created to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end of the creation time range. The value is a UNIX timestamp.
         self.create_timestamp_end = create_timestamp_end
-        # The beginning of the time range during which the custom lines are created to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start of the creation time range. The value is a UNIX timestamp.
         self.create_timestamp_start = create_timestamp_start
-        # The IDs of the creators for the custom lines.
+        # The list of creator IDs.
         self.creator = creator
         # The IPv4 address.
         self.ipv_4 = ipv_4
@@ -32,13 +32,13 @@ class SearchCustomLinesRequest(DaraModel):
         self.lang = lang
         # The name of the custom line.
         self.name = name
-        # The page number. Pages start from page **1**. Default value: **1**.
+        # The current page number. Pages start from **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Valid values: **1 to 100**. Default value: **10**.
+        # The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
         self.page_size = page_size
-        # The end of the time range during which the custom lines are updated to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end of the update time range. The value is a UNIX timestamp.
         self.update_timestamp_end = update_timestamp_end
-        # The beginning of the time range during which the custom lines are updated to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start of the update time range. The value is a UNIX timestamp.
         self.update_timestamp_start = update_timestamp_start
 
     def validate(self):

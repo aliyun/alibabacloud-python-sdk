@@ -17,42 +17,42 @@ class DescribeChangeLogsRequest(DaraModel):
         user_client_ip: str = None,
         zone_id: str = None,
     ):
-        # The end of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The end time (UNIX timestamp).
         self.end_timestamp = end_timestamp
-        # The type of operation logs. Valid values:
+        # The log type to retrieve. Valid values:
         # 
-        # *   **PV_ZONE**: the logs that record the operations on built-in authoritative zones
-        # *   **PV_RECORD**: the logs that record the operations on DNS records
-        # *   **RESOLVER_RULE**: the logs that record the operations on forwarding rules
-        # *   **CUSTOM_LINE**: the logs that record the operations on user-defined lines
-        # *   **RESOLVER_ENDPOINT**: the logs that record the operations on outbound endpoints
-        # *   **INBOUND_ENDPOINT**: the logs that record the operations on inbound endpoints
-        # *   **CACHE_RESERVE_DOMAIN**: the logs that record the operations on cache retention domain names
+        # - **PV_ZONE**: Operation logs for built-in authoritative zones.
+        # - **PV_RECORD**: Operation logs for DNS records.
+        # - **RESOLVER_RULE**: Operation logs for forwarding rules.
+        # - **CUSTOM_LINE**: Operation logs for custom lines.
+        # - **RESOLVER_ENDPOINT**: Operation logs for outbound endpoints.
+        # - **INBOUND_ENDPOINT**: Operation logs for inbound endpoints.
+        # - **CACHE_RESERVE_DOMAIN**: Operation logs for cache-reserved domain names.
         # 
-        # >  If you set EntityType to other values, all types of logs are queried.
+        # 
+        # > Other values are ignored, and logs of all types are retrieved.
         self.entity_type = entity_type
-        # The keyword of the operation or the operation content. Fuzzy search is supported. The value is not case-sensitive.
+        # The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.
         self.keyword = keyword
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number for a paged query. The starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # The number of entries per page for a paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The beginning of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The start time (UNIX timestamp).
         self.start_timestamp = start_timestamp
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
-        # The zone ID. Valid values:
-        # 
-        # *   If you set ZoneId to a zone ID, the logs that record the operations on the DNS records of the specified zone are queried.\\
-        # 
-        # *   If you leave ZoneId empty, the logs that record the operations on all zones and the DNS records of these zones that belong to the current Alibaba Cloud account are queried.
+        # The zone ID. 
+        # - If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br>
+        # - If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.
         self.zone_id = zone_id
 
     def validate(self):

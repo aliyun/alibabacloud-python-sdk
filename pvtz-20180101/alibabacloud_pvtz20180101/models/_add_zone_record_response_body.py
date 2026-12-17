@@ -11,11 +11,11 @@ class AddZoneRecordResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The ID of the DNS record.
+        # The DNS record ID.
         self.record_id = record_id
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

@@ -14,27 +14,28 @@ class DescribeResolverRulesRequest(DaraModel):
         page_number: int = None,
         page_size: int = None,
     ):
-        # The outbound endpoint ID.
+        # The ID of the outbound endpoint.
         self.endpoint_id = endpoint_id
-        # The keyword of the forwarding rule name. Fuzzy search is supported. The value is not case-sensitive.
+        # The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.
         self.keyword = keyword
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang
-        # Specifies whether to return virtual private clouds (VPCs) associated with the forwarding rule. Valid values:
+        # Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: Yes.
+        # - false: No.
         # 
         # Default value: false.
         self.need_detail_attributes = need_detail_attributes
-        # The page number. Pages start from page 1. Default value: 1.
+        # The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100. Default value: 20.
+        # The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.
         self.page_size = page_size
 
     def validate(self):

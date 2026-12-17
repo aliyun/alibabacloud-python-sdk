@@ -15,9 +15,9 @@ class DescribeStatisticSummaryResponseBody(DaraModel):
         vpc_request_tops: main_models.DescribeStatisticSummaryResponseBodyVpcRequestTops = None,
         zone_request_tops: main_models.DescribeStatisticSummaryResponseBodyZoneRequestTops = None,
     ):
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of requests from yesterday.
         self.total_count = total_count
         self.vpc_request_tops = vpc_request_tops
         self.zone_request_tops = zone_request_tops

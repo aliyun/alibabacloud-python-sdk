@@ -16,38 +16,40 @@ class AddZoneRequest(DaraModel):
         zone_tag: str = None,
         zone_type: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that ensures the idempotence of the request. Generate a token on your client to ensure that the token is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
-        # The logical location type of the built-in authoritative module in which the zone is added. Valid values:
+        # The location zone of the built-in authoritative zone. Valid values:
         # 
-        # *   **NORMAL_ZONE**: the regular module. DNS results are stored in the cache module and DNS requests are sent to the regular module if the DNS requests do not match the DNS records in the cache module. DNS record updates take effect based on the time to live (TTL) value. The regular module does not support DNS resolution over user-defined lines or based on weight values.
-        # *   **FAST_ZONE**: the acceleration module. It directly responds to DNS requests with the lowest latency and updates DNS records in real time. The acceleration module supports DNS resolution over user-defined lines or based on weight values.
+        # - **NORMAL_ZONE**: Normal zone. DNS query responses are cached. The system queries the built-in authoritative normal zone only when a cache miss occurs. DNS record changes take effect based on the time-to-live (TTL). Custom line resolution and weighted resolution are not supported.
+        # - **FAST_ZONE**: Fast zone. Recommended. The system directly responds to DNS queries with the lowest resolution latency. Record changes take effect in real time. Custom line resolution and weighted resolution are supported.
         # 
         # Default value: **NORMAL_ZONE**.
         # 
-        # >  The DNS results returned by the built-in authoritative acceleration module are not stored in the cache module because the built-in authoritative acceleration module is located before the cache module. As a result, you are charged more for DNS requests.
+        # >The built-in authoritative accelerated zone is located before the cache module, and resolution results are not cached. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS queries caused by the lack of local cache, thereby avoiding excessive additional costs.                         
+        # 
+        # ><props="china">Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone is set to an accelerated zone by default.
         self.dns_group = dns_group
         # The language of the response. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # * **zh**: Chinese.
+        # 
+        # * **en**: English.
         # 
         # Default value: **en**.
         self.lang = lang
-        # Specifies whether to enable the recursive resolution proxy for subdomain names. Valid values:
-        # 
-        # *   **ZONE**: disables the recursive resolution proxy for subdomain names. In this case, NXDOMAIN is returned if the queried subdomain name does not exist in the zone.
-        # *   **RECORD**: enables the recursive resolution proxy for subdomain names. In this case, if the queried subdomain name does not exist in the zone, DNS requests are recursively forwarded to the forward module and then to the recursion module until DNS results are returned.
+        # Specifies whether to enable the recursive proxy for subdomains. Valid values:
+        # - **ZONE**: Disabled. When a DNS query is made for a non-existent subdomain under this domain name, NXDOMAIN is directly returned to indicate that the subdomain does not exist.
+        # - **RECORD**: Enabled. When a DNS query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursive resolution modules, and responds to the DNS query with the final resolution result.
         # 
         # Default value: **ZONE**.
         self.proxy_pattern = proxy_pattern
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The name of the zone to be added.
+        # The name of the zone to add.
         self.zone_name = zone_name
-        # This parameter is not available. You can ignore it.
+        # This parameter is not available to users. Do not specify a value for this parameter.
         self.zone_tag = zone_tag
-        # This parameter is not available. You can ignore it.
+        # This parameter is not available to users. Do not specify a value for this parameter.
         self.zone_type = zone_type
 
     def validate(self):

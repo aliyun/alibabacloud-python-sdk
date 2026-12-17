@@ -10,14 +10,15 @@ class DeleteResolverEndpointRequest(DaraModel):
         endpoint_id: str = None,
         lang: str = None,
     ):
-        # The endpoint ID. This ID uniquely identifies the endpoint.
+        # The endpoint ID, which is the unique identifier of the endpoint.
         # 
         # This parameter is required.
         self.endpoint_id = endpoint_id
-        # The language of the response. Valid values:
+        # Specifies the language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
+        # 
+        # - en: English.
         # 
         # Default value: en.
         self.lang = lang

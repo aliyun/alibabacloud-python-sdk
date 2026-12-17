@@ -16,36 +16,38 @@ class DescribeRegionsRequest(DaraModel):
     ):
         # The supported language. Valid values:
         # 
-        # *   zh-CN: Chinese
-        # *   en-US: English
+        # - zh-CN: Chinese.
+        # - en-US: English.
         # 
         # Default value: en-US.
-        # 
-        # >  AcceptLanguage has a higher priority than Lang.
+        # > This parameter has a higher priority than Lang.
         self.accept_language = accept_language
-        # The ID of the Alibaba Cloud account to which the permissions on the resources are granted.
+        # The ID of the Alibaba Cloud account to which the authorized resource belongs.
         self.authorized_user_id = authorized_user_id
         # The language of the response. Valid values:
         # 
-        # *   **zh**: Chinese
-        # *   **en**: English
+        # * **zh**: Chinese.
+        # 
+        # * **en**: English.
         # 
         # Default value: **en**.
         # 
-        # >  Lang has a lower priority than AcceptLanguage.
+        # > This parameter has a lower priority than AcceptLanguage.
         self.lang = lang
         # The scenario. Valid values:
         # 
-        # *   AUTH: the built-in authoritative module
-        # *   FWD: the forward module
-        # *   RA: the traffic analysis module
+        # - AUTH: built-in authoritative DNS.
+        # - FWD: forwarding management.
+        # - RA: network traffic analysis.
         self.scene = scene
-        # The IP address of the client.
+        # The IP address of the user.
         self.user_client_ip = user_client_ip
         # The VPC type. Valid values:
         # 
-        # *   STANDARD: standard VPC
-        # *   EDS: Elastic Desktop Service (EDS) workspace VPC
+        # - STANDARD: standard VPC.
+        # 
+        # - EDS: EDS workspace VPC.
+        # Default value: STANDARD.
         self.vpc_type = vpc_type
 
     def validate(self):

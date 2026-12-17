@@ -13,6 +13,7 @@ class DescribePvtzStatisticsHistoryResponseBody(DaraModel):
         data: List[main_models.DescribePvtzStatisticsHistoryResponseBodyData] = None,
         request_id: str = None,
     ):
+        # The statistics results.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -64,14 +65,23 @@ class DescribePvtzStatisticsHistoryResponseBodyData(DaraModel):
         timestamp: int = None,
         zone_name: str = None,
     ):
+        # The total number of tasks.
         self.count = count
+        # The domain name.
         self.domain_name = domain_name
+        # The number of negative responses.
         self.fail_count = fail_count
+        # The protocol type.
         self.protocol = protocol
+        # The request record type.
         self.qtype = qtype
+        # The success rate or proportion.
         self.ratio = ratio
+        # The total number of successes.
         self.success_count = success_count
+        # The statistics time (timestamp).
         self.timestamp = timestamp
+        # The zone name.
         self.zone_name = zone_name
 
     def validate(self):

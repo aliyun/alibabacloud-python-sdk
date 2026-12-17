@@ -11,6 +11,7 @@ class DescribePvtzStatisticsZoneOverviewResponseBody(DaraModel):
         data: main_models.DescribePvtzStatisticsZoneOverviewResponseBodyData = None,
         request_id: str = None,
     ):
+        # The statistics result.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -50,8 +51,11 @@ class DescribePvtzStatisticsZoneOverviewResponseBodyData(DaraModel):
         sudden_drop_domain_count: int = None,
         sudden_increase_domain_count: int = None,
     ):
+        # The number of domain names with negative responses.
         self.refused_domain_count = refused_domain_count
+        # The number of domain names with a sudden QPS drop.
         self.sudden_drop_domain_count = sudden_drop_domain_count
+        # The number of domain names with a sudden QPS increase.
         self.sudden_increase_domain_count = sudden_increase_domain_count
 
     def validate(self):

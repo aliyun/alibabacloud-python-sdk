@@ -14,8 +14,11 @@ class DescribePvtzStatisticsGlobalOverviewRequest(DaraModel):
         overview_period: str = None,
         server_region: str = None,
     ):
+        # The network parameters.
         self.network_params = network_params
+        # The statistical period.
         self.overview_period = overview_period
+        # The service region.
         self.server_region = server_region
 
     def validate(self):
@@ -66,10 +69,19 @@ class DescribePvtzStatisticsGlobalOverviewRequestNetworkParams(DaraModel):
         vpc_owner: str = None,
         vpc_type: str = None,
     ):
+        # The region ID.
         self.region_id = region_id
         # VPC ID。
         self.vpc_id = vpc_id
+        # The VPC owner.
         self.vpc_owner = vpc_owner
+        # The VPC type.
+        # 
+        # Valid values:
+        # 
+        # - **STANDARD**: standard VPC.
+        # 
+        # - **EDS**: Elastic Desktop Service workspace VPC.
         self.vpc_type = vpc_type
 
     def validate(self):

@@ -17,15 +17,15 @@ class DescribeZonesResponseBody(DaraModel):
         total_pages: int = None,
         zones: main_models.DescribeZonesResponseBodyZones = None,
     ):
-        # The page number.
+        # The page number of the returned page.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
         # The total number of entries returned.
         self.total_items = total_items
-        # The total number of returned pages.
+        # The total number of pages returned.
         self.total_pages = total_pages
         self.zones = zones
 

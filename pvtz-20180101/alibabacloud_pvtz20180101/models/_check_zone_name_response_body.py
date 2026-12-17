@@ -11,12 +11,12 @@ class CheckZoneNameResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # Indicates whether the zone name can be added. Valid values:
+        # The check result. Valid values:
         # 
-        # *   **true**
-        # *   **false**
+        # - **true**: The zone can be added.
+        # - **false**: The zone cannot be added.
         self.check = check
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful.
         self.success = success

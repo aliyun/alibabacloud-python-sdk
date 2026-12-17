@@ -18,15 +18,15 @@ class DescribeCustomLinesResponseBody(DaraModel):
         total_pages: int = None,
     ):
         self.custom_lines = custom_lines
-        # The page number. Pages start from page **1**. Default value: **1**.
+        # The current page number. Starting value: **1**. Default value: **1**.
         self.page_number = page_number
-        # The number of entries per page. Valid values: **1 to 100**. Default value: **10**.
+        # The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_items = total_items
-        # The total number of returned pages.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):

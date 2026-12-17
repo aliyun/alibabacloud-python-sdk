@@ -12,20 +12,21 @@ class MoveResourceGroupRequest(DaraModel):
         new_resource_group_id: str = None,
         resource_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # A client token that ensures the idempotence of the request. Generate a unique value on your client. The token must contain only ASCII characters and be no more than 64 characters in length.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese
+        # 
+        # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # The ID of the new resource group.
+        # The ID of the destination resource group.
         # 
         # This parameter is required.
         self.new_resource_group_id = new_resource_group_id
-        # The zone ID. This ID uniquely identifies the zone.
+        # The unique ID of the zone.
         # 
         # This parameter is required.
         self.resource_id = resource_id

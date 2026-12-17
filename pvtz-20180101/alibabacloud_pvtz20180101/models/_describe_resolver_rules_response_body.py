@@ -17,17 +17,17 @@ class DescribeResolverRulesResponseBody(DaraModel):
         total_items: int = None,
         total_pages: int = None,
     ):
-        # The page number.
+        # The current page number of the returned data.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of entries returned per page.
         self.page_size = page_size
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
-        # The forwarding rules.
+        # The list of forwarding rules.
         self.rules = rules
-        # The total number of entries returned.
+        # The total number of entries.
         self.total_items = total_items
-        # The total number of returned pages.
+        # The total number of pages.
         self.total_pages = total_pages
 
     def validate(self):
@@ -106,33 +106,35 @@ class DescribeResolverRulesResponseBodyRules(DaraModel):
         update_timestamp: int = None,
         zone_name: str = None,
     ):
+        # The list of associated self-managed DNS clusters.
         self.bind_edge_dns_clusters = bind_edge_dns_clusters
-        # The VPCs associated with the forwarding rule.
+        # The list of associated VPCs.
         self.bind_vpcs = bind_vpcs
-        # The time when the forwarding was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        # The creation time. Format: yyyy-MM-dd HH:mm:ss.
         self.create_time = create_time
-        # The time when the forwarding rule was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
-        # The endpoint ID.
+        # The ID of the endpoint.
         self.endpoint_id = endpoint_id
-        # The endpoint name.
+        # The name of the endpoint.
         self.endpoint_name = endpoint_name
-        # The IP addresses and ports of the external DNS servers. Enter the IP addresses and ports of the destination servers to which the DNS requests are forwarded.
+        # The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.
         self.forward_ips = forward_ips
         # The ID of the forwarding rule.
         self.id = id
         # The name of the forwarding rule.
         self.name = name
+        # The list of priority forwarding configurations.
         self.priority_forward_configs = priority_forward_configs
-        # The type of the forwarding rule.
+        # The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:
         # 
-        # The parameter value can only be OUTBOUND, which indicates that Domain Name System (DNS) requests are forwarded to one or more external IP addresses.
+        # OUTBOUND: Forward to external IP addresses.
         self.type = type
-        # The time when the forwarding rule was last modified. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+        # The update time. Format: yyyy-MM-dd HH:mm:ss.
         self.update_time = update_time
-        # The time when the forwarding rule was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The zone for which you want to forward DNS requests.
+        # The domain name (zone) for which resolution requests need to be forwarded.
         self.zone_name = zone_name
 
     def validate(self):
@@ -277,10 +279,15 @@ class DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs(DaraModel):
         priority: int = None,
         protocol: str = None,
     ):
+        # The list of DoH service addresses provided by Alibaba Cloud DNS.
         self.alidns_service_addresses = alidns_service_addresses
+        # The list of custom DoH service addresses.
         self.custom_addresses = custom_addresses
+        # The enabling status of the priority forwarding configuration.
         self.enable_status = enable_status
+        # The priority of the priority forwarding configuration.
         self.priority = priority
+        # The protocol used for priority forwarding.
         self.protocol = protocol
 
     def validate(self):
@@ -333,9 +340,9 @@ class DescribeResolverRulesResponseBodyRulesForwardIps(DaraModel):
         ip: str = None,
         port: int = None,
     ):
-        # The IP address of the destination server.
+        # The destination IP address for forwarding.
         self.ip = ip
-        # The port of the destination server.
+        # The port number of the destination IP address for forwarding.
         self.port = port
 
     def validate(self):
@@ -374,20 +381,21 @@ class DescribeResolverRulesResponseBodyRulesBindVpcs(DaraModel):
         vpc_type: str = None,
         vpc_user_id: str = None,
     ):
-        # The region ID of the VPC.
+        # The ID of the region to which the VPC belongs.
         self.region_id = region_id
         # The name of the region to which the VPC belongs.
         self.region_name = region_name
-        # The VPC ID. This ID uniquely identifies the VPC.
+        # The ID of the VPC, which is the unique identifier of the VPC.
         self.vpc_id = vpc_id
-        # The VPC name.
+        # The name of the VPC.
         self.vpc_name = vpc_name
-        # The VPC type. Valid values:
+        # The type of the VPC. Valid values:
         # 
-        # *   STANDARD: standard VPC
-        # *   EDS: Elastic Desktop Service (EDS) workspace VPC
+        # - STANDARD: Standard VPC.
+        # 
+        # - EDS: EDS workspace VPC.
         self.vpc_type = vpc_type
-        # The user ID to which the VPC belongs.
+        # The UID of the Alibaba Cloud account to which the VPC actually belongs.
         self.vpc_user_id = vpc_user_id
 
     def validate(self):
@@ -447,8 +455,11 @@ class DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters(DaraModel):
         cluster_name: str = None,
         cluster_user_id: int = None,
     ):
+        # The ID of the self-managed DNS cluster.
         self.cluster_id = cluster_id
+        # The name of the self-managed DNS cluster.
         self.cluster_name = cluster_name
+        # The user ID of the owner of the self-managed DNS cluster.
         self.cluster_user_id = cluster_user_id
 
     def validate(self):

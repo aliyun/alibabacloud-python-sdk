@@ -10,9 +10,9 @@ class UpdateZoneRemarkResponseBody(DaraModel):
         request_id: str = None,
         zone_id: str = None,
     ):
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
-        # The zone ID. This ID uniquely identifies the zone.
+        # The unique ID of the zone.
         self.zone_id = zone_id
 
     def validate(self):

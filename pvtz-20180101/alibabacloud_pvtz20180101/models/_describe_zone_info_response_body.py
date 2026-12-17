@@ -34,61 +34,60 @@ class DescribeZoneInfoResponseBody(DaraModel):
     ):
         self.bind_edge_dns_clusters = bind_edge_dns_clusters
         self.bind_vpcs = bind_vpcs
-        # The time when the zone was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.create_time = create_time
-        # The time when the zone was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The creation timestamp.
         self.create_timestamp = create_timestamp
         # The creator of the zone.
         self.creator = creator
         # The type of the creator.
         self.creator_type = creator_type
-        # The logical location type of the built-in authoritative module in which the zone is added. Valid values:
+        # The built-in authoritative zone group. Valid values:
         # 
-        # *   **NORMAL_ZONE**: regular module
-        # *   **FAST_ZONE**: acceleration module
+        # - **NORMAL_ZONE**: Standard zone group.
+        # - **FAST_ZONE**: Fast zone group.
         self.dns_group = dns_group
-        # Indicates whether the zone is being removed to another logical location. Valid values:
+        # Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:
         # 
-        # *   true
-        # *   false
+        # - true: Switching.
+        # - false: Not switching.
         self.dns_group_changing = dns_group_changing
         # Indicates whether the zone is a reverse lookup zone. Valid values:
-        # 
-        # *   true
-        # *   false
+        # - true: Yes.
+        # - false: No.
         self.is_ptr = is_ptr
-        # Indicates whether the recursive resolution proxy for subdomain names is enabled. Valid values:
+        # Indicates whether recursive proxying for subdomains is enabled. Description:
         # 
-        # *   ZONE: The recursive resolution proxy for subdomain names is disabled. In this case, NXDOMAIN is returned if the queried domain name does not exist in the zone.
-        # *   RECORD: The recursive resolution proxy for subdomain names is enabled. In this case, if the queried domain name does not exist in the zone, DNS requests are recursively forwarded to the forward module and then to the recursion module until DNS results are returned.
+        # - ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.
+        # 
+        # - RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.
         self.proxy_pattern = proxy_pattern
-        # The total number of DNS records added in the zone.
+        # The total number of DNS records configured for the zone.
         self.record_count = record_count
-        # The description of the zone.
+        # The remark.
         self.remark = remark
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the resource group to which the zone belongs.
         self.resource_group_id = resource_group_id
-        # Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. Valid values:
+        # Indicates whether Secondary DNS is enabled. Valid values:
         # 
-        # *   **true**: The secondary DNS feature is enabled.
-        # *   **false**: The secondary DNS feature is disabled.
+        # - **true**: Enabled.
+        # - **false**: Disabled.
         self.slave_dns = slave_dns
-        # The time when the zone was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        # The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
         self.update_time = update_time
-        # The time when the zone was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+        # The update timestamp.
         self.update_timestamp = update_timestamp
-        # The zone ID. This ID uniquely identifies the zone.
+        # The ID of the zone.
         self.zone_id = zone_id
-        # The zone name.
+        # The name of the zone.
         self.zone_name = zone_name
-        # The tag added to the zone.
+        # The tag of the zone.
         self.zone_tag = zone_tag
         # The zone type. Valid values:
-        # 
-        # *   **AUTH_ZONE**: authoritative zone
-        # *   **CLOUD_PRODUCT_ZONE**: authoritative zone for cloud services
+        # - **AUTH_ZONE**: Authoritative zone.
+        # - **CLOUD_PRODUCT_ZONE**: Cloud product authoritative zone.
         self.zone_type = zone_type
 
     def validate(self):

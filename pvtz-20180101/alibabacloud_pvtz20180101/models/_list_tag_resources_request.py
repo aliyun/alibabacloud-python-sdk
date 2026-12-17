@@ -19,22 +19,23 @@ class ListTagResourcesRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese
+        # 
+        # - en: English
         # 
         # Default value: en.
         self.lang = lang
-        # The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+        # The token that is used to start the next query. It is returned in the response to the previous query.
         self.next_token = next_token
-        # The resource IDs, which are zone IDs. You can specify up to 50 zone IDs.
+        # A list of resource IDs. In this case, a list of zone IDs. You can specify up to 50 IDs.
         self.resource_id = resource_id
-        # The resource type. Valid value: ZONE.
+        # The resource type. Set the value to ZONE.
         # 
         # This parameter is required.
         self.resource_type = resource_type
-        # The number of entries per page. Maximum value: 200. Default value: 20.
+        # The number of entries to return on each page. Maximum value: 200. Default value: 20.
         self.size = size
-        # The tags added to the resources.
+        # A list of tags.
         self.tag = tag
 
     def validate(self):
@@ -101,9 +102,9 @@ class ListTagResourcesRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of tag N added to the resource.
+        # The key of the tag.
         self.key = key
-        # The value of tag N added to the resource.
+        # The value of the tag.
         self.value = value
 
     def validate(self):

@@ -13,12 +13,13 @@ class SetZoneRecordStatusResponseBody(DaraModel):
     ):
         # The ID of the DNS record.
         self.record_id = record_id
-        # The request ID.
+        # The unique ID of the request.
         self.request_id = request_id
-        # The state of the DNS record. Valid values:
+        # The status of the DNS record. Valid values:
         # 
-        # *   ENABLE: The DNS record is enabled.
-        # *   DISABLE: The DNS record is disabled.
+        # - ENABLE: DNS resolution is enabled.
+        # 
+        # - DISABLE: DNS resolution is paused.
         self.status = status
 
     def validate(self):

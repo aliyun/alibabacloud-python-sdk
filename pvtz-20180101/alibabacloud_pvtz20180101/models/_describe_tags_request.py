@@ -14,16 +14,17 @@ class DescribeTagsRequest(DaraModel):
     ):
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
         # 
-        # Default value: en.
+        # - en: English.
+        # 
+        # Default value: en
         self.lang = lang
-        # The page number. Pages start from page 1. Default value: 1.
+        # The page number. The start value is 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Maximum number: 1. Default value: 20.
+        # The number of entries per page. Maximum value: 100. Default value: 20.
         self.page_size = page_size
-        # The resource type. Valid value: ZONE.
+        # The resource type. Set the value to ZONE.
         # 
         # This parameter is required.
         self.resource_type = resource_type

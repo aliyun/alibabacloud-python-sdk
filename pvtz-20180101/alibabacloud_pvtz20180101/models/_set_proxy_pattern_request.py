@@ -13,25 +13,27 @@ class SetProxyPatternRequest(DaraModel):
         user_client_ip: str = None,
         zone_id: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # A client token to ensure the idempotence of the request. The token must be unique for each request. It can contain only ASCII characters and must be no more than 64 characters in length.
         self.client_token = client_token
         # The language of the response. Valid values:
         # 
-        # *   zh: Chinese
-        # *   en: English
+        # - zh: Chinese.
         # 
-        # Default value: en.
+        # - en: English.
+        # 
+        # Default value: en
         self.lang = lang
-        # Specifies whether to enable the recursive resolution proxy for subdomain names. Valid values:
+        # The proxy mode for recursive resolution of subdomains. Valid values:
         # 
-        # *   **ZONE**: disables the recursive resolution proxy for subdomain names. In this case, NXDOMAIN is returned if the queried subdomain name does not exist in the zone.
-        # *   **RECORD**: enables the recursive resolution proxy for subdomain names. In this case, if the queried domain name does not exist in the zone, Domain Name System (DNS) requests are recursively forwarded to the forward module and then to the recursion module until DNS results are returned.
+        # - **ZONE**: Disables the proxy. If a subdomain does not exist, an NXDOMAIN response is returned.
+        # 
+        # - **RECORD**: Enables the proxy. If a subdomain does not exist, the system queries the forwarding and recursion modules and returns the final result.
         # 
         # This parameter is required.
         self.proxy_pattern = proxy_pattern
         # The IP address of the client.
         self.user_client_ip = user_client_ip
-        # The zone ID. This ID uniquely identifies the zone.
+        # The unique ID of the zone.
         # 
         # This parameter is required.
         self.zone_id = zone_id

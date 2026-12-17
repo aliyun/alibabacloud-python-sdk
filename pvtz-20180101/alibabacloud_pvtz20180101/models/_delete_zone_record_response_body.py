@@ -12,7 +12,7 @@ class DeleteZoneRecordResponseBody(DaraModel):
     ):
         # The ID of the DNS record.
         self.record_id = record_id
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):

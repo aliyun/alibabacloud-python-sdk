@@ -12,7 +12,7 @@ class DeleteResolverRuleRequest(DaraModel):
     ):
         # The language.
         self.lang = lang
-        # The forwarding rule ID.
+        # The ID of the forwarding rule.
         # 
         # This parameter is required.
         self.rule_id = rule_id

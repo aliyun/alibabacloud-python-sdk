@@ -14,7 +14,7 @@ class DescribeRequestGraphResponseBody(DaraModel):
         request_id: str = None,
     ):
         self.request_details = request_details
-        # The request ID.
+        # The unique request ID.
         self.request_id = request_id
 
     def validate(self):
