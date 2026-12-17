@@ -1,3 +1,7 @@
+2026-12-17 Version: 1.1.0
+- Support API SendRcsMessage.
+
+
 2025-12-03 Version: 1.0.10
 - Generated python 2018-05-01 for Dysmsapi.
 
