@@ -14,17 +14,17 @@ class AddImageEventOperationResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The status code returned.
+        # The status code returned by the API request.
         self.code = code
         # The returned data.
         self.data = data
-        # The message returned.
+        # The message returned by the API request.
         self.message = message
-        # The ID of the request.
+        # The unique request ID.
         self.request_id = request_id
-        # Indicates whether the API call is successful. Valid values:
+        # Indicates whether the API call was successful. Valid values:
         # 
-        # - **true**: The API call succeeded.
+        # - **true**: The API call was successful.
         # - **false**: The API call failed.
         self.success = success
 
@@ -85,24 +85,24 @@ class AddImageEventOperationResponseBodyData(DaraModel):
         operation_code: str = None,
         scenarios: str = None,
     ):
-        # The rule conditions. The value is in JSON format. Valid keys:
+        # The rule conditions in JSON format. Valid keys:
         # - **condition**: The matching condition.
         # - **type**: The matching type.
         # - **value**: The matching value.
         self.conditions = conditions
-        # The alert metric keyword.
+        # The alert item keyword.
         self.event_key = event_key
-        # The alert metric name.
+        # The alert item name.
         self.event_name = event_name
-        # The Alarm Metric for alerting. Valid values:
-        # - **sensitiveFile**: Sensitive file.
+        # The alerting type. Valid values:
+        # - **sensitiveFile**: Sensitive files.
         self.event_type = event_type
         # The primary key of the alert handling rule.
         self.id = id
         # The operation code. Valid values:
         # - **whitelist**: Whitelist.
         self.operation_code = operation_code
-        # The rule scope. The value is in JSON format. Valid keys:
+        # The rule scope in JSON format. Valid keys:
         # - **type**: The scope type.
         # - **value**: The scope value.
         self.scenarios = scenarios

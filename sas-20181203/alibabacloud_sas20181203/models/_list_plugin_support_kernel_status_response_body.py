@@ -13,7 +13,7 @@ class ListPluginSupportKernelStatusResponseBody(DaraModel):
         list: List[main_models.ListPluginSupportKernelStatusResponseBodyList] = None,
         request_id: str = None,
     ):
-        # The list of information about kernels supported by plugins.
+        # The list of information about the kernels supported by the plugin.
         self.list = list
         # Id of the request
         self.request_id = request_id
@@ -62,7 +62,7 @@ class ListPluginSupportKernelStatusResponseBodyList(DaraModel):
         # 
         # - **alihips**: Executes the virus and trojan protection feature.
         # - **alisecguard**: Executes the attack prevention feature.
-        # - **alinet**: Protects servers against network attacks.
+        # - **alinet**: Protects servers against network-side attacks.
         # - **aliwebguard**: Executes the file tamper-proofing feature.
         self.plugin_name = plugin_name
         # Indicates whether the plugin is supported. Valid values:

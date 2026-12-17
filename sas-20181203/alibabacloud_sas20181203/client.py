@@ -5997,6 +5997,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_file_detect_with_options_async(request, runtime)
 
+    def create_file_detect_custom_event_name_with_options(
+        self,
+        request: main_models.CreateFileDetectCustomEventNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFileDetectCustomEventNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.event_name):
+            query['EventName'] = request.event_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFileDetectCustomEventName',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFileDetectCustomEventNameResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_file_detect_custom_event_name_with_options_async(
+        self,
+        request: main_models.CreateFileDetectCustomEventNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateFileDetectCustomEventNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.event_name):
+            query['EventName'] = request.event_name
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateFileDetectCustomEventName',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateFileDetectCustomEventNameResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_file_detect_custom_event_name(
+        self,
+        request: main_models.CreateFileDetectCustomEventNameRequest,
+    ) -> main_models.CreateFileDetectCustomEventNameResponse:
+        runtime = RuntimeOptions()
+        return self.create_file_detect_custom_event_name_with_options(request, runtime)
+
+    async def create_file_detect_custom_event_name_async(
+        self,
+        request: main_models.CreateFileDetectCustomEventNameRequest,
+    ) -> main_models.CreateFileDetectCustomEventNameResponse:
+        runtime = RuntimeOptions()
+        return await self.create_file_detect_custom_event_name_with_options_async(request, runtime)
+
     def create_file_detect_custom_rule_with_options(
         self,
         request: main_models.CreateFileDetectCustomRuleRequest,
@@ -11424,6 +11494,76 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteDingTalkResponse:
         runtime = RuntimeOptions()
         return await self.delete_ding_talk_with_options_async(request, runtime)
+
+    def delete_file_detect_custom_event_name_with_options(
+        self,
+        request: main_models.DeleteFileDetectCustomEventNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFileDetectCustomEventNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.id_list):
+            query['IdList'] = request.id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFileDetectCustomEventName',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFileDetectCustomEventNameResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_file_detect_custom_event_name_with_options_async(
+        self,
+        request: main_models.DeleteFileDetectCustomEventNameRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteFileDetectCustomEventNameResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.id_list):
+            query['IdList'] = request.id_list
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteFileDetectCustomEventName',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteFileDetectCustomEventNameResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_file_detect_custom_event_name(
+        self,
+        request: main_models.DeleteFileDetectCustomEventNameRequest,
+    ) -> main_models.DeleteFileDetectCustomEventNameResponse:
+        runtime = RuntimeOptions()
+        return self.delete_file_detect_custom_event_name_with_options(request, runtime)
+
+    async def delete_file_detect_custom_event_name_async(
+        self,
+        request: main_models.DeleteFileDetectCustomEventNameRequest,
+    ) -> main_models.DeleteFileDetectCustomEventNameResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_file_detect_custom_event_name_with_options_async(request, runtime)
 
     def delete_file_protect_client_rule_with_options(
         self,
@@ -32673,6 +32813,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_rd_global_config_with_options_async(request, runtime)
 
+    def describe_regions_with_options(
+        self,
+        request: main_models.DescribeRegionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeRegionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ali_uid):
+            query['AliUid'] = request.ali_uid
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.query_region):
+            query['QueryRegion'] = request.query_region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeRegions',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeRegionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_regions_with_options_async(
+        self,
+        request: main_models.DescribeRegionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeRegionsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.ali_uid):
+            query['AliUid'] = request.ali_uid
+        if not DaraCore.is_null(request.biz_type):
+            query['BizType'] = request.biz_type
+        if not DaraCore.is_null(request.query_region):
+            query['QueryRegion'] = request.query_region
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeRegions',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeRegionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_regions(
+        self,
+        request: main_models.DescribeRegionsRequest,
+    ) -> main_models.DescribeRegionsResponse:
+        runtime = RuntimeOptions()
+        return self.describe_regions_with_options(request, runtime)
+
+    async def describe_regions_async(
+        self,
+        request: main_models.DescribeRegionsRequest,
+    ) -> main_models.DescribeRegionsResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_regions_with_options_async(request, runtime)
+
     def describe_report_export_with_options(
         self,
         request: main_models.DescribeReportExportRequest,
@@ -46008,6 +46226,80 @@ class Client(OpenApiClient):
     ) -> main_models.GetCanTrySasResponse:
         runtime = RuntimeOptions()
         return await self.get_can_try_sas_with_options_async(request, runtime)
+
+    def get_check_ai_analysis_with_options(
+        self,
+        request: main_models.GetCheckAiAnalysisRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCheckAiAnalysisResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.check_id):
+            query['CheckId'] = request.check_id
+        if not DaraCore.is_null(request.types):
+            query['Types'] = request.types
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCheckAiAnalysis',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCheckAiAnalysisResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_check_ai_analysis_with_options_async(
+        self,
+        request: main_models.GetCheckAiAnalysisRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetCheckAiAnalysisResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.check_id):
+            query['CheckId'] = request.check_id
+        if not DaraCore.is_null(request.types):
+            query['Types'] = request.types
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetCheckAiAnalysis',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetCheckAiAnalysisResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_check_ai_analysis(
+        self,
+        request: main_models.GetCheckAiAnalysisRequest,
+    ) -> main_models.GetCheckAiAnalysisResponse:
+        runtime = RuntimeOptions()
+        return self.get_check_ai_analysis_with_options(request, runtime)
+
+    async def get_check_ai_analysis_async(
+        self,
+        request: main_models.GetCheckAiAnalysisRequest,
+    ) -> main_models.GetCheckAiAnalysisResponse:
+        runtime = RuntimeOptions()
+        return await self.get_check_ai_analysis_with_options_async(request, runtime)
 
     def get_check_config_with_options(
         self,
@@ -60151,6 +60443,112 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_criteria_strategy_with_options_async(request, runtime)
 
+    def list_cspm_ai_report_history_with_options(
+        self,
+        request: main_models.ListCspmAiReportHistoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCspmAiReportHistoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.vendor):
+            query['Vendor'] = request.vendor
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCspmAiReportHistory',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCspmAiReportHistoryResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_cspm_ai_report_history_with_options_async(
+        self,
+        request: main_models.ListCspmAiReportHistoryRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListCspmAiReportHistoryResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.mode):
+            query['Mode'] = request.mode
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        if not DaraCore.is_null(request.vendor):
+            query['Vendor'] = request.vendor
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListCspmAiReportHistory',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListCspmAiReportHistoryResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_cspm_ai_report_history(
+        self,
+        request: main_models.ListCspmAiReportHistoryRequest,
+    ) -> main_models.ListCspmAiReportHistoryResponse:
+        runtime = RuntimeOptions()
+        return self.list_cspm_ai_report_history_with_options(request, runtime)
+
+    async def list_cspm_ai_report_history_async(
+        self,
+        request: main_models.ListCspmAiReportHistoryRequest,
+    ) -> main_models.ListCspmAiReportHistoryResponse:
+        runtime = RuntimeOptions()
+        return await self.list_cspm_ai_report_history_with_options_async(request, runtime)
+
     def list_discovery_assets_with_options(
         self,
         request: main_models.ListDiscoveryAssetsRequest,
@@ -60486,6 +60884,100 @@ class Client(OpenApiClient):
     ) -> main_models.ListFileDetectCustomEventNameResponse:
         runtime = RuntimeOptions()
         return await self.list_file_detect_custom_event_name_with_options_async(request, runtime)
+
+    def list_file_detect_custom_rule_with_options(
+        self,
+        request: main_models.ListFileDetectCustomRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFileDetectCustomRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.event_name):
+            query['EventName'] = request.event_name
+        if not DaraCore.is_null(request.id_list):
+            query['IdList'] = request.id_list
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.risk_level):
+            query['RiskLevel'] = request.risk_level
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFileDetectCustomRule',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFileDetectCustomRuleResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_file_detect_custom_rule_with_options_async(
+        self,
+        request: main_models.ListFileDetectCustomRuleRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListFileDetectCustomRuleResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.current_page):
+            query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.event_name):
+            query['EventName'] = request.event_name
+        if not DaraCore.is_null(request.id_list):
+            query['IdList'] = request.id_list
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.risk_level):
+            query['RiskLevel'] = request.risk_level
+        if not DaraCore.is_null(request.source):
+            query['Source'] = request.source
+        if not DaraCore.is_null(request.status):
+            query['Status'] = request.status
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListFileDetectCustomRule',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListFileDetectCustomRuleResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_file_detect_custom_rule(
+        self,
+        request: main_models.ListFileDetectCustomRuleRequest,
+    ) -> main_models.ListFileDetectCustomRuleResponse:
+        runtime = RuntimeOptions()
+        return self.list_file_detect_custom_rule_with_options(request, runtime)
+
+    async def list_file_detect_custom_rule_async(
+        self,
+        request: main_models.ListFileDetectCustomRuleRequest,
+    ) -> main_models.ListFileDetectCustomRuleResponse:
+        runtime = RuntimeOptions()
+        return await self.list_file_detect_custom_rule_with_options_async(request, runtime)
 
     def list_file_protect_bind_machine_with_options(
         self,
@@ -69664,6 +70156,80 @@ class Client(OpenApiClient):
     ) -> main_models.ModifyGroupPropertyResponse:
         runtime = RuntimeOptions()
         return await self.modify_group_property_with_options_async(request, runtime)
+
+    def modify_hybrid_paid_module_switch_with_options(
+        self,
+        request: main_models.ModifyHybridPaidModuleSwitchRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyHybridPaidModuleSwitchResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.hybrid_switch):
+            query['HybridSwitch'] = request.hybrid_switch
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyHybridPaidModuleSwitch',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyHybridPaidModuleSwitchResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def modify_hybrid_paid_module_switch_with_options_async(
+        self,
+        request: main_models.ModifyHybridPaidModuleSwitchRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ModifyHybridPaidModuleSwitchResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.hybrid_switch):
+            query['HybridSwitch'] = request.hybrid_switch
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ModifyHybridPaidModuleSwitch',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ModifyHybridPaidModuleSwitchResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def modify_hybrid_paid_module_switch(
+        self,
+        request: main_models.ModifyHybridPaidModuleSwitchRequest,
+    ) -> main_models.ModifyHybridPaidModuleSwitchResponse:
+        runtime = RuntimeOptions()
+        return self.modify_hybrid_paid_module_switch_with_options(request, runtime)
+
+    async def modify_hybrid_paid_module_switch_async(
+        self,
+        request: main_models.ModifyHybridPaidModuleSwitchRequest,
+    ) -> main_models.ModifyHybridPaidModuleSwitchResponse:
+        runtime = RuntimeOptions()
+        return await self.modify_hybrid_paid_module_switch_with_options_async(request, runtime)
 
     def modify_hybrid_proxy_cluster_with_options(
         self,
@@ -79578,6 +80144,80 @@ class Client(OpenApiClient):
     ) -> main_models.SubmitCspmAiReportResponse:
         runtime = RuntimeOptions()
         return await self.submit_cspm_ai_report_with_options_async(request, runtime)
+
+    def submit_feedback_with_options(
+        self,
+        request: main_models.SubmitFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitFeedbackResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.user_attachments):
+            query['UserAttachments'] = request.user_attachments
+        if not DaraCore.is_null(request.user_content):
+            query['UserContent'] = request.user_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitFeedback',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitFeedbackResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_feedback_with_options_async(
+        self,
+        request: main_models.SubmitFeedbackRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitFeedbackResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.user_attachments):
+            query['UserAttachments'] = request.user_attachments
+        if not DaraCore.is_null(request.user_content):
+            query['UserContent'] = request.user_content
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitFeedback',
+            version = '2018-12-03',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitFeedbackResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_feedback(
+        self,
+        request: main_models.SubmitFeedbackRequest,
+    ) -> main_models.SubmitFeedbackResponse:
+        runtime = RuntimeOptions()
+        return self.submit_feedback_with_options(request, runtime)
+
+    async def submit_feedback_async(
+        self,
+        request: main_models.SubmitFeedbackRequest,
+    ) -> main_models.SubmitFeedbackResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_feedback_with_options_async(request, runtime)
 
     def submit_operation_task_with_options(
         self,

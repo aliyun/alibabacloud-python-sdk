@@ -73,17 +73,17 @@ class ListFeedbackResponseBodyPageInfo(DaraModel):
         next_token: str = None,
         total_count: int = None,
     ):
-        # The number of entries returned on the current page.
+        # The number of entries on the current page.
         self.count = count
-        # The page number of the current page in a paged query. This parameter applies to standard paging.
+        # The page number of the current page displayed in a paged query when using paging.
         # 
-        # > This parameter is not returned when **UseNextToken** is set to **true**.
+        # > This parameter is not returned if **UseNextToken** is set to **true**.
         self.current_page = current_page
         # The number of entries returned per page.
         self.max_results = max_results
         # The NextToken value returned when the NextToken method is used.
         # 
-        # > This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.
+        # > This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.
         self.next_token = next_token
         # The total number of entries returned.
         self.total_count = total_count
@@ -142,7 +142,7 @@ class ListFeedbackResponseBodyFeedbacks(DaraModel):
         status: int = None,
         user_content: str = None,
     ):
-        # The time when the feedback ticket was created.
+        # The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The ID of the feedback ticket.
         self.feedback_id = feedback_id

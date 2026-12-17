@@ -87,24 +87,24 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         self.cloud_product_count = cloud_product_count
         # The policy ID.
         self.config_id = config_id
-        # The specific days of the month for monthly reminders. Valid values: 1 to 31.
+        # The specific days of the month for reminders. Valid values: 1 to 31.
         self.days_of_month = days_of_month
         # The check cycle. You can specify multiple days, separated by commas. Valid values:
         # 
-        # - **1**: Monday.
-        # - **2**: Tuesday.
-        # - **3**: Wednesday.
-        # - **4**: Thursday.
-        # - **5**: Friday.
-        # - **6**: Saturday.
-        # - **7**: Sunday.
+        # - **1**: Monday
+        # - **2**: Tuesday
+        # - **3**: Wednesday
+        # - **4**: Thursday
+        # - **5**: Friday
+        # - **6**: Saturday
+        # - **7**: Sunday
         self.days_of_week = days_of_week
         # Specifies whether to enable automatic periodic checks. Valid values:
         # 
         # - **true**: Enabled.
         # - **false**: Disabled.
         self.enable_auto_check = enable_auto_check
-        # The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Valid values:
+        # The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Unit: hours. Valid values:
         # 
         # - **6**: The check ends between 00:00 and 06:00.
         # - **12**: The check ends between 06:00 and 12:00.
@@ -113,11 +113,7 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         self.end_time = end_time
         # The end time of policy execution. Unit: seconds.
         self.end_time_seconds = end_time_seconds
-        # The frequency type. Valid values:
-        # - DAILY: Daily.
-        # - WEEKLY: Weekly.
-        # - MONTHLY: Monthly.
-        # - 6HOURLY: Every 6 hours.
+        # The frequency type. Valid values: DAILY: daily, WEEKLY: weekly, MONTHLY: monthly, 6HOURLY: every 6 hours.
         self.frequency = frequency
         # The creation time. Unit: milliseconds.
         # 
@@ -127,9 +123,9 @@ class ListCheckConfigsResponseBodyCheckConfigs(DaraModel):
         # 
         # Use the UTC time format: yyyy-MM-ddTHH:mmZ
         self.gmt_modified_time = gmt_modified_time
-        # Specifies whether the policy is the default policy.
+        # Indicates whether the policy is the default policy.
         self.is_default = is_default
-        # The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:
+        # The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Unit: hours. Valid values:
         # 
         # - **0**: The check starts between 00:00 and 06:00.
         # - **6**: The check starts between 06:00 and 12:00.

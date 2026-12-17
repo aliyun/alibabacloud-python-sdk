@@ -16,7 +16,7 @@ class ListAiBomRequest(DaraModel):
         page_size: int = None,
         risk_status: str = None,
     ):
-        # The BOM asset name, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, this parameter specifies the specific service or tool name.
+        # The name of the BOM asset, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, specify the specific service or tool name.
         self.bom_name = bom_name
         # The BOM type. Valid values:
         # - **0**: AI workload.
@@ -38,10 +38,10 @@ class ListAiBomRequest(DaraModel):
         self.next_token = next_token
         # The number of entries to return on each page. Default value: 20. This parameter takes effect only when the value is greater than 0 and does not exceed 100. Otherwise, the default value 20 is used.
         self.page_size = page_size
-        # Specifies whether to filter by risk status. Valid values:
+        # Specifies whether to filter records by risk status. Valid values:
         # - **YES**: Returns only records with risks.
         # - **NO**: Returns only records without risks.
-        # If you do not specify this parameter, no filtering is applied.
+        # If you do not specify this parameter, no filtering is performed.
         self.risk_status = risk_status
 
     def validate(self):

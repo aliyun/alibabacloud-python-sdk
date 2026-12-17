@@ -11,8 +11,11 @@ class DescribeAttestorRequest(DaraModel):
         resource_owner_id: int = None,
         source_ip: str = None,
     ):
+        # The name of the attestor.
+        # > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter Name should not be empty".
         self.name = name
         self.resource_owner_id = resource_owner_id
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
         self.source_ip = source_ip
 
     def validate(self):

@@ -12,7 +12,7 @@ class UninstallAegisRequest(DaraModel):
     ):
         # The reason for performing the current operation.
         self.reason = reason
-        # The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
+        # The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
         # 
         # This parameter is required.
         self.uuids = uuids

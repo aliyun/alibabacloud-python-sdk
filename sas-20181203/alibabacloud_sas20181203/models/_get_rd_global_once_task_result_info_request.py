@@ -10,14 +10,14 @@ class GetRdGlobalOnceTaskResultInfoRequest(DaraModel):
         task_name: str = None,
         task_type: str = None,
     ):
-        # The task name. This is the name passed when the global task is initiated and is used to match the most recent root task record. Valid values:
+        # The task name. This is the task name passed when the global task is initiated and is used to match the most recent root task record. Valid values:
         # - **RefreshAssets**: Synchronize assets.
         # - **CreateOrUpdateAssetGroup**: Create or update an asset group.
         # - **DeleteGroup**: Delete a group.
         # - **ModifyAssetImportant**: Modify asset importance.
         # - **ModifyTagWithUuid**: Modify asset tags.
         # - **DeleteTagWithUuid**: Delete asset tags.
-        # - **ModifyPushAllTask**: Dispatch a plug-in task.
+        # - **ModifyPushAllTask**: Deliver a plug-in task.
         # Other names are passed through as one-time task names.
         # 
         # This parameter is required.

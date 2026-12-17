@@ -10,14 +10,14 @@ class DescribeAccessKeyLeakDetailRequest(DaraModel):
         id: int = None,
         resource_directory_account_id: int = None,
     ):
-        # The ID of the AccessKey pair leak event to query.
+        # The ID of the AccessKey leak event.
         # 
-        # > Call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter.
+        # > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.id = id
         # The ID of the member accounts in the resource folder (Alibaba Cloud account).
-        # > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
 
     def validate(self):

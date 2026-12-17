@@ -26,17 +26,17 @@ class ListDiscoveryAssetsRequest(DaraModel):
         # 
         # This parameter is required.
         self.category = category
-        # The filter conditions. This parameter is a JSON array string. Each element contains name, value, and logicalExp (AND or OR, default is AND). The supported name values vary based on the Category. In the subdomain scenario, supported names include Scope, Source, Status, SubDomain, RootDomain, RelatedIp, Reg, CreateTime, ExpireTime, Grouped, OrderBy, Order, TagIdList, and IdList. In other scenarios, supported names include RootDomain, SubDomain, RelatedIp, IP, Port, ISP, Status, LicenseStatus, CreateTime, ExpireTime, OrderBy, Order, InstanceId, TagIdList, WebUrl, and WebName. The value for CreateTime and ExpireTime is a binary array of start and end millisecond timestamps.
+        # The filter conditions. The value is a JSON array string. Each element contains name, value, and logicalExp (AND or OR, default is AND). The supported name values vary based on the Category. In the subdomain scenario, supported names include Scope, Source, Status, SubDomain, RootDomain, RelatedIp, Reg, CreateTime, ExpireTime, Grouped, OrderBy, Order, TagIdList, and IdList. In other scenarios, supported names include RootDomain, SubDomain, RelatedIp, IP, Port, ISP, Status, LicenseStatus, CreateTime, ExpireTime, OrderBy, Order, InstanceId, TagIdList, WebUrl, and WebName. The value for CreateTime and ExpireTime is a binary array of start and end times in milliseconds.
         self.criteria = criteria
-        # The current page number for pagination. Default value: 1.
+        # The current page number. Default value: 1.
         self.current_page = current_page
         # Specifies whether to group assets by root domain name. The server in the current version does not consume this parameter. The actual grouping is controlled by the Grouped condition in Criteria.
         self.group_by_root = group_by_root
-        # The language type for the request and response messages. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
-        # The number of entries to return on each page for pagination. Valid values: 1 to 200. Default value: 10.
+        # The number of entries per page. Valid values: 1 to 200. Default value: 10.
         self.page_size = page_size
 
     def validate(self):

@@ -10,7 +10,7 @@ class DeleteIdcProbeRequest(DaraModel):
         uuid: str = None,
     ):
         # The UUID of the asset.
-        # > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.uuid = uuid

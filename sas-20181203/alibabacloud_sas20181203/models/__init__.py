@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ._query_incident_tracing_sub_nodes_count_request import QueryIncidentTracingSubNodesCountRequest
+from ._data_endpoints_value import DataEndpointsValue
 from ._data_value import DataValue
 from ._add_asset_selection_criteria_request import AddAssetSelectionCriteriaRequest
 from ._add_asset_selection_criteria_response_body import AddAssetSelectionCriteriaResponseBody
@@ -202,6 +203,9 @@ from ._create_file_deep_analyze_response import CreateFileDeepAnalyzeResponse
 from ._create_file_detect_request import CreateFileDetectRequest
 from ._create_file_detect_response_body import CreateFileDetectResponseBody
 from ._create_file_detect_response import CreateFileDetectResponse
+from ._create_file_detect_custom_event_name_request import CreateFileDetectCustomEventNameRequest
+from ._create_file_detect_custom_event_name_response_body import CreateFileDetectCustomEventNameResponseBody
+from ._create_file_detect_custom_event_name_response import CreateFileDetectCustomEventNameResponse
 from ._create_file_detect_custom_rule_request import CreateFileDetectCustomRuleRequest
 from ._create_file_detect_custom_rule_response_body import CreateFileDetectCustomRuleResponseBody
 from ._create_file_detect_custom_rule_response import CreateFileDetectCustomRuleResponse
@@ -395,6 +399,9 @@ from ._delete_cycle_task_response import DeleteCycleTaskResponse
 from ._delete_ding_talk_request import DeleteDingTalkRequest
 from ._delete_ding_talk_response_body import DeleteDingTalkResponseBody
 from ._delete_ding_talk_response import DeleteDingTalkResponse
+from ._delete_file_detect_custom_event_name_request import DeleteFileDetectCustomEventNameRequest
+from ._delete_file_detect_custom_event_name_response_body import DeleteFileDetectCustomEventNameResponseBody
+from ._delete_file_detect_custom_event_name_response import DeleteFileDetectCustomEventNameResponse
 from ._delete_file_protect_client_rule_request import DeleteFileProtectClientRuleRequest
 from ._delete_file_protect_client_rule_response_body import DeleteFileProtectClientRuleResponseBody
 from ._delete_file_protect_client_rule_response import DeleteFileProtectClientRuleResponse
@@ -1168,6 +1175,9 @@ from ._describe_quara_file_download_info_response import DescribeQuaraFileDownlo
 from ._describe_rd_global_config_request import DescribeRdGlobalConfigRequest
 from ._describe_rd_global_config_response_body import DescribeRdGlobalConfigResponseBody
 from ._describe_rd_global_config_response import DescribeRdGlobalConfigResponse
+from ._describe_regions_request import DescribeRegionsRequest
+from ._describe_regions_response_body import DescribeRegionsResponseBody
+from ._describe_regions_response import DescribeRegionsResponse
 from ._describe_report_export_request import DescribeReportExportRequest
 from ._describe_report_export_response_body import DescribeReportExportResponseBody
 from ._describe_report_export_response import DescribeReportExportResponse
@@ -1656,6 +1666,9 @@ from ._get_build_risk_define_rule_config_response import GetBuildRiskDefineRuleC
 from ._get_can_try_sas_request import GetCanTrySasRequest
 from ._get_can_try_sas_response_body import GetCanTrySasResponseBody
 from ._get_can_try_sas_response import GetCanTrySasResponse
+from ._get_check_ai_analysis_request import GetCheckAiAnalysisRequest
+from ._get_check_ai_analysis_response_body import GetCheckAiAnalysisResponseBody
+from ._get_check_ai_analysis_response import GetCheckAiAnalysisResponse
 from ._get_check_config_request import GetCheckConfigRequest
 from ._get_check_config_response_body import GetCheckConfigResponseBody
 from ._get_check_config_response import GetCheckConfigResponse
@@ -2195,6 +2208,9 @@ from ._list_container_defense_rule_clusters_response import ListContainerDefense
 from ._list_criteria_strategy_request import ListCriteriaStrategyRequest
 from ._list_criteria_strategy_response_body import ListCriteriaStrategyResponseBody
 from ._list_criteria_strategy_response import ListCriteriaStrategyResponse
+from ._list_cspm_ai_report_history_request import ListCspmAiReportHistoryRequest
+from ._list_cspm_ai_report_history_response_body import ListCspmAiReportHistoryResponseBody
+from ._list_cspm_ai_report_history_response import ListCspmAiReportHistoryResponse
 from ._list_discovery_assets_request import ListDiscoveryAssetsRequest
 from ._list_discovery_assets_response_body import ListDiscoveryAssetsResponseBody
 from ._list_discovery_assets_response import ListDiscoveryAssetsResponse
@@ -2207,6 +2223,9 @@ from ._list_feedback_response import ListFeedbackResponse
 from ._list_file_detect_custom_event_name_request import ListFileDetectCustomEventNameRequest
 from ._list_file_detect_custom_event_name_response_body import ListFileDetectCustomEventNameResponseBody
 from ._list_file_detect_custom_event_name_response import ListFileDetectCustomEventNameResponse
+from ._list_file_detect_custom_rule_request import ListFileDetectCustomRuleRequest
+from ._list_file_detect_custom_rule_response_body import ListFileDetectCustomRuleResponseBody
+from ._list_file_detect_custom_rule_response import ListFileDetectCustomRuleResponse
 from ._list_file_protect_bind_machine_request import ListFileProtectBindMachineRequest
 from ._list_file_protect_bind_machine_response_body import ListFileProtectBindMachineResponseBody
 from ._list_file_protect_bind_machine_response import ListFileProtectBindMachineResponse
@@ -2535,6 +2554,9 @@ from ._modify_emg_vul_submit_response import ModifyEmgVulSubmitResponse
 from ._modify_group_property_request import ModifyGroupPropertyRequest
 from ._modify_group_property_response_body import ModifyGroupPropertyResponseBody
 from ._modify_group_property_response import ModifyGroupPropertyResponse
+from ._modify_hybrid_paid_module_switch_request import ModifyHybridPaidModuleSwitchRequest
+from ._modify_hybrid_paid_module_switch_response_body import ModifyHybridPaidModuleSwitchResponseBody
+from ._modify_hybrid_paid_module_switch_response import ModifyHybridPaidModuleSwitchResponse
 from ._modify_hybrid_proxy_cluster_request import ModifyHybridProxyClusterRequest
 from ._modify_hybrid_proxy_cluster_response_body import ModifyHybridProxyClusterResponseBody
 from ._modify_hybrid_proxy_cluster_response import ModifyHybridProxyClusterResponse
@@ -2896,6 +2918,9 @@ from ._submit_check_response import SubmitCheckResponse
 from ._submit_cspm_ai_report_request import SubmitCspmAiReportRequest
 from ._submit_cspm_ai_report_response_body import SubmitCspmAiReportResponseBody
 from ._submit_cspm_ai_report_response import SubmitCspmAiReportResponse
+from ._submit_feedback_request import SubmitFeedbackRequest
+from ._submit_feedback_response_body import SubmitFeedbackResponseBody
+from ._submit_feedback_response import SubmitFeedbackResponse
 from ._submit_operation_task_request import SubmitOperationTaskRequest
 from ._submit_operation_task_response_body import SubmitOperationTaskResponseBody
 from ._submit_operation_task_response import SubmitOperationTaskResponse
@@ -3492,6 +3517,7 @@ from ._describe_property_user_detail_response_body import DescribePropertyUserDe
 from ._describe_property_user_item_response_body import DescribePropertyUserItemResponseBodyPageInfo
 from ._describe_property_user_item_response_body import DescribePropertyUserItemResponseBodyPropertyItems
 from ._describe_rd_global_config_response_body import DescribeRdGlobalConfigResponseBodyConfig
+from ._describe_regions_response_body import DescribeRegionsResponseBodyData
 from ._describe_report_recipient_status_response_body import DescribeReportRecipientStatusResponseBodyReportRecipientList
 from ._describe_restore_jobs_response_body import DescribeRestoreJobsResponseBodyPageInfo
 from ._describe_restore_jobs_response_body import DescribeRestoreJobsResponseBodyRestoreJobs
@@ -3688,6 +3714,7 @@ from ._get_build_risk_define_rule_config_response_body import GetBuildRiskDefine
 from ._get_build_risk_define_rule_config_response_body import GetBuildRiskDefineRuleConfigResponseBodyDataRuleTree
 from ._get_build_risk_define_rule_config_response_body import GetBuildRiskDefineRuleConfigResponseBodyData
 from ._get_can_try_sas_response_body import GetCanTrySasResponseBodyData
+from ._get_check_ai_analysis_response_body import GetCheckAiAnalysisResponseBodyData
 from ._get_check_config_response_body import GetCheckConfigResponseBodySelectedChecks
 from ._get_check_config_response_body import GetCheckConfigResponseBodyStandards
 from ._get_check_count_statistic_response_body import GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems
@@ -3994,6 +4021,9 @@ from ._list_container_defense_rule_response_body import ListContainerDefenseRule
 from ._list_container_defense_rule_response_body import ListContainerDefenseRuleResponseBodyPageInfo
 from ._list_container_defense_rule_clusters_response_body import ListContainerDefenseRuleClustersResponseBodyClusterList
 from ._list_criteria_strategy_response_body import ListCriteriaStrategyResponseBodyData
+from ._list_cspm_ai_report_history_response_body import ListCspmAiReportHistoryResponseBodyListCheckScope
+from ._list_cspm_ai_report_history_response_body import ListCspmAiReportHistoryResponseBodyList
+from ._list_cspm_ai_report_history_response_body import ListCspmAiReportHistoryResponseBodyPageInfo
 from ._list_discovery_assets_response_body import ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo
 from ._list_discovery_assets_response_body import ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList
 from ._list_discovery_assets_response_body import ListDiscoveryAssetsResponseBodyDiscoveryAssets
@@ -4003,6 +4033,9 @@ from ._list_feedback_response_body import ListFeedbackResponseBodyFeedbacks
 from ._list_feedback_response_body import ListFeedbackResponseBodyPageInfo
 from ._list_file_detect_custom_event_name_response_body import ListFileDetectCustomEventNameResponseBodyData
 from ._list_file_detect_custom_event_name_response_body import ListFileDetectCustomEventNameResponseBodyPageInfo
+from ._list_file_detect_custom_rule_response_body import ListFileDetectCustomRuleResponseBodyDataRuleContent
+from ._list_file_detect_custom_rule_response_body import ListFileDetectCustomRuleResponseBodyData
+from ._list_file_detect_custom_rule_response_body import ListFileDetectCustomRuleResponseBodyPageInfo
 from ._list_file_protect_bind_machine_response_body import ListFileProtectBindMachineResponseBodyPageInfo
 from ._list_file_protect_client_event_response_body import ListFileProtectClientEventResponseBodyEventList
 from ._list_file_protect_client_event_response_body import ListFileProtectClientEventResponseBodyPageInfo
@@ -4220,6 +4253,7 @@ from ._start_honeypot_response_body import StartHoneypotResponseBodyData
 from ._stop_honeypot_response_body import StopHoneypotResponseBodyData
 from ._submit_check_response_body import SubmitCheckResponseBodyData
 from ._submit_cspm_ai_report_response_body import SubmitCspmAiReportResponseBodyData
+from ._submit_feedback_response_body import SubmitFeedbackResponseBodyData
 from ._submit_operation_task_request import SubmitOperationTaskRequestOperationTaskInstances
 from ._submit_operation_task_request import SubmitOperationTaskRequestRepairTempParam
 from ._submit_tenant_check_response_body import SubmitTenantCheckResponseBodyData
@@ -4274,6 +4308,7 @@ from ._verify_check_result_response_body import VerifyCheckResultResponseBodyDat
 
 __all__ = [
     QueryIncidentTracingSubNodesCountRequest,
+    DataEndpointsValue,
     DataValue,
     AddAssetSelectionCriteriaRequest,
     AddAssetSelectionCriteriaResponseBody,
@@ -4473,6 +4508,9 @@ __all__ = [
     CreateFileDetectRequest,
     CreateFileDetectResponseBody,
     CreateFileDetectResponse,
+    CreateFileDetectCustomEventNameRequest,
+    CreateFileDetectCustomEventNameResponseBody,
+    CreateFileDetectCustomEventNameResponse,
     CreateFileDetectCustomRuleRequest,
     CreateFileDetectCustomRuleResponseBody,
     CreateFileDetectCustomRuleResponse,
@@ -4666,6 +4704,9 @@ __all__ = [
     DeleteDingTalkRequest,
     DeleteDingTalkResponseBody,
     DeleteDingTalkResponse,
+    DeleteFileDetectCustomEventNameRequest,
+    DeleteFileDetectCustomEventNameResponseBody,
+    DeleteFileDetectCustomEventNameResponse,
     DeleteFileProtectClientRuleRequest,
     DeleteFileProtectClientRuleResponseBody,
     DeleteFileProtectClientRuleResponse,
@@ -5439,6 +5480,9 @@ __all__ = [
     DescribeRdGlobalConfigRequest,
     DescribeRdGlobalConfigResponseBody,
     DescribeRdGlobalConfigResponse,
+    DescribeRegionsRequest,
+    DescribeRegionsResponseBody,
+    DescribeRegionsResponse,
     DescribeReportExportRequest,
     DescribeReportExportResponseBody,
     DescribeReportExportResponse,
@@ -5927,6 +5971,9 @@ __all__ = [
     GetCanTrySasRequest,
     GetCanTrySasResponseBody,
     GetCanTrySasResponse,
+    GetCheckAiAnalysisRequest,
+    GetCheckAiAnalysisResponseBody,
+    GetCheckAiAnalysisResponse,
     GetCheckConfigRequest,
     GetCheckConfigResponseBody,
     GetCheckConfigResponse,
@@ -6466,6 +6513,9 @@ __all__ = [
     ListCriteriaStrategyRequest,
     ListCriteriaStrategyResponseBody,
     ListCriteriaStrategyResponse,
+    ListCspmAiReportHistoryRequest,
+    ListCspmAiReportHistoryResponseBody,
+    ListCspmAiReportHistoryResponse,
     ListDiscoveryAssetsRequest,
     ListDiscoveryAssetsResponseBody,
     ListDiscoveryAssetsResponse,
@@ -6478,6 +6528,9 @@ __all__ = [
     ListFileDetectCustomEventNameRequest,
     ListFileDetectCustomEventNameResponseBody,
     ListFileDetectCustomEventNameResponse,
+    ListFileDetectCustomRuleRequest,
+    ListFileDetectCustomRuleResponseBody,
+    ListFileDetectCustomRuleResponse,
     ListFileProtectBindMachineRequest,
     ListFileProtectBindMachineResponseBody,
     ListFileProtectBindMachineResponse,
@@ -6806,6 +6859,9 @@ __all__ = [
     ModifyGroupPropertyRequest,
     ModifyGroupPropertyResponseBody,
     ModifyGroupPropertyResponse,
+    ModifyHybridPaidModuleSwitchRequest,
+    ModifyHybridPaidModuleSwitchResponseBody,
+    ModifyHybridPaidModuleSwitchResponse,
     ModifyHybridProxyClusterRequest,
     ModifyHybridProxyClusterResponseBody,
     ModifyHybridProxyClusterResponse,
@@ -7167,6 +7223,9 @@ __all__ = [
     SubmitCspmAiReportRequest,
     SubmitCspmAiReportResponseBody,
     SubmitCspmAiReportResponse,
+    SubmitFeedbackRequest,
+    SubmitFeedbackResponseBody,
+    SubmitFeedbackResponse,
     SubmitOperationTaskRequest,
     SubmitOperationTaskResponseBody,
     SubmitOperationTaskResponse,
@@ -7763,6 +7822,7 @@ __all__ = [
     DescribePropertyUserItemResponseBodyPageInfo,
     DescribePropertyUserItemResponseBodyPropertyItems,
     DescribeRdGlobalConfigResponseBodyConfig,
+    DescribeRegionsResponseBodyData,
     DescribeReportRecipientStatusResponseBodyReportRecipientList,
     DescribeRestoreJobsResponseBodyPageInfo,
     DescribeRestoreJobsResponseBodyRestoreJobs,
@@ -7959,6 +8019,7 @@ __all__ = [
     GetBuildRiskDefineRuleConfigResponseBodyDataRuleTree,
     GetBuildRiskDefineRuleConfigResponseBodyData,
     GetCanTrySasResponseBodyData,
+    GetCheckAiAnalysisResponseBodyData,
     GetCheckConfigResponseBodySelectedChecks,
     GetCheckConfigResponseBodyStandards,
     GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems,
@@ -8265,6 +8326,9 @@ __all__ = [
     ListContainerDefenseRuleResponseBodyPageInfo,
     ListContainerDefenseRuleClustersResponseBodyClusterList,
     ListCriteriaStrategyResponseBodyData,
+    ListCspmAiReportHistoryResponseBodyListCheckScope,
+    ListCspmAiReportHistoryResponseBodyList,
+    ListCspmAiReportHistoryResponseBodyPageInfo,
     ListDiscoveryAssetsResponseBodyDiscoveryAssetsAssetInfo,
     ListDiscoveryAssetsResponseBodyDiscoveryAssetsTagList,
     ListDiscoveryAssetsResponseBodyDiscoveryAssets,
@@ -8274,6 +8338,9 @@ __all__ = [
     ListFeedbackResponseBodyPageInfo,
     ListFileDetectCustomEventNameResponseBodyData,
     ListFileDetectCustomEventNameResponseBodyPageInfo,
+    ListFileDetectCustomRuleResponseBodyDataRuleContent,
+    ListFileDetectCustomRuleResponseBodyData,
+    ListFileDetectCustomRuleResponseBodyPageInfo,
     ListFileProtectBindMachineResponseBodyPageInfo,
     ListFileProtectClientEventResponseBodyEventList,
     ListFileProtectClientEventResponseBodyPageInfo,
@@ -8491,6 +8558,7 @@ __all__ = [
     StopHoneypotResponseBodyData,
     SubmitCheckResponseBodyData,
     SubmitCspmAiReportResponseBodyData,
+    SubmitFeedbackResponseBodyData,
     SubmitOperationTaskRequestOperationTaskInstances,
     SubmitOperationTaskRequestRepairTempParam,
     SubmitTenantCheckResponseBodyData,

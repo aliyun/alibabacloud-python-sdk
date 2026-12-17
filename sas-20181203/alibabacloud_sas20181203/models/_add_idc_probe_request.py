@@ -16,11 +16,11 @@ class AddIdcProbeRequest(DaraModel):
         uuids: str = None,
         win_port: str = None,
     ):
-        # The name of the data center.
+        # The name of the IDC.
         # 
         # This parameter is required.
         self.idc_name = idc_name
-        # The region ID.
+        # The region.
         # 
         # This parameter is required.
         self.idc_region = idc_region
@@ -28,7 +28,7 @@ class AddIdcProbeRequest(DaraModel):
         # 
         # This parameter is required.
         self.interval_period = interval_period
-        # The settings of the CIDR block.
+        # The CIDR block settings.
         # 
         # This parameter is required.
         self.ip_segments = ip_segments
@@ -37,15 +37,13 @@ class AddIdcProbeRequest(DaraModel):
         # This parameter is required.
         self.linux_port = linux_port
         # The unit of the scan interval. Valid values:
-        # 
-        # *   **day**
-        # *   **hour**
+        # - **day**: Day.
+        # - **hour**: Hour.
         # 
         # This parameter is required.
         self.period_unit = period_unit
-        # The UUID of the server. Separate multiple UUIDs with commas (,).
-        # 
-        # >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+        # The UUIDs of the servers. Separate multiple UUIDs with commas (,).
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
         # 
         # This parameter is required.
         self.uuids = uuids

@@ -11,13 +11,13 @@ class OperateSwitchStatusRequest(DaraModel):
         status: str = None,
     ):
         # The rule ID.
-        # > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+        # > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to retrieve the value of this parameter.
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # The status of the container tamper-proofing rule. Valid values:
-        # - on: enabled.
-        # - off: disabled.
+        # The status of the container file defense rule. Valid values:
+        # - on: Enabled.
+        # - off: Disabled.
         # 
         # This parameter is required.
         self.status = status

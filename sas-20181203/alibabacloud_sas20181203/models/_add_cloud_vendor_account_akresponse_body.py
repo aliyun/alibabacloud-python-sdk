@@ -62,8 +62,8 @@ class AddCloudVendorAccountAKResponseBodyData(DaraModel):
     ):
         # The AK type. Valid values:
         # 
-        # - **primary**: primary account
-        # - **sub**: sub-account
+        # - **primary**: Primary account.
+        # - **sub**: Sub-account.
         self.ak_type = ak_type
         # The unique ID of the AK.
         self.auth_id = auth_id
@@ -73,39 +73,39 @@ class AddCloudVendorAccountAKResponseBodyData(DaraModel):
         # 
         # > The account ID of the connected cloud vendor.
         self.ctdr_cloud_user_id = ctdr_cloud_user_id
-        # The exception information of the AK.
+        # The AK exception information.
         self.message = message
         # The AK parameter ID.
         self.secret_id = secret_id
         # The usage status of the AK. Valid values:
-        # - **0**: In use
-        # - **1**: Usage exception
-        # - **2**: Validating
-        # - **3**: Validation timed out
+        # - **0**: In use.
+        # - **1**: Usage exception.
+        # - **2**: Validity verification in progress.
+        # - **3**: Validity verification timed out.
         self.service_status = service_status
-        # The status of the AK. Valid values:
-        # - **0**: Enabled
-        # - **1**: Disabled
+        # The AK status. Valid values:
+        # - **0**: Enabled.
+        # - **1**: Disabled.
         self.status = status
         # The cloud asset vendor. Valid values:
-        # - **Tencent**: Tencent Cloud
-        # - **HUAWEICLOUD**: Huawei Cloud
-        # - **Azure**: Azure
-        # - **AWS**: AWS
-        # - **VOLCENGINE**: Volcengine
-        # - **google**: Google Cloud
-        # - **CHAITIN**: Chaitin Tech
-        # - **FORTINET**: Fortinet
-        # - **THREATBOOK**: ThreatBook
-        # - **KingsoftCloud**: Kingsoft Cloud
-        # - **UCloud**: UCloud
-        # - **BaiduCloud**: Baidu AI Cloud
-        # - **WIZ**: Wiz
-        # - **OracleCloud**: Oracle Cloud
-        # - **StateCloud**: China Telecom Cloud
+        # - **Tencent**: Tencent Cloud.
+        # - **HUAWEICLOUD**: Huawei Cloud.
+        # - **Azure**: Azure.
+        # - **AWS**: AWS.
+        # - **VOLCENGINE**: Volcengine.
+        # - **google**: Google Cloud.
+        # - **CHAITIN**: Chaitin Tech.
+        # - **FORTINET**: Fortinet.
+        # - **THREATBOOK**: ThreatBook.
+        # - **KingsoftCloud**: Kingsoft Cloud.
+        # - **UCloud**: UCloud.
+        # - **BaiduCloud**: Baidu AI Cloud.
+        # - **WIZ**: Wiz.
+        # - **OracleCloud**: Oracle Cloud.
+        # - **StateCloud**: e-Surfing Cloud.
         self.vendor = vendor
         # The name of the AK account.
-        # >This parameter is used to identify the account to which the third-party host assets belong.
+        # >This parameter is used to identify the account information to which the third-party host assets belong.
         self.vendor_auth_alias = vendor_auth_alias
 
     def validate(self):
@@ -200,25 +200,25 @@ class AddCloudVendorAccountAKResponseBodyDataAuthModules(DaraModel):
         module_service_status: int = None,
         module_statement: str = None,
     ):
-        # The exception information of the module.
+        # The module exception information.
         self.message = message
-        # The code of the module. Valid values:
-        # - **HOST**: Host
-        # - **CSPM**: Cloud product configuration check
-        # - **SIEM**: CloudSiem
-        # - **TRIAL**: Log audit
+        # The module code. Valid values:
+        # - **HOST**: Host.
+        # - **CSPM**: Cloud product configuration check.
+        # - **SIEM**: Cloud SIEM.
+        # - **TRIAL**: Log audit.
         self.module = module
         # The description of the cloud assets associated with the module.
         self.module_asset_type = module_asset_type
         # The display name of the module.
         self.module_disp = module_disp
-        # The status of the module. Valid values:
-        # - **0**: In use
-        # - **1**: Usage exception
-        # - **2**: Validating
-        # - **3**: Validation timed out
+        # The module status. Valid values:
+        # - **0**: In use.
+        # - **1**: Usage exception.
+        # - **2**: Validity verification in progress.
+        # - **3**: Validity verification timed out.
         self.module_service_status = module_service_status
-        # The description of the permissions associated with the module.
+        # The description of the associated permissions for the module.
         self.module_statement = module_statement
 
     def validate(self):

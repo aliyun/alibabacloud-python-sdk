@@ -9,10 +9,10 @@ class DescribeUniBackupPolicyDetailRequest(DaraModel):
         self,
         policy_id: str = None,
     ):
-        # The ID of the anti-ransomware backup policy for databases.
-        # >Call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+        # The ID of the database anti-ransomware backup policy.
+        # > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain the value of this parameter.
         # 
-        # If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first, make sure that the Security Center agent is installed on the ECS instance and the database has been discovered, and then call CreateUniBackupPolicy to create a backup policy.
+        # If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first. Make sure that the Security Center agent is installed on the ECS instance and the database is discovered. Then, call CreateUniBackupPolicy to create a backup policy.
         # 
         # This parameter is required.
         self.policy_id = policy_id

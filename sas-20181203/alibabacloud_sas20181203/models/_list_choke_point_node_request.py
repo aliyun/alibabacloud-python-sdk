@@ -11,11 +11,11 @@ class ListChokePointNodeRequest(DaraModel):
         node_name: str = None,
         page_size: int = None,
     ):
-        # The page number. Default value: 1.
+        # The current page number. Default value: 1.
         self.current_page = current_page
         # The name of the choke point. Fuzzy matching is supported.
         self.node_name = node_name
-        # The number of entries to return on each page. Default value: 10.
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
 
     def validate(self):

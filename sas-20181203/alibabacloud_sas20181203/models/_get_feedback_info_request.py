@@ -15,9 +15,9 @@ class GetFeedbackInfoRequest(DaraModel):
         # 
         # This parameter is required.
         self.feedback_id = feedback_id
-        # The language of the request and response messages. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
 
     def validate(self):

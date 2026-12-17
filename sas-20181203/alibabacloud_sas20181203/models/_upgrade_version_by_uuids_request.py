@@ -12,11 +12,11 @@ class UpgradeVersionByUuidsRequest(DaraModel):
         upgrade_version: str = None,
         uuid_list: List[str] = None,
     ):
-        # The target version to which you want to upgrade.
+        # The target version to which the agent is upgraded.
         # 
         # This parameter is required.
         self.upgrade_version = upgrade_version
-        # The list of UUIDs of the assets to be checked.
+        # The UUIDs of the assets to be checked.
         # 
         # This parameter is required.
         self.uuid_list = uuid_list

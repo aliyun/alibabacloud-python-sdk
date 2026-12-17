@@ -11,30 +11,30 @@ class AddCloudVendorTrialConfigRequest(DaraModel):
         auth_info: str = None,
         vendor: str = None,
     ):
-        # The unique ID of the AccessKey pair.
+        # The unique ID of the AccessKey.
         # 
-        # > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to obtain the AuthId.
+        # > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
         # > -
         # 
         # This parameter is required.
         self.auth_id = auth_id
         # The multi-cloud configuration information:
-        # - *AWS*: Input parameters sqsQueueName and sqsRegion.
-        # - *Tencent*: Input parameters kafkaUserName, kafkaBootstrapServers, and kafkaTopic.
+        # - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+        # - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
         # 
         # This parameter is required.
         self.auth_info = auth_info
         # The cloud asset vendor. Valid values:
         # 
-        # - **Tencent**: Tencent Cloud.
-        # - **HUAWEICLOUD**: Huawei Cloud.
-        # - **Azure**: Azure.
-        # - **AWS**: AWS.
-        # - **VOLCENGINE**: Volcengine.
-        # - **google**: Google Cloud.
-        # - **CHAITIN**: Chaitin Technology.
-        # - **FORTINET**: Fortinet.
-        # - **THREATBOOK**: ThreatBook.
+        # - **Tencent**: Tencent Cloud
+        # - **HUAWEICLOUD**: Huawei Cloud
+        # - **Azure**: Azure
+        # - **AWS**: AWS
+        # - **VOLCENGINE**: Volcengine
+        # - **google**: Google Cloud
+        # - **CHAITIN**: Chaitin Tech
+        # - **FORTINET**: Fortinet
+        # - **THREATBOOK**: ThreatBook
         # 
         # This parameter is required.
         self.vendor = vendor

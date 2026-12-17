@@ -1,3 +1,14 @@
+2026-12-17 Version: 12.3.0
+- Support API CreateFileDetectCustomEventName.
+- Support API DeleteFileDetectCustomEventName.
+- Support API DescribeRegions.
+- Support API GetCheckAiAnalysis.
+- Support API ListCspmAiReportHistory.
+- Support API ListFileDetectCustomRule.
+- Support API ModifyHybridPaidModuleSwitch.
+- Support API SubmitFeedback.
+
+
 2026-12-16 Version: 12.2.0
 - Support API AddOrUpdateAutoFixConfig.
 - Support API CreateFileDetectCustomRule.

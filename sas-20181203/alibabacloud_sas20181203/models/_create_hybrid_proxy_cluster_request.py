@@ -11,14 +11,14 @@ class CreateHybridProxyClusterRequest(DaraModel):
         ip: str = None,
         remark: str = None,
     ):
-        # The name of the cluster.
+        # The cluster name.
         # 
         # This parameter is required.
         self.cluster_name = cluster_name
-        # The endpoint of the cluster.
-        # >  You can specify an IP address or a domain name
+        # The access address of the cluster.
+        # > The access IP address or domain name.
         self.ip = ip
-        # The description of the cluster.
+        # The cluster remark.
         self.remark = remark
 
     def validate(self):

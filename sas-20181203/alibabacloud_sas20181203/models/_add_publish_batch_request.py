@@ -20,13 +20,13 @@ class AddPublishBatchRequest(DaraModel):
         # 
         # This parameter is required.
         self.interval = interval
-        # The dimension for asset selection. Valid values:
+        # The asset selection dimension. Valid values:
         # 
-        # - **0**: server instance
-        # - **1**: server group
+        # - **0**: machine instance
+        # - **1**: machine group
         # - **2**: VPC-connected instance ID
         self.operation_base = operation_base
-        # The target version to which you want to upgrade.
+        # Specifies the target upgrade version.
         # 
         # This parameter is required.
         self.upgrade_version = upgrade_version

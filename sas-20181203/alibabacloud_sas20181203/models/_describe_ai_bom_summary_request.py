@@ -14,22 +14,22 @@ class DescribeAiBomSummaryRequest(DaraModel):
         start_time: int = None,
     ):
         # The business type. Valid values:
-        # - **ai_bom**: AI-BOM.
+        # - **ai_bom**: AI Bill of Materials.
         # - **ai_bom_risk**: AI asset risk trend.
-        # - **secret_key**: Secret key asset.
-        # - **exposure**: Exposed asset. The match is case-insensitive. Invalid values are processed as **ai_bom**.
+        # - **secret_key**: Key asset.
+        # - **exposure**: Exposed asset. The match is case-insensitive. Invalid values are processed as ai_bom.
         # 
         # This parameter is required.
         self.biz_type = biz_type
-        # The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to **ai_bom_risk**. The time range between StartTime and this parameter must not exceed 20 data points per day, and you can query data for up to the last 8 days.
+        # The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk. The interval between StartTime and EndTime must not exceed 20 data points per day, and you can query data for up to the last 8 days.
         self.end_time = end_time
-        # The extended parameter. This parameter is required when BizType is set to **secret_key**.
+        # The extended parameter. This parameter is required when BizType is set to secret_key.
         self.extend = extend
-        # The language of the request and response. Default value: **zh**. Valid values:
+        # Specifies the language for requests and responses. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to **ai_bom_risk**.
+        # The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk.
         self.start_time = start_time
 
     def validate(self):

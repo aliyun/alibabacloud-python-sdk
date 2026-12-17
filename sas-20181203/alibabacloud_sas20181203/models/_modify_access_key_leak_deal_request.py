@@ -15,16 +15,16 @@ class ModifyAccessKeyLeakDealRequest(DaraModel):
         type: str = None,
     ):
         # The ID of the AccessKey leak record.
-        # >Call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and **IdList** cannot both be empty.
+        # > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and the **IdList** parameter cannot both be empty.
         self.id = id
-        # The collection of AccessKey leak record IDs.
+        # The list of AccessKey leak record IDs.
         self.id_list = id_list
-        # The remarks for handling the AccessKey leak record.
+        # The remarks for processing the AccessKey leak record.
         self.remark = remark
-        # The method used to handle the AccessKey leak information. Valid values:
-        # - **manual**: Manual handling.
-        # - **disable**: Disable.
-        # - **add-whitelist**: Add to whitelist.
+        # The method used to process the AccessKey leak information. Valid values:
+        # - **manual**: Manually processes the record.
+        # - **disable**: Disables the AccessKey.
+        # - **add-whitelist**: Adds the AccessKey to the whitelist.
         # 
         # This parameter is required.
         self.type = type

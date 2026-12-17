@@ -9,7 +9,7 @@ class RetryAgentlessTaskRequest(DaraModel):
         self,
         task_id: str = None,
     ):
-        # The task ID. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
+        # The ID of the task. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
         self.task_id = task_id
 
     def validate(self):

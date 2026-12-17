@@ -17,12 +17,12 @@ class ListAttackSurfacePathEventRequest(DaraModel):
         page_size: int = None,
         vendor: int = None,
     ):
-        # The region ID of the asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.
+        # The region ID of the asset. This parameter is required. If it is left empty, an invalid parameter error is returned.
         self.asset_region_id = asset_region_id
-        # The subtype encoding of the cloud service asset, which is interpreted together with AssetType. Valid values:
-        # - When AssetType is **0** (ECS): **100**.
-        # - When AssetType is **1** (load balancing): **0** for CLB, **1** for ALB, and **3** for NLB.
-        # - When AssetType is **9** (VPC): **0** for NAT and **1** for EIP.
+        # The asset subtype encoding of the cloud service asset, interpreted together with AssetType. Valid values:
+        # - When AssetType is 0 (ECS): **100**.
+        # - When AssetType is 1 (load balancing): **0** for CLB, **1** for ALB, and **3** for NLB.
+        # - When AssetType is 9 (VPC): **0** for NAT gateway and **1** for EIP.
         # This parameter is required.
         # 
         # This parameter is required.
@@ -30,37 +30,37 @@ class ListAttackSurfacePathEventRequest(DaraModel):
         # The asset type encoding of the cloud service asset in the cloud asset platform encoding system. This parameter forms a triplet with Vendor and AssetSubType to locate the asset type. Valid values:
         # - **0**: ECS.
         # - **1**: load balancing (CLB/ALB/NLB).
-        # - **3**: ApsaraDB RDS.
-        # - **4**: ApsaraDB for MongoDB.
-        # - **5**: ApsaraDB for Redis.
+        # - **3**: RDS.
+        # - **4**: MongoDB.
+        # - **5**: Redis.
         # - **9**: VPC (NAT/EIP).
-        # - **12**: Alibaba Cloud CDN.
-        # - **13**: Certificate.
+        # - **12**: CDN.
+        # - **13**: certificate.
         # - **17**: WAF.
         # - **18**: OSS.
         # - **30**: API Gateway.
         # - **38**: ECI.
         # - **40**: Function Compute.
-        # - **50**: Domain name.
+        # - **50**: domain name.
         # - **53**: PAI.
-        # - **71**: ApsaraDB for Memcache.
-        # This parameter is required and used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.
+        # - **71**: Memcache.
+        # This parameter is required and is used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.
         # 
         # This parameter is required.
         self.asset_type = asset_type
-        # The advanced filter conditions in JSON string format. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","operator":"operator","value":"filter value"}]}. The rules can be nested. Supported filter keys:
+        # The advanced filter conditions, specified as a JSON string. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","operator":"operator","value":"filter value"}]}. The rules can be nested. Supported filter keys:
         # - **pathName**: Fuzzy match by path name description.
         # - **pathVerifyStatus**: The path verification status. If the operator is **NE**, it means not equal to; otherwise, it means equal to. Valid values: **NOT_TRIGGERED** (verification not triggered), **PROCESSING** (verifying), **COMPLETED** (completed), **FAILED** (failed), and **TIMEOUT** (timed out).
         self.criteria = criteria
         # The page number of the returned page. Default value: 1.
         self.current_page = current_page
-        # The instance ID of the destination asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.
+        # The instance ID of the destination asset. This parameter is required. If it is left empty, an invalid parameter error is returned.
         self.instance_id = instance_id
-        # The rendering language for the path name and path type descriptions. Default value: **zh**. Valid values:
+        # The language used to render the path name and path type descriptions. Default value: **zh**. Valid values:
         # - **zh**: Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of entries to return on each page during paging in a paged query. Default value: **10**. Maximum value: 200.
+        # The maximum number of entries to return on each page. Default value: **10**. Maximum value: 200.
         self.page_size = page_size
         # The vendor code of the cloud service asset. Valid values:
         # - **0**: Alibaba Cloud.
@@ -70,7 +70,7 @@ class ListAttackSurfacePathEventRequest(DaraModel):
         # - **7**: AWS.
         # - **14**: Volcengine.
         # - **16**: GCP.
-        # This parameter is required and used to locate the destination asset of the path.
+        # This parameter is required and is used to locate the destination asset of the path.
         # 
         # This parameter is required.
         self.vendor = vendor

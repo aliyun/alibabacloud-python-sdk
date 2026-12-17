@@ -72,9 +72,9 @@ class ListAttackSurfacePathEventResponseBodyPageInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The number of entries displayed on the current page during paging in a paged query.
+        # The number of entries returned on the current page.
         self.count = count
-        # The page number of the current page displayed during paging in a paged query.
+        # The current page number.
         self.current_page = current_page
         # The number of entries returned per page. Default value: 10.
         self.page_size = page_size
@@ -138,15 +138,15 @@ class ListAttackSurfacePathEventResponseBodyAttackSurfacePathEventList(DaraModel
         self.last_time = last_time
         # The length of the path, which is the number of nodes included in the path.
         self.path_length = path_length
-        # The path name description. The readable text is returned in the language specified by Lang.
+        # The path name description, which returns the readable text in the language specified by Lang.
         self.path_name_desc = path_name_desc
         # The list of path type tags, which indicates the combination of attack techniques used in the path.
         self.path_type = path_type
-        # The list of path type descriptions, which corresponds to PathType one by one. The readable text is returned in the language specified by Lang.
+        # The list of path type descriptions. Each item corresponds to a path type in PathType and returns the readable text in the language specified by Lang.
         self.path_type_desc = path_type_desc
         # The risk level of the path. Valid values:
-        # - **high**: High risk. The score is not lower than the high-risk threshold, which is 80 by default.
-        # - **medium**: Medium risk. The score is not lower than the medium-risk threshold, which is 50 by default.
+        # - **high**: High risk. The score is not lower than the high-risk threshold, which defaults to 80.
+        # - **medium**: Medium risk. The score is not lower than the medium-risk threshold, which defaults to 50.
         # - **low**: Low risk. The score is lower than the medium-risk threshold.
         # The thresholds are configurable on the server side.
         self.risk_level = risk_level

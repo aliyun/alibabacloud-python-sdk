@@ -9,6 +9,7 @@ class OpenTrialPackageRequest(DaraModel):
         self,
         auto_close_switch: int = None,
     ):
+        # Specifies whether to automatically deactivate the trial plan upon expiration. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
         self.auto_close_switch = auto_close_switch
 
     def validate(self):

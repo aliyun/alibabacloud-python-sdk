@@ -20,7 +20,7 @@ class InitSasPostPaidAsyncRequest(DaraModel):
         # - **1**: Bind only for the free edition.
         # - **2**: Bind for both free and paid editions.
         self.auto_bind = auto_bind
-        # Specifies whether to automatically disable the service when the trial plan expires. Valid values: 1 (enabled) and 0 (disabled). Default value: 1.
+        # Specifies whether to automatically disable the service when the trial plan expires. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled. Default value: 1.
         self.auto_close_switch = auto_close_switch
         # The list of asset instances.
         self.instances = instances
@@ -90,7 +90,7 @@ class InitSasPostPaidAsyncRequestInstances(DaraModel):
         # The region ID of the asset instance.
         self.region_id = region_id
         # The UUID of the asset instance, which is the UUID of the Server Guard agent.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the value of this parameter.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
         self.uuid = uuid
 
     def validate(self):

@@ -14,15 +14,15 @@ class InitSasModuleRuleRequest(DaraModel):
         instances: List[main_models.InitSasModuleRuleRequestInstances] = None,
         is_trial: bool = None,
     ):
-        # The automatic binding mode for protecting new assets. Valid values:
-        # - **0**: Do not bind.
-        # - **1**: Bind only for the Free Edition.
-        # - **2**: Bind for paid editions.
+        # Specifies the automatic protection binding mode for new assets. Valid values:
+        # - **0**: No binding.
+        # - **1**: Bind only for free protection.
+        # - **2**: Bind for paid protection.
         self.auto_bind = auto_bind
         # The list of asset instances.
         self.instances = instances
         # Specifies whether to activate the service in trial mode. Valid values:
-        # - **true**: Trial.
+        # - **true**: Trial mode.
         # - **false**: Official activation.
         self.is_trial = is_trial
 
@@ -81,7 +81,7 @@ class InitSasModuleRuleRequestInstances(DaraModel):
         # The region ID of the asset instance.
         self.region_id = region_id
         # The UUID of the asset instance, which is the Server Guard agent UUID.
-        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+        # > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
         self.uuid = uuid
 
     def validate(self):

@@ -15,31 +15,31 @@ class ListRiskAttackSurfaceAssetsRequest(DaraModel):
         page_size: int = None,
         start_time: int = None,
     ):
-        # The advanced filter conditions. The value is a JSON string in the following format: {"combinator":"AND or OR","rules":[{"name":"Filter key","value":"Filter value"}]}. The rules array can be nested. Supported filter keys:
-        # - **publicIpConnection**: Public IP address connection.
-        # - **vendor**: Vendor code.
-        # - **instanceName**: Instance name (fuzzy match).
-        # - **instanceId**: Instance ID (fuzzy match).
-        # - **AssetTypeKey**: Asset type key, in the format of vendor_@_assetType.
-        # - **regionId**: Region ID.
-        # - **Tags**: Risk tag names. Separate multiple tags with commas (,).
-        # - **id**: Risky asset record ID.
-        # - **vertexPkey**: Graph vertex primary key.
+        # The advanced filter conditions in JSON string format. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","value":"filter value"}]}. Rules can be nested. Supported filter keys:
+        # - **publicIpConnection**: The public IP address connection.
+        # - **vendor**: The vendor code.
+        # - **instanceName**: The instance name. Fuzzy match is supported.
+        # - **instanceId**: The instance ID. Fuzzy match is supported.
+        # - **AssetTypeKey**: The asset type key in the format of vendor_@_assetType.
+        # - **regionId**: The region ID.
+        # - **Tags**: The risk tag names. Separate multiple tags with commas (,).
+        # - **id**: The ID of the risky asset record.
+        # - **vertexPkey**: The primary key of the graph vertex.
         self.criteria = criteria
-        # The page number of the page to return. Default value: 1.
+        # The number of the page to return. Default value: 1.
         self.current_page = current_page
-        # Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.
+        # The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.
         self.end_time = end_time
         # The sort order. This parameter is used together with OrderBy. Valid values:
         # - **ASC**: Ascending order.
         # - **DESC**: Descending order.
-        # The value is case-insensitive. If OrderBy or Order is empty or invalid, the default sort order is used, which sorts assets by asset score in descending order and then by record ID in ascending order.
+        # Values are case-insensitive. If OrderBy or Order is empty or invalid, the default sort order applies. The default sort order sorts results by asset score in descending order and then by record ID in ascending order.
         self.order = order
-        # The field by which to sort. Only PathCnt (sort by the number of reachable attack paths) is supported. Other values fall back to the default sort order, which sorts assets by asset score in descending order and then by record ID in ascending order.
+        # The sort field. Only **PathCnt** is supported. This value sorts results by the number of reachable attack paths. Other values fall back to the default sort order, which sorts results by asset score in descending order and then by record ID in ascending order.
         self.order_by = order_by
-        # The maximum number of entries to return on each page during a paged query. Default value: **10**. Maximum value: 200.
+        # The maximum number of entries to return per page in a paging query. Default value: **10**. Maximum value: 200.
         self.page_size = page_size
-        # Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.
+        # The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.
         self.start_time = start_time
 
     def validate(self):

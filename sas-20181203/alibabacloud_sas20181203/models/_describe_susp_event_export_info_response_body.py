@@ -19,7 +19,7 @@ class DescribeSuspEventExportInfoResponseBody(DaraModel):
         total_count: int = None,
         type: str = None,
     ):
-        # The processing status of suspicious events. Valid values:
+        # The processing status of the suspicious events. Valid values:
         # - **exporting**: Processing.
         # - **success**: Succeeded.
         # - **failed**: Failed.
@@ -35,7 +35,7 @@ class DescribeSuspEventExportInfoResponseBody(DaraModel):
         self.id = id
         # The download link of the exported Excel file.
         self.link = link
-        # The export progress percentage of suspicious events.
+        # The export progress percentage of the suspicious events.
         self.progress = progress
         # The export parameters for suspicious events.
         self.properties = properties

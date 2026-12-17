@@ -12,9 +12,9 @@ class GetAttackSurfaceStatisticsRequest(DaraModel):
         lang: str = None,
         scene: List[str] = None,
     ):
-        # Specifies the language of the request and response. Default value: **zh**. Valid values:
-        # - **zh**: Chinese.
-        # - **en**: English.
+        # The language of the request and response. Default value: **zh**. Valid values:
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
         # The list of statistical scenarios.
         # 

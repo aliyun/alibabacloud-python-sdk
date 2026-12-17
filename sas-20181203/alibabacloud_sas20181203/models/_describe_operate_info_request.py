@@ -10,7 +10,12 @@ class DescribeOperateInfoRequest(DaraModel):
         lang: str = None,
         source_ip: str = None,
     ):
+        # Specifies the language of the request and response. Default value: **zh**. Valid values:
+        # 
+        # - **zh**: Chinese
+        # - **en**: English
         self.lang = lang
+        # The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
         self.source_ip = source_ip
 
     def validate(self):
