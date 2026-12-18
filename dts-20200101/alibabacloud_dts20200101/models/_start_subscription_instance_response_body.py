@@ -17,11 +17,11 @@ class StartSubscriptionInstanceResponseBody(DaraModel):
         self.err_code = err_code
         # The error message returned if the call fails.
         self.err_message = err_message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The ID of the task. This parameter will be deprecated soon.
+        # The ID of the task. This parameter will be deprecated.
         self.task_id = task_id
 
     def validate(self):

@@ -26,7 +26,7 @@ class DescribeSubscriptionInstanceAlertResponseBody(DaraModel):
         # - **enable**: Yes.
         # - **disable**: No.
         self.delay_alert_status = delay_alert_status
-        # The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. Recommended value: 10.
+        # The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. The recommended value is 10.
         self.delay_over_seconds = delay_over_seconds
         # The error code returned if the call fails.
         self.err_code = err_code

@@ -16,11 +16,11 @@ class StartSynchronizationJobResponseBody(DaraModel):
         self.err_code = err_code
         # The error message returned if the call fails.
         self.err_message = err_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

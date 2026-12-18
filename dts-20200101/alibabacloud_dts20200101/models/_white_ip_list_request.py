@@ -34,13 +34,13 @@ class WhiteIpListRequest(DaraModel):
         self.dest_secondary_vsw_id = dest_secondary_vsw_id
         # The ID of the destination VPC.
         self.dest_vpc_id = dest_vpc_id
-        # The region ID of the destination instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID of the destination instance. For more details, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         # 
-        # > - If the destination instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify **cn-hangzhou** or the ID of the region that is geographically closest to the database.
-        # - This parameter is required when the DTS task is a data migration or data synchronization task.
+        # > - If the destination instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to **cn-hangzhou** or the ID of the area that is geographically closest to the database.
+        # - This parameter is required when the DTS task is a migration or synchronization task.
         self.destination_region = destination_region
-        # The region ID of the source instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
-        # > If the source instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify **cn-hangzhou** or the ID of the region that is geographically closest to the database.
+        # The region ID of the source instance. For more details, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # > If the source instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to **cn-hangzhou** or the ID of the area that is geographically closest to the database.
         # 
         # This parameter is required.
         self.region = region
@@ -58,15 +58,15 @@ class WhiteIpListRequest(DaraModel):
         self.src_secondary_vsw_id = src_secondary_vsw_id
         # The ID of the source VPC.
         self.src_vpc_id = src_vpc_id
-        # The connection method of the self-managed database or third-party cloud database. Valid values:
-        # - **internet**: connected over the Internet.
-        # - **vpc**: connected over an Express Connect circuit, a VPN gateway, or a Smart Access Gateway (SAG).
+        # The connection method of the self-managed database or third-party ApsaraDB. Valid values:
+        # - **internet**: Internet.
+        # - **vpc**: Express Connect, VPN gateway, or Smart Access Gateway.
         # 
         # This parameter is required.
         self.type = type
-        # Specifies whether the task is a zero-ETL task. Valid values:
-        # - **true**: yes.
-        # - **false**: no.
+        # Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.zero_etl_job = zero_etl_job
 
     def validate(self):

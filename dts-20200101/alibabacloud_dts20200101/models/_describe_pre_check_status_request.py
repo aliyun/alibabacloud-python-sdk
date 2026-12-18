@@ -22,16 +22,16 @@ class DescribePreCheckStatusRequest(DaraModel):
         # 
         # This parameter is required.
         self.dts_job_id = dts_job_id
-        # The task code. Set this parameter to specify the type of the subtask for the DTS task to query. Valid values:
+        # The task code. Specify this parameter to filter the types of subtasks to query for a DTS task. Valid values:
         # 
-        # - **01**: Precheck.
-        # - **02**: Database and table structure migration or initialization.
-        # - **03**: Full data migration or initialization.
-        # - **04**: Incremental data migration or synchronization.
+        # - **01**: precheck.
+        # - **02**: schema migration or initialization.
+        # - **03**: full data migration or initialization.
+        # - **04**: incremental data migration or synchronization.
         # 
         # This parameter is required.
         self.job_code = job_code
-        # The filter condition used to perform a fuzzy match on table names.
+        # The filter condition for fuzzy matching of table names.
         self.name = name
         # The page number. Valid values: an integer greater than **0** and less than or equal to the maximum value of the Integer data type. Default value: **1**.
         self.page_no = page_no
@@ -41,17 +41,17 @@ class DescribePreCheckStatusRequest(DaraModel):
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The filter condition for schema migration. Valid values: tables, views, and functions.
+        # The filter condition for schema migration, such as tables, views, and functions.
         self.struct_phase = struct_phase
         # The type of the schema definition. Valid values:
         # 
-        # - **before**: Schema migration or initial schema synchronization.
-        # - **after**: DDL operations in incremental data migration or synchronization.
+        # - **before**: schema migration or initial schema synchronization.
+        # - **after**: DDL operations during incremental data migration or synchronization.
         self.struct_type = struct_type
-        # Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+        # Specifies whether the task is a zero-ETL task. Valid values:
         # 
-        # - **false**: No.
-        # - **true**: Yes.
+        # - **false**: no.
+        # - **true**: yes.
         self.zero_etl_job = zero_etl_job
 
     def validate(self):

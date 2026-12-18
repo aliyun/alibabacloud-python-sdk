@@ -14,7 +14,7 @@ class ModifySubscriptionObjectRequest(DaraModel):
         subscription_instance_id: str = None,
         subscription_object: str = None,
     ):
-        # The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter will be deprecated soon.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
         self.account_id = account_id
         self.owner_id = owner_id
         # The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
@@ -25,7 +25,7 @@ class ModifySubscriptionObjectRequest(DaraModel):
         # 
         # This parameter is required.
         self.subscription_instance_id = subscription_instance_id
-        # The subscription objects. The value is a JSON string and supports specific regular expressions. For more information, see [Subscription object configuration](https://help.aliyun.com/document_detail/141902.html).
+        # The change tracking objects. The value must be a JSON string and supports specific regular expressions. For more information, see [Configure change tracking objects](https://help.aliyun.com/document_detail/141902.html).
         # 
         # This parameter is required.
         self.subscription_object = subscription_object

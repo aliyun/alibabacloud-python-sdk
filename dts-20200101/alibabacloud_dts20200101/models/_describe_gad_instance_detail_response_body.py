@@ -38,21 +38,21 @@ class DescribeGadInstanceDetailResponseBody(DaraModel):
         self.db_engine_type = db_engine_type
         # The database list mode in disaster recovery scenarios.
         self.db_list_mode = db_list_mode
-        # The dynamic error code. This parameter will be deprecated soon.
+        # The dynamic error code. This parameter will be deprecated.
         self.dynamic_code = dynamic_code
         # The dynamic error message related to the request.
         self.dynamic_message = dynamic_message
-        # The error code returned when an error occurs during the call.
+        # The error code returned if the call fails.
         self.err_code = err_code
-        # The error message returned when an error occurs during the call.
+        # The error message returned if the call fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The ID of the global active instance group.
+        # The ID of the GAD instance group.
         self.instance_id = instance_id
-        # The name of the global active instance group.
+        # The name of the GAD instance group.
         self.instance_name = instance_name
-        # The GAD instance type.
+        # The type of the GAD instance.
         self.instance_type = instance_type
         # The instance ID of the primary instance.
         self.master_db_instance_id = master_db_instance_id
@@ -60,20 +60,20 @@ class DescribeGadInstanceDetailResponseBody(DaraModel):
         self.master_db_instance_region = master_db_instance_region
         # The zone of the primary instance.
         self.master_dblnstance_zoneld = master_dblnstance_zoneld
-        # The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:
-        # - 1: replica set
-        # - 2: sharded cluster
+        # The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:
+        # - 1: Replica set.
+        # - 2: Sharded cluster.
         self.master_engine_arch_type = master_engine_arch_type
-        # The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         self.slave_db_instances = slave_db_instances
-        # The status of the global active instance group.
+        # The status of the GAD instance group.
         self.status = status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

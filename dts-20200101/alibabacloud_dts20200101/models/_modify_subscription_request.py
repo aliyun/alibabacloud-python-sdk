@@ -17,28 +17,29 @@ class ModifySubscriptionRequest(DaraModel):
         subscription_data_type_ddl: bool = None,
         subscription_data_type_dml: bool = None,
     ):
-        # The modified objects for change tracking, in the format of a JSON string. For detailed definitions, see [Description of migration, synchronization, or change tracking objects](https://help.aliyun.com/document_detail/209545.html).
-        # > - The original DbList is overwritten by the newly passed DbList. Make sure that the newly passed DbList contains all the objects that you want to track. Otherwise, tracked objects may be lost. Proceed with caution.
-        # - To query the original objects for change tracking, call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
+        # The modified subscription objects. The value is a JSON string. For more information, see [Objects to migrate, synchronize, or track](https://help.aliyun.com/document_detail/209545.html).
+        # > - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that you want to track. Otherwise, subscription objects may be lost. Proceed with caution.
+        # - To query the original subscription objects, you can call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
         self.db_list = db_list
         # The ID of the change tracking instance. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the instance ID.
         self.dts_instance_id = dts_instance_id
         # The ID of the change tracking task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
         self.dts_job_id = dts_job_id
+        # The modification type. A value of update_dbList indicates that the subscription objects are modified. A value of update_reserved indicates that the extended configuration of the change tracking task is updated.
         self.modify_type = modify_type
         # The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
+        # The extended configuration of the change tracking task. The value is a JSON object string. This parameter is used to update the extended configuration when ModifyType is set to update_reserved.
         self.reserved = reserved
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether the modified task tracks DDL data. Valid values:
-        # 
-        # - **true**: yes.
-        # - **false**: no.
+        # Specifies whether the modified task tracks DDL statements. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.subscription_data_type_ddl = subscription_data_type_ddl
-        # Specifies whether the modified task tracks DML data. Valid values:
-        # - **true**: yes.
-        # - **false**: no.
+        # Specifies whether the modified task tracks DML statements. Valid values:
+        # - **true**: Yes.
+        # - **false**: No.
         self.subscription_data_type_dml = subscription_data_type_dml
 
     def validate(self):

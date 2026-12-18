@@ -25,19 +25,19 @@ class TransferInstanceClassResponseBody(DaraModel):
         self.charge_type = charge_type
         # The error code.
         self.code = code
-        # The ID of the data migration or data synchronization task.
+        # The ID of the data migration or synchronization task.
         self.dts_job_id = dts_job_id
-        # The dynamic error message, which is used to replace the %**s** variable in the **ErrMessage** parameter.
+        # The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
         # 
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The time when the instance expires.
         # 
-        # > This parameter is returned only when ChargeType is set to **PREPAY**.
+        # > This parameter is returned only when the ChargeType parameter is set to **PREPAY**.
         self.end_time = end_time
-        # The error code returned if the call failed.
+        # The error code returned if the request fails.
         self.err_code = err_code
-        # The error message returned if the call failed.
+        # The error message returned if the request fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code

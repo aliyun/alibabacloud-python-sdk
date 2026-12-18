@@ -14,7 +14,7 @@ class StartSynchronizationJobRequest(DaraModel):
         synchronization_direction: str = None,
         synchronization_job_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
         self.owner_id = owner_id
         # The ID of the region where the data synchronization instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).

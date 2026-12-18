@@ -18,8 +18,11 @@ class TransferPayTypeRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
     ):
+        # Specifies whether to enable auto-renewal upon expiration. Valid values:
+        # - **false**: no. This is the default value.
+        # - **true**: yes.
         self.auto_pay = auto_pay
-        # The subscription duration.
+        # The subscription duration of the instance.
         # - If **Period** is set to **Year**, valid values are **1** to **5**.
         # - If **Period** is set to **Month**, valid values are **1** to **60**.
         # 
@@ -37,6 +40,9 @@ class TransferPayTypeRequest(DaraModel):
         # 
         # This parameter is required.
         self.dts_job_id = dts_job_id
+        # The instance type. Valid values: **large**, **medium**, **micro**, and **small**.
+        # 
+        # > For more information about the performance of different instance types, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
         self.instance_class = instance_class
         # The maximum number of DUs for the Serverless instance. Valid values: 2, 4, 8, and 16.
         # <props="intl">
@@ -57,7 +63,7 @@ class TransferPayTypeRequest(DaraModel):
         # 
         # > This parameter is valid and required only when **ChargeType** is set to **PrePaid** (subscription).
         self.period = period
-        # The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

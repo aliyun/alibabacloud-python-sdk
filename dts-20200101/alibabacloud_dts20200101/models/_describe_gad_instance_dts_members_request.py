@@ -12,7 +12,7 @@ class DescribeGadInstanceDtsMembersRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
     ):
-        # The instance ID of the active-active instance group.
+        # The instance ID of the GAD instance group.
         self.instance_id = instance_id
         self.owner_id = owner_id
         # The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).

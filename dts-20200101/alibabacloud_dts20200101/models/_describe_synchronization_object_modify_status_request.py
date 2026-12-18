@@ -14,16 +14,16 @@ class DescribeSynchronizationObjectModifyStatusRequest(DaraModel):
         resource_group_id: str = None,
         task_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be discontinued.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. **ClientToken** can contain only ASCII characters and cannot exceed 64 characters in length.
+        # Ensures the idempotence of the request. You can generate the value on your client. Make sure that the value is unique across different requests. **ClientToken** supports only ASCII characters and can be up to 64 characters in length.
         self.client_token = client_token
         self.owner_id = owner_id
         # The ID of the region where the data synchronization instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The task ID, which is returned when you call the [ModifySynchronizationObject](https://help.aliyun.com/document_detail/49451.html) operation to modify synchronization objects.
+        # The task ID. This value is returned when you call the [ModifySynchronizationObject](https://help.aliyun.com/document_detail/49451.html) operation to modify synchronization objects.
         # 
         # This parameter is required.
         self.task_id = task_id

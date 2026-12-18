@@ -18,12 +18,12 @@ class ConfigureMigrationJobAlertRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is about to be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
         # The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
         # 
-        # This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # The international site does not support mobile phone alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+        # This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.
         self.delay_alert_phone = delay_alert_phone
         # Specifies whether to monitor the latency status. Valid values:
         # 
@@ -31,15 +31,15 @@ class ConfigureMigrationJobAlertRequest(DaraModel):
         # - **disable**: No.
         # 
         # > - Default value: **enable**.
-        # - You must specify at least one of this parameter and the **ErrorAlertStatus** parameter.
+        # - You must specify at least one of the **DelayAlertStatus** and **ErrorAlertStatus** parameters.
         self.delay_alert_status = delay_alert_status
-        # The threshold for triggering a latency alert. The value must be an integer in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid alert fluctuations caused by network issues or database loads.
+        # The threshold that triggers a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
         # > This parameter is required when the **DelayAlertStatus** parameter is set to **enable**.
         self.delay_over_seconds = delay_over_seconds
         # The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).
         # 
-        # This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # The international site does not support mobile phone alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+        # This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.
         self.error_alert_phone = error_alert_phone
         # Specifies whether to monitor the abnormal status. Valid values:
         # 
@@ -47,8 +47,8 @@ class ConfigureMigrationJobAlertRequest(DaraModel):
         # - **disable**: No.
         # 
         # > - Default value: **enable**.
-        # - You must specify at least one of this parameter and the **DelayAlertStatus** parameter.
-        # - After the abnormal status monitoring feature is enabled, an alert is triggered if an exception is detected.
+        # - You must specify at least one of the **ErrorAlertStatus** and **DelayAlertStatus** parameters.
+        # - After you enable the abnormal status monitoring feature, an alert is triggered if an exception is detected.
         self.error_alert_status = error_alert_status
         # Instance ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query instance ID.
         # 

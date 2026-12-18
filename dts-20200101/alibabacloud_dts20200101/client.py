@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_dts20200101 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import exceptions as open_api_exceptions
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
@@ -29,6 +30,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'Dts'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self._endpoint_map = {
             'cn-qingdao': 'dts.aliyuncs.com',
@@ -660,7 +664,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -668,7 +672,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             configure_dts_job_req.file_oss_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         configure_dts_job_resp = self.configure_dts_job_with_options(configure_dts_job_req, runtime)
         return configure_dts_job_resp
@@ -741,7 +745,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -749,7 +753,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             configure_dts_job_req.file_oss_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         configure_dts_job_resp = await self.configure_dts_job_with_options_async(configure_dts_job_req, runtime)
         return configure_dts_job_resp
@@ -2414,7 +2418,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -2422,7 +2426,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_doc_parser_job_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_doc_parser_job_resp = self.create_doc_parser_job_with_options(create_doc_parser_job_req, runtime)
         return create_doc_parser_job_resp
@@ -2495,7 +2499,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -2503,7 +2507,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             create_doc_parser_job_req.file_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         create_doc_parser_job_resp = await self.create_doc_parser_job_with_options_async(create_doc_parser_job_req, runtime)
         return create_doc_parser_job_resp
@@ -7146,6 +7150,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.describe_job_monitor_rule_with_options_async(request, runtime)
 
+    def describe_job_performance_with_options(
+        self,
+        request: main_models.DescribeJobPerformanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeJobPerformanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dts_job_id):
+            query['DtsJobId'] = request.dts_job_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.fields):
+            query['Fields'] = request.fields
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.zero_etl_job):
+            query['ZeroEtlJob'] = request.zero_etl_job
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeJobPerformance',
+            version = '2020-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeJobPerformanceResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def describe_job_performance_with_options_async(
+        self,
+        request: main_models.DescribeJobPerformanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DescribeJobPerformanceResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.dts_job_id):
+            query['DtsJobId'] = request.dts_job_id
+        if not DaraCore.is_null(request.end_time):
+            query['EndTime'] = request.end_time
+        if not DaraCore.is_null(request.fields):
+            query['Fields'] = request.fields
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.start_time):
+            query['StartTime'] = request.start_time
+        if not DaraCore.is_null(request.zero_etl_job):
+            query['ZeroEtlJob'] = request.zero_etl_job
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DescribeJobPerformance',
+            version = '2020-01-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DescribeJobPerformanceResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def describe_job_performance(
+        self,
+        request: main_models.DescribeJobPerformanceRequest,
+    ) -> main_models.DescribeJobPerformanceResponse:
+        runtime = RuntimeOptions()
+        return self.describe_job_performance_with_options(request, runtime)
+
+    async def describe_job_performance_async(
+        self,
+        request: main_models.DescribeJobPerformanceRequest,
+    ) -> main_models.DescribeJobPerformanceResponse:
+        runtime = RuntimeOptions()
+        return await self.describe_job_performance_with_options_async(request, runtime)
+
     def describe_metric_list_with_options(
         self,
         request: main_models.DescribeMetricListRequest,
@@ -9927,14 +10029,28 @@ class Client(OpenApiClient):
             query['DtsJobId'] = request.dts_job_id
         if not DaraCore.is_null(request.file_oss_url):
             query['FileOssUrl'] = request.file_oss_url
+        if not DaraCore.is_null(request.need_restart):
+            query['NeedRestart'] = request.need_restart
+        if not DaraCore.is_null(request.online_ddl_shadow_table_rule):
+            query['OnlineDdlShadowTableRule'] = request.online_ddl_shadow_table_rule
+        if not DaraCore.is_null(request.online_ddl_trash_table_rule):
+            query['OnlineDdlTrashTableRule'] = request.online_ddl_trash_table_rule
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.sqlparser_dms_original_ddl):
+            query['SqlparserDmsOriginalDdl'] = request.sqlparser_dms_original_ddl
+        if not DaraCore.is_null(request.sqlparser_ghost_original_ddl):
+            query['SqlparserGhostOriginalDdl'] = request.sqlparser_ghost_original_ddl
         if not DaraCore.is_null(request.structure_initialization):
             query['StructureInitialization'] = request.structure_initialization
         if not DaraCore.is_null(request.synchronization_direction):
             query['SynchronizationDirection'] = request.synchronization_direction
+        if not DaraCore.is_null(request.whitelist_dms_online_ddl_enable):
+            query['WhitelistDmsOnlineDdlEnable'] = request.whitelist_dms_online_ddl_enable
+        if not DaraCore.is_null(request.whitelist_ghost_online_ddl_enable):
+            query['WhitelistGhostOnlineDdlEnable'] = request.whitelist_ghost_online_ddl_enable
         if not DaraCore.is_null(request.zero_etl_job):
             query['ZeroEtlJob'] = request.zero_etl_job
         body = {}
@@ -9991,14 +10107,28 @@ class Client(OpenApiClient):
             query['DtsJobId'] = request.dts_job_id
         if not DaraCore.is_null(request.file_oss_url):
             query['FileOssUrl'] = request.file_oss_url
+        if not DaraCore.is_null(request.need_restart):
+            query['NeedRestart'] = request.need_restart
+        if not DaraCore.is_null(request.online_ddl_shadow_table_rule):
+            query['OnlineDdlShadowTableRule'] = request.online_ddl_shadow_table_rule
+        if not DaraCore.is_null(request.online_ddl_trash_table_rule):
+            query['OnlineDdlTrashTableRule'] = request.online_ddl_trash_table_rule
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
             query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.sqlparser_dms_original_ddl):
+            query['SqlparserDmsOriginalDdl'] = request.sqlparser_dms_original_ddl
+        if not DaraCore.is_null(request.sqlparser_ghost_original_ddl):
+            query['SqlparserGhostOriginalDdl'] = request.sqlparser_ghost_original_ddl
         if not DaraCore.is_null(request.structure_initialization):
             query['StructureInitialization'] = request.structure_initialization
         if not DaraCore.is_null(request.synchronization_direction):
             query['SynchronizationDirection'] = request.synchronization_direction
+        if not DaraCore.is_null(request.whitelist_dms_online_ddl_enable):
+            query['WhitelistDmsOnlineDdlEnable'] = request.whitelist_dms_online_ddl_enable
+        if not DaraCore.is_null(request.whitelist_ghost_online_ddl_enable):
+            query['WhitelistGhostOnlineDdlEnable'] = request.whitelist_ghost_online_ddl_enable
         if not DaraCore.is_null(request.zero_etl_job):
             query['ZeroEtlJob'] = request.zero_etl_job
         body = {}
@@ -10114,7 +10244,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -10122,7 +10252,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            self._post_ossobject(auth_response_body.get('Bucket'), oss_header, runtime)
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             modify_dts_job_req.file_oss_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         modify_dts_job_resp = self.modify_dts_job_with_options(modify_dts_job_req, runtime)
         return modify_dts_job_resp
@@ -10195,7 +10325,7 @@ class Client(OpenApiClient):
                 content_type = ''
             )
             oss_header = {
-                'host': Utils.get_endpoint(auth_response_body.get('Endpoint'), use_accelerate, self._endpoint_type),
+                'host': auth_response_body.get('Endpoint'),
                 'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
                 'policy': auth_response_body.get('EncodedPolicy'),
                 'Signature': auth_response_body.get('Signature'),
@@ -10203,7 +10333,7 @@ class Client(OpenApiClient):
                 'file': file_obj,
                 'success_action_status': '201'
             }
-            await self._post_ossobject_async(auth_response_body.get('Bucket'), oss_header, runtime)
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
             modify_dts_job_req.file_oss_url = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
         modify_dts_job_resp = await self.modify_dts_job_with_options_async(modify_dts_job_req, runtime)
         return modify_dts_job_resp
@@ -14259,3 +14389,29 @@ class Client(OpenApiClient):
     ) -> main_models.WhiteIpListResponse:
         runtime = RuntimeOptions()
         return await self.white_ip_list_with_options_async(request, runtime)
+
+    def _upload_ossobject(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return self.post_ossobject_with_url(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return self._post_ossobject(bucket_name, form, runtime)
+
+    async def _upload_ossobject_async(
+        self,
+        bucket_name: str,
+        form: dict,
+        use_accelerate: bool,
+        runtime: RuntimeOptions,
+    ) -> dict:
+        oss_private_url = self.get_ossprivate_url(runtime)
+        if not DaraCore.is_null(oss_private_url) and oss_private_url != '':
+            return await self.post_ossobject_with_url_async(oss_private_url, bucket_name, form, runtime)
+        form["host"] = Utils.get_endpoint(str(form.get("host")), use_accelerate, self._endpoint_type)
+        return await self._post_ossobject_async(bucket_name, form, runtime)

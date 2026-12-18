@@ -16,7 +16,7 @@ class CreateConsumerGroupRequest(DaraModel):
         resource_group_id: str = None,
         subscription_instance_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
         # The name of the consumer group. The name can be up to 128 characters in length. Specify a descriptive name for easy identification.
         # 
@@ -31,7 +31,7 @@ class CreateConsumerGroupRequest(DaraModel):
         self.consumer_group_password = consumer_group_password
         # The username of the consumer group.
         # 
-        # The username can contain uppercase letters, lowercase letters, digits, and underscores (_).
+        # The username can contain uppercase letters, lowercase letters, digits, and underscores.
         # The username can be up to 16 characters in length.
         # 
         # This parameter is required.

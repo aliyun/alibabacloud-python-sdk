@@ -17,7 +17,7 @@ class DescribeGadInstanceDetailRequest(DaraModel):
         self.owner_id = owner_id
         # The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

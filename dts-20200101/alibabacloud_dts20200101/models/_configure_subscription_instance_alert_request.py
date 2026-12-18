@@ -18,38 +18,38 @@ class ConfigureSubscriptionInstanceAlertRequest(DaraModel):
         resource_group_id: str = None,
         subscription_instance_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
         self.account_id = account_id
         # The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
-        # > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+        # > - This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
         self.delay_alert_phone = delay_alert_phone
-        # Specifies whether to monitor the latency status. Valid values:
+        # Specifies whether to monitor latency. Valid values:
         # 
         # - **enable**: Yes.
         # - **disable**: No.
         # 
         # > - Default value: **enable**.
-        # - You must specify at least one of the **DelayAlertStatus** and **ErrorAlertStatus** parameters.
+        # - You must specify at least one of this parameter and the **ErrorAlertStatus** parameter.
         self.delay_alert_status = delay_alert_status
-        # The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
-        # > This parameter is required when the **DelayAlertStatus** parameter is set to **enable**.
+        # The threshold that triggers a latency alert. The value must be an integer and is measured in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network issues or database loads.
+        # > This parameter is required when **DelayAlertStatus** is set to **enable**.
         self.delay_over_seconds = delay_over_seconds
-        # The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).
-        # > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+        # The mobile phone numbers of the contacts to receive abnormal state alerts. Separate multiple mobile phone numbers with commas (,).
+        # > - This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
         self.error_alert_phone = error_alert_phone
-        # Specifies whether to monitor the abnormal status. Valid values:
+        # Specifies whether to monitor abnormal states. Valid values:
         # 
         # - **enable**: Yes.
         # - **disable**: No.
         # 
         # > - Default value: **enable**.
-        # - You must specify at least one of the **ErrorAlertStatus** and **DelayAlertStatus** parameters.
-        # - After the abnormal status monitoring feature is enabled, an alert is triggered if an exception is detected.
+        # - You must specify at least one of this parameter and the **DelayAlertStatus** parameter.
+        # - After the abnormal state monitoring feature is enabled, an alert is triggered if an abnormal state is detected.
         self.error_alert_status = error_alert_status
         self.owner_id = owner_id
-        # The region ID of the change tracking instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The ID of the region where the change tracking instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

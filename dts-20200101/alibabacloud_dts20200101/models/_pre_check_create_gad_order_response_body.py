@@ -18,15 +18,15 @@ class PreCheckCreateGadOrderResponseBody(DaraModel):
         success: str = None,
         task_id: str = None,
     ):
-        # The dynamic error code. This parameter is deprecated and will be phased out.
+        # The dynamic error code. This parameter is deprecated and will be removed.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace %s in the error message returned by the ErrMessage parameter.
+        # The dynamic error message, which is used to replace the %s placeholder in the error message returned by the ErrMessage parameter.
         # 
-        # > If the ErrMessage parameter returns The Value of Input Parameter %s is not valid and the DynamicMessage parameter returns JobId, the JobId request parameter is invalid.
+        # > If the ErrMessage parameter returns "The Value of Input Parameter %s is not valid" and the DynamicMessage parameter returns "JobId", it indicates that the JobId request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error code returned if the call fails.
+        # The error code returned when the call fails.
         self.err_code = err_code
-        # The error message returned if the call fails.
+        # The error message returned when the call fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -34,9 +34,11 @@ class PreCheckCreateGadOrderResponseBody(DaraModel):
         self.instance_id = instance_id
         # The ID of the region where the instance resides. For more information, see the list of supported regions.
         self.region_id = region_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.
+        # Indicates whether the call was successful. Valid values:
+        # - true: successful
+        # - false: failed
         self.success = success
         # The ID of the precheck task.
         self.task_id = task_id

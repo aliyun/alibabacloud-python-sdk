@@ -13,9 +13,9 @@ class ModifySubscriptionResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The error code returned when the request fails.
+        # The error code returned when the call fails.
         self.err_code = err_code
-        # The error message returned when the request fails.
+        # The error message returned when the call fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code

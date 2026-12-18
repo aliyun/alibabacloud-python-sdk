@@ -16,9 +16,9 @@ class ConfigureSynchronizationJobAlertResponseBody(DaraModel):
         self.err_code = err_code
         # The error message returned when the call fails.
         self.err_message = err_message
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):

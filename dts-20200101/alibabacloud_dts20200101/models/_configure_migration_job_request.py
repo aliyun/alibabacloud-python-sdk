@@ -24,27 +24,27 @@ class ConfigureMigrationJobRequest(DaraModel):
         self.destination_endpoint = destination_endpoint
         self.migration_mode = migration_mode
         self.source_endpoint = source_endpoint
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is pending deprecation.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
         self.account_id = account_id
         # The start checkpoint for incremental data migration. The value is a UNIX timestamp in seconds.
         self.checkpoint = checkpoint
-        # The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+        # Instance ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query instance ID.
         # 
         # This parameter is required.
         self.migration_job_id = migration_job_id
-        # The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name for easy identification. The name does not need to be unique.
+        # The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name that is easy to identify. Uniqueness is not required.
         # 
         # This parameter is required.
         self.migration_job_name = migration_job_name
-        # The objects to be migrated. The value is a JSON string and supports specific regular expressions. For more information, see [Configure migration objects](~141901~).
+        # The objects to be migrated. The value is a JSON string and supports regular expressions. For more information, see [Migration object configuration](https://www.alibabacloud.com/help/en/dts/developer-reference/migrationobject).
         # 
         # This parameter is required.
         self.migration_object = migration_object
-        # The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+        # The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
         self.migration_reserved = migration_reserved
         self.owner_id = owner_id
-        # The ID of the region where the data migration instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
-        # > The region ID must be the same as the region ID of the destination database.
+        # The region ID of the data migration instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # > The value must be the same as the region ID of the destination database.
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
@@ -159,9 +159,9 @@ class ConfigureMigrationJobRequestSourceEndpoint(DaraModel):
         role: str = None,
         user_name: str = None,
     ):
-        # The name of the database to be migrated or the authentication database.
+        # The name of the database to be migrated or the name of the authentication database.
         # > - This parameter is available and required only when **SourceEndpoint.EngineName** is set to **PostgreSQL** or **MongoDB**.
-        # - When **SourceEndpoint.EngineName** is set to **PostgreSQL**, specify the name of the database to be migrated. When it is set to **MongoDB**, specify the name of the authentication database for the database account.
+        # - If **SourceEndpoint.EngineName** is set to **PostgreSQL**, specify the name of the database to be migrated. If the value is **MongoDB**, specify the name of the authentication database for the database account.
         self.database_name = database_name
         # The database engine of the source database. Valid values: **MySQL**, **TiDB**, **SQLServer**, **PostgreSQL**, **Oracle**, **MongoDB**, **Redis**, **POLARDB**, and **polardb_pg**.
         # > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **RDS**, **POLARDB**, **ECS**, **LocalInstance**, or **Express**.
@@ -169,17 +169,17 @@ class ConfigureMigrationJobRequestSourceEndpoint(DaraModel):
         # The endpoint of the source database.
         # > This parameter is available and required only when **SourceEndpoint.InstanceType** is set to **LocalInstance** or **Express**.
         self.ip = ip
-        # The ID of the source instance.
+        # The instance ID of the source database.
         # > - This parameter is available and required only when **SourceEndpoint.InstanceType** is set to **RDS**, **ECS**, **Express**, **MongoDB**, **POLARDB**, or **PolarDB_o**. You must specify the corresponding instance ID. For example, if the value is **ECS**, specify the ID of the ECS instance.
-        # - When **SourceEndpoint.InstanceType** is set to **Express**, specify the VPC ID.
+        # - If **SourceEndpoint.InstanceType** is set to **Express**, specify the VPC ID.
         self.instance_id = instance_id
         # The instance type of the source database. Valid values:
         # - **RDS**: ApsaraDB RDS instance.
-        # - **ECS**: Self-managed database hosted on Elastic Compute Service (ECS).
-        # - **LocalInstance**: Self-managed database with a public IP address.
-        # - **Express**: Self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.
-        # - **dg**: Self-managed database connected over Database Gateway.
-        # - **cen**: Self-managed database connected over Cloud Enterprise Network (CEN).
+        # - **ECS**: self-managed database hosted on ECS.
+        # - **LocalInstance**: self-managed database with a public IP address.
+        # - **Express**: self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.
+        # - **dg**: self-managed database connected over Database Gateway.
+        # - **cen**: self-managed database connected over Cloud Enterprise Network (CEN).
         # - **MongoDB**: ApsaraDB for MongoDB instance.
         # - **POLARDB**: PolarDB for MySQL or PolarDB for PostgreSQL cluster.
         # - **PolarDB_o**: PolarDB for Oracle cluster.
@@ -187,25 +187,25 @@ class ConfigureMigrationJobRequestSourceEndpoint(DaraModel):
         # This parameter is required.
         self.instance_type = instance_type
         # The system ID (SID) of the Oracle database.
-        # > This parameter is available and required only when **SourceEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
+        # > This parameter is available and required only when **SourceEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster (non-RAC) instance.
         self.oracle_sid = oracle_sid
-        # The Alibaba Cloud account ID to which the source instance belongs.
-        # > This parameter is active and required only when you configure a cross-account data migration task.
+        # The Alibaba Cloud account ID of the source instance.
+        # > This parameter is available and required only when you configure a cross-account data migration task.
         self.owner_id = owner_id
-        # The password of the source database account.
+        # The password of the database account of the source database.
         self.password = password
         # The service port number of the source database.
         # > This parameter is available and required only when **SourceEndpoint.InstanceType** is set to **ECS**, **LocalInstance**, or **Express**.
         self.port = port
-        # The ID of the region where the source database resides.
-        # > When **SourceEndpoint.InstanceType** is set to **LocalInstance**, you can specify **cn-hangzhou** or the ID of the region that is closest to your self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID of the source database.
+        # > If **SourceEndpoint.InstanceType** is set to **LocalInstance**, you can set this parameter to **cn-hangzhou** or the region ID that is geographically closest to the self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region = region
         # The RAM role that is authorized to the destination Alibaba Cloud account to access the source instance. This parameter is required when the source and destination instances belong to different Alibaba Cloud accounts.
-        # > For more information about the required permissions and authorization method, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+        # > For more information about the required permissions and authorization methods for the RAM role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
         self.role = role
         # The database account of the source database.
         # 
-        # Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.
+        # Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.
         self.user_name = user_name
 
     def validate(self):
@@ -302,24 +302,24 @@ class ConfigureMigrationJobRequestMigrationMode(DaraModel):
         structure_intialization: bool = None,
     ):
         # Specifies whether to perform full data migration. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: yes.
+        # - **false**: no.
         # 
         # > The support for full data migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
         # 
         # This parameter is required.
         self.data_intialization = data_intialization
         # Specifies whether to perform incremental data migration. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: yes.
+        # - **false**: no.
         # 
         # > The support for incremental data migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
         # 
         # This parameter is required.
         self.data_synchronization = data_synchronization
         # Specifies whether to perform schema migration. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: yes.
+        # - **false**: no.
         # 
         # > The support for schema migration varies based on the database engine. For more information, see [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
         # 
@@ -374,9 +374,9 @@ class ConfigureMigrationJobRequestDestinationEndpoint(DaraModel):
         region: str = None,
         user_name: str = None,
     ):
-        # The name of the destination database or the authentication database. 
+        # The name of the destination database or the name of the authentication database. 
         # > - This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **PostgreSQL**, **DRDS**, or **MongoDB**.
-        # - When **DestinationEndpoint.EngineName** is set to **PostgreSQL** or **DRDS**, specify the name of the database to be migrated. When it is set to **MongoDB**, specify the name of the authentication database for the database account.
+        # - If **DestinationEndpoint.EngineName** is set to **PostgreSQL** or **DRDS**, specify the name of the database to be migrated. If the value is **MongoDB**, specify the name of the authentication database for the database account.
         self.data_base_name = data_base_name
         # The database engine of the destination database. Valid values: **MySQL**, **DRDS**, **SQLServer**, **PostgreSQL**, **PPAS**, **MongoDB**, **Redis**, **POLARDB**, and **polardb_pg**.
         # > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **RDS**, **POLARDB**, **ECS**, **LocalInstance**, or **Express**.
@@ -384,12 +384,12 @@ class ConfigureMigrationJobRequestDestinationEndpoint(DaraModel):
         # The endpoint of the destination database.
         # > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **LocalInstance** or **Express**.
         self.ip = ip
-        # The ID of the destination instance.
+        # The destination instance ID.
         # > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **RDS**, **ECS**, **MongoDB**, **Redis**, **DRDS**, **PetaData**, **OceanBase**, **POLARDB**, **PolarDB_o**, **AnalyticDB**, or **Greenplum**. You must specify the corresponding instance ID. For example, if the value is **ECS**, specify the ID of the ECS instance.
         self.instance_id = instance_id
         # The instance type of the destination database. Valid values:
-        # - **ECS**: Self-managed database hosted on ECS.
-        # - **LocalInstance**: Self-managed database with a public IP address.
+        # - **ECS**: self-managed database hosted on ECS.
+        # - **LocalInstance**: self-managed database with a public IP address.
         # - **RDS**: ApsaraDB RDS instance.
         # - **DRDS**: PolarDB-X instance.
         # - **MongoDB**: ApsaraDB for MongoDB instance.
@@ -397,25 +397,25 @@ class ConfigureMigrationJobRequestDestinationEndpoint(DaraModel):
         # - **PetaData**: HybridDB for MySQL instance.
         # - **POLARDB**: PolarDB for MySQL or PolarDB for PostgreSQL cluster.
         # - **PolarDB_o**: PolarDB for Oracle cluster.
-        # - **AnalyticDB**: AnalyticDB for MySQL 3.0 or 2.0 cluster.
-        # - **Greenplum**: AnalyticDB for PostgreSQL cluster.
+        # - **AnalyticDB**: AnalyticDB for MySQL V3.0 or V2.0 cluster.
+        # - **Greenplum**: AnalyticDB for PostgreSQL instance.
         # 
         # This parameter is required.
         self.instance_type = instance_type
-        # The SID of the Oracle database.
-        # > This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
+        # The system ID (SID) of the Oracle database.
+        # > This parameter is available and required only when **DestinationEndpoint.EngineName** is set to **Oracle** and the Oracle database is a non-RAC instance.
         self.oracle_sid = oracle_sid
-        # The password of the destination database account.
+        # The password of the database account of the destination database.
         self.password = password
         # The service port number of the destination database.
         # > This parameter is available and required only when **DestinationEndpoint.InstanceType** is set to **ECS**, **LocalInstance**, or **Express**.
         self.port = port
-        # The ID of the region where the destination database resides.
-        # > When **DestinationEndpoint.InstanceType** is set to **LocalInstance**, you can specify **cn-hangzhou** or the ID of the region that is closest to your self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID of the destination database.
+        # > If **DestinationEndpoint.InstanceType** is set to **LocalInstance**, you can set this parameter to **cn-hangzhou** or the region ID that is geographically closest to the self-managed database. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region = region
         # The database account of the destination database.
         # 
-        # Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.
+        # Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.
         self.user_name = user_name
 
     def validate(self):

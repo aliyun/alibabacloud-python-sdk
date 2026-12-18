@@ -16,11 +16,11 @@ class ListJobStepRequest(DaraModel):
         # 
         # This parameter is required.
         self.dts_job_id = dts_job_id
-        # The region ID of the DTS instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+        # Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
         # - **true**: Yes.
         # - **false**: No.
         self.zero_etl_job = zero_etl_job

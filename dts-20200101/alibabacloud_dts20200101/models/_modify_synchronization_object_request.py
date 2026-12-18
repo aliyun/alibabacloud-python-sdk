@@ -15,7 +15,7 @@ class ModifySynchronizationObjectRequest(DaraModel):
         synchronization_job_id: str = None,
         synchronization_objects: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will soon be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
         self.account_id = account_id
         self.owner_id = owner_id
         # The region ID. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
@@ -23,8 +23,8 @@ class ModifySynchronizationObjectRequest(DaraModel):
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The synchronization direction. Valid values:
-        # - **Forward**: Forward.
-        # - **Reverse**: Reverse.
+        # - **Forward**: forward synchronization.
+        # - **Reverse**: reverse synchronization.
         # 
         # > - Default value: **Forward**.
         # - This parameter is required only when the synchronization topology of the data synchronization instance is two-way synchronization.

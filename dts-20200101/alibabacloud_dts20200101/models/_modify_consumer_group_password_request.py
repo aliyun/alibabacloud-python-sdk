@@ -18,13 +18,14 @@ class ModifyConsumerGroupPasswordRequest(DaraModel):
         subscription_instance_id: str = None,
         consumer_group_new_password: str = None,
     ):
-        # The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is scheduled to be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
-        # The ID of the consumer group. You can call the [DescribeConsumerGroup](https://help.aliyun.com/document_detail/122886.html) operation to query the consumer group ID.
+        # The ID of the consumer group.
+        # You can call the [DescribeConsumerGroup](https://help.aliyun.com/document_detail/122886.html) operation to query the consumer group ID.
         # 
         # This parameter is required.
         self.consumer_group_id = consumer_group_id
-        # The name of the consumer group. You can call the [DescribeConsumerGroup](https://help.aliyun.com/document_detail/122886.html) operation to query the consumer group name.
+        # The name of the consumer group. You can call the [DescribeConsumerGroup](https://help.aliyun.com/document_detail/122886.html) operation to query the name.
         self.consumer_group_name = consumer_group_name
         # The current password of the consumer group.
         # 
@@ -33,11 +34,11 @@ class ModifyConsumerGroupPasswordRequest(DaraModel):
         # The username of the consumer group. You can call the DescribeConsumerGroup operation to query the username.
         self.consumer_group_user_name = consumer_group_user_name
         self.owner_id = owner_id
-        # The region ID of the change tracking instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The ID of the region where the change tracking instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query the instance ID.
+        # Instance ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query instance ID.
         # 
         # This parameter is required.
         self.subscription_instance_id = subscription_instance_id

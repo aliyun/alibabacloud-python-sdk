@@ -29,13 +29,14 @@ class DescribePreCheckStatusResponseBody(DaraModel):
         total: int = None,
         total_record_count: int = None,
     ):
-        # The list of evaluation tasks.
+        # The display list of the evaluation task.
         self.analysis_job_progress = analysis_job_progress
-        # The task code, which represents the queried subtask. Valid values:
+        # The task code that represents the queried subtask. Valid values:
+        # 
         # - **01**: Precheck.
-        # - **02**: Schema migration or initialization.
-        # - **03**: Full data migration or initialization.
-        # - **04**: Incremental migration or synchronization.
+        # - **02**: Schema migration or initial schema synchronization.
+        # - **03**: Full data migration or initial full data synchronization.
+        # - **04**: Incremental data migration or synchronization.
         self.code = code
         # The number of items that failed the evaluation.
         self.error_analysis_item = error_analysis_item
@@ -60,12 +61,13 @@ class DescribePreCheckStatusResponseBody(DaraModel):
         # The request ID.
         self.request_id = request_id
         # The execution status of the subtask. Valid values:
+        # 
         # - **NotStarted**: Not started.
         # - **Suspending**: Suspending.
         # - **Checking**: Checking.
         # - **Migrating**: Migrating.
         # - **Failed**: Failed.
-        # - **Catched**: Incremental migration or synchronization in progress.
+        # - **Catched**: Incremental data migration or synchronization in progress.
         # - **Finished**: Finished.
         self.state = state
         # The details of the distributed subtask.
@@ -250,10 +252,10 @@ class DescribePreCheckStatusResponseBodySubDistributedJobStatus(DaraModel):
     ):
         # The task code, which indicates the type of the queried subtask. Valid values:
         # 
-        # - **01**: Precheck.
-        # - **02**: Schema migration or initial schema synchronization.
-        # - **03**: Full data migration or initial full data synchronization.
-        # - **04**: Incremental data migration or incremental data synchronization.
+        # - **01**: precheck.
+        # - **02**: schema migration or initial schema synchronization.
+        # - **03**: full data migration or initial full data synchronization.
+        # - **04**: incremental data migration or incremental data synchronization.
         self.code = code
         # The number of failed tasks.
         self.error_item = error_item
@@ -264,12 +266,13 @@ class DescribePreCheckStatusResponseBodySubDistributedJobStatus(DaraModel):
         # The list of specific items and the execution progress of each item for the subtask.
         self.job_progress = job_progress
         # The execution status of the subtask. Valid values:
+        # 
         # - **NotStarted**: Not started.
         # - **Suspending**: Suspending.
         # - **Checking**: Checking.
         # - **Migrating**: Migrating.
         # - **Failed**: Failed.
-        # - **Catched**: Incremental migration or synchronization in progress.
+        # - **Catched**: Incremental data migration or synchronization in progress.
         # - **Finished**: Finished.
         self.state = state
         # The total number of returned records.
@@ -368,31 +371,32 @@ class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress(DaraM
         target_names: str = None,
         total: int = None,
     ):
-        # The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        # The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.boot_time = boot_time
         # Indicates whether DTS supports skipping the item after it fails. Valid values:
-        # * **true**: Yes.
-        # * **false**: No.
+        # * **true**: yes.
+        # * **false**: no.
         self.can_skip = can_skip
         # The number of currently running subtasks.
         self.current = current
         # The executed DDL operation.
         self.ddl_sql = ddl_sql
-        # The incremental data migration or synchronization latency.
+        # The incremental data migration latency or synchronization latency.
         self.delay_seconds = delay_seconds
         # The name of the database to which the migrated object belongs in the destination instance.
         self.dest_schema = dest_schema
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.diff_row = diff_row
         # The error details when the specific item fails.
         self.err_detail = err_detail
         # The error message when the specific item fails.
         self.err_msg = err_msg
-        # The completion time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        # The completion time. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.finish_time = finish_time
         # The ID of the record in the metadatabase.
         self.id = id
-        # Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        # Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        # 
         # - **N**: No.
         # - **Y**: Yes.
         self.ignore_flag = ignore_flag
@@ -404,25 +408,26 @@ class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress(DaraM
         self.logs = logs
         # The name of the specific item.
         self.names = names
-        # The item number.
+        # The serial number of the item.
         self.order_num = order_num
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.parent_obj = parent_obj
-        # The solution to a precheck failure.
+        # The repair method used when the precheck fails.
         self.repair_method = repair_method
         # Indicates whether the task is skipped. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # - **true**: yes.
+        # - **false**: no.
         self.skip = skip
         # The name of the database to which the migrated object belongs in the source instance.
         self.source_schema = source_schema
         # The execution status of the subtask. Valid values:
+        # 
         # - **NotStarted**: Not started.
         # - **Suspending**: Suspending.
         # - **Checking**: Checking.
         # - **Migrating**: Migrating.
         # - **Failed**: Failed.
-        # - **Catched**: Incremental migration or synchronization in progress.
+        # - **Catched**: Incremental data migration or synchronization in progress.
         # - **Finished**: Finished.
         self.state = state
         # The progress of the sub-items of the specific item.
@@ -714,7 +719,7 @@ class DescribePreCheckStatusResponseBodyNetworkDiagnosisResultDiagnosis(DaraMode
         international_doc_url: str = None,
         result: str = None,
     ):
-        # The documentation URL for the China site.
+        # The documentation URL for China.
         self.cn_doc_url = cn_doc_url
         # The diagnosis code.
         self.code = code
@@ -801,29 +806,30 @@ class DescribePreCheckStatusResponseBodyJobProgress(DaraModel):
         target_names: str = None,
         total: int = None,
     ):
-        # The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        # The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.boot_time = boot_time
-        # Indicates whether DTS supports skipping the specific item after it fails.
+        # Specifies whether DTS supports skipping the specific item after it fails.
         self.can_skip = can_skip
         # The number of currently running subtasks.
         self.current = current
         # The executed DDL operation.
         self.ddl_sql = ddl_sql
-        # The incremental migration or synchronization latency.
+        # The incremental data migration or synchronization latency.
         self.delay_seconds = delay_seconds
         # The name of the database to which the migrated object belongs in the destination instance.
         self.dest_schema = dest_schema
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.diff_row = diff_row
         # The error details when the specific item fails.
         self.err_detail = err_detail
         # The error message when the specific item fails.
         self.err_msg = err_msg
-        # The completion time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format (UTC).
+        # The time when the specific item was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format in UTC.
         self.finish_time = finish_time
-        # The ID recorded in the metadatabase.
+        # The ID of the record in the metadatabase.
         self.id = id
-        # Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        # Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        # 
         # - **N**: No.
         # - **Y**: Yes.
         self.ignore_flag = ignore_flag
@@ -835,19 +841,20 @@ class DescribePreCheckStatusResponseBodyJobProgress(DaraModel):
         self.logs = logs
         # The name of the specific item.
         self.names = names
-        # The item number.
+        # The serial number of the item.
         self.order_num = order_num
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.parent_obj = parent_obj
-        # The solution if the specific item fails.
+        # The repair method corresponding to the failure of the specific item.
         self.repair_method = repair_method
-        # Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # Specifies whether to skip the specific item after it fails. Valid values:
+        # * **true**: Yes.
+        # * **false**: No.
         self.skip = skip
         # The name of the database to which the migrated object belongs in the source instance.
         self.source_schema = source_schema
         # The execution progress status of the specific item. Valid values:
+        # 
         # - **NotStarted**: Not started.
         # - **Checking**: Checking.
         # - **Migrating**: Migrating.
@@ -1114,10 +1121,10 @@ class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus(DaraModel):
         self.dest_region = dest_region
         # The destination CIDR block.
         self.dest_region_cidr = dest_region_cidr
-        # The connection method of the destination instance. Valid values:
+        # The connection type of the destination instance. Valid values:
         # - **ALIYUN**: Alibaba Cloud instance.
-        # - **OTHER**: Public IP address.
-        # - **ECS**: Self-managed database hosted on ECS.
+        # - **OTHER**: public IP address.
+        # - **ECS**: self-managed database hosted on ECS.
         # - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
         # - **CEN**: Cloud Enterprise Network (CEN).
         # - **DG**: Database Gateway.
@@ -1132,10 +1139,10 @@ class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus(DaraModel):
         self.job_name = job_name
         # The list of specific items and the execution progress of each item for the task.
         self.job_progress = job_progress
-        # The connection method of the source instance. Valid values:
+        # The connection type of the source instance. Valid values:
         # - **ALIYUN**: Alibaba Cloud instance.
-        # - **OTHER**: Public IP address.
-        # - **ECS**: Self-managed database hosted on ECS.
+        # - **OTHER**: public IP address.
+        # - **ECS**: self-managed database hosted on ECS.
         # - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
         # - **CEN**: Cloud Enterprise Network (CEN).
         # - **DG**: Database Gateway.
@@ -1145,8 +1152,8 @@ class DescribePreCheckStatusResponseBodyFullNetCheckJobStatus(DaraModel):
         # The source CIDR block.
         self.src_region_cidr = src_region_cidr
         # The check result. Valid values:
-        # - **Failed**: The check failed.
-        # - **Success**: The check succeeded.
+        # - **Failed**: failed.
+        # - **Success**: succeeded.
         self.state = state
         # The total number of items.
         self.total = total
@@ -1286,31 +1293,32 @@ class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress(DaraMod
         target_names: str = None,
         total: int = None,
     ):
-        # The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        # The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.boot_time = boot_time
         # Indicates whether DTS supports skipping the item after it fails. Valid values:
-        # * **true**: Yes.
-        # * **false**: No.
+        # * **true**: yes.
+        # * **false**: no.
         self.can_skip = can_skip
         # The number of currently running tasks.
         self.current = current
         # The executed DDL operation.
         self.ddl_sql = ddl_sql
-        # The task latency.
+        # The latency of the task.
         self.delay_seconds = delay_seconds
         # The name of the database to which the migrated object belongs in the destination instance.
         self.dest_schema = dest_schema
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.diff_row = diff_row
         # The error details when the specific item fails.
         self.err_detail = err_detail
         # The error message when the specific item fails.
         self.err_msg = err_msg
-        # The task completion time. The time follows the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The completion time of the task. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         self.finish_time = finish_time
         # The ID of the record in the metadatabase.
         self.id = id
-        # Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        # Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        # 
         # - **N**: No.
         # - **Y**: Yes.
         self.ignore_flag = ignore_flag
@@ -1322,21 +1330,21 @@ class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress(DaraMod
         self.logs = logs
         # The name of the specific item.
         self.names = names
-        # The item number.
+        # The serial number of the item.
         self.order_num = order_num
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.parent_obj = parent_obj
-        # The solution to a precheck failure.
+        # The repair method used when the precheck fails.
         self.repair_method = repair_method
-        # Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # Specifies whether to skip the specific item after it fails. Valid values:
+        # * **true**: Yes.
+        # * **false**: No.
         self.skip = skip
         # The name of the database to which the migrated object belongs in the source instance.
         self.source_schema = source_schema
         # The check result. Valid values:
-        # - **Failed**: The check failed.
-        # - **Success**: The check succeeded.
+        # - **Failed**: failed.
+        # - **Success**: succeeded.
         self.state = state
         # The progress of the sub-items of the specific item.
         # > If <b>[]</b> is returned, no sub-items exist.
@@ -1602,29 +1610,30 @@ class DescribePreCheckStatusResponseBodyAnalysisJobProgress(DaraModel):
         target_names: str = None,
         total: int = None,
     ):
-        # The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        # The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.boot_time = boot_time
-        # Indicates whether the sub-item can be skipped.
+        # Specifies whether skipping the sub-item is supported.
         self.can_skip = can_skip
         # The number of currently running subtasks.
         self.current = current
         # The executed DDL operation.
         self.ddl_sql = ddl_sql
-        # The task latency.
+        # The latency of the task.
         self.delay_seconds = delay_seconds
         # The name of the database to which the migrated object belongs in the destination instance.
         self.dest_schema = dest_schema
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.diff_row = diff_row
         # The error details when the item fails.
         self.err_detail = err_detail
         # The specific error message.
         self.err_msg = err_msg
-        # The end time of the evaluation task, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        # The end time of the evaluation task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         self.finish_time = finish_time
         # The ID of the evaluation item in the database.
         self.id = id
-        # Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        # Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        # 
         # - **N**: No.
         # - **Y**: Yes.
         self.ignore_flag = ignore_flag
@@ -1636,15 +1645,15 @@ class DescribePreCheckStatusResponseBodyAnalysisJobProgress(DaraModel):
         self.logs = logs
         # The name of the evaluation item.
         self.names = names
-        # The number of the evaluation item.
+        # The serial number of the evaluation item.
         self.order_num = order_num
-        # This parameter will be deprecated soon.
+        # **[Deprecated]** This parameter will be deprecated soon.
         self.parent_obj = parent_obj
-        # The solution for the evaluation item.
+        # The repair method for the evaluation item.
         self.repair_method = repair_method
-        # Indicates whether the evaluation item is configured to be skipped after it fails. Valid values:
-        # - **true**: Yes.
-        # - **false**: No.
+        # Specifies whether to skip the evaluation item after it fails. Valid values:
+        # * **true**: Yes.
+        # * **false**: No.
         self.skip = skip
         # The name of the database to which the migrated object belongs in the source instance.
         self.source_schema = source_schema

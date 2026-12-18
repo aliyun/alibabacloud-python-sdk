@@ -32,7 +32,7 @@ class DescribeSubscriptionInstancesResponseBody(DaraModel):
         self.subscription_instances = subscription_instances
         # Indicates whether the request is successful.
         self.success = success
-        # The total number of change tracking instances that meet the query conditions under the Alibaba Cloud account.
+        # The total number of change tracking instances that meet the specified conditions under the Alibaba Cloud account.
         self.total_record_count = total_record_count
 
     def validate(self):

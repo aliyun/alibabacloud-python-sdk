@@ -18,24 +18,24 @@ class DescribeDtsJobDetailRequest(DaraModel):
     ):
         # The output type of the migration object information.
         self.db_object_output_type = db_object_output_type
-        # The data migration, data synchronization, or subscribe instance ID.
+        # The migration, synchronization, or subscribe instance ID.
         self.dts_instance_id = dts_instance_id
-        # The ID of the data migration, data synchronization, or change tracking task.
+        # The ID of the migration, synchronization, or change tracking task.
         self.dts_job_id = dts_job_id
         # The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the information about the ongoing or most recently executed synchronization subtask is returned.
+        # Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the ongoing or most recently executed synchronization subtasks are returned.
         self.sync_sub_job_history = sync_sub_job_history
         # The synchronization direction. Valid values:
         # - **Forward**: forward.
         # - **Reverse**: reverse.
         # 
         # > - Default value: **Forward**.
-        # - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+        # - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
         self.synchronization_direction = synchronization_direction
-        # Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+        # Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
         # - **true**: yes.
         # - **false**: no.
         self.zero_etl_job = zero_etl_job

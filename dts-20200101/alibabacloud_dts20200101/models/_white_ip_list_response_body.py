@@ -18,7 +18,7 @@ class WhiteIpListResponseBody(DaraModel):
         src_ip_list: str = None,
         success: bool = None,
     ):
-        # The IP address whitelist adapted for the destination VPC NAT gateway.
+        # The IP whitelist for the destination VPC NAT gateway.
         self.dest_ip_list = dest_ip_list
         # The dynamic error code. This parameter will be deprecated.
         self.dynamic_code = dynamic_code
@@ -34,11 +34,11 @@ class WhiteIpListResponseBody(DaraModel):
         self.ip_list = ip_list
         # The request ID.
         self.request_id = request_id
-        # The IP address whitelist adapted for the source VPC NAT gateway.
+        # The IP whitelist for the source VPC NAT gateway.
         self.src_ip_list = src_ip_list
-        # Indicates whether the request was successful. Valid values:
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

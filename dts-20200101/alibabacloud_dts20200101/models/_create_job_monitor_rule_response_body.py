@@ -16,7 +16,7 @@ class CreateJobMonitorRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The error code. This parameter is scheduled for deprecation.
+        # The error code. This parameter will be deprecated.
         self.code = code
         # The ID of the data migration, data synchronization, or change tracking task.
         self.dts_job_id = dts_job_id
@@ -31,9 +31,9 @@ class CreateJobMonitorRuleResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the request is successful. Valid values:
-        # - **true**: The request is successful.
-        # - **false**: The request fails.
+        # Indicates whether the request was successful. Valid values:
+        # - **true**: The request was successful.
+        # - **false**: The request failed.
         self.success = success
 
     def validate(self):

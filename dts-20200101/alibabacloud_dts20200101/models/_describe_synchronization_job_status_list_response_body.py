@@ -31,7 +31,7 @@ class DescribeSynchronizationJobStatusListResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The list of synchronization job statuses.
+        # The status list of synchronization jobs.
         self.synchronization_job_list_status_list = synchronization_job_list_status_list
         # The total number of queried synchronization instances.
         self.total_record_count = total_record_count
@@ -160,24 +160,24 @@ class DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStat
     ):
         # The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.
         # 
-        # > You can use a search engine to find a UNIX timestamp conversion tool.
+        # > You can use a search engine to obtain a UNIX timestamp converter.
         self.checkpoint = checkpoint
-        # The synchronization status of the synchronization instance in the specified direction. Valid values:
+        # The synchronization status of the instance in the specified direction. Valid values:
         # 
-        # - **NotStarted**: Not started.
-        # - **Prechecking**: Prechecking.
-        # - **PrecheckFailed**: Precheck failed.
-        # - **Initializing**: Initial synchronization.
-        # - **InitializeFailed**: Initial synchronization failed.
-        # - **Synchronizing**: Synchronizing.
-        # - **Failed**: Failed.
-        # - **Suspending**: Suspending.
-        # - **Modifying**: Modifying synchronization objects.
-        # - **Finished**: Finished.
+        # - **NotStarted**: not started
+        # - **Prechecking**: prechecking
+        # - **PrecheckFailed**: precheck failed
+        # - **Initializing**: initial synchronization
+        # - **InitializeFailed**: initial synchronization failed
+        # - **Synchronizing**: synchronizing
+        # - **Failed**: failed
+        # - **Suspending**: paused
+        # - **Modifying**: modifying synchronization objects
+        # - **Finished**: completed
         self.status = status
         # The synchronization direction. Valid values:
-        # - **Forward**: Forward.
-        # - **Reverse**: Reverse.
+        # - **Forward**: forward
+        # - **Reverse**: reverse
         self.synchronization_direction = synchronization_direction
 
     def validate(self):

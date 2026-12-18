@@ -98,9 +98,9 @@ class CreateGadOrderShrinkRequest(DaraModel):
         self.amount = amount
         # Specifies whether to automatically create a proxy. Valid values:
         # 
-        # - **true**: enables automatic creation. By default, a general-purpose proxy is created.
+        # - **true**: Enables automatic creation. By default, a general-purpose proxy is created.
         # 
-        # - **false**: disables automatic creation.
+        # - **false**: Disables automatic creation.
         self.auto_create_proxy = auto_create_proxy
         # Specifies whether to enable auto-renewal upon expiration. Valid values:
         # - **false**: no. This is the default value.
@@ -118,7 +118,7 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # Configuration format: {"babelfishEnabled":"true","migrationMode":"xxxxxxx","masterUsername":"xxxxxxx","masterUserPassword":"xxxxxxxx"}
         # 
         # Parameter descriptions:
-        # - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true** to enable Babelfish. By default, Babelfish is disabled if this parameter is not configured.
+        # - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true** to enable Babelfish. By default, Babelfish is disabled.
         # - **migrationMode**: the database mode. Set the value to **single-db** for the single-database mode or **multi-db** for the multi-database mode.
         # - **masterUsername**: the initial administrator account. The username must be 1 to 63 characters in length and can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It cannot start with pg.
         # - **masterUserPassword**: the password of the administrator account. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `! @ # $ % ^ & * () _ + - =`.
@@ -126,38 +126,38 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # > This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Babelfish overview](https://help.aliyun.com/document_detail/428613.html).
         self.babelfish_config = babelfish_config
         self.bpe_enabled = bpe_enabled
-        # Specifies whether to enable the I/O performance burst feature for ESSD AutoPL cloud disks. Valid values:
+        # Specifies whether to enable I/O performance burst for the ESSD AutoPL cloud disk. Valid values:
         # 
-        # - **true**: enables the feature.
-        # - **false**: disables the feature. This is the default value.
+        # - **true**: enables I/O performance burst.
+        # - **false**: disables I/O performance burst. This is the default value.
         # 
         # > This parameter is supported only when StorageType is set to ESSDAUTOPL.
         self.bursting_enabled = bursting_enabled
         # The additional parameter that specifies business information.
         self.business_info = business_info
-        # The instance edition. Valid values:
+        # The edition of the instance. Valid values:
         # 
-        # General instances:
-        # Basic: Basic Edition.
+        # Regular instances:
+        # Basic: Instance edition.
         # HighAvailability: high-availability series.
         # cluster: Cluster Edition for MySQL or PostgreSQL.
         # AlwaysOn: Cluster Edition for SQL Server.
-        # Finance: RDS Enterprise Edition.
-        # Note: This parameter is required when you create an ApsaraDB RDS for SQL Server instance of the RDS Enterprise Edition, Basic Edition Standard, or Basic Edition Enterprise. For example, when you create a Basic Edition instance of the 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
+        # Finance: Enterprise Edition (three-node).
+        # Note: This parameter is required when you create an instance of the SQL Server RDS Enterprise Edition, Instance edition Standard, or Instance edition Enterprise. For example, when you create an instance of the Instance edition 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
         # Serverless instances:
-        # serverless_basic: Serverless Basic Edition. This edition is active only for MySQL and PostgreSQL.
+        # serverless_basic: Serverless Instance edition. This edition is available only for MySQL and PostgreSQL.
         # 
         # serverless_standard: Serverless high availability series. This edition is active only for MySQL and PostgreSQL.
         # 
-        # serverless_ha: SQL Server Serverless high availability series.
+        # serverless_ha: Serverless High-availability Edition for SQL Server.
         # 
         # Note: This parameter is required when PayType is set to Serverless.
         self.category = category
-        # The client token that is used to ensure the idempotence of the request. The portal rewrites this parameter as a random UUID.
+        # The client token that is used to ensure idempotence. The portal rewrites the token as a random UUID.
         self.client_token = client_token
         # The instance ID.
         self.cluster_id = cluster_id
-        # Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for premium performance disks. Valid values:
+        # Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for the premium performance disk. Valid values:
         # 
         # - **true**: enables the feature.
         # - **false**: disables the feature.
@@ -169,26 +169,26 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # Default value: allocated by the RDS system.
         # > SQL Server 2012, 2016, and 2017 support only the standard access mode.
         self.connection_mode = connection_mode
-        # The database connection address.
+        # The database endpoint.
         self.connection_string = connection_string
         # The policy for creating multiple instances at a time. This parameter takes effect only when the **Amount** parameter is set to a value greater than 1. Valid values:
         # * **Atomicity** (default): atomicity. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created.
         # * **Partial**: non-atomicity. The creation of an instance is not affected by other instances in the same batch.
         self.create_strategy = create_strategy
         # The instance type. Valid values:
-        # - **selectdb.xlarge**: 4 cores, 32 GB.
-        # - **selectdb.2xlarge**: 8 cores, 64 GB.
-        # - **selectdb.4xlarge**: 16 cores, 128 GB.
-        # - **selectdb.8xlarge**: 32 cores, 256 GB.
-        # - **selectdb.16xlarge**: 64 cores, 512 GB.
-        # - **selectdb.24xlarge**: 96 cores, 768 GB.
-        # - **selectdb.32xlarge**: 128 cores, 1024 GB.
+        # - **selectdb.xlarge**: 4 cores and 32 GB of memory.
+        # - **selectdb.2xlarge**: 8 cores and 64 GB of memory.
+        # - **selectdb.4xlarge**: 16 cores and 128 GB of memory.
+        # - **selectdb.8xlarge**: 32 cores and 256 GB of memory.
+        # - **selectdb.16xlarge**: 64 cores and 512 GB of memory.
+        # - **selectdb.24xlarge**: 96 cores and 768 GB of memory.
+        # - **selectdb.32xlarge**: 128 cores and 1,024 GB of memory.
         self.dbinstance_class = dbinstance_class
         # The name of the instance. The name must be 2 to 255 characters in length. It must start with a letter or Chinese character and can contain letters, Chinese characters, digits, and hyphens (-).
         self.dbinstance_description = dbinstance_description
         # The network connection type of the instance. Set the value to Intranet, which indicates an internal network connection.
         self.dbinstance_net_type = dbinstance_net_type
-        # Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the **Storage Capacity** column in [Read-only instance types](https://help.aliyun.com/document_detail/145759.html). The value must be a multiple of 5. Unit: GB.
+        # Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the **Storage capacity** column in [Read-only instance types](https://help.aliyun.com/document_detail/145759.html). The value must be a multiple of 5 GB. Unit: GB.
         self.dbinstance_storage = dbinstance_storage
         # The storage type of the instance. Valid values:
         # * **local_ssd**: premium local SSD.
@@ -200,7 +200,7 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # 
         # 
         # > * If the primary ApsaraDB RDS for MySQL instance uses premium local SSDs, you can set this parameter only to **local_ssd**. If the primary instance uses cloud disks, you can set this parameter only to a cloud disk storage type.
-        # > * ApsaraDB RDS for SQL Server supports only cloud disk storage types.
+        # > * SQL Server supports only cloud disk storage types.
         self.dbinstance_storage_type = dbinstance_storage_type
         # Specifies whether table names are case-sensitive. Valid values:
         # * **true**: Table names are not case-sensitive. This is the default value.
@@ -212,37 +212,37 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # The time zone of the instance. This parameter takes effect only when **Engine** is set to **MySQL** or **PostgreSQL**.
         # 
         # - When **Engine** is set to **MySQL**:
-        #     - The parameter settings configure the UTC time zone. Valid values: **-12:59** to **+13:00**.
-        #     - An instance with Premium Local SSDs can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+        #     - This parameter specifies the UTC time zone. Valid values: **-12:59** to **+13:00**.
+        #     - For an instance with Premium Local SSDs, you can specify a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
         # - When **Engine** is set to **PostgreSQL**:
-        #     - The parameter settings configure a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+        #     - This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
         #     - This parameter can be configured only for PostgreSQL instances that use cloud disks.
         # 
-        # > - You can make parameter settings for the time zone when you purchase a primary instance. Read-only instances do not support time zone Settings and inherit the time zone of the primary instance.
-        # > - If you do not make parameter settings for this parameter, the system selects the default time zone based on the region where the instance is created.
+        # > - You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone parameter settings and inherit the time zone of the primary instance.
+        # > - If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.
         self.dbtime_zone = dbtime_zone
-        # The objects to be migrated or synchronized, in JSON format. For more information, see [Description of migration, synchronization, or change tracking objects](https://help.aliyun.com/document_detail/209545.html).
+        # The objects to be migrated or synchronized, in JSON format. For more information, see [Objects to migrate, synchronize, or track](https://help.aliyun.com/document_detail/209545.html).
         # 
-        # - The DbList parameter supports up to 1 MB of data.
-        # - If DbList contains filter conditions, the total length of DbList, including the filter conditions, cannot exceed 1 MB.
-        # - For distributed tasks (such as migration or synchronization tasks with PolarDB-X 1.0 as the source), DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.
+        # - The maximum size of the DbList parameter is 1 MB.
+        # - If the DbList parameter contains filter conditions, the total size of the DbList parameter, including the filter conditions, cannot exceed 1 MB.
+        # - For distributed tasks, such as migration or synchronization tasks with PolarDB-X 1.0 as the source, the DbList parameter is split based on physical table shards to generate multiple subtasks. The maximum size of the DbList parameter for each subtask is 1 MB.
         self.db_list = db_list
-        # The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values are 0, 1, and 2, and the value must be consistent within the same group.
+        # The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values: 0, 1, and 2. The value must be the same for all instances in the same group.
         self.db_list_mode = db_list_mode
         # The ID of the existing dedicated cluster.
         self.dedicated_host_group_id = dedicated_host_group_id
-        # Specifies whether to enable deletion protection for the resource stack. Valid values:
-        # - Enabled: enables deletion protection for the resource stack.
-        # - Disabled (default): disables deletion protection for the resource stack. In this case, you can release the resource stack by using the console or calling the DeleteStack operation.
+        # Specifies whether to enable deletion protection for the stack. Valid values:
+        # - Enabled: enables deletion protection for the stack.
+        # - Disabled (default): disables deletion protection for the stack. In this case, you can release the stack by using the console or calling the DeleteStack operation.
         # 
-        # > The deletion protection settings for a nested resource stack are the same as those for the root resource stack.
+        # > The deletion protection settings for a nested stack are the same as those for the root stack.
         self.deletion_protection = deletion_protection
         # Specifies whether to perform only a precheck. Valid values:
         # 
         # - **true**: yes. After the precheck succeeds, no changes are made to the instance.
         # - **false** (default): no. After the precheck succeeds, the database instance of the DTS task is modified and the task is run.
         self.dry_run = dry_run
-        # The ID of the encryption key. If encryption is disabled, this parameter is empty.
+        # The ID of the encryption key. If encryption is disabled, this parameter is left empty.
         # 
         # > After disk encryption is enabled for a cloud disk instance, it cannot be disabled.
         self.encryption_key = encryption_key
@@ -250,19 +250,19 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.engine = engine
-        # The database engine version of the instance. The valid values vary based on the database engine type.
+        # The database engine version of the instance. The valid values vary based on the DPI engine type.
         self.engine_version = engine_version
         # The network type of the instance. Set the value to **VPC**.
         # 
-        # > - Only VPCs are supported in Alibaba Cloud.
+        # > - Only VPCs are supported in Alibaba Cloud public cloud.
         # > - If you do not specify this parameter, the default value VPC is used.
         self.instance_network_type = instance_network_type
-        # Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:
+        # Specifies whether to enable the Buffer Pool Extension (BPE) feature for the premium performance disk. Valid values:
         # 
         #  - **1**: enables the feature.
         #  - **0**: disables the feature.
         # 
-        # > For more information about the Buffer Pool Extension (BPE) feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
+        # > For more information about the BPE feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
         self.io_acceleration_enabled = io_acceleration_enabled
         # Specifies whether the primary instance account exists.
         self.master_account_exist = master_account_exist
@@ -270,17 +270,17 @@ class CreateGadOrderShrinkRequest(DaraModel):
         self.master_account_name = master_account_name
         # The password of the primary instance account.
         self.master_account_password = master_account_password
-        # This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:
-        # - 1: replica set.
-        # - 2: sharded cluster.
+        # The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:
+        # - Replica set: masterEngineArchType = 1
+        # - Sharded cluster: masterEngineArchType = 2
         self.master_database_name = master_database_name
-        # This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:
-        # - 1: replica set.
-        # - 2: sharded cluster.
+        # The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:
+        # - Replica set: masterEngineArchType = 1
+        # - Sharded cluster: masterEngineArchType = 2
         self.master_engine_arch_type = master_engine_arch_type
         # The primary instance.
         self.master_instance_id = master_instance_id
-        # The region where the primary instance resides.
+        # The region of the primary instance.
         self.master_region = master_region
         # The shard account.
         self.master_shard_account_name = master_shard_account_name
@@ -293,29 +293,29 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # - **PrePaid**: subscription.
         # - **PostPaid**: pay-as-you-go.
         # 
-        # > This parameter is required.
+        # > Note: This parameter is required.
         self.pay_type = pay_type
-        # The billing method for subscription instances. Valid values:
+        # The billing method of the subscription instance. Valid values:
         # 
         # - **Year**: yearly.
         # - **Month**: monthly.
         # 
-        # > This parameter is valid and required only when the billing method is **PrePaid** (subscription).
+        # > This parameter is valid and required only when **PayType** is set to **PrePaid** (subscription).
         self.period = period
         # The database service port of the destination instance.
         self.port = port
-        # Settings for the internal network IP address of the instance. The IP address must be within the IP address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.
+        # Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.
         self.private_ip_address = private_ip_address
         # The region ID of the primary instance.
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The global resource descriptor (ARN) for the authorization of the RDS cloud service account by the primary account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the ARN.
+        # The global resource descriptor (ARN) used for the authorization of the ApsaraDB RDS service account to access Key Management Service (KMS) by the Alibaba Cloud account. You can call the CheckCloudResourceAuthorized operation to query the descriptor.
         # >Notice: When you enable cloud disk encryption, you must specify **RoleARN**.</notice>
         self.role_arn = role_arn
-        # The IP addresses that are added to the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. If you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX format is allowed.
+        # The IP addresses in the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. For example, if you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX CIDR block is allowed.
         self.security_iplist = security_iplist
-        # The settings of the Serverless instance. This parameter is required when you create a Serverless instance.
+        # The settings of the serverless instance. This parameter is required when you create a serverless instance.
         self.serverless_config_shrink = serverless_config_shrink
         # Specifies whether the secondary instance account exists.
         self.slave_account_exist = slave_account_exist
@@ -325,22 +325,22 @@ class CreateGadOrderShrinkRequest(DaraModel):
         self.slave_account_password = slave_account_password
         # The name of the secondary database.
         self.slave_database_name = slave_database_name
-        # This parameter is specific to MongoDB. The architecture type of the secondary database. Valid values:
-        # - 1: replica set.
-        # - 2: sharded cluster.
+        # The architecture type of the secondary database in MongoDB. This parameter is specific to MongoDB. Valid values:
+        # - Replica set: masterEngineArchType = 1
+        # - Sharded cluster: masterEngineArchType = 2
         self.slave_engine_arch_type = slave_engine_arch_type
         # The secondary instance.
         self.slave_instance_id = slave_instance_id
         # Specifies whether the secondary instance is read-only.
         self.slave_read_only = slave_read_only
-        # The region where the secondary instance resides.
+        # The region of the secondary instance.
         self.slave_region = slave_region
         # Specifies whether to enable Automatic storage scaling for the Standard Edition cluster. Valid values:
         # 
         # - Enable: enables Automatic storage scaling.
         # - Disable: shutdown Automatic storage scaling.
         self.storage_auto_scale = storage_auto_scale
-        # The threshold (in percentage) that triggers automatic storage expansion. Valid values:
+        # The threshold percentage that triggers automatic storage expansion. Valid values:
         # * **10**
         # * **20**
         # * **30**
@@ -349,7 +349,7 @@ class CreateGadOrderShrinkRequest(DaraModel):
         # 
         # > This parameter is required when **StorageAutoScale** is set to **Enable**.
         self.storage_threshold = storage_threshold
-        # The Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.
+        # Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.
         # 
         # > The maximum value is 32000.
         self.storage_upper_bound = storage_upper_bound
@@ -368,36 +368,36 @@ class CreateGadOrderShrinkRequest(DaraModel):
         self.tag = tag
         # The ID of the host on which the logger instance is created in the dedicated cluster.
         # 
-        # This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+        # This parameter is required when you create an ApsaraDB RDS instance of the RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
         # 
-        # - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
-        # - If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.
+        # - You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
+        # - If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
         self.target_dedicated_host_id_for_log = target_dedicated_host_id_for_log
         # The ID of the host on which the primary instance is created in the dedicated cluster.
         # 
-        # This parameter is required when you create an instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
+        # This parameter is required when you create an ApsaraDB RDS instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
         # 
-        # You can call the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
-        # If no hosts are available, you can call the CreateDedicatedHost operation to create a host.
+        # You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
+        # If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
         self.target_dedicated_host_id_for_master = target_dedicated_host_id_for_master
         # The ID of the host on which the secondary instance is created in the dedicated cluster.
         # 
-        # This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+        # This parameter is required when you create an ApsaraDB RDS instance of the high availability series or RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
         # 
-        # - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
-        # - If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.
+        # - You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
+        # - If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
         self.target_dedicated_host_id_for_slave = target_dedicated_host_id_for_slave
-        # The minor engine version of the ApsaraDB RDS instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
+        # The minor engine version of the ApsaraDB RDS instance to be created. This parameter is required only when you create a MySQL or PostgreSQL instance.
         self.target_minor_version = target_minor_version
-        # The purchase duration for subscription instances.
+        # The purchase duration of the subscription instance.
         # - When **Period** is set to **Month**, valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
         # - When **Period** is set to **Year**, valid values are 1, 2, 3, and 5.
-        # > - This parameter is valid and required only when **PayType** is set to **PrePaid**.
-        # - For the billing method of subscription instances, you can specify it in the **Period** parameter.
+        # > - This parameter is valid and required only when **PayType** is set to **PrePaid** (subscription).
+        # - You can configure the billing method of the subscription instance by using the **Period** parameter.
         self.used_time = used_time
         # The ID of the user backup. You can call the ListUserBackupFiles operation to query the ID. If you specify this parameter, the instance is created based on the user backup.
         # 
-        # If you specify this parameter, the following limits apply:
+        # To specify this parameter, the following limits apply:
         # 
         # - The PayType parameter must be set to Postpaid.
         # - The Engine parameter must be set to MySQL.
@@ -408,7 +408,7 @@ class CreateGadOrderShrinkRequest(DaraModel):
         self.v_switch_id = v_switch_id
         # The ID of the VPC.
         self.vpc_id = vpc_id
-        # The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,) without spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
+        # The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas. Do not include spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
         self.whitelist_template_list = whitelist_template_list
         # The zone ID of the primary node.
         self.zone_id = zone_id
@@ -938,11 +938,11 @@ class CreateGadOrderShrinkRequestTag(DaraModel):
     ):
         # The tag key. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag key.
         # 
-        # > - N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.
+        # > - N specifies the Nth tag key. For example, Tag.1.Key specifies the first tag key, and Tag.2.Key specifies the second tag key. You can specify 1 to 20 tag keys at a time.
         # - This parameter cannot be set to an empty string.
         self.key = key
         # The tag value. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag value.
-        # > - N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.
+        # > - N specifies the Nth tag value. For example, Tag.1.Value specifies the first tag value, and Tag.2.Value specifies the second tag value. You can specify 1 to 20 tag values at a time.
         # - This parameter can be set to an empty string.
         self.value = value
 

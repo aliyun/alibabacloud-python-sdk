@@ -30,13 +30,13 @@ class CreateGadInstanceResponseBody(DaraModel):
         self.db_engine_type = db_engine_type
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the %s placeholder in the error message of the ErrMessage response parameter.
+        # The dynamic error message, which is used to replace the %s placeholder in the error message returned in the ErrMessage parameter.
         # 
-        # > If ErrMessage returns The Value of Input Parameter %s is not valid and DynamicMessage returns JobId, the JobId request parameter is invalid.
+        # > If the ErrMessage parameter returns "The Value of Input Parameter %s is not valid" and the DynamicMessage parameter returns "JobId", the JobId request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error code returned when the call fails.
+        # The error code returned if the call fails.
         self.err_code = err_code
-        # The error message returned when the call fails.
+        # The error message returned if the call fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -52,14 +52,14 @@ class CreateGadInstanceResponseBody(DaraModel):
         self.region_id = region_id
         # The request ID.
         self.request_id = request_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The status of the group. The status is Running immediately after the group is created.
         self.status = status
-        # Indicates whether the request was successful. Valid values:
+        # Indicates whether the request is successful. Valid values:
         # 
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

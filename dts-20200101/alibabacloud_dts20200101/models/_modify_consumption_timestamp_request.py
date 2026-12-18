@@ -14,14 +14,14 @@ class ModifyConsumptionTimestampRequest(DaraModel):
         resource_group_id: str = None,
         subscription_instance_id: str = None,
     ):
-        # The ID of the Alibaba Cloud account. This parameter is not required and will be deprecated.
+        # The ID of the Alibaba Cloud account. You do not need to set this parameter. This parameter will be deprecated soon.
         self.account_id = account_id
-        # The consumption checkpoint. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).
+        # The consumption checkpoint. The format is <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
         # 
         # This parameter is required.
         self.consumption_timestamp = consumption_timestamp
         self.owner_id = owner_id
-        # The region ID. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID. Set this parameter to specify the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

@@ -18,19 +18,19 @@ class CreateDocParserJobResponseBody(DaraModel):
     ):
         # The ID of the document parsing task.
         self.dts_job_id = dts_job_id
-        # The dynamic error code. This parameter will be deprecated soon.
+        # The dynamic error code. This parameter will be deprecated.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace %s in the **ErrMessage** response parameter.
+        # The dynamic error message, which is used to replace %s in the error message of the **ErrMessage** response parameter.
         self.dynamic_message = dynamic_message
-        # The error code returned when the call fails.
+        # The error code returned if the call fails.
         self.err_code = err_code
-        # The error message returned when the call fails.
+        # The error message returned if the call fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):

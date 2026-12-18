@@ -32,7 +32,7 @@ class CreateGadInstanceRequest(DaraModel):
         self.owner_id = owner_id
         # The region of the primary instance.
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
 
     def validate(self):

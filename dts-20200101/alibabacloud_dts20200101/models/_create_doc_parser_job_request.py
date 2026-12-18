@@ -16,16 +16,17 @@ class CreateDocParserJobRequest(DaraModel):
     ):
         # The name of the document to be parsed.
         # 
-        # > The name must include the file name extension. Only .pdf is supported.
+        # > The name must include the file name extension. Only the .pdf extension is supported.
         self.file_name = file_name
         # The OSS URL of the document to be parsed.
         # 
-        # > This parameter is automatically populated when you use an SDK to call this operation.
+        # > This parameter is automatically populated when you use an SDK to call the operation.
         self.file_url = file_url
+        # The instance ID of DTS RagFlow.
         self.rag_instance_id = rag_instance_id
-        # The region ID of the document parsing task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The ID of the region where the document parsing task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The format of the output result after the parsing task is completed. Valid values:
         # 

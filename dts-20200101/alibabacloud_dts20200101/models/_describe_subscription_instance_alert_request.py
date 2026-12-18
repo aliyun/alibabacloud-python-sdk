@@ -16,14 +16,14 @@ class DescribeSubscriptionInstanceAlertRequest(DaraModel):
     ):
         # The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
         self.account_id = account_id
-        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         self.owner_id = owner_id
         # The ID of the region where the change tracking instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query the instance ID.
+        # Instance ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query instance ID.
         # 
         # This parameter is required.
         self.subscription_instance_id = subscription_instance_id

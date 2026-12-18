@@ -13,18 +13,17 @@ class DescribeSynchronizationJobReplicatorCompareResponseBody(DaraModel):
         success: str = None,
         synchronization_replicator_compare_enable: bool = None,
     ):
-        # The error code returned if the call failed.
+        # The error code returned if the call fails.
         self.err_code = err_code
-        # The error message returned if the call failed.
+        # The error message returned if the call fails.
         self.err_message = err_message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
-        # The full image switch. Valid values:
-        # 
-        # - **true**: enabled.
-        # - **false**: disabled.
+        # Indicates whether the full image matching switch is enabled. Valid values:
+        # - **true**: Enabled.
+        # - **false**: Disabled.
         self.synchronization_replicator_compare_enable = synchronization_replicator_compare_enable
 
     def validate(self):

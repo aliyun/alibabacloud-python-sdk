@@ -34,7 +34,7 @@ class DescribeMigrationJobDetailResponseBody(DaraModel):
         # The ID of the request.
         self.request_id = request_id
         self.structure_initialization_detail_list = structure_initialization_detail_list
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
         # The total number of entries.
         self.total_record_count = total_record_count

@@ -24,8 +24,8 @@ class DescribeSynchronizationJobAlertResponseBody(DaraModel):
         self.delay_alert_phone = delay_alert_phone
         # Indicates whether the latency status is monitored. Valid values:
         # 
-        # - **enable**: Yes.
-        # - **disable**: No.
+        # - **enable**: yes.
+        # - **disable**: no.
         self.delay_alert_status = delay_alert_status
         # The threshold for triggering a latency alert. Unit: seconds.
         self.delay_over_seconds = delay_over_seconds
@@ -37,8 +37,8 @@ class DescribeSynchronizationJobAlertResponseBody(DaraModel):
         self.error_alert_phone = error_alert_phone
         # Indicates whether the abnormal status is monitored. Valid values:
         # 
-        # - **enable**: Yes.
-        # - **disable**: No.
+        # - **enable**: yes.
+        # - **disable**: no.
         self.error_alert_status = error_alert_status
         # The ID of the request.
         self.request_id = request_id
@@ -46,8 +46,8 @@ class DescribeSynchronizationJobAlertResponseBody(DaraModel):
         self.success = success
         # The synchronization direction. Valid values:
         # 
-        # - **Forward**: Forward.
-        # - **Reverse**: Reverse.
+        # - **Forward**: forward.
+        # - **Reverse**: reverse.
         # 
         # > Default value: **Forward**.
         self.synchronization_direction = synchronization_direction

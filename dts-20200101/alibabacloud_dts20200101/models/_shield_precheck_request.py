@@ -17,11 +17,12 @@ class ShieldPrecheckRequest(DaraModel):
         # This parameter is required.
         self.dts_instance_id = dts_instance_id
         # The precheck items. Separate multiple precheck items with commas (,). Valid values:
+        # 
         # - **CHECK_SAME_OBJ**: Checks whether objects with the same name exist.
         # - **CHECK_SAME_USER**: Checks whether accounts with different names exist.
         # - **CHECK_SRC**: Checks the version of the source database.
         # - **CHECK_TOPOLOGY**: Checks the topology version.
-        # > For more information about the topology versions supported by DTS, see [Topology overview](https://help.aliyun.com/document_detail/124115.html).
+        # > For more information about the topology versions supported by Data Transmission Service (DTS), see [Topology overview](https://help.aliyun.com/document_detail/124115.html).
         # - **CHECK_SERVER_ID**: Checks the server_id of the source database.
         # 
         # This parameter is required.

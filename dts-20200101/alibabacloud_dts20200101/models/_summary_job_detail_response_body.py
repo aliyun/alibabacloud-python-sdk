@@ -24,7 +24,7 @@ class SummaryJobDetailResponseBody(DaraModel):
         # The ID of the migration or synchronization task.
         self.job_id = job_id
         # The returned information about the array of migrated objects.
-        # > The array is returned in the following format: [{"key":"Function","state":5,"totalCount":22},{"key":"Procedure","state":5,"totalCount":26},{"key":"Table","state":0,"totalCount":68},{"key":"View","state":5,"totalCount":100}\\].
+        # > The array is returned in the following format: [{"key":"Function","state":5,"totalCount":22},{"key":"Procedure","state":5,"totalCount":26},{"key":"Table","state":0,"totalCount":68},{"key":"View","state":5,"totalCount":100}\].
         self.progress_summary_details = progress_summary_details
         # The request ID.
         self.request_id = request_id

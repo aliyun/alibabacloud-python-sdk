@@ -29,13 +29,13 @@ class ListDedicatedClusterRequest(DaraModel):
         # - **desc**: Descending order.
         self.order_direction = order_direction
         self.owner_id = owner_id
-        # The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+        # The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: **1**.
         self.page_number = page_number
         # The number of clusters to return on each page.
         self.page_size = page_size
         # The specific content of the query condition.
         # 
-        # > You must specify **Type** to define the query key.
+        # > You must specify **Type** in advance to define the query condition.
         self.params = params
         # The region ID.
         self.region_id = region_id
@@ -58,7 +58,7 @@ class ListDedicatedClusterRequest(DaraModel):
         # - **INSTANCE**: The cluster instance ID.
         # - **DEDICATEDCLUSTERID**: The dedicated cluster ID.
         # 
-        # > You must specify **Params** to define the query condition.
+        # > You must specify **Params** to define the specific content of the query condition.
         self.type = type
 
     def validate(self):

@@ -20,7 +20,7 @@ class DetachGadInstanceDbMemberRequest(DaraModel):
         self.region_id = region_id
         # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The instance ID of the secondary role.
+        # The instance ID of the secondary instance.
         self.slave_db_instance_id = slave_db_instance_id
 
     def validate(self):

@@ -22,11 +22,11 @@ class DescribeCheckJobsResponseBody(DaraModel):
         success: bool = None,
         total_record_count: int = None,
     ):
-        # The information about the verification tasks.
+        # The verification task information.
         self.check_jobs = check_jobs
-        # The dynamic error code. This parameter will be deprecated.
+        # The dynamic error code. This parameter will be deprecated soon.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **The value of input parameter %s is not valid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
+        # The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **thevalueofinputparameter%sisnotvalid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The error code returned if the call fails.
         self.err_code = err_code
@@ -154,44 +154,42 @@ class DescribeCheckJobsResponseBodyCheckJobs(DaraModel):
         total_count: int = None,
     ):
         # The billing method. Valid values:
-        # 
-        # - **POSTPAY**: pay-as-you-go.
-        # - **PREPAY**: subscription.
+        # - **POSTPAY**: pay-as-you-go
+        # - **PREPAY**: subscription
         self.charge_type = charge_type
         # The checkpoint.
         self.check_point = check_point
         # The data validation method. Valid values:
         # 
-        # - **1**: Full data validation.
-        # - **2**: Incremental data validation.
+        # - **1**: full validation
+        # - **2**: incremental validation
         self.check_type = check_type
         # The number of rows with data inconsistency.
         self.diff_count = diff_count
         # The progress of initial synchronization, in percentage.
         self.diff_sum = diff_sum
-        # The ID of the data migration, synchronization, or change tracking instance.
+        # The ID of the migration, synchronization, or change tracking instance.
         self.dts_instance_id = dts_instance_id
-        # The ID of the data migration, synchronization, or change tracking task.
+        # The ID of the migration, synchronization, or change tracking task.
         self.dts_job_id = dts_job_id
         # The number of verified data rows in the table.
         self.finish_count = finish_count
         # The ID of the DTS task.
         # > In most cases, you do not need to specify this parameter.
         self.group_id = group_id
-        # The instance specifications.
+        # The instance type.
         self.instance_class = instance_class
         # The name of the verification task.
         self.job_name = job_name
-        # The ID of the task.
+        # The ID of the task step.
         self.job_step_id = job_step_id
-        # This parameter will be deprecated.
+        # This parameter will be deprecated soon.
         self.parent_job_type = parent_job_type
         # The region ID.
         self.region_id = region_id
         # The verification result. Valid values:
-        # 
-        # - **0**: Passed.
-        # - **1**: Failed.
+        # - **0**: The verification passed.
+        # - **1**: The verification failed.
         self.status = status
         # The total number of verified data rows.
         self.total_count = total_count

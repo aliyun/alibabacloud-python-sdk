@@ -14,6 +14,7 @@ class DescribeDocParserJobStatusRequest(DaraModel):
     ):
         # The task ID (DtsJobId) returned when the document parsing task is created.
         self.dts_job_id = dts_job_id
+        # The ID of the RAGFlow instance used to process the document.
         self.rag_instance_id = rag_instance_id
         # The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id

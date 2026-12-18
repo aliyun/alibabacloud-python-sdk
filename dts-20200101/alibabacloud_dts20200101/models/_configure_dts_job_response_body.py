@@ -17,7 +17,7 @@ class ConfigureDtsJobResponseBody(DaraModel):
     ):
         # The instance ID of the migration or synchronization instance.
         self.dts_instance_id = dts_instance_id
-        # The ID of the data migration or synchronization task.
+        # The ID of the migration or synchronization task.
         self.dts_job_id = dts_job_id
         # The error code returned when the call fails.
         self.err_code = err_code

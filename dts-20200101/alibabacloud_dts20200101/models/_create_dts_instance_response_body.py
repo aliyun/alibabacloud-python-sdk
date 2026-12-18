@@ -14,17 +14,17 @@ class CreateDtsInstanceResponseBody(DaraModel):
         request_id: str = None,
         success: str = None,
     ):
-        # The error code returned if the call fails.
+        # The error code returned when the call fails.
         self.err_code = err_code
-        # The error message returned if the call fails.
+        # The error message returned when the call fails.
         self.err_message = err_message
         # The instance ID.
         self.instance_id = instance_id
-        # The task ID.
+        # The ID of the task.
         self.job_id = job_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):

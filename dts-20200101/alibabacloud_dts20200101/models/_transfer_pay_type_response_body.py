@@ -23,16 +23,16 @@ class TransferPayTypeResponseBody(DaraModel):
         # - **PrePaid**: subscription.
         # - **PostPaid**: pay-as-you-go.
         self.charge_type = charge_type
-        # The error code. This parameter will be deprecated.
+        # The error code. This parameter is about to be deprecated.
         self.code = code
-        # The task ID.
+        # The ID of the task.
         self.dts_job_id = dts_job_id
-        # The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+        # The dynamic error message. This parameter is used to replace **%s** in the **ErrMessage** parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The time when the subscription instance expires. The value is a UNIX timestamp.
-        # > - If the modified instance is a pay-as-you-go instance, this value is null.
-        # - You can obtain a UNIX timestamp conversion tool by using a search engine.
+        # The expiration time of the subscription instance. The value is a UNIX timestamp.
+        # > - If the modified instance is a pay-as-you-go instance, this value is empty.
+        # - You can use a search engine to obtain a UNIX timestamp conversion tool.
         self.end_time = end_time
         # The error code returned if the call fails.
         self.err_code = err_code
@@ -42,7 +42,7 @@ class TransferPayTypeResponseBody(DaraModel):
         self.http_status_code = http_status_code
         # The instance ID.
         self.instance_id = instance_id
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the request was successful. Valid values:
         # - **true**: The request was successful.

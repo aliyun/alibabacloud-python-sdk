@@ -94,6 +94,7 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         boot_time: str = None,
         code: str = None,
         create_time: str = None,
+        dest_conn_for_user: List[main_models.ListJobStepResponseBodyJobStepsDestConnForUser] = None,
         err_msg: str = None,
         error_details: List[main_models.ListJobStepResponseBodyJobStepsErrorDetails] = None,
         finish_time: str = None,
@@ -105,40 +106,43 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         need_acceleration: bool = None,
         progress: int = None,
         serial: int = None,
+        src_conn_for_user: List[main_models.ListJobStepResponseBodyJobStepsSrcConnForUser] = None,
         state: str = None,
         sub_job_count: int = None,
         sub_job_steps: List[main_models.ListJobStepResponseBodyJobStepsSubJobSteps] = None,
         redis_phase_type: str = None,
     ):
-        # The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.boot_time = boot_time
         # The identifier of the task step.
         self.code = code
-        # The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.create_time = create_time
+        # The destination connection information.
+        self.dest_conn_for_user = dest_conn_for_user
         # The error message.
         self.err_msg = err_msg
         # The fault information.
         self.error_details = error_details
-        # The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.finish_time = finish_time
-        # The incremental data latency, in milliseconds.
+        # The latency of incremental data, in milliseconds.
         self.inc_latency_milliseconds = inc_latency_milliseconds
-        # The incremental data latency, in seconds.
+        # The latency of incremental data, in seconds.
         self.inc_latency_seconds = inc_latency_seconds
         # The ID of the task step.
         self.job_step_id = job_step_id
-        # The task step information. Valid values:
+        # The name of the task step. Valid values:
         # 
-        # - Precheck: The precheck phase.
-        # - Incremental data service: The incremental data collection phase.
-        # - dts.step.struct.load: The schema migration phase.
-        # - dts.step.data.load: The full data migration phase.
-        # - etl-check: The ETL phase.
-        # - Consistency check: The data validation phase.
-        # - Synchronization: The incremental synchronization phase.
+        # - Precheck: the precheck phase.
+        # - Incremental data service: the incremental data collection phase.
+        # - dts.step.struct.load: the schema migration phase.
+        # - dts.step.data.load: the full data migration phase.
+        # - etl-check: the ETL phase.
+        # - Consistency check: the data validation phase.
+        # - Synchronization: the incremental data synchronization phase.
         self.job_step_name = job_step_name
-        # The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.modify_time = modify_time
         # Indicates whether the acceleration feature is required.
         self.need_acceleration = need_acceleration
@@ -146,6 +150,8 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         self.progress = progress
         # The sequence number of the task step. A smaller value indicates an earlier execution order.
         self.serial = serial
+        # The source connection information.
+        self.src_conn_for_user = src_conn_for_user
         # The status of the task step.
         self.state = state
         # The number of subtasks.
@@ -153,13 +159,21 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         # The step information of the subtask.
         self.sub_job_steps = sub_job_steps
         # The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:
-        # - full: The full data phase.
-        # - inc: The incremental data phase.
+        # - full: the full data phase.
+        # - inc: the incremental data phase.
         self.redis_phase_type = redis_phase_type
 
     def validate(self):
+        if self.dest_conn_for_user:
+            for v1 in self.dest_conn_for_user:
+                 if v1:
+                    v1.validate()
         if self.error_details:
             for v1 in self.error_details:
+                 if v1:
+                    v1.validate()
+        if self.src_conn_for_user:
+            for v1 in self.src_conn_for_user:
                  if v1:
                     v1.validate()
         if self.sub_job_steps:
@@ -180,6 +194,11 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
 
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
+
+        result['DestConnForUser'] = []
+        if self.dest_conn_for_user is not None:
+            for k1 in self.dest_conn_for_user:
+                result['DestConnForUser'].append(k1.to_map() if k1 else None)
 
         if self.err_msg is not None:
             result['ErrMsg'] = self.err_msg
@@ -216,6 +235,11 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         if self.serial is not None:
             result['Serial'] = self.serial
 
+        result['SrcConnForUser'] = []
+        if self.src_conn_for_user is not None:
+            for k1 in self.src_conn_for_user:
+                result['SrcConnForUser'].append(k1.to_map() if k1 else None)
+
         if self.state is not None:
             result['State'] = self.state
 
@@ -242,6 +266,12 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
 
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
+
+        self.dest_conn_for_user = []
+        if m.get('DestConnForUser') is not None:
+            for k1 in m.get('DestConnForUser'):
+                temp_model = main_models.ListJobStepResponseBodyJobStepsDestConnForUser()
+                self.dest_conn_for_user.append(temp_model.from_map(k1))
 
         if m.get('ErrMsg') is not None:
             self.err_msg = m.get('ErrMsg')
@@ -279,6 +309,12 @@ class ListJobStepResponseBodyJobSteps(DaraModel):
         if m.get('Serial') is not None:
             self.serial = m.get('Serial')
 
+        self.src_conn_for_user = []
+        if m.get('SrcConnForUser') is not None:
+            for k1 in m.get('SrcConnForUser'):
+                temp_model = main_models.ListJobStepResponseBodyJobStepsSrcConnForUser()
+                self.src_conn_for_user.append(temp_model.from_map(k1))
+
         if m.get('State') is not None:
             self.state = m.get('State')
 
@@ -315,35 +351,35 @@ class ListJobStepResponseBodyJobStepsSubJobSteps(DaraModel):
         serial: int = None,
         state: str = None,
     ):
-        # The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.boot_time = boot_time
         # The identifier of the subtask step.
         self.code = code
-        # The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.create_time = create_time
         # The error message.
         self.err_msg = err_msg
         # The fault information.
         self.error_details = error_details
-        # The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.finish_time = finish_time
-        # The incremental data latency, in milliseconds.
+        # The latency of incremental data, in milliseconds.
         self.inc_latency_milliseconds = inc_latency_milliseconds
-        # The incremental data latency, in seconds.
+        # The latency of incremental data, in seconds.
         self.inc_latency_seconds = inc_latency_seconds
-        # The ID of the job step.
+        # The ID of the task.
         self.job_step_id = job_step_id
-        # The subtask step information. Valid values:
+        # The name of the subtask step. Valid values:
         # 
-        # - Precheck: The precheck phase.
-        # - Incremental data service: The incremental data collection phase.
-        # - dts.step.struct.load: The schema migration phase.
-        # - dts.step.data.load: The full data migration phase.
-        # - etl-check: The ETL phase.
-        # - Consistency check: The data validation phase.
-        # - Synchronization: The incremental synchronization phase.
+        # - Precheck: the precheck phase.
+        # - Incremental data service: the incremental data collection phase.
+        # - dts.step.struct.load: the schema migration phase.
+        # - dts.step.data.load: the full data migration phase.
+        # - etl-check: the ETL phase.
+        # - Consistency check: the data validation phase.
+        # - Synchronization: the incremental data synchronization phase.
         self.job_step_name = job_step_name
-        # The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         self.modify_time = modify_time
         # Indicates whether the acceleration feature is required.
         self.need_acceleration = need_acceleration
@@ -352,13 +388,13 @@ class ListJobStepResponseBodyJobStepsSubJobSteps(DaraModel):
         # The sequence number of the subtask step. A smaller value indicates an earlier execution order.
         self.serial = serial
         # The status of the subtask step. Valid values:
-        # - Failed: Failed.
-        # - Pause: Paused.
-        # - Schedule: Scheduled.
-        # - Init: Initialized.
-        # - Running: Synchronizing.
-        # - Catched: Waiting for synchronization.
-        # - Finished: Finished.
+        # - Failed: The subtask failed.
+        # - Pause: The subtask is paused.
+        # - Schedule: The subtask is scheduled.
+        # - Init: The subtask is initialized.
+        # - Running: The subtask is running.
+        # - Catched: The subtask is waiting for synchronization.
+        # - Finished: The subtask is finished.
         self.state = state
 
     def validate(self):
@@ -510,6 +546,34 @@ class ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails(DaraModel):
 
         return self
 
+class ListJobStepResponseBodyJobStepsSrcConnForUser(DaraModel):
+    def __init__(
+        self,
+        eni_ip: str = None,
+    ):
+        # The IP address of the elastic network interface controller (NIC) used for the source connection.
+        self.eni_ip = eni_ip
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.eni_ip is not None:
+            result['EniIp'] = self.eni_ip
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('EniIp') is not None:
+            self.eni_ip = m.get('EniIp')
+
+        return self
+
 class ListJobStepResponseBodyJobStepsErrorDetails(DaraModel):
     def __init__(
         self,
@@ -544,6 +608,34 @@ class ListJobStepResponseBodyJobStepsErrorDetails(DaraModel):
 
         if m.get('HelpUrl') is not None:
             self.help_url = m.get('HelpUrl')
+
+        return self
+
+class ListJobStepResponseBodyJobStepsDestConnForUser(DaraModel):
+    def __init__(
+        self,
+        eni_ip: str = None,
+    ):
+        # The IP address of the elastic network interface controller (NIC) used for the destination connection.
+        self.eni_ip = eni_ip
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.eni_ip is not None:
+            result['EniIp'] = self.eni_ip
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('EniIp') is not None:
+            self.eni_ip = m.get('EniIp')
 
         return self
 

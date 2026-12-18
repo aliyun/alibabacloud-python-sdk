@@ -17,10 +17,11 @@ class DescribeGadInstancesRequest(DaraModel):
         resource_group_id: str = None,
         slave_db_instance_id: str = None,
     ):
-        # The list of database engine types. Separate multiple types with commas (,).
+        # The database engine types. Separate multiple types with commas (,).
         self.db_engine_types = db_engine_types
         # The name of the active geo-redundancy instance group.
         self.instance_name = instance_name
+        # The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.
         self.master_db_instance_id = master_db_instance_id
         self.owner_id = owner_id
         # The page number.

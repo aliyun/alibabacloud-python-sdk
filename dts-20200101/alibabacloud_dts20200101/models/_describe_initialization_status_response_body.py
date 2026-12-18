@@ -21,7 +21,7 @@ class DescribeInitializationStatusResponseBody(DaraModel):
         # The details of initial full data synchronization.
         self.data_initialization_details = data_initialization_details
         # The details of incremental data synchronization.
-        # > This parameter collection and its contained response parameters will be deprecated soon.
+        # > This parameter collection and its included response parameters will be deprecated soon.
         self.data_synchronization_details = data_synchronization_details
         # The error code returned if the call fails.
         self.err_code = err_code
@@ -128,27 +128,27 @@ class DescribeInitializationStatusResponseBodyStructureInitializationDetails(Dar
         source_owner_dbname: str = None,
         status: str = None,
     ):
-        # The constraints corresponding to the object to be synchronized, such as indexes and foreign keys.
-        # > This parameter is returned only when **ObjectType** is **Table** and the object to be synchronized has constraints.
+        # The constraints corresponding to the synchronized object, such as indexes and foreign keys.
+        # > This parameter is returned only when **ObjectType** is set to **Table** and the synchronized object has constraints.
         self.constraints = constraints
-        # The name of the database to which the object to be synchronized belongs in the destination instance.
+        # The name of the database to which the synchronized object in the destination instance belongs.
         self.destination_owner_dbname = destination_owner_dbname
-        # The error message returned if the initial schema synchronization fails.
+        # The error message returned if initial schema synchronization fails.
         self.error_message = error_message
-        # The schema syntax definition of the object to be synchronized.
+        # The schema syntax definition of the synchronized object.
         self.object_definition = object_definition
-        # The name of the object to be synchronized.
+        # The name of the synchronized object.
         self.object_name = object_name
-        # The type of the object to be synchronized. Valid values:
+        # The type of the synchronized object. Valid values:
         # **Table** (table), **Constraint** (constraint), **Index** (index), **View** (view), **Materialize View** (materialized view), **Type** (custom type), **Synonym** (synonym), **Trigger** (trigger), **Function** (function), **Procedure** (stored procedure), **Package** (package), **Default** (default value), **Rule** (rule), **PlanGuide** (execution plan), and **Sequence** (sequence).
         self.object_type = object_type
-        # The name of the database to which the object to be synchronized belongs in the source instance.
+        # The name of the database to which the synchronized object in the source instance belongs.
         self.source_owner_dbname = source_owner_dbname
         # The status of initial schema synchronization. Valid values:
-        # - **NotStarted**: The initialization is not started.
-        # - **Migrating**: The initialization is in progress.
-        # - **Failed**: The initialization failed.
-        # - **Finished**: The initialization is complete.
+        # - **NotStarted**: Not started.
+        # - **Migrating**: Initializing.
+        # - **Failed**: Initialization failed.
+        # - **Finished**: Initialization completed.
         self.status = status
 
     def validate(self):
@@ -232,23 +232,23 @@ class DescribeInitializationStatusResponseBodyStructureInitializationDetailsCons
         source_owner_dbname: str = None,
         status: str = None,
     ):
-        # The name of the database to which the object to be synchronized belongs in the destination instance.
+        # The name of the database to which the synchronized object in the destination instance belongs.
         self.destination_owner_dbname = destination_owner_dbname
         # The error message returned if the constraint creation fails.
         self.error_message = error_message
         # The schema syntax definition for creating the constraint.
         self.object_definition = object_definition
-        # The name of the object to be synchronized.
+        # The name of the synchronized object.
         self.object_name = object_name
-        # The type of the object to be synchronized. The value is fixed as **Table**.
+        # The type of the synchronized object. The value is fixed as **Table**.
         self.object_type = object_type
-        # The name of the database to which the object to be synchronized belongs in the source instance.
+        # The name of the database to which the synchronized object in the source instance belongs.
         self.source_owner_dbname = source_owner_dbname
         # The creation status of the constraint. Valid values:
-        # - **NotStarted**: The creation is not started.
-        # - **Migrating**: The creation is in progress.
-        # - **Failed**: The creation failed.
-        # - **Finished**: The creation is complete.
+        # - **NotStarted**: Not started.
+        # - **Migrating**: Creating.
+        # - **Failed**: Creation failed.
+        # - **Finished**: Creation completed.
         self.status = status
 
     def validate(self):
@@ -316,19 +316,19 @@ class DescribeInitializationStatusResponseBodyDataSynchronizationDetails(DaraMod
         status: str = None,
         table_name: str = None,
     ):
-        # The name of the database to which the object to be synchronized belongs in the destination instance.
+        # The name of the database to which the synchronized object in the destination instance belongs.
         self.destination_owner_dbname = destination_owner_dbname
-        # The error message returned if the incremental data synchronization fails.
+        # The error message returned if incremental data synchronization fails.
         self.error_message = error_message
-        # The name of the database to which the object to be synchronized belongs in the source instance.
+        # The name of the database to which the synchronized object in the source instance belongs.
         self.source_owner_dbname = source_owner_dbname
         # The status of incremental data synchronization. Valid values:
-        # - **NotStarted**: The synchronization is not started.
-        # - **Migrating**: The synchronization is in progress.
-        # - **Failed**: The synchronization failed.
-        # - **Finished**: The synchronization is complete.
+        # - **NotStarted**: Not started.
+        # - **Migrating**: Synchronizing.
+        # - **Failed**: Synchronization failed.
+        # - **Finished**: Synchronization completed.
         self.status = status
-        # The name of the table to be synchronized.
+        # The table name of the synchronized object.
         self.table_name = table_name
 
     def validate(self):
@@ -387,27 +387,27 @@ class DescribeInitializationStatusResponseBodyDataInitializationDetails(DaraMode
         total_row_num: str = None,
         used_time: str = None,
     ):
-        # The name of the database to which the object to be synchronized belongs in the destination instance.
+        # The name of the database to which the synchronized object in the destination instance belongs.
         self.destination_owner_dbname = destination_owner_dbname
-        # The error message returned if the initial full data synchronization fails.
+        # The error message returned if initial full data synchronization fails.
         self.error_message = error_message
         # The number of rows that have been synchronized.
-        # > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before the synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
+        # > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
         self.finish_row_num = finish_row_num
-        # The name of the database to which the object to be synchronized belongs in the source instance.
+        # The name of the database to which the synchronized object in the source instance belongs.
         self.source_owner_dbname = source_owner_dbname
         # The status of initial full data synchronization. Valid values:
-        # - **NotStarted**: The initialization is not started.
-        # - **Migrating**: The initialization is in progress.
-        # - **Failed**: The initialization failed.
-        # - **Finished**: The initialization is complete.
+        # - **NotStarted**: Not started.
+        # - **Migrating**: Initializing.
+        # - **Failed**: Initialization failed.
+        # - **Finished**: Initialization completed.
         self.status = status
-        # The name of the table to be synchronized.
+        # The table name of the synchronized object.
         self.table_name = table_name
         # The total number of rows to be synchronized.
-        # > The value of this parameter is obtained from the system tables of the source database before the synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
+        # > The value of this parameter is obtained from the system tables of the source database before synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
         self.total_row_num = total_row_num
-        # The duration of the full data initialization.
+        # The time consumed for the full data initialization.
         self.used_time = used_time
 
     def validate(self):

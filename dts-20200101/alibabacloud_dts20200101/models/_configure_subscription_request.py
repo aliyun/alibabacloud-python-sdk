@@ -50,11 +50,11 @@ class ConfigureSubscriptionRequest(DaraModel):
         # The start time of the change tracking task. The value is a UNIX timestamp in seconds.
         # > You can use a search engine to obtain a UNIX timestamp converter.
         self.checkpoint = checkpoint
-        # The objects to be tracked. The value is a JSON string. For more information, see [Specify the objects to be migrated, synchronized, or tracked](https://help.aliyun.com/document_detail/209545.html).
+        # The objects to track, in JSON format. For more information, see [Objects for data migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
         # 
         # This parameter is required.
         self.db_list = db_list
-        # The ID of the dedicated DTS cluster. This parameter is used to schedule the change tracking task to a specified dedicated DTS cluster.
+        # The ID of the DTS dedicated cluster. This parameter is used to schedule the change tracking task to a specified DTS dedicated cluster.
         self.dedicated_cluster_id = dedicated_cluster_id
         # Specifies whether to monitor the latency status. Valid values:
         # 
@@ -62,23 +62,23 @@ class ConfigureSubscriptionRequest(DaraModel):
         # - **false**: No.
         self.delay_notice = delay_notice
         # The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
-        # > - This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+        # > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
         self.delay_phone = delay_phone
-        # The threshold for triggering a latency alert. The value must be an integer in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
-        # > This parameter is required when **DelayNotice** is set to **true**.
+        # The threshold that triggers latency alerts. The value must be an integer in seconds. Set the threshold based on your business requirements. Set the threshold to 10 seconds or more to prevent false alerts caused by latency fluctuations due to network or database loads.
+        # > This parameter is required if the **DelayNotice** parameter is set to **true**.
         self.delay_rule_time = delay_rule_time
         # The environment tag of the DTS instance. Valid values:
         # 
-        # - **normal**: **Normal**.
-        # - **online**: **Online**.
+        # - **normal**: Normal
+        # - **online**: Online
         self.dts_bis_label = dts_bis_label
         # The ID of the change tracking instance. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the instance ID.
         self.dts_instance_id = dts_instance_id
         # The ID of the change tracking task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
         self.dts_job_id = dts_job_id
         # The name of the change tracking task.
-        # > Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.
+        # > Specify a descriptive name that reflects the business purpose for easier identification. The name does not need to be unique.
         # 
         # This parameter is required.
         self.dts_job_name = dts_job_name
@@ -88,8 +88,8 @@ class ConfigureSubscriptionRequest(DaraModel):
         # - **false**: No.
         self.error_notice = error_notice
         # The mobile phone numbers of the contacts to receive exception alerts. Separate multiple mobile phone numbers with commas (,).
-        # > - This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-        # - The international site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+        # > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+        # - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
         self.error_phone = error_phone
         # The maximum number of DUs for the serverless instance. Valid values: 2, 4, 8, and 16.
         # <props="intl">
@@ -103,21 +103,21 @@ class ConfigureSubscriptionRequest(DaraModel):
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the metric description in [Reserve metric description](https://help.aliyun.com/document_detail/176470.html).
+        # The reserved parameters of DTS, in JSON format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the [Reserve metric description](https://help.aliyun.com/document_detail/176470.html) metric description.
         self.reserve = reserve
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # The name of the database to be tracked.
+        # The name of the database to track.
         self.source_endpoint_database_name = source_endpoint_database_name
-        # The type of the source database. Valid values: **MySQL**, **PostgreSQL**, and **Oracle**.
+        # The engine type of the source database. Valid values: **MySQL**, **PostgreSQL**, and **Oracle**.
         # 
-        # > If the source database is a self-managed database, this parameter is required.
+        # > This parameter is required if the source database is a self-managed database.
         self.source_endpoint_engine_name = source_endpoint_engine_name
         # The endpoint of the source database.
-        # > This parameter is available and required only when the source database is a self-managed database.
+        # > This parameter is available and required only if the source database is a self-managed database.
         self.source_endpoint_ip = source_endpoint_ip
         # The source instance ID.
-        # > This parameter is active and required only when the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
+        # > This parameter is active and required only if the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
         self.source_endpoint_instance_id = source_endpoint_instance_id
         # The instance type of the source database. Valid values:
         # 
@@ -125,30 +125,30 @@ class ConfigureSubscriptionRequest(DaraModel):
         # - **PolarDB**: PolarDB for MySQL.
         # - **DRDS**: PolarDB-X 1.0.
         # - **LocalInstance**: A self-managed database with a public IP address.
-        # - **ECS**: A self-managed database hosted on Elastic Compute Service (ECS).
+        # - **ECS**: A self-managed database hosted on an ECS instance.
         # - **Express**: A self-managed database connected over an Express Connect circuit.
         # - **CEN**: A self-managed database connected over a Cloud Enterprise Network (CEN) instance.
         # - **dg**: A self-managed database connected over a database gateway.
         self.source_endpoint_instance_type = source_endpoint_instance_type
         # The system ID (SID) of the Oracle database.
-        # > This parameter is available and required only when the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.
+        # > This parameter is available and required only if the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.
         self.source_endpoint_oracle_sid = source_endpoint_oracle_sid
         # The Alibaba Cloud account ID to which the source instance belongs.
-        # > This parameter is available and required only when you configure a change tracking task across Alibaba Cloud accounts.
+        # > This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.
         self.source_endpoint_owner_id = source_endpoint_owner_id
-        # The password of the database account of the source instance.
+        # The password of the database account for the source instance.
         self.source_endpoint_password = source_endpoint_password
         # The service port number of the source database.
-        # > This parameter is available and required only when the source database is a self-managed database.
+        # > This parameter is available and required only if the source database is a self-managed database.
         self.source_endpoint_port = source_endpoint_port
         # The region where the source instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         # > If the source instance is a self-managed database with a public IP address, you can set this parameter to **cn-hangzhou** or the ID of the region that is closest to the self-managed database.
         self.source_endpoint_region = source_endpoint_region
-        # The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
+        # The authorized RAM role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
         # > For more information about the required permissions and authorization methods, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
         self.source_endpoint_role = source_endpoint_role
         # The database account of the source instance.
-        # > The required permissions vary based on the database to be tracked. For more information, see the permissions required for the database account in [Prepare the database accounts for change tracking](https://help.aliyun.com/document_detail/212653.html).
+        # > The required permissions vary based on the database to track. For more information, see the "Permissions" section in [Prepare the database accounts for change tracking](https://help.aliyun.com/document_detail/212653.html).
         self.source_endpoint_user_name = source_endpoint_user_name
         # The path of the CA certificate when the source database is connected over SSL.
         # 
@@ -170,27 +170,27 @@ class ConfigureSubscriptionRequest(DaraModel):
         # 
         # > This feature is not supported. Do not specify this parameter.
         self.src_client_password = src_client_password
-        # Specifies whether to track DDL statements. Valid values:
+        # Specifies whether to track data definition language (DDL) operations. Valid values:
         # 
         # - **true**: Yes. This is the default value.
         # - **false**: No.
         self.subscription_data_type_ddl = subscription_data_type_ddl
-        # Specifies whether to track DML statements. Valid values:
+        # Specifies whether to track data manipulation language (DML) operations. Valid values:
         # - **true**: Yes. This is the default value.
         # - **false**: No.
         self.subscription_data_type_dml = subscription_data_type_dml
         # The network type of the change tracking task. Set the value to **vpc**, which specifies a virtual private cloud (VPC).
         # 
-        # > - If you specify this parameter, the change tracking task is defined as a new version. You must also correctly set the **SubscriptionInstanceVPCId** and **SubscriptionInstanceVSwitchID** parameters. If you do not specify this parameter, the change tracking task is defined as a legacy version.
-        # - Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.
+        # > - If you specify this parameter, the change tracking task is defined as a new-version task. You must also correctly set the **SubscriptionInstanceVPCId** and **SubscriptionInstanceVSwitchID** parameters. If you do not specify this parameter, the change tracking task is defined as a legacy task.
+        # - Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New-version change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.
         # 
         # This parameter is required.
         self.subscription_instance_network_type = subscription_instance_network_type
-        # The VPC ID of the change tracking instance.
-        # > This parameter is available and required only when **SubscriptionInstanceNetworkType** is set to **vpc**.
+        # The ID of the VPC where the change tracking instance resides.
+        # > This parameter is available and required only if the **SubscriptionInstanceNetworkType** parameter is set to **vpc**.
         self.subscription_instance_vpcid = subscription_instance_vpcid
-        # The vSwitch ID of the change tracking instance.
-        # > This parameter is available and required only when **SubscriptionInstanceNetworkType** is set to **vpc**.
+        # The ID of the vSwitch where the change tracking instance resides.
+        # > This parameter is available and required only if the **SubscriptionInstanceNetworkType** parameter is set to **vpc**.
         self.subscription_instance_vswitch_id = subscription_instance_vswitch_id
 
     def validate(self):

@@ -14,27 +14,25 @@ class TransferInstanceClassRequest(DaraModel):
         region_id: str = None,
         resource_group_id: str = None,
     ):
+        # The number of subtasks for the destination ApsaraDB for Redis Cluster Edition instance. This parameter is used only to upgrade or downgrade the number of Redis subtasks. Valid values: 1 to 64. When you upgrade the configuration, the value must be greater than the current number and cannot exceed the number of shards in the source. When you downgrade the configuration, the value must be less than the current number.
         self.database_count = database_count
-        # The ID of the data migration or data synchronization task. You can call [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) to query the task ID.
+        # The ID of the data migration or synchronization task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the ID.
         # 
         # This parameter is required.
         self.dts_job_id = dts_job_id
-        # The instance specifications after the upgrade. You can call [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) to query the instance specifications before the upgrade.
+        # The instance specifications after the upgrade. You can call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation to query the instance specifications before the upgrade.
         # 
-        # - Specifications supported by data migration instances: **xxlarge**, **xlarge**, **large**, **medium**, and **small**.
-        # - Specifications supported by data synchronization instances: **large**, **medium**, **small**, and **micro**.
-        # 
-        # > For more information about the description and performance test results of each specification, see [Specifications of data migration instances](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization instances](https://help.aliyun.com/document_detail/26605.html).
+        # > For more information about the supported specifications and the upper limit of performance (RPS), see [Specifications of data migration links](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
         # 
         # This parameter is required.
         self.instance_class = instance_class
-        # Set this parameter to **UPGRADE**.
+        # The order type. Set the value to **UPGRADE**.
         # 
         # This parameter is required.
         self.order_type = order_type
-        # The ID of the region in which the DTS instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+        # The region ID of the DTS instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
 
     def validate(self):

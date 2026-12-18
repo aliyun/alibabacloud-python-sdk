@@ -185,6 +185,9 @@ from ._describe_initialization_status_response import DescribeInitializationStat
 from ._describe_job_monitor_rule_request import DescribeJobMonitorRuleRequest
 from ._describe_job_monitor_rule_response_body import DescribeJobMonitorRuleResponseBody
 from ._describe_job_monitor_rule_response import DescribeJobMonitorRuleResponse
+from ._describe_job_performance_request import DescribeJobPerformanceRequest
+from ._describe_job_performance_response_body import DescribeJobPerformanceResponseBody
+from ._describe_job_performance_response import DescribeJobPerformanceResponse
 from ._describe_metric_list_request import DescribeMetricListRequest
 from ._describe_metric_list_response_body import DescribeMetricListResponseBody
 from ._describe_metric_list_response import DescribeMetricListResponse
@@ -704,7 +707,9 @@ from ._describe_synchronization_object_modify_status_response_body import Descri
 from ._describe_synchronization_object_modify_status_response_body import DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus
 from ._list_dedicated_cluster_response_body import ListDedicatedClusterResponseBodyDedicatedClusterStatusListDedicatedClusterStatus
 from ._list_dedicated_cluster_response_body import ListDedicatedClusterResponseBodyDedicatedClusterStatusList
+from ._list_job_step_response_body import ListJobStepResponseBodyJobStepsDestConnForUser
 from ._list_job_step_response_body import ListJobStepResponseBodyJobStepsErrorDetails
+from ._list_job_step_response_body import ListJobStepResponseBodyJobStepsSrcConnForUser
 from ._list_job_step_response_body import ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails
 from ._list_job_step_response_body import ListJobStepResponseBodyJobStepsSubJobSteps
 from ._list_job_step_response_body import ListJobStepResponseBodyJobSteps
@@ -900,6 +905,9 @@ __all__ = [
     DescribeJobMonitorRuleRequest,
     DescribeJobMonitorRuleResponseBody,
     DescribeJobMonitorRuleResponse,
+    DescribeJobPerformanceRequest,
+    DescribeJobPerformanceResponseBody,
+    DescribeJobPerformanceResponse,
     DescribeMetricListRequest,
     DescribeMetricListResponseBody,
     DescribeMetricListResponse,
@@ -1419,7 +1427,9 @@ __all__ = [
     DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus,
     ListDedicatedClusterResponseBodyDedicatedClusterStatusListDedicatedClusterStatus,
     ListDedicatedClusterResponseBodyDedicatedClusterStatusList,
+    ListJobStepResponseBodyJobStepsDestConnForUser,
     ListJobStepResponseBodyJobStepsErrorDetails,
+    ListJobStepResponseBodyJobStepsSrcConnForUser,
     ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails,
     ListJobStepResponseBodyJobStepsSubJobSteps,
     ListJobStepResponseBodyJobSteps,

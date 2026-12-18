@@ -1,3 +1,16 @@
+2026-12-18 Version: 5.13.0
+- Support API DescribeJobPerformance.
+- Update API ListJobStep: add response parameters Body.JobSteps.$.DestConnForUser.
+- Update API ListJobStep: add response parameters Body.JobSteps.$.SrcConnForUser.
+- Update API ModifyDtsJob: add request parameters NeedRestart.
+- Update API ModifyDtsJob: add request parameters OnlineDdlShadowTableRule.
+- Update API ModifyDtsJob: add request parameters OnlineDdlTrashTableRule.
+- Update API ModifyDtsJob: add request parameters SqlparserDmsOriginalDdl.
+- Update API ModifyDtsJob: add request parameters SqlparserGhostOriginalDdl.
+- Update API ModifyDtsJob: add request parameters WhitelistDmsOnlineDdlEnable.
+- Update API ModifyDtsJob: add request parameters WhitelistGhostOnlineDdlEnable.
+
+
 2026-10-28 Version: 5.12.0
 - Support API CreateGadInstance.
 - Support API CreateGadOrder.

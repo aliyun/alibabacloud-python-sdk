@@ -33,8 +33,8 @@ class DescribeGadInstanceDbMembersResponseBody(DaraModel):
         self.db_engine_type = db_engine_type
         # The dynamic error code associated with the request.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** error message.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
+        # The dynamic error message, which is used to replace **%s** in the **ErrMessage** response parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, the **Type** request parameter is invalid.
         self.dynamic_message = dynamic_message
         # The error code returned if the call fails.
         self.err_code = err_code
@@ -57,9 +57,10 @@ class DescribeGadInstanceDbMembersResponseBody(DaraModel):
         self.slave_db_instances = slave_db_instances
         # The status of the active geo-redundancy instance group.
         self.status = status
-        # Indicates whether the request was successful. Valid values:
-        # - **true**: The request was successful.
-        # - **false**: The request failed.
+        # Indicates whether the request is successful. Valid values:
+        # 
+        # - **true**: The request is successful.
+        # - **false**: The request fails.
         self.success = success
 
     def validate(self):

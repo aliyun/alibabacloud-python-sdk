@@ -21,33 +21,33 @@ class DescribeSynchronizationObjectModifyStatusResponseBody(DaraModel):
         structure_initialization_status: main_models.DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus = None,
         success: str = None,
     ):
-        # The initial full data synchronization status.
+        # The status of initial full data synchronization.
         self.data_initialization_status = data_initialization_status
-        # The incremental data synchronization status.
-        # > This parameter set and its response parameters will be discontinued.
+        # The status of incremental data synchronization.
+        # > This parameter collection and its included response parameters will be deprecated soon.
         self.data_synchronization_status = data_synchronization_status
-        # The error code returned when the call failed.
+        # The error code returned if the call fails.
         self.err_code = err_code
-        # The error message returned when the call failed.
+        # The error message returned if the call fails.
         self.err_message = err_message
-        # The error message returned when the task to modify synchronization objects failed.
+        # The error message returned if the task that modifies synchronization objects fails.
         self.error_message = error_message
         # The precheck status.
         self.precheck_status = precheck_status
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The status of the synchronization object change. Valid values:
+        # The status of the synchronization object modification. Valid values:
         # 
-        # - **NotStarted**: not started.
-        # - **Prechecking**: running the precheck.
-        # - **PrecheckFailed**: the precheck failed.
-        # - **Migrating**: synchronizing.
-        # - **Failed**: synchronization failed.
-        # - **Finished**: synchronization completed.
+        # - **NotStarted**: The task is not started.
+        # - **Prechecking**: The precheck is in progress.
+        # - **PrecheckFailed**: The precheck failed.
+        # - **Migrating**: The synchronization is in progress.
+        # - **Failed**: The synchronization failed.
+        # - **Finished**: The synchronization is completed.
         self.status = status
-        # The initial schema synchronization status.
+        # The status of initial schema synchronization.
         self.structure_initialization_status = structure_initialization_status
-        # Indicates whether the request was successful.
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):
@@ -143,13 +143,17 @@ class DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializati
         progress: str = None,
         status: str = None,
     ):
-        # The error message returned when initial schema synchronization failed.
+        # The error message returned if initial schema synchronization fails.
         self.error_message = error_message
-        # The progress of initial schema synchronization, in percentage.
+        # The progress of initial schema synchronization. Unit: %.
         self.percent = percent
-        # The number of tables for which initial schema synchronization has been completed.
+        # The number of tables for which initial schema synchronization is completed.
         self.progress = progress
-        # The initial schema synchronization status. Valid values: NotStarted: not started. Migrating: initializing. Failed: initialization failed. Finished: initialization completed.
+        # The status of initial schema synchronization. Valid values:
+        # - NotStarted: The task is not started.
+        # - Migrating: The initial schema synchronization is in progress.
+        # - Failed: The initial schema synchronization failed.
+        # - Finished: The initial schema synchronization is completed.
         self.status = status
 
     def validate(self):
@@ -197,9 +201,9 @@ class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus(DaraMo
         percent: str = None,
         status: str = None,
     ):
-        # The execution details of each precheck item.
+        # The execution status of each precheck item.
         self.detail = detail
-        # The precheck progress, in percentage.
+        # The precheck progress. Unit: %.
         self.percent = percent
         # The precheck status.
         self.status = status
@@ -254,15 +258,15 @@ class DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDetail(
     ):
         # The check result. Valid values:
         # 
-        # - Success: The precheck item was passed.
-        # - Failed: The precheck item was not passed.
+        # - Success: The item passed the check.
+        # - Failed: The item failed the check.
         self.check_status = check_status
-        # The error message returned when the precheck item was not passed.
+        # The error message returned if the precheck fails.
         self.error_message = error_message
         # The precheck item.
         self.item_name = item_name
-        # The method to fix the precheck failure.
-        # > This parameter is returned only when the value of the **CheckStatus** parameter is Failed.
+        # The troubleshooting method for a failed precheck.
+        # > This parameter is returned only when the **CheckStatus** parameter is set to Failed.
         self.repair_method = repair_method
 
     def validate(self):
@@ -311,20 +315,20 @@ class DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizationSt
         percent: str = None,
         status: str = None,
     ):
-        # The synchronization latency of incremental data synchronization, in seconds.
+        # The latency of incremental data synchronization. Unit: seconds.
         self.delay = delay
-        # The error message returned when incremental data synchronization failed.
+        # The error message returned if incremental data synchronization fails.
         self.error_message = error_message
-        # The progress of incremental data synchronization, in percentage.
+        # The progress of incremental data synchronization. Unit: %.
         self.percent = percent
-        # The status of the synchronization object change. Valid values:
+        # The status of the synchronization object modification. Valid values:
         # 
-        # - **NotStarted**: not started.
-        # - **Prechecking**: running the precheck.
-        # - **PrecheckFailed**: the precheck failed.
-        # - **Migrating**: synchronizing.
-        # - **Failed**: synchronization failed.
-        # - **Finished**: synchronization completed.
+        # - **NotStarted**: The task is not started.
+        # - **Prechecking**: The precheck is in progress.
+        # - **PrecheckFailed**: The precheck failed.
+        # - **Migrating**: The synchronization is in progress.
+        # - **Failed**: The synchronization failed.
+        # - **Finished**: The synchronization is completed.
         self.status = status
 
     def validate(self):
@@ -373,13 +377,17 @@ class DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationSta
         progress: str = None,
         status: str = None,
     ):
-        # The error message returned when initial full data synchronization failed.
+        # The error message returned if initial full data synchronization fails.
         self.error_message = error_message
-        # The progress of initial full data synchronization, in percentage.
+        # The progress of initial full data synchronization. Unit: %.
         self.percent = percent
         # The number of records that have been synchronized during initial full data synchronization.
         self.progress = progress
-        # The status of the synchronization object change. Valid values: -**notstarted**: not started. -**migrating**: synchronizing. -**failed**: synchronization failed. -**finaciallocked**: financial lock.
+        # The status of the synchronization object modification. Valid values:
+        # - **notstarted**: The task is not started.
+        # - **migrating**: The synchronization is in progress.
+        # - **failed**: The synchronization failed.
+        # - **finaciallocked**: Financial lock due to overdue payment.
         self.status = status
 
     def validate(self):

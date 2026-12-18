@@ -24,13 +24,18 @@ class PreCheckCreateGadOrderRequest(DaraModel):
         self.instance_id = instance_id
         # The name of the primary database.
         self.master_database_name = master_database_name
+        # The architecture type of the primary database. Valid values:
+        # - 1: replica set
+        # - 2: sharded cluster
         self.master_engine_arch_type = master_engine_arch_type
+        # The shard account of the primary database.
         self.master_shard_account_name = master_shard_account_name
+        # The password of the shard account for the primary database.
         self.master_shard_account_password = master_shard_account_password
         self.owner_id = owner_id
         # The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         self.region_id = region_id
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
         # The name of the secondary database.
         self.slave_database_name = slave_database_name

@@ -20,30 +20,30 @@ class ModifyGadInstanceNameResponseBody(DaraModel):
         resource_group_id: str = None,
         success: str = None,
     ):
-        # The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
-        # The dynamic error code. This parameter will be deprecated.
+        # The dynamic error code. This parameter is deprecated and will be removed in a future release.
         self.dynamic_code = dynamic_code
-        # The dynamic error message, which is used to replace **%s** in the **ErrMessage** parameter.
-        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+        # The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter.
+        # > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
         self.dynamic_message = dynamic_message
-        # The error code returned if the call fails.
+        # The error code returned if the request fails.
         self.err_code = err_code
-        # The error message returned if the call fails.
+        # The error message returned if the request fails.
         self.err_message = err_message
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The ID of the active-active instance group.
+        # The ID of the active geo-redundancy instance group.
         self.instance_id = instance_id
         # The name of the instance.
         self.instance_name = instance_name
-        # The ID of the region where the instance resides. For more information, see the supported regions.
+        # The ID of the region where the instance resides. For more information, see the list of supported regions.
         self.region_id = region_id
         # The ID of the request.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id
-        # Indicates whether the request is successful.
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):

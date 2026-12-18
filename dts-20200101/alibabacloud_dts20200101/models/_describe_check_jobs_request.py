@@ -19,11 +19,11 @@ class DescribeCheckJobsRequest(DaraModel):
         self.check_job_id = check_job_id
         # The data validation method. Valid values:
         # 
-        # - **1**: Full data validation.
-        # - **2**: Incremental data validation.
-        # - **3**: All.
+        # - **1**: full validation
+        # - **2**: incremental validation
+        # - **3**: all
         self.check_type = check_type
-        # The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+        # The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the ID.
         self.instance_id = instance_id
         # The name of the data migration or synchronization task.
         self.job_name = job_name
