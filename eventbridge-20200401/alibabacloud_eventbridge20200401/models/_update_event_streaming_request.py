@@ -25,17 +25,17 @@ class UpdateEventStreamingRequest(DaraModel):
         # 
         # This parameter is required.
         self.event_streaming_name = event_streaming_name
-        # The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
+        # The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
         self.filter_pattern = filter_pattern
-        # The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.
+        # The common JSON Configurations for the event provider (mutually exclusive with Source).
         self.metadata = metadata
         # The runtime environment parameters.
         self.run_options = run_options
-        # The event target. You must select exactly one sink.
+        # The event target. You must select exactly one sink type.
         self.sink = sink
-        # The event provider. You must specify one and only one source type.
+        # The event provider. You must select exactly one source type and configure its parameters.
         self.source = source
-        # The transform configurations.
+        # The transform-related configurations.
         self.transforms = transforms
 
     def validate(self):
@@ -138,7 +138,7 @@ class UpdateEventStreamingRequestTransforms(DaraModel):
         self.ai_chunk_transform_parameters = ai_chunk_transform_parameters
         # The AI text classification parameters.
         self.ai_classify_transform_parameters = ai_classify_transform_parameters
-        # The AI embedding parameters.
+        # The AI vectorization parameters.
         self.ai_embed_transform_parameters = ai_embed_transform_parameters
         # The AI information extraction parameters.
         self.ai_extract_transform_parameters = ai_extract_transform_parameters
@@ -296,6 +296,7 @@ class UpdateEventStreamingRequestSource(DaraModel):
         source_customized_kafka_connector_parameters: main_models.UpdateEventStreamingRequestSourceSourceCustomizedKafkaConnectorParameters = None,
         source_customized_kafka_parameters: main_models.UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters = None,
         source_dtsparameters: main_models.UpdateEventStreamingRequestSourceSourceDTSParameters = None,
+        source_ding_talk_docs_parameters: main_models.SourceDingTalkDocsParameters = None,
         source_event_bus_parameters: main_models.UpdateEventStreamingRequestSourceSourceEventBusParameters = None,
         source_fei_shu_docs_parameters: main_models.SourceFeiShuDocsParameters = None,
         source_jdbcparameters: main_models.SourceJDBCParameters = None,
@@ -314,9 +315,9 @@ class UpdateEventStreamingRequestSource(DaraModel):
         source_rocket_mqparameters: main_models.UpdateEventStreamingRequestSourceSourceRocketMQParameters = None,
         source_slsparameters: main_models.UpdateEventStreamingRequestSourceSourceSLSParameters = None,
     ):
-        # The open-source Kafka parameter settings.
+        # The parameter settings for open-source Kafka.
         self.source_apache_kafka_parameters = source_apache_kafka_parameters
-        # The RocketMQ Checkpoint source.
+        # The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
         self.source_apache_rocket_mqcheckpoint_parameters = source_apache_rocket_mqcheckpoint_parameters
         # The custom Apache Kafka connector event source.
         self.source_customized_kafka_connector_parameters = source_customized_kafka_connector_parameters
@@ -324,37 +325,39 @@ class UpdateEventStreamingRequestSource(DaraModel):
         self.source_customized_kafka_parameters = source_customized_kafka_parameters
         # The DTS event source.
         self.source_dtsparameters = source_dtsparameters
+        # The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is passed only when the Source type is DingTalk knowledge base.
+        self.source_ding_talk_docs_parameters = source_ding_talk_docs_parameters
         # The event bus source.
         self.source_event_bus_parameters = source_event_bus_parameters
         # The Lark document source parameters.
         self.source_fei_shu_docs_parameters = source_fei_shu_docs_parameters
         # The JDBC data source parameters.
         self.source_jdbcparameters = source_jdbcparameters
-        # The Kafka source.
+        # The parameters for ApsaraMQ for Kafka as the source.
         self.source_kafka_parameters = source_kafka_parameters
         # The parameters for Simple Message Queue (formerly MNS) as the source.
         self.source_mnsparameters = source_mnsparameters
         # The MQTT event source.
         self.source_mqttparameters = source_mqttparameters
-        # The MySQL event source.
+        # The MySQL source.
         self.source_my_sqlparameters = source_my_sqlparameters
         # The OSS event source.
         self.source_ossparameters = source_ossparameters
-        # The open source RabbitMQ event source.
+        # The open-source RabbitMQ source.
         self.source_open_source_rabbit_mqparameters = source_open_source_rabbit_mqparameters
         # The PostgreSQL data source parameters.
         self.source_postgre_sqlparameters = source_postgre_sqlparameters
         # The Prometheus event source.
         self.source_prometheus_parameters = source_prometheus_parameters
-        # The ApsaraMQ for RabbitMQ metadata source parameters.
+        # The metadata source parameters for the message queue MSMQ for RabbitMQ.
         self.source_rabbit_mqmeta_parameters = source_rabbit_mqmeta_parameters
-        # The ApsaraMQ for RabbitMQ message synchronization source parameters.
+        # The message synchronization source parameters for the message queue MSMQ for RabbitMQ.
         self.source_rabbit_mqmsg_sync_parameters = source_rabbit_mqmsg_sync_parameters
-        # The RabbitMQ source.
+        # The parameters for ApsaraMQ for RabbitMQ as the source.
         self.source_rabbit_mqparameters = source_rabbit_mqparameters
-        # The RocketMQ Checkpoint source.
+        # The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
         self.source_rocket_mqcheckpoint_parameters = source_rocket_mqcheckpoint_parameters
-        # The RocketMQ source.
+        # The parameters for ApsaraMQ for RocketMQ as the source.
         self.source_rocket_mqparameters = source_rocket_mqparameters
         # The SLS event source.
         self.source_slsparameters = source_slsparameters
@@ -370,6 +373,8 @@ class UpdateEventStreamingRequestSource(DaraModel):
             self.source_customized_kafka_parameters.validate()
         if self.source_dtsparameters:
             self.source_dtsparameters.validate()
+        if self.source_ding_talk_docs_parameters:
+            self.source_ding_talk_docs_parameters.validate()
         if self.source_event_bus_parameters:
             self.source_event_bus_parameters.validate()
         if self.source_fei_shu_docs_parameters:
@@ -424,6 +429,9 @@ class UpdateEventStreamingRequestSource(DaraModel):
 
         if self.source_dtsparameters is not None:
             result['SourceDTSParameters'] = self.source_dtsparameters.to_map()
+
+        if self.source_ding_talk_docs_parameters is not None:
+            result['SourceDingTalkDocsParameters'] = self.source_ding_talk_docs_parameters.to_map()
 
         if self.source_event_bus_parameters is not None:
             result['SourceEventBusParameters'] = self.source_event_bus_parameters.to_map()
@@ -500,6 +508,10 @@ class UpdateEventStreamingRequestSource(DaraModel):
             temp_model = main_models.UpdateEventStreamingRequestSourceSourceDTSParameters()
             self.source_dtsparameters = temp_model.from_map(m.get('SourceDTSParameters'))
 
+        if m.get('SourceDingTalkDocsParameters') is not None:
+            temp_model = main_models.SourceDingTalkDocsParameters()
+            self.source_ding_talk_docs_parameters = temp_model.from_map(m.get('SourceDingTalkDocsParameters'))
+
         if m.get('SourceEventBusParameters') is not None:
             temp_model = main_models.UpdateEventStreamingRequestSourceSourceEventBusParameters()
             self.source_event_bus_parameters = temp_model.from_map(m.get('SourceEventBusParameters'))
@@ -575,7 +587,7 @@ class UpdateEventStreamingRequestSourceSourceSLSParameters(DaraModel):
         self,
         role_name: str = None,
     ):
-        # When granting authorization to the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
+        # When authorizing EventBridge to use this role to read SLS log content, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to EventBridge.
         self.role_name = role_name
 
     def validate(self):
@@ -628,32 +640,34 @@ class UpdateEventStreamingRequestSourceSourceRocketMQParameters(DaraModel):
         # The authentication type.
         self.auth_type = auth_type
         # The message encoding format. Valid values:
+        # 
         # - Json
         # - Text
         # - Binary
         self.body_data_type = body_data_type
         # The SQL filter statement.
         self.filter_sql = filter_sql
-        # The message filter type.
+        # The message filtering type.
         self.filter_type = filter_type
-        # The group ID of ApsaraMQ for RocketMQ.
+        # The group ID of the ApsaraMQ for RocketMQ instance.
         self.group_id = group_id
         # The endpoint of the instance.
         self.instance_endpoint = instance_endpoint
-        # The instance ID of ApsaraMQ for RocketMQ.
+        # The instance ID of the ApsaraMQ for RocketMQ instance.
         self.instance_id = instance_id
         # The network information of the instance. Valid values:
-        # - PublicNetwork
-        # - PrivateNetwork
+        # 
+        # PublicNetwork
+        # PrivateNetwork.
         self.instance_network = instance_network
         # The password of the instance.
         self.instance_password = instance_password
         # The security group information of the instance.
         self.instance_security_group_id = instance_security_group_id
         # The instance type. Valid values:
-        # - Cloud_4 (default): Alibaba Cloud RocketMQ 4.0 instance.
-        # - Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.
-        # - SelfBuilt: Self-managed Apache RocketMQ instance.
+        # - Cloud_4 (default): Alibaba Cloud ApsaraMQ for RocketMQ 4.0 instance
+        # - Cloud_5: Alibaba Cloud ApsaraMQ for RocketMQ 5.0 instance
+        # - SelfBuilt: Self-managed Apache RocketMQ instance
         self.instance_type = instance_type
         # The username of the instance.
         self.instance_username = instance_username
@@ -662,16 +676,18 @@ class UpdateEventStreamingRequestSourceSourceRocketMQParameters(DaraModel):
         # The VPC information of the instance.
         self.instance_vpc_id = instance_vpc_id
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.network = network
         # The consumption offset of the message. Valid values:
-        # - CONSUMEFROMLASTOFFSET: Consumes from the latest offset.
-        # - CONSUMEFROMFIRSTOFFSET: Consumes from the earliest offset.
-        # - CONSUMEFROMTIMESTAMP: Consumes from the offset at a specified point in time.
+        # - CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.
+        # - CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.
+        # - CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified point in time.
+        # 
         # Default value: CONSUMEFROMLAST_OFFSET.
         self.offset = offset
-        # The region ID of ApsaraMQ for RocketMQ.
+        # The region ID of the ApsaraMQ for RocketMQ instance.
         self.region_id = region_id
         # The security group ID.
         self.security_group_id = security_group_id
@@ -679,7 +695,7 @@ class UpdateEventStreamingRequestSourceSourceRocketMQParameters(DaraModel):
         self.tag = tag
         # The timestamp. This parameter is valid only when the Offset parameter is set to CONSUMEFROMTIMESTAMP.
         self.timestamp = timestamp
-        # The name of the topic.
+        # The topic name.
         self.topic = topic
         # The vSwitch ID.
         self.v_switch_ids = v_switch_ids
@@ -852,7 +868,7 @@ class UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters(DaraMo
         self.instance_type = instance_type
         # The region ID.
         self.region_id = region_id
-        # The topic of the ApsaraMQ for RocketMQ instance.
+        # The topics of the ApsaraMQ for RocketMQ instance.
         self.topics = topics
 
     def validate(self):
@@ -905,24 +921,21 @@ class UpdateEventStreamingRequestSourceSourceRabbitMQParameters(DaraModel):
         virtual_host_name: str = None,
         vpc_id: str = None,
     ):
-        # The instance ID of ApsaraMQ for RabbitMQ.
+        # The instance ID of the ApsaraMQ for RabbitMQ instance.
         self.instance_id = instance_id
-        # The network type used to connect to the source RabbitMQ instance. Valid values:
-        # - PublicNetwork: Internet.
-        # - PrivateNetwork: VPC.
-        # If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original VPC configurations, you must pass these network parameters at the same time.
+        # The network type used to connect to the source ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork (Internet) and PrivateNetwork (VPC). If you use PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When updating the event stream, if you want to retain the original private network configuration, you must pass these network parameters at the same time.
         self.network_type = network_type
         # The name of the queue in the ApsaraMQ for RabbitMQ instance.
         self.queue_name = queue_name
         # The region ID.
         self.region_id = region_id
-        # The ID of the security group used to connect to the source RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
+        # The security group ID used to connect to the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
         self.security_group_id = security_group_id
-        # The IDs of the vSwitches used to connect to the source RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
+        # The vSwitch IDs used to connect to the source ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
         self.v_switch_ids = v_switch_ids
         # The name of the vhost in the ApsaraMQ for RabbitMQ instance.
         self.virtual_host_name = virtual_host_name
-        # The ID of the VPC where the source RabbitMQ instance resides. This parameter is required when NetworkType is set to PrivateNetwork.
+        # The VPC ID of the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1082,20 +1095,21 @@ class UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters(DaraMo
         # The endpoint of the instance.
         self.endpoint = endpoint
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.network_type = network_type
-        # The password used to connect to the open source RabbitMQ instance.
+        # The password used to connect to the open-source RabbitMQ instance.
         self.password = password
-        # The name of the queue for the open source RabbitMQ instance.
+        # The queue name of the open-source RabbitMQ instance.
         self.queue_name = queue_name
         # The security group ID.
         self.security_group_id = security_group_id
-        # The username used to connect to the open source RabbitMQ instance.
+        # The username used to connect to the open-source RabbitMQ instance.
         self.username = username
         # The vSwitch ID.
         self.v_switch_ids = v_switch_ids
-        # The name of the virtual host for the open source RabbitMQ instance.
+        # The vhost name of the open-source RabbitMQ instance.
         self.virtual_host_name = virtual_host_name
         # The ID of the VPC.
         self.vpc_id = vpc_id
@@ -1193,21 +1207,18 @@ class UpdateEventStreamingRequestSourceSourceOSSParameters(DaraModel):
     ):
         # The name of the OSS bucket.
         self.bucket_name = bucket_name
-        # The delimiter used as the chunk identifier for text in chunk loading mode. Default value: 
-        # .
+        # The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. Default value: 
+        #  (line break).
         self.delimiter = delimiter
         # The file extension whitelist.
         self.file_extensions = file_extensions
         # The document loader.
         self.load_format = load_format
-        # The data loading mode. Valid values:
-        # - single: Loads a single document.
-        # - element: Loads data in chunks.
-        # Default value: single.
+        # The data loading mode. Valid values: single and element. A value of single indicates single-document loading, and a value of element indicates chunk loading. Default value: single.
         self.load_mode = load_mode
         # The file path prefix.
         self.prefix = prefix
-        # The name of the role that authorizes EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
+        # The name of the RAM role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
         self.role_name = role_name
 
     def validate(self):
@@ -1291,9 +1302,9 @@ class UpdateEventStreamingRequestSourceSourceMQTTParameters(DaraModel):
         self.region_id = region_id
         # The security group ID.
         self.security_group_id = security_group_id
-        # The name of the topic.
+        # The topic name.
         self.topic = topic
-        # The IDs of the vSwitches.
+        # The vSwitch IDs.
         self.v_switch_ids = v_switch_ids
         # The ID of the VPC.
         self.vpc_id = vpc_id
@@ -1369,7 +1380,7 @@ class UpdateEventStreamingRequestSourceSourceMNSParameters(DaraModel):
     ):
         # Specifies whether to enable Base64 encoding. Default value: true.
         self.is_base_64decode = is_base_64decode
-        # The name of the queue.
+        # The queue name.
         self.queue_name = queue_name
         # The region ID.
         self.region_id = region_id
@@ -1420,11 +1431,11 @@ class UpdateEventStreamingRequestSourceSourceKafkaParameters(DaraModel):
         value_data_type: str = None,
         vpc_id: str = None,
     ):
-        # The ID of the consumer group that subscribes to the topic.
+        # The group ID of the consumer that subscribes to the topic.
         self.consumer_group = consumer_group
         # The instance ID.
         self.instance_id = instance_id
-        # The network configuration. Default value: Default. The value for a VPC is PublicNetwork.
+        # The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.
         self.network = network
         # The offset.
         self.offset_reset = offset_reset
@@ -1432,16 +1443,16 @@ class UpdateEventStreamingRequestSourceSourceKafkaParameters(DaraModel):
         self.region_id = region_id
         # The security group ID.
         self.security_group_id = security_group_id
-        # The name of the topic.
+        # The topic name.
         self.topic = topic
         # The vSwitch ID.
         self.v_switch_ids = v_switch_ids
         # The encoding and decoding parameter. Valid values:
-        # - Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
-        # - Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
-        # - Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
+        #   a. Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
+        #   b. Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
+        #   c. Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
         self.value_data_type = value_data_type
-        # The ID of the VPC.
+        # The VPC ID.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -1568,9 +1579,9 @@ class UpdateEventStreamingRequestSourceSourceDTSParameters(DaraModel):
     ):
         # The network address and port number of the data subscription channel.
         self.broker_url = broker_url
-        # The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.
+        # The consumption checkpoint, which is the timestamp when the SDK client consumes the first data record. The value is a UNIX timestamp.
         self.init_check_point = init_check_point
-        # The password of the consumer group.
+        # The password of the consumer group account.
         self.password = password
         # The consumer group ID.
         self.sid = sid
@@ -1642,7 +1653,7 @@ class UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters(DaraModel
         self,
         instance_id: str = None,
     ):
-        # The instance ID of MSMQ for Apache Kafka.
+        # The instance ID of Message Queue for Apache Kafka.
         self.instance_id = instance_id
 
     def validate(self):
@@ -1770,6 +1781,7 @@ class UpdateEventStreamingRequestSourceSourceApacheRocketMQCheckpointParameters(
         # The username of the Apache RocketMQ instance.
         self.instance_username = instance_username
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.network_type = network_type
@@ -1873,47 +1885,47 @@ class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters(DaraModel):
         value_data_type: str = None,
         vpc_id: str = None,
     ):
-        # The endpoints.
+        # The endpoint.
         self.bootstraps = bootstraps
         # The consumer group name.
         self.consumer_group = consumer_group
-        # The Kafka network type.
+        # The network type of Kafka.
         self.network_type = network_type
-        # The consumption checkpoint. Valid values:
-        # - latest: The system reads data from the latest checkpoint.
-        # - earliest: The system reads data from the earliest checkpoint. This value is only supported for the first initialization of an unused consumer group.
+        # The consumption offset. Valid values:
+        # - latest: The system reads data from the latest offset.
+        # - earliest: The system reads data from the earliest offset. This value is supported only for the initial initialization of an unused consumer group.
         self.offset_reset = offset_reset
         # The Kafka SASL authentication mechanism.
         self.sasl_mechanism = sasl_mechanism
-        # The Kafka SASL authentication password.
+        # The password for Kafka SASL authentication.
         self.sasl_password = sasl_password
-        # The Kafka SASL authentication username.
+        # The username for Kafka SASL authentication.
         self.sasl_user = sasl_user
-        # The security group ID of the Kafka event source.
+        # The security group ID of the Kafka source.
         self.security_group_id = security_group_id
         # The Kafka security protocol type. Valid values:
         # - SASL_SSL
         # - PLAINTEXT
         # - SASL_PLAINTEXT
         self.security_protocol = security_protocol
-        # [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+        # [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
         self.ssl_key_password = ssl_key_password
-        # [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+        # [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
         self.ssl_keystore_certificate_chain = ssl_keystore_certificate_chain
-        # [Required for bidirectional authentication] The SSL private key configuration object. This parameter is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS mode is supported for keys: specify the Key Management Service (KMS) resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+        # [Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key is required. The key supports only the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
         self.ssl_keystore_key = ssl_keystore_key
-        # [Required for SSL] The Kafka server trusted certificate. This parameter is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+        # [Required for SSL] The Kafka server trusted certificate. This certificate is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
         self.ssl_truststore_certificates = ssl_truststore_certificates
         # The topic name.
         self.topic = topic
-        # The vSwitch IDs of the Kafka event source.
+        # The vSwitch IDs of the Kafka source.
         self.v_switch_ids = v_switch_ids
         # The data type. Valid values:
         # - Text
         # - Binary
         # - Json
         self.value_data_type = value_data_type
-        # The VPC ID of the Kafka event source.
+        # The VPC ID of the Kafka source.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -2040,9 +2052,9 @@ class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey
         kms_arn: str = None,
         kms_secret_value_key: str = None,
     ):
-        # [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+        # [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
         self.kms_arn = kms_arn
-        # [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+        # [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
         self.kms_secret_value_key = kms_secret_value_key
 
     def validate(self):
@@ -2075,6 +2087,7 @@ class UpdateEventStreamingRequestSink(DaraModel):
     def __init__(
         self,
         sink_agent_core_knowledge_base_parameters: main_models.SinkAgentCoreKnowledgeBaseParameters = None,
+        sink_agent_mqknowledge_base_parameters: main_models.SinkAgentMQKnowledgeBaseParameters = None,
         sink_agent_run_parameters: main_models.SinkAgentRunParameters = None,
         sink_apache_kafka_parameters: main_models.UpdateEventStreamingRequestSinkSinkApacheKafkaParameters = None,
         sink_apache_rocket_mqcheckpoint_parameters: main_models.UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParameters = None,
@@ -2092,6 +2105,7 @@ class UpdateEventStreamingRequestSink(DaraModel):
         sink_https_parameters: main_models.SinkHttpsParameters = None,
         sink_kafka_parameters: main_models.UpdateEventStreamingRequestSinkSinkKafkaParameters = None,
         sink_knowledge_base_parameters: main_models.SinkKnowledgeBaseParameters = None,
+        sink_lingque_knowledge_base_parameters: main_models.SinkLingqueKnowledgeBaseParameters = None,
         sink_mnsparameters: main_models.UpdateEventStreamingRequestSinkSinkMNSParameters = None,
         sink_mqttparameters: main_models.SinkMQTTParameters = None,
         sink_ossparameters: main_models.SinkOSSParameters = None,
@@ -2106,6 +2120,8 @@ class UpdateEventStreamingRequestSink(DaraModel):
     ):
         # The parameters for the AgentCore knowledge base.
         self.sink_agent_core_knowledge_base_parameters = sink_agent_core_knowledge_base_parameters
+        # The sink parameters for delivering event streams to an AgentMQ knowledge base. When you select this sink, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+        self.sink_agent_mqknowledge_base_parameters = sink_agent_mqknowledge_base_parameters
         # The delivery parameters for the agent runtime.
         self.sink_agent_run_parameters = sink_agent_run_parameters
         # The description.
@@ -2120,7 +2136,7 @@ class UpdateEventStreamingRequestSink(DaraModel):
         self.sink_customized_kafka_connector_parameters = sink_customized_kafka_connector_parameters
         # The Kafka sink parameters.
         self.sink_customized_kafka_parameters = sink_customized_kafka_parameters
-        # The DashVector sink parameters.
+        # The Sink DashVector parameters.
         self.sink_dash_vector_parameters = sink_dash_vector_parameters
         # The DataHub sink parameters.
         self.sink_data_hub_parameters = sink_data_hub_parameters
@@ -2132,14 +2148,16 @@ class UpdateEventStreamingRequestSink(DaraModel):
         self.sink_event_house_parameters = sink_event_house_parameters
         # The function target.
         self.sink_fc_parameters = sink_fc_parameters
-        # The Sink FNF parameters.
+        # The FnF parameters for the sink.
         self.sink_fnf_parameters = sink_fnf_parameters
         # The parameters for the HTTPS sink.
         self.sink_https_parameters = sink_https_parameters
-        # The Sink Kafka parameters.
+        # The sink Kafka parameters.
         self.sink_kafka_parameters = sink_kafka_parameters
         # The delivery parameters for the knowledge base.
         self.sink_knowledge_base_parameters = sink_knowledge_base_parameters
+        # The sink parameters for delivering event streams to a Lingque knowledge base. This parameter is required only when the sink type is Lingque knowledge base.
+        self.sink_lingque_knowledge_base_parameters = sink_lingque_knowledge_base_parameters
         # The Simple Message Queue (formerly MNS) event target.
         self.sink_mnsparameters = sink_mnsparameters
         # The delivery parameters for MQTT.
@@ -2150,22 +2168,24 @@ class UpdateEventStreamingRequestSink(DaraModel):
         self.sink_open_source_rabbit_mqparameters = sink_open_source_rabbit_mqparameters
         # The Sink Prometheus parameters.
         self.sink_prometheus_parameters = sink_prometheus_parameters
-        # The metadata delivery parameters for the MSMQ RabbitMQ message queue.
+        # The metadata message delivery parameters for the MSMQ RabbitMQ edition.
         self.sink_rabbit_mqmeta_parameters = sink_rabbit_mqmeta_parameters
-        # The message synchronization delivery parameters for MSMQ RabbitMQ.
+        # The message synchronization delivery parameters for the MSMQ RabbitMQ edition.
         self.sink_rabbit_mqmsg_sync_parameters = sink_rabbit_mqmsg_sync_parameters
-        # The parameters for the ApsaraMQ for RabbitMQ sink.
+        # The Sink RabbitMQ parameters.
         self.sink_rabbit_mqparameters = sink_rabbit_mqparameters
         # The event source type.
         self.sink_rocket_mqcheckpoint_parameters = sink_rocket_mqcheckpoint_parameters
-        # The sink parameters for Message Queue for RocketMQ.
+        # The parameters for the ApsaraMQ for RocketMQ event target.
         self.sink_rocket_mqparameters = sink_rocket_mqparameters
-        # The Simple Log Service sink parameters.
+        # The Simple Log Service (SLS) event target parameters.
         self.sink_slsparameters = sink_slsparameters
 
     def validate(self):
         if self.sink_agent_core_knowledge_base_parameters:
             self.sink_agent_core_knowledge_base_parameters.validate()
+        if self.sink_agent_mqknowledge_base_parameters:
+            self.sink_agent_mqknowledge_base_parameters.validate()
         if self.sink_agent_run_parameters:
             self.sink_agent_run_parameters.validate()
         if self.sink_apache_kafka_parameters:
@@ -2200,6 +2220,8 @@ class UpdateEventStreamingRequestSink(DaraModel):
             self.sink_kafka_parameters.validate()
         if self.sink_knowledge_base_parameters:
             self.sink_knowledge_base_parameters.validate()
+        if self.sink_lingque_knowledge_base_parameters:
+            self.sink_lingque_knowledge_base_parameters.validate()
         if self.sink_mnsparameters:
             self.sink_mnsparameters.validate()
         if self.sink_mqttparameters:
@@ -2230,6 +2252,9 @@ class UpdateEventStreamingRequestSink(DaraModel):
             result = _map
         if self.sink_agent_core_knowledge_base_parameters is not None:
             result['SinkAgentCoreKnowledgeBaseParameters'] = self.sink_agent_core_knowledge_base_parameters.to_map()
+
+        if self.sink_agent_mqknowledge_base_parameters is not None:
+            result['SinkAgentMQKnowledgeBaseParameters'] = self.sink_agent_mqknowledge_base_parameters.to_map()
 
         if self.sink_agent_run_parameters is not None:
             result['SinkAgentRunParameters'] = self.sink_agent_run_parameters.to_map()
@@ -2282,6 +2307,9 @@ class UpdateEventStreamingRequestSink(DaraModel):
         if self.sink_knowledge_base_parameters is not None:
             result['SinkKnowledgeBaseParameters'] = self.sink_knowledge_base_parameters.to_map()
 
+        if self.sink_lingque_knowledge_base_parameters is not None:
+            result['SinkLingqueKnowledgeBaseParameters'] = self.sink_lingque_knowledge_base_parameters.to_map()
+
         if self.sink_mnsparameters is not None:
             result['SinkMNSParameters'] = self.sink_mnsparameters.to_map()
 
@@ -2322,6 +2350,10 @@ class UpdateEventStreamingRequestSink(DaraModel):
         if m.get('SinkAgentCoreKnowledgeBaseParameters') is not None:
             temp_model = main_models.SinkAgentCoreKnowledgeBaseParameters()
             self.sink_agent_core_knowledge_base_parameters = temp_model.from_map(m.get('SinkAgentCoreKnowledgeBaseParameters'))
+
+        if m.get('SinkAgentMQKnowledgeBaseParameters') is not None:
+            temp_model = main_models.SinkAgentMQKnowledgeBaseParameters()
+            self.sink_agent_mqknowledge_base_parameters = temp_model.from_map(m.get('SinkAgentMQKnowledgeBaseParameters'))
 
         if m.get('SinkAgentRunParameters') is not None:
             temp_model = main_models.SinkAgentRunParameters()
@@ -2391,6 +2423,10 @@ class UpdateEventStreamingRequestSink(DaraModel):
             temp_model = main_models.SinkKnowledgeBaseParameters()
             self.sink_knowledge_base_parameters = temp_model.from_map(m.get('SinkKnowledgeBaseParameters'))
 
+        if m.get('SinkLingqueKnowledgeBaseParameters') is not None:
+            temp_model = main_models.SinkLingqueKnowledgeBaseParameters()
+            self.sink_lingque_knowledge_base_parameters = temp_model.from_map(m.get('SinkLingqueKnowledgeBaseParameters'))
+
         if m.get('SinkMNSParameters') is not None:
             temp_model = main_models.UpdateEventStreamingRequestSinkSinkMNSParameters()
             self.sink_mnsparameters = temp_model.from_map(m.get('SinkMNSParameters'))
@@ -2448,21 +2484,22 @@ class UpdateEventStreamingRequestSinkSinkSLSParameters(DaraModel):
         role_name: main_models.UpdateEventStreamingRequestSinkSinkSLSParametersRoleName = None,
         topic: main_models.UpdateEventStreamingRequestSinkSinkSLSParametersTopic = None,
     ):
-        # The content sent to Simple Log Service.
+        # The content sent to SLS.
         self.body = body
-        # The custom key-value pairs for logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+        # The custom key-value pairs for logs, which take effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
         self.content_schema = content_schema
-        # The Simple Log Service data format. Valid values:
+        # The SLS data format. You can select the default value or configure specified key-value pairs:
+        # 
         # - JSON
         # - KeyValue
         self.content_type = content_type
-        # The Simple Log Service Logstore.
+        # The Simple Log Service (SLS) Logstore.
         self.log_store = log_store
-        # The Simple Log Service project.
+        # The Simple Log Service (SLS) project.
         self.project = project
-        # To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+        # When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
         self.role_name = role_name
-        # The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+        # The topic where the log is located, corresponding to the SLS reserved field "topic".
         self.topic = topic
 
     def validate(self):
@@ -2552,7 +2589,7 @@ class UpdateEventStreamingRequestSinkSinkSLSParametersTopic(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+        # The topic where the log is located, corresponding to the SLS reserved field "topic".
         self.value = value
 
     def validate(self):
@@ -2598,7 +2635,7 @@ class UpdateEventStreamingRequestSinkSinkSLSParametersRoleName(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+        # When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
         self.value = value
 
     def validate(self):
@@ -2644,7 +2681,7 @@ class UpdateEventStreamingRequestSinkSinkSLSParametersProject(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The Simple Log Service project.
+        # The Simple Log Service (SLS) project.
         self.value = value
 
     def validate(self):
@@ -2690,7 +2727,7 @@ class UpdateEventStreamingRequestSinkSinkSLSParametersLogStore(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The Simple Log Service Logstore.
+        # The Simple Log Service (SLS) Logstore.
         self.value = value
 
     def validate(self):
@@ -2736,7 +2773,7 @@ class UpdateEventStreamingRequestSinkSinkSLSParametersContentType(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The Simple Log Service data format.
+        # The SLS data format.
         self.value = value
 
     def validate(self):
@@ -2885,11 +2922,11 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParameters(DaraModel):
     ):
         # The message content.
         self.body = body
-        # The message delivery order type. This parameter is optional. Default value: Concurrent delivery.
+        # The delivery order type of messages. This parameter is optional. Default value: Concurrent delivery.
         self.delivery_order_type = delivery_order_type
         # The endpoint of the instance.
         self.instance_endpoint = instance_endpoint
-        # The destination service type is Message Queue for RocketMQ.
+        # The target service type is ApsaraMQ for RocketMQ.
         self.instance_id = instance_id
         # The password of the instance.
         self.instance_password = instance_password
@@ -2900,6 +2937,7 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParameters(DaraModel):
         # The filter properties.
         self.keys = keys
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.network = network
@@ -2908,11 +2946,11 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParameters(DaraModel):
         # The security group ID.
         self.security_group_id = security_group_id
         # The sharding key of the message.
-        # > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when messages are written to the downstream service. When Source is set to RocketMQ, ShardingKey can be left empty. In this case, the message sharding key is generated by concatenating the upstream BrokerName and QueueId.
+        # > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when writing messages downstream. When the source is RocketMQ, ShardingKey can be left empty. In this case, the message ShardingKey is generated by concatenating the upstream BrokerName and QueueId.
         self.sharding_key = sharding_key
         # The filter properties.
         self.tags = tags
-        # The topic of the Message Queue for RocketMQ instance.
+        # The topic of the ApsaraMQ for RocketMQ instance.
         self.topic = topic
         # The vSwitch ID.
         self.v_switch_ids = v_switch_ids
@@ -3179,7 +3217,7 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The topic of the Message Queue for RocketMQ instance.
+        # The topic of the ApsaraMQ for RocketMQ instance.
         self.value = value
 
     def validate(self):
@@ -3410,6 +3448,7 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParametersNetwork(DaraModel):
         # The template style.
         self.template = template
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.value = value
@@ -3551,9 +3590,9 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceType(DaraMode
         self.template = template
         # The instance type. Valid values:
         # 
-        # - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default).
-        # - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
-        # - SelfBuilt: Self-managed Apache RocketMQ cluster.
+        # - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)
+        # - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance
+        # - SelfBuilt: Self-managed Apache RocketMQ cluster
         self.value = value
 
     def validate(self):
@@ -3645,7 +3684,7 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId(DaraModel)
         self.form = form
         # The template style.
         self.template = template
-        # The instance ID of the Message Queue for RocketMQ.
+        # The instance ID of the ApsaraMQ for RocketMQ instance.
         self.value = value
 
     def validate(self):
@@ -3738,7 +3777,6 @@ class UpdateEventStreamingRequestSinkSinkRocketMQParametersDeliveryOrderType(Dar
         # The template style.
         self.template = template
         # The delivery order type. Valid values:
-        # 
         # - **Orderly:** Orderly delivery.
         # - **Concurrently:** Concurrent delivery.
         self.value = value
@@ -3837,10 +3875,11 @@ class UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters(DaraModel)
         # The instance ID.
         self.instance_id = instance_id
         # The instance type. Valid values:
-        # - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.
-        # - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+        # 
+        # - Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance.
+        # - Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.
         self.instance_type = instance_type
-        # The topic of the ApsaraMQ for RocketMQ instance.
+        # The topic of the Message Queue for Apache RocketMQ instance.
         self.topic = topic
 
     def validate(self):
@@ -3906,7 +3945,7 @@ class UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic(DaraM
         self.form = form
         # The template style.
         self.template = template
-        # The name of the topic in the ApsaraMQ for RocketMQ instance.
+        # The name of the topic in the Message Queue for Apache RocketMQ instance.
         self.value = value
 
     def validate(self):
@@ -4052,29 +4091,29 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParameters(DaraModel):
     ):
         # The message content.
         self.body = body
-        # Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
+        # The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
         self.exchange = exchange
-        # The target service type is ApsaraMQ for RabbitMQ.
+        # The target service type is MSMQ for RabbitMQ.
         self.instance_id = instance_id
         # The message ID.
         self.message_id = message_id
-        # The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original private network configuration, you must specify these network parameters together.
+        # The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. When PrivateNetwork is used, VpcId, VSwitchIds, and SecurityGroupId must be configured at the same time. When updating an event stream, if you want to retain the original private network configuration, you must specify these network parameters at the same time.
         self.network_type = network_type
         # The filter properties.
         self.properties = properties
-        # Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
+        # The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
         self.queue_name = queue_name
-        # The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.
+        # The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.
         self.routing_key = routing_key
-        # The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+        # The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
         self.security_group_id = security_group_id
         # The target type.
         self.target_type = target_type
-        # The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+        # The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
         self.v_switch_ids = v_switch_ids
-        # The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+        # The name of the vhost for the MSMQ for RabbitMQ instance.
         self.virtual_host_name = virtual_host_name
-        # The VPC configuration for the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+        # The VPC configuration of the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -4216,7 +4255,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId(DaraModel):
     ):
         # The parameter assignment method. Set this parameter to CONSTANT to use a fixed value.
         self.form = form
-        # The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+        # The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
         self.template = template
         # The VPC ID of the target ApsaraMQ for RabbitMQ instance.
         self.value = value
@@ -4264,7 +4303,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostName(DaraM
         self.form = form
         # The template style.
         self.template = template
-        # The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+        # The name of the vhost for the MSMQ for RabbitMQ instance.
         self.value = value
 
     def validate(self):
@@ -4308,9 +4347,9 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds(DaraModel)
     ):
         # The parameter assignment method. Set this parameter to CONSTANT to use a fixed value.
         self.form = form
-        # The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+        # The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
         self.template = template
-        # The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas.
+        # The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,).
         self.value = value
 
     def validate(self):
@@ -4402,7 +4441,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupId(DaraM
     ):
         # The parameter assignment method. Set this parameter to CONSTANT to use a fixed value.
         self.form = form
-        # The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+        # The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
         self.template = template
         # The security group ID used to connect to the target ApsaraMQ for RabbitMQ instance.
         self.value = value
@@ -4450,7 +4489,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey(DaraModel)
         self.form = form
         # The template style.
         self.template = template
-        # The routing rule for messages.
+        # The routing rule of the message.
         self.value = value
 
     def validate(self):
@@ -4496,7 +4535,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The name of the queue in the instance.
+        # The name of the queue for the instance.
         self.value = value
 
     def validate(self):
@@ -4586,9 +4625,9 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType(DaraModel
     ):
         # The parameter assignment method. Set this parameter to CONSTANT to use a fixed value.
         self.form = form
-        # The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+        # The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
         self.template = template
-        # The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet, and PrivateNetwork, which indicates a VPC.
+        # The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet. PrivateNetwork, which indicates a VPC.
         self.value = value
 
     def validate(self):
@@ -4680,7 +4719,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId(DaraModel)
         self.form = form
         # The template style.
         self.template = template
-        # The instance ID of the ApsaraMQ for RabbitMQ instance.
+        # The instance ID of the MSMQ for RabbitMQ instance.
         self.value = value
 
     def validate(self):
@@ -4726,7 +4765,7 @@ class UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The name of the exchange in the ApsaraMQ for RabbitMQ instance.
+        # The name of the exchange for the MSMQ for RabbitMQ instance.
         self.value = value
 
     def validate(self):
@@ -4816,6 +4855,12 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParameters(DaraModel):
         network_type: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersNetworkType = None,
         password: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersPassword = None,
         security_group_id: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId = None,
+        tls_ca_cert_id: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId = None,
+        tls_client_cert_id: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId = None,
+        tls_enabled: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled = None,
+        tls_protocols: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols = None,
+        tls_role_name: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName = None,
+        tls_verify_hostname: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname = None,
         url: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersURL = None,
         username: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersUsername = None,
         v_switch_id: main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId = None,
@@ -4833,6 +4878,18 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParameters(DaraModel):
         self.password = password
         # The security group ID.
         self.security_group_id = security_group_id
+        # [Required when TLS is enabled] The ID of the trusted CA certificate, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). This ID is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.
+        self.tls_ca_cert_id = tls_ca_cert_id
+        # [Required for two-way authentication] The ID of the client certificate, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, two-way (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.
+        self.tls_client_cert_id = tls_client_cert_id
+        # Specifies whether to enable custom TLS configuration. Valid values: true (enable) and false (disable). After you enable this feature, you can configure one-way or two-way (mTLS) authentication by using TlsCaCertId and TlsClientCertId.
+        self.tls_enabled = tls_enabled
+        # The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS version of the server is used.
+        self.tls_protocols = tls_protocols
+        # The name of the Resource Access Management (RAM) role that authorizes EventBridge to read certificate content in Certificate Management Service (CAS). You must create a role in the RAM console and set the trusted service to EventBridge.
+        self.tls_role_name = tls_role_name
+        # Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.
+        self.tls_verify_hostname = tls_verify_hostname
         # The Prometheus Remote Write URL.
         self.url = url
         # The username.
@@ -4855,6 +4912,18 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParameters(DaraModel):
             self.password.validate()
         if self.security_group_id:
             self.security_group_id.validate()
+        if self.tls_ca_cert_id:
+            self.tls_ca_cert_id.validate()
+        if self.tls_client_cert_id:
+            self.tls_client_cert_id.validate()
+        if self.tls_enabled:
+            self.tls_enabled.validate()
+        if self.tls_protocols:
+            self.tls_protocols.validate()
+        if self.tls_role_name:
+            self.tls_role_name.validate()
+        if self.tls_verify_hostname:
+            self.tls_verify_hostname.validate()
         if self.url:
             self.url.validate()
         if self.username:
@@ -4886,6 +4955,24 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParameters(DaraModel):
 
         if self.security_group_id is not None:
             result['SecurityGroupId'] = self.security_group_id.to_map()
+
+        if self.tls_ca_cert_id is not None:
+            result['TlsCaCertId'] = self.tls_ca_cert_id.to_map()
+
+        if self.tls_client_cert_id is not None:
+            result['TlsClientCertId'] = self.tls_client_cert_id.to_map()
+
+        if self.tls_enabled is not None:
+            result['TlsEnabled'] = self.tls_enabled.to_map()
+
+        if self.tls_protocols is not None:
+            result['TlsProtocols'] = self.tls_protocols.to_map()
+
+        if self.tls_role_name is not None:
+            result['TlsRoleName'] = self.tls_role_name.to_map()
+
+        if self.tls_verify_hostname is not None:
+            result['TlsVerifyHostname'] = self.tls_verify_hostname.to_map()
 
         if self.url is not None:
             result['URL'] = self.url.to_map()
@@ -4926,6 +5013,30 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParameters(DaraModel):
         if m.get('SecurityGroupId') is not None:
             temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId()
             self.security_group_id = temp_model.from_map(m.get('SecurityGroupId'))
+
+        if m.get('TlsCaCertId') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId()
+            self.tls_ca_cert_id = temp_model.from_map(m.get('TlsCaCertId'))
+
+        if m.get('TlsClientCertId') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId()
+            self.tls_client_cert_id = temp_model.from_map(m.get('TlsClientCertId'))
+
+        if m.get('TlsEnabled') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled()
+            self.tls_enabled = temp_model.from_map(m.get('TlsEnabled'))
+
+        if m.get('TlsProtocols') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols()
+            self.tls_protocols = temp_model.from_map(m.get('TlsProtocols'))
+
+        if m.get('TlsRoleName') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName()
+            self.tls_role_name = temp_model.from_map(m.get('TlsRoleName'))
+
+        if m.get('TlsVerifyHostname') is not None:
+            temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname()
+            self.tls_verify_hostname = temp_model.from_map(m.get('TlsVerifyHostname'))
 
         if m.get('URL') is not None:
             temp_model = main_models.UpdateEventStreamingRequestSinkSinkPrometheusParametersURL()
@@ -5129,6 +5240,282 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParametersURL(DaraModel):
 
         return self
 
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Enter the name of the RAM role.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Enter the allowed TLS protocol versions and separate multiple versions with commas (,).
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Specify whether to enable TLS. Valid values: true and false.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Enter the ID of the client certificate in Certificate Management Service (CAS).
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
+class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId(DaraModel):
+    def __init__(
+        self,
+        form: str = None,
+        template: str = None,
+        value: str = None,
+    ):
+        # The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+        self.form = form
+        # The template content. Specify this parameter when Form is set to TEMPLATE.
+        self.template = template
+        # The parameter value. Specify the ID of the CA certificate in CAS.
+        self.value = value
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.form is not None:
+            result['Form'] = self.form
+
+        if self.template is not None:
+            result['Template'] = self.template
+
+        if self.value is not None:
+            result['Value'] = self.value
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Form') is not None:
+            self.form = m.get('Form')
+
+        if m.get('Template') is not None:
+            self.template = m.get('Template')
+
+        if m.get('Value') is not None:
+            self.value = m.get('Value')
+
+        return self
+
 class UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId(DaraModel):
     def __init__(
         self,
@@ -5277,16 +5664,15 @@ class UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParameters(Da
         value: str = None,
     ):
         # The transformation format. Valid values:
-        # - JSONPATH: The JSONPath format.
-        # - CONSTANT: The constant format.
-        # - TEMPLATE: The template format.
+        # - JSONPATH: JSONPath.
+        # - CONSTANT: constant.
+        # - TEMPLATE: template.
         self.form = form
-        # The HTTP request header template style. This parameter is required when Form is set to TEMPLATE. The transformed event content must be in JSON format.
+        # The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The transformed event content must be in JSON format.
         self.template = template
-        # The value.
-        # - If Form is CONSTANT: the constant value.
-        # - If Form is JSONPATH: the content extracted by JSONPath.
-        # - If Form is TEMPLATE: the template variable.
+        # - If Form is set to CONSTANT: the constant value.
+        # - If Form is set to JSONPATH: the content extracted by using JSONPath.
+        # - If Form is set to TEMPLATE: the template variable.
         # 
         # Note: The Value field cannot exceed 10,240 characters.
         self.value = value
@@ -5436,10 +5822,11 @@ class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters(DaraModel)
         vpc_id: str = None,
     ):
         # The authentication type. Valid values:
+        # 
         # - ACL
-        # - None
+        # - No configuration required
         self.auth_type = auth_type
-        # The message body.
+        # The content of the message body.
         self.body = body
         # The endpoint.
         self.endpoint = endpoint
@@ -5448,6 +5835,7 @@ class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters(DaraModel)
         # The unique identifier of the message.
         self.message_id = message_id
         # The network type. Valid values:
+        # 
         # - PrivateNetwork
         # - PublicNetwork
         self.network_type = network_type
@@ -5457,13 +5845,15 @@ class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters(DaraModel)
         self.properties = properties
         # The name of the queue in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.
         self.queue_name = queue_name
-        # The message routing key.
+        # The routing key of the message.
         self.routing_key = routing_key
         # The security group ID.
         self.security_group_id = security_group_id
-        # The target type for message delivery. Valid values:
-        # - **Exchange**: Messages are routed through an exchange.
-        # - **Queue**: Messages are delivered directly to a specified queue.
+        # The target type for message delivery.
+        # 
+        # - **Exchange**: Routes messages through an exchange.
+        # 
+        # - **Queue**: Delivers messages directly to a specified queue.
         self.target_type = target_type
         # The username used to access the RabbitMQ instance.
         self.username = username
@@ -5652,7 +6042,7 @@ class UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersProperties(
         self.form = form
         # The template style.
         self.template = template
-        # The content of the property.
+        # The property content.
         self.value = value
 
     def validate(self):
@@ -5790,7 +6180,7 @@ class UpdateEventStreamingRequestSinkSinkMNSParameters(DaraModel):
         self.body = body
         # Specifies whether to enable Base64 encoding.
         self.is_base_64encode = is_base_64encode
-        # The target service type is Simple Message Queue (formerly MNS).
+        # The target service type, which is Simple Message Queue (formerly MNS).
         self.queue_name = queue_name
 
     def validate(self):
@@ -5844,7 +6234,7 @@ class UpdateEventStreamingRequestSinkSinkMNSParametersQueueName(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The name of the queue in Simple Message Queue (formerly MNS).
+        # The name of the Simple Message Queue (formerly MNS) queue.
         self.value = value
 
     def validate(self):
@@ -5986,7 +6376,7 @@ class UpdateEventStreamingRequestSinkSinkKafkaParameters(DaraModel):
         # The Kafka write acknowledgment mode. Valid values:
         # - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
         # - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-        # - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+        # - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
         self.acks = acks
         # The compression type.
         self.compression_type = compression_type
@@ -5998,11 +6388,11 @@ class UpdateEventStreamingRequestSinkSinkKafkaParameters(DaraModel):
         self.headers = headers
         # The target service type is MSMQ for Apache Kafka.
         self.instance_id = instance_id
-        # The message identifier.
+        # The identifier of the message.
         self.key = key
         # The topic name.
         self.topic = topic
-        # The message body.
+        # The content of the message body.
         self.value = value
 
     def validate(self):
@@ -6190,7 +6580,7 @@ class UpdateEventStreamingRequestSinkSinkKafkaParametersKey(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The message identifier.
+        # The identifier of the message.
         self.value = value
 
     def validate(self):
@@ -6279,6 +6669,7 @@ class UpdateEventStreamingRequestSinkSinkKafkaParametersHeaders(DaraModel):
         value: str = None,
     ):
         # The transformation format. Valid values:
+        # 
         # - ORIGINAL: Complete event.
         # - JSONPATH: Partial event.
         # - CONSTANT: Constant.
@@ -6330,7 +6721,7 @@ class UpdateEventStreamingRequestSinkSinkKafkaParametersDynamicTopic(DaraModel):
     ):
         # The transformation type. Valid values:
         # - CONSTANT: a fixed value.
-        # - JSONPATH: extracted from the upstream message based on the path.
+        # - JSONPATH: extracted from the upstream based on the path.
         self.form = form
         # The template.
         self.template = template
@@ -6383,7 +6774,7 @@ class UpdateEventStreamingRequestSinkSinkKafkaParametersAcks(DaraModel):
         # The Kafka write acknowledgment mode. Valid values:
         # - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
         # - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-        # - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+        # - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
         self.value = value
 
     def validate(self):
@@ -6679,7 +7070,7 @@ class UpdateEventStreamingRequestSinkSinkFcParameters(DaraModel):
         qualifier: main_models.UpdateEventStreamingRequestSinkSinkFcParametersQualifier = None,
         service_name: main_models.UpdateEventStreamingRequestSinkSinkFcParametersServiceName = None,
     ):
-        # The body sent to the function.
+        # The request body sent to the function.
         self.body = body
         # The delivery concurrency. Minimum value: 1.
         self.concurrency = concurrency
@@ -6964,6 +7355,7 @@ class UpdateEventStreamingRequestSinkSinkFcParametersDataFormat(DaraModel):
         value: str = None,
     ):
         # The transformation format. Valid values:
+        # 
         # - ORIGINAL: Complete event.
         # - JSONPATH: Partial event.
         # - CONSTANT: Constant.
@@ -7172,7 +7564,7 @@ class UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRules(DaraMo
         self.column_name = column_name
         # The column type.
         self.column_type = column_type
-        # The extraction rule for the column value.
+        # The extraction rule for column values.
         self.column_value = column_value
 
     def validate(self):
@@ -7271,7 +7663,7 @@ class UpdateEventStreamingRequestSinkSinkDorisParameters(DaraModel):
         v_switch_ids: main_models.UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds = None,
         vpc_id: main_models.UpdateEventStreamingRequestSinkSinkDorisParametersVpcId = None,
     ):
-        # The BE public HTTP endpoint.
+        # The BE public HTTP protocol endpoint.
         self.be_http_endpoint = be_http_endpoint
         # The message content.
         self.body = body
@@ -7291,7 +7683,7 @@ class UpdateEventStreamingRequestSinkSinkDorisParameters(DaraModel):
         self.table = table
         # The username.
         self.user_name = user_name
-        # The vSwitch IDs.
+        # The vSwitch.
         self.v_switch_ids = v_switch_ids
         # The ID of the VPC.
         self.vpc_id = vpc_id
@@ -7474,7 +7866,7 @@ class UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The vSwitch IDs.
+        # The vSwitch.
         self.value = value
 
     def validate(self):
@@ -7934,7 +8326,7 @@ class UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint(DaraModel
         self.form = form
         # The template style.
         self.template = template
-        # The BE public HTTP endpoint.
+        # The BE public HTTP protocol endpoint.
         self.value = value
 
     def validate(self):
@@ -7983,21 +8375,23 @@ class UpdateEventStreamingRequestSinkSinkDataHubParameters(DaraModel):
     ):
         # The record content template for the BLOB type.
         self.body = body
-        # The key-value pairs of the custom log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+        # The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
         self.content_schema = content_schema
-        # The data format. You can select the default value or specify a key-value format. Valid values:
+        # The data format. You can use the default format or configure specific key-value pairs. Valid values:
+        # 
         # - JSON
         # - KeyValue
         self.content_type = content_type
-        # The DataHub project name.
+        # The name of the DataHub project.
         self.project = project
         # The name of the task role.
         self.role_name = role_name
-        # The DataHub topic name.
+        # The name of the DataHub topic.
         self.topic = topic
         # The topic content schema for the TUPLE type.
         self.topic_schema = topic_schema
         # The topic type. Valid values:
+        # 
         # - TUPLE
         # - BLOB
         self.topic_type = topic_type
@@ -8099,6 +8493,7 @@ class UpdateEventStreamingRequestSinkSinkDataHubParametersTopicType(DaraModel):
         # The template style.
         self.template = template
         # The topic type. Valid values:
+        # 
         # - TUPLE
         # - BLOB
         self.value = value
@@ -8192,7 +8587,7 @@ class UpdateEventStreamingRequestSinkSinkDataHubParametersTopic(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The DataHub topic name.
+        # The name of the DataHub topic.
         self.value = value
 
     def validate(self):
@@ -8284,7 +8679,7 @@ class UpdateEventStreamingRequestSinkSinkDataHubParametersProject(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The DataHub project name.
+        # The name of the DataHub project.
         self.value = value
 
     def validate(self):
@@ -8474,7 +8869,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParameters(DaraModel):
         self.api_key = api_key
         # The name of the collection.
         self.collection = collection
-        # The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.
+        # The schema field definitions for the table entries when inserting data into DashVector. The transformed event content must be in JSON format.
         self.dash_vector_schema_parameters = dash_vector_schema_parameters
         # The instance ID.
         self.instance_id = instance_id
@@ -8482,13 +8877,13 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParameters(DaraModel):
         # - PrivateNetwork
         # - PublicNetwork
         self.network = network
-        # The type of DashVector database operation. Valid values:
+        # The DashVector database operation type. Valid values:
         # - Delete
         # - Upsert
         self.operation = operation
         # The partition. Default value: default.
         self.partition = partition
-        # The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
+        # The primary key ID used when inserting or deleting a record. If you do not specify this field, a random primary key ID is used.
         self.primary_key_id = primary_key_id
         # The vector to be inserted into the DashVector record.
         self.vector = vector
@@ -8589,9 +8984,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParametersVector(DaraModel):
         self.form = form
         # The template style.
         self.template = template
-        # The content extracted by JSONPath.
-        # 
-        # > The Value field cannot exceed 10,240 characters.
+        # The content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
         self.value = value
 
     def validate(self):
@@ -8639,8 +9032,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId(DaraMo
         self.form = form
         # The primary key ID template. This field is required only when Form is set to TEMPLATE.
         self.template = template
-        # If Form is set to JSONPATH, this field specifies the content extracted by JSONPath. If Form is set to TEMPLATE, this field specifies the template variable.
-        # > The Value field cannot exceed 10,240 characters.
+        # If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. If Form is set to TEMPLATE, this parameter specifies the template variable. The Value field cannot exceed 10,240 characters.
         self.value = value
 
     def validate(self):
@@ -8688,10 +9080,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition(DaraModel
         self.form = form
         # The template style.
         self.template = template
-        # - If Form is set to CONSTANT, this field specifies the constant value.
-        # - If Form is set to JSONPATH, this field specifies the content extracted by JSONPath.
-        # 
-        # > The Value field cannot exceed 10,240 characters.
+        # If Form is set to CONSTANT, this parameter specifies a constant value. If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
         self.value = value
 
     def validate(self):
@@ -8737,7 +9126,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaPar
         self.name = name
         # The DashVector property type.
         self.type = type
-        # The value of the property.
+        # The property value.
         self.value = value
 
     def validate(self):
@@ -8791,7 +9180,7 @@ class UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaPar
         self.form = form
         # The template style.
         self.template = template
-        # The value of the property.
+        # The property value.
         self.value = value
 
     def validate(self):
@@ -8923,7 +9312,7 @@ class UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters(DaraModel):
         self,
         instance_id: str = None,
     ):
-        # The instance ID of the MSMQ for Apache Kafka.
+        # The instance ID of MSMQ for Apache Kafka.
         self.instance_id = instance_id
 
     def validate(self):
@@ -8955,7 +9344,7 @@ class UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParameters(Dara
     ):
         # The download URL of the OSS file.
         self.connector_package_url = connector_package_url
-        # Parses the properties file in the current ZIP package.
+        # The properties file in the current ZIP package.
         self.connector_parameters = connector_parameters
         # The instance configuration.
         self.worker_parameters = worker_parameters
@@ -9051,17 +9440,18 @@ class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParameters(Dara
         self.group = group
         # The endpoint of the instance.
         self.instance_endpoint = instance_endpoint
-        # The password of the user.
+        # The password for the username.
         self.instance_password = instance_password
         # The username required for authentication.
         self.instance_username = instance_username
         # The network type. Valid values:
+        # 
         # - PublicNetwork
         # - PrivateNetwork
         self.network_type = network_type
         # The security group ID.
         self.security_group_id = security_group_id
-        # The topic of the RocketMQ instance.
+        # The topic of the Apache RocketMQ instance.
         self.topic = topic
         # The vSwitch ID.
         self.v_switch_id = v_switch_id
@@ -9161,7 +9551,7 @@ class UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParametersTopic
         self.form = form
         # The template style.
         self.template = template
-        # The name of the topic in the RocketMQ instance.
+        # The name of the topic in the Apache RocketMQ instance.
         self.value = value
 
     def validate(self):
@@ -9315,9 +9705,9 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters(DaraModel):
         # The Kafka write acknowledgment mode. Valid values:
         # - acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.
         # - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
-        # - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+        # - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
         self.acks = acks
-        # The initial endpoints of the Kafka cluster.
+        # The initial endpoint of the Kafka cluster.
         self.bootstraps = bootstraps
         # The compression type.
         self.compression_type = compression_type
@@ -9333,9 +9723,9 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters(DaraModel):
         self.network_type = network_type
         # The Kafka SASL authentication mechanism.
         self.sasl_mechanism = sasl_mechanism
-        # The Kafka SASL authentication password.
+        # The password for Kafka SASL authentication.
         self.sasl_password = sasl_password
-        # The Kafka SASL authentication username.
+        # The username for Kafka SASL authentication.
         self.sasl_user = sasl_user
         # The security group ID.
         self.security_group_id = security_group_id
@@ -9344,17 +9734,17 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParameters(DaraModel):
         # - PLAINTEXT
         # - SASL_PLAINTEXT
         self.security_protocol = security_protocol
-        # [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+        # [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
         self.ssl_key_password = ssl_key_password
-        # [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+        # [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
         self.ssl_keystore_certificate_chain = ssl_keystore_certificate_chain
-        # [Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+        # [Required for bidirectional authentication] The SSL private key configuration object. You must provide the client private key when bidirectional SSL authentication is enabled on the Kafka server. The key only supports the KMS pattern. Specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
         self.ssl_keystore_key = ssl_keystore_key
-        # [Required for SSL] The Kafka server trust certificate. It is used to verify the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, typically containing the Kafka server CA certificate or the server certificate itself. Example: Base64-encode the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+        # [Required for SSL scenarios] The trust certificates for the Kafka server. They are used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\". If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
         self.ssl_truststore_certificates = ssl_truststore_certificates
         # The topic name.
         self.topic = topic
-        # The vSwitch IDs of the Kafka event source.
+        # The vSwitch IDs of the Kafka source.
         self.v_switch_ids = v_switch_ids
         # The message body.
         self.value = value
@@ -9624,7 +10014,7 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds(DaraMod
         self.form = form
         # The template style.
         self.template = template
-        # The vSwitch IDs of the Kafka event source.
+        # The vSwitch IDs of the Kafka source.
         self.value = value
 
     def validate(self):
@@ -9665,9 +10055,9 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey(Dar
         kms_arn: str = None,
         kms_secret_value_key: str = None,
     ):
-        # [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+        # [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
         self.kms_arn = kms_arn
-        # [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+        # [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
         self.kms_secret_value_key = kms_secret_value_key
 
     def validate(self):
@@ -9889,7 +10279,7 @@ class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersDynamicTopic(DaraM
     ):
         # The transformation type. Valid values:
         # - CONSTANT: a fixed value.
-        # - JSONPATH: extracted from the upstream message based on the path.
+        # - JSONPATH: extracted from the upstream based on the path.
         self.form = form
         # The template.
         self.template = template
@@ -9939,19 +10329,19 @@ class UpdateEventStreamingRequestRunOptions(DaraModel):
         retry_strategy: main_models.UpdateEventStreamingRequestRunOptionsRetryStrategy = None,
         throttling: int = None,
     ):
-        # The batching window.
+        # The batch window.
         self.batch_window = batch_window
         # The business options.
         self.business_option = business_option
         # Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry policy are discarded.
         self.dead_letter_queue = dead_letter_queue
-        # The error tolerance policy. Valid values: NONE (no error tolerance) and ALL (tolerates all errors).
+        # The error tolerance policy. Valid values: NONE (does not tolerate errors) and ALL (tolerates all errors).
         self.errors_tolerance = errors_tolerance
-        # The maximum number of concurrent tasks.
+        # The concurrency.
         self.maximum_tasks = maximum_tasks
         # The retry strategy used when event delivery fails.
         self.retry_strategy = retry_strategy
-        # The throttling limit.
+        # The throttling value.
         self.throttling = throttling
 
     def validate(self):
@@ -10082,7 +10472,7 @@ class UpdateEventStreamingRequestRunOptionsDeadLetterQueue(DaraModel):
         # - PrivateNetwork
         # - PublicNetwork
         self.network = network
-        # The ID of the security group for the dead-letter queue instance.
+        # The ID of the security group to which the instance of the dead-letter queue belongs.
         self.security_group_id = security_group_id
         # The ID of the vSwitch where the dead-letter queue resides.
         self.v_switch_ids = v_switch_ids
@@ -10185,9 +10575,9 @@ class UpdateEventStreamingRequestRunOptionsBatchWindow(DaraModel):
         count_based_window: int = None,
         time_based_window: int = None,
     ):
-        # The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+        # The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
         self.count_based_window = count_based_window
-        # The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+        # The maximum time window in seconds for holding events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
         self.time_based_window = time_based_window
 
     def validate(self):

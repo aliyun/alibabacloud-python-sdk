@@ -1,3 +1,30 @@
+2026-12-18 Version: 8.7.4
+- Update API CreateEventStreaming: add request parameters Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsCaCertId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsClientCertId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsEnabled.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsProtocols.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsRoleName.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsVerifyHostname.
+- Update API CreateEventStreaming: add request parameters Source.SourceDingTalkDocsParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceDingTalkDocsParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceDingTalkDocsParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsCaCertId.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsClientCertId.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsEnabled.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsProtocols.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsRoleName.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsVerifyHostname.
+- Update API UpdateEventStreaming: add request parameters Source.SourceDingTalkDocsParameters.
+
+
 2026-11-17 Version: 8.7.3
 - Update API CreateEventStreaming: add request parameters Sink.SinkAgentCoreKnowledgeBaseParameters.
 - Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkAgentCoreKnowledgeBaseParameters.

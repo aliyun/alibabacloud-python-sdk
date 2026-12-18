@@ -22,17 +22,17 @@ class UpdateEventStreamingShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.event_streaming_name = event_streaming_name
-        # The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
+        # The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
         self.filter_pattern = filter_pattern
-        # The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.
+        # The common JSON Configurations for the event provider (mutually exclusive with Source).
         self.metadata = metadata
         # The runtime environment parameters.
         self.run_options_shrink = run_options_shrink
-        # The event target. You must select exactly one sink.
+        # The event target. You must select exactly one sink type.
         self.sink_shrink = sink_shrink
-        # The event provider. You must specify one and only one source type.
+        # The event provider. You must select exactly one source type and configure its parameters.
         self.source_shrink = source_shrink
-        # The transform configurations.
+        # The transform-related configurations.
         self.transforms_shrink = transforms_shrink
 
     def validate(self):

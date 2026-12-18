@@ -16,9 +16,10 @@ class ListRulesRequest(DaraModel):
         # 
         # This parameter is required.
         self.event_bus_name = event_bus_name
-        # The maximum number of entries to be returned in a single call. You can use this parameter and the NextToken parameter to implement paging. A maximum of 100 entries can be returned in a single call.
+        # The maximum number of entries to return per request. You can use this parameter with NextToken to paginate query results.
+        # >Notice: The maximum number of entries returned per request cannot exceed 100.
         self.limit = limit
-        # If you set the Limit parameter and excess return values exist, this parameter is returned.
+        # The pagination token. If more results are available after the specified limit is reached, this token is returned.
         self.next_token = next_token
         # The prefix of the rule name.
         self.rule_name_prefix = rule_name_prefix

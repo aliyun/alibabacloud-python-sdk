@@ -14,8 +14,8 @@ class CreateEventStreamingResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The response code. Valid values:
-        # - Success: The request is successful.                                
+        # The API return code. Valid values:
+        # - Success: The operation is successful.                                
         # - Other values: An error code. For more information, see Error codes.
         self.code = code
         # The returned data.

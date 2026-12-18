@@ -25,13 +25,13 @@ class SourcePostgreSQLParameters(DaraModel):
         self.database_name = database_name
         # The hostname or IP address of the PostgreSQL database server.
         self.host_name = host_name
-        # The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (public network) and PrivateNetwork (VPC).
+        # The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).
         self.network_type = network_type
-        # The password of the database connection user.
+        # The password of the user for the database connection.
         self.password = password
         # The connection port of the PostgreSQL database server.
         self.port = port
-        # The ID of the region where the PostgreSQL data source resides.
+        # The ID of the region where the PostgreSQL data source is located.
         self.region_id = region_id
         # The name of the PostgreSQL schema to synchronize.
         self.schema_name = schema_name
@@ -43,9 +43,9 @@ class SourcePostgreSQLParameters(DaraModel):
         self.table_names = table_names
         # The username for the database connection.
         self.user = user
-        # The ID of the vSwitch in the VPC.
+        # The IDs of the vSwitches in the VPC.
         self.v_switch_ids = v_switch_ids
-        # The ID of the VPC where the PostgreSQL instance resides.
+        # The ID of the VPC where the PostgreSQL instance is located.
         self.vpc_id = vpc_id
 
     def validate(self):

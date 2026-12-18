@@ -288,8 +288,8 @@ class CreateKnowledgeBaseRequestChunkConfiguration(DaraModel):
         self.overlap_size = overlap_size
         # The preprocessing rules.
         self.preprocess_rules = preprocess_rules
-        # Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \\
-        # \\
+        # Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \
+        # \
         #  for paragraph breaks.
         self.separator = separator
         # The chunking strategy. AUTO indicates intelligent chunking, which is heading-aware and groups paragraphs. BY_LENGTH indicates sliding window chunking by length, where you can specify OverlapSize. BY_SEPARATOR indicates chunking by separator, where you must specify Separator. BY_HEADING indicates chunking by heading level, where you must specify HeadingLevel. Valid values: AUTO, BY_LENGTH, BY_SEPARATOR, and BY_HEADING.

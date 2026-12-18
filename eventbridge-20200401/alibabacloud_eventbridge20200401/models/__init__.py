@@ -49,16 +49,19 @@ from ._query_attachment import QueryAttachment
 from ._row import Row
 from ._schema_column import SchemaColumn
 from ._sink_agent_core_knowledge_base_parameters import SinkAgentCoreKnowledgeBaseParameters
+from ._sink_agent_mqknowledge_base_parameters import SinkAgentMQKnowledgeBaseParameters
 from ._sink_agent_run_parameters import SinkAgentRunParameters
 from ._sink_api_destination_parameters import SinkApiDestinationParameters
 from ._sink_bai_lian_parameters import SinkBaiLianParameters
 from ._sink_data_works_trigger_parameters import SinkDataWorksTriggerParameters
 from ._sink_https_parameters import SinkHttpsParameters
 from ._sink_knowledge_base_parameters import SinkKnowledgeBaseParameters
+from ._sink_lingque_knowledge_base_parameters import SinkLingqueKnowledgeBaseParameters
 from ._sink_mqttparameters import SinkMQTTParameters
 from ._sink_ossparameters import SinkOSSParameters
 from ._sink_rabbit_mqmeta_parameters import SinkRabbitMQMetaParameters
 from ._sink_rabbit_mqmsg_sync_parameters import SinkRabbitMQMsgSyncParameters
+from ._source_ding_talk_docs_parameters import SourceDingTalkDocsParameters
 from ._source_fei_shu_docs_parameters import SourceFeiShuDocsParameters
 from ._source_jdbcparameters import SourceJDBCParameters
 from ._source_my_sqlparameters import SourceMySQLParameters
@@ -436,6 +439,12 @@ from ._sink_bai_lian_parameters import SinkBaiLianParametersOffset
 from ._sink_bai_lian_parameters import SinkBaiLianParametersOp
 from ._sink_bai_lian_parameters import SinkBaiLianParametersPartition
 from ._sink_https_parameters import SinkHttpsParametersBody
+from ._sink_https_parameters import SinkHttpsParametersTlsCaCertId
+from ._sink_https_parameters import SinkHttpsParametersTlsClientCertId
+from ._sink_https_parameters import SinkHttpsParametersTlsEnabled
+from ._sink_https_parameters import SinkHttpsParametersTlsProtocols
+from ._sink_https_parameters import SinkHttpsParametersTlsRoleName
+from ._sink_https_parameters import SinkHttpsParametersTlsVerifyHostname
 from ._sink_https_parameters import SinkHttpsParametersURL
 from ._sink_mqttparameters import SinkMQTTParametersMqtt5UserProperty
 from ._sink_mqttparameters import SinkMQTTParametersPayload
@@ -566,6 +575,12 @@ from ._create_event_streaming_request import CreateEventStreamingRequestSinkSink
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersNetworkType
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersPassword
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName
+from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersURL
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersUsername
 from ._create_event_streaming_request import CreateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId
@@ -1159,6 +1174,12 @@ from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSink
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersNetworkType
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersPassword
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName
+from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersURL
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersUsername
 from ._update_event_streaming_request import UpdateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId
@@ -1288,16 +1309,19 @@ __all__ = [
     Row,
     SchemaColumn,
     SinkAgentCoreKnowledgeBaseParameters,
+    SinkAgentMQKnowledgeBaseParameters,
     SinkAgentRunParameters,
     SinkApiDestinationParameters,
     SinkBaiLianParameters,
     SinkDataWorksTriggerParameters,
     SinkHttpsParameters,
     SinkKnowledgeBaseParameters,
+    SinkLingqueKnowledgeBaseParameters,
     SinkMQTTParameters,
     SinkOSSParameters,
     SinkRabbitMQMetaParameters,
     SinkRabbitMQMsgSyncParameters,
+    SourceDingTalkDocsParameters,
     SourceFeiShuDocsParameters,
     SourceJDBCParameters,
     SourceMySQLParameters,
@@ -1675,6 +1699,12 @@ __all__ = [
     SinkBaiLianParametersOp,
     SinkBaiLianParametersPartition,
     SinkHttpsParametersBody,
+    SinkHttpsParametersTlsCaCertId,
+    SinkHttpsParametersTlsClientCertId,
+    SinkHttpsParametersTlsEnabled,
+    SinkHttpsParametersTlsProtocols,
+    SinkHttpsParametersTlsRoleName,
+    SinkHttpsParametersTlsVerifyHostname,
     SinkHttpsParametersURL,
     SinkMQTTParametersMqtt5UserProperty,
     SinkMQTTParametersPayload,
@@ -1805,6 +1835,12 @@ __all__ = [
     CreateEventStreamingRequestSinkSinkPrometheusParametersNetworkType,
     CreateEventStreamingRequestSinkSinkPrometheusParametersPassword,
     CreateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName,
+    CreateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname,
     CreateEventStreamingRequestSinkSinkPrometheusParametersURL,
     CreateEventStreamingRequestSinkSinkPrometheusParametersUsername,
     CreateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId,
@@ -2398,6 +2434,12 @@ __all__ = [
     UpdateEventStreamingRequestSinkSinkPrometheusParametersNetworkType,
     UpdateEventStreamingRequestSinkSinkPrometheusParametersPassword,
     UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName,
+    UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname,
     UpdateEventStreamingRequestSinkSinkPrometheusParametersURL,
     UpdateEventStreamingRequestSinkSinkPrometheusParametersUsername,
     UpdateEventStreamingRequestSinkSinkPrometheusParametersVSwitchId,

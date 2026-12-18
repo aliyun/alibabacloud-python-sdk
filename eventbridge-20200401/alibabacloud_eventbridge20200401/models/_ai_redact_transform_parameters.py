@@ -16,15 +16,15 @@ class AiRedactTransformParameters(DaraModel):
         mode: str = None,
         step_name: str = None,
     ):
-        # The entity types to identify and mask in the text, such as phone numbers, ID card numbers, and email addresses.
+        # The entity types to identify and mask from the text, such as phone numbers, ID card numbers, and email addresses.
         self.entities = entities
         # The input text field.
         self.input_field = input_field
-        # The mask character used in mask mode. Default value: *.
+        # The mask character in mask mode. Default value: *.
         self.mask_char = mask_char
         # The masking mode. Valid values: mask, replace, and remove.
         self.mode = mode
-        # The field name appended to the CloudEvent for output. Default value: transform0.
+        # The name of the output field attached to the CloudEvent. Default value: transform0.
         self.step_name = step_name
 
     def validate(self):

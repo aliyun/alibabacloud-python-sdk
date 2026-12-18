@@ -17,17 +17,17 @@ class ListEventStreamingsRequest(DaraModel):
         source_arn: str = None,
         tags: List[main_models.ListEventStreamingsRequestTags] = None,
     ):
-        # Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice>
+        # Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice>
         self.limit = limit
         # The prefix of the event stream name.
         self.name_prefix = name_prefix
-        # The pagination token. If you specify Limit and more results are available, this token is returned.
+        # The token returned when you specify Limit and more results are available.
         self.next_token = next_token
         # The ARN of the event target.
         self.sink_arn = sink_arn
         # The ARN of the event source.
         self.source_arn = source_arn
-        # The tags used to filter results.
+        # The tags used for filtering.
         self.tags = tags
 
     def validate(self):

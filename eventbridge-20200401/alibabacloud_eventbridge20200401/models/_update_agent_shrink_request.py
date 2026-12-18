@@ -29,7 +29,7 @@ class UpdateAgentShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.name = name
-        # The prompt content, such as \\"You are an IoT data analytics assistant...\\".
+        # The prompt content, such as \"You are an IoT data analytics assistant...\".
         self.prompt = prompt
 
     def validate(self):
