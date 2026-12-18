@@ -1,3 +1,8 @@
+2026-12-18 Version: 10.15.1
+- Update API GetAddon: add response parameters Body.data.environments.$.policies.bindEntity.
+- Update API ListAddons: add response parameters Body.addons.$.environments.$.policies.bindEntity.
+
+
 2026-12-17 Version: 10.15.0
 - Support API CountAlertHistoriesByFields.
 - Support API DescribeMetricDataForAlertPreview.

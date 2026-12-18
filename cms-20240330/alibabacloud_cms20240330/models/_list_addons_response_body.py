@@ -13,7 +13,7 @@ class ListAddonsResponseBody(DaraModel):
         addons: List[main_models.ListAddonsResponseBodyAddons] = None,
         request_id: str = None,
     ):
-        # The list of available integration components.
+        # The list of available add-ons.
         self.addons = addons
         # Id of the request
         self.request_id = request_id
@@ -70,9 +70,9 @@ class ListAddonsResponseBodyAddons(DaraModel):
         version: str = None,
         weight: str = None,
     ):
-        # The alias of the integration component.
+        # The alias of the add-on.
         self.alias = alias
-        # The list of categories for the integration component.
+        # The list of tags for the add-on.
         self.categories = categories
         # The list of dashboards.
         self.dashboards = dashboards
@@ -80,23 +80,23 @@ class ListAddonsResponseBodyAddons(DaraModel):
         self.description = description
         # The list of supported integration policy types.
         self.environments = environments
-        # The URL of the icon.
+        # The icon URL.
         self.icon = icon
         # The list of keywords.
         self.keywords = keywords
         # The language.
         self.language = language
-        # The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
+        # The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
         self.latest_release_create_time = latest_release_create_time
-        # The name of the integration component.
+        # The name of the add-on.
         self.name = name
         # Specifies whether the add-on can be installed only once.
         self.once = once
-        # The component scenario.
+        # The add-on scenario.
         self.scene = scene
-        # The component version.
+        # The add-on version.
         self.version = version
-        # The display weight of the integration component.
+        # The display weight of the add-on.
         self.weight = weight
 
     def validate(self):
@@ -228,7 +228,7 @@ class ListAddonsResponseBodyAddonsEnvironments(DaraModel):
     ):
         # The list of associated common schemas.
         self.common_schema_refs = common_schema_refs
-        # The list of dependencies for the integration component.
+        # The list of dependencies for the add-on.
         self.dependencies = dependencies
         # The description of the integration policy type.
         self.description = description
@@ -323,6 +323,7 @@ class ListAddonsResponseBodyAddonsEnvironmentsPolicies(DaraModel):
     def __init__(
         self,
         alert_default_status: str = None,
+        bind_entity: main_models.ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity = None,
         default_install: bool = None,
         enable_service_account: bool = None,
         metric_check_rule: main_models.ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule = None,
@@ -332,13 +333,15 @@ class ListAddonsResponseBodyAddonsEnvironmentsPolicies(DaraModel):
     ):
         # The enabling status of the default policy for alert rules.
         self.alert_default_status = alert_default_status
-        # Specifies whether the add-on is installed by default.
+        # The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+        self.bind_entity = bind_entity
+        # Specifies whether to install the add-on by default.
         self.default_install = default_install
         # Specifies whether to assign a service account for communication with the console API.
         self.enable_service_account = enable_service_account
-        # The metric check rule.
+        # The metric check rules.
         self.metric_check_rule = metric_check_rule
-        # Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.
+        # Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.
         self.need_restart_after_integration = need_restart_after_integration
         # The supported protocol types in the configuration.
         self.protocols = protocols
@@ -346,6 +349,8 @@ class ListAddonsResponseBodyAddonsEnvironmentsPolicies(DaraModel):
         self.target_addon_name = target_addon_name
 
     def validate(self):
+        if self.bind_entity:
+            self.bind_entity.validate()
         if self.metric_check_rule:
             self.metric_check_rule.validate()
         if self.protocols:
@@ -360,6 +365,9 @@ class ListAddonsResponseBodyAddonsEnvironmentsPolicies(DaraModel):
             result = _map
         if self.alert_default_status is not None:
             result['alertDefaultStatus'] = self.alert_default_status
+
+        if self.bind_entity is not None:
+            result['bindEntity'] = self.bind_entity.to_map()
 
         if self.default_install is not None:
             result['defaultInstall'] = self.default_install
@@ -387,6 +395,10 @@ class ListAddonsResponseBodyAddonsEnvironmentsPolicies(DaraModel):
         m = m or dict()
         if m.get('alertDefaultStatus') is not None:
             self.alert_default_status = m.get('alertDefaultStatus')
+
+        if m.get('bindEntity') is not None:
+            temp_model = main_models.ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity()
+            self.bind_entity = temp_model.from_map(m.get('bindEntity'))
 
         if m.get('defaultInstall') is not None:
             self.default_install = m.get('defaultInstall')
@@ -422,7 +434,7 @@ class ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols(DaraModel):
     ):
         # The protocol description.
         self.description = description
-        # The URL of the icon.
+        # The icon URL.
         self.icon = icon
         # The display name of the protocol.
         self.label = label
@@ -492,6 +504,61 @@ class ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule(DaraModel)
         m = m or dict()
         if m.get('promQL') is not None:
             self.prom_ql = m.get('promQL')
+
+        return self
+
+class ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity(DaraModel):
+    def __init__(
+        self,
+        entity_group_mode: bool = None,
+        entity_type: str = None,
+        single_entity_mode: bool = None,
+        vpc_id_field_key: str = None,
+    ):
+        # If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+        self.entity_group_mode = entity_group_mode
+        # The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.
+        self.entity_type = entity_type
+        # If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.
+        self.single_entity_mode = single_entity_mode
+        # The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.
+        self.vpc_id_field_key = vpc_id_field_key
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.entity_group_mode is not None:
+            result['entityGroupMode'] = self.entity_group_mode
+
+        if self.entity_type is not None:
+            result['entityType'] = self.entity_type
+
+        if self.single_entity_mode is not None:
+            result['singleEntityMode'] = self.single_entity_mode
+
+        if self.vpc_id_field_key is not None:
+            result['vpcIdFieldKey'] = self.vpc_id_field_key
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('entityGroupMode') is not None:
+            self.entity_group_mode = m.get('entityGroupMode')
+
+        if m.get('entityType') is not None:
+            self.entity_type = m.get('entityType')
+
+        if m.get('singleEntityMode') is not None:
+            self.single_entity_mode = m.get('singleEntityMode')
+
+        if m.get('vpcIdFieldKey') is not None:
+            self.vpc_id_field_key = m.get('vpcIdFieldKey')
 
         return self
 
@@ -585,9 +652,9 @@ class ListAddonsResponseBodyAddonsDashboards(DaraModel):
         name: str = None,
         url: str = None,
     ):
-        # The description of the dashboard.
+        # The dashboard description.
         self.description = description
-        # The name of the dashboard.
+        # The dashboard name.
         self.name = name
         # The URL of the dashboard preview image.
         self.url = url

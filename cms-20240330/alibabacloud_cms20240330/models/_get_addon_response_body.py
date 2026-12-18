@@ -13,7 +13,7 @@ class GetAddonResponseBody(DaraModel):
         data: main_models.GetAddonResponseBodyData = None,
         request_id: str = None,
     ):
-        # The list of data corresponding to the request.
+        # The data list corresponding to the request header.
         self.data = data
         # Id of the request
         self.request_id = request_id
@@ -64,9 +64,9 @@ class GetAddonResponseBodyData(DaraModel):
         version: str = None,
         weight: str = None,
     ):
-        # The alias of the integrated component.
+        # The alias of the add-on.
         self.alias = alias
-        # The list of category directories for the integrated component.
+        # The list of categories for the add-on.
         self.categories = categories
         # The list of dashboards.
         self.dashboards = dashboards
@@ -80,15 +80,15 @@ class GetAddonResponseBodyData(DaraModel):
         self.keywords = keywords
         # The language.
         self.language = language
-        # The latest release creation time.
+        # The time of the latest creation, in the YYYY-MM-DD HH:mm:ss format.
         self.latest_release_create_time = latest_release_create_time
         # The name of the add-on.
         self.name = name
         # Specifies whether the add-on can be installed only once.
         self.once = once
-        # The component scenario.
+        # The scenario of the add-on.
         self.scene = scene
-        # The component version.
+        # The version of the add-on.
         self.version = version
         # The weight value.
         self.weight = weight
@@ -226,7 +226,7 @@ class GetAddonResponseBodyDataEnvironments(DaraModel):
         self.dependencies = dependencies
         # The description.
         self.description = description
-        # Indicates whether the environment is enabled.
+        # Specifies whether the environment is enabled.
         self.enable = enable
         # The display name of the environment.
         self.label = label
@@ -317,6 +317,7 @@ class GetAddonResponseBodyDataEnvironmentsPolicies(DaraModel):
     def __init__(
         self,
         alert_default_status: str = None,
+        bind_entity: main_models.GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity = None,
         default_install: bool = None,
         enable_service_account: bool = None,
         metric_check_rule: main_models.GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule = None,
@@ -326,9 +327,11 @@ class GetAddonResponseBodyDataEnvironmentsPolicies(DaraModel):
     ):
         # The enabling status of the default policy for alert rules.
         self.alert_default_status = alert_default_status
+        # The policy for binding entities to the environment. Used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+        self.bind_entity = bind_entity
         # Specifies whether the add-on is installed by default.
         self.default_install = default_install
-        # Specifies whether a service account is assigned for communication with the console API.
+        # Specifies whether a service account is assigned to communicate with the console API.
         self.enable_service_account = enable_service_account
         # The metric check rule.
         self.metric_check_rule = metric_check_rule
@@ -340,6 +343,8 @@ class GetAddonResponseBodyDataEnvironmentsPolicies(DaraModel):
         self.target_addon_name = target_addon_name
 
     def validate(self):
+        if self.bind_entity:
+            self.bind_entity.validate()
         if self.metric_check_rule:
             self.metric_check_rule.validate()
         if self.protocols:
@@ -354,6 +359,9 @@ class GetAddonResponseBodyDataEnvironmentsPolicies(DaraModel):
             result = _map
         if self.alert_default_status is not None:
             result['alertDefaultStatus'] = self.alert_default_status
+
+        if self.bind_entity is not None:
+            result['bindEntity'] = self.bind_entity.to_map()
 
         if self.default_install is not None:
             result['defaultInstall'] = self.default_install
@@ -381,6 +389,10 @@ class GetAddonResponseBodyDataEnvironmentsPolicies(DaraModel):
         m = m or dict()
         if m.get('alertDefaultStatus') is not None:
             self.alert_default_status = m.get('alertDefaultStatus')
+
+        if m.get('bindEntity') is not None:
+            temp_model = main_models.GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity()
+            self.bind_entity = temp_model.from_map(m.get('bindEntity'))
 
         if m.get('defaultInstall') is not None:
             self.default_install = m.get('defaultInstall')
@@ -466,7 +478,7 @@ class GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule(DaraModel):
         self,
         prom_ql: List[str] = None,
     ):
-        # The data check rule applied after installation.
+        # The data check rule after installation.
         self.prom_ql = prom_ql
 
     def validate(self):
@@ -489,6 +501,61 @@ class GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule(DaraModel):
 
         return self
 
+class GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity(DaraModel):
+    def __init__(
+        self,
+        entity_group_mode: bool = None,
+        entity_type: str = None,
+        single_entity_mode: bool = None,
+        vpc_id_field_key: str = None,
+    ):
+        # If set to true, the add-on is integrated by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+        self.entity_group_mode = entity_group_mode
+        # The type of the bound entity. In the Cloud environment, it is used to categorize the add-on under an Alibaba Cloud service.
+        self.entity_type = entity_type
+        # If set to true, the add-on is integrated by single entity. If vpcIdFieldKey is specified, it is integrated into the policy corresponding to the VPC of the entity. Otherwise, it is integrated into the default policy of the cloud service.
+        self.single_entity_mode = single_entity_mode
+        # The name of the field that represents the VPC ID on the entity. After it is specified, a single entity is integrated into the policy associated with the VPC.
+        self.vpc_id_field_key = vpc_id_field_key
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.entity_group_mode is not None:
+            result['entityGroupMode'] = self.entity_group_mode
+
+        if self.entity_type is not None:
+            result['entityType'] = self.entity_type
+
+        if self.single_entity_mode is not None:
+            result['singleEntityMode'] = self.single_entity_mode
+
+        if self.vpc_id_field_key is not None:
+            result['vpcIdFieldKey'] = self.vpc_id_field_key
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('entityGroupMode') is not None:
+            self.entity_group_mode = m.get('entityGroupMode')
+
+        if m.get('entityType') is not None:
+            self.entity_type = m.get('entityType')
+
+        if m.get('singleEntityMode') is not None:
+            self.single_entity_mode = m.get('singleEntityMode')
+
+        if m.get('vpcIdFieldKey') is not None:
+            self.vpc_id_field_key = m.get('vpcIdFieldKey')
+
+        return self
+
 class GetAddonResponseBodyDataEnvironmentsDependencies(DaraModel):
     def __init__(
         self,
@@ -496,11 +563,11 @@ class GetAddonResponseBodyDataEnvironmentsDependencies(DaraModel):
         features: Dict[str, bool] = None,
         services: List[str] = None,
     ):
-        # The dependencies on cluster types.
+        # The dependency on cluster types.
         self.cluster_types = cluster_types
-        # The dependencies on probes.
+        # The dependency on probes.
         self.features = features
-        # The dependencies on activated services.
+        # The dependency on activated services.
         self.services = services
 
     def validate(self):

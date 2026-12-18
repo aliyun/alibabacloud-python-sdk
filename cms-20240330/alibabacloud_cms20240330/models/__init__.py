@@ -1273,6 +1273,7 @@ from ._execute_query_response_body import ExecuteQueryResponseBodyMeta
 from ._get_addon_response_body import GetAddonResponseBodyDataDashboards
 from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsCommonSchemaRefs
 from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsDependencies
+from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity
 from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule
 from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsPoliciesProtocols
 from ._get_addon_response_body import GetAddonResponseBodyDataEnvironmentsPolicies
@@ -1403,6 +1404,7 @@ from ._list_addon_releases_response_body import ListAddonReleasesResponseBodyRel
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsDashboards
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsCommonSchemaRefs
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsDependencies
+from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols
 from ._list_addons_response_body import ListAddonsResponseBodyAddonsEnvironmentsPolicies
@@ -2935,6 +2937,7 @@ __all__ = [
     GetAddonResponseBodyDataDashboards,
     GetAddonResponseBodyDataEnvironmentsCommonSchemaRefs,
     GetAddonResponseBodyDataEnvironmentsDependencies,
+    GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity,
     GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule,
     GetAddonResponseBodyDataEnvironmentsPoliciesProtocols,
     GetAddonResponseBodyDataEnvironmentsPolicies,
@@ -3065,6 +3068,7 @@ __all__ = [
     ListAddonsResponseBodyAddonsDashboards,
     ListAddonsResponseBodyAddonsEnvironmentsCommonSchemaRefs,
     ListAddonsResponseBodyAddonsEnvironmentsDependencies,
+    ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity,
     ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule,
     ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols,
     ListAddonsResponseBodyAddonsEnvironmentsPolicies,
