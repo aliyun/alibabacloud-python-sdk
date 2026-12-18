@@ -15,13 +15,13 @@ class GetGatewayWebsocketUsageResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The business response code.
+        # The business response code. Ok is returned when the request is successful.
         self.code = code
-        # The query result.
+        # The query result that contains the WebSocket usage records for the current period.
         self.data = data
-        # The error message.
+        # The error message. It can be omitted if the request is successful.
         self.message = message
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -71,11 +71,11 @@ class GetGatewayWebsocketUsageResponseBodyData(DaraModel):
         has_more: bool = None,
         items: List[Dict[str, Any]] = None,
     ):
-        # The data basis.
+        # The statistical basis for the usage data, such as redis_period.
         self.basis = basis
-        # Indicates whether there is a next page.
+        # Indicates whether a next page of data exists.
         self.has_more = has_more
-        # The cycle usage.
+        # The list of WebSocket usage records within the current metering period.
         self.items = items
 
     def validate(self):

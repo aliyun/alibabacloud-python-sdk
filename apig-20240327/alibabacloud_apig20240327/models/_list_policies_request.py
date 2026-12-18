@@ -16,10 +16,10 @@ class ListPoliciesRequest(DaraModel):
         with_attachments: bool = None,
         with_system_policy: bool = None,
     ):
-        # The ID of the mount point.
+        # The ID of the mount point. This parameter filters policies by the mounted resource.
         self.attach_resource_id = attach_resource_id
-        # The type of mount points supported by the policy. Valid values:
-        # - HttpApi: HTTP API.
+        # The type of the mount point supported by the policy. Valid values:
+        # - HttpApi: HttpApi.
         # - Operation: The operation of the HTTP API.
         # - GatewayRoute: Gateway route.
         # - GatewayService: Gateway service.
@@ -27,9 +27,9 @@ class ListPoliciesRequest(DaraModel):
         # - Domain: Gateway domain name.
         # - Gateway: Gateway.
         self.attach_resource_type = attach_resource_type
-        # The ID of the environment.
+        # The ID of the environment. This parameter filters policies by environment.
         self.environment_id = environment_id
-        # The ID of the gateway.
+        # The ID of the gateway. This parameter filters policies by gateway.
         self.gateway_id = gateway_id
         # The page number. Pages start from 1.
         self.page_number = page_number

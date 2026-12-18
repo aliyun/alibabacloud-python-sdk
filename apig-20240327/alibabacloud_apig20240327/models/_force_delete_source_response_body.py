@@ -21,7 +21,7 @@ class ForceDeleteSourceResponseBody(DaraModel):
         self.data = data
         # The error message returned when the request fails. This field can be omitted when the request is successful.
         self.message = message
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):
@@ -75,19 +75,19 @@ class ForceDeleteSourceResponseBodyData(DaraModel):
         source: main_models.ForceDeleteSourceResponseBodyDataSource = None,
         warning: str = None,
     ):
-        # The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.
+        # The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.
         self.blocker = blocker
-        # The short-term confirmation token for the user, source, and impact list.
+        # The short-lived confirmation token for the user, source, and impact list.
         self.confirmation_token = confirmation_token
-        # The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
+        # Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
         self.remaining_sources = remaining_sources
-        # The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.
+        # The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.
         self.routes = routes
-        # The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.
+        # The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.
         self.services = services
         # The target ACK source.
         self.source = source
-        # The traffic interruption risks and items that you need to verify.
+        # The traffic interruption risks and the items to be verified by the user.
         self.warning = warning
 
     def validate(self):
@@ -234,11 +234,11 @@ class ForceDeleteSourceResponseBodyDataServices(DaraModel):
         self.name = name
         # The namespace of the Kubernetes service.
         self.namespace = namespace
-        # The list of service ports.
+        # The list of ports listened to by the service.
         self.ports = ports
-        # Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.
+        # Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.
         self.references_source = references_source
-        # The ID of the gateway service.
+        # The ID of the gateway service, which corresponds to the affected service to be verified.
         self.service_id = service_id
 
     def validate(self):
@@ -300,9 +300,9 @@ class ForceDeleteSourceResponseBodyDataServicesPorts(DaraModel):
         port: int = None,
         protocol: str = None,
     ):
-        # The name of the port.
+        # The name of the service port, such as http.
         self.name = name
-        # The service port.
+        # The port number listened to by the service.
         self.port = port
         # The service protocol. Valid values: HTTP, HTTPS, TCP, UDP, GRPC, and DUBBO.
         self.protocol = protocol
@@ -352,15 +352,15 @@ class ForceDeleteSourceResponseBodyDataRoutes(DaraModel):
     ):
         # The deployment status. Valid values: NotDeployed, Deploying, Deployed, and DeployFailed.
         self.deploy_status = deploy_status
-        # The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.
+        # The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.
         self.environment_id = environment_id
-        # The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.
+        # The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.
         self.http_api_id = http_api_id
-        # The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
+        # The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
         self.kind = kind
-        # The name of the route.
+        # The name of the affected route.
         self.name = name
-        # The ID of the route.
+        # The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.
         self.route_id = route_id
         # The list of IDs of the affected services referenced by the route.
         self.service_ids = service_ids

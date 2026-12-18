@@ -9,7 +9,7 @@ class ChangeGatewaySpecRequest(DaraModel):
         self,
         spec: str = None,
     ):
-        # The target specification must be an exclusive API gateway specification available for the current site and billing method. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications.
+        # The target specification must be a dedicated API gateway specification available for the current site and billing method. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications.
         # 
         # This parameter is required.
         self.spec = spec

@@ -15,7 +15,7 @@ class RetryLogicalModelDeploymentResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code. Returns Ok upon success and a specific business error code upon failure.
+        # The response status code. Returns Ok on success and a specific business error code on failure.
         self.code = code
         # The business result returned by the logical model operation.
         self.data = data
@@ -146,17 +146,17 @@ class RetryLogicalModelDeploymentResponseBodyDataTargets(DaraModel):
         stages: Dict[str, Any] = None,
         status: str = None,
     ):
-        # The semantic version of the target configuration. This version is used only for delivery recovery and does not record the API release time.
+        # The semantic version of the target configuration. It is used only for delivery recovery and does not record the API release time.
         self.config_revision = config_revision
-        # The associated configuration environment.
+        # The related configuration environment.
         self.environment_id = environment_id
         # The configuration error summary.
         self.error = error
-        # The associated API configuration target.
+        # The related API configuration target.
         self.http_api_id = http_api_id
         # The plugin stage results.
         self.stages = stages
-        # The status of the configuration target.
+        # The configuration target status.
         self.status = status
 
     def validate(self):

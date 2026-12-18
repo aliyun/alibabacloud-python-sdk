@@ -23,11 +23,11 @@ class ListHttpApiRoutesRequest(DaraModel):
         with_consumer_info_by_id: str = None,
         with_plugin_attachment_by_plugin_id: str = None,
     ):
-        # The backend service name. You can use this service name to filter routing.
+        # The backend service name. You can filter routing based on this name.
         self.backend_service_name = backend_service_name
-        # The ID of the consumer authorization rule used to filter the API list. The API list in the response includes only authorized APIs.
+        # The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.
         self.consumer_authorization_rule_id = consumer_authorization_rule_id
-        # The deployment statuses of the routes.
+        # The deployment status of the route.
         self.deploy_statuses = deploy_statuses
         # The domain name ID used to filter route information.
         self.domain_id = domain_id
@@ -39,19 +39,19 @@ class ListHttpApiRoutesRequest(DaraModel):
         self.gateway_id = gateway_id
         # The route name.
         self.name = name
-        # The keyword used to perform a fuzzy search by route name.
+        # The keyword used to perform a fuzzy match on the route name.
         self.name_like = name_like
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The keyword used to perform a fuzzy search by route path.
+        # The keyword used to perform a fuzzy match on the route path.
         self.path_like = path_like
         # Specifies whether to include consumer authorization information in the response.
         self.with_auth_policy_info = with_auth_policy_info
-        # Specifies whether to include the authorization rules of a specified consumer ID in each route entry in the response.
+        # Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.
         self.with_consumer_info_by_id = with_consumer_info_by_id
-        # Specifies whether to include the mount information of a specified plug-in ID in each route entry in the response.
+        # Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.
         self.with_plugin_attachment_by_plugin_id = with_plugin_attachment_by_plugin_id
 
     def validate(self):

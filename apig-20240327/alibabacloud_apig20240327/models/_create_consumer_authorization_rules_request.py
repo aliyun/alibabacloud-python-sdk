@@ -54,19 +54,19 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRules(DaraModel):
         resource_identifier: main_models.CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier = None,
         resource_type: str = None,
     ):
-        # The ID of the consumer group.
+        # The ID of the consumer group. The ID must have the csg- prefix. This parameter is required when principalType is set to ConsumerGroup.
         self.consumer_group_id = consumer_group_id
-        # The ID of the consumer.
+        # The ID of the authorized consumer. The ID must have the cs- prefix. Specify either this parameter or consumerGroupId.
         self.consumer_id = consumer_id
         # The expiration mode. Currently, only LongTerm is supported.
         self.expire_mode = expire_mode
         # The expiration timestamp. Unit: milliseconds.
         self.expire_timestamp = expire_timestamp
-        # The type of the authorized principal.
+        # The type of the authorization principal. Valid values: Consumer and ConsumerGroup. If this parameter is left empty, the default value Consumer is used for compatibility.
         self.principal_type = principal_type
         # The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
         self.resource_identifier = resource_identifier
-        # The type of the resource.
+        # The type of the target resource to be authorized. This parameter determines the ID type of resourceId in resourceIdentifier.
         self.resource_type = resource_type
 
     def validate(self):
@@ -136,15 +136,15 @@ class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifie
         resource_id: str = None,
         resources: List[str] = None,
     ):
-        # The ID of the environment.
+        # The ID of the environment to which the target resource belongs.
         self.environment_id = environment_id
-        # The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+        # The ID of the gateway. If this field is provided, the server verifies the ownership and resolves the unique active default environment of the gateway. If this field and environmentId are provided at the same time, both must belong to the same gateway.
         self.gateway_id = gateway_id
-        # The ID of the parent resource.
+        # The ID of the parent resource of the target resource. For example, if resourceType is set to HttpApiRoute, this parameter specifies the ID of the HTTP API to which the route belongs.
         self.parent_resource_id = parent_resource_id
         # The ID of the target resource to be authorized. The required ID type is determined by resourceType, and the prefix must match.
         self.resource_id = resource_id
-        # The resource information.
+        # The list of resource information attached to the resource identifier.
         self.resources = resources
 
     def validate(self):

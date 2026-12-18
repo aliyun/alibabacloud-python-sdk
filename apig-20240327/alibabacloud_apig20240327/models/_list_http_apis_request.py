@@ -27,41 +27,43 @@ class ListHttpApisRequest(DaraModel):
     ):
         # The ID of the cloud-native API gateway.
         self.gateway_id = gateway_id
-        # The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).
+        # The type of the gateway associated with the HTTP API. Valid values:
+        # - API: cloud-native API gateway.
+        # - AI: AI gateway.
         self.gateway_type = gateway_type
-        # The search keyword. Fuzzy search by API name or exact search by API ID is supported.
+        # The search keyword. Fuzzy match by API name and exact match by API ID are supported.
         self.keyword = keyword
         # The name for exact search.
         self.name = name
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 500. Default value: 10.
+        # The page size. Valid values: 1 to 500. Default value: 10.
         self.page_size = page_size
-        # The ID of the resource group.
+        # The resource group ID.
         self.resource_group_id = resource_group_id
-        # The types of the HTTP APIs. Multiple types can be specified and separated by commas (,). Valid values:
+        # The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:
         # - Http
         # - Rest
         # - Websocket
         # - HttpIngress
         self.types = types
-        # Specifies whether to return the API information published to the specified environment.
+        # Specifies whether to return the APIs published to the specified environment.
         self.with_apis_published_to_environment = with_apis_published_to_environment
-        # The consumer authentication policy information for the specified environment ID included in each API entry in the response.
+        # The environment ID. If specified, the response includes the consumer authentication policy information for the specified environment ID in each API detail.
         self.with_auth_policy_in_environment_id = with_auth_policy_in_environment_id
         # Specifies whether the permission authentication policy is enabled.
         self.with_auth_policy_list = with_auth_policy_list
-        # The list of authorization rules for the specified consumer ID included in each API entry in the response.
+        # The consumer ID. If specified, the response includes the list of authorization rules for the specified consumer ID in each API detail.
         self.with_consumer_info_by_id = with_consumer_info_by_id
         # The environment context.
         self.with_environment_info = with_environment_info
         # The environment ID.
         self.with_environment_info_by_id = with_environment_info_by_id
-        # Specifies whether to include the Ingress information.
+        # Specifies whether to include ingress information.
         self.with_ingress_info = with_ingress_info
-        # The ID of the plugin. The plugin release information is retrieved based on this plugin ID.
+        # The plugin ID. Used to retrieve the plugin release information based on this plugin ID.
         self.with_plugin_attachment_by_plugin_id = with_plugin_attachment_by_plugin_id
-        # Specifies whether to include the policy information.
+        # Specifies whether to include policy information.
         self.with_policy_configs = with_policy_configs
 
     def validate(self):

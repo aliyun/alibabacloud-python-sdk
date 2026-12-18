@@ -17,33 +17,32 @@ class UpdateAndAttachPolicyRequest(DaraModel):
         gateway_id: str = None,
         name: str = None,
     ):
-        # The list of mount point IDs.
+        # The IDs of the attachment points.
         # 
         # This parameter is required.
         self.attach_resource_ids = attach_resource_ids
-        # The mount point types supported by the policy. Valid values:
-        # - HttpApi: HTTP API
-        # - Operation: operation of the HTTP API
-        # - GatewayRoute: gateway route
-        # - GatewayService: gateway service
-        # - GatewayServicePort: gateway service port
-        # - Domain: gateway domain name
-        # - Gateway: gateway
+        # The types of attachment points supported by the policy. Valid values:
+        # - HttpApi: HTTP API.
+        # - Operation: Operation of an HTTP API.
+        # - GatewayRoute: Gateway route.
+        # - GatewayService: Gateway service.
+        # - GatewayServicePort: Gateway service port.
+        # - Domain: Gateway domain name.
+        # - Gateway: Gateway.
         # 
         # This parameter is required.
         self.attach_resource_type = attach_resource_type
-        # The configuration information.
-        # JSON string.
+        # The configuration information. The value is a JSON string.
         # 
         # This parameter is required.
         self.config = config
-        # The policy description.
+        # The description of the policy.
         self.description = description
-        # The environment ID.
+        # The ID of the environment to which the attachment point belongs.
         self.environment_id = environment_id
-        # The gateway ID.
+        # The ID of the gateway to which the attachment point belongs.
         self.gateway_id = gateway_id
-        # The policy name.
+        # The name of the policy.
         self.name = name
 
     def validate(self):

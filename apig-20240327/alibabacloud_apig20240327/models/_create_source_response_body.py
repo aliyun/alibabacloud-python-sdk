@@ -13,13 +13,13 @@ class CreateSourceResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. A value of Ok is returned if the request is successful.
         self.code = code
-        # The response data.
+        # The response data that contains the ID of the newly created source.
         self.data = data
-        # The response message.
+        # The response message that describes the request processing result.
         self.message = message
-        # The request ID.
+        # The request ID used to track the call.
         self.request_id = request_id
 
     def validate(self):
@@ -67,7 +67,7 @@ class CreateSourceResponseBodyData(DaraModel):
         self,
         source_id: str = None,
     ):
-        # The source ID.
+        # The ID of the newly created source.
         self.source_id = source_id
 
     def validate(self):

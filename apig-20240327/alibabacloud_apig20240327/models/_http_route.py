@@ -22,6 +22,8 @@ class HttpRoute(DaraModel):
         match: main_models.HttpRouteMatch = None,
         mcp_server_info: main_models.HttpRouteMcpServerInfo = None,
         name: str = None,
+        policy_configs: List[main_models.HttpApiPolicyConfigs] = None,
+        policy_revision: str = None,
         route_id: str = None,
         update_timestamp: int = None,
     ):
@@ -29,29 +31,33 @@ class HttpRoute(DaraModel):
         self.backend = backend
         # Specifies whether the route is a built-in system route.
         self.builtin = builtin
-        # The creation time, in milliseconds.
+        # The creation time. Unit: milliseconds.
         self.create_timestamp = create_timestamp
         # The deployment status.
         self.deploy_status = deploy_status
         # The route description.
         self.description = description
-        # The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.
+        # The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
         self.dfp_config = dfp_config
-        # The domain name information list.
+        # The list of domain name information.
         self.domain_infos = domain_infos
         # The environment context of the routing.
         self.environment_info = environment_info
         # The route publish status.
         self.gateway_status = gateway_status
-        # The route matching rules.
+        # The matching rules for the route.
         self.match = match
         # The MCP service information.
         self.mcp_server_info = mcp_server_info
         # The route name.
         self.name = name
+        # The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+        self.policy_configs = policy_configs
+        # The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+        self.policy_revision = policy_revision
         # The HTTP API route ID.
         self.route_id = route_id
-        # The update time, in milliseconds.
+        # The update time. Unit: milliseconds.
         self.update_timestamp = update_timestamp
 
     def validate(self):
@@ -69,6 +75,10 @@ class HttpRoute(DaraModel):
             self.match.validate()
         if self.mcp_server_info:
             self.mcp_server_info.validate()
+        if self.policy_configs:
+            for v1 in self.policy_configs:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -112,6 +122,14 @@ class HttpRoute(DaraModel):
 
         if self.name is not None:
             result['name'] = self.name
+
+        result['policyConfigs'] = []
+        if self.policy_configs is not None:
+            for k1 in self.policy_configs:
+                result['policyConfigs'].append(k1.to_map() if k1 else None)
+
+        if self.policy_revision is not None:
+            result['policyRevision'] = self.policy_revision
 
         if self.route_id is not None:
             result['routeId'] = self.route_id
@@ -166,6 +184,15 @@ class HttpRoute(DaraModel):
 
         if m.get('name') is not None:
             self.name = m.get('name')
+
+        self.policy_configs = []
+        if m.get('policyConfigs') is not None:
+            for k1 in m.get('policyConfigs'):
+                temp_model = main_models.HttpApiPolicyConfigs()
+                self.policy_configs.append(temp_model.from_map(k1))
+
+        if m.get('policyRevision') is not None:
+            self.policy_revision = m.get('policyRevision')
 
         if m.get('routeId') is not None:
             self.route_id = m.get('routeId')
@@ -295,6 +322,7 @@ class HttpRouteEnvironmentInfo(DaraModel):
         gateway_info: main_models.HttpRouteEnvironmentInfoGatewayInfo = None,
         name: str = None,
         sub_domains: List[main_models.HttpRouteEnvironmentInfoSubDomains] = None,
+        sub_domains_published: bool = None,
     ):
         # The alias of the environment name.
         self.alias = alias
@@ -304,8 +332,10 @@ class HttpRouteEnvironmentInfo(DaraModel):
         self.gateway_info = gateway_info
         # The environment name.
         self.name = name
-        # The list of default second-level domain names of the environment.
+        # The list of default second-level domain names for the environment.
         self.sub_domains = sub_domains
+        # Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+        self.sub_domains_published = sub_domains_published
 
     def validate(self):
         if self.gateway_info:
@@ -337,6 +367,9 @@ class HttpRouteEnvironmentInfo(DaraModel):
             for k1 in self.sub_domains:
                 result['subDomains'].append(k1.to_map() if k1 else None)
 
+        if self.sub_domains_published is not None:
+            result['subDomainsPublished'] = self.sub_domains_published
+
         return result
 
     def from_map(self, m: dict = None):
@@ -359,6 +392,9 @@ class HttpRouteEnvironmentInfo(DaraModel):
             for k1 in m.get('subDomains'):
                 temp_model = main_models.HttpRouteEnvironmentInfoSubDomains()
                 self.sub_domains.append(temp_model.from_map(k1))
+
+        if m.get('subDomainsPublished') is not None:
+            self.sub_domains_published = m.get('subDomainsPublished')
 
         return self
 

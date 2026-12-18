@@ -15,13 +15,13 @@ class ListHttpApiOperationsResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. Ok is returned if the request is successful.
         self.code = code
-        # The API list.
+        # The list of API operations, including pagination information and API operation entries.
         self.data = data
-        # The response message.
+        # The response message, which describes the request processing result.
         self.message = message
-        # The request ID.
+        # The request ID, which is used to track the call.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class ListHttpApiOperationsResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The API list.
+        # The list of API operations on the current page.
         self.items = items
-        # The page number.
+        # The current page number. Pages start from 1.
         self.page_number = page_number
-        # The page size.
+        # The number of API operations returned per page.
         self.page_size = page_size
-        # The total count.
+        # The total number of API operations that meet the filter conditions.
         self.total_size = total_size
 
     def validate(self):

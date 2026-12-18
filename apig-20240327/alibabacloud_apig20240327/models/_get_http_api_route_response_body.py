@@ -15,7 +15,7 @@ class GetHttpApiRouteResponseBody(DaraModel):
     ):
         # The response status code.
         self.code = code
-        # The route details.
+        # The route details data.
         self.data = data
         # The response message.
         self.message = message

@@ -11,11 +11,11 @@ class UpdateHttpApiRouteResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. Ok is returned if the request is successful.
         self.code = code
-        # The response message.
+        # The response message, which describes the request processing result.
         self.message = message
-        # The request ID.
+        # The ID of the request, which is used to track the call.
         self.request_id = request_id
 
     def validate(self):

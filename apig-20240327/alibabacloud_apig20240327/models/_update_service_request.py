@@ -30,29 +30,29 @@ class UpdateServiceRequest(DaraModel):
         self.addresses = addresses
         # The agent service configuration.
         self.agent_service_config = agent_service_config
-        # The AI service configuration.
+        # The configuration information of the AI service.
         self.ai_service_config = ai_service_config
-        # Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
+        # The index of the custom upstream API key to remove from the current configuration. The index starts from 1. You must pass expectedConfigRevision. The order of the remaining keys is retained, and at least one key must be retained.
         self.api_key_index_to_remove = api_key_index_to_remove
-        # The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.
+        # The list of Key Management Service (KMS) reference names to append. This parameter is only available in Reference mode. The KMS content is not read.
         self.api_key_references_to_add = api_key_references_to_add
-        # The list of API keys to append. This parameter is only available in Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
+        # The list of API keys to append. This parameter is only available in the Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
         self.api_keys_to_add = api_keys_to_add
         # The DNS server addresses.
         self.dns_servers = dns_servers
-        # The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+        # The conditional update version for AI services. If this parameter is not passed, it is compatible with legacy calls. If the version changes, Conflict.ServiceConfigurationChanged is returned.
         self.expected_config_revision = expected_config_revision
         # The health check configuration of the service.
         self.health_check_config = health_check_config
-        # The health check threshold.
+        # The panic threshold for health checks. When the proportion of healthy nodes is higher than this threshold, requests are sent only to healthy nodes. When the proportion is lower than or equal to this threshold, health checks are effectively disabled, and requests are sent to all nodes.
         self.healthy_panic_threshold = healthy_panic_threshold
-        # The model provider ID.
+        # The ID of the model provider.
         self.model_provider_id = model_provider_id
         # The parameter settings for passive health checks.
         self.outlier_detection_config = outlier_detection_config
-        # The port information.
+        # The list of ports listened to by the service.
         self.ports = ports
-        # The protocol of the service.
+        # The protocol type of the service, such as HTTP.
         self.protocol = protocol
         # Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.
         self.use_socks_5proxy = use_socks_5proxy
@@ -188,11 +188,11 @@ class UpdateServiceRequestPorts(DaraModel):
         port: int = None,
         protocol: str = None,
     ):
-        # The port name.
+        # The name of the service port.
         self.name = name
-        # The port number.
+        # The port number listened to by the service.
         self.port = port
-        # The protocol.
+        # The protocol used by the port, such as TCP or UDP.
         self.protocol = protocol
 
     def validate(self):
@@ -236,18 +236,18 @@ class UpdateServiceRequestOutlierDetectionConfig(DaraModel):
         failure_percentage_threshold: int = None,
         interval: int = None,
     ):
-        # The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
+        # The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k * base_ejection_time, where the initial value of k is 1. The isolation time is extended each time the node is ejected by incrementing k by 1. If consecutive health checks are normal, the isolation time is gradually reduced by decrementing k by 1.
         self.base_ejection_time = base_ejection_time
         # Specifies whether to enable outlier detection.
         self.enable = enable
         # The panic threshold.
         # 
-        # When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
-        # When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.
+        # When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally, and requests are sent only to healthy nodes, not to ejected nodes.
+        # When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled, and requests are sent to all nodes, including ejected nodes.
         self.failure_percentage_minimum_hosts = failure_percentage_minimum_hosts
-        # The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+        # The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
         self.failure_percentage_threshold = failure_percentage_threshold
-        # The detection interval.
+        # The interval for outlier detection. Unit: seconds.
         self.interval = interval
 
     def validate(self):
@@ -309,7 +309,7 @@ class UpdateServiceRequestHealthCheckConfig(DaraModel):
     ):
         # Specifies whether to enable health checks for the service.
         self.enable = enable
-        # The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
+        # The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
         self.expected_statuses = expected_statuses
         # The healthy threshold for health checks.
         self.healthy_threshold = healthy_threshold
@@ -319,7 +319,7 @@ class UpdateServiceRequestHealthCheckConfig(DaraModel):
         self.http_path = http_path
         # The health check interval. Unit: seconds.
         self.interval = interval
-        # The protocol for health checks.
+        # The protocol used for health checks.
         self.protocol = protocol
         # The response timeout period for health checks. Unit: seconds.
         self.timeout = timeout

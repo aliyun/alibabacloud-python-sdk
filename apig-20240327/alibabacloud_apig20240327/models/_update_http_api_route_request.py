@@ -15,28 +15,31 @@ class UpdateHttpApiRouteRequest(DaraModel):
         dfp_config: main_models.UpdateHttpApiRouteRequestDfpConfig = None,
         domain_ids: List[str] = None,
         environment_id: str = None,
+        expected_policy_revision: str = None,
         gateway_id: str = None,
         match: main_models.HttpRouteMatch = None,
         mcp_route_config: main_models.UpdateHttpApiRouteRequestMcpRouteConfig = None,
         policy_configs: List[main_models.HttpApiPolicyConfigs] = None,
     ):
-        # The backend service configuration of the route.
+        # The backend service configurations of the route.
         self.backend_config = backend_config
-        # The route description.
+        # The description of the route.
         self.description = description
-        # The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
+        # The current ExtProc service selection for fixed DFP routes. Only mounted routes can be edited. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.
         self.dfp_config = dfp_config
-        # The list of domain name IDs.
+        # The list of domain name IDs bound to the route.
         self.domain_ids = domain_ids
-        # The environment ID.
+        # The deprecated ID of the release environment. Use gatewayId to verify or maintain route ownership. This parameter is retained for compatibility with legacy calls. If only the environment ID is specified and it belongs to another gateway, the historical explicit rebinding semantics are still applied.
         self.environment_id = environment_id
-        # The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.
+        # The conditional update version of the route policy. This parameter is optional. If it is not specified, compatibility with legacy calls is maintained. If you specify the policyRevision returned by GetHttpApiRoute and the policy has changed, Conflict.RoutePolicyChanged is returned.
+        self.expected_policy_revision = expected_policy_revision
+        # The ID of the gateway. This parameter replaces the deprecated environment ID to verify the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.
         self.gateway_id = gateway_id
-        # The route match rule.
+        # The match rules of the route.
         self.match = match
         # The MCP route configuration.
         self.mcp_route_config = mcp_route_config
-        # The route-level policy configuration.
+        # The route-level policy configurations.
         self.policy_configs = policy_configs
 
     def validate(self):
@@ -73,6 +76,9 @@ class UpdateHttpApiRouteRequest(DaraModel):
         if self.environment_id is not None:
             result['environmentId'] = self.environment_id
 
+        if self.expected_policy_revision is not None:
+            result['expectedPolicyRevision'] = self.expected_policy_revision
+
         if self.gateway_id is not None:
             result['gatewayId'] = self.gateway_id
 
@@ -108,6 +114,9 @@ class UpdateHttpApiRouteRequest(DaraModel):
         if m.get('environmentId') is not None:
             self.environment_id = m.get('environmentId')
 
+        if m.get('expectedPolicyRevision') is not None:
+            self.expected_policy_revision = m.get('expectedPolicyRevision')
+
         if m.get('gatewayId') is not None:
             self.gateway_id = m.get('gatewayId')
 
@@ -138,7 +147,7 @@ class UpdateHttpApiRouteRequestMcpRouteConfig(DaraModel):
         self.exposed_uri_path = exposed_uri_path
         # Specifies whether to enable MCP statistics.
         self.mcp_statistics_enable = mcp_statistics_enable
-        # The MCP protocol.
+        # The MCP routing protocol, such as SSE.
         self.protocol = protocol
 
     def validate(self):
@@ -178,7 +187,7 @@ class UpdateHttpApiRouteRequestDfpConfig(DaraModel):
         self,
         service_id: str = None,
     ):
-        # The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.
+        # The ID of the ExtProc service mounted to the current route. When you update a fixed DFP route, this value must be consistent with the existing service. Service switching is not supported.
         self.service_id = service_id
 
     def validate(self):
@@ -207,9 +216,9 @@ class UpdateHttpApiRouteRequestBackendConfig(DaraModel):
         scene: str = None,
         services: List[main_models.UpdateHttpApiRouteRequestBackendConfigServices] = None,
     ):
-        # The backend service scenario.
+        # The backend service scenario, such as SingleService.
         self.scene = scene
-        # The list of backend services.
+        # The list of backend services for the route.
         self.services = services
 
     def validate(self):
@@ -260,25 +269,25 @@ class UpdateHttpApiRouteRequestBackendConfigServices(DaraModel):
         version: str = None,
         weight: int = None,
     ):
-        # The service group. Used for HTTP-to-Dubbo conversion scenarios.
+        # The group of the service. This is used for HTTP-to-Dubbo conversion scenarios.
         self.group_name = group_name
-        # The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.
+        # The HTTP-to-Dubbo protocol conversion configuration. This is only supported for SingleService MSE_NACOS DUBBO backends of HTTP APIs.
         self.http_dubbo_transcoder = http_dubbo_transcoder
-        # The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.
+        # The name of the target model. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not specified for the AiAutoRouter scenario, the default model of the AI service is used.
         self.model_name = model_name
-        # The service namespace. Used for HTTP-to-Dubbo conversion scenarios.
+        # The namespace of the service. This is used for HTTP-to-Dubbo conversion scenarios.
         self.namespace = namespace
         # The service port. Do not specify this parameter for dynamic ports.
         self.port = port
-        # The service protocol. Valid values:
+        # The service protocol:
         # - HTTP.
         # - HTTPS.
         self.protocol = protocol
-        # The service ID.
+        # The ID of the backend service.
         self.service_id = service_id
-        # The service source type. Use MSE_NACOS for HTTP-to-Dubbo conversion scenarios.
+        # The source type of the service. MSE_NACOS is used for HTTP-to-Dubbo conversion scenarios.
         self.source_type = source_type
-        # The service version.
+        # The version of the backend service, such as v1.
         self.version = version
         # The percentage value of the traffic ratio.
         self.weight = weight

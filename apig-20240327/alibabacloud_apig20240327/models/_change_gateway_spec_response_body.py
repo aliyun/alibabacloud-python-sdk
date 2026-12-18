@@ -15,9 +15,9 @@ class ChangeGatewaySpecResponseBody(DaraModel):
     ):
         # Ok indicates that the transaction has been accepted. If the call fails, handle the error based on the HTTP status code and specific error code.
         self.code = code
-        # Returned when the order ID can be determined, and contains the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
+        # Returned when the order ID can be determined, containing the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
         self.data = data
-        # The specific cause returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
+        # The specific reason returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
         self.message = message
         # The unique identifier for this API call. You can provide this ID when troubleshooting request issues.
         self.request_id = request_id

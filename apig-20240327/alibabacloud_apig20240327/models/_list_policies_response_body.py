@@ -15,13 +15,13 @@ class ListPoliciesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The response code. A value of Ok indicates that the request is successful.
         self.code = code
-        # The response data.
+        # The response data that includes pagination information and the list of policies.
         self.data = data
-        # The response message.
+        # The response message that describes the result of the request.
         self.message = message
-        # The request ID. You can use the ID to trace the API call chain.
+        # The request ID used to trace the API call chain.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class ListPoliciesResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The list of policies.
+        # The list of policies on the current page.
         self.items = items
-        # The page number.
+        # The current page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of policies returned on each page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of policies that meet the specified conditions.
         self.total_size = total_size
 
     def validate(self):

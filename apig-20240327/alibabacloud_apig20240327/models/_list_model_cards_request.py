@@ -9,7 +9,7 @@ class ListModelCardsRequest(DaraModel):
         self,
         provider: str = None,
     ):
-        # The model provider identifier used to filter model cards by provider.
+        # The model provider identifier, used to filter model cards by model provider.
         self.provider = provider
 
     def validate(self):

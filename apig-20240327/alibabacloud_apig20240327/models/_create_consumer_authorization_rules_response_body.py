@@ -15,13 +15,13 @@ class CreateConsumerAuthorizationRulesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. If the request is successful, Ok is returned.
         self.code = code
-        # The response data.
+        # The response data, which contains the list of IDs of the newly created consumer authorization rules.
         self.data = data
-        # The response message.
+        # The response message, which describes the request processing result.
         self.message = message
-        # Id of the request
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

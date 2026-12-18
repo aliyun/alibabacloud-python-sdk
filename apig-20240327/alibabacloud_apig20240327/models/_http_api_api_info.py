@@ -35,13 +35,13 @@ class HttpApiApiInfo(DaraModel):
         self.ai_protocols = ai_protocols
         # The authentication configuration.
         self.auth_config = auth_config
-        # The base path of the API.
+        # The API base path.
         self.base_path = base_path
-        # The publish status of the API operation.
+        # The deployment status of API operations.
         self.deploy_cnt_map = deploy_cnt_map
         # The list of API deployment configurations.
         self.deploy_configs = deploy_configs
-        # The description of the API.
+        # The API description.
         self.description = description
         # Specifies whether to enable authentication.
         self.enable_auth = enable_auth
@@ -51,7 +51,7 @@ class HttpApiApiInfo(DaraModel):
         self.gateway_id = gateway_id
         # The ID of the HTTP API.
         self.http_api_id = http_api_id
-        # The information of the HTTP Ingress API.
+        # The HTTP Ingress API information.
         self.ingress_info = ingress_info
         # The model category.
         self.model_category = model_category
@@ -63,7 +63,7 @@ class HttpApiApiInfo(DaraModel):
         self.resource_group_id = resource_group_id
         # The API type.
         self.type = type
-        # The versioning information of the API.
+        # The API versioning information.
         self.version_info = version_info
 
     def validate(self):
@@ -235,15 +235,15 @@ class HttpApiApiInfoIngressInfo(DaraModel):
     ):
         # The environment context.
         self.environment_info = environment_info
-        # The Ingress class to listen on.
+        # The Ingress class to listen to.
         self.ingress_class = ingress_class
         # The Kubernetes cluster information.
         self.k_8s_cluster_info = k_8s_cluster_info
-        # Specifies whether to update the IP address in the Ingress status.
+        # Specifies whether to update the address in the Ingress status.
         self.override_ingress_ip = override_ingress_ip
         # The source ID.
         self.source_id = source_id
-        # The namespace to watch.
+        # The watched namespace.
         self.watch_namespace = watch_namespace
 
     def validate(self):
@@ -370,27 +370,30 @@ class HttpApiApiInfoEnvironments(DaraModel):
         name: str = None,
         service_configs: List[main_models.HttpApiApiInfoEnvironmentsServiceConfigs] = None,
         sub_domains: List[main_models.HttpApiApiInfoEnvironmentsSubDomains] = None,
+        sub_domains_published: bool = None,
     ):
         # The environment alias.
         self.alias = alias
-        # The release scenario.
+        # The deployment scenario.
         self.backend_scene = backend_scene
         # The backend type.
         self.backend_type = backend_type
-        # The published domain name information.
+        # The custom domain name information.
         self.custom_domains = custom_domains
         # The deployment status of the API in the current environment.
         self.deploy_status = deploy_status
         # The environment ID.
         self.environment_id = environment_id
-        # The gateway instance information for the current environment.
+        # The information about the gateway instance to which the current environment belongs.
         self.gateway_info = gateway_info
         # The environment name.
         self.name = name
-        # The existing service configuration.
+        # The existing service configurations.
         self.service_configs = service_configs
-        # The default domain names for the environment.
+        # The list of default domain names for the environment.
         self.sub_domains = sub_domains
+        # Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+        self.sub_domains_published = sub_domains_published
 
     def validate(self):
         if self.custom_domains:
@@ -449,6 +452,9 @@ class HttpApiApiInfoEnvironments(DaraModel):
             for k1 in self.sub_domains:
                 result['subDomains'].append(k1.to_map() if k1 else None)
 
+        if self.sub_domains_published is not None:
+            result['subDomainsPublished'] = self.sub_domains_published
+
         return result
 
     def from_map(self, m: dict = None):
@@ -492,6 +498,9 @@ class HttpApiApiInfoEnvironments(DaraModel):
             for k1 in m.get('subDomains'):
                 temp_model = main_models.HttpApiApiInfoEnvironmentsSubDomains()
                 self.sub_domains.append(temp_model.from_map(k1))
+
+        if m.get('subDomainsPublished') is not None:
+            self.sub_domains_published = m.get('subDomainsPublished')
 
         return self
 

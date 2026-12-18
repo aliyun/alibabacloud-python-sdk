@@ -143,6 +143,8 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
         load_balancers: List[main_models.ListGatewaysResponseBodyDataItemsLoadBalancers] = None,
         name: str = None,
         network_access_config: main_models.ListGatewaysResponseBodyDataItemsNetworkAccessConfig = None,
+        network_access_mutation_enabled: bool = None,
+        network_access_operation: main_models.GatewayNetworkAccessOperation = None,
         private_link: main_models.ListGatewaysResponseBodyDataItemsPrivateLink = None,
         replicas: str = None,
         resource_group_id: str = None,
@@ -159,39 +161,43 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
         zones: List[main_models.ListGatewaysResponseBodyDataItemsZones] = None,
     ):
         # The billing method. Valid values:
-        # - POSTPAY: Pay-as-you-go.
-        # - PREPAY: Subscription.
+        # 
+        # - POSTPAY: pay-as-you-go.
+        # - PREPAY: subscription.
         self.charge_type = charge_type
         # The source from which the gateway was created. Valid values:
-        # - Console: The console.
+        # - Console: Console.
         self.create_from = create_from
         # The creation timestamp. Unit: milliseconds.
         self.create_timestamp = create_timestamp
-        # Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This parameter is for query and display purposes only.
+        # Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This field is for query and display purposes only.
         self.elastic_enabled = elastic_enabled
         # The expiration timestamp for subscription instances. Unit: milliseconds.
         self.expire_timestamp = expire_timestamp
-        # The edition of the gateway instance. Valid values:
-        # - Professional: Regular instance.
-        # - Serverless: Serverless instance.
+        # The gateway instance edition:
+        # 
+        # - Regular instance: Professional
+        # 
+        # - Serverless: Serverless
         self.gateway_edition = gateway_edition
         # The gateway ID.
         self.gateway_id = gateway_id
-        # The running mode of the AI MultiTenantServerless gateway. Valid values:
-        # - ENTERPRISE: Enterprise Edition.
-        # - STANDARD: Standard Edition.
-        # This parameter is returned only for AI MultiTenantServerless gateways.
+        # The operation mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
         self.gateway_mode = gateway_mode
         # The gateway type.
         self.gateway_type = gateway_type
-        # Indicates whether the gateway instance was created before the AI gateway feature was released.
+        # Indicates whether the gateway instance was created before the AI gateway was launched.
         self.legacy = legacy
-        # The list of ingress addresses for the gateway.
+        # The list of access addresses for the gateway.
         self.load_balancers = load_balancers
         # The gateway name.
         self.name = name
-        # The network access configuration of the gateway, including the access ingress type and the security group used by the private endpoint. This parameter is returned only when the gateway is configured with a private ingress.
+        # The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
         self.network_access_config = network_access_config
+        # Indicates whether the current region and instance allow submitting new network access changes. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original identity.
+        self.network_access_mutation_enabled = network_access_mutation_enabled
+        # The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+        self.network_access_operation = network_access_operation
         # The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
         self.private_link = private_link
         # The number of nodes in the gateway instance.
@@ -200,25 +206,25 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
         self.resource_group_id = resource_group_id
         # The security group information of the gateway.
         self.security_group = security_group
-        # The gateway specification. Valid values:
-        # - apigw.small.x1: Small specification.
+        # The gateway specifications. Valid values:
+        # - apigw.small.x1: Small.
         self.spec = spec
         # The gateway status. Valid values:
-        # - Running: Running.
-        # - Creating: Creating.
-        # - CreateFailed: Creation failed.
-        # - Upgrading: Upgrading.
-        # - UpgradeFailed: Upgrade failed.
-        # - Restarting: Restarting.
-        # - RestartFailed: Restart failed.
-        # - Deleting: Releasing.
-        # - DeleteFailed: Release failed.
+        # - Running: The gateway is running.
+        # - Creating: The gateway is being created.
+        # - CreateFailed: The gateway failed to be created.
+        # - Upgrading: The gateway is being upgraded.
+        # - UpgradeFailed: The gateway failed to be upgraded.
+        # - Restarting: The gateway is being restarted.
+        # - RestartFailed: The gateway failed to be restarted.
+        # - Deleting: The gateway is being released.
+        # - DeleteFailed: The gateway failed to be released.
         self.status = status
         # The list of subdomains.
         self.sub_domain_infos = sub_domain_infos
         # The list of tags.
         self.tags = tags
-        # The target version of the gateway. If this value differs from the current version, you can upgrade the gateway.
+        # The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.
         self.target_version = target_version
         # The update timestamp. Unit: milliseconds.
         self.update_timestamp = update_timestamp
@@ -238,6 +244,8 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
                     v1.validate()
         if self.network_access_config:
             self.network_access_config.validate()
+        if self.network_access_operation:
+            self.network_access_operation.validate()
         if self.private_link:
             self.private_link.validate()
         if self.security_group:
@@ -304,6 +312,12 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
 
         if self.network_access_config is not None:
             result['networkAccessConfig'] = self.network_access_config.to_map()
+
+        if self.network_access_mutation_enabled is not None:
+            result['networkAccessMutationEnabled'] = self.network_access_mutation_enabled
+
+        if self.network_access_operation is not None:
+            result['networkAccessOperation'] = self.network_access_operation.to_map()
 
         if self.private_link is not None:
             result['privateLink'] = self.private_link.to_map()
@@ -399,6 +413,13 @@ class ListGatewaysResponseBodyDataItems(DaraModel):
         if m.get('networkAccessConfig') is not None:
             temp_model = main_models.ListGatewaysResponseBodyDataItemsNetworkAccessConfig()
             self.network_access_config = temp_model.from_map(m.get('networkAccessConfig'))
+
+        if m.get('networkAccessMutationEnabled') is not None:
+            self.network_access_mutation_enabled = m.get('networkAccessMutationEnabled')
+
+        if m.get('networkAccessOperation') is not None:
+            temp_model = main_models.GatewayNetworkAccessOperation()
+            self.network_access_operation = temp_model.from_map(m.get('networkAccessOperation'))
 
         if m.get('privateLink') is not None:
             temp_model = main_models.ListGatewaysResponseBodyDataItemsPrivateLink()
@@ -670,15 +691,15 @@ class ListGatewaysResponseBodyDataItemsPrivateLink(DaraModel):
         self.endpoint_security_group_id = endpoint_security_group_id
         # The status of the private endpoint.
         self.endpoint_status = endpoint_status
-        # The error code of the most recent fault that occurred during the private network ingress creation or delete procedure. This parameter is not returned if no error message is available.
+        # The error code of the most recent fault that occurred during the create or delete procedure for the private network access. This field is not returned if no error message is available.
         self.last_error_code = last_error_code
-        # The description of the most recent fault that occurred during the private network ingress creation or delete procedure. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+        # The description of the most recent fault that occurred during the create or delete procedure for the private network access. You can use this description together with the error code to troubleshoot the issue. This field is not returned if no error message is available.
         self.last_error_message = last_error_message
-        # The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.
+        # The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This field is not returned if the status has not been obtained.
         self.observed_at = observed_at
-        # Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.
+        # Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. Actual charges are subject to the bill.
         self.resource_may_be_charged = resource_may_be_charged
-        # The current processing stage of the private ingress. A value of Ready indicates that the private ingress is ready.
+        # The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
         self.stage = stage
         # The zone names.
         self.zones = zones
@@ -814,9 +835,9 @@ class ListGatewaysResponseBodyDataItemsNetworkAccessConfig(DaraModel):
         endpoint_security_group_id: str = None,
         type: str = None,
     ):
-        # The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is a non-managed security group.
+        # The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
         self.endpoint_security_group_id = endpoint_security_group_id
-        # The gateway access ingress type.
+        # The access endpoint type of the gateway.
         self.type = type
 
     def validate(self):
@@ -866,11 +887,11 @@ class ListGatewaysResponseBodyDataItemsLoadBalancers(DaraModel):
         # - ipv4: IPv4.
         # - ipv6: IPv6.
         self.address_ip_version = address_ip_version
-        # The load balancing address type. Valid values:
+        # The address type of the load balancing. Valid values:
         # - Internet: Internet.
         # - Intranet: Private network.
         self.address_type = address_type
-        # Indicates whether the address is the default ingress address of the gateway.
+        # Indicates whether the address is the default access address for the gateway.
         self.gateway_default = gateway_default
         # The list of IPv4 addresses.
         self.ipv_4addresses = ipv_4addresses
@@ -878,17 +899,17 @@ class ListGatewaysResponseBodyDataItemsLoadBalancers(DaraModel):
         self.ipv_6addresses = ipv_6addresses
         # The load balancing ID.
         self.load_balancer_id = load_balancer_id
-        # The load balancing provisioning pattern of the gateway. Valid values:
+        # The load balancing pattern of the gateway. Valid values:
         # - Managed: Managed by Cloud-native API Gateway.
         self.mode = mode
         # The list of listened ports.
         self.ports = ports
-        # The load balancing status. Valid values:
+        # The status of the load balancing. Valid values:
         # - Ready: Active.
         # - NotCreate: Not associated with an instance.
         self.status = status
         # The load balancing type of the gateway. Valid values:
-        # - NLB: Network Load Balancer (NLB) load balancing.
+        # - NLB: Network load balancing.
         # - CLB: Classic load balancing.
         self.type = type
 
@@ -989,8 +1010,8 @@ class ListGatewaysResponseBodyDataItemsLoadBalancersPorts(DaraModel):
         # The port number.
         self.port = port
         # The protocol. Valid values:
-        # - TCP: TCP.
-        # - UDP: UDP.
+        # - TCP.
+        # - UDP.
         self.protocol = protocol
 
     def validate(self):

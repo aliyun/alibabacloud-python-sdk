@@ -11,9 +11,9 @@ class UpdateAndAttachPolicyResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response code.
+        # The response code. Ok is returned if the request succeeds.
         self.code = code
-        # The response message.
+        # The response message, which describes the request processing result.
         self.message = message
         # The request ID used to trace the API call chain.
         self.request_id = request_id

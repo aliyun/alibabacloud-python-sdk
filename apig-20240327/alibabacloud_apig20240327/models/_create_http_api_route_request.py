@@ -36,7 +36,7 @@ class CreateHttpApiRouteRequest(DaraModel):
         self.environment_id = environment_id
         # The ID of the gateway. This parameter replaces the deprecated environment ID to specify the gateway to which the route belongs. If only this parameter is passed, the server uses the unique valid default environment of the gateway. If this parameter and environmentId are passed at the same time, the environment must belong to this gateway.
         self.gateway_id = gateway_id
-        # The match rule of the route.
+        # The match rules of the route.
         self.match = match
         # The MCP route configuration.
         self.mcp_route_config = mcp_route_config
@@ -165,7 +165,7 @@ class CreateHttpApiRouteRequestMcpRouteConfig(DaraModel):
         self.exposed_uri_path = exposed_uri_path
         # Specifies whether to enable MCP observability. Default value: false.
         self.mcp_statistics_enable = mcp_statistics_enable
-        # The service protocol. Valid values:
+        # The Terms of Service. Valid values:
         # - TCP.
         # - HTTP.
         # - DUBBO.
@@ -237,9 +237,9 @@ class CreateHttpApiRouteRequestBackendConfig(DaraModel):
         scene: str = None,
         services: List[main_models.CreateHttpApiRouteRequestBackendConfigServices] = None,
     ):
-        # The backend service scenario. Valid values:
+        # The backend service scenario.
         # - SingleService: Single service.
-        # - MultiServiceByRatio: Canary release of multiple services by ratio.
+        # - MultiServiceByRatio: Canary release for multiple services by ratio.
         # - Mock: Mock service.
         # - Redirect: Redirect service.
         self.scene = scene
@@ -304,7 +304,7 @@ class CreateHttpApiRouteRequestBackendConfigServices(DaraModel):
         self.namespace = namespace
         # The service port. Do not specify this parameter for dynamic ports.
         self.port = port
-        # The service protocol. Valid values:
+        # The Terms of Service. Valid values:
         # - HTTP.
         # - HTTPS.
         self.protocol = protocol

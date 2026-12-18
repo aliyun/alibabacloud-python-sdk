@@ -1,3 +1,14 @@
+2026-12-18 Version: 11.15.1
+- Update API GetGateway: add response parameters Body.data.networkAccessMutationEnabled.
+- Update API GetGateway: add response parameters Body.data.networkAccessOperation.
+- Update API ListGateways: add response parameters Body.data.items.$.networkAccessMutationEnabled.
+- Update API ListGateways: add response parameters Body.data.items.$.networkAccessOperation.
+- Update API UpdateHttpApiRoute: add request parameters body.expectedPolicyRevision.
+- Update API UpdateNetworkAccess: add request parameters endpointSecurityGroupId.
+- Update API UpdateNetworkAccess: add request parameters expectedOperationId.
+- Update API UpdateNetworkAccess: add response parameters Body.data.
+
+
 2026-12-16 Version: 11.15.0
 - Support API ChangeGatewaySpec.
 - Support API ForceDeleteSource.

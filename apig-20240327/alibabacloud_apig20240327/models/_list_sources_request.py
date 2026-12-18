@@ -13,15 +13,15 @@ class ListSourcesRequest(DaraModel):
         resource_group_id: str = None,
         type: str = None,
     ):
-        # The gateway ID.
+        # The ID of the gateway used to query the list of sources under the gateway.
         self.gateway_id = gateway_id
         # The page number. Pages start from 1. Default value: 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The ID of the resource group used for filtering and RAM authentication.
+        # The ID of the resource group used for filtering. This parameter is also used for RAM authentication.
         self.resource_group_id = resource_group_id
-        # The source type.
+        # The source type used for querying.
         self.type = type
 
     def validate(self):

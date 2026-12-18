@@ -10,11 +10,9 @@ class ForceDeleteSourceRequest(DaraModel):
         confirmation_token: str = None,
         dry_run: bool = None,
     ):
-        # The short-term confirmation token returned by the preview. This parameter is required when dryRun is set to false.
+        # The short-lived confirmation token returned by the preview. This parameter is required when dryRun is set to false.
         self.confirmation_token = confirmation_token
-        # Specifies whether to perform a dry run. Valid values:
-        # - true: Preview only.
-        # - false: The user has verified and confirmed the deletion.
+        # Specifies whether to run in preview mode. A value of true indicates preview only. A value of false indicates that the user has verified and confirmed the deletion.
         # 
         # This parameter is required.
         self.dry_run = dry_run

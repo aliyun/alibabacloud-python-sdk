@@ -15,13 +15,13 @@ class ListPluginRepositoriesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. The value Ok is returned if the request succeeds.
         self.code = code
-        # The response data.
+        # The list of Codeup organizations and repositories.
         self.data = data
-        # The response message.
+        # The response message that describes the result of the request.
         self.message = message
-        # The request ID.
+        # The request ID used to track this API call.
         self.request_id = request_id
 
     def validate(self):
@@ -79,9 +79,9 @@ class ListPluginRepositoriesResponseBodyData(DaraModel):
     ):
         # The Codeup organization ID.
         self.organization_id = organization_id
-        # The organization name.
+        # The Codeup organization name.
         self.organization_name = organization_name
-        # The list of repositories under the organization.
+        # The repositories under the organization.
         self.repositories = repositories
 
     def validate(self):
@@ -130,9 +130,9 @@ class ListPluginRepositoriesResponseBodyDataRepositories(DaraModel):
         repository_id: str = None,
         repository_name: str = None,
     ):
-        # The Codeup repository ID, which is a numeric string.
+        # The Codeup repository ID, represented as a numeric string.
         self.repository_id = repository_id
-        # The repository name.
+        # The Codeup repository name.
         self.repository_name = repository_name
 
     def validate(self):

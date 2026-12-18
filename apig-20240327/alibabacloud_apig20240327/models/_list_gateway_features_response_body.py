@@ -15,13 +15,13 @@ class ListGatewayFeaturesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. A value of Ok indicates that the request is successful.
         self.code = code
-        # The response data.
+        # The response data, which contains the list of feature parameter configurations for the gateway.
         self.data = data
-        # The response message.
+        # The response message, which describes the result of the request.
         self.message = message
-        # The request ID.
+        # The request ID, which is used to track the API call.
         self.request_id = request_id
 
     def validate(self):
@@ -69,7 +69,7 @@ class ListGatewayFeaturesResponseBodyData(DaraModel):
         self,
         items: List[main_models.ListGatewayFeaturesResponseBodyDataItems] = None,
     ):
-        # The list of parameter settings.
+        # The list of feature parameter configurations for the gateway.
         self.items = items
 
     def validate(self):
@@ -108,13 +108,13 @@ class ListGatewayFeaturesResponseBodyDataItems(DaraModel):
         value: str = None,
         value_state: str = None,
     ):
-        # The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
+        # The runtime constraints calculated based on the current gateway deployment mode. This field is returned only for specific features.
         self.constraints = constraints
-        # The parameter definition.
+        # The definition of the feature parameter, including the name, type, and value constraints.
         self.definition = definition
-        # The parameter value.
+        # The current configuration value of the parameter.
         self.value = value
-        # The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+        # The current value state. This field is returned only for the client address preservation parameter of a managed Internet-facing NLB. A value of Determined indicates that the value is true or false. A value of Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
         self.value_state = value_state
 
     def validate(self):
@@ -179,11 +179,11 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinition(DaraModel):
         value_type: str = None,
         value_unit: str = None,
     ):
-        # The default value.
+        # The default value of the parameter.
         self.default_value = default_value
-        # The parameter description.
+        # The functional description of the parameter.
         self.description = description
-        # The display name of the parameter.
+        # The display name of the parameter, such as EnableGzip.
         self.display_name = display_name
         # The parameter group. Valid values:
         # - Telemetry: Observability parameters.
@@ -191,23 +191,23 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinition(DaraModel):
         self.group = group
         # The input type of the parameter. Valid values:
         # - Trigger: Switch.
-        # - Input: Input field.
+        # - Input: Text input.
         # - SingleSelect: Single selection.
         # - MultiSelect: Multiple selection.
         self.input_type = input_type
-        # The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
+        # The maximum length supported for the parameter value. This field is valid only when the value type is string.
         self.max_length = max_length
-        # The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+        # The maximum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
         self.max_value = max_value
-        # The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
+        # The minimum length supported for the parameter value. This field is valid only when the value type is string.
         self.min_length = min_length
-        # The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+        # The minimum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
         self.min_value = min_value
-        # The parameter name.
+        # The name of the parameter, such as enable-gzip.
         self.name = name
-        # Indicates whether the parameter is read-only.
+        # Specifies whether the parameter is read-only.
         self.read_only = read_only
-        # The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
+        # The regular expression that the parameter value must match. This field is valid only when the value type is string.
         self.regex = regex
         # The list of supported options for the parameter value.
         self.value_options = value_options
@@ -220,7 +220,7 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinition(DaraModel):
         # - array: JSON array format.
         # - float: Floating-point number.
         self.value_type = value_type
-        # The unit.
+        # The unit of the parameter value, such as byte.
         self.value_unit = value_unit
 
     def validate(self):
@@ -341,9 +341,9 @@ class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions(DaraModel):
         key: str = None,
         label: str = None,
     ):
-        # The key used to pass the parameter.
+        # The value passed for the option, which is the actual submitted value.
         self.key = key
-        # The display value.
+        # The display name of the option.
         self.label = label
 
     def validate(self):
@@ -377,7 +377,7 @@ class ListGatewayFeaturesResponseBodyDataItemsConstraints(DaraModel):
         self,
         body_max_size_limit: int = None,
     ):
-        # The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
+        # The maximum size limit for a single body collection, in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
         self.body_max_size_limit = body_max_size_limit
 
     def validate(self):

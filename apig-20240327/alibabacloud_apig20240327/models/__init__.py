@@ -37,6 +37,7 @@ from ._domain_info import DomainInfo
 from ._environment_info import EnvironmentInfo
 from ._gateway_info import GatewayInfo
 from ._gateway_log_config import GatewayLogConfig
+from ._gateway_network_access_operation import GatewayNetworkAccessOperation
 from ._hi_market_agent_config import HiMarketAgentConfig
 from ._hi_market_api_key_config import HiMarketApiKeyConfig
 from ._hi_market_auth_code_config import HiMarketAuthCodeConfig
@@ -80,6 +81,8 @@ from ._http_api_version_info import HttpApiVersionInfo
 from ._http_dubbo_transcoder import HttpDubboTranscoder
 from ._http_route import HttpRoute
 from ._http_route_match import HttpRouteMatch
+from ._http_route_system_parameter_mapping import HttpRouteSystemParameterMapping
+from ._http_route_system_parameters import HttpRouteSystemParameters
 from ._jwt_identity_config import JwtIdentityConfig
 from ._kmsconfig import KMSConfig
 from ._label_detail import LabelDetail
@@ -1673,6 +1676,7 @@ from ._update_model_token_rate_limit_request import UpdateModelTokenRateLimitReq
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyDataConsumerGroups
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyDataConsumers
 from ._update_model_token_rate_limit_response_body import UpdateModelTokenRateLimitResponseBodyData
+from ._update_network_access_response_body import UpdateNetworkAccessResponseBodyData
 from ._update_portal_response_body import UpdatePortalResponseBodyData
 from ._update_service_request import UpdateServiceRequestHealthCheckConfig
 from ._update_service_request import UpdateServiceRequestOutlierDetectionConfig
@@ -1717,6 +1721,7 @@ __all__ = [
     EnvironmentInfo,
     GatewayInfo,
     GatewayLogConfig,
+    GatewayNetworkAccessOperation,
     HiMarketAgentConfig,
     HiMarketApiKeyConfig,
     HiMarketAuthCodeConfig,
@@ -1760,6 +1765,8 @@ __all__ = [
     HttpDubboTranscoder,
     HttpRoute,
     HttpRouteMatch,
+    HttpRouteSystemParameterMapping,
+    HttpRouteSystemParameters,
     JwtIdentityConfig,
     KMSConfig,
     LabelDetail,
@@ -3353,6 +3360,7 @@ __all__ = [
     UpdateModelTokenRateLimitResponseBodyDataConsumerGroups,
     UpdateModelTokenRateLimitResponseBodyDataConsumers,
     UpdateModelTokenRateLimitResponseBodyData,
+    UpdateNetworkAccessResponseBodyData,
     UpdatePortalResponseBodyData,
     UpdateServiceRequestHealthCheckConfig,
     UpdateServiceRequestOutlierDetectionConfig,

@@ -19,9 +19,10 @@ class HttpApiPolicyConfigs(DaraModel):
         enable: bool = None,
         policy_reference: main_models.HttpApiPolicyReference = None,
         semantic_router_config: main_models.HttpApiPolicyConfigsSemanticRouterConfig = None,
+        system_parameters_config: main_models.HttpRouteSystemParameters = None,
         type: str = None,
     ):
-        # The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+        # The optional configuration object used only for the AiBasicGuardrail policy. This object is at the same level as the enable field of the policy item. The display field indicates read-only display eligibility. The responseEnabled field controls response detection, and the responseMode field only processes asynchronous requests. If an update omits the response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable field and retain other required API parameters. You do not need to pass this object.
         self.ai_basic_guardrail_config = ai_basic_guardrail_config
         # The AI cache configuration.
         self.ai_cache_config = ai_cache_config
@@ -39,10 +40,12 @@ class HttpApiPolicyConfigs(DaraModel):
         self.ai_tool_selection_config = ai_tool_selection_config
         # Specifies whether the policy is enabled.
         self.enable = enable
-        # The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
+        # The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be removed before the write path is persisted and must not be used as a bind or unbind instruction.
         self.policy_reference = policy_reference
         # The semantic routing configuration.
         self.semantic_router_config = semantic_router_config
+        # The SystemParameters policy used only for standard HTTP routes of the dedicated gateway in the Professional Edition. You must provide the configuration object when the policy is enabled and can omit it when the policy is disabled. The policy takes effect when the route is published.
+        self.system_parameters_config = system_parameters_config
         # The policy templatetype.
         self.type = type
 
@@ -67,6 +70,8 @@ class HttpApiPolicyConfigs(DaraModel):
             self.policy_reference.validate()
         if self.semantic_router_config:
             self.semantic_router_config.validate()
+        if self.system_parameters_config:
+            self.system_parameters_config.validate()
 
     def to_map(self):
         result = dict()
@@ -105,6 +110,9 @@ class HttpApiPolicyConfigs(DaraModel):
 
         if self.semantic_router_config is not None:
             result['semanticRouterConfig'] = self.semantic_router_config.to_map()
+
+        if self.system_parameters_config is not None:
+            result['systemParametersConfig'] = self.system_parameters_config.to_map()
 
         if self.type is not None:
             result['type'] = self.type
@@ -155,6 +163,10 @@ class HttpApiPolicyConfigs(DaraModel):
         if m.get('semanticRouterConfig') is not None:
             temp_model = main_models.HttpApiPolicyConfigsSemanticRouterConfig()
             self.semantic_router_config = temp_model.from_map(m.get('semanticRouterConfig'))
+
+        if m.get('systemParametersConfig') is not None:
+            temp_model = main_models.HttpRouteSystemParameters()
+            self.system_parameters_config = temp_model.from_map(m.get('systemParametersConfig'))
 
         if m.get('type') is not None:
             self.type = m.get('type')

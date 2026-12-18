@@ -16,13 +16,13 @@ class CreateSourceRequest(DaraModel):
         resource_group_id: str = None,
         type: str = None,
     ):
-        # The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.
+        # The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.
         self.gateway_id = gateway_id
         # The Container Service source configuration.
         self.k_8s_source_config = k_8s_source_config
         # The MSE Nacos source configuration.
         self.nacos_source_config = nacos_source_config
-        # The resource group ID.
+        # The ID of the resource group to which the source belongs.
         self.resource_group_id = resource_group_id
         # The source type. Valid values:
         # - MSE_NACOS: MSE Nacos.
@@ -158,9 +158,9 @@ class CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules(DaraModel):
         port_ranges: List[str] = None,
         security_group_id: str = None,
     ):
-        # The rule description.
+        # The description of the security group authorization rule.
         self.description = description
-        # The list of port ranges.
+        # The list of port ranges for the security group rule.
         self.port_ranges = port_ranges
         # The security group ID.
         self.security_group_id = security_group_id

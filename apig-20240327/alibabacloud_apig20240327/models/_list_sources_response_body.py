@@ -15,13 +15,13 @@ class ListSourcesResponseBody(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # The response status code.
+        # The response status code. Ok is returned when the request succeeds.
         self.code = code
-        # The response data.
+        # The response data, which includes pagination information and the list of sources.
         self.data = data
-        # The response message.
+        # The response message that describes the request processing result.
         self.message = message
-        # The request ID.
+        # The ID of the request used to track the call.
         self.request_id = request_id
 
     def validate(self):
@@ -72,13 +72,13 @@ class ListSourcesResponseBodyData(DaraModel):
         page_size: int = None,
         total_size: int = None,
     ):
-        # The list of sources.
+        # The list of sources on the current page.
         self.items = items
-        # The page number.
+        # The current page number. Pages start from 1.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of sources returned per page.
         self.page_size = page_size
-        # The total number of entries.
+        # The total number of sources that meet the query conditions.
         self.total_size = total_size
 
     def validate(self):
@@ -141,23 +141,23 @@ class ListSourcesResponseBodyDataItems(DaraModel):
         source_id: str = None,
         update_timestamp: int = None,
     ):
-        # The reason for the association status
+        # The reason for the association status of the source.
         self.association_reason = association_reason
-        # The association status of the source
+        # The association status of the source.
         self.association_status = association_status
         # The creation timestamp. Unit: milliseconds.
         self.create_timestamp = create_timestamp
         # Specifies whether a force delete preview is supported for the ACK source.
         self.force_delete_supported = force_delete_supported
-        # The Container Service source information.
+        # The information about the Container Service source.
         self.k_8s_source_info = k_8s_source_info
-        # The MSE Nacos source information.
+        # The information about the MSE Nacos source.
         self.nacos_source_info = nacos_source_info
         # The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
         self.name = name
-        # The ID of the resource group.
+        # The ID of the resource group to which the source belongs.
         self.resource_group_id = resource_group_id
-        # The source ID.
+        # The ID of the source, which uniquely identifies the source in the gateway.
         self.source_id = source_id
         # The update timestamp. Unit: milliseconds.
         self.update_timestamp = update_timestamp

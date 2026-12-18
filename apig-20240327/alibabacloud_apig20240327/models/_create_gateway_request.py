@@ -23,37 +23,37 @@ class CreateGatewayRequest(DaraModel):
         vpc_id: str = None,
         zone_config: main_models.CreateGatewayRequestZoneConfig = None,
     ):
-        # The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.
+        # The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.
         self.charge_type = charge_type
-        # The gateway instance edition:
+        # The gateway instance edition. Valid values:
         # 
-        # - Standard instance: Professional
+        # - Professional: Standard instance.
         # 
-        # - Serverless: Serverless
+        # - Serverless: Serverless instance.
         # 
-        # - Multi-tenant Serverless: MultiTenantServerless
+        # - MultiTenantServerless: Multi-tenant Serverless instance.
         # 
-        # - Unknown: Unknown
+        # - Unknown: Unknown.
         self.gateway_edition = gateway_edition
-        # The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.
+        # The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.
         self.gateway_mode = gateway_mode
         # The gateway type. This parameter must be explicitly set to AI for AI Serverless or multi-tenant gateways.
         self.gateway_type = gateway_type
-        # The log configuration for the gateway.
+        # The log configuration of the gateway.
         self.log_config = log_config
-        # The name of the gateway. This parameter is required for all editions.
+        # The name of the gateway. This parameter is required for all instance types.
         self.name = name
-        # The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).
+        # The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.
         self.network_access_config = network_access_config
-        # The ID of the resource group.
+        # The ID of the resource group to which the gateway belongs.
         self.resource_group_id = resource_group_id
-        # The node specifications. This parameter is required for the Serverless edition.
+        # The node specifications. This parameter is required for Serverless instances.
         self.spec = spec
-        # The list of tags.
+        # The list of tags for the gateway.
         self.tag = tag
-        # The ID of the VPC. This parameter is required for all editions.
+        # The VPC ID. This parameter is required for all instance types.
         self.vpc_id = vpc_id
-        # The zone configuration. This parameter is required for all editions.
+        # The zone configuration. This parameter is required for all instance types.
         self.zone_config = zone_config
 
     def validate(self):
@@ -166,9 +166,9 @@ class CreateGatewayRequestZoneConfig(DaraModel):
         v_switch_id: str = None,
         zones: List[main_models.CreateGatewayRequestZoneConfigZones] = None,
     ):
-        # The zone option.
+        # The zone selection method, such as Manual.
         self.select_option = select_option
-        # The ID of the vSwitch.
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
         # The list of supported zones. At least two zones are required.
         self.zones = zones
@@ -219,9 +219,9 @@ class CreateGatewayRequestZoneConfigZones(DaraModel):
         v_switch_id: str = None,
         zone_id: str = None,
     ):
-        # The ID of the vSwitch.
+        # The vSwitch ID.
         self.v_switch_id = v_switch_id
-        # The zone ID.
+        # The zone ID, such as cn-hangzhou-j.
         self.zone_id = zone_id
 
     def validate(self):
@@ -256,9 +256,9 @@ class CreateGatewayRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The tag key.
+        # The key of the tag.
         self.key = key
-        # The tag value.
+        # The value of the tag.
         self.value = value
 
     def validate(self):
@@ -293,9 +293,9 @@ class CreateGatewayRequestNetworkAccessConfig(DaraModel):
         endpoint_security_group_id: str = None,
         type: str = None,
     ):
-        # The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
+        # The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
         self.endpoint_security_group_id = endpoint_security_group_id
-        # The network access type.
+        # The network access type, such as Internet.
         self.type = type
 
     def validate(self):
@@ -359,7 +359,7 @@ class CreateGatewayRequestLogConfigSls(DaraModel):
         self,
         enable: bool = None,
     ):
-        # Specifies whether to enable SLS.
+        # Specifies whether to enable SLS log collection.
         self.enable = enable
 
     def validate(self):

@@ -23017,6 +23017,8 @@ class Client(OpenApiClient):
             body['domainIds'] = request.domain_ids
         if not DaraCore.is_null(request.environment_id):
             body['environmentId'] = request.environment_id
+        if not DaraCore.is_null(request.expected_policy_revision):
+            body['expectedPolicyRevision'] = request.expected_policy_revision
         if not DaraCore.is_null(request.gateway_id):
             body['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.match):
@@ -23065,6 +23067,8 @@ class Client(OpenApiClient):
             body['domainIds'] = request.domain_ids
         if not DaraCore.is_null(request.environment_id):
             body['environmentId'] = request.environment_id
+        if not DaraCore.is_null(request.expected_policy_revision):
+            body['expectedPolicyRevision'] = request.expected_policy_revision
         if not DaraCore.is_null(request.gateway_id):
             body['gatewayId'] = request.gateway_id
         if not DaraCore.is_null(request.match):
@@ -23874,6 +23878,10 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateNetworkAccessResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.endpoint_security_group_id):
+            query['endpointSecurityGroupId'] = request.endpoint_security_group_id
+        if not DaraCore.is_null(request.expected_operation_id):
+            query['expectedOperationId'] = request.expected_operation_id
         if not DaraCore.is_null(request.network_access_type):
             query['networkAccessType'] = request.network_access_type
         req = open_api_util_models.OpenApiRequest(
@@ -23905,6 +23913,10 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateNetworkAccessResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.endpoint_security_group_id):
+            query['endpointSecurityGroupId'] = request.endpoint_security_group_id
+        if not DaraCore.is_null(request.expected_operation_id):
+            query['expectedOperationId'] = request.expected_operation_id
         if not DaraCore.is_null(request.network_access_type):
             query['networkAccessType'] = request.network_access_type
         req = open_api_util_models.OpenApiRequest(
