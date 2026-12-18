@@ -12,13 +12,13 @@ class ListMemoryRulesRequest(DaraModel):
         name_like: str = None,
         next_token: str = None,
     ):
-        # Filters the rules by enabled status.
+        # Specifies whether the rule is enabled.
         self.enabled = enabled
-        # The maximum number of records per page.
+        # The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
         self.max_results = max_results
-        # nameLike
+        # The keyword used for fuzzy filtering by name.
         self.name_like = name_like
-        # The pagination token returned for the same resource and filter conditions.
+        # The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
         self.next_token = next_token
 
     def validate(self):

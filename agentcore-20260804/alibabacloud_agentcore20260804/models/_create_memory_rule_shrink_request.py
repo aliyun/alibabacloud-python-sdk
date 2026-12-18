@@ -9,7 +9,7 @@ class CreateMemoryRuleShrinkRequest(DaraModel):
         self,
         body_shrink: str = None,
     ):
-        # The JSON request body.
+        # The request body for this operation.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink

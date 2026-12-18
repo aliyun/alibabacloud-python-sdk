@@ -15,17 +15,17 @@ class UpdateMemoryRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # code
+        # The code returned for the request.
         self.code = code
-        # data
+        # The processing result of the request.
         self.data = data
-        # httpStatusCode
+        # The HTTP status code returned for the request.
         self.http_status_code = http_status_code
-        # message
+        # The description of the request processing result.
         self.message = message
-        # requestId
+        # The unique identifier of the request. Provide this value when troubleshooting API call issues.
         self.request_id = request_id
-        # success
+        # Indicates whether the request was successful.
         self.success = success
 
     def validate(self):
@@ -90,35 +90,38 @@ class UpdateMemoryRuleResponseBodyData(DaraModel):
         name: str = None,
         rule_id: str = None,
         strategy: main_models.UpdateMemoryRuleResponseBodyDataStrategy = None,
+        trigger: main_models.UpdateMemoryRuleResponseBodyDataTrigger = None,
         updated_at: str = None,
     ):
-        # createdAt
+        # The creation time in RFC 3339 format with a time zone.
         # 
         # This parameter is required.
         self.created_at = created_at
-        # description
+        # The description of the memory rule. The description can be up to 1,024 characters in length.
         self.description = description
-        # enabled
+        # Specifies whether the rule is enabled.
         # 
         # This parameter is required.
         self.enabled = enabled
-        # memoryStoreId
+        # The unique identifier of the memory store.
         # 
         # This parameter is required.
         self.memory_store_id = memory_store_id
-        # name
+        # The name of the memory rule. The name must be 1 to 128 characters in length.
         # 
         # This parameter is required.
         self.name = name
-        # ruleId
+        # The unique ID of the memory rule.
         # 
         # This parameter is required.
         self.rule_id = rule_id
-        # strategy
+        # The memory extraction strategy, including the strategy type and custom extraction requirements.
         # 
         # This parameter is required.
         self.strategy = strategy
-        # updatedAt
+        # The custom conditions returned after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.
+        self.trigger = trigger
+        # The last update time in RFC 3339 format with a time zone.
         # 
         # This parameter is required.
         self.updated_at = updated_at
@@ -126,6 +129,8 @@ class UpdateMemoryRuleResponseBodyData(DaraModel):
     def validate(self):
         if self.strategy:
             self.strategy.validate()
+        if self.trigger:
+            self.trigger.validate()
 
     def to_map(self):
         result = dict()
@@ -152,6 +157,9 @@ class UpdateMemoryRuleResponseBodyData(DaraModel):
 
         if self.strategy is not None:
             result['strategy'] = self.strategy.to_map()
+
+        if self.trigger is not None:
+            result['trigger'] = self.trigger.to_map()
 
         if self.updated_at is not None:
             result['updatedAt'] = self.updated_at
@@ -182,8 +190,58 @@ class UpdateMemoryRuleResponseBodyData(DaraModel):
             temp_model = main_models.UpdateMemoryRuleResponseBodyDataStrategy()
             self.strategy = temp_model.from_map(m.get('strategy'))
 
+        if m.get('trigger') is not None:
+            temp_model = main_models.UpdateMemoryRuleResponseBodyDataTrigger()
+            self.trigger = temp_model.from_map(m.get('trigger'))
+
         if m.get('updatedAt') is not None:
             self.updated_at = m.get('updatedAt')
+
+        return self
+
+class UpdateMemoryRuleResponseBodyDataTrigger(DaraModel):
+    def __init__(
+        self,
+        interval_seconds: int = None,
+        message_count: int = None,
+        token_count: int = None,
+    ):
+        # The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+        self.interval_seconds = interval_seconds
+        # The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+        self.message_count = message_count
+        # The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+        self.token_count = token_count
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.interval_seconds is not None:
+            result['intervalSeconds'] = self.interval_seconds
+
+        if self.message_count is not None:
+            result['messageCount'] = self.message_count
+
+        if self.token_count is not None:
+            result['tokenCount'] = self.token_count
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('intervalSeconds') is not None:
+            self.interval_seconds = m.get('intervalSeconds')
+
+        if m.get('messageCount') is not None:
+            self.message_count = m.get('messageCount')
+
+        if m.get('tokenCount') is not None:
+            self.token_count = m.get('tokenCount')
 
         return self
 
@@ -193,9 +251,9 @@ class UpdateMemoryRuleResponseBodyDataStrategy(DaraModel):
         instruction: str = None,
         type: str = None,
     ):
-        # The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+        # The custom extraction requirements used to limit the content to be retained. If a conflict occurs with the memory store extraction instruction, this rule takes precedence. Non-empty instructions are not supported for the auto type.
         self.instruction = instruction
-        # type
+        # The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
         # 
         # This parameter is required.
         self.type = type

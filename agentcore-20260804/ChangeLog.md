@@ -1,3 +1,37 @@
+2026-12-18 Version: 3.11.2
+- Update API CreateIdentityProvider: add request parameters body.metadata.agentId.
+- Update API CreateIdentityProvider: add request parameters body.metadata.callbackToken.
+- Update API CreateIdentityProvider: add request parameters body.metadata.contactSyncSecret.
+- Update API CreateIdentityProvider: add request parameters body.metadata.encodingAesKey.
+- Update API CreateIdentityProvider: add request parameters body.metadata.proxyUrl.
+- Update API CreateMemoryRule: add request parameters body.trigger.
+- Update API CreateMemoryRule: add response parameters Body.data.trigger.
+- Update API CreateMemoryStore: add request parameters body.source.
+- Update API CreateMemoryStore: add response parameters Body.data.importProgress.
+- Update API CreateMemoryStore: add response parameters Body.data.source.
+- Update API DeleteMemoryStore: add response parameters Body.data.importProgress.
+- Update API DeleteMemoryStore: add response parameters Body.data.source.
+- Update API GetIdentityProvider: add response parameters Body.data.metadata.agentId.
+- Update API GetIdentityProvider: add response parameters Body.data.metadata.proxyUrl.
+- Update API GetMemoryRule: add response parameters Body.data.trigger.
+- Update API GetMemoryStore: add response parameters Body.data.importProgress.
+- Update API GetMemoryStore: add response parameters Body.data.source.
+- Update API ListIdentityProviders: add response parameters Body.items.$.metadata.agentId.
+- Update API ListIdentityProviders: add response parameters Body.items.$.metadata.proxyUrl.
+- Update API ListMemoryRules: add response parameters Body.items.$.trigger.
+- Update API ListMemoryStores: add response parameters Body.items.$.importProgress.
+- Update API ListMemoryStores: add response parameters Body.items.$.source.
+- Update API UpdateIdentityProvider: add request parameters body.metadata.agentId.
+- Update API UpdateIdentityProvider: add request parameters body.metadata.callbackToken.
+- Update API UpdateIdentityProvider: add request parameters body.metadata.contactSyncSecret.
+- Update API UpdateIdentityProvider: add request parameters body.metadata.encodingAesKey.
+- Update API UpdateIdentityProvider: add request parameters body.metadata.proxyUrl.
+- Update API UpdateMemoryRule: add request parameters body.trigger.
+- Update API UpdateMemoryRule: add response parameters Body.data.trigger.
+- Update API UpdateMemoryStore: add response parameters Body.data.importProgress.
+- Update API UpdateMemoryStore: add response parameters Body.data.source.
+
+
 2026-12-16 Version: 3.11.1
 - Update API CreateCustomAgent: add request parameters body.defaultEndpointElasticityPolicy.
 - Update API CreateManagedAgent: add request parameters body.defaultEndpointElasticityPolicy.

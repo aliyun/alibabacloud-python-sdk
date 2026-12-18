@@ -12,7 +12,7 @@ class CreateIdentityProviderRequest(DaraModel):
         self,
         body: main_models.CreateIdentityProviderRequestBody = None,
     ):
-        # The request content for binding an external identity provider.
+        # The request body for binding an external identity provider.
         self.body = body
 
     def validate(self):
@@ -51,15 +51,15 @@ class CreateIdentityProviderRequestBody(DaraModel):
         # 
         # This parameter is required.
         self.identity_provider_type = identity_provider_type
-        # Specifies whether to allow workspace users to log on through this external identity provider.
+        # Specifies whether to allow workspace users to log on through the external identity provider.
         self.login_enabled = login_enabled
         # The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Lark, you must provide appId and appSecret.
         self.metadata = metadata
-        # Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by this external identity provider.
+        # Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.
         self.sync_enabled = sync_enabled
-        # Controls the initial synchronization when binding DingTalk or Lark. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
+        # Controls the initial synchronization when DingTalk or Lark is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull channel.
         self.sync_on_bind = sync_on_bind
-        # Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically perform full synchronization.
+        # Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
         self.sync_scope = sync_scope
 
     def validate(self):
@@ -123,9 +123,9 @@ class CreateIdentityProviderRequestBodySyncScope(DaraModel):
         department_ids: List[str] = None,
         mode: str = None,
     ):
-        # When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
+        # When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         self.department_ids = department_ids
-        # AllAuthorized: the full authorized scope, subject to the application address book authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.
+        # AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
         self.mode = mode
 
     def validate(self):
@@ -157,24 +157,39 @@ class CreateIdentityProviderRequestBodySyncScope(DaraModel):
 class CreateIdentityProviderRequestBodyMetadata(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         app_id: str = None,
         app_key: str = None,
         app_secret: str = None,
+        callback_token: str = None,
+        contact_sync_secret: str = None,
         corp_id: str = None,
+        encoding_aes_key: str = None,
         encrypt_key: str = None,
+        proxy_url: str = None,
         verification_token: str = None,
     ):
-        # The App ID of the Lark application. Required when the binding type is Feishu.
+        # The identifier of the custom application used by WeCom. This parameter is required when creating a WeCom binding.
+        self.agent_id = agent_id
+        # The App ID of the Lark application. This parameter is required when the binding type is Feishu.
         self.app_id = app_id
-        # The AppKey of the DingTalk application. Required when the binding type is DingTalk.
+        # The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
         self.app_key = app_key
-        # Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.
+        # Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         self.app_secret = app_secret
-        # The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
+        # The signature verification token for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        self.callback_token = callback_token
+        # The secret for WeCom address book synchronization. This parameter is required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
+        self.contact_sync_secret = contact_sync_secret
+        # The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
         self.corp_id = corp_id
-        # The data encryption key for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
+        # The 43-character message encryption key for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        self.encoding_aes_key = encoding_aes_key
+        # The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         self.encrypt_key = encrypt_key
-        # The verification token for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
+        # The HTTP or HTTPS address of the customer-built proxy used to call the WeCom API. This parameter is required when creating a WeCom binding.
+        self.proxy_url = proxy_url
+        # The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         self.verification_token = verification_token
 
     def validate(self):
@@ -185,6 +200,9 @@ class CreateIdentityProviderRequestBodyMetadata(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['agentId'] = self.agent_id
+
         if self.app_id is not None:
             result['appId'] = self.app_id
 
@@ -194,11 +212,23 @@ class CreateIdentityProviderRequestBodyMetadata(DaraModel):
         if self.app_secret is not None:
             result['appSecret'] = self.app_secret
 
+        if self.callback_token is not None:
+            result['callbackToken'] = self.callback_token
+
+        if self.contact_sync_secret is not None:
+            result['contactSyncSecret'] = self.contact_sync_secret
+
         if self.corp_id is not None:
             result['corpId'] = self.corp_id
 
+        if self.encoding_aes_key is not None:
+            result['encodingAesKey'] = self.encoding_aes_key
+
         if self.encrypt_key is not None:
             result['encryptKey'] = self.encrypt_key
+
+        if self.proxy_url is not None:
+            result['proxyUrl'] = self.proxy_url
 
         if self.verification_token is not None:
             result['verificationToken'] = self.verification_token
@@ -207,6 +237,9 @@ class CreateIdentityProviderRequestBodyMetadata(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('agentId') is not None:
+            self.agent_id = m.get('agentId')
+
         if m.get('appId') is not None:
             self.app_id = m.get('appId')
 
@@ -216,11 +249,23 @@ class CreateIdentityProviderRequestBodyMetadata(DaraModel):
         if m.get('appSecret') is not None:
             self.app_secret = m.get('appSecret')
 
+        if m.get('callbackToken') is not None:
+            self.callback_token = m.get('callbackToken')
+
+        if m.get('contactSyncSecret') is not None:
+            self.contact_sync_secret = m.get('contactSyncSecret')
+
         if m.get('corpId') is not None:
             self.corp_id = m.get('corpId')
 
+        if m.get('encodingAesKey') is not None:
+            self.encoding_aes_key = m.get('encodingAesKey')
+
         if m.get('encryptKey') is not None:
             self.encrypt_key = m.get('encryptKey')
+
+        if m.get('proxyUrl') is not None:
+            self.proxy_url = m.get('proxyUrl')
 
         if m.get('verificationToken') is not None:
             self.verification_token = m.get('verificationToken')

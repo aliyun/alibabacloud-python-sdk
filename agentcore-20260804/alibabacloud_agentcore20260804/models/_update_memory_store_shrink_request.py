@@ -10,7 +10,7 @@ class UpdateMemoryStoreShrinkRequest(DaraModel):
         body_shrink: str = None,
         client_token: str = None,
     ):
-        # The update memory store request.
+        # The request to update a memory store.
         # 
         # This parameter is required.
         self.body_shrink = body_shrink

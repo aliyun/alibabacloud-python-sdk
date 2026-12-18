@@ -2,6 +2,8 @@
 # This file is auto-generated, don't edit it. Thanks.
 from __future__ import annotations
 
+from typing import List
+
 from alibabacloud_agentcore20260804 import models as main_models
 from darabonba.model import DaraModel
 
@@ -17,7 +19,7 @@ class UpdateMemoryStoreResponseBody(DaraModel):
     ):
         # The business status code.
         self.code = code
-        # The memory store details.
+        # The MemoryStore details.
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -88,30 +90,36 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         encryption: main_models.UpdateMemoryStoreResponseBodyDataEncryption = None,
         event_count: int = None,
         extract_instructions: str = None,
+        import_progress: main_models.UpdateMemoryStoreResponseBodyDataImportProgress = None,
         memory_count: int = None,
         memory_store_id: str = None,
         memory_store_name: str = None,
+        source: main_models.UpdateMemoryStoreResponseBodyDataSource = None,
         status: str = None,
         updated_at: str = None,
         workspace_id: str = None,
     ):
         # The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
         self.created_at = created_at
-        # The description of the memory store.
+        # The MemoryStore description.
         self.description = description
         # The encryption mode and verified coverage of the current memory store.
         self.encryption = encryption
-        # The number of events. You can query this by calling the GetMemoryStore operation.
+        # The number of events. You can query this by calling GetMemoryStore.
         self.event_count = event_count
-        # Custom extraction instructions.
+        # The custom extraction instructions.
         self.extract_instructions = extract_instructions
-        # The number of valid memories. You can query this by calling the GetMemoryStore operation.
+        # The progress of historical backfill and incremental consumption returned when an SLS source is bound.
+        self.import_progress = import_progress
+        # The number of valid memories. You can query this by calling GetMemoryStore.
         self.memory_count = memory_count
-        # The ID of the memory store.
+        # The MemoryStore ID.
         self.memory_store_id = memory_store_id
-        # The name of the memory store. It cannot be modified after creation.
+        # The MemoryStore name. It cannot be modified after creation.
         self.memory_store_name = memory_store_name
-        # The lifecycle status of the memory store.
+        # The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+        self.source = source
+        # The lifecycle state of the MemoryStore.
         self.status = status
         # The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
         self.updated_at = updated_at
@@ -121,6 +129,10 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
     def validate(self):
         if self.encryption:
             self.encryption.validate()
+        if self.import_progress:
+            self.import_progress.validate()
+        if self.source:
+            self.source.validate()
 
     def to_map(self):
         result = dict()
@@ -142,6 +154,9 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         if self.extract_instructions is not None:
             result['extractInstructions'] = self.extract_instructions
 
+        if self.import_progress is not None:
+            result['importProgress'] = self.import_progress.to_map()
+
         if self.memory_count is not None:
             result['memoryCount'] = self.memory_count
 
@@ -150,6 +165,9 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
 
         if self.memory_store_name is not None:
             result['memoryStoreName'] = self.memory_store_name
+
+        if self.source is not None:
+            result['source'] = self.source.to_map()
 
         if self.status is not None:
             result['status'] = self.status
@@ -180,6 +198,10 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         if m.get('extractInstructions') is not None:
             self.extract_instructions = m.get('extractInstructions')
 
+        if m.get('importProgress') is not None:
+            temp_model = main_models.UpdateMemoryStoreResponseBodyDataImportProgress()
+            self.import_progress = temp_model.from_map(m.get('importProgress'))
+
         if m.get('memoryCount') is not None:
             self.memory_count = m.get('memoryCount')
 
@@ -189,6 +211,10 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
         if m.get('memoryStoreName') is not None:
             self.memory_store_name = m.get('memoryStoreName')
 
+        if m.get('source') is not None:
+            temp_model = main_models.UpdateMemoryStoreResponseBodyDataSource()
+            self.source = temp_model.from_map(m.get('source'))
+
         if m.get('status') is not None:
             self.status = m.get('status')
 
@@ -197,6 +223,146 @@ class UpdateMemoryStoreResponseBodyData(DaraModel):
 
         if m.get('workspaceId') is not None:
             self.workspace_id = m.get('workspaceId')
+
+        return self
+
+class UpdateMemoryStoreResponseBodyDataSource(DaraModel):
+    def __init__(
+        self,
+        resource: main_models.UpdateMemoryStoreResponseBodyDataSourceResource = None,
+        type: str = None,
+    ):
+        # Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+        self.resource = resource
+        # Required when source is specified. Valid value: TRAJECTORY, which indicates importing AgentLoop trajectories.
+        self.type = type
+
+    def validate(self):
+        if self.resource:
+            self.resource.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.resource is not None:
+            result['resource'] = self.resource.to_map()
+
+        if self.type is not None:
+            result['type'] = self.type
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('resource') is not None:
+            temp_model = main_models.UpdateMemoryStoreResponseBodyDataSourceResource()
+            self.resource = temp_model.from_map(m.get('resource'))
+
+        if m.get('type') is not None:
+            self.type = m.get('type')
+
+        return self
+
+class UpdateMemoryStoreResponseBodyDataSourceResource(DaraModel):
+    def __init__(
+        self,
+        agent_ids: List[str] = None,
+        agent_names: List[str] = None,
+        agent_space: str = None,
+        begin_time: str = None,
+        min_step_count: int = None,
+        service_names: List[str] = None,
+    ):
+        # Exact match of the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+        self.agent_ids = agent_ids
+        # Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+        self.agent_names = agent_names
+        # Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+        self.agent_space = agent_space
+        # Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+        self.begin_time = begin_time
+        # A non-negative integer. If this parameter is omitted, no limit is applied.
+        self.min_step_count = min_step_count
+        # Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+        self.service_names = service_names
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.agent_ids is not None:
+            result['agentIds'] = self.agent_ids
+
+        if self.agent_names is not None:
+            result['agentNames'] = self.agent_names
+
+        if self.agent_space is not None:
+            result['agentSpace'] = self.agent_space
+
+        if self.begin_time is not None:
+            result['beginTime'] = self.begin_time
+
+        if self.min_step_count is not None:
+            result['minStepCount'] = self.min_step_count
+
+        if self.service_names is not None:
+            result['serviceNames'] = self.service_names
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('agentIds') is not None:
+            self.agent_ids = m.get('agentIds')
+
+        if m.get('agentNames') is not None:
+            self.agent_names = m.get('agentNames')
+
+        if m.get('agentSpace') is not None:
+            self.agent_space = m.get('agentSpace')
+
+        if m.get('beginTime') is not None:
+            self.begin_time = m.get('beginTime')
+
+        if m.get('minStepCount') is not None:
+            self.min_step_count = m.get('minStepCount')
+
+        if m.get('serviceNames') is not None:
+            self.service_names = m.get('serviceNames')
+
+        return self
+
+class UpdateMemoryStoreResponseBodyDataImportProgress(DaraModel):
+    def __init__(
+        self,
+        status: str = None,
+    ):
+        # The import phase. Valid values: PENDING (waiting for initialization), BACKFILLING (backfilling in progress), FOLLOWING (historical data has transitioned to incremental consumption), and RETRYING (retrying due to dependency errors).
+        self.status = status
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.status is not None:
+            result['status'] = self.status
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('status') is not None:
+            self.status = m.get('status')
 
         return self
 
@@ -213,11 +379,11 @@ class UpdateMemoryStoreResponseBodyDataEncryption(DaraModel):
         self.coverage_version = coverage_version
         # The authorization and availability status of the customer key. Refer to the details for the real-time status.
         self.key_status = key_status
-        # The masked ID of the customer-managed key.
+        # The masked identifier of the customer-managed key.
         self.masked_key_id = masked_key_id
         # The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
         self.mode = mode
-        # The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
+        # The verified coverage. This field is omitted when the mode is NONE. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
         self.scope = scope
 
     def validate(self):

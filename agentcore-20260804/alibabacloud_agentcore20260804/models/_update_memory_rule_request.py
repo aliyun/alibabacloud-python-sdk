@@ -10,7 +10,7 @@ class UpdateMemoryRuleRequest(DaraModel):
         self,
         body: main_models.UpdateMemoryRuleRequestBody = None,
     ):
-        # The JSON request body.
+        # The request body for this operation.
         # 
         # This parameter is required.
         self.body = body
@@ -44,19 +44,24 @@ class UpdateMemoryRuleRequestBody(DaraModel):
         enabled: bool = None,
         name: str = None,
         strategy: main_models.UpdateMemoryRuleRequestBodyStrategy = None,
+        trigger: main_models.UpdateMemoryRuleRequestBodyTrigger = None,
     ):
-        # description
+        # The description of the memory rule. The description can be up to 1,024 characters in length.
         self.description = description
-        # enabled
+        # Specifies whether the rule is enabled.
         self.enabled = enabled
-        # name
+        # The name of the memory rule. The name must be 1 to 128 characters in length.
         self.name = name
-        # Performs a partial merge. Omitted fields retain their original values.
+        # The memory extraction strategy, including the strategy type and custom extraction requirements.
         self.strategy = strategy
+        # If omitted, the original configuration is retained. If an object is passed, the original configuration is completely replaced. Missing conditions are filled with the default values of 6 messages, 5,000 tokens, and 20 seconds. Extraction is triggered when any condition is met. If an empty object {} is passed, the system default strategy is restored.
+        self.trigger = trigger
 
     def validate(self):
         if self.strategy:
             self.strategy.validate()
+        if self.trigger:
+            self.trigger.validate()
 
     def to_map(self):
         result = dict()
@@ -75,6 +80,9 @@ class UpdateMemoryRuleRequestBody(DaraModel):
         if self.strategy is not None:
             result['strategy'] = self.strategy.to_map()
 
+        if self.trigger is not None:
+            result['trigger'] = self.trigger.to_map()
+
         return result
 
     def from_map(self, m: dict = None):
@@ -92,6 +100,56 @@ class UpdateMemoryRuleRequestBody(DaraModel):
             temp_model = main_models.UpdateMemoryRuleRequestBodyStrategy()
             self.strategy = temp_model.from_map(m.get('strategy'))
 
+        if m.get('trigger') is not None:
+            temp_model = main_models.UpdateMemoryRuleRequestBodyTrigger()
+            self.trigger = temp_model.from_map(m.get('trigger'))
+
+        return self
+
+class UpdateMemoryRuleRequestBodyTrigger(DaraModel):
+    def __init__(
+        self,
+        interval_seconds: int = None,
+        message_count: int = None,
+        token_count: int = None,
+    ):
+        # The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+        self.interval_seconds = interval_seconds
+        # The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+        self.message_count = message_count
+        # The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+        self.token_count = token_count
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.interval_seconds is not None:
+            result['intervalSeconds'] = self.interval_seconds
+
+        if self.message_count is not None:
+            result['messageCount'] = self.message_count
+
+        if self.token_count is not None:
+            result['tokenCount'] = self.token_count
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('intervalSeconds') is not None:
+            self.interval_seconds = m.get('intervalSeconds')
+
+        if m.get('messageCount') is not None:
+            self.message_count = m.get('messageCount')
+
+        if m.get('tokenCount') is not None:
+            self.token_count = m.get('tokenCount')
+
         return self
 
 class UpdateMemoryRuleRequestBodyStrategy(DaraModel):
@@ -100,9 +158,9 @@ class UpdateMemoryRuleRequestBodyStrategy(DaraModel):
         instruction: str = None,
         type: str = None,
     ):
-        # If omitted, the original value is retained. An empty string clears the value.
+        # The extraction requirements to update. If omitted, the original value is retained. If an empty string is provided, the value is cleared. The auto type does not support non-empty instructions. When switching to auto, you must clear existing instructions.
         self.instruction = instruction
-        # type
+        # The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
         self.type = type
 
     def validate(self):

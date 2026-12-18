@@ -1162,12 +1162,19 @@ from ._create_mcp_response_body import CreateMcpResponseBodyDataVirtualConfigSou
 from ._create_mcp_response_body import CreateMcpResponseBodyDataVirtualConfig
 from ._create_mcp_response_body import CreateMcpResponseBodyData
 from ._create_memory_rule_request import CreateMemoryRuleRequestBodyStrategy
+from ._create_memory_rule_request import CreateMemoryRuleRequestBodyTrigger
 from ._create_memory_rule_request import CreateMemoryRuleRequestBody
 from ._create_memory_rule_response_body import CreateMemoryRuleResponseBodyDataStrategy
+from ._create_memory_rule_response_body import CreateMemoryRuleResponseBodyDataTrigger
 from ._create_memory_rule_response_body import CreateMemoryRuleResponseBodyData
 from ._create_memory_store_request import CreateMemoryStoreRequestBodyEncryption
+from ._create_memory_store_request import CreateMemoryStoreRequestBodySourceResource
+from ._create_memory_store_request import CreateMemoryStoreRequestBodySource
 from ._create_memory_store_request import CreateMemoryStoreRequestBody
 from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyDataEncryption
+from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyDataImportProgress
+from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyDataSourceResource
+from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyDataSource
 from ._create_memory_store_response_body import CreateMemoryStoreResponseBodyData
 from ._create_model_request import CreateModelRequestBodyCapabilities
 from ._create_model_request import CreateModelRequestBody
@@ -1253,6 +1260,9 @@ from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBod
 from ._delete_knowledge_base_response_body import DeleteKnowledgeBaseResponseBodyData
 from ._delete_managed_agent_response_body import DeleteManagedAgentResponseBodyData
 from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyDataEncryption
+from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyDataImportProgress
+from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyDataSourceResource
+from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyDataSource
 from ._delete_memory_store_response_body import DeleteMemoryStoreResponseBodyData
 from ._delete_model_response_body import DeleteModelResponseBodyData
 from ._delete_model_connection_response_body import DeleteModelConnectionResponseBodyData
@@ -1452,8 +1462,12 @@ from ._get_memory_response_body import GetMemoryResponseBodyDataContent
 from ._get_memory_response_body import GetMemoryResponseBodyDataScope
 from ._get_memory_response_body import GetMemoryResponseBodyData
 from ._get_memory_rule_response_body import GetMemoryRuleResponseBodyDataStrategy
+from ._get_memory_rule_response_body import GetMemoryRuleResponseBodyDataTrigger
 from ._get_memory_rule_response_body import GetMemoryRuleResponseBodyData
 from ._get_memory_store_response_body import GetMemoryStoreResponseBodyDataEncryption
+from ._get_memory_store_response_body import GetMemoryStoreResponseBodyDataImportProgress
+from ._get_memory_store_response_body import GetMemoryStoreResponseBodyDataSourceResource
+from ._get_memory_store_response_body import GetMemoryStoreResponseBodyDataSource
 from ._get_memory_store_response_body import GetMemoryStoreResponseBodyData
 from ._get_memory_task_response_body import GetMemoryTaskResponseBodyDataChanges
 from ._get_memory_task_response_body import GetMemoryTaskResponseBodyDataError
@@ -1671,10 +1685,14 @@ from ._list_memories_response_body import ListMemoriesResponseBodyItemsContent
 from ._list_memories_response_body import ListMemoriesResponseBodyItemsScope
 from ._list_memories_response_body import ListMemoriesResponseBodyItems
 from ._list_memory_rules_response_body import ListMemoryRulesResponseBodyItemsStrategy
+from ._list_memory_rules_response_body import ListMemoryRulesResponseBodyItemsTrigger
 from ._list_memory_rules_response_body import ListMemoryRulesResponseBodyItems
 from ._list_memory_session_messages_response_body import ListMemorySessionMessagesResponseBodyItems
 from ._list_memory_sessions_response_body import ListMemorySessionsResponseBodyItems
 from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItemsEncryption
+from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItemsImportProgress
+from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItemsSourceResource
+from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItemsSource
 from ._list_memory_stores_response_body import ListMemoryStoresResponseBodyItems
 from ._list_memory_tasks_response_body import ListMemoryTasksResponseBodyItemsChanges
 from ._list_memory_tasks_response_body import ListMemoryTasksResponseBodyItemsError
@@ -2049,11 +2067,16 @@ from ._update_memory_response_body import UpdateMemoryResponseBodyDataContent
 from ._update_memory_response_body import UpdateMemoryResponseBodyDataScope
 from ._update_memory_response_body import UpdateMemoryResponseBodyData
 from ._update_memory_rule_request import UpdateMemoryRuleRequestBodyStrategy
+from ._update_memory_rule_request import UpdateMemoryRuleRequestBodyTrigger
 from ._update_memory_rule_request import UpdateMemoryRuleRequestBody
 from ._update_memory_rule_response_body import UpdateMemoryRuleResponseBodyDataStrategy
+from ._update_memory_rule_response_body import UpdateMemoryRuleResponseBodyDataTrigger
 from ._update_memory_rule_response_body import UpdateMemoryRuleResponseBodyData
 from ._update_memory_store_request import UpdateMemoryStoreRequestBody
 from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyDataEncryption
+from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyDataImportProgress
+from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyDataSourceResource
+from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyDataSource
 from ._update_memory_store_response_body import UpdateMemoryStoreResponseBodyData
 from ._update_model_request import UpdateModelRequestBodyCapabilities
 from ._update_model_request import UpdateModelRequestBody
@@ -3282,12 +3305,19 @@ __all__ = [
     CreateMcpResponseBodyDataVirtualConfig,
     CreateMcpResponseBodyData,
     CreateMemoryRuleRequestBodyStrategy,
+    CreateMemoryRuleRequestBodyTrigger,
     CreateMemoryRuleRequestBody,
     CreateMemoryRuleResponseBodyDataStrategy,
+    CreateMemoryRuleResponseBodyDataTrigger,
     CreateMemoryRuleResponseBodyData,
     CreateMemoryStoreRequestBodyEncryption,
+    CreateMemoryStoreRequestBodySourceResource,
+    CreateMemoryStoreRequestBodySource,
     CreateMemoryStoreRequestBody,
     CreateMemoryStoreResponseBodyDataEncryption,
+    CreateMemoryStoreResponseBodyDataImportProgress,
+    CreateMemoryStoreResponseBodyDataSourceResource,
+    CreateMemoryStoreResponseBodyDataSource,
     CreateMemoryStoreResponseBodyData,
     CreateModelRequestBodyCapabilities,
     CreateModelRequestBody,
@@ -3373,6 +3403,9 @@ __all__ = [
     DeleteKnowledgeBaseResponseBodyData,
     DeleteManagedAgentResponseBodyData,
     DeleteMemoryStoreResponseBodyDataEncryption,
+    DeleteMemoryStoreResponseBodyDataImportProgress,
+    DeleteMemoryStoreResponseBodyDataSourceResource,
+    DeleteMemoryStoreResponseBodyDataSource,
     DeleteMemoryStoreResponseBodyData,
     DeleteModelResponseBodyData,
     DeleteModelConnectionResponseBodyData,
@@ -3572,8 +3605,12 @@ __all__ = [
     GetMemoryResponseBodyDataScope,
     GetMemoryResponseBodyData,
     GetMemoryRuleResponseBodyDataStrategy,
+    GetMemoryRuleResponseBodyDataTrigger,
     GetMemoryRuleResponseBodyData,
     GetMemoryStoreResponseBodyDataEncryption,
+    GetMemoryStoreResponseBodyDataImportProgress,
+    GetMemoryStoreResponseBodyDataSourceResource,
+    GetMemoryStoreResponseBodyDataSource,
     GetMemoryStoreResponseBodyData,
     GetMemoryTaskResponseBodyDataChanges,
     GetMemoryTaskResponseBodyDataError,
@@ -3791,10 +3828,14 @@ __all__ = [
     ListMemoriesResponseBodyItemsScope,
     ListMemoriesResponseBodyItems,
     ListMemoryRulesResponseBodyItemsStrategy,
+    ListMemoryRulesResponseBodyItemsTrigger,
     ListMemoryRulesResponseBodyItems,
     ListMemorySessionMessagesResponseBodyItems,
     ListMemorySessionsResponseBodyItems,
     ListMemoryStoresResponseBodyItemsEncryption,
+    ListMemoryStoresResponseBodyItemsImportProgress,
+    ListMemoryStoresResponseBodyItemsSourceResource,
+    ListMemoryStoresResponseBodyItemsSource,
     ListMemoryStoresResponseBodyItems,
     ListMemoryTasksResponseBodyItemsChanges,
     ListMemoryTasksResponseBodyItemsError,
@@ -4169,11 +4210,16 @@ __all__ = [
     UpdateMemoryResponseBodyDataScope,
     UpdateMemoryResponseBodyData,
     UpdateMemoryRuleRequestBodyStrategy,
+    UpdateMemoryRuleRequestBodyTrigger,
     UpdateMemoryRuleRequestBody,
     UpdateMemoryRuleResponseBodyDataStrategy,
+    UpdateMemoryRuleResponseBodyDataTrigger,
     UpdateMemoryRuleResponseBodyData,
     UpdateMemoryStoreRequestBody,
     UpdateMemoryStoreResponseBodyDataEncryption,
+    UpdateMemoryStoreResponseBodyDataImportProgress,
+    UpdateMemoryStoreResponseBodyDataSourceResource,
+    UpdateMemoryStoreResponseBodyDataSource,
     UpdateMemoryStoreResponseBodyData,
     UpdateModelRequestBodyCapabilities,
     UpdateModelRequestBody,

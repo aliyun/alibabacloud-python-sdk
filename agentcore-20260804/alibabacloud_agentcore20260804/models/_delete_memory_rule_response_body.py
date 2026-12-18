@@ -13,15 +13,15 @@ class DeleteMemoryRuleResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # code
+        # The result code of the request.
         self.code = code
-        # httpStatusCode
+        # The HTTP status code of the request result.
         self.http_status_code = http_status_code
-        # message
+        # The description of the request result.
         self.message = message
-        # requestId
+        # The unique ID of the request. You can provide this value to troubleshoot call issues.
         self.request_id = request_id
-        # success
+        # Indicates whether the request is successful.
         self.success = success
 
     def validate(self):

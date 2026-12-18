@@ -23,7 +23,7 @@ class GetIdentityProviderResponseBody(DaraModel):
         self.data = data
         # The HTTP status code.
         self.http_status_code = http_status_code
-        # The response message. Returns an error description when the request fails.
+        # The response message. Returns an error description if the request fails.
         self.message = message
         # The request ID.
         self.request_id = request_id
@@ -102,42 +102,42 @@ class GetIdentityProviderResponseBodyData(DaraModel):
         updated_at: str = None,
         workspace_id: str = None,
     ):
-        # The actual SAML configuration is retrieved on demand only by GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.
+        # The actual upstream configuration. The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
         self.configuration = configuration
         # The creation time in UTC format based on RFC 3339.
         self.created_at = created_at
-        # The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned when the user pool is not yet activated.
+        # The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned if the user pool is not activated.
         self.event_subscription_callback_url = event_subscription_callback_url
         # The type of the external identity provider. Valid values: DingTalk and Feishu.
         self.identity_provider_type = identity_provider_type
-        # The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not yet activated.
+        # The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned if the user pool is not activated.
         self.login_callback_url = login_callback_url
         # Specifies whether workspace users are allowed to log on through the external identity provider.
         self.login_enabled = login_enabled
         # The application configuration of the external identity provider. Application secret configurations are not returned.
         self.metadata = metadata
-        # The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
+        # The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
         self.oidc = oidc
-        # The security summary queried in real time from AgentIdentity. It does not contain secrets, private keys, or JIT fields. It can be empty when not configured or during unbinding.
+        # The security summary queried in real time from AgentIdentity. Secrets, private keys, and JIT fields are not included. This parameter can be empty when it is not configured or during unbinding.
         self.oidc_configuration = oidc_configuration
-        # The logon protocol. Currently, only SAML is supported. This parameter may not be returned when no valid configuration is saved. Initialization with OIDC placeholders is not supported.
+        # Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Placeholder initialization with OIDC is not supported.
         self.protocol = protocol
-        # The SAML logon configuration. The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This parameter can be omitted when not configured.
+        # The input supports either XML or complete manual entry. Queries return standardized configurations and do not echo the original XML. This field can be omitted if not configured.
         self.saml = saml
         # The status. Valid values:
         # - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
         # - SYNCING: Organization members are being synchronized.
-        # - SYNCED: The synchronization of organization members is complete.
-        # - READY: The binding is in effect.
-        # - SYNC_FAILED: The synchronization of organization members failed.
+        # - SYNCED: Organization member synchronization is completed.
+        # - READY: The binding is effective.
+        # - SYNC_FAILED: Organization member synchronization failed.
         # - UPDATING: The configuration is being updated.
-        # - UPDATE_FAILED: The configuration update failed.
+        # - UPDATE_FAILED: Configuration update failed.
         # - DISCONNECTING: The binding is being disconnected.
-        # - DISCONNECT_FAILED: The disconnection failed.
+        # - DISCONNECT_FAILED: Disconnection failed.
         self.status = status
-        # Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by the external identity provider.
+        # Specifies whether organization member synchronization is enabled. If enabled, organization members are synchronized as workspace users by the external identity provider.
         self.sync_enabled = sync_enabled
-        # The synchronization scope defined by department. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
+        # The synchronization scope definition by department. If omitted during creation, the default value is AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
         self.sync_scope = sync_scope
         # The time of the last modification in UTC format based on RFC 3339.
         self.updated_at = updated_at
@@ -277,9 +277,12 @@ class GetIdentityProviderResponseBodyDataSyncScope(DaraModel):
         department_ids: List[str] = None,
         mode: str = None,
     ):
-        # The list of department IDs. When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+        # When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         self.department_ids = department_ids
-        # The scope mode. AllAuthorized indicates all authorized scopes, which are subject to the authorization restrictions of the application address book. SelectedDepartments indicates the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+        # The scope mode. Valid values:
+        # - AllAuthorized: all authorized scopes, subject to application address book authorization limits.
+        # - SelectedDepartments: selected departments and all their sub-departments.
+        # A valid mode must be provided when explicitly submitting syncScope and is verified by the backend.
         self.mode = mode
 
     def validate(self):
@@ -316,13 +319,13 @@ class GetIdentityProviderResponseBodyDataSaml(DaraModel):
         login_url: str = None,
         x_509certificates: List[str] = None,
     ):
-        # The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.
+        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required for manual configuration. The response returns the short name.
         self.binding_type = binding_type
-        # The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
         self.entity_id = entity_id
-        # The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # The list of IdP signing certificates. When manually filled in, a non-empty array is required, and PEM X.509 certificate text must be used. The current validity period is verified, and a maximum of two certificates are allowed after deduplication.
+        # The list of IdP signing certificates. A non-empty array is required for manual configuration. Use PEM X.509 certificate text. The system verifies the current validity period. A maximum of two unique certificates are allowed.
         self.x_509certificates = x_509certificates
 
     def validate(self):
@@ -381,33 +384,33 @@ class GetIdentityProviderResponseBodyDataOidcConfiguration(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.authorization_endpoint = authorization_endpoint
-        # The default value is client_secret_post. If the value is none, PKCE must be enabled.
+        # The client authentication method. Default value: client_secret_post. If you set this parameter to none, you must enable PKCE.
         self.client_auth_method = client_auth_method
         # The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         self.client_id = client_id
-        # The absolute HTTPS discovery endpoint. It is mutually exclusive with manually entered endpoints.
+        # The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
         self.discovery_endpoint = discovery_endpoint
-        # Indicates whether the client secret is saved. Only the existence status is returned, not the plaintext.
+        # Indicates whether the client secret is saved. Only the existence status is returned. The plaintext is not returned.
         self.has_client_private_key = has_client_private_key
-        # Indicates whether the client secret is saved. Only the existence status is returned, not the plaintext.
+        # Indicates whether the client secret is saved. Only the existence status is returned. The plaintext is not returned.
         self.has_client_secret = has_client_secret
         # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         self.issuer = issuer
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.
+        # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
         self.pkce_required = pkce_required
-        # An array of strings that must include openid. Default values: openid, profile, and email.
+        # The array of strings. The array must contain openid. Default values: openid, profile, and email.
         self.scopes = scopes
-        # The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
+        # The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
         self.sso_mapping_claim = sso_mapping_claim
-        # The current upstream logon switch, which is Enabled or Disabled.
+        # The current logon switch of the upstream. Valid values: Enabled and Disabled.
         self.sso_status = sso_status
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is optional in manual mode. Do not specify this parameter in discovery mode.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -523,27 +526,27 @@ class GetIdentityProviderResponseBodyDataOidc(DaraModel):
         token_endpoint: str = None,
         userinfo_endpoint: str = None,
     ):
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.authorization_endpoint = authorization_endpoint
-        # The default value is client_secret_post. If the value is none, PKCE must be enabled.
+        # The client authentication method. Default value: client_secret_post. If you set this parameter to none, you must enable PKCE.
         self.client_auth_method = client_auth_method
         # The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         self.client_id = client_id
-        # The absolute HTTPS discovery endpoint. It is mutually exclusive with manually entered endpoints.
+        # The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.
         self.discovery_endpoint = discovery_endpoint
         # The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         self.issuer = issuer
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.jwks_uri = jwks_uri
-        # Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.
+        # Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
         self.pkce_required = pkce_required
-        # An array of strings that must include openid. Default values: openid, profile, and email.
+        # The array of strings. The array must contain openid. Default values: openid, profile, and email.
         self.scopes = scopes
-        # The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
+        # The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. When you query oidc, the saved value is returned. When you query oidcConfiguration, the actual upstream value is returned, which may be empty.
         self.sso_mapping_claim = sso_mapping_claim
-        # The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is required in manual mode. Do not specify this parameter in discovery mode.
         self.token_endpoint = token_endpoint
-        # The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+        # The absolute HTTPS URL. This parameter is optional in manual mode. Do not specify this parameter in discovery mode.
         self.userinfo_endpoint = userinfo_endpoint
 
     def validate(self):
@@ -629,6 +632,7 @@ class GetIdentityProviderResponseBodyDataOidc(DaraModel):
 class GetIdentityProviderResponseBodyDataMetadata(DaraModel):
     def __init__(
         self,
+        agent_id: str = None,
         app_id: str = None,
         app_key: str = None,
         binding: str = None,
@@ -636,21 +640,26 @@ class GetIdentityProviderResponseBodyDataMetadata(DaraModel):
         corp_id: str = None,
         entity_id: str = None,
         login_url: str = None,
+        proxy_url: str = None,
     ):
-        # The App ID of the Lark application. This parameter is required when the binding type is Feishu.
+        # The identifier of the self-built application used by WeCom.
+        self.agent_id = agent_id
+        # The App ID of the Lark application. Required when the binding type is Feishu.
         self.app_id = app_id
-        # The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
+        # The AppKey of the DingTalk application. Required when the binding type is DingTalk.
         self.app_key = app_key
-        # The SAML Binding URI in the historical metadata snapshot. For CustomSSO updates, use saml.bindingType.
+        # The SAML Binding URI in the historical metadata snapshot. Use saml.bindingType for CustomSSO updates.
         self.binding = binding
-        # The certificate string in the historical metadata snapshot. To edit the configuration, use saml.x509Certificates and do not submit the old metadata.
+        # The certificate string in the historical metadata snapshot. Use saml.x509Certificates to edit the configuration and do not submit the old metadata.
         self.certificates = certificates
-        # The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
+        # The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         self.corp_id = corp_id
-        # The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
         self.entity_id = entity_id
-        # The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
+        # The HTTP or HTTPS address of the customer-built proxy used to call WeCom APIs.
+        self.proxy_url = proxy_url
 
     def validate(self):
         pass
@@ -660,6 +669,9 @@ class GetIdentityProviderResponseBodyDataMetadata(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.agent_id is not None:
+            result['agentId'] = self.agent_id
+
         if self.app_id is not None:
             result['appId'] = self.app_id
 
@@ -681,10 +693,16 @@ class GetIdentityProviderResponseBodyDataMetadata(DaraModel):
         if self.login_url is not None:
             result['loginUrl'] = self.login_url
 
+        if self.proxy_url is not None:
+            result['proxyUrl'] = self.proxy_url
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('agentId') is not None:
+            self.agent_id = m.get('agentId')
+
         if m.get('appId') is not None:
             self.app_id = m.get('appId')
 
@@ -706,6 +724,9 @@ class GetIdentityProviderResponseBodyDataMetadata(DaraModel):
         if m.get('loginUrl') is not None:
             self.login_url = m.get('loginUrl')
 
+        if m.get('proxyUrl') is not None:
+            self.proxy_url = m.get('proxyUrl')
+
         return self
 
 class GetIdentityProviderResponseBodyDataConfiguration(DaraModel):
@@ -716,13 +737,13 @@ class GetIdentityProviderResponseBodyDataConfiguration(DaraModel):
         login_url: str = None,
         sso_status: str = None,
     ):
-        # The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.
+        # The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required for manual configuration. The response returns the short name.
         self.binding_type = binding_type
-        # The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
+        # Required when manually filled in. It must be non-empty and no more than 2,048 characters. Existing configurations do not support replacement. It is different from the local Entity ID queried by the SP.
         self.entity_id = entity_id
-        # The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+        # Required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         self.login_url = login_url
-        # The actual switch value is Enabled or Disabled, which differs from the expected loginEnabled value saved in AC.
+        # The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
         self.sso_status = sso_status
 
     def validate(self):
