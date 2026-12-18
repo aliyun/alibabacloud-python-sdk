@@ -22,28 +22,28 @@ class DescribePriceRequest(DaraModel):
         resource_owner_account: str = None,
         resource_owner_id: int = None,
     ):
-        # The additional business information.
+        # The additional parameter for business information.
         self.business_info = business_info
         # The commodity code. Valid values:
-        # - **dds**: pay-as-you-go Replica Set Edition.
-        # - **badds**: subscription Replica Set Edition.
-        # - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
-        # - **badds_sharding**: subscription Sharded Cluster Edition.
-        # - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
-        # - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
-        # - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
-        # - **badds_intl**: subscription Replica Set Edition (international site).
-        # - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
+        # - **dds**: Pay-as-you-go replica set instances.
+        # - **badds**: Subscription replica set instances.
+        # - **dds_sharding**: Pay-as-you-go sharded cluster instances.
+        # - **badds_sharding**: Subscription sharded cluster instances.
+        # - **badds_sharding_intl**: Subscription sharded cluster instances on the Alibaba Cloud International site.
+        # - **dds_sharding_intl**: Pay-as-you-go sharded cluster instances on the Alibaba Cloud International site.
+        # - **badds_sharding_jp**: Subscription sharded cluster instances on the Alibaba Cloud Japan site.
+        # - **badds_intl**: Subscription replica set instances on the Alibaba Cloud International site.
+        # - **dds_intl**: Pay-as-you-go replica set instances on the Alibaba Cloud International site.
         self.commodity_code = commodity_code
         # Specifies whether to use a coupon. Valid values:
         # - **default** or **null** (default): Uses a coupon.
         # - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
         self.coupon_no = coupon_no
-        # The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+        # The JSON-formatted string that contains multiple pieces of information about the instance. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
         # 
         # This parameter is required.
         self.dbinstances = dbinstances
-        # Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+        # Specifies whether to ignore the existing nodes of the instance. A value of true indicates that the original nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds in node deletion scenarios. A value of false or an unspecified value indicates that the original behavior is maintained, and the unspecified nodes are populated based on the current configurations of the instance.
         self.ignore_existing_nodes = ignore_existing_nodes
         # Specifies whether to return order parameters. Valid values:
         # - **false** (default): Does not return order parameters.
@@ -52,7 +52,7 @@ class DescribePriceRequest(DaraModel):
         # The order type. Valid values:
         # - **BUY**: Creates an instance.
         # - **UPGRADE**: Modifies the configurations.
-        # - **RENEW**: Renews the instance.
+        # - **RENEW**: Renews an instance.
         # 
         # This parameter is required.
         self.order_type = order_type

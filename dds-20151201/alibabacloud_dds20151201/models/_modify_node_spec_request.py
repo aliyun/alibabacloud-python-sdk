@@ -31,37 +31,37 @@ class ModifyNodeSpecRequest(DaraModel):
         target_vswitch_id: str = None,
         target_zone_id: str = None,
     ):
-        # Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
+        # Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is reduced. Default value: true (aligned).
         self.align_primary_zone = align_primary_zone
         # Specifies whether to enable automatic payment. Valid values:
-        # - **true** (default): Enables automatic payment. Make sure that your account has sufficient balance.
-        # - **false**: Disables automatic payment and requires manual payment.
+        # - **true**: enables automatic payment. Make sure that your account has sufficient balance. This is the default value.
+        # - **false**: disables automatic payment. You must manually pay the order.
         self.auto_pay = auto_pay
-        # The additional parameter that contains business information.
+        # The additional parameter for business information.
         self.business_info = business_info
-        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
         self.client_token = client_token
         # Specifies whether to use a coupon. Valid values:
-        # - **default** or **null** (default): Uses a coupon.
-        # - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
+        # - **default** or **null**: uses a coupon. This is the default value.
+        # - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
         self.coupon_no = coupon_no
         # The instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
         # Specifies whether to perform a dry run on the request. Valid values:
-        # - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-        # - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+        # - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+        # - false: sends a normal request. If the request passes the check, the operation is directly performed. This is the default value.
         self.dry_run = dry_run
         # The effective period of the configuration change. Valid values: 
-        # - **Immediately** (default): The configuration change takes effect immediately.
+        # - **Immediately**: The configuration change immediately takes effect. This is the default value.
         # - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
         self.effective_time = effective_time
         # The source of the request. Valid values:
-        # - **OpenApi**: The request is sent from OpenAPI.
+        # - **OpenApi**: The request is sent from OpenAPI Explorer.
         # - **mongo_buy**: The request is sent from the console.
         self.from_app = from_app
-        # The specifications of the shard or mongos node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+        # The specifications of the shard or mongos node. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
         self.node_class = node_class
         # The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
         # 
@@ -69,14 +69,14 @@ class ModifyNodeSpecRequest(DaraModel):
         # 
         # This parameter is required.
         self.node_id = node_id
-        # The storage space of the shard node. The step size is 10. Unit: GB.
+        # The storage capacity of the shard node. The step size is 10 GB. Unit: GB.
         # 
-        # - Local SSD: **10** to **2000**.
-        # - PL1 ESSD: **20** to **16000**.
+        # - For local SSDs, valid values are **10** to **2000**.
+        # - For PL1 ESSDs, valid values are **20** to **16000**.
         self.node_storage = node_storage
         # The order type. Valid values:
-        # - **UPGRADE**: Upgrade.
-        # - **DOWNGRADE**: Downgrade.
+        # - **UPGRADE**: upgrade.
+        # - **DOWNGRADE**: downgrade.
         self.order_type = order_type
         self.owner_account = owner_account
         self.owner_id = owner_id
@@ -90,16 +90,16 @@ class ModifyNodeSpecRequest(DaraModel):
         # > **[Deprecated]** This parameter is deprecated. Use the EffectiveTime parameter instead.
         self.switch_time = switch_time
         # The destination hidden zone for zone migration.
-        # >Notice: Only cloud disk instances are supported.</notice>
+        # >Notice: This parameter is supported only for cloud disk instances.</notice>
         self.target_hidden_zone_id = target_hidden_zone_id
         # The destination secondary zone for zone migration.
-        # >Notice: Only cloud disk instances are supported.</notice>
+        # >Notice: This parameter is supported only for cloud disk instances.</notice>
         self.target_secondary_zone_id = target_secondary_zone_id
-        # The ID of the destination vSwitch for zone migration.
-        # >Notice: Only cloud disk instances are supported.</notice>
+        # The destination vSwitch ID for zone migration.
+        # >Notice: This parameter is supported only for cloud disk instances.</notice>
         self.target_vswitch_id = target_vswitch_id
         # The destination primary zone for zone migration.
-        # >Notice: Only cloud disk instances are supported.</notice>
+        # >Notice: This parameter is supported only for cloud disk instances.</notice>
         self.target_zone_id = target_zone_id
 
     def validate(self):

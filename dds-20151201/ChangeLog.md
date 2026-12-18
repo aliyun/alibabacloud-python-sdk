@@ -1,3 +1,6 @@
+2026-12-18 Version: 9.7.1
+- Generated python 2015-12-01 for Dds.
+
 2026-12-14 Version: 9.7.0
 - Support API TransformDBInstanceToEcs.
 - Update API CreateBackup: add request parameters Comment.
