@@ -21,18 +21,17 @@ class DescribeEventsRequest(DaraModel):
         # The end time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end_time = end_time
         # The event level. Valid values:
-        # - **INFO**: Notification.
-        # - **WARN**: Warning.
-        # - **CRITICAL**: Critical.
+        # - **INFO**: notification
+        # - **WARN**: warning
+        # - **CRITICAL**: critical
         self.event_level = event_level
         # The event name. Valid values:
-        # 
         # - NoSnapshot: data protection
-        # - BurstIOTriggered: burst I/O
+        # - BurstIOTriggered: I/O burst
         # - CostOptimizationNeeded: cost optimization
-        # - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
-        # - DiskIONo4kAligned: non-4K aligned read/write
-        # - DiskIOHang: disk IOHang occurred
+        # - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
+        # - DiskIONo4kAligned: non-4K aligned read and write operations
+        # - DiskIOHang: disk I/O hang
         # - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
         # - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
         # - DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit
@@ -40,15 +39,15 @@ class DescribeEventsRequest(DaraModel):
         # - DiskIOPSExceedDiskMaxLimit: disk IOPS reached the disk upper limit
         # - DiskBPSExceedDiskMaxLimit: disk BPS reached the disk upper limit
         self.event_name = event_name
-        # The maximum number of entries per page for a paged query. If you specify this parameter, the `MaxResults` and `NextToken` parameters are used together for the query.
+        # The maximum number of entries to return per page. If you specify this parameter, the query is paginated by using the MaxResults and NextToken parameters in combination.
         # 
         # Valid values: 1 to 100.
         # 
         # Default value: 10.
         self.max_results = max_results
-        # The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+        # The pagination token. Set the value to the NextToken value returned from the last API call.
         self.next_token = next_token
-        # The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.
+        # The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.
         # 
         # This parameter is required.
         self.region_id = region_id

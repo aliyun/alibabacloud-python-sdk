@@ -24,21 +24,21 @@ class CreateEnterpriseSnapshotPolicyRequest(DaraModel):
         tag: List[main_models.CreateEnterpriseSnapshotPolicyRequestTag] = None,
         target_type: str = None,
     ):
-        # Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The snapshot replication information.
         self.cross_region_copy_info = cross_region_copy_info
         # The description.
         self.desc = desc
-        # The Policy Name.
+        # The policy name.
         # 
         # This parameter is required.
         self.name = name
-        # The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.
+        # The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The retention rule.
         # 
@@ -50,14 +50,14 @@ class CreateEnterpriseSnapshotPolicyRequest(DaraModel):
         self.schedule = schedule
         # The special retention rules.
         self.special_retain_rules = special_retain_rules
-        # The status. Valid values:
+        # The state. Valid values:
         # 
         # - DISABLED
         # - ENABLED
         self.state = state
         # The advanced snapshot feature.
         self.storage_rule = storage_rule
-        # The tag key-value pairs. Valid values of n: 1 to 20.
+        # The tag key-value pairs. Valid values of N: 1 to 20.
         self.tag = tag
         # The type. Valid values:
         # 
@@ -308,13 +308,13 @@ class CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules(DaraModel):
         time_interval: int = None,
         time_unit: str = None,
     ):
-        # The period unit for specially retained snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is specially retained. The retention duration is determined by TimeUnit and TimeInterval. Valid values:
+        # The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:
         # 
         # - WEEKS
         # - MONTHS
         # - YEARS
         self.special_period_unit = special_period_unit
-        # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
+        # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.
         self.time_interval = time_interval
         # The unit of the retention time for special snapshots. Valid values:
         # 
@@ -359,9 +359,9 @@ class CreateEnterpriseSnapshotPolicyRequestSchedule(DaraModel):
         self,
         cron_expression: str = None,
     ):
-        # The cycle and time at which the policy is executed. Specify the value in a cron expression.
+        # The cycle and time for policy execution. Use a cron expression.
         # 
-        # For example, `0 0 4 1/1 * ?` specifies that the snapshot operation is performed at 4:00 AM every day, starting from the first day of each month.
+        # For example, 0 0 4 1/1 * ? indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
         # 
         # This parameter is required.
         self.cron_expression = cron_expression
@@ -393,9 +393,9 @@ class CreateEnterpriseSnapshotPolicyRequestRetainRule(DaraModel):
         time_interval: int = None,
         time_unit: str = None,
     ):
-        # The number of snapshots to retain. Valid values: 1 to 256.
+        # The number of retained snapshots. Valid values: 1 to 256.
         self.number = number
-        # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
+        # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.
         self.time_interval = time_interval
         # The unit of the retention time. Valid values:
         # 
@@ -489,9 +489,9 @@ class CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions(DaraModel)
         region_id: str = None,
         retain_days: int = None,
     ):
-        # The ID of the destination region for snapshot replication. You can invoke [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the region information of existing asynchronous replication relationships.
+        # The ID of the destination region for snapshot replication. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the region information of existing asynchronous replication relationships.
         self.region_id = region_id
-        # The number of days to retain snapshots in the destination region. The value must be greater than 1.
+        # The number of days to retain snapshots in the destination region. Valid values: greater than 1.
         self.retain_days = retain_days
 
     def validate(self):

@@ -14,15 +14,15 @@ class AddDiskReplicaPairRequest(DaraModel):
     ):
         # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # The region ID of the replication pair-consistent group.
+        # The region ID of the consistency replication group.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the replication pair-consistent group.
+        # The ID of the consistency replication group.
         # 
         # This parameter is required.
         self.replica_group_id = replica_group_id
-        # The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of existing replication pairs.
+        # The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of created replication pairs.
         # 
         # This parameter is required.
         self.replica_pair_id = replica_pair_id

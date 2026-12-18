@@ -17,9 +17,9 @@ class DescribeDedicatedBlockStorageClustersResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # Details about the dedicated block storage clusters.
+        # The array of dedicated block storage clusters.
         self.dedicated_block_storage_clusters = dedicated_block_storage_clusters
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The query token returned by this call.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -27,7 +27,7 @@ class DescribeDedicatedBlockStorageClustersResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries returned in a paged query.
         self.total_count = total_count
 
     def validate(self):
@@ -113,11 +113,11 @@ class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClus
     ):
         # The user ID.
         self.ali_uid = ali_uid
-        # The category of disks that can be created in the dedicated block storage cluster.
+        # The type of cloud disk that can be created in the dedicated block storage cluster.
         self.category = category
-        # The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.
+        # The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.
         self.create_time = create_time
-        # Details about the storage capacity of the dedicated block storage cluster.
+        # The storage capacity information of the dedicated block storage cluster.
         self.dedicated_block_storage_cluster_capacity = dedicated_block_storage_cluster_capacity
         # The ID of the dedicated block storage cluster.
         self.dedicated_block_storage_cluster_id = dedicated_block_storage_cluster_id
@@ -125,42 +125,42 @@ class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClus
         self.dedicated_block_storage_cluster_name = dedicated_block_storage_cluster_name
         # The description of the dedicated block storage cluster.
         self.description = description
-        # Indicates whether Thin Provision is enabled.
+        # Specifies whether thin provisioning is enabled.
         self.enable_thin_provision = enable_thin_provision
-        # The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.
+        # The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.
         self.expired_time = expired_time
-        # The performance level of disks. Valid values:
+        # The performance level of the cloud disk. Valid values:
         # 
-        # *   PL0
-        # *   PL1
-        # *   PL2
-        # *   PL3
+        # - PL0
+        # - PL1
+        # - PL2
+        # - PL3
         # 
-        # >  This parameter is valid only when the SupportedCategory value is cloud_essd.
+        # > This parameter is valid only when SupportedCategory is set to cloud_essd.
         self.performance_level = performance_level
         # The region ID of the dedicated block storage cluster.
         self.region_id = region_id
-        # The ID of the resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to obtain the ID of the resource group.
+        # The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
         self.resource_group_id = resource_group_id
-        # The capacity oversold ratio.
+        # The capacity overselling ratio.
         self.size_over_sold_ratio = size_over_sold_ratio
-        # The state of the dedicated block storage cluster. Valid values:
+        # The status of the dedicated block storage cluster. Valid values:
         # 
-        # *   Preparing
-        # *   Running
-        # *   Expired
-        # *   Offline
+        # - Preparing: Pending delivery.
+        # - Running: Running.
+        # - Expired: Expired.
+        # - Offline: Offline.
         self.status = status
         # StorageDomain
         self.storage_domain = storage_domain
         # This parameter is not supported.
         self.supported_category = supported_category
-        # The tags of the dedicated block storage cluster.
+        # The tags of the dedicated cluster.
         self.tags = tags
-        # The type of the dedicated block storage cluster. Valid values:
+        # The performance type of the dedicated block storage cluster. Valid values:
         # 
-        # *   Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.
-        # *   Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.
+        # - Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.
+        # - Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.
         self.type = type
         # The zone ID of the dedicated block storage cluster.
         self.zone_id = zone_id
@@ -357,29 +357,29 @@ class DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClus
         used_device_capacity: int = None,
         used_space_capacity: float = None,
     ):
-        # The available capacity of the dedicated block storage cluster. Unit: GiB.
+        # The available capacity of the dedicated block storage cluster, in GiB.
         self.available_capacity = available_capacity
-        # The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.
+        # The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.
         self.available_device_capacity = available_device_capacity
-        # This parameter is displayed only if Thin Provision is enabled.
+        # This parameter is displayed after thin provisioning is enabled.
         self.available_space_capacity = available_space_capacity
-        # The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.
+        # The delivered order capacity of the dedicated cluster, in GB.
         self.cluster_available_capacity = cluster_available_capacity
-        # The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.
+        # The pending delivery order capacity of the dedicated cluster, in GB.
         self.cluster_delivery_capacity = cluster_delivery_capacity
-        # The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.
+        # The pending delivery capacity, in GiB.
         self.delivery_capacity = delivery_capacity
-        # The total capacity of the dedicated block storage cluster. Unit: GiB.
+        # The total capacity of the dedicated block storage cluster, in GiB.
         self.total_capacity = total_capacity
-        # The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.
+        # The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.
         self.total_device_capacity = total_device_capacity
-        # This parameter is displayed only if Thin Provision is enabled.
+        # This parameter is displayed after thin provisioning is enabled.
         self.total_space_capacity = total_space_capacity
-        # The used capacity of the dedicated block storage cluster. Unit: GiB.
+        # The used capacity of the current cluster, in GiB.
         self.used_capacity = used_capacity
-        # The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.
+        # The actual cloud disk creation capacity, in GB.
         self.used_device_capacity = used_device_capacity
-        # This parameter is displayed only if Thin Provision is enabled.
+        # This parameter is displayed after thin provisioning is enabled.
         self.used_space_capacity = used_space_capacity
 
     def validate(self):

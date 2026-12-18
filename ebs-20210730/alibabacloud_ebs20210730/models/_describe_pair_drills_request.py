@@ -15,25 +15,25 @@ class DescribePairDrillsRequest(DaraModel):
         pair_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the drill.
+        # The drill ID.
         self.drill_id = drill_id
-        # The maximum number of entries to be returned. You can use this parameter together with NextToken.
+        # The maximum number of entries to return in the current call. This parameter can be used together with the NextToken parameter.
         # 
         # Valid values: 1 to 500.
         # 
         # Default value: 10.
         self.max_results = max_results
-        # The pagination token that is used in the next request to retrieve a new page of results. Set the value to the NextToken value returned in the previous call to the DescribeDiskReplicaPairs operation. Leave this parameter empty the first time you call this operation. When you specify NextToken, the PageSize and PageNumber request parameters do not take effect and the TotalCount response parameter is invalid.
+        # The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response data is invalid.
         self.next_token = next_token
-        # The page number.
+        # The page number for a paging query.
         self.page_number = page_number
-        # The number of entries per page. Valid values: 1 to 100.
+        # The number of rows per page for a paging query. Valid values: 1 to 100.
         self.page_size = page_size
-        # The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query a list of asynchronous replication pairs, including replication pair IDs.
+        # The replication pair ID. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the list of asynchronous replication pairs and obtain the replication pair ID.
         # 
         # This parameter is required.
         self.pair_id = pair_id
-        # The region ID of the primary or secondary disk in the async replication pair. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the most recent list of regions in which async replication is supported.
+        # The region ID of the primary or secondary disk in the asynchronous replication pair. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the regions that support the asynchronous replication feature.
         # 
         # This parameter is required.
         self.region_id = region_id

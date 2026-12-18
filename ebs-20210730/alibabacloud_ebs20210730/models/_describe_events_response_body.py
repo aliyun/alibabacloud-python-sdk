@@ -15,7 +15,7 @@ class DescribeEventsResponseBody(DaraModel):
         resource_events: List[main_models.DescribeEventsResponseBodyResourceEvents] = None,
         total_count: int = None,
     ):
-        # The token for the next query. If NextToken is empty, no more results exist.
+        # The pagination token for the next query. If the NextToken parameter is empty, no more results are available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id
@@ -88,22 +88,20 @@ class DescribeEventsResponseBodyResourceEvents(DaraModel):
     ):
         # The event description.
         self.description = description
-        # The end time of the event. This value is a timestamp in milliseconds.
+        # The end timestamp of the event, in milliseconds.
         self.end_time = end_time
         # The event level. Valid values:
-        # 
         # 1. INFO
         # 2. WARN
         # 3. CRITICAL
         self.event_level = event_level
         # The event name. Valid values:
-        # 
         # - NoSnapshot: data protection
-        # - BurstIOTriggered: burst I/O
+        # - BurstIOTriggered: I/O burst
         # - CostOptimizationNeeded: cost optimization
-        # - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
-        # - DiskIONo4kAligned: non-4K aligned read/write
-        # - DiskIOHang: disk IOHang occurred
+        # - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
+        # - DiskIONo4kAligned: non-4K aligned read and write operations
+        # - DiskIOHang: disk I/O hang
         # - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
         # - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
         # - DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit
@@ -116,16 +114,15 @@ class DescribeEventsResponseBodyResourceEvents(DaraModel):
         # 2. SystemException
         # 3. Alert
         self.event_type = event_type
-        # The additional properties. Possible fields:
+        # The additional property. Possible fields:
         # 
-        # - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.
+        # - EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.
         # - Adapter: the mount point of the cloud disk.
         self.extra_attributes = extra_attributes
         # The recommended action after the event occurs. Valid values:
-        # 
-        # - ModifyDiskSpec: change disk specifications
+        # - ModifyDiskSpec: change specifications
         # - CreateSnapshot: create a snapshot
-        # - ResizeDisk: expand disk capacity
+        # - ResizeDisk: expand the capacity
         # - AdjustProvision: adjust provisioned performance
         # - ModifyInstanceSpec: change instance specifications
         self.recommend_action = recommend_action
@@ -135,7 +132,7 @@ class DescribeEventsResponseBodyResourceEvents(DaraModel):
         self.resource_id = resource_id
         # The resource type.
         self.resource_type = resource_type
-        # The start time of the event. This value is a timestamp in milliseconds.
+        # The start timestamp of the event, in milliseconds.
         self.start_time = start_time
         # The event status. Valid values:
         # 1. WillExecute: pending

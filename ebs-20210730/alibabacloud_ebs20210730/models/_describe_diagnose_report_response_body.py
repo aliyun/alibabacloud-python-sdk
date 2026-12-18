@@ -15,13 +15,13 @@ class DescribeDiagnoseReportResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The pagination token returned in this call.
+        # The pagination token returned by this call.
         self.next_token = next_token
-        # The list of diagnostic reports.
+        # The diagnostic report ID.
         self.reports = reports
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of returned entries.
         self.total_count = total_count
 
     def validate(self):
@@ -89,23 +89,23 @@ class DescribeDiagnoseReportResponseBodyReports(DaraModel):
     ):
         # The user ID.
         self.ali_uid = ali_uid
-        # The time when the diagnostic report was created, in Unix/POSIX timestamp (seconds).
+        # The creation time of the diagnostic report. The value is a UNIX timestamp in seconds.
         self.creation_time = creation_time
         # The end timestamp of the resource diagnosis.
         self.diagnose_end_time = diagnose_end_time
         # The start timestamp of the resource diagnosis.
         self.diagnose_start_time = diagnose_start_time
-        # The type of diagnosis.
+        # The diagnosis type.
         self.diagnose_type = diagnose_type
         # The list of diagnosed issues.
         self.events = events
-        # The time when the diagnostic report was completed, in Unix/POSIX timestamp (seconds).
+        # The end time of the diagnostic report. The value is a UNIX timestamp in seconds.
         self.finished_time = finished_time
         # The region ID.
         self.region_id = region_id
-        # The diagnostic report ID.
+        # The diagnostic report IDs.
         self.report_id = report_id
-        # The resource ID.
+        # The resource IDs.
         self.resource_id = resource_id
         # The resource type. Valid values:
         # 
@@ -113,9 +113,9 @@ class DescribeDiagnoseReportResponseBodyReports(DaraModel):
         self.resource_type = resource_type
         # The severity level of the diagnosis. The severity levels in ascending order are:
         # 
-        # - Info: Associated information that may be related to an anomaly.
-        # - Warn: Associated information that may cause an anomaly.
-        # - Critical: A critical anomaly exists.
+        # - Info: Associated information that may be related to an exception.
+        # - Warn: Associated information that may cause an exception.
+        # - Critical: A critical exception.
         self.severity = severity
         # The status of the diagnostic report. Valid values:
         # - Running
@@ -240,36 +240,36 @@ class DescribeDiagnoseReportResponseBodyReportsEvents(DaraModel):
         self.description = description
         # The issue name. Valid values:
         # 
-        # - NoSnapshot: data protection
-        # - BurstIOTriggered: I/O burst
-        # - CostOptimizationNeeded: cost optimization
-        # - DiskSpecNotMatchedWithInstance: instance and cloud disk specification mismatch
-        # - DiskIONo4kAligned: non-4K-aligned read/write
-        # - DiskIOHang: IOHang occurred on the cloud disk
-        # - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
-        # - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
-        # - DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit
-        # - DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit
-        # - DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the cloud disk upper limit
-        # - DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the cloud disk upper limit
+        # - NoSnapshot: Data protection.
+        # - BurstIOTriggered: I/O burst.
+        # - CostOptimizationNeeded: Cost optimization.
+        # - DiskSpecNotMatchedWithInstance: Instance and disk specifications mismatch.
+        # - DiskIONo4kAligned: Non-4K aligned read and write.
+        # - DiskIOHang: Disk I/O hang.
+        # - InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reaches the upper limit.
+        # - InstanceBPSExceedInstanceMaxLimit: Instance BPS reaches the upper limit.
+        # - DiskIOPSExceedInstanceMaxLimit: Disk IOPS reaches the instance upper limit.
+        # - DiskBPSExceedInstanceMaxLimit: Disk BPS reaches the instance upper limit.
+        # - DiskIOPSExceedDiskMaxLimit: Disk IOPS reaches the disk upper limit.
+        # - DiskBPSExceedDiskMaxLimit: Disk BPS reaches the disk upper limit.
         self.event_name = event_name
         # The recommended action after the event occurs. Valid values:
         # 
-        # - ModifyDiskSpec: change cloud disk specifications
-        # - CreateSnapshot: create a snapshot
-        # - ResizeDisk: expand the cloud disk
-        # - AdjustProvision: adjust provisioned performance
-        # - ModifyInstanceSpec: change instance specifications
+        # - ModifyDiskSpec: Change specifications.
+        # - CreateSnapshot: Create a snapshot.
+        # - ResizeDisk: Expand the capacity.
+        # - AdjustProvision: Adjust provisioned performance.
+        # - ModifyInstanceSpec: Change instance specifications.
         self.recommend_action = recommend_action
         # The parameters for the recommended action after the event occurs.
         self.recommend_params = recommend_params
         # The severity level of the diagnosed issue. The severity levels in ascending order are:
         # 
-        # - Info: Associated information that may be related to an anomaly.
-        # - Warn: Associated information that may cause an anomaly.
-        # - Critical: A critical anomaly exists.
+        # - Info: Associated information that may be related to an exception.
+        # - Warn: Associated information that may cause an exception.
+        # - Critical: A critical exception.
         self.severity = severity
-        # The start timestamp of the event, in milliseconds.
+        # The start timestamp of the event in milliseconds.
         self.start_time = start_time
 
     def validate(self):

@@ -1,3 +1,11 @@
+2026-12-18 Version: 5.1.0
+- Support API CreateDiskPool.
+- Support API DeleteDiskPool.
+- Support API GetDiskPool.
+- Support API ListDiskPools.
+- Support API UpdateDiskPool.
+
+
 2026-09-14 Version: 5.0.1
 - Update API DescribeLensMonitorDisks: add request parameters EcsInstanceId.
 

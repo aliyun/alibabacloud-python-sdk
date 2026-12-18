@@ -11,15 +11,15 @@ class ClearPairDrillRequest(DaraModel):
         pair_id: str = None,
         region_id: str = None,
     ):
-        # The ID of the drill. You can call the [DescribePairDrills](https://help.aliyun.com/document_detail/2584480.html) operation to query the disaster recovery drills that were performed on replication pairs in a specific region.
+        # The ID of the drill. You can call [DescribePairDrills](https://help.aliyun.com/document_detail/2584480.html) to query the disaster recovery drills of replication pairs in the current region.
         # 
         # This parameter is required.
         self.drill_id = drill_id
-        # The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the most recent list of replication pairs, including replication pair IDs.
+        # The ID of the replication pair. You can call [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the list of asynchronous replication pairs and obtain the replication pair ID.
         # 
         # This parameter is required.
         self.pair_id = pair_id
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the most recent list of regions in which async replication is supported.
+        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) to query the regions that support asynchronous replication.
         # 
         # This parameter is required.
         self.region_id = region_id

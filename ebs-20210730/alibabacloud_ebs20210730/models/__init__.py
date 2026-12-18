@@ -30,6 +30,9 @@ from ._create_dedicated_block_storage_cluster_response import CreateDedicatedBlo
 from ._create_diagnose_report_request import CreateDiagnoseReportRequest
 from ._create_diagnose_report_response_body import CreateDiagnoseReportResponseBody
 from ._create_diagnose_report_response import CreateDiagnoseReportResponse
+from ._create_disk_pool_request import CreateDiskPoolRequest
+from ._create_disk_pool_response_body import CreateDiskPoolResponseBody
+from ._create_disk_pool_response import CreateDiskPoolResponse
 from ._create_disk_replica_group_request import CreateDiskReplicaGroupRequest
 from ._create_disk_replica_group_response_body import CreateDiskReplicaGroupResponseBody
 from ._create_disk_replica_group_response import CreateDiskReplicaGroupResponse
@@ -43,6 +46,9 @@ from ._create_enterprise_snapshot_policy_response import CreateEnterpriseSnapsho
 from ._delete_app_request import DeleteAppRequest
 from ._delete_app_response_body import DeleteAppResponseBody
 from ._delete_app_response import DeleteAppResponse
+from ._delete_disk_pool_request import DeleteDiskPoolRequest
+from ._delete_disk_pool_response_body import DeleteDiskPoolResponseBody
+from ._delete_disk_pool_response import DeleteDiskPoolResponse
 from ._delete_disk_replica_group_request import DeleteDiskReplicaGroupRequest
 from ._delete_disk_replica_group_response_body import DeleteDiskReplicaGroupResponseBody
 from ._delete_disk_replica_group_response import DeleteDiskReplicaGroupResponse
@@ -115,9 +121,15 @@ from ._failover_disk_replica_group_response import FailoverDiskReplicaGroupRespo
 from ._failover_disk_replica_pair_request import FailoverDiskReplicaPairRequest
 from ._failover_disk_replica_pair_response_body import FailoverDiskReplicaPairResponseBody
 from ._failover_disk_replica_pair_response import FailoverDiskReplicaPairResponse
+from ._get_disk_pool_request import GetDiskPoolRequest
+from ._get_disk_pool_response_body import GetDiskPoolResponseBody
+from ._get_disk_pool_response import GetDiskPoolResponse
 from ._get_report_request import GetReportRequest
 from ._get_report_response_body import GetReportResponseBody
 from ._get_report_response import GetReportResponse
+from ._list_disk_pools_request import ListDiskPoolsRequest
+from ._list_disk_pools_response_body import ListDiskPoolsResponseBody
+from ._list_disk_pools_response import ListDiskPoolsResponse
 from ._list_replica_edge_supported_request import ListReplicaEdgeSupportedRequest
 from ._list_replica_edge_supported_response_body import ListReplicaEdgeSupportedResponseBody
 from ._list_replica_edge_supported_response import ListReplicaEdgeSupportedResponse
@@ -184,6 +196,9 @@ from ._unbind_enterprise_snapshot_policy_response import UnbindEnterpriseSnapsho
 from ._untag_resources_request import UntagResourcesRequest
 from ._untag_resources_response_body import UntagResourcesResponseBody
 from ._untag_resources_response import UntagResourcesResponse
+from ._update_disk_pool_request import UpdateDiskPoolRequest
+from ._update_disk_pool_response_body import UpdateDiskPoolResponseBody
+from ._update_disk_pool_response import UpdateDiskPoolResponse
 from ._update_enterprise_snapshot_policy_request import UpdateEnterpriseSnapshotPolicyRequest
 from ._update_enterprise_snapshot_policy_shrink_request import UpdateEnterpriseSnapshotPolicyShrinkRequest
 from ._update_enterprise_snapshot_policy_response_body import UpdateEnterpriseSnapshotPolicyResponseBody
@@ -193,6 +208,7 @@ from ._update_solution_instance_attribute_response_body import UpdateSolutionIns
 from ._update_solution_instance_attribute_response import UpdateSolutionInstanceAttributeResponse
 from ._create_app_request import CreateAppRequestAppTags
 from ._create_dedicated_block_storage_cluster_request import CreateDedicatedBlockStorageClusterRequestTag
+from ._create_disk_pool_request import CreateDiskPoolRequestTag
 from ._create_disk_replica_group_request import CreateDiskReplicaGroupRequestTag
 from ._create_disk_replica_pair_request import CreateDiskReplicaPairRequestTag
 from ._create_enterprise_snapshot_policy_request import CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions
@@ -242,8 +258,11 @@ from ._describe_regions_response_body import DescribeRegionsResponseBodyRegions
 from ._describe_replica_group_drills_response_body import DescribeReplicaGroupDrillsResponseBodyDrillsPairsInfo
 from ._describe_replica_group_drills_response_body import DescribeReplicaGroupDrillsResponseBodyDrills
 from ._describe_solution_instance_configuration_request import DescribeSolutionInstanceConfigurationRequestParameters
+from ._get_disk_pool_response_body import GetDiskPoolResponseBodyDiskPoolTag
+from ._get_disk_pool_response_body import GetDiskPoolResponseBodyDiskPool
 from ._get_report_response_body import GetReportResponseBodyDatasData
 from ._get_report_response_body import GetReportResponseBodyDatas
+from ._list_disk_pools_response_body import ListDiskPoolsResponseBodyDiskPools
 from ._list_replica_edge_supported_response_body import ListReplicaEdgeSupportedResponseBodySupportedRegionsZones
 from ._list_replica_edge_supported_response_body import ListReplicaEdgeSupportedResponseBodySupportedRegions
 from ._list_reports_response_body import ListReportsResponseBodyHistoryReports
@@ -290,6 +309,9 @@ __all__ = [
     CreateDiagnoseReportRequest,
     CreateDiagnoseReportResponseBody,
     CreateDiagnoseReportResponse,
+    CreateDiskPoolRequest,
+    CreateDiskPoolResponseBody,
+    CreateDiskPoolResponse,
     CreateDiskReplicaGroupRequest,
     CreateDiskReplicaGroupResponseBody,
     CreateDiskReplicaGroupResponse,
@@ -303,6 +325,9 @@ __all__ = [
     DeleteAppRequest,
     DeleteAppResponseBody,
     DeleteAppResponse,
+    DeleteDiskPoolRequest,
+    DeleteDiskPoolResponseBody,
+    DeleteDiskPoolResponse,
     DeleteDiskReplicaGroupRequest,
     DeleteDiskReplicaGroupResponseBody,
     DeleteDiskReplicaGroupResponse,
@@ -375,9 +400,15 @@ __all__ = [
     FailoverDiskReplicaPairRequest,
     FailoverDiskReplicaPairResponseBody,
     FailoverDiskReplicaPairResponse,
+    GetDiskPoolRequest,
+    GetDiskPoolResponseBody,
+    GetDiskPoolResponse,
     GetReportRequest,
     GetReportResponseBody,
     GetReportResponse,
+    ListDiskPoolsRequest,
+    ListDiskPoolsResponseBody,
+    ListDiskPoolsResponse,
     ListReplicaEdgeSupportedRequest,
     ListReplicaEdgeSupportedResponseBody,
     ListReplicaEdgeSupportedResponse,
@@ -444,6 +475,9 @@ __all__ = [
     UntagResourcesRequest,
     UntagResourcesResponseBody,
     UntagResourcesResponse,
+    UpdateDiskPoolRequest,
+    UpdateDiskPoolResponseBody,
+    UpdateDiskPoolResponse,
     UpdateEnterpriseSnapshotPolicyRequest,
     UpdateEnterpriseSnapshotPolicyShrinkRequest,
     UpdateEnterpriseSnapshotPolicyResponseBody,
@@ -453,6 +487,7 @@ __all__ = [
     UpdateSolutionInstanceAttributeResponse,
     CreateAppRequestAppTags,
     CreateDedicatedBlockStorageClusterRequestTag,
+    CreateDiskPoolRequestTag,
     CreateDiskReplicaGroupRequestTag,
     CreateDiskReplicaPairRequestTag,
     CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions,
@@ -502,8 +537,11 @@ __all__ = [
     DescribeReplicaGroupDrillsResponseBodyDrillsPairsInfo,
     DescribeReplicaGroupDrillsResponseBodyDrills,
     DescribeSolutionInstanceConfigurationRequestParameters,
+    GetDiskPoolResponseBodyDiskPoolTag,
+    GetDiskPoolResponseBodyDiskPool,
     GetReportResponseBodyDatasData,
     GetReportResponseBodyDatas,
+    ListDiskPoolsResponseBodyDiskPools,
     ListReplicaEdgeSupportedResponseBodySupportedRegionsZones,
     ListReplicaEdgeSupportedResponseBodySupportedRegions,
     ListReportsResponseBodyHistoryReports,

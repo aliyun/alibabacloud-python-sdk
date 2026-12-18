@@ -14,7 +14,7 @@ class DescribeDiskMonitorDataResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The near real-time monitoring data of the disk.
+        # The collection of second-level monitoring data for the cloud disk.
         self.monitor_data = monitor_data
         # The request ID.
         self.request_id = request_id
@@ -78,31 +78,32 @@ class DescribeDiskMonitorDataResponseBodyMonitorData(DaraModel):
         write_iops: int = None,
         write_latency: int = None,
     ):
-        # The percentage of BPS.
+        # The bandwidth usage percentage of the cloud disk. Unit: %.
         self.bpspercent = bpspercent
-        # The number of burst I/O operations.
+        # The number of burst I/O operations for the cloud disk.
         self.burst_iocount = burst_iocount
-        # The ID of the disk.
+        # The cloud disk ID.
         self.disk_id = disk_id
-        # The percentage of IOPS.
+        # The IOPS usage percentage of the cloud disk. Unit: %.
         self.iopspercent = iopspercent
-        # The read bandwidth of the disk. Unit: MByte/s.
+        # The read bandwidth of the cloud disk. Unit: MBps.
         self.read_bps = read_bps
-        # Read IO block size. Unit: Bytes
+        # The read I/O block size. Unit: bytes.
         self.read_block_size = read_block_size
-        # The maximum number of read IOPS.
+        # The maximum number of read operations per second. Unit: operations/s.
         self.read_iops = read_iops
-        # Read IO latency. Unit:  microsecond
+        # The read latency. Unit: microseconds.
         self.read_latency = read_latency
-        # The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        # The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         self.timestamp = timestamp
-        # The write bandwidth of the disk. Unit: MByte/s.
+        # The write bandwidth of the cloud disk. Unit: MBps.
         self.write_bps = write_bps
-        # Write IO block size. Unit: Bytes
+        # The write I/O block size. Unit: bytes.
         self.write_block_size = write_block_size
-        # The maximum number of write IOPS.
+        # The maximum number of write operations per second. Unit: operations/s.
         self.write_iops = write_iops
-        # Write IO latency. Unit: microsecond
+        # The write latency. Unit: microseconds.
         self.write_latency = write_latency
 
     def validate(self):

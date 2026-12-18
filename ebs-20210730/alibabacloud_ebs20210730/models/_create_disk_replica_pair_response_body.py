@@ -13,7 +13,7 @@ class CreateDiskReplicaPairResponseBody(DaraModel):
     ):
         # The order ID.
         self.order_id = order_id
-        # The ID of the replication pair.
+        # The ID of the asynchronous replication relationship.
         self.replica_pair_id = replica_pair_id
         # The request ID.
         self.request_id = request_id

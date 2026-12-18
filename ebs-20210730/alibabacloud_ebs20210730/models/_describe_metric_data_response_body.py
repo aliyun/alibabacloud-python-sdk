@@ -15,13 +15,13 @@ class DescribeMetricDataResponseBody(DaraModel):
         total_count: int = None,
         warnings: List[str] = None,
     ):
-        # A collection of monitoring data for the disk.
+        # The collection of monitoring data for cloud disks.
         self.data_list = data_list
         # The request ID.
         self.request_id = request_id
-        # The total number of data entries returned.
+        # The total number of queried data records.
         self.total_count = total_count
-        # A list of warning messages.
+        # The list of warning messages.
         self.warnings = warnings
 
     def validate(self):
@@ -76,7 +76,7 @@ class DescribeMetricDataResponseBodyDataList(DaraModel):
         datapoints: Any = None,
         labels: Any = None,
     ):
-        # A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.
+        # The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.
         self.datapoints = datapoints
         # The labels.
         self.labels = labels

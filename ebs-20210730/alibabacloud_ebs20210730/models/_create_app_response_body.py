@@ -19,7 +19,7 @@ class CreateAppResponseBody(DaraModel):
         success: bool = None,
         user_code: str = None,
     ):
-        # The detailed reason why access was denied.
+        # The detailed reasons for access denial.
         self.access_denied_detail = access_denied_detail
         # The app ID.
         self.app_id = app_id
@@ -29,15 +29,17 @@ class CreateAppResponseBody(DaraModel):
         self.code = code
         # The dynamic error code.
         self.dynamic_code = dynamic_code
-        # The dynamic message. This parameter is not in use. Ignore this parameter.
+        # The dynamic message. This parameter is not used. Ignore it.
         self.dynamic_message = dynamic_message
         # The error code description.
         self.http_status_code = http_status_code
-        # The additional information. If the request is successful, "success" is returned. If the request fails, a specific error code is returned.
+        # The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the app was created successfully. Valid values: true: The app was created successfully. false: The app failed to be created.
+        # Indicates whether the app was created. Valid values:
+        # - true: The app was created.
+        # - false: The app failed to be created.
         self.success = success
         # The status code.
         self.user_code = user_code

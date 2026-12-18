@@ -10,7 +10,7 @@ class CreateEnterpriseSnapshotPolicyResponseBody(DaraModel):
         policy_id: str = None,
         request_id: str = None,
     ):
-        # The snapshot policy ID.
+        # The ID of the snapshot policy.
         self.policy_id = policy_id
         # The request ID.
         self.request_id = request_id

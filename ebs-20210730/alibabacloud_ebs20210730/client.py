@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict
 
 from alibabacloud_ebs20210730 import models as main_models
+from alibabacloud_gateway_pop.client import Client as GatewayClientClient
 from alibabacloud_tea_openapi import utils_models as open_api_util_models
 from alibabacloud_tea_openapi.client import Client as OpenApiClient
 from alibabacloud_tea_openapi.utils import Utils
@@ -20,6 +21,9 @@ class Client(OpenApiClient):
         config: open_api_util_models.Config,
     ):
         super().__init__(config)
+        self._product_id = 'ebs'
+        gateway_client = GatewayClientClient()
+        self._spi = gateway_client
         self._endpoint_rule = 'regional'
         self.check_config(config)
         self._endpoint = self.get_endpoint('ebs', self._region_id, self._endpoint_rule, self._network, self._suffix, self._endpoint_map, self._endpoint)
@@ -848,6 +852,124 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.create_diagnose_report_with_options_async(request, runtime)
 
+    def create_disk_pool_with_options(
+        self,
+        request: main_models.CreateDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.tag):
+            query['Tag'] = request.tag
+        body = {}
+        if not DaraCore.is_null(request.capacity_gb):
+            body['CapacityGb'] = request.capacity_gb
+        if not DaraCore.is_null(request.disk_pool_name):
+            body['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.enable_auto_expand):
+            body['EnableAutoExpand'] = request.enable_auto_expand
+        if not DaraCore.is_null(request.expand_target_threshold):
+            body['ExpandTargetThreshold'] = request.expand_target_threshold
+        if not DaraCore.is_null(request.expand_trigger_free_threshold):
+            body['ExpandTriggerFreeThreshold'] = request.expand_trigger_free_threshold
+        if not DaraCore.is_null(request.payment_type):
+            body['PaymentType'] = request.payment_type
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            body['Type'] = request.type
+        if not DaraCore.is_null(request.zone_id):
+            body['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDiskPoolResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_disk_pool_with_options_async(
+        self,
+        request: main_models.CreateDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.resource_group_id):
+            query['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.tag):
+            query['Tag'] = request.tag
+        body = {}
+        if not DaraCore.is_null(request.capacity_gb):
+            body['CapacityGb'] = request.capacity_gb
+        if not DaraCore.is_null(request.disk_pool_name):
+            body['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.enable_auto_expand):
+            body['EnableAutoExpand'] = request.enable_auto_expand
+        if not DaraCore.is_null(request.expand_target_threshold):
+            body['ExpandTargetThreshold'] = request.expand_target_threshold
+        if not DaraCore.is_null(request.expand_trigger_free_threshold):
+            body['ExpandTriggerFreeThreshold'] = request.expand_trigger_free_threshold
+        if not DaraCore.is_null(request.payment_type):
+            body['PaymentType'] = request.payment_type
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            body['Type'] = request.type
+        if not DaraCore.is_null(request.zone_id):
+            body['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDiskPoolResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_disk_pool(
+        self,
+        request: main_models.CreateDiskPoolRequest,
+    ) -> main_models.CreateDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return self.create_disk_pool_with_options(request, runtime)
+
+    async def create_disk_pool_async(
+        self,
+        request: main_models.CreateDiskPoolRequest,
+    ) -> main_models.CreateDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return await self.create_disk_pool_with_options_async(request, runtime)
+
     def create_disk_replica_group_with_options(
         self,
         request: main_models.CreateDiskReplicaGroupRequest,
@@ -1319,6 +1441,88 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteAppResponse:
         runtime = RuntimeOptions()
         return await self.delete_app_with_options_async(request, runtime)
+
+    def delete_disk_pool_with_options(
+        self,
+        request: main_models.DeleteDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDiskPoolResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_disk_pool_with_options_async(
+        self,
+        request: main_models.DeleteDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDiskPoolResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_disk_pool(
+        self,
+        request: main_models.DeleteDiskPoolRequest,
+    ) -> main_models.DeleteDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return self.delete_disk_pool_with_options(request, runtime)
+
+    async def delete_disk_pool_async(
+        self,
+        request: main_models.DeleteDiskPoolRequest,
+    ) -> main_models.DeleteDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_disk_pool_with_options_async(request, runtime)
 
     def delete_disk_replica_group_with_options(
         self,
@@ -3468,6 +3672,88 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.failover_disk_replica_pair_with_options_async(request, runtime)
 
+    def get_disk_pool_with_options(
+        self,
+        request: main_models.GetDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDiskPoolResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_disk_pool_with_options_async(
+        self,
+        request: main_models.GetDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        body = {}
+        if not DaraCore.is_null(request.disk_pool_id):
+            body['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDiskPoolResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_disk_pool(
+        self,
+        request: main_models.GetDiskPoolRequest,
+    ) -> main_models.GetDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return self.get_disk_pool_with_options(request, runtime)
+
+    async def get_disk_pool_async(
+        self,
+        request: main_models.GetDiskPoolRequest,
+    ) -> main_models.GetDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return await self.get_disk_pool_with_options_async(request, runtime)
+
     def get_report_with_options(
         self,
         request: main_models.GetReportRequest,
@@ -3553,6 +3839,116 @@ class Client(OpenApiClient):
     ) -> main_models.GetReportResponse:
         runtime = RuntimeOptions()
         return await self.get_report_with_options_async(request, runtime)
+
+    def list_disk_pools_with_options(
+        self,
+        request: main_models.ListDiskPoolsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDiskPoolsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.disk_pool_ids):
+            query['DiskPoolIds'] = request.disk_pool_ids
+        if not DaraCore.is_null(request.disk_pool_name):
+            query['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        body = {}
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.zone_id):
+            body['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDiskPools',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDiskPoolsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_disk_pools_with_options_async(
+        self,
+        request: main_models.ListDiskPoolsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDiskPoolsResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.disk_pool_ids):
+            query['DiskPoolIds'] = request.disk_pool_ids
+        if not DaraCore.is_null(request.disk_pool_name):
+            query['DiskPoolName'] = request.disk_pool_name
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.page_number):
+            query['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            query['PageSize'] = request.page_size
+        body = {}
+        if not DaraCore.is_null(request.region_id):
+            body['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.status):
+            body['Status'] = request.status
+        if not DaraCore.is_null(request.zone_id):
+            body['ZoneId'] = request.zone_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDiskPools',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDiskPoolsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_disk_pools(
+        self,
+        request: main_models.ListDiskPoolsRequest,
+    ) -> main_models.ListDiskPoolsResponse:
+        runtime = RuntimeOptions()
+        return self.list_disk_pools_with_options(request, runtime)
+
+    async def list_disk_pools_async(
+        self,
+        request: main_models.ListDiskPoolsRequest,
+    ) -> main_models.ListDiskPoolsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_disk_pools_with_options_async(request, runtime)
 
     def list_replica_edge_supported_with_options(
         self,
@@ -5449,6 +5845,96 @@ class Client(OpenApiClient):
     ) -> main_models.UntagResourcesResponse:
         runtime = RuntimeOptions()
         return await self.untag_resources_with_options_async(request, runtime)
+
+    def update_disk_pool_with_options(
+        self,
+        request: main_models.UpdateDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.capacity_gb):
+            query['CapacityGb'] = request.capacity_gb
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.disk_pool_id):
+            query['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.modify_type):
+            query['ModifyType'] = request.modify_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDiskPoolResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_disk_pool_with_options_async(
+        self,
+        request: main_models.UpdateDiskPoolRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDiskPoolResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.capacity_gb):
+            query['CapacityGb'] = request.capacity_gb
+        if not DaraCore.is_null(request.client_token):
+            query['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.disk_pool_id):
+            query['DiskPoolId'] = request.disk_pool_id
+        if not DaraCore.is_null(request.modify_type):
+            query['ModifyType'] = request.modify_type
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.type):
+            query['Type'] = request.type
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDiskPool',
+            version = '2021-07-30',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDiskPoolResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_disk_pool(
+        self,
+        request: main_models.UpdateDiskPoolRequest,
+    ) -> main_models.UpdateDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return self.update_disk_pool_with_options(request, runtime)
+
+    async def update_disk_pool_async(
+        self,
+        request: main_models.UpdateDiskPoolRequest,
+    ) -> main_models.UpdateDiskPoolResponse:
+        runtime = RuntimeOptions()
+        return await self.update_disk_pool_with_options_async(request, runtime)
 
     def update_enterprise_snapshot_policy_with_options(
         self,

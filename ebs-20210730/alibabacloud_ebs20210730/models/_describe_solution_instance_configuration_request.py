@@ -15,15 +15,15 @@ class DescribeSolutionInstanceConfigurationRequest(DaraModel):
         region_id: str = None,
         solution_id: str = None,
     ):
-        # The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # Ensures the idempotence of the request. You can generate the value on the client side and ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # The parameters.
+        # The configuration query parameters.
         self.parameters = parameters
         # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the solution.
+        # The Solutions ID.
         # 
         # This parameter is required.
         self.solution_id = solution_id
@@ -80,13 +80,15 @@ class DescribeSolutionInstanceConfigurationRequestParameters(DaraModel):
         parameter_key: str = None,
         parameter_value: str = None,
     ):
-        # The key of the parameter.
+        # The name of the parameter defined in the template.
+        # 
+        # > Parameters is optional. If Parameters is specified, ParameterKey is required.
         # 
         # This parameter is required.
         self.parameter_key = parameter_key
-        # The value of the parameter.
+        # The value of the parameter defined in the template.
         # 
-        # > The Parameters parameter is optional. If you specify Parameters, you must specify ParameterValue.
+        # > Parameters is optional. If Parameters is specified, ParameterValue is required.
         # 
         # This parameter is required.
         self.parameter_value = parameter_value

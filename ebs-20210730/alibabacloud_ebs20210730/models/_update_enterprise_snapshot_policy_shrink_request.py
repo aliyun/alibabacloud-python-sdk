@@ -19,25 +19,25 @@ class UpdateEnterpriseSnapshotPolicyShrinkRequest(DaraModel):
         state: str = None,
         storage_rule_shrink: str = None,
     ):
-        # Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
         # The cross-region copy destination information.
         self.cross_region_copy_info_shrink = cross_region_copy_info_shrink
         # The description of the snapshot policy.
         self.desc = desc
-        # The ID of the policy to modify.
+        # The Policy Name of the snapshot policy to be modified.
         self.name = name
-        # The snapshot policy ID.
+        # The ID of the snapshot policy.
         # 
         # This parameter is required.
         self.policy_id = policy_id
-        # The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
         # 
         # This parameter is required.
         self.region_id = region_id
         # The retention rule.
         self.retain_rule_shrink = retain_rule_shrink
-        # The schedule rule.
+        # The scheduling rule.
         self.schedule_shrink = schedule_shrink
         # The special retention rules.
         self.special_retain_rules_shrink = special_retain_rules_shrink
@@ -46,7 +46,7 @@ class UpdateEnterpriseSnapshotPolicyShrinkRequest(DaraModel):
         # - ENABLED
         # - DISABLED
         self.state = state
-        # The advanced snapshot feature.
+        # The advanced snapshot features.
         self.storage_rule_shrink = storage_rule_shrink
 
     def validate(self):

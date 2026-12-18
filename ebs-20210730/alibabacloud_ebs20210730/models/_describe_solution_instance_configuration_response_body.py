@@ -12,7 +12,7 @@ class DescribeSolutionInstanceConfigurationResponseBody(DaraModel):
         data: List[Dict[str, Any]] = None,
         request_id: str = None,
     ):
-        # The returned data.
+        # The result set.
         self.data = data
         # The request ID.
         self.request_id = request_id

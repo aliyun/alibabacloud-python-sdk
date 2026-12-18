@@ -9,7 +9,7 @@ class TagResourcesResponseBody(DaraModel):
         self,
         request_id: str = None,
     ):
-        # The ID of the request. The request ID is returned regardless of whether the call is successful.
+        # The request ID.
         self.request_id = request_id
 
     def validate(self):

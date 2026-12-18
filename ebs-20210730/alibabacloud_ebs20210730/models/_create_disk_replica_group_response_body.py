@@ -10,7 +10,7 @@ class CreateDiskReplicaGroupResponseBody(DaraModel):
         replica_group_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the replication pair-consistent group.
+        # The ID of the consistent replication group.
         self.replica_group_id = replica_group_id
         # The request ID.
         self.request_id = request_id

@@ -17,44 +17,43 @@ class DescribeMetricDataShrinkRequest(DaraModel):
         region_id: str = None,
         start_time: str = None,
     ):
-        # The method for aggregating data over time. Valid values:
+        # The aggregation method for the time dimension. Valid values:
         # 
         # - SUM_OVER_TIME
         # - COUNT_OVER_TIME
         # - AVG_OVER_TIME
         # - MAX_OVER_TIME
         # - MIN_OVER_TIME
-        # - SUM_OVER_TIME_LCRO: The sum of values in a left-closed, right-open interval.
-        # - AVG_OVER_TIME_LCRO: The average of values in a left-closed, right-open interval.
-        # - SUM_OVER_TIME_LORC: The sum of values in a left-open, right-closed interval.
-        # - AVG_OVER_TIME_LORC: The average of values in a left-open, right-closed interval.
+        # - SUM_OVER_TIME_LCRO: calculates the sum over a left-closed and right-open interval.
+        # - AVG_OVER_TIME_LCRO: calculates the average over a left-closed and right-open interval.
+        # - SUM_OVER_TIME_LORC: calculates the sum over a left-open and right-closed interval.
+        # - AVG_OVER_TIME_LORC: calculates the average over a left-open and right-closed interval.
         self.aggre_ops = aggre_ops
-        # The method for aggregating data across different lines. Valid values:
-        # 
-        # - NON: No aggregation is performed.
-        # - SUM: The sum of values.
-        # - AVG: The average of values.
-        # - COUNT: The number of values.
-        # - MAX: The maximum value.
-        # - MIN: The minimum value.
+        # The aggregation method across time series. Valid values:
+        # - NON: Does not perform aggregation.
+        # - SUM: Calculates the sum.
+        # - AVG: Calculates the average.
+        # - COUNT: Calculates the count.
+        # - MAX: Calculates the maximum value.
+        # - MIN: Calculates the minimum value.
         self.aggre_over_line_ops = aggre_over_line_ops
-        # A map of dimensions in the JSON format. The map specifies the dimensions to query. The following keys are supported:
+        # The dimension map in JSON format, which specifies the dimensions to query. Valid keys:
+        # - DiskId: the cloud disk ID, such as d-xxx.
+        # - DeviceType: the cloud disk category. Valid values: system (system cloud disk) and data (data cloud disk).
+        # - DeviceCategory: the cloud disk type, such as cloud_essd.
+        # - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached, such as i-xxx.
+        # - Azone: the zone, such as cn-hangzhou-a.
         # 
-        # - DiskId: The disk name, such as d-xxx.
-        # - DeviceType: The disk category. \\`system\\` indicates a system disk and \\`data\\` indicates a data disk.
-        # - DeviceCategory: The disk type, such as cloud_essd.
-        # - EcsInstanceId: The name of the ECS instance to which the disk is attached, such as i-xxx.
-        # - Azone: The zone, such as cn-hangzhou-a.
-        # 
-        # The returned results are the intersection of all specified dimension-based filter conditions.
+        # The returned results are the intersection of all dimension filter conditions.
         self.dimensions = dimensions
-        # The end of the time range to query metric data. The time cannot be later than the current time. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The end time to retrieve metric data. The end time cannot be later than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.end_time = end_time
-        # A list of fields for grouping and aggregation.
+        # The list of fields used for grouping and aggregation.
         self.group_by_labels_shrink = group_by_labels_shrink
-        # The name of the metric. Valid values:
-        # 
+        # The metric name. Valid values:
+        #    
         # - disk_bps_percent
+        # - disk_burst_io_count
         # - disk_iops_percent
         # - disk_read_block_size
         # - disk_read_bps
@@ -65,18 +64,18 @@ class DescribeMetricDataShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.metric_name = metric_name
-        # The interval at which to query metric data. Unit: seconds. The default value is 5. Valid values:
+        # The interval to retrieve metric data. Unit: seconds. Default value: 5. Valid values:
         # 
-        # - 5: 5-second precision. You can query data within a 12-hour time range.
-        # - 10: 10-second precision. You can query data within a 24-hour time range.
-        # - 60: 60-second precision. You can query data within a 7-day time range.
-        # - 300: 300-second precision. You can query data within a 30-day time range.
-        # - 600: 600-second precision. You can query data within a 30-day time range.
-        # - 3600: 3600-second precision. You can query data within a 30-day time range.
+        # - 5: 5-second precision. The maximum query time range is 12 hours.
+        # - 10: 10-second precision. The maximum query time range is 24 hours.
+        # - 60: 60-second precision. The maximum query time range is 7 days.
+        # - 300: 300-second precision. The maximum query time range is 30 days.
+        # - 600: 600-second precision. The maximum query time range is 30 days.
+        # - 3600: 3600-second precision. The maximum query time range is 30 days.
         self.period = period
         # The region ID.
         self.region_id = region_id
-        # The beginning of the time range to query metric data. The start time can be up to 30 days before the current time. If you leave both the StartTime and EndTime parameters empty, the system queries the metrics for the most recent period. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        # The start time to retrieve metric data. The earliest start time can be 30 days before the current time. If both the StartTime and EndTime parameters are left empty, the monitoring metrics of the most recent period are queried by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
         self.start_time = start_time
 
     def validate(self):

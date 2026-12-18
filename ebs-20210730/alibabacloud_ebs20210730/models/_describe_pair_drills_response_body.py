@@ -17,17 +17,17 @@ class DescribePairDrillsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The information of disaster recovery drills that were performed on the replication pair.
+        # The collection of information about disaster recovery drills for the replication pair.
         self.drills = drills
-        # A pagination token. It can be used in the next request to retrieve a new page of results.
+        # The query token returned by the current call.
         self.next_token = next_token
-        # The page number.
+        # The page number for paged queries.
         self.page_number = page_number
-        # The number of entries per page.
+        # The number of records per page for paged queries.
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of entries returned for a paged query.
         self.total_count = total_count
 
     def validate(self):
@@ -99,32 +99,30 @@ class DescribePairDrillsResponseBodyDrills(DaraModel):
         status: str = None,
         status_message: str = None,
     ):
-        # The ID of the drill disk.
+        # The drill disk ID.
         self.drill_disk_id = drill_disk_id
-        # The status of the drill disk. Valid values:
+        # The drill disk status. Valid values:
+        # - created: The disk was created.
+        # - deleted: The disk was deleted.
+        # - creating: The disk is being created.
+        # - deleting: The disk is being deleted.
         # 
-        # *   created
-        # *   deleted
-        # *   creating
-        # *   deleting
-        # 
-        # >  This parameter can also display error code details if your drill disk fails to be created or deleted.
+        # > In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.
         self.drill_disk_status = drill_disk_status
-        # The ID of the drill.
+        # The drill ID.
         self.drill_id = drill_id
-        # The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.
+        # The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.
         self.recover_point = recover_point
-        # The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.
+        # The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.
         self.start_at = start_at
-        # The status of the drill. Valid values:
-        # 
-        # *   execute_failed
-        # *   executed
-        # *   executing
-        # *   clear_failed
-        # *   clearing
+        # The drill status. Valid values:
+        # - execute_failed: The execution failed.
+        # - executed: The drill was executed.
+        # - executing: The drill is being executed.
+        # - clear_failed: The cleanup failed.
+        # - clearing: The cleanup is in progress.
         self.status = status
-        # The error message that was displayed if the drill failed to be executed.
+        # The error message for a task execution failure.
         self.status_message = status_message
 
     def validate(self):

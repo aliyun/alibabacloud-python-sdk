@@ -14,33 +14,35 @@ class DescribeDiskMonitorDataRequest(DaraModel):
         start_time: str = None,
         type: str = None,
     ):
-        # The ID of the disk.
+        # The cloud disk ID.
         # 
         # This parameter is required.
         self.disk_id = disk_id
-        # The end of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        # The end time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The interval at which the near real-time monitoring data is collected. Unit: seconds. Valid values:
+        # The time interval to query the second-level monitoring data of the cloud disk. Unit: seconds. Valid values:
         # 
-        # *   5
-        # *   60
+        # - 5
+        # - 60
         # 
         # Default value: 5.
         self.period = period
-        # The region ID of the disk.
+        # The region ID.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The beginning of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        # The start time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+        # [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The type of the monitoring data. Valid values:
+        # The type of cloud disk monitoring data. Valid values:
         # 
-        # *   basic: baseline performance data.
-        # *   pro: burst performance data, such as burst I/O operations.
+        # - basic: basic performance data
+        # - pro: burst I/O data
         self.type = type
 
     def validate(self):

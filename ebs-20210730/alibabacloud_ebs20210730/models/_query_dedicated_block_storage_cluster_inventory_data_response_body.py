@@ -17,19 +17,17 @@ class QueryDedicatedBlockStorageClusterInventoryDataResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The returned data.
+        # The monitoring data of cloud disks.
         self.data = data
         # The ID of the dedicated block storage cluster.
         self.dbsc_id = dbsc_id
         # The name of the dedicated block storage cluster.
         self.dbsc_name = dbsc_name
-        # The type of the disk. Valid values:
-        # 
-        # *   cloud_essd: enhanced SSD (ESSD).
+        # The disk category.
         self.disk_category = disk_category
         # The ID of the request.
         self.request_id = request_id
-        # The total number of entries returned.
+        # The total number of queried data entries.
         self.total_count = total_count
 
     def validate(self):
@@ -97,11 +95,11 @@ class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData(DaraModel):
         resource_id: str = None,
         timestamp: str = None,
     ):
-        # The returned metrics.
+        # The collection of monitoring metric values.
         self.monitor_items = monitor_items
-        # The ID list of the resource.
+        # The ID of the resource.
         self.resource_id = resource_id
-        # The timestamp when the data is collected.
+        # The timestamp of the queried monitoring information.
         self.timestamp = timestamp
 
     def validate(self):
@@ -144,9 +142,9 @@ class QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems
         available_size: int = None,
         total_size: int = None,
     ):
-        # Available capacity size of the dedicated block storage cluster.
+        # The available capacity of the dedicated block storage cluster. Unit: GiB.
         self.available_size = available_size
-        # Total capacity size of the dedicated block storage cluster.
+        # The total capacity of the dedicated block storage cluster. Unit: GiB.
         self.total_size = total_size
 
     def validate(self):

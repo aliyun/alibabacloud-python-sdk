@@ -17,17 +17,17 @@ class DescribeEnterpriseSnapshotPolicyResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The pagination token (Token) returned for the next query.
+        # The query token. The value is the NextToken parameter value returned from the previous API call.
         self.next_token = next_token
         # The page number for paged queries.
         self.page_number = page_number
-        # The number of entries per page for paged queries.
+        # The number of records per page for paged queries.
         self.page_size = page_size
-        # The list of policies.
+        # The policy list.
         self.policies = policies
         # The request ID.
         self.request_id = request_id
-        # The total number of entries.
+        # The total count.
         self.total_count = total_count
 
     def validate(self):
@@ -110,38 +110,38 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPolicies(DaraModel):
     ):
         # The creation time in UTC ISO 8601 format.
         self.create_time = create_time
-        # The snapshot cross-region copy information.
+        # The cross-region snapshot copy information.
         self.cross_region_copy_info = cross_region_copy_info
-        # The snapshot policy description.
+        # The description of the snapshot policy.
         self.desc = desc
-        # The list of bound cloud disk IDs.
+        # The list of bound cloud disks.
         self.disk_ids = disk_ids
-        # The snapshot managed status.
+        # The snapshot hosting status.
         self.managed_for_ecs = managed_for_ecs
         # The snapshot policy name.
         self.name = name
-        # The snapshot policy ID.
+        # The ID of the snapshot policy.
         self.policy_id = policy_id
         # the resource group
         self.resource_group_id = resource_group_id
-        # The snapshot policy retention rule.
+        # The retention rule of the snapshot policy.
         self.retain_rule = retain_rule
-        # The snapshot policy schedule rule.
+        # The scheduling rule of the snapshot policy.
         self.schedule = schedule
-        # The special retention rules for the snapshot policy.
+        # The special retention rules of the snapshot policy.
         self.special_retain_rules = special_retain_rules
         # The status. Valid values:
         # 
         # - DISABLED
         # - ENABLED
         self.state = state
-        # The snapshot policy storage rule.
+        # The storage rule of the snapshot policy.
         self.storage_rule = storage_rule
         # the pair tags
         self.tags = tags
         # The number of bound targets.
         self.target_count = target_count
-        # The type. Valid values:
+        # The target type. Valid values:
         # 
         # - DISK
         self.target_type = target_type
@@ -350,7 +350,7 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules(Dar
         enabled: bool = None,
         rules: List[main_models.DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules] = None,
     ):
-        # Indicates whether special retention is enabled.
+        # Indicates whether the special retention time is enabled.
         self.enabled = enabled
         # The special retention rules.
         self.rules = rules
@@ -396,11 +396,11 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRule
         time_interval: int = None,
         time_unit: str = None,
     ):
-        # The special period unit.
+        # The unit of the special period.
         self.special_period_unit = special_period_unit
         # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
         self.time_interval = time_interval
-        # The retention time unit.
+        # The unit of the retention time.
         self.time_unit = time_unit
 
     def validate(self):
@@ -440,7 +440,7 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule(DaraModel):
         self,
         cron_expression: str = None,
     ):
-        # The cron expression.
+        # The crontab expression.
         self.cron_expression = cron_expression
 
     def validate(self):
@@ -474,7 +474,7 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule(DaraModel):
         self.number = number
         # The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
         self.time_interval = time_interval
-        # The retention time unit.
+        # The unit of the retention time.
         self.time_unit = time_unit
 
     def validate(self):
@@ -515,7 +515,7 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo(Da
         enabled: bool = None,
         regions: List[main_models.DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions] = None,
     ):
-        # Indicates whether cross-region copy is enabled.
+        # Indicates whether cross-region replication is enabled.
         self.enabled = enabled
         # The destination region information.
         self.regions = regions
@@ -560,9 +560,9 @@ class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoReg
         region_id: str = None,
         retain_days: int = None,
     ):
-        # The snapshot copy destination region.
+        # The destination region for the snapshot copy.
         self.region_id = region_id
-        # The number of days to retain snapshots at the destination region.
+        # The number of days to retain snapshots in the destination region.
         self.retain_days = retain_days
 
     def validate(self):

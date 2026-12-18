@@ -23,47 +23,45 @@ class CreateDiskReplicaGroupRequest(DaraModel):
         source_zone_id: str = None,
         tag: List[main_models.CreateDiskReplicaGroupRequestTag] = None,
     ):
-        # The bandwidth in Kbps.
-        # 
-        # > This parameter is not yet available.
+        # The bandwidth value. Unit: Kbit/s.
+        # > This parameter is not available.
         self.bandwidth = bandwidth
-        # A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The \\`ClientToken\\` parameter value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+        # The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
         self.client_token = client_token
-        # The description of the replication pair-consistent group. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+        # The description of the consistent replication group. The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
         self.description = description
-        # The ID of the region where the disaster recovery site is located.
+        # The region ID of the disaster recovery site.
         # 
         # This parameter is required.
         self.destination_region_id = destination_region_id
-        # The ID of the zone where the disaster recovery site is located.
+        # The zone ID of the disaster recovery site.
         # 
         # This parameter is required.
         self.destination_zone_id = destination_zone_id
         # Specifies whether to enable replication time control (RTC). Valid values:
         # 
-        # - false: Disable RTC.
-        # 
-        # - true: Enable RTC.
+        # - false: Disables RTC.
+        # - true: Enables RTC.
         # 
         # Default value: false.
         # 
-        # > If you set this parameter to true, RTC is enabled for the replication pair-consistent group. RTC is also enabled for all asynchronous replication pairs that are added to the group.
+        # > If this parameter is set to true, RTC is enabled for the consistent replication group, and RTC is also enabled for all asynchronous replication pairs added to the group.
         self.enable_rtc = enable_rtc
-        # The name of the replication pair-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+        # The name of the consistent replication group. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
         self.group_name = group_name
-        # The recovery point objective (RPO) of the replication pair-consistent group, in seconds. The only supported value is 900.
+        # The recovery point objective (RPO) of the consistent replication group. Unit: seconds. Only 900 seconds is supported.
         self.rpo = rpo
-        # The ID of the region where the replication pair-consistent group resides. This is the same as the region of the production site.
+        # The region ID of the consistent replication group, which is the same as the region ID of the production site.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the resource group to which the replication pair-consistent group belongs.
+        # The ID of the resource group to which the consistent replication group belongs.
         self.resource_group_id = resource_group_id
-        # The ID of the zone where the production site is located.
+        # The zone ID of the production site.
         # 
         # This parameter is required.
         self.source_zone_id = source_zone_id
-        # The tags to add to the resource. You can add up to 20 tags.
+        # The list of tags. You can add up to 20 tags.
         self.tag = tag
 
     def validate(self):
@@ -166,9 +164,9 @@ class CreateDiskReplicaGroupRequestTag(DaraModel):
         key: str = None,
         value: str = None,
     ):
-        # The key of the tag.
+        # The tag key of the consistent replication group.
         self.key = key
-        # The value of the tag.
+        # The tag value of the consistent replication group.
         self.value = value
 
     def validate(self):

@@ -16,9 +16,9 @@ class ListTagResourcesResponseBody(DaraModel):
     ):
         # The token used to start the next query.
         self.next_token = next_token
-        # The ID of the request. The request ID is returned regardless of whether the call is successful.
+        # The request ID.
         self.request_id = request_id
-        # Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.
+        # The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
         self.tag_resources = tag_resources
 
     def validate(self):
@@ -69,13 +69,13 @@ class ListTagResourcesResponseBodyTagResources(DaraModel):
         tag_key: str = None,
         tag_value: str = None,
     ):
-        # The ID of the resource.
+        # The resource ID.
         self.resource_id = resource_id
-        # The type of the resource. Valid values:
+        # The resource type. Valid values:
         # 
-        # *   dedicatedblockstoragecluster: dedicated block storage cluster
-        # *   diskreplicapair: replication pair
-        # *   diskreplicagroup: replication pair-consistent group
+        # - dedicatedblockstoragecluster: dedicated block storage cluster.
+        # - diskreplicapair: asynchronous replication relationship.
+        # - diskreplicagroup: consistency replication group.
         self.resource_type = resource_type
         # The tag key of the resource.
         self.tag_key = tag_key
