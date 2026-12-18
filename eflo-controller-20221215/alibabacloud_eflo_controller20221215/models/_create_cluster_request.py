@@ -23,17 +23,17 @@ class CreateClusterRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.CreateClusterRequestTag] = None,
     ):
-        # The cluster description.
+        # The description of the cluster.
         self.cluster_description = cluster_description
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The cluster type.
+        # The type of the cluster.
         self.cluster_type = cluster_type
         # The components, which are software instances.
         self.components = components
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # Specifies whether to skip failed nodes. Default value: false.
+        # Specifies whether to skip failed node tasks. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
         # The network information.
         self.networks = networks
@@ -210,6 +210,7 @@ class CreateClusterRequestNodeGroups(DaraModel):
         login_password: str = None,
         machine_type: str = None,
         network_interface: List[main_models.CreateClusterRequestNodeGroupsNetworkInterface] = None,
+        network_options: main_models.CreateClusterRequestNodeGroupsNetworkOptions = None,
         node_group_description: str = None,
         node_group_name: str = None,
         nodes: List[main_models.CreateClusterRequestNodeGroupsNodes] = None,
@@ -233,20 +234,22 @@ class CreateClusterRequestNodeGroups(DaraModel):
         self.machine_type = machine_type
         # The network interface parameters.
         self.network_interface = network_interface
+        # The network property settings.
+        self.network_options = network_options
         # The description of the node group.
         self.node_group_description = node_group_description
         # The name of the node group.
         self.node_group_name = node_group_name
         # The list of nodes.
         self.nodes = nodes
-        # The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
+        # The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
         # Note: You cannot clear an existing role.
         self.ram_role_name = ram_role_name
         # The system cloud disk information.
         self.system_disk = system_disk
         # The custom executable shell script. The script must be encoded in Base64. The maximum size of the raw data is 16 KB.
         self.user_data = user_data
-        # Specifies whether to enable GPU virtualization and splitting.
+        # Specifies whether to enable GPU virtualization splitting.
         self.virtual_gpu_enabled = virtual_gpu_enabled
         # The zone ID.
         self.zone_id = zone_id
@@ -260,6 +263,8 @@ class CreateClusterRequestNodeGroups(DaraModel):
             for v1 in self.network_interface:
                  if v1:
                     v1.validate()
+        if self.network_options:
+            self.network_options.validate()
         if self.nodes:
             for v1 in self.nodes:
                  if v1:
@@ -296,6 +301,9 @@ class CreateClusterRequestNodeGroups(DaraModel):
         if self.network_interface is not None:
             for k1 in self.network_interface:
                 result['NetworkInterface'].append(k1.to_map() if k1 else None)
+
+        if self.network_options is not None:
+            result['NetworkOptions'] = self.network_options.to_map()
 
         if self.node_group_description is not None:
             result['NodeGroupDescription'] = self.node_group_description
@@ -354,6 +362,10 @@ class CreateClusterRequestNodeGroups(DaraModel):
                 temp_model = main_models.CreateClusterRequestNodeGroupsNetworkInterface()
                 self.network_interface.append(temp_model.from_map(k1))
 
+        if m.get('NetworkOptions') is not None:
+            temp_model = main_models.CreateClusterRequestNodeGroupsNetworkOptions()
+            self.network_options = temp_model.from_map(m.get('NetworkOptions'))
+
         if m.get('NodeGroupDescription') is not None:
             self.node_group_description = m.get('NodeGroupDescription')
 
@@ -393,34 +405,34 @@ class CreateClusterRequestNodeGroupsSystemDisk(DaraModel):
         performance_level: str = None,
         size: int = None,
     ):
-        # The cloud disk type. Valid values:
+        # The category of the cloud disk. Valid values:
         # 
-        # - cloud_essd: ESSD.
+        #  - cloud_essd: ESSD.
         self.category = category
         # Specifies whether to encrypt the system cloud disk. Valid values:
-        # - true: The system cloud disk is encrypted.
-        # - false: The system cloud disk is not encrypted.
+        # - true: Encrypt the system cloud disk.
+        # - false: Do not encrypt the system cloud disk.
         # 
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
         # 
         # > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
         self.encrypted = encrypted
         # The KMS key ID corresponding to the system cloud disk.
         # 
-        # If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+        # If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
         # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance level settings of the ESSD used as the system cloud disk. Valid values:
-        # - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
-        # - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
+        # When you create an ESSD as the system cloud disk, set the performance level of the cloud disk. Valid values:
+        # - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
+        # - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
         self.performance_level = performance_level
-        # The size of the cloud disk. Unit: GB.
+        # The size of the system cloud disk. Unit: GB.
         self.size = size
 
     def validate(self):
@@ -561,39 +573,39 @@ class CreateClusterRequestNodeGroupsNodesDataDisk(DaraModel):
         provisioned_iops: int = None,
         size: int = None,
     ):
-        # Specifies whether to enable I/O performance burst.
+        # Specifies whether to enable the burst feature (performance burst).
         self.bursting_enabled = bursting_enabled
-        # The cloud disk type.
+        # The category of the data cloud disk.
         self.category = category
         # Specifies whether to delete the data cloud disk when the node is unsubscribed.
         self.delete_with_node = delete_with_node
-        # The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+        # The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
         # 
-        # - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+        # - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
         # - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-        # - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-        # - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
-        # - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
-        # - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+        # - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+        # - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+        # - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+        # - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
         self.device = device
         # Specifies whether to encrypt the data cloud disk. Valid values:
-        # - true: The data cloud disk is encrypted.
-        # - false: The data cloud disk is not encrypted.
+        # - true: Encrypt the data cloud disk.
+        # - false: Do not encrypt the data cloud disk.
         # 
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
         self.encrypted = encrypted
         # The KMS key ID corresponding to the data cloud disk.
         # 
-        # If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+        # If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
         # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance parameter of the data cloud disk.
+        # The performance metric of the data cloud disk.
         self.performance_level = performance_level
         # The provisioned performance (IOPS). Valid values: 0 to 50000.
         self.provisioned_iops = provisioned_iops
@@ -668,6 +680,34 @@ class CreateClusterRequestNodeGroupsNodesDataDisk(DaraModel):
 
         return self
 
+class CreateClusterRequestNodeGroupsNetworkOptions(DaraModel):
+    def __init__(
+        self,
+        enable_jumbo_frame: bool = None,
+    ):
+        # The group-level jumbo frame settings. When the instance type supports jumbo frames, you can choose to enable or disable them. Nodes are scaled out according to the group-level jumbo frame settings. If not set for the group, the cluster-level jumbo frame configuration is used for scale-out. When the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames.
+        self.enable_jumbo_frame = enable_jumbo_frame
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enable_jumbo_frame is not None:
+            result['EnableJumboFrame'] = self.enable_jumbo_frame
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('EnableJumboFrame') is not None:
+            self.enable_jumbo_frame = m.get('EnableJumboFrame')
+
+        return self
+
 class CreateClusterRequestNodeGroupsNetworkInterface(DaraModel):
     def __init__(
         self,
@@ -675,11 +715,13 @@ class CreateClusterRequestNodeGroupsNetworkInterface(DaraModel):
         network_interface_type: str = None,
         queue_pair_number: int = None,
     ):
-        # The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
+        # The network interface traffic mode. Valid values:
+        # - Standard: Uses the TCP traffic mode (default).
+        # - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
         self.network_interface_traffic_mode = network_interface_traffic_mode
-        # The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).
+        # The type of elastic network interface (ENI). Valid values: Primary: primary network interface controller (NIC).
         self.network_interface_type = network_interface_type
-        # The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.
+        # The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call DescribeNodeType to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If this parameter is not specified, the primary network interface occupies the maximum number of queue pairs allowed for the instance type, which is 120.
         self.queue_pair_number = queue_pair_number
 
     def validate(self):
@@ -808,49 +850,49 @@ class CreateClusterRequestNodeGroupsHyperNodesDataDisk(DaraModel):
         provisioned_iops: int = None,
         size: int = None,
     ):
-        # Specifies whether to enable I/O performance burst.
+        # Specifies whether to enable the burst feature (performance burst).
         self.bursting_enabled = bursting_enabled
-        # The cloud disk type. Valid values:
+        # The category of the cloud disk. Valid values:
         # 
-        # - cloud_essd: ESSD.
+        #  - cloud_essd: ESSD.
         self.category = category
         # Specifies whether to delete the data cloud disk when the node is unsubscribed.
         self.delete_with_node = delete_with_node
-        # The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+        # The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
         # 
-        # - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+        # - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
         # - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-        # - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
-        # - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
-        # - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
-        # - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+        # - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+        # - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+        # - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+        # - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
         self.device = device
         # Specifies whether to encrypt the data cloud disk. Valid values:
-        # - true: The data cloud disk is encrypted.
-        # - false: The data cloud disk is not encrypted.
+        # - true: Encrypt the data cloud disk.
+        # - false: Do not encrypt the data cloud disk.
         # 
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+        # >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
         self.encrypted = encrypted
         # The KMS key ID corresponding to the data cloud disk.
         # 
-        # If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+        # If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
         # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance level settings of the ESSD used as the data cloud disk. Valid values:
-        # - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
-        # - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
-        # - PL2: The ESSD delivers up to 100,000 random read/write IOPS.
-        # - PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.
+        # When you create an ESSD as the data cloud disk, set the performance level of the cloud disk. Valid values:
+        # - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
+        # - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
+        # - PL2: The cloud disk can deliver up to 100,000 random read/write IOPS.
+        # - PL3: The cloud disk can deliver up to 1,000,000 random read/write IOPS.
         # 
         # Default value: PL1.
         self.performance_level = performance_level
-        # The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.
+        # The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.
         self.provisioned_iops = provisioned_iops
         # The size of the cloud disk. Unit: GiB.
         self.size = size
@@ -1036,7 +1078,7 @@ class CreateClusterRequestNetworksVpdInfo(DaraModel):
     ):
         # The VPC ID.
         self.vpd_id = vpd_id
-        # The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you specify only VpdId and omit this parameter, the API returns InvalidParameter.
+        # The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you provide only VpdId and omit this parameter, the API returns InvalidParameter.
         self.vpd_subnets = vpd_subnets
 
     def validate(self):
@@ -1076,17 +1118,17 @@ class CreateClusterRequestNetworksNewVpdInfo(DaraModel):
         vpd_cidr: str = None,
         vpd_subnets: List[main_models.CreateClusterRequestNetworksNewVpdInfoVpdSubnets] = None,
     ):
-        # The CEN ID.
+        # The Cloud Enterprise Network (CEN) ID.
         self.cen_id = cen_id
-        # The CIDR block of the cloud link.
+        # The cloud link CIDR block.
         self.cloud_link_cidr = cloud_link_cidr
         # The cloud link ID.
         self.cloud_link_id = cloud_link_id
-        # The VPC ID.
+        # The virtual private cloud (VPC).
         self.monitor_vpc_id = monitor_vpc_id
-        # The vSwitch ID.
+        # The vSwitch.
         self.monitor_vswitch_id = monitor_vswitch_id
-        # The CIDR block of the cluster.
+        # The cluster CIDR block.
         self.vpd_cidr = vpd_cidr
         # The cluster subnets.
         self.vpd_subnets = vpd_subnets
@@ -1162,7 +1204,7 @@ class CreateClusterRequestNetworksNewVpdInfoVpdSubnets(DaraModel):
         subnet_type: str = None,
         zone_id: str = None,
     ):
-        # The CIDR block of the subnet.
+        # The subnet CIDR block.
         self.subnet_cidr = subnet_cidr
         # The subnet type.
         self.subnet_type = subnet_type

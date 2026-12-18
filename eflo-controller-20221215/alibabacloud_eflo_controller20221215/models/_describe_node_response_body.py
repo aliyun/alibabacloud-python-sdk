@@ -22,6 +22,7 @@ class DescribeNodeResponseBody(DaraModel):
         image_id: str = None,
         image_name: str = None,
         machine_type: str = None,
+        network_options: main_models.DescribeNodeResponseBodyNetworkOptions = None,
         networks: List[main_models.DescribeNodeResponseBodyNetworks] = None,
         node_group_id: str = None,
         node_group_name: str = None,
@@ -39,11 +40,11 @@ class DescribeNodeResponseBody(DaraModel):
         self.cluster_id = cluster_id
         # The cluster name.
         self.cluster_name = cluster_name
-        # The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+        # The creation time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
         self.create_time = create_time
-        # The disk information.
+        # The list of disk information.
         self.disks = disks
-        # The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+        # The expiration time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
         self.expired_time = expired_time
         # Specifies whether file storage mounting is supported.
         self.file_system_mount_enabled = file_system_mount_enabled
@@ -59,6 +60,8 @@ class DescribeNodeResponseBody(DaraModel):
         self.image_name = image_name
         # The machine type.
         self.machine_type = machine_type
+        # The network property configuration.
+        self.network_options = network_options
         # The network information.
         self.networks = networks
         # The node group ID.
@@ -75,20 +78,7 @@ class DescribeNodeResponseBody(DaraModel):
         # - standard-v2
         # - standby-v2
         self.node_type = node_type
-        # The operating state of the node. Valid values:
-        # - Extending: scaling out
-        # - UnusedNodeStopped: unused node stopped
-        # - UnusedNodeStopping: stopping unused node
-        # - Unused: unused
-        # - Using: in use
-        # - ReleaseLocking: pending release
-        # - Operating: operating
-        # - ClusterNodeStopped: cluster node stopped
-        # - Cutting: scaling in
-        # - UnusedNodeRecovering: recovering unused node
-        # - ClusterNodeStopping: stopping cluster node
-        # - ClusterNodeRecovering: recovering cluster node
-        # - Replacing: replacing
+        # The operating state of the node.
         self.operating_state = operating_state
         # The request ID.
         self.request_id = request_id
@@ -96,7 +86,7 @@ class DescribeNodeResponseBody(DaraModel):
         self.resource_group_id = resource_group_id
         # The savings plan ID.
         self.savings_plan_id = savings_plan_id
-        # The unique identifier of the machine.
+        # The unique machine identifier.
         self.sn = sn
         # The user-defined script.
         self.user_data = user_data
@@ -108,6 +98,8 @@ class DescribeNodeResponseBody(DaraModel):
             for v1 in self.disks:
                  if v1:
                     v1.validate()
+        if self.network_options:
+            self.network_options.validate()
         if self.networks:
             for v1 in self.networks:
                  if v1:
@@ -155,6 +147,9 @@ class DescribeNodeResponseBody(DaraModel):
 
         if self.machine_type is not None:
             result['MachineType'] = self.machine_type
+
+        if self.network_options is not None:
+            result['NetworkOptions'] = self.network_options.to_map()
 
         result['Networks'] = []
         if self.networks is not None:
@@ -237,6 +232,10 @@ class DescribeNodeResponseBody(DaraModel):
         if m.get('MachineType') is not None:
             self.machine_type = m.get('MachineType')
 
+        if m.get('NetworkOptions') is not None:
+            temp_model = main_models.DescribeNodeResponseBodyNetworkOptions()
+            self.network_options = temp_model.from_map(m.get('NetworkOptions'))
+
         self.networks = []
         if m.get('Networks') is not None:
             for k1 in m.get('Networks'):
@@ -288,9 +287,9 @@ class DescribeNodeResponseBodyNetworks(DaraModel):
         v_switch_id: str = None,
         vpd_id: str = None,
     ):
-        # The NIC port information.
+        # The network interface port information.
         self.bond_name = bond_name
-        # The machine IP address.
+        # The IP address of the machine.
         self.ip = ip
         # The security group ID.
         self.security_group_id = security_group_id
@@ -351,6 +350,34 @@ class DescribeNodeResponseBodyNetworks(DaraModel):
 
         return self
 
+class DescribeNodeResponseBodyNetworkOptions(DaraModel):
+    def __init__(
+        self,
+        enable_jumbo_frame: bool = None,
+    ):
+        # Indicates whether jumbo frames are enabled for the node. If the instance type supports jumbo frames, true or false is returned. If the instance type does not support jumbo frames, false is returned. You can call UpdateNodeAttribute to modify the jumbo frame settings of the node. When jumbo frames are enabled, the MTU of the node changes to 8500. When jumbo frames are disabled, the MTU reverts to 1500. Currently, only specific instance types support jumbo frames. You can call ListMachineNetworkInfo to query supported instance types.
+        self.enable_jumbo_frame = enable_jumbo_frame
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.enable_jumbo_frame is not None:
+            result['EnableJumboFrame'] = self.enable_jumbo_frame
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('EnableJumboFrame') is not None:
+            self.enable_jumbo_frame = m.get('EnableJumboFrame')
+
+        return self
+
 class DescribeNodeResponseBodyDisks(DaraModel):
     def __init__(
         self,
@@ -364,7 +391,7 @@ class DescribeNodeResponseBodyDisks(DaraModel):
     ):
         # The disk category. Valid values:
         # 
-        # - cloud_essd: ESSD.
+        # - cloud_essd: ESSD cloud disk.
         self.category = category
         # The disk ID.
         self.disk_id = disk_id
@@ -375,19 +402,19 @@ class DescribeNodeResponseBodyDisks(DaraModel):
         # Default value: false.
         # 
         # 
-        # >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice>
+        # >Notice: When you create a cloud disk from an encrypted snapshot and use a shared encrypted image, you must specify the Encrypted request parameter as true for the cloud disk. This ensures that the created cloud disk uses the key of the user who receives the shared image.
         # 
-        # > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+        # > System cloud disk encryption during instance creation is not supported in active zones such as Hong Kong (China) Zone D and Singapore Zone A.
         self.encrypted = encrypted
-        # The KMS key ID of the system cloud disk.
+        # The KMS key ID for the system cloud disk.
         # 
-        # If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-        # - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+        # If the Encrypted Settings parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+        # - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
         # - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-        # - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+        # - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
         # - In other cases, the service key is used by default.
         self.kmskey_id = kmskey_id
-        # The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+        # When you create an ESSD (standard SSD) cloud disk as the system cloud disk, set the performance level of the cloud disk. Valid values:
         # - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
         # - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
         self.performance_level = performance_level

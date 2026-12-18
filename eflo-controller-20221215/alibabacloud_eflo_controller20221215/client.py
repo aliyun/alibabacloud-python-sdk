@@ -5472,6 +5472,108 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.untag_resources_with_options_async(request, runtime)
 
+    def update_node_attribute_with_options(
+        self,
+        tmp_req: main_models.UpdateNodeAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNodeAttributeResponse:
+        tmp_req.validate()
+        request = main_models.UpdateNodeAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.network_options):
+            request.network_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.network_options, 'NetworkOptions', 'json')
+        if not DaraCore.is_null(tmp_req.node_ids):
+            request.node_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.node_ids, 'NodeIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.ignore_failed_node_tasks):
+            query['IgnoreFailedNodeTasks'] = request.ignore_failed_node_tasks
+        body = {}
+        if not DaraCore.is_null(request.key_pair_name):
+            body['KeyPairName'] = request.key_pair_name
+        if not DaraCore.is_null(request.login_password):
+            body['LoginPassword'] = request.login_password
+        if not DaraCore.is_null(request.network_options_shrink):
+            body['NetworkOptions'] = request.network_options_shrink
+        if not DaraCore.is_null(request.node_ids_shrink):
+            body['NodeIds'] = request.node_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNodeAttribute',
+            version = '2022-12-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNodeAttributeResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_node_attribute_with_options_async(
+        self,
+        tmp_req: main_models.UpdateNodeAttributeRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateNodeAttributeResponse:
+        tmp_req.validate()
+        request = main_models.UpdateNodeAttributeShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.network_options):
+            request.network_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.network_options, 'NetworkOptions', 'json')
+        if not DaraCore.is_null(tmp_req.node_ids):
+            request.node_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.node_ids, 'NodeIds', 'json')
+        query = {}
+        if not DaraCore.is_null(request.ignore_failed_node_tasks):
+            query['IgnoreFailedNodeTasks'] = request.ignore_failed_node_tasks
+        body = {}
+        if not DaraCore.is_null(request.key_pair_name):
+            body['KeyPairName'] = request.key_pair_name
+        if not DaraCore.is_null(request.login_password):
+            body['LoginPassword'] = request.login_password
+        if not DaraCore.is_null(request.network_options_shrink):
+            body['NetworkOptions'] = request.network_options_shrink
+        if not DaraCore.is_null(request.node_ids_shrink):
+            body['NodeIds'] = request.node_ids_shrink
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query),
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateNodeAttribute',
+            version = '2022-12-15',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateNodeAttributeResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_node_attribute(
+        self,
+        request: main_models.UpdateNodeAttributeRequest,
+    ) -> main_models.UpdateNodeAttributeResponse:
+        runtime = RuntimeOptions()
+        return self.update_node_attribute_with_options(request, runtime)
+
+    async def update_node_attribute_async(
+        self,
+        request: main_models.UpdateNodeAttributeRequest,
+    ) -> main_models.UpdateNodeAttributeResponse:
+        runtime = RuntimeOptions()
+        return await self.update_node_attribute_with_options_async(request, runtime)
+
     def update_node_group_with_options(
         self,
         tmp_req: main_models.UpdateNodeGroupRequest,
@@ -5480,6 +5582,8 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.UpdateNodeGroupShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.network_options):
+            request.network_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.network_options, 'NetworkOptions', 'json')
         if not DaraCore.is_null(tmp_req.system_disk):
             request.system_disk_shrink = Utils.array_to_string_with_specified_style(tmp_req.system_disk, 'SystemDisk', 'json')
         body = {}
@@ -5491,6 +5595,8 @@ class Client(OpenApiClient):
             body['KeyPairName'] = request.key_pair_name
         if not DaraCore.is_null(request.login_password):
             body['LoginPassword'] = request.login_password
+        if not DaraCore.is_null(request.network_options_shrink):
+            body['NetworkOptions'] = request.network_options_shrink
         if not DaraCore.is_null(request.new_node_group_name):
             body['NewNodeGroupName'] = request.new_node_group_name
         if not DaraCore.is_null(request.node_group_id):
@@ -5528,6 +5634,8 @@ class Client(OpenApiClient):
         tmp_req.validate()
         request = main_models.UpdateNodeGroupShrinkRequest()
         Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.network_options):
+            request.network_options_shrink = Utils.array_to_string_with_specified_style(tmp_req.network_options, 'NetworkOptions', 'json')
         if not DaraCore.is_null(tmp_req.system_disk):
             request.system_disk_shrink = Utils.array_to_string_with_specified_style(tmp_req.system_disk, 'SystemDisk', 'json')
         body = {}
@@ -5539,6 +5647,8 @@ class Client(OpenApiClient):
             body['KeyPairName'] = request.key_pair_name
         if not DaraCore.is_null(request.login_password):
             body['LoginPassword'] = request.login_password
+        if not DaraCore.is_null(request.network_options_shrink):
+            body['NetworkOptions'] = request.network_options_shrink
         if not DaraCore.is_null(request.new_node_group_name):
             body['NewNodeGroupName'] = request.new_node_group_name
         if not DaraCore.is_null(request.node_group_id):

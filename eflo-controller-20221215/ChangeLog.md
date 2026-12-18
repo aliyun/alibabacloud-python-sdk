@@ -1,3 +1,12 @@
+2026-12-18 Version: 3.3.0
+- Support API UpdateNodeAttribute.
+- Update API CreateCluster: add request parameters NodeGroups.$.NetworkOptions.
+- Update API CreateNodeGroup: add request parameters NodeGroup.NetworkOptions.
+- Update API DescribeNode: add response parameters Body.NetworkOptions.
+- Update API DescribeNodeGroup: add response parameters Body.NetworkOptions.
+- Update API UpdateNodeGroup: add request parameters NetworkOptions.
+
+
 2026-12-16 Version: 3.2.4
 - Update API CreateCluster: add request parameters NodeGroups.$.NetworkInterface.
 - Update API CreateNodeGroup: add request parameters NodeGroup.NetworkInterface.

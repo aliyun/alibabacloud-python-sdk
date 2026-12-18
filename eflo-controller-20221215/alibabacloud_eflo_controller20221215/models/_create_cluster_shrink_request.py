@@ -23,17 +23,17 @@ class CreateClusterShrinkRequest(DaraModel):
         resource_group_id: str = None,
         tag: List[main_models.CreateClusterShrinkRequestTag] = None,
     ):
-        # The cluster description.
+        # The description of the cluster.
         self.cluster_description = cluster_description
-        # The cluster name.
+        # The name of the cluster.
         self.cluster_name = cluster_name
-        # The cluster type.
+        # The type of the cluster.
         self.cluster_type = cluster_type
         # The components, which are software instances.
         self.components_shrink = components_shrink
         # The cluster number.
         self.hpn_zone = hpn_zone
-        # Specifies whether to skip failed nodes. Default value: false.
+        # Specifies whether to skip failed node tasks. Default value: false.
         self.ignore_failed_node_tasks = ignore_failed_node_tasks
         # The network information.
         self.networks_shrink = networks_shrink

@@ -216,6 +216,10 @@ from ._tag_resources_response import TagResourcesResponse
 from ._untag_resources_request import UntagResourcesRequest
 from ._untag_resources_response_body import UntagResourcesResponseBody
 from ._untag_resources_response import UntagResourcesResponse
+from ._update_node_attribute_request import UpdateNodeAttributeRequest
+from ._update_node_attribute_shrink_request import UpdateNodeAttributeShrinkRequest
+from ._update_node_attribute_response_body import UpdateNodeAttributeResponseBody
+from ._update_node_attribute_response import UpdateNodeAttributeResponse
 from ._update_node_group_request import UpdateNodeGroupRequest
 from ._update_node_group_shrink_request import UpdateNodeGroupShrinkRequest
 from ._update_node_group_response_body import UpdateNodeGroupResponseBody
@@ -237,6 +241,7 @@ from ._create_cluster_request import CreateClusterRequestNetworks
 from ._create_cluster_request import CreateClusterRequestNodeGroupsHyperNodesDataDisk
 from ._create_cluster_request import CreateClusterRequestNodeGroupsHyperNodes
 from ._create_cluster_request import CreateClusterRequestNodeGroupsNetworkInterface
+from ._create_cluster_request import CreateClusterRequestNodeGroupsNetworkOptions
 from ._create_cluster_request import CreateClusterRequestNodeGroupsNodesDataDisk
 from ._create_cluster_request import CreateClusterRequestNodeGroupsNodes
 from ._create_cluster_request import CreateClusterRequestNodeGroupsSystemDisk
@@ -254,6 +259,7 @@ from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTestCl
 from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTestServers
 from ._create_net_test_task_request import CreateNetTestTaskRequestTrafficTest
 from ._create_node_group_request import CreateNodeGroupRequestNodeGroupNetworkInterface
+from ._create_node_group_request import CreateNodeGroupRequestNodeGroupNetworkOptions
 from ._create_node_group_request import CreateNodeGroupRequestNodeGroupSystemDisk
 from ._create_node_group_request import CreateNodeGroupRequestNodeGroup
 from ._create_vsc_request import CreateVscRequestTag
@@ -274,8 +280,10 @@ from ._describe_net_test_result_response_body import DescribeNetTestResultRespon
 from ._describe_net_test_result_response_body import DescribeNetTestResultResponseBodyTrafficTestServers
 from ._describe_net_test_result_response_body import DescribeNetTestResultResponseBodyTrafficTest
 from ._describe_node_response_body import DescribeNodeResponseBodyDisks
+from ._describe_node_response_body import DescribeNodeResponseBodyNetworkOptions
 from ._describe_node_response_body import DescribeNodeResponseBodyNetworks
 from ._describe_node_group_response_body import DescribeNodeGroupResponseBodyNetworkInterface
+from ._describe_node_group_response_body import DescribeNodeGroupResponseBodyNetworkOptions
 from ._describe_node_group_response_body import DescribeNodeGroupResponseBodySystemDisk
 from ._describe_node_group_refresh_task_response_body import DescribeNodeGroupRefreshTaskResponseBodyNodesPropertyDrifts
 from ._describe_node_group_refresh_task_response_body import DescribeNodeGroupRefreshTaskResponseBodyNodes
@@ -360,6 +368,8 @@ from ._shrink_cluster_request import ShrinkClusterRequestNodeGroupsHyperNodes
 from ._shrink_cluster_request import ShrinkClusterRequestNodeGroupsNodes
 from ._shrink_cluster_request import ShrinkClusterRequestNodeGroups
 from ._tag_resources_request import TagResourcesRequestTag
+from ._update_node_attribute_request import UpdateNodeAttributeRequestNetworkOptions
+from ._update_node_group_request import UpdateNodeGroupRequestNetworkOptions
 from ._update_node_group_request import UpdateNodeGroupRequestSystemDisk
 
 __all__ = [
@@ -577,6 +587,10 @@ __all__ = [
     UntagResourcesRequest,
     UntagResourcesResponseBody,
     UntagResourcesResponse,
+    UpdateNodeAttributeRequest,
+    UpdateNodeAttributeShrinkRequest,
+    UpdateNodeAttributeResponseBody,
+    UpdateNodeAttributeResponse,
     UpdateNodeGroupRequest,
     UpdateNodeGroupShrinkRequest,
     UpdateNodeGroupResponseBody,
@@ -598,6 +612,7 @@ __all__ = [
     CreateClusterRequestNodeGroupsHyperNodesDataDisk,
     CreateClusterRequestNodeGroupsHyperNodes,
     CreateClusterRequestNodeGroupsNetworkInterface,
+    CreateClusterRequestNodeGroupsNetworkOptions,
     CreateClusterRequestNodeGroupsNodesDataDisk,
     CreateClusterRequestNodeGroupsNodes,
     CreateClusterRequestNodeGroupsSystemDisk,
@@ -615,6 +630,7 @@ __all__ = [
     CreateNetTestTaskRequestTrafficTestServers,
     CreateNetTestTaskRequestTrafficTest,
     CreateNodeGroupRequestNodeGroupNetworkInterface,
+    CreateNodeGroupRequestNodeGroupNetworkOptions,
     CreateNodeGroupRequestNodeGroupSystemDisk,
     CreateNodeGroupRequestNodeGroup,
     CreateVscRequestTag,
@@ -635,8 +651,10 @@ __all__ = [
     DescribeNetTestResultResponseBodyTrafficTestServers,
     DescribeNetTestResultResponseBodyTrafficTest,
     DescribeNodeResponseBodyDisks,
+    DescribeNodeResponseBodyNetworkOptions,
     DescribeNodeResponseBodyNetworks,
     DescribeNodeGroupResponseBodyNetworkInterface,
+    DescribeNodeGroupResponseBodyNetworkOptions,
     DescribeNodeGroupResponseBodySystemDisk,
     DescribeNodeGroupRefreshTaskResponseBodyNodesPropertyDrifts,
     DescribeNodeGroupRefreshTaskResponseBodyNodes,
@@ -721,5 +739,7 @@ __all__ = [
     ShrinkClusterRequestNodeGroupsNodes,
     ShrinkClusterRequestNodeGroups,
     TagResourcesRequestTag,
+    UpdateNodeAttributeRequestNetworkOptions,
+    UpdateNodeGroupRequestNetworkOptions,
     UpdateNodeGroupRequestSystemDisk
 ]
