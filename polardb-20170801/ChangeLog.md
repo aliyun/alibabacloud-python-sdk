@@ -1,3 +1,10 @@
+2026-12-18 Version: 9.8.2
+- Update API CreateNetworkChannel: add request parameters EndpointId.
+- Update API CreateNetworkChannel: add request parameters RebuildIfExists.
+- Update API DescribeNetworkChannel: add response parameters Body.ChannelInfos.$.ChannelStatus.
+- Update API DescribeNetworkChannel: add response parameters Body.ChannelInfos.$.EndpointId.
+
+
 2026-12-16 Version: 9.8.1
 - Update API CreateBatchConsumer: add request parameters ExpireTime.
 - Update API CreateBatchConsumer: add request parameters Points.

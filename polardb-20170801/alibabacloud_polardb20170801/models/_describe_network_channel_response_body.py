@@ -56,7 +56,9 @@ class DescribeNetworkChannelResponseBodyChannelInfos(DaraModel):
     def __init__(
         self,
         channel_name: str = None,
+        channel_status: str = None,
         dbcluster_id: str = None,
+        endpoint_id: str = None,
         eni_id: str = None,
         notes: str = None,
         region_id: str = None,
@@ -68,15 +70,21 @@ class DescribeNetworkChannelResponseBodyChannelInfos(DaraModel):
     ):
         # The channel name.
         self.channel_name = channel_name
-        # The source instance name.
+        # The channel status. Valid values:
+        # - Active: Available.
+        # - NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.
+        self.channel_status = channel_status
+        # The name of the source instance.
         self.dbcluster_id = dbcluster_id
-        # The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.
+        # The ID of the reverse endpoint anchored by the reverse access link of the network channel.
+        self.endpoint_id = endpoint_id
+        # The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.
         self.eni_id = eni_id
         # The remarks.
         self.notes = notes
         # The region ID.
         self.region_id = region_id
-        # The target instance name.
+        # The name of the target instance.
         self.target_dbcluster_id = target_dbcluster_id
         # The IP address of the target instance.
         self.target_ip = target_ip
@@ -98,8 +106,14 @@ class DescribeNetworkChannelResponseBodyChannelInfos(DaraModel):
         if self.channel_name is not None:
             result['ChannelName'] = self.channel_name
 
+        if self.channel_status is not None:
+            result['ChannelStatus'] = self.channel_status
+
         if self.dbcluster_id is not None:
             result['DBClusterId'] = self.dbcluster_id
+
+        if self.endpoint_id is not None:
+            result['EndpointId'] = self.endpoint_id
 
         if self.eni_id is not None:
             result['EniId'] = self.eni_id
@@ -132,8 +146,14 @@ class DescribeNetworkChannelResponseBodyChannelInfos(DaraModel):
         if m.get('ChannelName') is not None:
             self.channel_name = m.get('ChannelName')
 
+        if m.get('ChannelStatus') is not None:
+            self.channel_status = m.get('ChannelStatus')
+
         if m.get('DBClusterId') is not None:
             self.dbcluster_id = m.get('DBClusterId')
+
+        if m.get('EndpointId') is not None:
+            self.endpoint_id = m.get('EndpointId')
 
         if m.get('EniId') is not None:
             self.eni_id = m.get('EniId')

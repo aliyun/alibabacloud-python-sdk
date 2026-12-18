@@ -16,29 +16,37 @@ class DescribeDBProxyPerformanceRequest(DaraModel):
         start_time: str = None,
         type: str = None,
     ):
-        # The ID of cluster.
+        # The cluster ID.
         # 
         # This parameter is required.
         self.dbcluster_id = dbcluster_id
-        # The ID of the endpoint.
+        # The ID of the PolarProxy endpoint. You can query cluster endpoints and custom endpoints, but not primary endpoints. If you do not specify this parameter, the cluster endpoint is queried by default.
         self.dbendpoint_id = dbendpoint_id
-        # The ID of the node in the cluster. This parameter can be used to query the performance metrics of PolarProxy on different nodes. The following metrics are supported: PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.
+        # The ID of the database node. This parameter is used to query the metrics of PolarProxy on different database nodes. Supported metrics include PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.
         self.dbnode_id = dbnode_id
-        # The end of the time range to query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
+        # The end time of the query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The interval at which performance data is collected. Valid values: 5, 30, 60, 600, 1800, 3600, 86400, in seconds.
+        # The data granularity. Valid values:
+        # 
+        # - 5
+        # - 30
+        # - 60
+        # - 600
+        # - 1800
+        # - 3600
+        # - 86400
         self.interval = interval
-        # The performance metrics that you want to query. Separate multiple indicators with commas (,). For more information, see [Performance parameters](https://help.aliyun.com/document_detail/141787.html).
+        # The performance metrics to query. Separate multiple values with commas (,). For more information about the parameters, see [Performance metrics](https://help.aliyun.com/document_detail/141787.html).
         # 
         # This parameter is required.
         self.key = key
-        # The beginning of the time range to query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
+        # The start time of the query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # Special metric. Set the value to tair, which indicates the PolarTair architecture.
+        # The special metric. Currently, only tair (PolarTair architecture) is supported.
         self.type = type
 
     def validate(self):

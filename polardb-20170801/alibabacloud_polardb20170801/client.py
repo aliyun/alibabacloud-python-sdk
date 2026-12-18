@@ -8812,12 +8812,16 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.endpoint_id):
+            query['EndpointId'] = request.endpoint_id
         if not DaraCore.is_null(request.notes):
             query['Notes'] = request.notes
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.rebuild_if_exists):
+            query['RebuildIfExists'] = request.rebuild_if_exists
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
@@ -8868,12 +8872,16 @@ class Client(OpenApiClient):
             query['ClientToken'] = request.client_token
         if not DaraCore.is_null(request.dbcluster_id):
             query['DBClusterId'] = request.dbcluster_id
+        if not DaraCore.is_null(request.endpoint_id):
+            query['EndpointId'] = request.endpoint_id
         if not DaraCore.is_null(request.notes):
             query['Notes'] = request.notes
         if not DaraCore.is_null(request.owner_account):
             query['OwnerAccount'] = request.owner_account
         if not DaraCore.is_null(request.owner_id):
             query['OwnerId'] = request.owner_id
+        if not DaraCore.is_null(request.rebuild_if_exists):
+            query['RebuildIfExists'] = request.rebuild_if_exists
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
         if not DaraCore.is_null(request.resource_group_id):
