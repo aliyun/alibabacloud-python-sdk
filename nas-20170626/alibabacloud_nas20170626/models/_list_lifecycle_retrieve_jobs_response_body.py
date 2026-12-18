@@ -16,7 +16,7 @@ class ListLifecycleRetrieveJobsResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The collection of data retrieval task information.
+        # The collection of data retrieval tasks.
         self.lifecycle_retrieve_jobs = lifecycle_retrieve_jobs
         # The page number.
         self.page_number = page_number
@@ -94,11 +94,11 @@ class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs(DaraModel):
     ):
         # The time when the task was created.
         # 
-        # The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+        # The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
         self.create_time = create_time
         # The total number of files read during the execution of the data retrieval task.
         self.discovered_file_count = discovered_file_count
-        # The ID of the file system.
+        # The file system ID.
         self.file_system_id = file_system_id
         # The ID of the data retrieval task.
         self.job_id = job_id
@@ -118,7 +118,7 @@ class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs(DaraModel):
         self.storage_type = storage_type
         # The time when the task was updated.
         # 
-        # The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+        # The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
         self.update_time = update_time
 
     def validate(self):

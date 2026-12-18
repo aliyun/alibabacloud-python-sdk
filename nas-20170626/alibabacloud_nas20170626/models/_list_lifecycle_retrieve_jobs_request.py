@@ -13,7 +13,7 @@ class ListLifecycleRetrieveJobsRequest(DaraModel):
         status: str = None,
         storage_type: str = None,
     ):
-        # The ID of the file system.
+        # The file system ID.
         self.file_system_id = file_system_id
         # The page number.
         # 
@@ -34,7 +34,6 @@ class ListLifecycleRetrieveJobsRequest(DaraModel):
         # The tiered storage type. Valid values:
         # - InfrequentAccess: IA storage class.
         # - Archive: Archive storage class.
-        # 
         # > If StorageType is not specified, data retrieval tasks of all storage types are returned.
         self.storage_type = storage_type
 

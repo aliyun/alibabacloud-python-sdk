@@ -143,6 +143,9 @@ from ._delete_ldapconfig_response import DeleteLDAPConfigResponse
 from ._delete_lifecycle_policy_request import DeleteLifecyclePolicyRequest
 from ._delete_lifecycle_policy_response_body import DeleteLifecyclePolicyResponseBody
 from ._delete_lifecycle_policy_response import DeleteLifecyclePolicyResponse
+from ._delete_lifecycle_retrieve_job_request import DeleteLifecycleRetrieveJobRequest
+from ._delete_lifecycle_retrieve_job_response_body import DeleteLifecycleRetrieveJobResponseBody
+from ._delete_lifecycle_retrieve_job_response import DeleteLifecycleRetrieveJobResponse
 from ._delete_log_analysis_request import DeleteLogAnalysisRequest
 from ._delete_log_analysis_response_body import DeleteLogAnalysisResponseBody
 from ._delete_log_analysis_response import DeleteLogAnalysisResponse
@@ -761,6 +764,9 @@ __all__ = [
     DeleteLifecyclePolicyRequest,
     DeleteLifecyclePolicyResponseBody,
     DeleteLifecyclePolicyResponse,
+    DeleteLifecycleRetrieveJobRequest,
+    DeleteLifecycleRetrieveJobResponseBody,
+    DeleteLifecycleRetrieveJobResponse,
     DeleteLogAnalysisRequest,
     DeleteLogAnalysisResponseBody,
     DeleteLogAnalysisResponse,

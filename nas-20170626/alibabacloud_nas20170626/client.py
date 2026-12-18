@@ -4168,6 +4168,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_lifecycle_policy_with_options_async(request, runtime)
 
+    def delete_lifecycle_retrieve_job_with_options(
+        self,
+        request: main_models.DeleteLifecycleRetrieveJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLifecycleRetrieveJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLifecycleRetrieveJob',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLifecycleRetrieveJobResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_lifecycle_retrieve_job_with_options_async(
+        self,
+        request: main_models.DeleteLifecycleRetrieveJobRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteLifecycleRetrieveJobResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.file_system_id):
+            query['FileSystemId'] = request.file_system_id
+        if not DaraCore.is_null(request.job_id):
+            query['JobId'] = request.job_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteLifecycleRetrieveJob',
+            version = '2017-06-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteLifecycleRetrieveJobResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_lifecycle_retrieve_job(
+        self,
+        request: main_models.DeleteLifecycleRetrieveJobRequest,
+    ) -> main_models.DeleteLifecycleRetrieveJobResponse:
+        runtime = RuntimeOptions()
+        return self.delete_lifecycle_retrieve_job_with_options(request, runtime)
+
+    async def delete_lifecycle_retrieve_job_async(
+        self,
+        request: main_models.DeleteLifecycleRetrieveJobRequest,
+    ) -> main_models.DeleteLifecycleRetrieveJobResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_lifecycle_retrieve_job_with_options_async(request, runtime)
+
     def delete_log_analysis_with_options(
         self,
         request: main_models.DeleteLogAnalysisRequest,

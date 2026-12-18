@@ -1,3 +1,7 @@
+2026-12-18 Version: 3.9.0
+- Support API DeleteLifecycleRetrieveJob.
+
+
 2026-12-07 Version: 3.8.1
 - Update API CancelLifecycleRetrieveJob: add request parameters FileSystemId.
 - Update API CreateFileSystem: add request parameters ReadCacheCapacity.
