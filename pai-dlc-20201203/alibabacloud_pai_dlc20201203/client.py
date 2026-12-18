@@ -130,6 +130,8 @@ class Client(OpenApiClient):
             body['Options'] = request.options
         if not DaraCore.is_null(request.priority):
             body['Priority'] = request.priority
+        if not DaraCore.is_null(request.profile_spec):
+            body['ProfileSpec'] = request.profile_spec
         if not DaraCore.is_null(request.resource_id):
             body['ResourceId'] = request.resource_id
         if not DaraCore.is_null(request.scheduling_strategy):
@@ -212,6 +214,8 @@ class Client(OpenApiClient):
             body['Options'] = request.options
         if not DaraCore.is_null(request.priority):
             body['Priority'] = request.priority
+        if not DaraCore.is_null(request.profile_spec):
+            body['ProfileSpec'] = request.profile_spec
         if not DaraCore.is_null(request.resource_id):
             body['ResourceId'] = request.resource_id
         if not DaraCore.is_null(request.scheduling_strategy):

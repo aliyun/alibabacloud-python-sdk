@@ -61,6 +61,7 @@ from ._pai_dashboard_pod_resources import PaiDashboardPodResources
 from ._pod_item import PodItem
 from ._pod_metric import PodMetric
 from ._pod_network_interface import PodNetworkInterface
+from ._profile_spec import ProfileSpec
 from ._quota import Quota
 from ._quota_config import QuotaConfig
 from ._quota_detail import QuotaDetail
@@ -314,15 +315,23 @@ from ._lifecycle import LifecyclePostStartExec
 from ._lifecycle import LifecyclePostStart
 from ._lifecycle import LifecyclePreStopExec
 from ._lifecycle import LifecyclePreStop
+from ._profile_spec import ProfileSpecModulesParams
+from ._profile_spec import ProfileSpecModules
 from ._create_job_request import CreateJobRequestCodeSource
 from ._create_job_request import CreateJobRequestCustomEnvs
 from ._create_job_request import CreateJobRequestDataSources
+from ._create_job_request import CreateJobRequestProfileSpecModulesParams
+from ._create_job_request import CreateJobRequestProfileSpecModules
+from ._create_job_request import CreateJobRequestProfileSpec
 from ._create_job_request import CreateJobRequestUserVpc
 from ._get_job_response_body import GetJobResponseBodyCodeSource
 from ._get_job_response_body import GetJobResponseBodyCustomEnvs
 from ._get_job_response_body import GetJobResponseBodyDataSources
 from ._get_job_response_body import GetJobResponseBodyPodsHistoryPods
 from ._get_job_response_body import GetJobResponseBodyPods
+from ._get_job_response_body import GetJobResponseBodyProfileSpecModulesParams
+from ._get_job_response_body import GetJobResponseBodyProfileSpecModules
+from ._get_job_response_body import GetJobResponseBodyProfileSpec
 from ._get_job_response_body import GetJobResponseBodyRestartRecordDetailErrorInfoList
 from ._get_job_response_body import GetJobResponseBodyRestartRecord
 from ._get_job_response_body import GetJobResponseBodyUserVpc
@@ -392,6 +401,7 @@ __all__ = [
     PodItem,
     PodMetric,
     PodNetworkInterface,
+    ProfileSpec,
     Quota,
     QuotaConfig,
     QuotaDetail,
@@ -645,15 +655,23 @@ __all__ = [
     LifecyclePostStart,
     LifecyclePreStopExec,
     LifecyclePreStop,
+    ProfileSpecModulesParams,
+    ProfileSpecModules,
     CreateJobRequestCodeSource,
     CreateJobRequestCustomEnvs,
     CreateJobRequestDataSources,
+    CreateJobRequestProfileSpecModulesParams,
+    CreateJobRequestProfileSpecModules,
+    CreateJobRequestProfileSpec,
     CreateJobRequestUserVpc,
     GetJobResponseBodyCodeSource,
     GetJobResponseBodyCustomEnvs,
     GetJobResponseBodyDataSources,
     GetJobResponseBodyPodsHistoryPods,
     GetJobResponseBodyPods,
+    GetJobResponseBodyProfileSpecModulesParams,
+    GetJobResponseBodyProfileSpecModules,
+    GetJobResponseBodyProfileSpec,
     GetJobResponseBodyRestartRecordDetailErrorInfoList,
     GetJobResponseBodyRestartRecord,
     GetJobResponseBodyUserVpc,

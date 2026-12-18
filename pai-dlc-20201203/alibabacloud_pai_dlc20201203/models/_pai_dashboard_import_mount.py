@@ -12,20 +12,26 @@ class PaiDashboardImportMount(DaraModel):
         data_source_version: str = None,
         id: str = None,
         mount_path: str = None,
+        role_arn: str = None,
         source_sub_path: str = None,
+        uri: str = None,
     ):
         # The dataset ID of the current workspace.
         self.data_source_id = data_source_id
-        # The dataset type.
+        # The storage type.
         self.data_source_type = data_source_type
         # The dataset version.
         self.data_source_version = data_source_version
-        # The container mount ID.
+        # The container mount identifier.
         self.id = id
-        # The platform-assigned read-only container path.
+        # The read-only container path assigned by the platform.
         self.mount_path = mount_path
+        # The RAM role ARN used for OSS mounting.
+        self.role_arn = role_arn
         # The subdirectory relative to the dataset root directory.
         self.source_sub_path = source_sub_path
+        # The direct mount URI of the read-only import directory.
+        self.uri = uri
 
     def validate(self):
         pass
@@ -50,8 +56,14 @@ class PaiDashboardImportMount(DaraModel):
         if self.mount_path is not None:
             result['MountPath'] = self.mount_path
 
+        if self.role_arn is not None:
+            result['RoleArn'] = self.role_arn
+
         if self.source_sub_path is not None:
             result['SourceSubPath'] = self.source_sub_path
+
+        if self.uri is not None:
+            result['Uri'] = self.uri
 
         return result
 
@@ -72,8 +84,14 @@ class PaiDashboardImportMount(DaraModel):
         if m.get('MountPath') is not None:
             self.mount_path = m.get('MountPath')
 
+        if m.get('RoleArn') is not None:
+            self.role_arn = m.get('RoleArn')
+
         if m.get('SourceSubPath') is not None:
             self.source_sub_path = m.get('SourceSubPath')
+
+        if m.get('Uri') is not None:
+            self.uri = m.get('Uri')
 
         return self
 

@@ -10,18 +10,22 @@ class PaiDashboardImportMountInput(DaraModel):
         data_source_id: str = None,
         data_source_version: str = None,
         id: str = None,
+        role_arn: str = None,
         source_sub_path: str = None,
+        uri: str = None,
     ):
-        # The dataset ID of the current workspace.
-        # 
-        # This parameter is required.
+        # This parameter is mutually exclusive with Uri.
         self.data_source_id = data_source_id
-        # The dataset version.
+        # This parameter applies only to DataSourceId.
         self.data_source_version = data_source_version
-        # A 12-character lowercase hexadecimal string. It can be omitted. Use a new identifier when changing the dataset, version, or subdirectory.
+        # The 12-character lowercase hexadecimal string. This parameter is optional. Use a new identifier when you change the source, version, subdirectory, or role.
         self.id = id
-        # If omitted, the entire dataset directory is mounted.
+        # This parameter applies only to OSS dataset IDs or oss:// inline mount addresses. Specify an authorized role within the same account. This parameter is required if the workspace policy requires you to specify a role.
+        self.role_arn = role_arn
+        # This parameter applies only to DataSourceId. If this parameter is omitted, the entire dataset directory is mounted.
         self.source_sub_path = source_sub_path
+        # This parameter is mutually exclusive with DataSourceId. Supported URI schemes include nas://, oss://, cpfs://, and bmcpfs://. Include the directory in the URI. Do not include keys, signatures, or query parameters.
+        self.uri = uri
 
     def validate(self):
         pass
@@ -40,8 +44,14 @@ class PaiDashboardImportMountInput(DaraModel):
         if self.id is not None:
             result['Id'] = self.id
 
+        if self.role_arn is not None:
+            result['RoleArn'] = self.role_arn
+
         if self.source_sub_path is not None:
             result['SourceSubPath'] = self.source_sub_path
+
+        if self.uri is not None:
+            result['Uri'] = self.uri
 
         return result
 
@@ -56,8 +66,14 @@ class PaiDashboardImportMountInput(DaraModel):
         if m.get('Id') is not None:
             self.id = m.get('Id')
 
+        if m.get('RoleArn') is not None:
+            self.role_arn = m.get('RoleArn')
+
         if m.get('SourceSubPath') is not None:
             self.source_sub_path = m.get('SourceSubPath')
+
+        if m.get('Uri') is not None:
+            self.uri = m.get('Uri')
 
         return self
 

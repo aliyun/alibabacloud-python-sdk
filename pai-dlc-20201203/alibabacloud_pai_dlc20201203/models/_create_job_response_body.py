@@ -10,9 +10,9 @@ class CreateJobResponseBody(DaraModel):
         job_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the job created by this request.
+        # The ID of the job created by this call.
         self.job_id = job_id
-        # The ID of the request, which is used for diagnostics and troubleshooting.
+        # The ID of the request, which can be used for troubleshooting and support.
         self.request_id = request_id
 
     def validate(self):

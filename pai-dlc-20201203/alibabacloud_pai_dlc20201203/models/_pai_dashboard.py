@@ -21,6 +21,7 @@ class PaiDashboard(DaraModel):
         import_status: str = None,
         nas_data_source_id: str = None,
         nas_path: str = None,
+        nas_uri: str = None,
         pod_resources: main_models.PaiDashboardPodResources = None,
         priority: int = None,
         private_ip: str = None,
@@ -51,47 +52,49 @@ class PaiDashboard(DaraModel):
         self.dashboard_id = dashboard_id
         # The user-specified name of the instance.
         self.display_name = display_name
-        # Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.
+        # Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
         self.enable_public_ingest = enable_public_ingest
-        # The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.
+        # The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
         self.failure_reason = failure_reason
-        # The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.
+        # The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
         self.import_allowlist = import_allowlist
-        # The reason why the import configuration is not completed or has been rolled back.
+        # The reason why the import configuration is incomplete or rolled back.
         self.import_failure_reason = import_failure_reason
-        # The summary of import mounts, including the count, dataset type, and publish status.
+        # The import mount summary, including the count, storage type, and publish status.
         self.import_mount_summary = import_mount_summary
-        # The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.
+        # The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
         self.import_mounts = import_mounts
-        # The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.
+        # The import configuration status. A value of Published indicates that the configuration has been published to the workload.
         self.import_status = import_status
-        # The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.
+        # The ID of the NAS data source used for persistence in the workspace.
         self.nas_data_source_id = nas_data_source_id
         # The absolute subdirectory in NAS dedicated to the instance.
         self.nas_path = nas_path
+        # The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+        self.nas_uri = nas_uri
         # The resource configuration for a single pod.
         self.pod_resources = pod_resources
-        # The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.
+        # The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
         self.priority = priority
-        # The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.
+        # The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
         self.private_ip = private_ip
         # The ID of the elastic IP address (EIP) in NAT mode.
         self.public_eip_id = public_eip_id
-        # The ID of the configured NAT gateway or public Network Load Balancer (NLB).
+        # The ID of the configured NAT gateway or public NLB.
         self.public_gateway_id = public_gateway_id
         # The public network access method, which can be NAT or NLB. Default value: NLB.
         self.public_gateway_type = public_gateway_type
-        # The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.
+        # The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
         self.public_ingest_endpoint = public_ingest_endpoint
-        # The effective public network access port, including the result of automatic allocation.
+        # The effective public network access port, including the automatically allocated port.
         self.public_ingest_port = public_ingest_port
-        # The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.
+        # The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
         self.public_ingest_reason = public_ingest_reason
         # The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
         self.public_ingest_status = public_ingest_status
-        # The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.
+        # The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
         self.public_ingest_url = public_ingest_url
-        # The public port requested in the configuration. A value of 0 indicates automatic allocation.
+        # The requested public port in the configuration. A value of 0 indicates automatic allocation.
         self.public_port = public_port
         # The ID of the quota used by the instance.
         self.quota_id = quota_id
@@ -107,15 +110,15 @@ class PaiDashboard(DaraModel):
         self.status = status
         # The ID of the vSwitch used by the instance.
         self.v_switch_id = v_switch_id
-        # The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+        # The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
         self.vpc_domain_ingest_url = vpc_domain_ingest_url
         # The ID of the virtual private cloud (VPC) to which the instance belongs.
         self.vpc_id = vpc_id
-        # The full HTTPS URL for VPC SDK write operations.
+        # The full HTTPS URL for VPC SDK write access.
         self.vpc_ingest_url = vpc_ingest_url
-        # The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.
+        # The backend port of the PAI web proxy, which is not exposed to training clients.
         self.web_port = web_port
-        # The web URL that requires Platform for AI (PAI) logon and workspace authorization.
+        # The web URL that requires PAI logon and workspace authorization.
         self.web_url = web_url
         # The ID of the workspace to which the instance belongs.
         self.workspace_id = workspace_id
@@ -169,6 +172,9 @@ class PaiDashboard(DaraModel):
 
         if self.nas_path is not None:
             result['NasPath'] = self.nas_path
+
+        if self.nas_uri is not None:
+            result['NasUri'] = self.nas_uri
 
         if self.pod_resources is not None:
             result['PodResources'] = self.pod_resources.to_map()
@@ -285,6 +291,9 @@ class PaiDashboard(DaraModel):
 
         if m.get('NasPath') is not None:
             self.nas_path = m.get('NasPath')
+
+        if m.get('NasUri') is not None:
+            self.nas_uri = m.get('NasUri')
 
         if m.get('PodResources') is not None:
             temp_model = main_models.PaiDashboardPodResources()

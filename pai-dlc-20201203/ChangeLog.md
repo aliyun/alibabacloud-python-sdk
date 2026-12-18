@@ -1,3 +1,9 @@
+2026-12-18 Version: 1.14.4
+- Update API CreateJob: add request parameters body.ProfileSpec.
+- Update API GetJob: add response parameters Body.GPUProfilingInjected.
+- Update API GetJob: add response parameters Body.ProfileSpec.
+
+
 2026-12-16 Version: 1.14.3
 - Update API GetJob: add response parameters Body.RestartRecord.$.RestartPods.
 - Update API GetJob: add response parameters Body.RestartRecord.$.RestartRoles.
