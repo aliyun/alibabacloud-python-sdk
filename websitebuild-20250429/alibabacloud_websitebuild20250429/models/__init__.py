@@ -20,13 +20,17 @@ from ._brand_knowledge_base import BrandKnowledgeBase
 from ._brand_knowledge_base_page import BrandKnowledgeBasePage
 from ._brand_knowledge_chunk import BrandKnowledgeChunk
 from ._brand_knowledge_chunk_page import BrandKnowledgeChunkPage
+from ._brand_knowledge_claim import BrandKnowledgeClaim
 from ._brand_knowledge_competitor import BrandKnowledgeCompetitor
+from ._brand_knowledge_conflict import BrandKnowledgeConflict
 from ._brand_knowledge_document import BrandKnowledgeDocument
 from ._brand_knowledge_faq import BrandKnowledgeFaq
+from ._brand_knowledge_gaps import BrandKnowledgeGaps
 from ._brand_knowledge_initial_import import BrandKnowledgeInitialImport
 from ._brand_knowledge_intake_preview import BrandKnowledgeIntakePreview
 from ._brand_knowledge_material import BrandKnowledgeMaterial
 from ._brand_knowledge_material_page import BrandKnowledgeMaterialPage
+from ._brand_knowledge_missing import BrandKnowledgeMissing
 from ._brand_knowledge_operation import BrandKnowledgeOperation
 from ._brand_knowledge_original import BrandKnowledgeOriginal
 from ._brand_knowledge_page_link import BrandKnowledgePageLink
@@ -318,6 +322,9 @@ from ._get_app_template_response_body import GetAppTemplateResponseBody
 from ._get_app_template_response import GetAppTemplateResponse
 from ._get_app_token_service_response_body import GetAppTokenServiceResponseBody
 from ._get_app_token_service_response import GetAppTokenServiceResponse
+from ._get_app_translate_config_request import GetAppTranslateConfigRequest
+from ._get_app_translate_config_response_body import GetAppTranslateConfigResponseBody
+from ._get_app_translate_config_response import GetAppTranslateConfigResponse
 from ._get_app_website_requirement_analysis_for_partner_request import GetAppWebsiteRequirementAnalysisForPartnerRequest
 from ._get_app_website_requirement_analysis_for_partner_response_body import GetAppWebsiteRequirementAnalysisForPartnerResponseBody
 from ._get_app_website_requirement_analysis_for_partner_response import GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -684,6 +691,10 @@ from ._update_app_supabase_auth_config_response import UpdateAppSupabaseAuthConf
 from ._update_app_supabase_secret_request import UpdateAppSupabaseSecretRequest
 from ._update_app_supabase_secret_response_body import UpdateAppSupabaseSecretResponseBody
 from ._update_app_supabase_secret_response import UpdateAppSupabaseSecretResponse
+from ._update_app_translate_config_request import UpdateAppTranslateConfigRequest
+from ._update_app_translate_config_shrink_request import UpdateAppTranslateConfigShrinkRequest
+from ._update_app_translate_config_response_body import UpdateAppTranslateConfigResponseBody
+from ._update_app_translate_config_response import UpdateAppTranslateConfigResponse
 from ._update_mini_app_binding_request import UpdateMiniAppBindingRequest
 from ._update_mini_app_binding_response_body import UpdateMiniAppBindingResponseBody
 from ._update_mini_app_binding_response import UpdateMiniAppBindingResponse
@@ -817,6 +828,9 @@ from ._get_app_supabase_secrets_response_body import GetAppSupabaseSecretsRespon
 from ._get_app_supabase_secrets_response_body import GetAppSupabaseSecretsResponseBodyModule
 from ._get_app_template_response_body import GetAppTemplateResponseBodyModule
 from ._get_app_token_service_response_body import GetAppTokenServiceResponseBodyModule
+from ._get_app_translate_config_response_body import GetAppTranslateConfigResponseBodyModuleBilling
+from ._get_app_translate_config_response_body import GetAppTranslateConfigResponseBodyModuleLanguages
+from ._get_app_translate_config_response_body import GetAppTranslateConfigResponseBodyModule
 from ._get_app_website_requirement_analysis_for_partner_response_body import GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule
 from ._get_app_workspace_directory_response_body import GetAppWorkspaceDirectoryResponseBodyModuleDirectoryList
 from ._get_app_workspace_directory_response_body import GetAppWorkspaceDirectoryResponseBodyModule
@@ -1003,13 +1017,17 @@ __all__ = [
     BrandKnowledgeBasePage,
     BrandKnowledgeChunk,
     BrandKnowledgeChunkPage,
+    BrandKnowledgeClaim,
     BrandKnowledgeCompetitor,
+    BrandKnowledgeConflict,
     BrandKnowledgeDocument,
     BrandKnowledgeFaq,
+    BrandKnowledgeGaps,
     BrandKnowledgeInitialImport,
     BrandKnowledgeIntakePreview,
     BrandKnowledgeMaterial,
     BrandKnowledgeMaterialPage,
+    BrandKnowledgeMissing,
     BrandKnowledgeOperation,
     BrandKnowledgeOriginal,
     BrandKnowledgePageLink,
@@ -1301,6 +1319,9 @@ __all__ = [
     GetAppTemplateResponse,
     GetAppTokenServiceResponseBody,
     GetAppTokenServiceResponse,
+    GetAppTranslateConfigRequest,
+    GetAppTranslateConfigResponseBody,
+    GetAppTranslateConfigResponse,
     GetAppWebsiteRequirementAnalysisForPartnerRequest,
     GetAppWebsiteRequirementAnalysisForPartnerResponseBody,
     GetAppWebsiteRequirementAnalysisForPartnerResponse,
@@ -1667,6 +1688,10 @@ __all__ = [
     UpdateAppSupabaseSecretRequest,
     UpdateAppSupabaseSecretResponseBody,
     UpdateAppSupabaseSecretResponse,
+    UpdateAppTranslateConfigRequest,
+    UpdateAppTranslateConfigShrinkRequest,
+    UpdateAppTranslateConfigResponseBody,
+    UpdateAppTranslateConfigResponse,
     UpdateMiniAppBindingRequest,
     UpdateMiniAppBindingResponseBody,
     UpdateMiniAppBindingResponse,
@@ -1800,6 +1825,9 @@ __all__ = [
     GetAppSupabaseSecretsResponseBodyModule,
     GetAppTemplateResponseBodyModule,
     GetAppTokenServiceResponseBodyModule,
+    GetAppTranslateConfigResponseBodyModuleBilling,
+    GetAppTranslateConfigResponseBodyModuleLanguages,
+    GetAppTranslateConfigResponseBodyModule,
     GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule,
     GetAppWorkspaceDirectoryResponseBodyModuleDirectoryList,
     GetAppWorkspaceDirectoryResponseBodyModule,

@@ -1,3 +1,8 @@
+2026-12-18 Version: 2.45.0
+- Support API GetAppTranslateConfig.
+- Support API UpdateAppTranslateConfig.
+
+
 2026-12-17 Version: 2.44.2
 - Generated python 2025-04-29 for WebsiteBuild.
 

@@ -6885,6 +6885,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_app_token_service_with_options_async(runtime)
 
+    def get_app_translate_config_with_options(
+        self,
+        request: main_models.GetAppTranslateConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppTranslateConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppTranslateConfig',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppTranslateConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_app_translate_config_with_options_async(
+        self,
+        request: main_models.GetAppTranslateConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetAppTranslateConfigResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetAppTranslateConfig',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetAppTranslateConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_app_translate_config(
+        self,
+        request: main_models.GetAppTranslateConfigRequest,
+    ) -> main_models.GetAppTranslateConfigResponse:
+        runtime = RuntimeOptions()
+        return self.get_app_translate_config_with_options(request, runtime)
+
+    async def get_app_translate_config_async(
+        self,
+        request: main_models.GetAppTranslateConfigRequest,
+    ) -> main_models.GetAppTranslateConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.get_app_translate_config_with_options_async(request, runtime)
+
     def get_app_website_requirement_analysis_for_partner_with_options(
         self,
         request: main_models.GetAppWebsiteRequirementAnalysisForPartnerRequest,
@@ -17130,6 +17200,108 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateAppSupabaseSecretResponse:
         runtime = RuntimeOptions()
         return await self.update_app_supabase_secret_with_options_async(request, runtime)
+
+    def update_app_translate_config_with_options(
+        self,
+        tmp_req: main_models.UpdateAppTranslateConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAppTranslateConfigResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAppTranslateConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.target_languages):
+            request.target_languages_shrink = Utils.array_to_string_with_specified_style(tmp_req.target_languages, 'TargetLanguages', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.display_mode):
+            query['DisplayMode'] = request.display_mode
+        if not DaraCore.is_null(request.enabled):
+            query['Enabled'] = request.enabled
+        if not DaraCore.is_null(request.skip_bot_translate):
+            query['SkipBotTranslate'] = request.skip_bot_translate
+        if not DaraCore.is_null(request.source_language):
+            query['SourceLanguage'] = request.source_language
+        if not DaraCore.is_null(request.target_languages_shrink):
+            query['TargetLanguages'] = request.target_languages_shrink
+        if not DaraCore.is_null(request.target_selector):
+            query['TargetSelector'] = request.target_selector
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAppTranslateConfig',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAppTranslateConfigResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_app_translate_config_with_options_async(
+        self,
+        tmp_req: main_models.UpdateAppTranslateConfigRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateAppTranslateConfigResponse:
+        tmp_req.validate()
+        request = main_models.UpdateAppTranslateConfigShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.target_languages):
+            request.target_languages_shrink = Utils.array_to_string_with_specified_style(tmp_req.target_languages, 'TargetLanguages', 'json')
+        query = {}
+        if not DaraCore.is_null(request.biz_id):
+            query['BizId'] = request.biz_id
+        if not DaraCore.is_null(request.display_mode):
+            query['DisplayMode'] = request.display_mode
+        if not DaraCore.is_null(request.enabled):
+            query['Enabled'] = request.enabled
+        if not DaraCore.is_null(request.skip_bot_translate):
+            query['SkipBotTranslate'] = request.skip_bot_translate
+        if not DaraCore.is_null(request.source_language):
+            query['SourceLanguage'] = request.source_language
+        if not DaraCore.is_null(request.target_languages_shrink):
+            query['TargetLanguages'] = request.target_languages_shrink
+        if not DaraCore.is_null(request.target_selector):
+            query['TargetSelector'] = request.target_selector
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateAppTranslateConfig',
+            version = '2025-04-29',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateAppTranslateConfigResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_app_translate_config(
+        self,
+        request: main_models.UpdateAppTranslateConfigRequest,
+    ) -> main_models.UpdateAppTranslateConfigResponse:
+        runtime = RuntimeOptions()
+        return self.update_app_translate_config_with_options(request, runtime)
+
+    async def update_app_translate_config_async(
+        self,
+        request: main_models.UpdateAppTranslateConfigRequest,
+    ) -> main_models.UpdateAppTranslateConfigResponse:
+        runtime = RuntimeOptions()
+        return await self.update_app_translate_config_with_options_async(request, runtime)
 
     def update_mini_app_binding_with_options(
         self,

@@ -16,6 +16,7 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
         evidence: List[main_models.BrandKnowledgeProfileEvidence] = None,
         excluded_materials: List[str] = None,
         faqs: List[main_models.BrandKnowledgeProfileFaq] = None,
+        impression: main_models.BrandKnowledgeProfile = None,
         keywords: List[str] = None,
         name: str = None,
         positioning: str = None,
@@ -28,27 +29,29 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
         unread_page_ids: List[str] = None,
         writing_tone: str = None,
     ):
-        # The differentiation advantages of the brand.
+        # The differentiating advantages of the brand.
         self.advantages = advantages
         # The knowledge base version at the start of the analysis.
         self.base_version = base_version
-        # The profile of the brand or collection object.
+        # The profile of the brand or collected object.
         self.description = description
-        # The list of source evidence supporting the analysis results.
+        # The list of source evidence used to support the analysis results.
         self.evidence = evidence
-        # The unread materials and reasons for this analysis.
+        # The materials not read during this analysis and the corresponding reasons.
         self.excluded_materials = excluded_materials
         # The list of brand FAQs with answers.
         self.faqs = faqs
+        # The independent brand impression, saved after a successful analysis.
+        self.impression = impression
         # The list of core brand keywords.
         self.keywords = keywords
         # The brand name.
         self.name = name
-        # The one-sentence positioning of the brand.
+        # The one-sentence positioning statement of the brand.
         self.positioning = positioning
         # The main products and services of the brand.
         self.products = products
-        # The list of recommended questions for GEO monitoring.
+        # The list of suggested questions for GEO monitoring.
         self.questions = questions
         # The list of web page IDs successfully read during the analysis.
         self.read_page_ids = read_page_ids
@@ -58,9 +61,9 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
         self.target_audience = target_audience
         # The brand analysis batch ID.
         self.task_id = task_id
-        # The list of web page IDs where body text was not read during the analysis.
+        # The list of web page IDs from which the main content was not read during the analysis.
         self.unread_page_ids = unread_page_ids
-        # The tone used in content creation.
+        # The writing tone used for content creation.
         self.writing_tone = writing_tone
 
     def validate(self):
@@ -72,6 +75,8 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
             for v1 in self.faqs:
                  if v1:
                     v1.validate()
+        if self.impression:
+            self.impression.validate()
         if self.questions:
             for v1 in self.questions:
                  if v1:
@@ -103,6 +108,9 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
         if self.faqs is not None:
             for k1 in self.faqs:
                 result['Faqs'].append(k1.to_map() if k1 else None)
+
+        if self.impression is not None:
+            result['Impression'] = self.impression.to_map()
 
         if self.keywords is not None:
             result['Keywords'] = self.keywords
@@ -166,6 +174,10 @@ class BrandKnowledgeProfileAnalysis(DaraModel):
             for k1 in m.get('Faqs'):
                 temp_model = main_models.BrandKnowledgeProfileFaq()
                 self.faqs.append(temp_model.from_map(k1))
+
+        if m.get('Impression') is not None:
+            temp_model = main_models.BrandKnowledgeProfile()
+            self.impression = temp_model.from_map(m.get('Impression'))
 
         if m.get('Keywords') is not None:
             self.keywords = m.get('Keywords')
