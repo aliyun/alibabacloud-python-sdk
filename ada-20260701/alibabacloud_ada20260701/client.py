@@ -132,6 +132,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.cancel_agent_session_with_options_async(request, runtime)
 
+    def cancel_dashboard_execution_with_options(
+        self,
+        request: main_models.CancelDashboardExecutionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelDashboardExecutionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelDashboardExecution',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelDashboardExecutionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_dashboard_execution_with_options_async(
+        self,
+        request: main_models.CancelDashboardExecutionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelDashboardExecutionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelDashboardExecution',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelDashboardExecutionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_dashboard_execution(
+        self,
+        request: main_models.CancelDashboardExecutionRequest,
+    ) -> main_models.CancelDashboardExecutionResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_dashboard_execution_with_options(request, runtime)
+
+    async def cancel_dashboard_execution_async(
+        self,
+        request: main_models.CancelDashboardExecutionRequest,
+    ) -> main_models.CancelDashboardExecutionResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_dashboard_execution_with_options_async(request, runtime)
+
     def create_agent_with_options(
         self,
         request: main_models.CreateAgentRequest,
@@ -315,6 +389,174 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAgentSessionResponse:
         runtime = RuntimeOptions()
         return await self.create_agent_session_with_options_async(request, runtime)
+
+    def create_dashboard_with_options(
+        self,
+        request: main_models.CreateDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['CommitMessage'] = request.commit_message
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.source):
+            body['Source'] = request.source
+        if not DaraCore.is_null(request.source_upload_id):
+            body['SourceUploadId'] = request.source_upload_id
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDashboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_dashboard_with_options_async(
+        self,
+        request: main_models.CreateDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['CommitMessage'] = request.commit_message
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.source):
+            body['Source'] = request.source
+        if not DaraCore.is_null(request.source_upload_id):
+            body['SourceUploadId'] = request.source_upload_id
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDashboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_dashboard(
+        self,
+        request: main_models.CreateDashboardRequest,
+    ) -> main_models.CreateDashboardResponse:
+        runtime = RuntimeOptions()
+        return self.create_dashboard_with_options(request, runtime)
+
+    async def create_dashboard_async(
+        self,
+        request: main_models.CreateDashboardRequest,
+    ) -> main_models.CreateDashboardResponse:
+        runtime = RuntimeOptions()
+        return await self.create_dashboard_with_options_async(request, runtime)
+
+    def create_dashboard_source_upload_with_options(
+        self,
+        request: main_models.CreateDashboardSourceUploadRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDashboardSourceUploadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.endpoint):
+            body['Endpoint'] = request.endpoint
+        if not DaraCore.is_null(request.size_bytes):
+            body['SizeBytes'] = request.size_bytes
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDashboardSourceUpload',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDashboardSourceUploadResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_dashboard_source_upload_with_options_async(
+        self,
+        request: main_models.CreateDashboardSourceUploadRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDashboardSourceUploadResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.endpoint):
+            body['Endpoint'] = request.endpoint
+        if not DaraCore.is_null(request.size_bytes):
+            body['SizeBytes'] = request.size_bytes
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDashboardSourceUpload',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDashboardSourceUploadResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_dashboard_source_upload(
+        self,
+        request: main_models.CreateDashboardSourceUploadRequest,
+    ) -> main_models.CreateDashboardSourceUploadResponse:
+        runtime = RuntimeOptions()
+        return self.create_dashboard_source_upload_with_options(request, runtime)
+
+    async def create_dashboard_source_upload_async(
+        self,
+        request: main_models.CreateDashboardSourceUploadRequest,
+    ) -> main_models.CreateDashboardSourceUploadResponse:
+        runtime = RuntimeOptions()
+        return await self.create_dashboard_source_upload_with_options_async(request, runtime)
 
     def create_skill_with_options(
         self,
@@ -640,6 +882,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.delete_agent_session_with_options_async(request, runtime)
 
+    def delete_dashboard_with_options(
+        self,
+        request: main_models.DeleteDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDashboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def delete_dashboard_with_options_async(
+        self,
+        request: main_models.DeleteDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DeleteDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DeleteDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DeleteDashboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def delete_dashboard(
+        self,
+        request: main_models.DeleteDashboardRequest,
+    ) -> main_models.DeleteDashboardResponse:
+        runtime = RuntimeOptions()
+        return self.delete_dashboard_with_options(request, runtime)
+
+    async def delete_dashboard_async(
+        self,
+        request: main_models.DeleteDashboardRequest,
+    ) -> main_models.DeleteDashboardResponse:
+        runtime = RuntimeOptions()
+        return await self.delete_dashboard_with_options_async(request, runtime)
+
     def delete_skill_with_options(
         self,
         request: main_models.DeleteSkillRequest,
@@ -709,6 +1025,104 @@ class Client(OpenApiClient):
     ) -> main_models.DeleteSkillResponse:
         runtime = RuntimeOptions()
         return await self.delete_skill_with_options_async(request, runtime)
+
+    def execute_dashboard_queries_with_options(
+        self,
+        tmp_req: main_models.ExecuteDashboardQueriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecuteDashboardQueriesResponse:
+        tmp_req.validate()
+        request = main_models.ExecuteDashboardQueriesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query_ids):
+            request.query_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.query_ids, 'QueryIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.auto_pin):
+            body['AutoPin'] = request.auto_pin
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.query_ids_shrink):
+            body['QueryIds'] = request.query_ids_shrink
+        if not DaraCore.is_null(request.reuse_succeeded_results):
+            body['ReuseSucceededResults'] = request.reuse_succeeded_results
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecuteDashboardQueries',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecuteDashboardQueriesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def execute_dashboard_queries_with_options_async(
+        self,
+        tmp_req: main_models.ExecuteDashboardQueriesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ExecuteDashboardQueriesResponse:
+        tmp_req.validate()
+        request = main_models.ExecuteDashboardQueriesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.query_ids):
+            request.query_ids_shrink = Utils.array_to_string_with_specified_style(tmp_req.query_ids, 'QueryIds', 'json')
+        body = {}
+        if not DaraCore.is_null(request.auto_pin):
+            body['AutoPin'] = request.auto_pin
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.query_ids_shrink):
+            body['QueryIds'] = request.query_ids_shrink
+        if not DaraCore.is_null(request.reuse_succeeded_results):
+            body['ReuseSucceededResults'] = request.reuse_succeeded_results
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ExecuteDashboardQueries',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ExecuteDashboardQueriesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def execute_dashboard_queries(
+        self,
+        request: main_models.ExecuteDashboardQueriesRequest,
+    ) -> main_models.ExecuteDashboardQueriesResponse:
+        runtime = RuntimeOptions()
+        return self.execute_dashboard_queries_with_options(request, runtime)
+
+    async def execute_dashboard_queries_async(
+        self,
+        request: main_models.ExecuteDashboardQueriesRequest,
+    ) -> main_models.ExecuteDashboardQueriesResponse:
+        runtime = RuntimeOptions()
+        return await self.execute_dashboard_queries_with_options_async(request, runtime)
 
     def get_agent_with_options(
         self,
@@ -951,6 +1365,244 @@ class Client(OpenApiClient):
     ) -> main_models.GetAgentSessionModelResponse:
         runtime = RuntimeOptions()
         return await self.get_agent_session_model_with_options_async(request, runtime)
+
+    def get_dashboard_with_options(
+        self,
+        request: main_models.GetDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.include_content):
+            body['IncludeContent'] = request.include_content
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_dashboard_with_options_async(
+        self,
+        request: main_models.GetDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.include_content):
+            body['IncludeContent'] = request.include_content
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_dashboard(
+        self,
+        request: main_models.GetDashboardRequest,
+    ) -> main_models.GetDashboardResponse:
+        runtime = RuntimeOptions()
+        return self.get_dashboard_with_options(request, runtime)
+
+    async def get_dashboard_async(
+        self,
+        request: main_models.GetDashboardRequest,
+    ) -> main_models.GetDashboardResponse:
+        runtime = RuntimeOptions()
+        return await self.get_dashboard_with_options_async(request, runtime)
+
+    def get_dashboard_execution_with_options(
+        self,
+        request: main_models.GetDashboardExecutionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardExecutionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboardExecution',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardExecutionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_dashboard_execution_with_options_async(
+        self,
+        request: main_models.GetDashboardExecutionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardExecutionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboardExecution',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardExecutionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_dashboard_execution(
+        self,
+        request: main_models.GetDashboardExecutionRequest,
+    ) -> main_models.GetDashboardExecutionResponse:
+        runtime = RuntimeOptions()
+        return self.get_dashboard_execution_with_options(request, runtime)
+
+    async def get_dashboard_execution_async(
+        self,
+        request: main_models.GetDashboardExecutionRequest,
+    ) -> main_models.GetDashboardExecutionResponse:
+        runtime = RuntimeOptions()
+        return await self.get_dashboard_execution_with_options_async(request, runtime)
+
+    def get_dashboard_execution_result_with_options(
+        self,
+        request: main_models.GetDashboardExecutionResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardExecutionResultResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboardExecutionResult',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardExecutionResultResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_dashboard_execution_result_with_options_async(
+        self,
+        request: main_models.GetDashboardExecutionResultRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetDashboardExecutionResultResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.execution_id):
+            body['ExecutionId'] = request.execution_id
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetDashboardExecutionResult',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetDashboardExecutionResultResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_dashboard_execution_result(
+        self,
+        request: main_models.GetDashboardExecutionResultRequest,
+    ) -> main_models.GetDashboardExecutionResultResponse:
+        runtime = RuntimeOptions()
+        return self.get_dashboard_execution_result_with_options(request, runtime)
+
+    async def get_dashboard_execution_result_async(
+        self,
+        request: main_models.GetDashboardExecutionResultRequest,
+    ) -> main_models.GetDashboardExecutionResultResponse:
+        runtime = RuntimeOptions()
+        return await self.get_dashboard_execution_result_with_options_async(request, runtime)
 
     def get_skill_with_options(
         self,
@@ -1359,6 +2011,174 @@ class Client(OpenApiClient):
     ) -> main_models.ListAgentsResponse:
         runtime = RuntimeOptions()
         return await self.list_agents_with_options_async(request, runtime)
+
+    def list_dashboard_versions_with_options(
+        self,
+        request: main_models.ListDashboardVersionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDashboardVersionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDashboardVersions',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDashboardVersionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_dashboard_versions_with_options_async(
+        self,
+        request: main_models.ListDashboardVersionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDashboardVersionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDashboardVersions',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDashboardVersionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_dashboard_versions(
+        self,
+        request: main_models.ListDashboardVersionsRequest,
+    ) -> main_models.ListDashboardVersionsResponse:
+        runtime = RuntimeOptions()
+        return self.list_dashboard_versions_with_options(request, runtime)
+
+    async def list_dashboard_versions_async(
+        self,
+        request: main_models.ListDashboardVersionsRequest,
+    ) -> main_models.ListDashboardVersionsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_dashboard_versions_with_options_async(request, runtime)
+
+    def list_dashboards_with_options(
+        self,
+        request: main_models.ListDashboardsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDashboardsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.keyword):
+            body['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.sort_by):
+            body['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            body['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDashboards',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDashboardsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_dashboards_with_options_async(
+        self,
+        request: main_models.ListDashboardsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDashboardsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.keyword):
+            body['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            body['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.next_token):
+            body['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.sort_by):
+            body['SortBy'] = request.sort_by
+        if not DaraCore.is_null(request.sort_order):
+            body['SortOrder'] = request.sort_order
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDashboards',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDashboardsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_dashboards(
+        self,
+        request: main_models.ListDashboardsRequest,
+    ) -> main_models.ListDashboardsResponse:
+        runtime = RuntimeOptions()
+        return self.list_dashboards_with_options(request, runtime)
+
+    async def list_dashboards_async(
+        self,
+        request: main_models.ListDashboardsRequest,
+    ) -> main_models.ListDashboardsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_dashboards_with_options_async(request, runtime)
 
     def list_models_with_options(
         self,
@@ -1896,6 +2716,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.prompt_agent_session_with_options_async(request, runtime)
 
+    def publish_dashboard_version_with_options(
+        self,
+        request: main_models.PublishDashboardVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PublishDashboardVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PublishDashboardVersion',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PublishDashboardVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def publish_dashboard_version_with_options_async(
+        self,
+        request: main_models.PublishDashboardVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PublishDashboardVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PublishDashboardVersion',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PublishDashboardVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def publish_dashboard_version(
+        self,
+        request: main_models.PublishDashboardVersionRequest,
+    ) -> main_models.PublishDashboardVersionResponse:
+        runtime = RuntimeOptions()
+        return self.publish_dashboard_version_with_options(request, runtime)
+
+    async def publish_dashboard_version_async(
+        self,
+        request: main_models.PublishDashboardVersionRequest,
+    ) -> main_models.PublishDashboardVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.publish_dashboard_version_with_options_async(request, runtime)
+
     def reply_agent_session_with_options(
         self,
         tmp_req: main_models.ReplyAgentSessionRequest,
@@ -1981,6 +2879,84 @@ class Client(OpenApiClient):
     ) -> main_models.ReplyAgentSessionResponse:
         runtime = RuntimeOptions()
         return await self.reply_agent_session_with_options_async(request, runtime)
+
+    def restore_dashboard_version_with_options(
+        self,
+        request: main_models.RestoreDashboardVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RestoreDashboardVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RestoreDashboardVersion',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RestoreDashboardVersionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def restore_dashboard_version_with_options_async(
+        self,
+        request: main_models.RestoreDashboardVersionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.RestoreDashboardVersionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.dashboard_version):
+            body['DashboardVersion'] = request.dashboard_version
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'RestoreDashboardVersion',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.RestoreDashboardVersionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def restore_dashboard_version(
+        self,
+        request: main_models.RestoreDashboardVersionRequest,
+    ) -> main_models.RestoreDashboardVersionResponse:
+        runtime = RuntimeOptions()
+        return self.restore_dashboard_version_with_options(request, runtime)
+
+    async def restore_dashboard_version_async(
+        self,
+        request: main_models.RestoreDashboardVersionRequest,
+    ) -> main_models.RestoreDashboardVersionResponse:
+        runtime = RuntimeOptions()
+        return await self.restore_dashboard_version_with_options_async(request, runtime)
 
     def save_workflow_global_env_with_options(
         self,
@@ -2243,6 +3219,112 @@ class Client(OpenApiClient):
     ) -> main_models.UpdateAgentResponse:
         runtime = RuntimeOptions()
         return await self.update_agent_with_options_async(request, runtime)
+
+    def update_dashboard_with_options(
+        self,
+        request: main_models.UpdateDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['CommitMessage'] = request.commit_message
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.patch):
+            body['Patch'] = request.patch
+        if not DaraCore.is_null(request.source):
+            body['Source'] = request.source
+        if not DaraCore.is_null(request.source_upload_id):
+            body['SourceUploadId'] = request.source_upload_id
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDashboardResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_dashboard_with_options_async(
+        self,
+        request: main_models.UpdateDashboardRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateDashboardResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.commit_message):
+            body['CommitMessage'] = request.commit_message
+        if not DaraCore.is_null(request.dashboard_id):
+            body['DashboardId'] = request.dashboard_id
+        if not DaraCore.is_null(request.description):
+            body['Description'] = request.description
+        if not DaraCore.is_null(request.expected_revision):
+            body['ExpectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.filter_values):
+            body['FilterValues'] = request.filter_values
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.patch):
+            body['Patch'] = request.patch
+        if not DaraCore.is_null(request.source):
+            body['Source'] = request.source
+        if not DaraCore.is_null(request.source_upload_id):
+            body['SourceUploadId'] = request.source_upload_id
+        if not DaraCore.is_null(request.title):
+            body['Title'] = request.title
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateDashboard',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateDashboardResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_dashboard(
+        self,
+        request: main_models.UpdateDashboardRequest,
+    ) -> main_models.UpdateDashboardResponse:
+        runtime = RuntimeOptions()
+        return self.update_dashboard_with_options(request, runtime)
+
+    async def update_dashboard_async(
+        self,
+        request: main_models.UpdateDashboardRequest,
+    ) -> main_models.UpdateDashboardResponse:
+        runtime = RuntimeOptions()
+        return await self.update_dashboard_with_options_async(request, runtime)
 
     def update_skill_with_options(
         self,

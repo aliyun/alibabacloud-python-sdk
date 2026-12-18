@@ -1,3 +1,19 @@
+2026-12-18 Version: 1.3.0
+- Support API CancelDashboardExecution.
+- Support API CreateDashboard.
+- Support API CreateDashboardSourceUpload.
+- Support API DeleteDashboard.
+- Support API ExecuteDashboardQueries.
+- Support API GetDashboard.
+- Support API GetDashboardExecution.
+- Support API GetDashboardExecutionResult.
+- Support API ListDashboardVersions.
+- Support API ListDashboards.
+- Support API PublishDashboardVersion.
+- Support API RestoreDashboardVersion.
+- Support API UpdateDashboard.
+
+
 2026-12-15 Version: 1.2.1
 - Update API CreateSkill: add request parameters DisplayName.
 - Update API GetSkill: add response parameters Body.DisplayName.

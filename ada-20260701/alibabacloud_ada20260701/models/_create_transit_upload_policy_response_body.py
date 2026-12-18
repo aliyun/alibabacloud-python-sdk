@@ -71,8 +71,6 @@ class CreateTransitUploadPolicyResponseBody(DaraModel):
 
         return self
 
-
-
 class CreateTransitUploadPolicyResponseBodyPolicyInfo(DaraModel):
     def __init__(
         self,
