@@ -54,6 +54,7 @@ from ._node_type import NodeType
 from ._node_type_statistic import NodeTypeStatistic
 from ._node_uncordon_parameters import NodeUncordonParameters
 from ._node_view_metric import NodeViewMetric
+from ._non_blocking_schedule_config import NonBlockingScheduleConfig
 from ._oversold_usage_config import OversoldUsageConfig
 from ._permission import Permission
 from ._queue_info import QueueInfo
@@ -304,6 +305,7 @@ from ._create_training_job_request import CreateTrainingJobRequestOutputChannels
 from ._create_training_job_request import CreateTrainingJobRequestScheduler
 from ._create_training_job_request import CreateTrainingJobRequestUserVpc
 from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis
+from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis
 from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodyDiagnosis
 from ._get_quota_workload_diagnosis_response_body import GetQuotaWorkloadDiagnosisResponseBodySchedulingDiagnosis
 from ._get_resource_group_request import GetResourceGroupRequestTag
@@ -412,6 +414,7 @@ __all__ = [
     NodeTypeStatistic,
     NodeUncordonParameters,
     NodeViewMetric,
+    NonBlockingScheduleConfig,
     OversoldUsageConfig,
     Permission,
     QueueInfo,
@@ -662,6 +665,7 @@ __all__ = [
     CreateTrainingJobRequestScheduler,
     CreateTrainingJobRequestUserVpc,
     GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis,
+    GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis,
     GetQuotaWorkloadDiagnosisResponseBodyDiagnosis,
     GetQuotaWorkloadDiagnosisResponseBodySchedulingDiagnosis,
     GetResourceGroupRequestTag,

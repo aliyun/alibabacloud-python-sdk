@@ -1,3 +1,7 @@
+2026-12-19 Version: 2.8.1
+- Update API GetQuotaWorkloadDiagnosis: add response parameters Body.Diagnosis.SchedulingDiagnosis.
+
+
 2026-12-11 Version: 2.8.0
 - Support API GetQuotaWorkloadDiagnosis.
 

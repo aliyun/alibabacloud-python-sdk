@@ -20,6 +20,8 @@ class QuotaConfig(DaraModel):
         enable_sub_quota_preemption: bool = None,
         eni_cache_config: main_models.EniCacheConfig = None,
         is_encrypted_resource: bool = None,
+        node_binding_modes: List[str] = None,
+        non_blocking_schedule_config: main_models.NonBlockingScheduleConfig = None,
         oversold_usage_config: main_models.OversoldUsageConfig = None,
         resource_specs: List[main_models.WorkspaceSpecs] = None,
         sandbox_cache_config: main_models.SandboxCacheConfig = None,
@@ -51,6 +53,8 @@ class QuotaConfig(DaraModel):
         self.eni_cache_config = eni_cache_config
         # Specifies whether the resource is encrypted.
         self.is_encrypted_resource = is_encrypted_resource
+        self.node_binding_modes = node_binding_modes
+        self.non_blocking_schedule_config = non_blocking_schedule_config
         # The oversold resource usage configuration.
         self.oversold_usage_config = oversold_usage_config
         # The resource specification templates.
@@ -77,6 +81,8 @@ class QuotaConfig(DaraModel):
             self.acs.validate()
         if self.eni_cache_config:
             self.eni_cache_config.validate()
+        if self.non_blocking_schedule_config:
+            self.non_blocking_schedule_config.validate()
         if self.oversold_usage_config:
             self.oversold_usage_config.validate()
         if self.resource_specs:
@@ -126,6 +132,12 @@ class QuotaConfig(DaraModel):
 
         if self.is_encrypted_resource is not None:
             result['IsEncryptedResource'] = self.is_encrypted_resource
+
+        if self.node_binding_modes is not None:
+            result['NodeBindingModes'] = self.node_binding_modes
+
+        if self.non_blocking_schedule_config is not None:
+            result['NonBlockingScheduleConfig'] = self.non_blocking_schedule_config.to_map()
 
         if self.oversold_usage_config is not None:
             result['OversoldUsageConfig'] = self.oversold_usage_config.to_map()
@@ -194,6 +206,13 @@ class QuotaConfig(DaraModel):
 
         if m.get('IsEncryptedResource') is not None:
             self.is_encrypted_resource = m.get('IsEncryptedResource')
+
+        if m.get('NodeBindingModes') is not None:
+            self.node_binding_modes = m.get('NodeBindingModes')
+
+        if m.get('NonBlockingScheduleConfig') is not None:
+            temp_model = main_models.NonBlockingScheduleConfig()
+            self.non_blocking_schedule_config = temp_model.from_map(m.get('NonBlockingScheduleConfig'))
 
         if m.get('OversoldUsageConfig') is not None:
             temp_model = main_models.OversoldUsageConfig()

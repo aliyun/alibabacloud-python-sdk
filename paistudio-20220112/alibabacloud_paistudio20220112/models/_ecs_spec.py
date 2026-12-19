@@ -33,14 +33,15 @@ class EcsSpec(DaraModel):
         self.cpu = cpu
         # The ECS image ID.
         self.ecs_image_id = ecs_image_id
-        # The number of Elastic RDMA Interface (ERI) network interface controllers.
+        # The number of ERIs.
         self.eri_quantity = eri_quantity
         # The number of GPUs.
         self.gpu = gpu
-        # The GPU computing unit specifications.
+        # The GPU compute unit specification.
         self.gpu_guspec = gpu_guspec
         # The GPU memory size.
         self.gpu_memory = gpu_memory
+        # The GPU model.
         self.gpu_type = gpu_type
         # The GPU type alias.
         self.gpu_type_alias = gpu_type_alias
@@ -48,7 +49,7 @@ class EcsSpec(DaraModel):
         self.instance_type = instance_type
         # The machine model.
         self.machine_model = machine_model
-        # The memory resources.
+        # The amount of memory resources.
         self.memory = memory
         # The network mode.
         self.network_mode = network_mode
@@ -60,8 +61,9 @@ class EcsSpec(DaraModel):
         self.resource_type = resource_type
         # Specifies whether GPU sharing is supported.
         self.support_gpushare = support_gpushare
+        # Specifies whether RDMA is supported.
         self.support_rdma = support_rdma
-        # Specifies whether setting the network interface controller index is supported.
+        # Specifies whether the network card index can be set.
         self.support_set_network_card_index = support_set_network_card_index
 
     def validate(self):

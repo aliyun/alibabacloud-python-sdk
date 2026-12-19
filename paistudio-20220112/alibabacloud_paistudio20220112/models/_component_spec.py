@@ -22,27 +22,27 @@ class ComponentSpec(DaraModel):
     ):
         # The code directory configuration.
         self.code_dir = code_dir
-        # The command used for submit the job.
+        # The command used to submit the job.
         # 
         # This parameter is required.
         self.command = command
-        # The hype parameter used by the algorithm.
+        # The list of hyperparameter settings.
         self.hyper_parameters = hyper_parameters
-        # The docker image used by the job of this algorithm.
+        # The Docker image used to run the algorithm job.
         # 
         # This parameter is required.
         self.image = image
-        # The input for the algorithm.
+        # The list of input data channel configurations.
         self.input_channels = input_channels
-        # Job type of the training job while running the algorithm.
+        # The type of training job used when running the algorithm.
         # 
         # This parameter is required.
         self.job_type = job_type
-        # The output metrics of the algorithm.
+        # The list of metric definitions.
         self.metric_definitions = metric_definitions
-        # The outputs of the algorithm.
+        # The list of output data channel configurations.
         self.output_channels = output_channels
-        # Resource requirements.
+        # The list of resource requirement configurations.
         self.resource_requirements = resource_requirements
 
     def validate(self):

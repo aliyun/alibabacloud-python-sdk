@@ -143,16 +143,20 @@ class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis(DaraModel):
     def __init__(
         self,
         resource_diagnosis: main_models.GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis = None,
+        scheduling_diagnosis: main_models.GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis = None,
         workload_id: str = None,
     ):
         # The resource diagnostic information.
         self.resource_diagnosis = resource_diagnosis
+        self.scheduling_diagnosis = scheduling_diagnosis
         # The workload ID.
         self.workload_id = workload_id
 
     def validate(self):
         if self.resource_diagnosis:
             self.resource_diagnosis.validate()
+        if self.scheduling_diagnosis:
+            self.scheduling_diagnosis.validate()
 
     def to_map(self):
         result = dict()
@@ -161,6 +165,9 @@ class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis(DaraModel):
             result = _map
         if self.resource_diagnosis is not None:
             result['ResourceDiagnosis'] = self.resource_diagnosis.to_map()
+
+        if self.scheduling_diagnosis is not None:
+            result['SchedulingDiagnosis'] = self.scheduling_diagnosis.to_map()
 
         if self.workload_id is not None:
             result['WorkloadId'] = self.workload_id
@@ -173,8 +180,88 @@ class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis(DaraModel):
             temp_model = main_models.GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis()
             self.resource_diagnosis = temp_model.from_map(m.get('ResourceDiagnosis'))
 
+        if m.get('SchedulingDiagnosis') is not None:
+            temp_model = main_models.GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis()
+            self.scheduling_diagnosis = temp_model.from_map(m.get('SchedulingDiagnosis'))
+
         if m.get('WorkloadId') is not None:
             self.workload_id = m.get('WorkloadId')
+
+        return self
+
+class GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis(DaraModel):
+    def __init__(
+        self,
+        available_node_names: List[str] = None,
+        schedulable_num: int = None,
+        task_num: int = None,
+        total_nodes: List[main_models.NodeSnapshot] = None,
+        unschedulable_nodes: List[main_models.UnschedulableNodeDetail] = None,
+    ):
+        self.available_node_names = available_node_names
+        self.schedulable_num = schedulable_num
+        self.task_num = task_num
+        self.total_nodes = total_nodes
+        self.unschedulable_nodes = unschedulable_nodes
+
+    def validate(self):
+        if self.total_nodes:
+            for v1 in self.total_nodes:
+                 if v1:
+                    v1.validate()
+        if self.unschedulable_nodes:
+            for v1 in self.unschedulable_nodes:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.available_node_names is not None:
+            result['AvailableNodeNames'] = self.available_node_names
+
+        if self.schedulable_num is not None:
+            result['SchedulableNum'] = self.schedulable_num
+
+        if self.task_num is not None:
+            result['TaskNum'] = self.task_num
+
+        result['TotalNodes'] = []
+        if self.total_nodes is not None:
+            for k1 in self.total_nodes:
+                result['TotalNodes'].append(k1.to_map() if k1 else None)
+
+        result['UnschedulableNodes'] = []
+        if self.unschedulable_nodes is not None:
+            for k1 in self.unschedulable_nodes:
+                result['UnschedulableNodes'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('AvailableNodeNames') is not None:
+            self.available_node_names = m.get('AvailableNodeNames')
+
+        if m.get('SchedulableNum') is not None:
+            self.schedulable_num = m.get('SchedulableNum')
+
+        if m.get('TaskNum') is not None:
+            self.task_num = m.get('TaskNum')
+
+        self.total_nodes = []
+        if m.get('TotalNodes') is not None:
+            for k1 in m.get('TotalNodes'):
+                temp_model = main_models.NodeSnapshot()
+                self.total_nodes.append(temp_model.from_map(k1))
+
+        self.unschedulable_nodes = []
+        if m.get('UnschedulableNodes') is not None:
+            for k1 in m.get('UnschedulableNodes'):
+                temp_model = main_models.UnschedulableNodeDetail()
+                self.unschedulable_nodes.append(temp_model.from_map(k1))
 
         return self
 
