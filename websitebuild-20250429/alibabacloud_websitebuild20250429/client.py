@@ -12036,6 +12036,8 @@ class Client(OpenApiClient):
             query['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.resource_code):
             query['ResourceCode'] = request.resource_code
+        if not DaraCore.is_null(request.usage_key):
+            query['UsageKey'] = request.usage_key
         if not DaraCore.is_null(request.use_time):
             query['UseTime'] = request.use_time
         if not DaraCore.is_null(request.use_type):
@@ -12080,6 +12082,8 @@ class Client(OpenApiClient):
             query['MetaData'] = request.meta_data
         if not DaraCore.is_null(request.resource_code):
             query['ResourceCode'] = request.resource_code
+        if not DaraCore.is_null(request.usage_key):
+            query['UsageKey'] = request.usage_key
         if not DaraCore.is_null(request.use_time):
             query['UseTime'] = request.use_time
         if not DaraCore.is_null(request.use_type):

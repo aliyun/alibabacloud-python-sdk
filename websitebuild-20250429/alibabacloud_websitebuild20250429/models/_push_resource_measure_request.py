@@ -14,6 +14,7 @@ class PushResourceMeasureRequest(DaraModel):
         measure_data: str = None,
         meta_data: str = None,
         resource_code: str = None,
+        usage_key: str = None,
         use_time: str = None,
         use_type: str = None,
     ):
@@ -23,14 +24,16 @@ class PushResourceMeasureRequest(DaraModel):
         self.belong_id = belong_id
         # The type of the owner ID, such as siteId or uid.
         self.belong_id_type = belong_id_type
-        # The business ID associated with this push, such as the session ID, task ID, or file ID.
+        # The business ID associated with the current push, such as a session ID, task ID, or file ID.
         self.biz_id = biz_id
-        # The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.
+        # The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.
         self.measure_data = measure_data
         # The business extension metadata. The value must be a JSON string in map format.
         self.meta_data = meta_data
         # The resource identifier.
         self.resource_code = resource_code
+        # The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.
+        self.usage_key = usage_key
         # The usage time. Format: yyyy-MM-dd HH:mm:ss.
         self.use_time = use_time
         # The usage type.
@@ -65,6 +68,9 @@ class PushResourceMeasureRequest(DaraModel):
         if self.resource_code is not None:
             result['ResourceCode'] = self.resource_code
 
+        if self.usage_key is not None:
+            result['UsageKey'] = self.usage_key
+
         if self.use_time is not None:
             result['UseTime'] = self.use_time
 
@@ -95,6 +101,9 @@ class PushResourceMeasureRequest(DaraModel):
 
         if m.get('ResourceCode') is not None:
             self.resource_code = m.get('ResourceCode')
+
+        if m.get('UsageKey') is not None:
+            self.usage_key = m.get('UsageKey')
 
         if m.get('UseTime') is not None:
             self.use_time = m.get('UseTime')

@@ -22,9 +22,9 @@ class QueryInspirationConsumeRecordsResponseBody(DaraModel):
         root_error_msg: str = None,
         synchro: bool = None,
     ):
-        # The detailed cause of the access denial.
+        # The detailed reason why access is denied.
         self.access_denied_detail = access_denied_detail
-        # Indicates whether retries are allowed.
+        # Specifies whether retries are allowed.
         self.allow_retry = allow_retry
         # The name of the application to query.
         self.app_name = app_name
@@ -34,7 +34,7 @@ class QueryInspirationConsumeRecordsResponseBody(DaraModel):
         self.dynamic_message = dynamic_message
         # The returned error parameters.
         self.error_args = error_args
-        # Indicates whether the deletion is successful.
+        # Indicates whether the deletion was successful.
         self.module = module
         # Id of the request
         self.request_id = request_id
@@ -152,7 +152,7 @@ class QueryInspirationConsumeRecordsResponseBodyModule(DaraModel):
         self.page_size = page_size
         # Indicates whether a previous page exists.
         self.pre_page = pre_page
-        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+        # In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
         self.result_limit = result_limit
         # The total number of entries.
         self.total_item_num = total_item_num
@@ -248,9 +248,9 @@ class QueryInspirationConsumeRecordsResponseBodyModuleNext(DaraModel):
         meta_data: str = None,
         scene_name: str = None,
     ):
-        # The number of consumed inspiration points.
+        # The amount of consumed inspiration credits.
         self.amount = amount
-        # The exact number of consumed inspiration points. The value is a string that supports decimal display.
+        # The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
         self.amount_str = amount_str
         # The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.consume_time = consume_time
@@ -316,16 +316,21 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
         self,
         amount: int = None,
         amount_str: str = None,
+        attribution_type: str = None,
         consume_time: str = None,
         consume_type: str = None,
         meta_data: str = None,
         record_key: str = None,
         scene_name: str = None,
+        site_id: str = None,
+        source_event_id: str = None,
     ):
-        # The number of consumed inspiration points.
+        # The amount of consumed inspiration credits.
         self.amount = amount
-        # The exact number of consumed inspiration points. The value is a string that supports decimal display.
+        # The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
         self.amount_str = amount_str
+        # The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.
+        self.attribution_type = attribution_type
         # The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
         self.consume_time = consume_time
         # The consumption type.
@@ -336,6 +341,10 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
         self.record_key = record_key
         # The name of the consumption scenario, such as AI application development, AI creative image generation, AI video creation, and AI content creation.
         self.scene_name = scene_name
+        # The verified site instance ID. This parameter is returned only for site consumption.
+        self.site_id = site_id
+        # The metering event ID under the same primary payment account. This parameter may be empty for legacy records.
+        self.source_event_id = source_event_id
 
     def validate(self):
         pass
@@ -350,6 +359,9 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
 
         if self.amount_str is not None:
             result['AmountStr'] = self.amount_str
+
+        if self.attribution_type is not None:
+            result['AttributionType'] = self.attribution_type
 
         if self.consume_time is not None:
             result['ConsumeTime'] = self.consume_time
@@ -366,6 +378,12 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
         if self.scene_name is not None:
             result['SceneName'] = self.scene_name
 
+        if self.site_id is not None:
+            result['SiteId'] = self.site_id
+
+        if self.source_event_id is not None:
+            result['SourceEventId'] = self.source_event_id
+
         return result
 
     def from_map(self, m: dict = None):
@@ -375,6 +393,9 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
 
         if m.get('AmountStr') is not None:
             self.amount_str = m.get('AmountStr')
+
+        if m.get('AttributionType') is not None:
+            self.attribution_type = m.get('AttributionType')
 
         if m.get('ConsumeTime') is not None:
             self.consume_time = m.get('ConsumeTime')
@@ -390,6 +411,12 @@ class QueryInspirationConsumeRecordsResponseBodyModuleData(DaraModel):
 
         if m.get('SceneName') is not None:
             self.scene_name = m.get('SceneName')
+
+        if m.get('SiteId') is not None:
+            self.site_id = m.get('SiteId')
+
+        if m.get('SourceEventId') is not None:
+            self.source_event_id = m.get('SourceEventId')
 
         return self
 
