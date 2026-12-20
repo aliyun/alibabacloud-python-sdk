@@ -1,3 +1,7 @@
+2026-12-20 Version: 2.6.0
+- Support API PrepareMcpAuthorization.
+
+
 2026-12-07 Version: 2.5.0
 - Support API BatchDeleteUserProperties.
 - Support API BatchSetUserProperties.

@@ -14,17 +14,17 @@ class FileImportUsersRequest(DaraModel):
         owner_type: str = None,
         password_expire_days: int = None,
     ):
-        # The automatic lock time for convenience accounts, in the YYYY-MM-DD HH:mm:ss format.
+        # The automatic lock time of the convenience account, in the YYYY-MM-DD HH:mm:ss format.
         self.auto_lock_time = auto_lock_time
         # The channel.
         self.business_channel = business_channel
         # The object key of the user file to import in OSS.
         self.file_path = file_path
-        # Specifies whether to set the imported accounts as local administrators of cloud desktops.
+        # Specifies whether to set the imported account as the local administrator of the cloud desktop.
         self.is_local_admin = is_local_admin
-        # The activation type of the convenience accounts to import.
+        # The activation type of the convenience account to import.
         self.owner_type = owner_type
-        # The password validity period of the imported accounts, in days.
+        # The password validity period of the imported account, in days.
         self.password_expire_days = password_expire_days
 
     def validate(self):

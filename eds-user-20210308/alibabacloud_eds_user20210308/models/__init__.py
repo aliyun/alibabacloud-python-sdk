@@ -179,6 +179,10 @@ from ._move_user_org_response import MoveUserOrgResponse
 from ._operate_third_app_secrets_request import OperateThirdAppSecretsRequest
 from ._operate_third_app_secrets_response_body import OperateThirdAppSecretsResponseBody
 from ._operate_third_app_secrets_response import OperateThirdAppSecretsResponse
+from ._prepare_mcp_authorization_request import PrepareMcpAuthorizationRequest
+from ._prepare_mcp_authorization_shrink_request import PrepareMcpAuthorizationShrinkRequest
+from ._prepare_mcp_authorization_response_body import PrepareMcpAuthorizationResponseBody
+from ._prepare_mcp_authorization_response import PrepareMcpAuthorizationResponse
 from ._query_sync_status_by_ali_uid_request import QuerySyncStatusByAliUidRequest
 from ._query_sync_status_by_ali_uid_response_body import QuerySyncStatusByAliUidResponseBody
 from ._query_sync_status_by_ali_uid_response import QuerySyncStatusByAliUidResponse
@@ -317,6 +321,7 @@ from ._list_property_response_body import ListPropertyResponseBodyProperties
 from ._list_property_value_response_body import ListPropertyValueResponseBodyPropertyValueInfos
 from ._lock_users_response_body import LockUsersResponseBodyLockUsersResultFailedUsers
 from ._lock_users_response_body import LockUsersResponseBodyLockUsersResult
+from ._prepare_mcp_authorization_request import PrepareMcpAuthorizationRequestResource
 from ._query_sync_status_by_ali_uid_response_body import QuerySyncStatusByAliUidResponseBodyData
 from ._remove_users_response_body import RemoveUsersResponseBodyRemoveUsersResultFailedUsers
 from ._remove_users_response_body import RemoveUsersResponseBodyRemoveUsersResult
@@ -512,6 +517,10 @@ __all__ = [
     OperateThirdAppSecretsRequest,
     OperateThirdAppSecretsResponseBody,
     OperateThirdAppSecretsResponse,
+    PrepareMcpAuthorizationRequest,
+    PrepareMcpAuthorizationShrinkRequest,
+    PrepareMcpAuthorizationResponseBody,
+    PrepareMcpAuthorizationResponse,
     QuerySyncStatusByAliUidRequest,
     QuerySyncStatusByAliUidResponseBody,
     QuerySyncStatusByAliUidResponse,
@@ -650,6 +659,7 @@ __all__ = [
     ListPropertyValueResponseBodyPropertyValueInfos,
     LockUsersResponseBodyLockUsersResultFailedUsers,
     LockUsersResponseBodyLockUsersResult,
+    PrepareMcpAuthorizationRequestResource,
     QuerySyncStatusByAliUidResponseBodyData,
     RemoveUsersResponseBodyRemoveUsersResultFailedUsers,
     RemoveUsersResponseBodyRemoveUsersResult,

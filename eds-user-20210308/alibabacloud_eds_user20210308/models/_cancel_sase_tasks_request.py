@@ -14,7 +14,7 @@ class CancelSaseTasksRequest(DaraModel):
     ):
         # The business channel.
         self.business_channel = business_channel
-        # The IDs of the SASE tasks to cancel.
+        # The list of SASE task IDs to cancel.
         self.task_ids = task_ids
 
     def validate(self):

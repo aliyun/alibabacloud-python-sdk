@@ -10,7 +10,7 @@ class FileImportUsersResponseBody(DaraModel):
         batch_no: int = None,
         request_id: str = None,
     ):
-        # The batch number of this user import.
+        # The batch number of the current user import.
         self.batch_no = batch_no
         # The request ID.
         self.request_id = request_id

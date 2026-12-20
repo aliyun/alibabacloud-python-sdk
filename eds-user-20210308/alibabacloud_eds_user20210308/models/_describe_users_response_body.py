@@ -21,7 +21,7 @@ class DescribeUsersResponseBody(DaraModel):
         self.next_token = next_token
         # The request ID.
         self.request_id = request_id
-        # The collection of convenience user information.
+        # The collection of convenience account information.
         self.users = users
 
     def validate(self):
@@ -108,15 +108,17 @@ class DescribeUsersResponseBodyUsers(DaraModel):
         self.enable_admin_access = enable_admin_access
         # The username.
         self.end_user_id = end_user_id
-        # The name of the externally imported user. This field is not publicly available.
+        # The name of the externally imported user.
+        # 
+        # > This field is not yet available for public use.
         self.external_name = external_name
         # The extended information of the user.
         self.extras = extras
-        # The collection of user groups to which the convenience user belongs.
+        # The collection of user groups to which the convenience account belongs.
         self.groups = groups
-        # The convenience user ID.
+        # The ID of the convenience account.
         self.id = id
-        # Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
+        # Indicates whether the user is a user administrator. If the convenience user is created with the administrator activation type, you must specify a user administrator. Notifications, such as password resets initiated by end users through the client, are sent to the email address or mobile phone number of the user administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
         self.is_tenant_manager = is_tenant_manager
         # The employee ID of the user.
         self.job_number = job_number
@@ -125,13 +127,15 @@ class DescribeUsersResponseBodyUsers(DaraModel):
         # - Remark
         # - EndUserId
         self.nick_name = nick_name
-        # **[Deprecated]** The ID of the department to which the convenience user belongs.
+        # The ID of the department to which the convenience account belongs.
+        # > **[Deprecated]** This parameter will be deprecated soon.
         self.org_id = org_id
-        # The collection of departments to which the convenience user belongs.
+        # The collection of departments to which the convenience account belongs.
         self.orgs = orgs
-        # The convenience user type. Valid values:
-        # - Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.
-        # - User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.
+        # The convenience account type. Valid values:
+        # 
+        # * Administrator-activated: The administrator sets the username and password. User notifications, such as password reset notifications, are sent to the email address or mobile phone number of the administrator.
+        # * User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications, such as cloud desktop activation notifications that contain the initial password, are sent to the email address or mobile phone number of the user.
         self.owner_type = owner_type
         # The password validity period, in days. Valid values: 30 to 365. By default, the password is permanently valid.
         self.password_expire_days = password_expire_days
@@ -143,13 +147,13 @@ class DescribeUsersResponseBodyUsers(DaraModel):
         self.properties = properties
         # The display name of the user.
         self.real_nick_name = real_nick_name
-        # The remark of the convenience user.
+        # The remark of the convenience account.
         self.remark = remark
         # The status.
         self.status = status
-        # The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.
+        # The enterprise identity source type of the user.
         self.user_source = user_source
-        # The globally unique ID of the convenience user.
+        # The globally unique ID of the convenience account.
         self.wy_id = wy_id
 
     def validate(self):
@@ -383,9 +387,9 @@ class DescribeUsersResponseBodyUsersOrgs(DaraModel):
         org_name: str = None,
         org_name_path: str = None,
     ):
-        # The department ID.
+        # The ID of the department.
         self.org_id = org_id
-        # The department name.
+        # The name of the department.
         self.org_name = org_name
         # The name path from the root organization to the current organization.
         self.org_name_path = org_name_path
@@ -428,9 +432,9 @@ class DescribeUsersResponseBodyUsersGroups(DaraModel):
         group_id: str = None,
         group_name: str = None,
     ):
-        # The user group ID.
+        # The ID of the user group.
         self.group_id = group_id
-        # The user group name.
+        # The name of the user group.
         self.group_name = group_name
 
     def validate(self):
@@ -510,9 +514,9 @@ class DescribeUsersResponseBodyUsersExtrasResourcePolicyList(DaraModel):
         policy_id: str = None,
         policy_name: str = None,
     ):
-        # The resource policy ID.
+        # The ID of the resource policy.
         self.policy_id = policy_id
-        # The resource policy name.
+        # The Policy Name of the resource policy.
         self.policy_name = policy_name
 
     def validate(self):

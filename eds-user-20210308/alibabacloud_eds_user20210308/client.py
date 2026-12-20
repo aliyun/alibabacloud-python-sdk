@@ -4742,6 +4742,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.operate_third_app_secrets_with_options_async(request, runtime)
 
+    def prepare_mcp_authorization_with_options(
+        self,
+        tmp_req: main_models.PrepareMcpAuthorizationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PrepareMcpAuthorizationResponse:
+        tmp_req.validate()
+        request = main_models.PrepareMcpAuthorizationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource):
+            request.resource_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource, 'Resource', 'json')
+        body = {}
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
+        if not DaraCore.is_null(request.expiration):
+            body['Expiration'] = request.expiration
+        if not DaraCore.is_null(request.resource_shrink):
+            body['Resource'] = request.resource_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PrepareMcpAuthorization',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PrepareMcpAuthorizationResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def prepare_mcp_authorization_with_options_async(
+        self,
+        tmp_req: main_models.PrepareMcpAuthorizationRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.PrepareMcpAuthorizationResponse:
+        tmp_req.validate()
+        request = main_models.PrepareMcpAuthorizationShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.resource):
+            request.resource_shrink = Utils.array_to_string_with_specified_style(tmp_req.resource, 'Resource', 'json')
+        body = {}
+        if not DaraCore.is_null(request.business_channel):
+            body['BusinessChannel'] = request.business_channel
+        if not DaraCore.is_null(request.end_user_id):
+            body['EndUserId'] = request.end_user_id
+        if not DaraCore.is_null(request.expiration):
+            body['Expiration'] = request.expiration
+        if not DaraCore.is_null(request.resource_shrink):
+            body['Resource'] = request.resource_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'PrepareMcpAuthorization',
+            version = '2021-03-08',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.PrepareMcpAuthorizationResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def prepare_mcp_authorization(
+        self,
+        request: main_models.PrepareMcpAuthorizationRequest,
+    ) -> main_models.PrepareMcpAuthorizationResponse:
+        runtime = RuntimeOptions()
+        return self.prepare_mcp_authorization_with_options(request, runtime)
+
+    async def prepare_mcp_authorization_async(
+        self,
+        request: main_models.PrepareMcpAuthorizationRequest,
+    ) -> main_models.PrepareMcpAuthorizationResponse:
+        runtime = RuntimeOptions()
+        return await self.prepare_mcp_authorization_with_options_async(request, runtime)
+
     def query_sync_status_by_ali_uid_with_options(
         self,
         request: main_models.QuerySyncStatusByAliUidRequest,

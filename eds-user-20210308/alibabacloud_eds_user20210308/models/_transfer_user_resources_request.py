@@ -13,9 +13,9 @@ class TransferUserResourcesRequest(DaraModel):
     ):
         # The channel.
         self.business_channel = business_channel
-        # The identifier of the user from whom resources are transferred.
+        # The identifier of the user transferring the resources.
         self.source_user = source_user
-        # The identifier of the user who accepts the resources.
+        # The identifier of the user accepting the resources.
         self.target_user = target_user
 
     def validate(self):
