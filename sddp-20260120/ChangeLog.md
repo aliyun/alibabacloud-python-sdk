@@ -1,3 +1,10 @@
+2026-12-21 Version: 1.3.0
+- Support API CreateDataAsset.
+- Update API CreateAuditRule: add request parameters AggConfig.
+- Update API ListDataMaskingInstances: add request parameters ManagedAccount.
+- Update API ListDataMaskingInstances: add response parameters Body.Items.$.MemberAccount.
+
+
 2026-12-15 Version: 1.2.0
 - Support API CreateAuditRule.
 - Support API CreateRevisions.

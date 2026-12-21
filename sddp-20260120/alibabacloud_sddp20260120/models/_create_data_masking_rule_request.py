@@ -210,8 +210,6 @@ class CreateDataMaskingRuleRequestUserList(DaraModel):
 
         return self
 
-
-
 class CreateDataMaskingRuleRequestSubRuleList(DaraModel):
     def __init__(
         self,

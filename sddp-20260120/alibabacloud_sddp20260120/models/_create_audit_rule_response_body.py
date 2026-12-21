@@ -12,7 +12,7 @@ class CreateAuditRuleResponseBody(DaraModel):
     ):
         # The unique ID of the saved sensitive data detection rule.
         self.id = id
-        # The request ID. You can use this ID to locate and troubleshoot request issues.
+        # The request ID, which is used to locate and troubleshoot request issues.
         self.request_id = request_id
 
     def validate(self):

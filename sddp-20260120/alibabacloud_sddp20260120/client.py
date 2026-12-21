@@ -136,6 +136,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAuditRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.agg_config):
+            query['AggConfig'] = request.agg_config
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.content):
@@ -200,6 +202,8 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAuditRuleResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.agg_config):
+            query['AggConfig'] = request.agg_config
         if not DaraCore.is_null(request.category):
             query['Category'] = request.category
         if not DaraCore.is_null(request.content):
@@ -270,6 +274,88 @@ class Client(OpenApiClient):
     ) -> main_models.CreateAuditRuleResponse:
         runtime = RuntimeOptions()
         return await self.create_audit_rule_with_options_async(request, runtime)
+
+    def create_data_asset_with_options(
+        self,
+        tmp_req: main_models.CreateDataAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataAssetResponse:
+        tmp_req.validate()
+        request = main_models.CreateDataAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.data_asset_list):
+            request.data_asset_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.data_asset_list, 'DataAssetList', 'json')
+        query = {}
+        if not DaraCore.is_null(request.data_asset_list_shrink):
+            query['DataAssetList'] = request.data_asset_list_shrink
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataAsset',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataAssetResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_data_asset_with_options_async(
+        self,
+        tmp_req: main_models.CreateDataAssetRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataAssetResponse:
+        tmp_req.validate()
+        request = main_models.CreateDataAssetShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.data_asset_list):
+            request.data_asset_list_shrink = Utils.array_to_string_with_specified_style(tmp_req.data_asset_list, 'DataAssetList', 'json')
+        query = {}
+        if not DaraCore.is_null(request.data_asset_list_shrink):
+            query['DataAssetList'] = request.data_asset_list_shrink
+        if not DaraCore.is_null(request.lang):
+            query['Lang'] = request.lang
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataAsset',
+            version = '2026-01-20',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataAssetResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_data_asset(
+        self,
+        request: main_models.CreateDataAssetRequest,
+    ) -> main_models.CreateDataAssetResponse:
+        runtime = RuntimeOptions()
+        return self.create_data_asset_with_options(request, runtime)
+
+    async def create_data_asset_async(
+        self,
+        request: main_models.CreateDataAssetRequest,
+    ) -> main_models.CreateDataAssetResponse:
+        runtime = RuntimeOptions()
+        return await self.create_data_asset_with_options_async(request, runtime)
 
     def create_data_masking_rule_with_options(
         self,
@@ -1392,6 +1478,8 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.managed_account):
+            query['ManagedAccount'] = request.managed_account
         if not DaraCore.is_null(request.masking_status):
             query['MaskingStatus'] = request.masking_status
         if not DaraCore.is_null(request.model_tag_id):
@@ -1452,6 +1540,8 @@ class Client(OpenApiClient):
             query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.lang):
             query['Lang'] = request.lang
+        if not DaraCore.is_null(request.managed_account):
+            query['ManagedAccount'] = request.managed_account
         if not DaraCore.is_null(request.masking_status):
             query['MaskingStatus'] = request.masking_status
         if not DaraCore.is_null(request.model_tag_id):

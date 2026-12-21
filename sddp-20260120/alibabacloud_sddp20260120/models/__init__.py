@@ -8,6 +8,10 @@ from ._check_data_masking_instance_response import CheckDataMaskingInstanceRespo
 from ._create_audit_rule_request import CreateAuditRuleRequest
 from ._create_audit_rule_response_body import CreateAuditRuleResponseBody
 from ._create_audit_rule_response import CreateAuditRuleResponse
+from ._create_data_asset_request import CreateDataAssetRequest
+from ._create_data_asset_shrink_request import CreateDataAssetShrinkRequest
+from ._create_data_asset_response_body import CreateDataAssetResponseBody
+from ._create_data_asset_response import CreateDataAssetResponse
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequest
 from ._create_data_masking_rule_shrink_request import CreateDataMaskingRuleShrinkRequest
 from ._create_data_masking_rule_response_body import CreateDataMaskingRuleResponseBody
@@ -86,6 +90,7 @@ from ._update_data_masking_users_response import UpdateDataMaskingUsersResponse
 from ._upgrade_kernel_version_request import UpgradeKernelVersionRequest
 from ._upgrade_kernel_version_response_body import UpgradeKernelVersionResponseBody
 from ._upgrade_kernel_version_response import UpgradeKernelVersionResponse
+from ._create_data_asset_request import CreateDataAssetRequestDataAssetList
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestSubRuleList
 from ._create_data_masking_rule_request import CreateDataMaskingRuleRequestUserList
 from ._create_revisions_request import CreateRevisionsRequestRevisionList
@@ -121,6 +126,10 @@ __all__ = [
     CreateAuditRuleRequest,
     CreateAuditRuleResponseBody,
     CreateAuditRuleResponse,
+    CreateDataAssetRequest,
+    CreateDataAssetShrinkRequest,
+    CreateDataAssetResponseBody,
+    CreateDataAssetResponse,
     CreateDataMaskingRuleRequest,
     CreateDataMaskingRuleShrinkRequest,
     CreateDataMaskingRuleResponseBody,
@@ -199,6 +208,7 @@ __all__ = [
     UpgradeKernelVersionRequest,
     UpgradeKernelVersionResponseBody,
     UpgradeKernelVersionResponse,
+    CreateDataAssetRequestDataAssetList,
     CreateDataMaskingRuleRequestSubRuleList,
     CreateDataMaskingRuleRequestUserList,
     CreateRevisionsRequestRevisionList,

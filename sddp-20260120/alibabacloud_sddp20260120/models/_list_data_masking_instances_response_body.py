@@ -18,11 +18,11 @@ class ListDataMaskingInstancesResponseBody(DaraModel):
     ):
         # The page number of the returned data.
         self.current_page = current_page
-        # The list of records returned in this query.
+        # The list of records returned in the current query.
         self.items = items
-        # The number of entries returned per page in this query.
+        # The number of entries returned per page in the current query.
         self.page_size = page_size
-        # The request ID. You can use the ID to locate this API call.
+        # The ID of the request. You can use the ID to locate the API call.
         self.request_id = request_id
         # The total number of entries that meet the current statistics or query scope.
         self.total_count = total_count
@@ -88,6 +88,7 @@ class ListDataMaskingInstancesResponseBodyItems(DaraModel):
         engine_type: str = None,
         full_access_account_count: int = None,
         instance_id: str = None,
+        member_account: int = None,
         product_code: str = None,
         product_id: int = None,
         region_id: str = None,
@@ -97,7 +98,7 @@ class ListDataMaskingInstancesResponseBodyItems(DaraModel):
         self.description = description
         # The current column encryption algorithm of the instance.
         self.encryption_algorithm = encryption_algorithm
-        # The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.
+        # The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.
         self.encryption_key_id = encryption_key_id
         # The type of the database engine.
         self.engine_type = engine_type
@@ -105,9 +106,14 @@ class ListDataMaskingInstancesResponseBodyItems(DaraModel):
         self.full_access_account_count = full_access_account_count
         # The database instance identity.
         self.instance_id = instance_id
+        # The member accounts.
+        self.member_account = member_account
         # The code of the cloud service.
         self.product_code = product_code
-        # The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+        # The ID of the cloud service type. Valid values:
+        # - 5: RDS.
+        # - 8: POLARDB.
+        # - 27: PolarDBX2.
         self.product_id = product_id
         # The ID of the region where the asset is located.
         self.region_id = region_id
@@ -139,6 +145,9 @@ class ListDataMaskingInstancesResponseBodyItems(DaraModel):
 
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
+
+        if self.member_account is not None:
+            result['MemberAccount'] = self.member_account
 
         if self.product_code is not None:
             result['ProductCode'] = self.product_code
@@ -173,6 +182,9 @@ class ListDataMaskingInstancesResponseBodyItems(DaraModel):
 
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
+
+        if m.get('MemberAccount') is not None:
+            self.member_account = m.get('MemberAccount')
 
         if m.get('ProductCode') is not None:
             self.product_code = m.get('ProductCode')

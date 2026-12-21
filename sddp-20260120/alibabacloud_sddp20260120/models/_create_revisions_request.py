@@ -18,7 +18,7 @@ class CreateRevisionsRequest(DaraModel):
         self.client_token = client_token
         # Specifies whether to synchronize the changes to associated read-only instances. Default value: false.
         self.is_sync_read_only_result = is_sync_read_only_result
-        # The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.
+        # The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.
         self.revision_list = revision_list
 
     def validate(self):
@@ -78,23 +78,23 @@ class CreateRevisionsRequestRevisionList(DaraModel):
     ):
         # The name of the column.
         self.column_name = column_name
-        # The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.
+        # The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.
         self.data_asset_source_id = data_asset_source_id
         # The name of the database.
         self.data_source_name = data_source_name
         # The ID of the data asset instance.
         self.instance_id = instance_id
-        # The product code.
+        # The product name.
         self.product_code = product_code
         # The region ID.
         self.region_id = region_id
         # The ID of the risk level after correction. If not specified, the system determines the risk level based on the correction rule.
         self.revision_risk_level_id = revision_risk_level_id
-        # The ID of the detection rule used after correction.
+        # The ID of the detection rule to be used after correction.
         self.revision_rule_id = revision_rule_id
         # The name of the table.
         self.table_name = table_name
-        # The ID of the task that generated the detection result to be corrected.
+        # The ID of the task that generated the detection results to be corrected.
         self.task_id = task_id
         # The ID of the detection template used for correction. If not specified, the primary detection template of the current account is used.
         self.template_id = template_id
