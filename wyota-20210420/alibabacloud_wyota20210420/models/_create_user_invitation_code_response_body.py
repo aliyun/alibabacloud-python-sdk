@@ -91,6 +91,7 @@ class CreateUserInvitationCodeResponseBody(DaraModel):
 class CreateUserInvitationCodeResponseBodyData(DaraModel):
     def __init__(
         self,
+        ad_domain: str = None,
         bind_time: str = None,
         end_user_id: str = None,
         expire_time: str = None,
@@ -102,9 +103,12 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
         terminal_group_id: str = None,
         terminal_group_name: str = None,
         user_name: str = None,
+        user_type: str = None,
         uuid: str = None,
         validity_minutes: int = None,
     ):
+        # 企业 AD 域名；便捷账号为空。
+        self.ad_domain = ad_domain
         # The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.
         self.bind_time = bind_time
         # The logon identifier (EndUserId) of the user corresponding to the management code.
@@ -127,6 +131,8 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
         self.terminal_group_name = terminal_group_name
         # The display name of the user. This creation operation does not populate this display field, so it may be empty in the creation response.
         self.user_name = user_name
+        # 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+        self.user_type = user_type
         # The UUID of the terminal that uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.
         self.uuid = uuid
         # The validity period of the management code, in minutes. The value is the same as the request value. A value of -1 indicates that the code is permanently valid.
@@ -140,6 +146,9 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.ad_domain is not None:
+            result['AdDomain'] = self.ad_domain
+
         if self.bind_time is not None:
             result['BindTime'] = self.bind_time
 
@@ -173,6 +182,9 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
         if self.user_name is not None:
             result['UserName'] = self.user_name
 
+        if self.user_type is not None:
+            result['UserType'] = self.user_type
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -183,6 +195,9 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdDomain') is not None:
+            self.ad_domain = m.get('AdDomain')
+
         if m.get('BindTime') is not None:
             self.bind_time = m.get('BindTime')
 
@@ -215,6 +230,9 @@ class CreateUserInvitationCodeResponseBodyData(DaraModel):
 
         if m.get('UserName') is not None:
             self.user_name = m.get('UserName')
+
+        if m.get('UserType') is not None:
+            self.user_type = m.get('UserType')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

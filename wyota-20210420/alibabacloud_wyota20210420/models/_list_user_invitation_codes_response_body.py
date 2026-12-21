@@ -118,6 +118,7 @@ class ListUserInvitationCodesResponseBody(DaraModel):
 class ListUserInvitationCodesResponseBodyData(DaraModel):
     def __init__(
         self,
+        ad_domain: str = None,
         bind_time: str = None,
         end_user_id: str = None,
         expire_time: str = None,
@@ -129,9 +130,12 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         terminal_group_id: str = None,
         terminal_group_name: str = None,
         user_name: str = None,
+        user_type: str = None,
         uuid: str = None,
         validity_minutes: int = None,
     ):
+        # 企业 AD 域名；便捷账号为空。
+        self.ad_domain = ad_domain
         # The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
         self.bind_time = bind_time
         # The user logon name corresponding to the code.
@@ -154,6 +158,8 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         self.terminal_group_name = terminal_group_name
         # The display name of the user. If the user has a different nickname, both the logon name and the nickname are returned. This field can be empty if user details are not obtained.
         self.user_name = user_name
+        # 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+        self.user_type = user_type
         # The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
         self.uuid = uuid
         # The validity period of the invitation code, in minutes. A value of -1 indicates that the code is permanently valid.
@@ -167,6 +173,9 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.ad_domain is not None:
+            result['AdDomain'] = self.ad_domain
+
         if self.bind_time is not None:
             result['BindTime'] = self.bind_time
 
@@ -200,6 +209,9 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
         if self.user_name is not None:
             result['UserName'] = self.user_name
 
+        if self.user_type is not None:
+            result['UserType'] = self.user_type
+
         if self.uuid is not None:
             result['Uuid'] = self.uuid
 
@@ -210,6 +222,9 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdDomain') is not None:
+            self.ad_domain = m.get('AdDomain')
+
         if m.get('BindTime') is not None:
             self.bind_time = m.get('BindTime')
 
@@ -242,6 +257,9 @@ class ListUserInvitationCodesResponseBodyData(DaraModel):
 
         if m.get('UserName') is not None:
             self.user_name = m.get('UserName')
+
+        if m.get('UserType') is not None:
+            self.user_type = m.get('UserType')
 
         if m.get('Uuid') is not None:
             self.uuid = m.get('Uuid')

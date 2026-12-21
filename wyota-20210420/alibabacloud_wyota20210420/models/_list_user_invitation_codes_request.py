@@ -7,6 +7,7 @@ from darabonba.model import DaraModel
 class ListUserInvitationCodesRequest(DaraModel):
     def __init__(
         self,
+        ad_domain: str = None,
         end_user_id: str = None,
         invitation_code: str = None,
         page_number: int = None,
@@ -15,7 +16,10 @@ class ListUserInvitationCodesRequest(DaraModel):
         status: str = None,
         terminal_group_id: str = None,
         user_name: str = None,
+        user_type: str = None,
     ):
+        # 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+        self.ad_domain = ad_domain
         # The user logon name. Queries all matching records of the user by exact match of the logon name.
         self.end_user_id = end_user_id
         # The user-specific eight-digit management invitation code. Exact match is performed as a string, and leading zeros are retained.
@@ -32,6 +36,8 @@ class ListUserInvitationCodesRequest(DaraModel):
         self.terminal_group_id = terminal_group_id
         # The display name used to search for the user. If no matching user is found, an empty list is returned.
         self.user_name = user_name
+        # 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+        self.user_type = user_type
 
     def validate(self):
         pass
@@ -41,6 +47,9 @@ class ListUserInvitationCodesRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.ad_domain is not None:
+            result['AdDomain'] = self.ad_domain
+
         if self.end_user_id is not None:
             result['EndUserId'] = self.end_user_id
 
@@ -65,10 +74,16 @@ class ListUserInvitationCodesRequest(DaraModel):
         if self.user_name is not None:
             result['UserName'] = self.user_name
 
+        if self.user_type is not None:
+            result['UserType'] = self.user_type
+
         return result
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('AdDomain') is not None:
+            self.ad_domain = m.get('AdDomain')
+
         if m.get('EndUserId') is not None:
             self.end_user_id = m.get('EndUserId')
 
@@ -92,6 +107,9 @@ class ListUserInvitationCodesRequest(DaraModel):
 
         if m.get('UserName') is not None:
             self.user_name = m.get('UserName')
+
+        if m.get('UserType') is not None:
+            self.user_type = m.get('UserType')
 
         return self
 

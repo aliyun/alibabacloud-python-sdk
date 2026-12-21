@@ -1,3 +1,14 @@
+2026-12-21 Version: 3.6.1
+- Update API CreateUserInvitationCode: add request parameters AdDomain.
+- Update API CreateUserInvitationCode: add request parameters UserType.
+- Update API CreateUserInvitationCode: add response parameters Body.Data.$.AdDomain.
+- Update API CreateUserInvitationCode: add response parameters Body.Data.$.UserType.
+- Update API ListUserInvitationCodes: add request parameters AdDomain.
+- Update API ListUserInvitationCodes: add request parameters UserType.
+- Update API ListUserInvitationCodes: add response parameters Body.Data.$.AdDomain.
+- Update API ListUserInvitationCodes: add response parameters Body.Data.$.UserType.
+
+
 2026-12-16 Version: 3.6.0
 - Support API ModifyP2pDesktopEgressMode.
 

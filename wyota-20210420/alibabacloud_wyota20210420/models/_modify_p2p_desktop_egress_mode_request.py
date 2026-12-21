@@ -15,7 +15,7 @@ class ModifyP2pDesktopEgressModeRequest(DaraModel):
         # 
         # This parameter is required.
         self.desktop_id = desktop_id
-        # The P2P single-desktop egress mode. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).
+        # The egress mode for a single P2P desktop. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).
         # 
         # This parameter is required.
         self.egress_mode = egress_mode

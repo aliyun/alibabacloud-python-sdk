@@ -896,12 +896,16 @@ class Client(OpenApiClient):
     ) -> main_models.CreateUserInvitationCodeResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.ad_domain):
+            body['AdDomain'] = request.ad_domain
         if not DaraCore.is_null(request.end_user_id):
             body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.end_user_ids):
             body['EndUserIds'] = request.end_user_ids
         if not DaraCore.is_null(request.terminal_group_id):
             body['TerminalGroupId'] = request.terminal_group_id
+        if not DaraCore.is_null(request.user_type):
+            body['UserType'] = request.user_type
         if not DaraCore.is_null(request.validity_minutes):
             body['ValidityMinutes'] = request.validity_minutes
         req = open_api_util_models.OpenApiRequest(
@@ -930,12 +934,16 @@ class Client(OpenApiClient):
     ) -> main_models.CreateUserInvitationCodeResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.ad_domain):
+            body['AdDomain'] = request.ad_domain
         if not DaraCore.is_null(request.end_user_id):
             body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.end_user_ids):
             body['EndUserIds'] = request.end_user_ids
         if not DaraCore.is_null(request.terminal_group_id):
             body['TerminalGroupId'] = request.terminal_group_id
+        if not DaraCore.is_null(request.user_type):
+            body['UserType'] = request.user_type
         if not DaraCore.is_null(request.validity_minutes):
             body['ValidityMinutes'] = request.validity_minutes
         req = open_api_util_models.OpenApiRequest(
@@ -2506,6 +2514,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListUserInvitationCodesResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.ad_domain):
+            body['AdDomain'] = request.ad_domain
         if not DaraCore.is_null(request.end_user_id):
             body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.invitation_code):
@@ -2522,6 +2532,8 @@ class Client(OpenApiClient):
             body['TerminalGroupId'] = request.terminal_group_id
         if not DaraCore.is_null(request.user_name):
             body['UserName'] = request.user_name
+        if not DaraCore.is_null(request.user_type):
+            body['UserType'] = request.user_type
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )
@@ -2548,6 +2560,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListUserInvitationCodesResponse:
         request.validate()
         body = {}
+        if not DaraCore.is_null(request.ad_domain):
+            body['AdDomain'] = request.ad_domain
         if not DaraCore.is_null(request.end_user_id):
             body['EndUserId'] = request.end_user_id
         if not DaraCore.is_null(request.invitation_code):
@@ -2564,6 +2578,8 @@ class Client(OpenApiClient):
             body['TerminalGroupId'] = request.terminal_group_id
         if not DaraCore.is_null(request.user_name):
             body['UserName'] = request.user_name
+        if not DaraCore.is_null(request.user_type):
+            body['UserType'] = request.user_type
         req = open_api_util_models.OpenApiRequest(
             body = Utils.parse_to_map(body)
         )
