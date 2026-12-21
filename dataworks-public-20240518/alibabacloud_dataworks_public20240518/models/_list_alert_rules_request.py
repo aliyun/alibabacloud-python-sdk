@@ -17,21 +17,21 @@ class ListAlertRulesRequest(DaraModel):
         task_ids: List[int] = None,
         types: List[str] = None,
     ):
-        # Filters by alert rule name. Partial name matching is supported.
+        # Filters alert rules by name. Partial name matching is supported.
         self.name = name
         # The Alibaba Cloud UID of the owner of the custom rule.
         self.owner = owner
-        # The page number. Minimum value: 1.
+        # The page number. The minimum value is 1.
         # 
         # This parameter is required.
         self.page_number = page_number
-        # The number of entries per page. Maximum value: 100.
+        # The number of entries per page. The maximum value is 100.
         # 
         # This parameter is required.
         self.page_size = page_size
         # The Alibaba Cloud UID of the alert recipient.
         self.receiver = receiver
-        # The IDs of the scheduling tasks.
+        # The list of scheduling task IDs.
         self.task_ids = task_ids
         # The list of alert trigger types.
         self.types = types

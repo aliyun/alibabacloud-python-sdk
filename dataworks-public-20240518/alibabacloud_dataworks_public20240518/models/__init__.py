@@ -68,6 +68,10 @@ from ._batch_delete_meta_entities_request import BatchDeleteMetaEntitiesRequest
 from ._batch_delete_meta_entities_shrink_request import BatchDeleteMetaEntitiesShrinkRequest
 from ._batch_delete_meta_entities_response_body import BatchDeleteMetaEntitiesResponseBody
 from ._batch_delete_meta_entities_response import BatchDeleteMetaEntitiesResponse
+from ._batch_get_data_source_tables_request import BatchGetDataSourceTablesRequest
+from ._batch_get_data_source_tables_shrink_request import BatchGetDataSourceTablesShrinkRequest
+from ._batch_get_data_source_tables_response_body import BatchGetDataSourceTablesResponseBody
+from ._batch_get_data_source_tables_response import BatchGetDataSourceTablesResponse
 from ._batch_update_tasks_request import BatchUpdateTasksRequest
 from ._batch_update_tasks_shrink_request import BatchUpdateTasksShrinkRequest
 from ._batch_update_tasks_response_body import BatchUpdateTasksResponseBody
@@ -182,6 +186,9 @@ from ._create_data_source_response import CreateDataSourceResponse
 from ._create_data_source_shared_rule_request import CreateDataSourceSharedRuleRequest
 from ._create_data_source_shared_rule_response_body import CreateDataSourceSharedRuleResponseBody
 from ._create_data_source_shared_rule_response import CreateDataSourceSharedRuleResponse
+from ._create_data_source_table_request import CreateDataSourceTableRequest
+from ._create_data_source_table_response_body import CreateDataSourceTableResponseBody
+from ._create_data_source_table_response import CreateDataSourceTableResponse
 from ._create_dataset_request import CreateDatasetRequest
 from ._create_dataset_shrink_request import CreateDatasetShrinkRequest
 from ._create_dataset_response_body import CreateDatasetResponseBody
@@ -504,6 +511,9 @@ from ._disable_image_response import DisableImageResponse
 from ._disable_process_definition_request import DisableProcessDefinitionRequest
 from ._disable_process_definition_response_body import DisableProcessDefinitionResponseBody
 from ._disable_process_definition_response import DisableProcessDefinitionResponse
+from ._disable_project_extension_request import DisableProjectExtensionRequest
+from ._disable_project_extension_response_body import DisableProjectExtensionResponseBody
+from ._disable_project_extension_response import DisableProjectExtensionResponse
 from ._dissociate_project_from_image_request import DissociateProjectFromImageRequest
 from ._dissociate_project_from_image_response_body import DissociateProjectFromImageResponseBody
 from ._dissociate_project_from_image_response import DissociateProjectFromImageResponse
@@ -522,6 +532,9 @@ from ._enable_image_response import EnableImageResponse
 from ._enable_process_definition_request import EnableProcessDefinitionRequest
 from ._enable_process_definition_response_body import EnableProcessDefinitionResponseBody
 from ._enable_process_definition_response import EnableProcessDefinitionResponse
+from ._enable_project_extension_request import EnableProjectExtensionRequest
+from ._enable_project_extension_response_body import EnableProjectExtensionResponseBody
+from ._enable_project_extension_response import EnableProjectExtensionResponse
 from ._establish_relation_table_to_business_request import EstablishRelationTableToBusinessRequest
 from ._establish_relation_table_to_business_response_body import EstablishRelationTableToBusinessResponseBody
 from ._establish_relation_table_to_business_response import EstablishRelationTableToBusinessResponse
@@ -667,6 +680,9 @@ from ._get_dataset_version_response import GetDatasetVersionResponse
 from ._get_deployment_package_request import GetDeploymentPackageRequest
 from ._get_deployment_package_response_body import GetDeploymentPackageResponseBody
 from ._get_deployment_package_response import GetDeploymentPackageResponse
+from ._get_extension_request import GetExtensionRequest
+from ._get_extension_response_body import GetExtensionResponseBody
+from ._get_extension_response import GetExtensionResponse
 from ._get_file_request import GetFileRequest
 from ._get_file_response_body import GetFileResponseBody
 from ._get_file_response import GetFileResponse
@@ -985,6 +1001,9 @@ from ._list_data_quality_templates_response import ListDataQualityTemplatesRespo
 from ._list_data_source_shared_rules_request import ListDataSourceSharedRulesRequest
 from ._list_data_source_shared_rules_response_body import ListDataSourceSharedRulesResponseBody
 from ._list_data_source_shared_rules_response import ListDataSourceSharedRulesResponse
+from ._list_data_source_tables_request import ListDataSourceTablesRequest
+from ._list_data_source_tables_response_body import ListDataSourceTablesResponseBody
+from ._list_data_source_tables_response import ListDataSourceTablesResponse
 from ._list_data_sources_request import ListDataSourcesRequest
 from ._list_data_sources_shrink_request import ListDataSourcesShrinkRequest
 from ._list_data_sources_response_body import ListDataSourcesResponseBody
@@ -1012,9 +1031,15 @@ from ._list_downstream_task_instances_response import ListDownstreamTaskInstance
 from ._list_downstream_tasks_request import ListDownstreamTasksRequest
 from ._list_downstream_tasks_response_body import ListDownstreamTasksResponseBody
 from ._list_downstream_tasks_response import ListDownstreamTasksResponse
+from ._list_enabled_extensions_for_project_request import ListEnabledExtensionsForProjectRequest
+from ._list_enabled_extensions_for_project_response_body import ListEnabledExtensionsForProjectResponseBody
+from ._list_enabled_extensions_for_project_response import ListEnabledExtensionsForProjectResponse
 from ._list_entities_in_meta_collection_request import ListEntitiesInMetaCollectionRequest
 from ._list_entities_in_meta_collection_response_body import ListEntitiesInMetaCollectionResponseBody
 from ._list_entities_in_meta_collection_response import ListEntitiesInMetaCollectionResponse
+from ._list_extensions_request import ListExtensionsRequest
+from ._list_extensions_response_body import ListExtensionsResponseBody
+from ._list_extensions_response import ListExtensionsResponse
 from ._list_file_versions_request import ListFileVersionsRequest
 from ._list_file_versions_response_body import ListFileVersionsResponseBody
 from ._list_file_versions_response import ListFileVersionsResponse
@@ -1667,6 +1692,10 @@ from ._archive_agent_session_response_body import ArchiveAgentSessionResponseBod
 from ._archive_agent_session_response_body import ArchiveAgentSessionResponseBodyJsonRpcResponseResult
 from ._archive_agent_session_response_body import ArchiveAgentSessionResponseBodyJsonRpcResponse
 from ._batch_create_meta_entities_request import BatchCreateMetaEntitiesRequestEntities
+from ._batch_get_data_source_tables_request import BatchGetDataSourceTablesRequestTables
+from ._batch_get_data_source_tables_response_body import BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns
+from ._batch_get_data_source_tables_response_body import BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties
+from ._batch_get_data_source_tables_response_body import BatchGetDataSourceTablesResponseBodyDataSourceTables
 from ._batch_update_tasks_request import BatchUpdateTasksRequestTasksDataSource
 from ._batch_update_tasks_request import BatchUpdateTasksRequestTasksRuntimeResource
 from ._batch_update_tasks_request import BatchUpdateTasksRequestTasksTags
@@ -2043,6 +2072,9 @@ from ._get_data_source_response_body import GetDataSourceResponseBodyDataSource
 from ._get_deployment_package_response_body import GetDeploymentPackageResponseBodyDataDeployedItems
 from ._get_deployment_package_response_body import GetDeploymentPackageResponseBodyDataDeployment
 from ._get_deployment_package_response_body import GetDeploymentPackageResponseBodyData
+from ._get_extension_response_body import GetExtensionResponseBodyExtensionBindEventList
+from ._get_extension_response_body import GetExtensionResponseBodyExtensionEventCategoryList
+from ._get_extension_response_body import GetExtensionResponseBodyExtension
 from ._get_file_response_body import GetFileResponseBodyDataFile
 from ._get_file_response_body import GetFileResponseBodyDataNodeConfigurationInputList
 from ._get_file_response_body import GetFileResponseBodyDataNodeConfigurationInputParameters
@@ -2381,6 +2413,8 @@ from ._list_data_quality_scans_response_body import ListDataQualityScansResponse
 from ._list_data_quality_templates_response_body import ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates
 from ._list_data_quality_templates_response_body import ListDataQualityTemplatesResponseBodyPageInfo
 from ._list_data_source_shared_rules_response_body import ListDataSourceSharedRulesResponseBodyDataSourceSharedRules
+from ._list_data_source_tables_response_body import ListDataSourceTablesResponseBodyPagingInfoDataSourceTables
+from ._list_data_source_tables_response_body import ListDataSourceTablesResponseBodyPagingInfo
 from ._list_data_sources_response_body import ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource
 from ._list_data_sources_response_body import ListDataSourcesResponseBodyPagingInfoDataSources
 from ._list_data_sources_response_body import ListDataSourcesResponseBodyPagingInfo
@@ -2411,8 +2445,12 @@ from ._list_downstream_tasks_response_body import ListDownstreamTasksResponseBod
 from ._list_downstream_tasks_response_body import ListDownstreamTasksResponseBodyPagingInfoTasksTrigger
 from ._list_downstream_tasks_response_body import ListDownstreamTasksResponseBodyPagingInfoTasks
 from ._list_downstream_tasks_response_body import ListDownstreamTasksResponseBodyPagingInfo
+from ._list_enabled_extensions_for_project_response_body import ListEnabledExtensionsForProjectResponseBodyExtensions
 from ._list_entities_in_meta_collection_response_body import ListEntitiesInMetaCollectionResponseBodyPagingInfoEntities
 from ._list_entities_in_meta_collection_response_body import ListEntitiesInMetaCollectionResponseBodyPagingInfo
+from ._list_extensions_response_body import ListExtensionsResponseBodyPagingInfoExtensionsBindEventList
+from ._list_extensions_response_body import ListExtensionsResponseBodyPagingInfoExtensions
+from ._list_extensions_response_body import ListExtensionsResponseBodyPagingInfo
 from ._list_file_versions_response_body import ListFileVersionsResponseBodyDataFileVersions
 from ._list_file_versions_response_body import ListFileVersionsResponseBodyData
 from ._list_files_response_body import ListFilesResponseBodyDataFiles
@@ -3017,6 +3055,10 @@ __all__ = [
     BatchDeleteMetaEntitiesShrinkRequest,
     BatchDeleteMetaEntitiesResponseBody,
     BatchDeleteMetaEntitiesResponse,
+    BatchGetDataSourceTablesRequest,
+    BatchGetDataSourceTablesShrinkRequest,
+    BatchGetDataSourceTablesResponseBody,
+    BatchGetDataSourceTablesResponse,
     BatchUpdateTasksRequest,
     BatchUpdateTasksShrinkRequest,
     BatchUpdateTasksResponseBody,
@@ -3131,6 +3173,9 @@ __all__ = [
     CreateDataSourceSharedRuleRequest,
     CreateDataSourceSharedRuleResponseBody,
     CreateDataSourceSharedRuleResponse,
+    CreateDataSourceTableRequest,
+    CreateDataSourceTableResponseBody,
+    CreateDataSourceTableResponse,
     CreateDatasetRequest,
     CreateDatasetShrinkRequest,
     CreateDatasetResponseBody,
@@ -3453,6 +3498,9 @@ __all__ = [
     DisableProcessDefinitionRequest,
     DisableProcessDefinitionResponseBody,
     DisableProcessDefinitionResponse,
+    DisableProjectExtensionRequest,
+    DisableProjectExtensionResponseBody,
+    DisableProjectExtensionResponse,
     DissociateProjectFromImageRequest,
     DissociateProjectFromImageResponseBody,
     DissociateProjectFromImageResponse,
@@ -3471,6 +3519,9 @@ __all__ = [
     EnableProcessDefinitionRequest,
     EnableProcessDefinitionResponseBody,
     EnableProcessDefinitionResponse,
+    EnableProjectExtensionRequest,
+    EnableProjectExtensionResponseBody,
+    EnableProjectExtensionResponse,
     EstablishRelationTableToBusinessRequest,
     EstablishRelationTableToBusinessResponseBody,
     EstablishRelationTableToBusinessResponse,
@@ -3616,6 +3667,9 @@ __all__ = [
     GetDeploymentPackageRequest,
     GetDeploymentPackageResponseBody,
     GetDeploymentPackageResponse,
+    GetExtensionRequest,
+    GetExtensionResponseBody,
+    GetExtensionResponse,
     GetFileRequest,
     GetFileResponseBody,
     GetFileResponse,
@@ -3934,6 +3988,9 @@ __all__ = [
     ListDataSourceSharedRulesRequest,
     ListDataSourceSharedRulesResponseBody,
     ListDataSourceSharedRulesResponse,
+    ListDataSourceTablesRequest,
+    ListDataSourceTablesResponseBody,
+    ListDataSourceTablesResponse,
     ListDataSourcesRequest,
     ListDataSourcesShrinkRequest,
     ListDataSourcesResponseBody,
@@ -3961,9 +4018,15 @@ __all__ = [
     ListDownstreamTasksRequest,
     ListDownstreamTasksResponseBody,
     ListDownstreamTasksResponse,
+    ListEnabledExtensionsForProjectRequest,
+    ListEnabledExtensionsForProjectResponseBody,
+    ListEnabledExtensionsForProjectResponse,
     ListEntitiesInMetaCollectionRequest,
     ListEntitiesInMetaCollectionResponseBody,
     ListEntitiesInMetaCollectionResponse,
+    ListExtensionsRequest,
+    ListExtensionsResponseBody,
+    ListExtensionsResponse,
     ListFileVersionsRequest,
     ListFileVersionsResponseBody,
     ListFileVersionsResponse,
@@ -4616,6 +4679,10 @@ __all__ = [
     ArchiveAgentSessionResponseBodyJsonRpcResponseResult,
     ArchiveAgentSessionResponseBodyJsonRpcResponse,
     BatchCreateMetaEntitiesRequestEntities,
+    BatchGetDataSourceTablesRequestTables,
+    BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns,
+    BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties,
+    BatchGetDataSourceTablesResponseBodyDataSourceTables,
     BatchUpdateTasksRequestTasksDataSource,
     BatchUpdateTasksRequestTasksRuntimeResource,
     BatchUpdateTasksRequestTasksTags,
@@ -4992,6 +5059,9 @@ __all__ = [
     GetDeploymentPackageResponseBodyDataDeployedItems,
     GetDeploymentPackageResponseBodyDataDeployment,
     GetDeploymentPackageResponseBodyData,
+    GetExtensionResponseBodyExtensionBindEventList,
+    GetExtensionResponseBodyExtensionEventCategoryList,
+    GetExtensionResponseBodyExtension,
     GetFileResponseBodyDataFile,
     GetFileResponseBodyDataNodeConfigurationInputList,
     GetFileResponseBodyDataNodeConfigurationInputParameters,
@@ -5330,6 +5400,8 @@ __all__ = [
     ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates,
     ListDataQualityTemplatesResponseBodyPageInfo,
     ListDataSourceSharedRulesResponseBodyDataSourceSharedRules,
+    ListDataSourceTablesResponseBodyPagingInfoDataSourceTables,
+    ListDataSourceTablesResponseBodyPagingInfo,
     ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource,
     ListDataSourcesResponseBodyPagingInfoDataSources,
     ListDataSourcesResponseBodyPagingInfo,
@@ -5360,8 +5432,12 @@ __all__ = [
     ListDownstreamTasksResponseBodyPagingInfoTasksTrigger,
     ListDownstreamTasksResponseBodyPagingInfoTasks,
     ListDownstreamTasksResponseBodyPagingInfo,
+    ListEnabledExtensionsForProjectResponseBodyExtensions,
     ListEntitiesInMetaCollectionResponseBodyPagingInfoEntities,
     ListEntitiesInMetaCollectionResponseBodyPagingInfo,
+    ListExtensionsResponseBodyPagingInfoExtensionsBindEventList,
+    ListExtensionsResponseBodyPagingInfoExtensions,
+    ListExtensionsResponseBodyPagingInfo,
     ListFileVersionsResponseBodyDataFileVersions,
     ListFileVersionsResponseBodyData,
     ListFilesResponseBodyDataFiles,

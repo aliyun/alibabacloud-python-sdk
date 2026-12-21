@@ -15,7 +15,7 @@ class SetSuccessTaskInstancesResponseBody(DaraModel):
     ):
         # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The batch results keyed by task instance ID. In each result, `Success` indicates whether the instance was marked as successful. If an operation fails for an instance, see its `Message` field.
+        # The results of the batch operation, with task instance IDs as keys. The `Success` field in each item indicates whether the instance was marked as successful. If the operation fails, you can view the `Message` field for details.
         self.success_info = success_info
 
     def validate(self):

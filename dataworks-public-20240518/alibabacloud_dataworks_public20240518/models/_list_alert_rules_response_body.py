@@ -54,9 +54,9 @@ class ListAlertRulesResponseBodyPagingInfo(DaraModel):
         page_size: int = None,
         total_count: int = None,
     ):
-        # The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as notification configurations.
+        # The list of alert rules that meet the query conditions. You can pass the Id of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as the notification configuration.
         self.alert_rules = alert_rules
-        # The page number.
+        # The page number of the requested data.
         self.page_number = page_number
         # The number of entries per page.
         self.page_size = page_size
@@ -118,7 +118,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRules(DaraModel):
         owner: str = None,
         trigger_condition: main_models.ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition = None,
     ):
-        # Indicates whether the alert rule is enabled.
+        # Specifies whether the alert rule is enabled.
         self.enabled = enabled
         # The ID of the custom rule.
         self.id = id
@@ -186,20 +186,20 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition(DaraModel):
         self.extension = extension
         # The monitored object.
         self.target = target
-        # The type of the alert trigger. Valid values:
-        # - Finished: The instance is completed.
-        # - UnFinished: The instance is not completed.
-        # - Error: An error occurs on the instance.
-        # - CycleUnfinished: The instance cycle is not completed.
-        # - Timeout: The instance times out.
-        # - InstanceTransferComplete: The task-to-instance transfer is completed.
-        # - InstanceTransferFluctuate: The number of instances fluctuates.
-        # - ExhaustedError: An error still occurs after automatic reruns.
-        # - InstanceKeyword: The error instance contains a keyword.
-        # - InstanceErrorCount: The number of error instances.
-        # - InstanceErrorPercentage: The proportion of error instances. 
-        # - ResourceGroupPercentage: The resource group utilization rate.
-        # - ResourceGroupWaitCount: The number of instances waiting for resources in the resource group.
+        # The alert trigger type. Valid values:
+        # - Finished: instance completion
+        # - UnFinished: instance incompletion
+        # - Error: instance error
+        # - CycleUnfinished: uncompleted instance cycle
+        # - Timeout: instance timeout
+        # - InstanceTransferComplete: completed task-to-instance transfer
+        # - InstanceTransferFluctuate: instance quantity fluctuation
+        # - ExhaustedError: error after automatic reruns
+        # - InstanceKeyword: keyword in errored instance
+        # - InstanceErrorCount: number of errored instances
+        # - InstanceErrorPercentage: percentage of errored instances 
+        # - ResourceGroupPercentage: resource group utilization rate
+        # - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
         self.type = type
 
     def validate(self):
@@ -246,15 +246,15 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget(DaraM
         ids: List[int] = None,
         type: str = None,
     ):
-        # The whitelist of monitored nodes.
+        # The whitelist of monitored tasks.
         self.allow_tasks = allow_tasks
-        # The IDs of the monitored objects.
+        # The list of monitored object IDs.
         self.ids = ids
         # The monitored object type. Valid values:
-        # - Task: Node.
-        # - Baseline: Baseline.
-        # - Project: Workspace.
-        # - BizProcess: Business flow.
+        # - Task: node
+        # - Baseline: baseline
+        # - Project: workspace
+        # - BizProcess: business process
         self.type = type
 
     def validate(self):
@@ -300,19 +300,19 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension(Da
         timeout: main_models.ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout = None,
         un_finished: main_models.ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished = None,
     ):
-        # The settings for alerts when a cycle has not finished.
+        # The alert configuration for uncompleted cycles.
         self.cycle_unfinished = cycle_unfinished
         # The error alert configuration.
         self.error = error
-        # The alert configuration for the number of error task instances.
+        # The alert configuration for the number of errored task instances.
         self.instance_error_count = instance_error_count
-        # The alert configuration for the proportion of error task instances.
+        # The alert configuration for the percentage of errored task instances.
         self.instance_error_percentage = instance_error_percentage
-        # The alert configuration for the fluctuation in the number of task-to-instance transfers.
+        # The alert configuration for the fluctuation in the number of transferred instances.
         self.instance_transfer_fluctuate = instance_transfer_fluctuate
         # The timeout alert configuration.
         self.timeout = timeout
-        # The settings for alerts when an instance has not finished.
+        # The uncompleted alert configuration.
         self.un_finished = un_finished
 
     def validate(self):
@@ -396,7 +396,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnF
         self,
         un_finished_time: str = None,
     ):
-        # The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+        # The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
         self.un_finished_time = un_finished_time
 
     def validate(self):
@@ -424,7 +424,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTim
         self,
         timeout_in_minutes: int = None,
     ):
-        # The timeout period. Unit: minutes.
+        # The timeout period, in minutes.
         self.timeout_in_minutes = timeout_in_minutes
 
     def validate(self):
@@ -453,12 +453,12 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         percentage: int = None,
         trend: str = None,
     ):
-        # The percentage of fluctuation in task-to-instance transfers. Valid values: 1 to 100.
+        # The fluctuation percentage of transferred instances. Valid values: 1 to 100.
         self.percentage = percentage
-        # The type of fluctuation in task-to-instance transfers. Valid values:
-        # - abs: Absolute value.
-        # - increase: Increase.
-        # - decrease: Decrease.
+        # The fluctuation type of transferred instances. Valid values:
+        # - abs: absolute value
+        # - increase: increase
+        # - decrease: decrease
         self.trend = trend
 
     def validate(self):
@@ -492,7 +492,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         self,
         percentage: int = None,
     ):
-        # The proportion of error instances. Valid values: 1 to 100.
+        # The percentage of errored instances. Valid values: 1 to 100.
         self.percentage = percentage
 
     def validate(self):
@@ -520,7 +520,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionIns
         self,
         count: int = None,
     ):
-        # The number of error task instances. Valid values: 1 to 10000.
+        # The number of errored task instances. Valid values: 1 to 10000.
         self.count = count
 
     def validate(self):
@@ -624,7 +624,7 @@ class ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCyc
     ):
         # The cycle ID. Valid values: 1 to 288.
         self.cycle_id = cycle_id
-        # The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+        # The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
         self.time = time
 
     def validate(self):

@@ -54,13 +54,13 @@ class GetAgentSessionConfigResponseBodyJsonRpcResponse(DaraModel):
         result: main_models.GetAgentSessionConfigResponseBodyJsonRpcResponseResult = None,
         timestamp: int = None,
     ):
-        # The request ID of the caller.
+        # The ID of the caller request.
         self.id = id
         # The JSON-RPC version.
         self.jsonrpc = jsonrpc
-        # The current configuration of the session.
+        # The current session configuration.
         self.result = result
-        # The UNIX timestamp in milliseconds.
+        # The Unix timestamp in milliseconds.
         self.timestamp = timestamp
 
     def validate(self):
@@ -111,13 +111,13 @@ class GetAgentSessionConfigResponseBodyJsonRpcResponseResult(DaraModel):
         model_id: str = None,
         reasoning_effort: str = None,
     ):
-        # The execution modes and reasoning effort levels that the current runtime reports and the API supports. The options vary by model. The response omits any option without a complete set of values and omits this field if no options remain. Use the latest response to refresh the options. To list available models, call `ListAgentModels`.
+        # The execution modes and reasoning effort levels reported by the current runtime and supported by the API. These options vary by model. If no complete options are available for a category, the corresponding item is omitted. If all items are absent, this field is omitted. Use the latest response to refresh these options each time. To list available models, call `ListAgentModels`.
         self.config_options = config_options
-        # Omitted when the runtime does not provide this value.
+        # Omitted if the runtime does not provide this value.
         self.mode = mode
         # Corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
         self.model_id = model_id
-        # Omitted when the runtime does not provide this value.
+        # Omitted if the runtime does not provide this value.
         self.reasoning_effort = reasoning_effort
 
     def validate(self):
@@ -175,13 +175,13 @@ class GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions(DaraMo
         options: List[main_models.GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions] = None,
         type: str = None,
     ):
-        # mode indicates the execution mode, and thought_level indicates the reasoning effort. Used only for display grouping.
+        # The value `mode` indicates execution mode, and `thought_level` indicates reasoning effort. This field is used only to group options for display.
         self.category = category
-        # Consistent with the corresponding active field in the same response.
+        # Matches the corresponding active setting in the same response.
         self.current_value = current_value
         # mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
         self.id = id
-        # Returned in runtime order. The server still validates the values during actual configuration.
+        # Options are returned in runtime order. The server validates the value when you apply a setting.
         self.options = options
         # select indicates a single selection from candidate values.
         self.type = type
@@ -244,9 +244,9 @@ class GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions
         name: str = None,
         value: str = None,
     ):
-        # Used only for display. The candidate value is used when the runtime does not provide a name.
+        # Used only for display. The candidate value is used if the runtime does not provide a name.
         self.name = name
-        # Pass this value to the corresponding Mode or ReasoningEffort field when configuring.
+        # Pass this value to the corresponding Mode or ReasoningEffort field during configuration.
         self.value = value
 
     def validate(self):

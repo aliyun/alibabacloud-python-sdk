@@ -64,7 +64,7 @@ class ListCrossCloudImportPipelineRunItemsResponseBodyData(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The page number. Pages start from 1.
+        # The page number, starting at 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size

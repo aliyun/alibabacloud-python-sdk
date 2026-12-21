@@ -15,7 +15,7 @@ class BatchUpdateTasksResponseBody(DaraModel):
     ):
         # The ID of the request. You can use the ID to locate logs and troubleshoot issues.
         self.request_id = request_id
-        # The batch update results keyed by node ID. The `Success` field in each item indicates whether the node was updated successfully. If the update fails, check the `Message` field.
+        # The batch update results, keyed by task ID. The `Success` field in each item indicates whether the task was updated successfully. If the update fails, check the `Message` field for details.
         self.success_info = success_info
 
     def validate(self):

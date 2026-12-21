@@ -14,7 +14,7 @@ class GetCrossCloudImportPipelineRunResponseBody(DaraModel):
     ):
         # The business response.
         self.data = data
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
         # Indicates whether the API request is successful.
         self.success = success
@@ -62,15 +62,15 @@ class GetCrossCloudImportPipelineRunResponseBodyData(DaraModel):
         request_id: str = None,
         status: str = None,
     ):
-        # The error code returned when the operation fails.
+        # The error code returned when the request fails.
         self.error_code = error_code
-        # The reason returned when the operation fails.
+        # The reason for the failure.
         self.error_message = error_message
-        # The ID of the import pipeline run in the destination workspace.
+        # The ID of the import process in the destination workspace.
         self.import_pipeline_run_id = import_pipeline_run_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The status of the deployment pipeline run in the destination workspace.
+        # The status of the release process at the destination.
         self.status = status
 
     def validate(self):

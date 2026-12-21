@@ -1226,6 +1226,96 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.batch_delete_meta_entities_with_options_async(request, runtime)
 
+    def batch_get_data_source_tables_with_options(
+        self,
+        tmp_req: main_models.BatchGetDataSourceTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchGetDataSourceTablesResponse:
+        tmp_req.validate()
+        request = main_models.BatchGetDataSourceTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tables):
+            request.tables_shrink = Utils.array_to_string_with_specified_style(tmp_req.tables, 'Tables', 'json')
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.tables_shrink):
+            body['Tables'] = request.tables_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchGetDataSourceTables',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchGetDataSourceTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def batch_get_data_source_tables_with_options_async(
+        self,
+        tmp_req: main_models.BatchGetDataSourceTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.BatchGetDataSourceTablesResponse:
+        tmp_req.validate()
+        request = main_models.BatchGetDataSourceTablesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.tables):
+            request.tables_shrink = Utils.array_to_string_with_specified_style(tmp_req.tables, 'Tables', 'json')
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.tables_shrink):
+            body['Tables'] = request.tables_shrink
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'BatchGetDataSourceTables',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.BatchGetDataSourceTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def batch_get_data_source_tables(
+        self,
+        request: main_models.BatchGetDataSourceTablesRequest,
+    ) -> main_models.BatchGetDataSourceTablesResponse:
+        runtime = RuntimeOptions()
+        return self.batch_get_data_source_tables_with_options(request, runtime)
+
+    async def batch_get_data_source_tables_async(
+        self,
+        request: main_models.BatchGetDataSourceTablesRequest,
+    ) -> main_models.BatchGetDataSourceTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.batch_get_data_source_tables_with_options_async(request, runtime)
+
     def batch_update_tasks_with_options(
         self,
         tmp_req: main_models.BatchUpdateTasksRequest,
@@ -4445,6 +4535,88 @@ class Client(OpenApiClient):
     ) -> main_models.CreateDataSourceSharedRuleResponse:
         runtime = RuntimeOptions()
         return await self.create_data_source_shared_rule_with_options_async(request, runtime)
+
+    def create_data_source_table_with_options(
+        self,
+        request: main_models.CreateDataSourceTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataSourceTableResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.ddl):
+            body['Ddl'] = request.ddl
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataSourceTable',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataSourceTableResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_data_source_table_with_options_async(
+        self,
+        request: main_models.CreateDataSourceTableRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateDataSourceTableResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.ddl):
+            body['Ddl'] = request.ddl
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateDataSourceTable',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateDataSourceTableResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_data_source_table(
+        self,
+        request: main_models.CreateDataSourceTableRequest,
+    ) -> main_models.CreateDataSourceTableResponse:
+        runtime = RuntimeOptions()
+        return self.create_data_source_table_with_options(request, runtime)
+
+    async def create_data_source_table_async(
+        self,
+        request: main_models.CreateDataSourceTableRequest,
+    ) -> main_models.CreateDataSourceTableResponse:
+        runtime = RuntimeOptions()
+        return await self.create_data_source_table_with_options_async(request, runtime)
 
     def create_dataset_with_options(
         self,
@@ -13160,6 +13332,80 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.disable_process_definition_with_options_async(request, runtime)
 
+    def disable_project_extension_with_options(
+        self,
+        request: main_models.DisableProjectExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableProjectExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableProjectExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableProjectExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def disable_project_extension_with_options_async(
+        self,
+        request: main_models.DisableProjectExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.DisableProjectExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'DisableProjectExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.DisableProjectExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def disable_project_extension(
+        self,
+        request: main_models.DisableProjectExtensionRequest,
+    ) -> main_models.DisableProjectExtensionResponse:
+        runtime = RuntimeOptions()
+        return self.disable_project_extension_with_options(request, runtime)
+
+    async def disable_project_extension_async(
+        self,
+        request: main_models.DisableProjectExtensionRequest,
+    ) -> main_models.DisableProjectExtensionResponse:
+        runtime = RuntimeOptions()
+        return await self.disable_project_extension_with_options_async(request, runtime)
+
     def dissociate_project_from_image_with_options(
         self,
         request: main_models.DissociateProjectFromImageRequest,
@@ -13599,6 +13845,80 @@ class Client(OpenApiClient):
     ) -> main_models.EnableProcessDefinitionResponse:
         runtime = RuntimeOptions()
         return await self.enable_process_definition_with_options_async(request, runtime)
+
+    def enable_project_extension_with_options(
+        self,
+        request: main_models.EnableProjectExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableProjectExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableProjectExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableProjectExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def enable_project_extension_with_options_async(
+        self,
+        request: main_models.EnableProjectExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EnableProjectExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EnableProjectExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EnableProjectExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def enable_project_extension(
+        self,
+        request: main_models.EnableProjectExtensionRequest,
+    ) -> main_models.EnableProjectExtensionResponse:
+        runtime = RuntimeOptions()
+        return self.enable_project_extension_with_options(request, runtime)
+
+    async def enable_project_extension_async(
+        self,
+        request: main_models.EnableProjectExtensionRequest,
+    ) -> main_models.EnableProjectExtensionResponse:
+        runtime = RuntimeOptions()
+        return await self.enable_project_extension_with_options_async(request, runtime)
 
     def establish_relation_table_to_business_with_options(
         self,
@@ -17093,6 +17413,76 @@ class Client(OpenApiClient):
     ) -> main_models.GetDeploymentPackageResponse:
         runtime = RuntimeOptions()
         return await self.get_deployment_package_with_options_async(request, runtime)
+
+    def get_extension_with_options(
+        self,
+        request: main_models.GetExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExtensionResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_extension_with_options_async(
+        self,
+        request: main_models.GetExtensionRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetExtensionResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.extension_code):
+            body['ExtensionCode'] = request.extension_code
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetExtension',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetExtensionResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_extension(
+        self,
+        request: main_models.GetExtensionRequest,
+    ) -> main_models.GetExtensionResponse:
+        runtime = RuntimeOptions()
+        return self.get_extension_with_options(request, runtime)
+
+    async def get_extension_async(
+        self,
+        request: main_models.GetExtensionRequest,
+    ) -> main_models.GetExtensionResponse:
+        runtime = RuntimeOptions()
+        return await self.get_extension_with_options_async(request, runtime)
 
     def get_file_with_options(
         self,
@@ -24988,6 +25378,104 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_data_source_shared_rules_with_options_async(request, runtime)
 
+    def list_data_source_tables_with_options(
+        self,
+        request: main_models.ListDataSourceTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataSourceTablesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.database):
+            body['Database'] = request.database
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.schema):
+            body['Schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            body['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataSourceTables',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataSourceTablesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_data_source_tables_with_options_async(
+        self,
+        request: main_models.ListDataSourceTablesRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListDataSourceTablesResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.data_source_id):
+            body['DataSourceId'] = request.data_source_id
+        if not DaraCore.is_null(request.database):
+            body['Database'] = request.database
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        if not DaraCore.is_null(request.resource_group_id):
+            body['ResourceGroupId'] = request.resource_group_id
+        if not DaraCore.is_null(request.schema):
+            body['Schema'] = request.schema
+        if not DaraCore.is_null(request.table):
+            body['Table'] = request.table
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListDataSourceTables',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListDataSourceTablesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_data_source_tables(
+        self,
+        request: main_models.ListDataSourceTablesRequest,
+    ) -> main_models.ListDataSourceTablesResponse:
+        runtime = RuntimeOptions()
+        return self.list_data_source_tables_with_options(request, runtime)
+
+    async def list_data_source_tables_async(
+        self,
+        request: main_models.ListDataSourceTablesRequest,
+    ) -> main_models.ListDataSourceTablesResponse:
+        runtime = RuntimeOptions()
+        return await self.list_data_source_tables_with_options_async(request, runtime)
+
     def list_data_sources_with_options(
         self,
         tmp_req: main_models.ListDataSourcesRequest,
@@ -25696,6 +26184,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_downstream_tasks_with_options_async(request, runtime)
 
+    def list_enabled_extensions_for_project_with_options(
+        self,
+        request: main_models.ListEnabledExtensionsForProjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEnabledExtensionsForProjectResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.event_code):
+            body['EventCode'] = request.event_code
+        if not DaraCore.is_null(request.file_type):
+            body['FileType'] = request.file_type
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEnabledExtensionsForProject',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEnabledExtensionsForProjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_enabled_extensions_for_project_with_options_async(
+        self,
+        request: main_models.ListEnabledExtensionsForProjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEnabledExtensionsForProjectResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.event_code):
+            body['EventCode'] = request.event_code
+        if not DaraCore.is_null(request.file_type):
+            body['FileType'] = request.file_type
+        if not DaraCore.is_null(request.project_id):
+            body['ProjectId'] = request.project_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEnabledExtensionsForProject',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEnabledExtensionsForProjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_enabled_extensions_for_project(
+        self,
+        request: main_models.ListEnabledExtensionsForProjectRequest,
+    ) -> main_models.ListEnabledExtensionsForProjectResponse:
+        runtime = RuntimeOptions()
+        return self.list_enabled_extensions_for_project_with_options(request, runtime)
+
+    async def list_enabled_extensions_for_project_async(
+        self,
+        request: main_models.ListEnabledExtensionsForProjectRequest,
+    ) -> main_models.ListEnabledExtensionsForProjectResponse:
+        runtime = RuntimeOptions()
+        return await self.list_enabled_extensions_for_project_with_options_async(request, runtime)
+
     def list_entities_in_meta_collection_with_options(
         self,
         request: main_models.ListEntitiesInMetaCollectionRequest,
@@ -25761,6 +26327,80 @@ class Client(OpenApiClient):
     ) -> main_models.ListEntitiesInMetaCollectionResponse:
         runtime = RuntimeOptions()
         return await self.list_entities_in_meta_collection_with_options_async(request, runtime)
+
+    def list_extensions_with_options(
+        self,
+        request: main_models.ListExtensionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListExtensionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListExtensions',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListExtensionsResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_extensions_with_options_async(
+        self,
+        request: main_models.ListExtensionsRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListExtensionsResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.page_number):
+            body['PageNumber'] = request.page_number
+        if not DaraCore.is_null(request.page_size):
+            body['PageSize'] = request.page_size
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListExtensions',
+            version = '2024-05-18',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListExtensionsResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_extensions(
+        self,
+        request: main_models.ListExtensionsRequest,
+    ) -> main_models.ListExtensionsResponse:
+        runtime = RuntimeOptions()
+        return self.list_extensions_with_options(request, runtime)
+
+    async def list_extensions_async(
+        self,
+        request: main_models.ListExtensionsRequest,
+    ) -> main_models.ListExtensionsResponse:
+        runtime = RuntimeOptions()
+        return await self.list_extensions_with_options_async(request, runtime)
 
     def list_file_versions_with_options(
         self,

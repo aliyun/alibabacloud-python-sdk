@@ -1,3 +1,15 @@
+2026-12-21 Version: 10.4.0
+- Support API BatchGetDataSourceTables.
+- Support API CreateDataSourceTable.
+- Support API DisableProjectExtension.
+- Support API EnableProjectExtension.
+- Support API GetExtension.
+- Support API ListDataSourceTables.
+- Support API ListEnabledExtensionsForProject.
+- Support API ListExtensions.
+- Update API GetDIJob: add response parameters Body.PagingInfo.FileSpec.
+
+
 2026-12-16 Version: 10.3.0
 - Support API CreateCrossCloudExportPipelineRun.
 - Support API CreateCrossCloudImportPipelineRun.

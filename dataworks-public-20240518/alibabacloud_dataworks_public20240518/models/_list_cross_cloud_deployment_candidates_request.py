@@ -12,15 +12,15 @@ class ListCrossCloudDeploymentCandidatesRequest(DaraModel):
         page_size: int = None,
         project_id: int = None,
     ):
-        # The ID of the cross-cloud deployment environment.
+        # The cross-cloud deployment environment ID.
         # 
         # This parameter is required.
         self.deployment_environment_id = deployment_environment_id
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The ID of the source workspace.
+        # The source workspace ID.
         # 
         # This parameter is required.
         self.project_id = project_id

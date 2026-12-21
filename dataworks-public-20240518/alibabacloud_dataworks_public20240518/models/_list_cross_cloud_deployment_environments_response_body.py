@@ -18,7 +18,7 @@ class ListCrossCloudDeploymentEnvironmentsResponseBody(DaraModel):
         self.data = data
         # The request ID.
         self.request_id = request_id
-        # Indicates whether the API request was successful.
+        # Indicates whether the API request is successful.
         self.success = success
 
     def validate(self):
@@ -72,7 +72,7 @@ class ListCrossCloudDeploymentEnvironmentsResponseBodyData(DaraModel):
         self.page_size = page_size
         # The request ID.
         self.request_id = request_id
-        # The total number of records that meet the query conditions.
+        # The total number of matching records.
         self.total_count = total_count
 
     def validate(self):

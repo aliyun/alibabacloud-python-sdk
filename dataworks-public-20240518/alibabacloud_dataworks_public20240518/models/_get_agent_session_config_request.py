@@ -12,7 +12,7 @@ class GetAgentSessionConfigRequest(DaraModel):
         jsonrpc: str = None,
         params: main_models.GetAgentSessionConfigRequestParams = None,
     ):
-        # The request ID of the caller.
+        # The ID of the caller request.
         self.id = id
         # The JSON-RPC version.
         self.jsonrpc = jsonrpc

@@ -16,7 +16,7 @@ class ListCrossCloudExportPipelineRunItemsResponseBody(DaraModel):
     ):
         # The response data.
         self.data = data
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # Indicates whether the API request is successful.
         self.success = success
@@ -64,15 +64,15 @@ class ListCrossCloudExportPipelineRunItemsResponseBodyData(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size
-        # The deployment items that are actually packaged from the source.
+        # The release items that were packaged at the source.
         self.pipeline_run_items = pipeline_run_items
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
-        # The total number of records that meet the conditions.
+        # The total number of matching records.
         self.total_count = total_count
 
     def validate(self):
@@ -141,9 +141,9 @@ class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems(DaraM
     ):
         # The type of the change.
         self.change_type = change_type
-        # The error code returned when the operation fails.
+        # The error code returned when a failure occurs.
         self.error_code = error_code
-        # The error message returned when the operation fails.
+        # The error message returned when a failure occurs.
         self.error_message = error_message
         # The ID of the object in the source workspace.
         self.object_id = object_id
@@ -151,7 +151,7 @@ class ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems(DaraM
         self.object_name = object_name
         # The registered name of the node type.
         self.object_type = object_type
-        # The source publish version read for the current packaging. This parameter can be empty for offline items.
+        # The source release version read when the package was created. This field can be empty for offline items.
         self.object_version = object_version
         # The packaging status of the object.
         self.status = status

@@ -13,7 +13,7 @@ class ListDataAssetTagsResponseBody(DaraModel):
         paging_info: main_models.ListDataAssetTagsResponseBodyPagingInfo = None,
         request_id: str = None,
     ):
-        # The paginated list of tags.
+        # The paginated query results for the tag list.
         self.paging_info = paging_info
         # Id of the request
         self.request_id = request_id
@@ -129,7 +129,7 @@ class ListDataAssetTagsResponseBodyPagingInfoDataAssetTags(DaraModel):
         self.category = category
         # The time when the tag was created.
         # 
-        # The format is a 13-digit number, such as `1735890003000`.
+        # The value is a 13-digit number, such as `1735890003000`.
         self.create_time = create_time
         # The user who created the tag.
         self.create_user = create_user
@@ -141,11 +141,11 @@ class ListDataAssetTagsResponseBodyPagingInfoDataAssetTags(DaraModel):
         self.managers = managers
         # The time when the tag was last modified.
         # 
-        # The format is a 13-digit number, such as `1735890003000`.
+        # The value is a 13-digit number, such as `1735890003000`.
         self.modify_time = modify_time
         # The user who last modified the tag.
         self.modify_user = modify_user
-        # The value type of the tag.
+        # The tag value type.
         self.value_type = value_type
         # The list of tag values.
         self.values = values

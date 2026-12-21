@@ -10,7 +10,7 @@ class GetCrossCloudImportPipelineRunRequest(DaraModel):
         import_pipeline_run_id: str = None,
         project_id: int = None,
     ):
-        # The ID of the import pipeline run in the destination workspace.
+        # The ID of the import process in the destination workspace.
         # 
         # This parameter is required.
         self.import_pipeline_run_id = import_pipeline_run_id

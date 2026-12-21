@@ -16,7 +16,7 @@ class ListCrossCloudExportPipelineRunItemsRequest(DaraModel):
         # 
         # This parameter is required.
         self.export_pipeline_run_id = export_pipeline_run_id
-        # The page number. Pages start from 1.
+        # The page number, starting from 1.
         self.page_number = page_number
         # The number of entries per page. Valid values: 1 to 100. Default value: 10.
         self.page_size = page_size

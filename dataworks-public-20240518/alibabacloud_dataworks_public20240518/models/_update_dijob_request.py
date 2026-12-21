@@ -21,29 +21,29 @@ class UpdateDIJobRequest(DaraModel):
         table_mappings: List[main_models.UpdateDIJobRequestTableMappings] = None,
         transformation_rules: List[main_models.UpdateDIJobRequestTransformationRules] = None,
     ):
-        # This parameter is deprecated. Use the `Id` parameter instead.
+        # **[Deprecated]** Use the Id parameter instead.
         self.dijob_id = dijob_id
-        # The description of the synchronization job.
+        # The description of the task.
         self.description = description
-        # The job configuration in script mode.
+        # The code content in script mode.
         self.file_spec = file_spec
-        # The ID of the synchronization job.
+        # The task ID. You must specify at least one of Id and DIJobId. DIJobId is deprecated, so we recommend that you use Id. You can obtain the task ID from `DIJobs[].Id` returned by calling the ListDIJobs operation with the ProjectId parameter specified.
         self.id = id
-        # The settings for the synchronization job. This includes DDL handling settings, data type mappings for columns between the source and destination, and runtime parameters.
+        # The settings at the synchronization task level, including DDL handling policies, column data type mapping policies between the source and destination, and task runtime parameters.
         self.job_settings = job_settings
-        # The owner of the synchronization job.
+        # The owner of the task.
         self.owner = owner
-        # The ID of the DataWorks workspace. You can call the [ListProjects](https://help.aliyun.com/document_detail/178393.html) operation to get the workspace ID.
+        # The DataWorks workspace ID. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/178393.html) operation.
         self.project_id = project_id
-        # The resource settings.
+        # The resource settings. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error. The ResourceGroupIdentifier must belong to a resource group visible in the workspace where the task resides. You can obtain valid values by calling the ListResourceGroups operation with the ProjectId parameter specified. If the resource group is not within the visible scope, the API returns a 400 error.
         self.resource_settings = resource_settings
-        # A list of object transformation mappings. Each mapping specifies a set of selection rules for source objects and a list of transformation rules that apply to the selected objects.
+        # The list of synchronization object transformation mappings. Each element in the list describes a set of source synchronization object selection rules and a list of synchronization object transformation rules applied to the selected objects. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error.
+        # 
         # 
         # > [ { "SourceObjectSelectionRules":[ { "ObjectType":"Database", "Action":"Include", "ExpressionType":"Exact", "Expression":"biz_db" }, { "ObjectType":"Schema", "Action":"Include", "ExpressionType":"Exact", "Expression":"s1" }, { "ObjectType":"Table", "Action":"Include", "ExpressionType":"Exact", "Expression":"table1" } ], "TransformationRuleNames":[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema" } ] } ]
         self.table_mappings = table_mappings
-        # A list of transformation rule definitions.
-        # 
-        # > [ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema", "RuleExpression":"{"expression":"${srcDatasoureName}_${srcDatabaseName}"}" } ]
+        # The list of synchronization object transformation rule definitions.
+        # >[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema", "RuleExpression":"{"expression":"${srcDatasoureName}_${srcDatabaseName}"}" } ]
         self.transformation_rules = transformation_rules
 
     def validate(self):
@@ -151,118 +151,55 @@ class UpdateDIJobRequestTransformationRules(DaraModel):
         rule_name: str = None,
         rule_target_type: str = None,
     ):
-        # The type of the action. Valid values:
+        # The action type. Valid values:
         # 
-        # - `DefinePrimaryKey`: Defines a primary key.
-        # 
-        # - `Rename`: Renames an object.
-        # 
-        # - `AddColumn`: Adds a column.
-        # 
-        # - `HandleDml`: Handles DML operations.
-        # 
-        # - `DefineIncrementalCondition`: Defines an incremental condition.
-        # 
-        # - `DefineCycleScheduleSettings`: Defines periodic scheduling settings.
-        # 
-        # - `DefinePartitionKey`: Defines a partition key.
+        # - DefinePrimaryKey: defines the primary key.
+        # - Rename: renames the object.
+        # - AddColumn: adds a column.
+        # - HandleDml: handles DML operations.
+        # - DefineIncrementalCondition: defines the incremental condition.
+        # - DefineCycleScheduleSettings: defines the periodic scheduling settings.
+        # - DefinePartitionKey: defines the partition key.
         self.rule_action_type = rule_action_type
-        # The rule expression, specified as a JSON string.
+        # The rule expression in JSON string format.
         # 
-        # 
-        # 
-        # 
-        # 1. Rename rule (`Rename`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}`
-        # - `expression`: The expression for the rename transformation rule. The expression supports variables, including `${srcDatasourceName}` (source data source name), `${srcDatabaseName}` (source database name), and `${srcTableName}` (source table name).
-        # 
-        # 
-        # 
-        # 
-        # 2. Add column rule (`AddColumn`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"columns":[{"columnName":"my_add_column","columnValueType":"Constant","columnValue":"123"}]}`
-        # - If this rule is not specified, no columns are added or copied.
-        # - `columnName`: The name of the column to add.
-        # - `columnValueType`: The value type of the added column. Valid values: `Constant` and `Variable`.
-        # - `columnValue`: The value of the added column. If `columnValueType` is `Constant`, the value is a custom constant of the string type. If `columnValueType` is `Variable`, the value is a built-in variable. Valid built-in variables: `EXECUTE_TIME` (execution time, Long type), `DB_NAME_SRC` (source database name, String type), `DATASOURCE_NAME_SRC` (source data source name, String type), `TABLE_NAME_SRC` (source table name, String type), `DB_NAME_DEST` (destination database name, String type), `DATASOURCE_NAME_DEST` (destination data source name, String type), `TABLE_NAME_DEST` (destination table name, String type), and `DB_NAME_SRC_TRANSED` (transformed database name, String type).
-        # 
-        # 
-        # 
-        # 
-        # 3. Define primary key rule (`DefinePrimaryKey`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"columns":["ukcolumn1","ukcolumn2"]}`
-        # - If this rule is not specified, the primary key of the source is used by default.
-        # - Data Integration does not modify the structure of an existing destination table. If a specified primary key column does not exist in the table, the synchronization job fails to start.
-        # - When a destination table is automatically created, Data Integration includes the defined primary key columns in the structure. If a specified primary key column is not in the destination column set, the synchronization job fails to start.
-        # 
-        # 
-        # 
-        # 
-        # 4. DML handling rule (`HandleDml`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}`
-        # - If this rule is not specified, the default action for `Insert`, `Update`, and `Delete` operations is `Normal`.
-        # - `dmlType`: The DML operation type. Valid values: `Insert`, `Update`, and `Delete`.
-        # - `dmlAction`: The DML handling policy. Valid values: `Normal` (process the operation), `Ignore` (ignore the operation), `Filter` (conditionally process the operation, used when `dmlType` is `Update` or `Delete`), and `LogicalDelete` (perform a logical delete).
-        # - `filterCondition`: The DML filter condition, used when `dmlAction` is `Filter`.
-        # 
-        # 
-        # 
-        # 
-        # 5. Incremental condition rule (`DefineIncrementalCondition`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"where":"id > 0"}`
-        # - The `WHERE` clause for the incremental condition.
-        # 
-        # 
-        # 
-        # 
-        # 6. Periodic scheduling rule (`DefineCycleScheduleSettings`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"cronExpress":" * * * * * *", "cycleType":"1"}`
-        # - Specifies the scheduling parameters for a periodic job.
-        # 
-        # 
-        # 
-        # 
-        # 7. Define partition key rule (`DefinePartitionKey`)
-        # 
-        # 
-        # 
-        # 
-        # - Example: `{"columns":["id"]}`
+        # 1. Rename rule (Rename)
+        # - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}
+        # - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
+        # 2. Add column rule (AddColumn)
+        # - Example: {"columns":[{"columnName":"my_add_column","columnValueType":"Constant","columnValue":"123"}]}
+        # - If not specified, the default rule is to add no columns and perform no replication.
+        # - columnName: the name of the added column.
+        # - columnValueType: the value type of the added column. Valid values: Constant and Variable.
+        # - columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
+        # 3. Specify the primary key column names for the destination table (DefinePrimaryKey)
+        # - Example: {"columns":["ukcolumn1","ukcolumn2"]}
+        # - If not specified, the source primary key columns are used by default.
+        # - When the destination is an existing table: the Data Integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+        # - When the destination is an automatically created table: the Data Integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+        # 4. DML handling rule (HandleDml)
+        # - Example: {"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}
+        # - If not specified, the default rule is Normal for Insert, Update, and Delete.
+        # - dmlType: the DML operation type. Valid values: Insert, Update, and Delete.
+        # - dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
+        # - filterCondition: the DML filter condition, used when dmlAction is set to Filter.
+        # 5. Incremental condition (DefineIncrementalCondition)
+        # - Example: {"where":"id > 0"}
+        # - Specifies the incremental filter condition.
+        # 6. Periodic scheduling parameters (DefineCycleScheduleSettings)
+        # - Example: {"cronExpress":" * * * * * *", "cycleType":"1"}
+        # - Specifies the scheduling parameters for periodically scheduled tasks.
+        # 7. Specify the partition key (DefinePartitionKey)
+        # - Example: {"columns":["id"]}
         # - Specifies the partition key.
         self.rule_expression = rule_expression
-        # The name of the transformation rule. The name must be unique for a specific combination of `RuleActionType` and `RuleTargetType` and can be up to 50 characters long.
+        # The rule name. The rule name must be unique when the action type and the target type of the action are the same. The name cannot exceed 50 characters in length.
         self.rule_name = rule_name
-        # The type of the target object. Valid values:
+        # The target type of the action. Valid values:
         # 
-        # - `Table` (table)
-        # 
-        # - `Schema` (schema)
-        # 
-        # - `Database` (database)
+        # - Table: table.
+        # - Schema: schema.
+        # - Database: database.
         self.rule_target_type = rule_target_type
 
     def validate(self):
@@ -309,9 +246,9 @@ class UpdateDIJobRequestTableMappings(DaraModel):
         source_object_selection_rules: List[main_models.UpdateDIJobRequestTableMappingsSourceObjectSelectionRules] = None,
         transformation_rules: List[main_models.UpdateDIJobRequestTableMappingsTransformationRules] = None,
     ):
-        # The rules for selecting source objects. Each rule can select a different type of source object to synchronize, such as a source database or table.
+        # The source object selection rules. Each rule can select different object types of the source objects to be synchronized, such as source databases and source tables.
         self.source_object_selection_rules = source_object_selection_rules
-        # The transformation rules for the source objects.
+        # The transformation rules applied to the source objects.
         self.transformation_rules = transformation_rules
 
     def validate(self):
@@ -364,25 +301,20 @@ class UpdateDIJobRequestTableMappingsTransformationRules(DaraModel):
         rule_name: str = None,
         rule_target_type: str = None,
     ):
-        # The type of the action. Valid values:
+        # The action type. Valid values:
         # 
-        # - `DefinePrimaryKey`: Defines a primary key.
-        # 
-        # - `Rename`: Renames an object.
-        # 
-        # - `AddColumn`: Adds a column.
-        # 
-        # - `HandleDml`: Handles DML operations.
+        # - DefinePrimaryKey: defines the primary key.
+        # - Rename: renames the object.
+        # - AddColumn: adds a column.
+        # - HandleDml: handles DML operations.
         self.rule_action_type = rule_action_type
-        # The name of the transformation rule. The name must be unique for a specific combination of `RuleActionType` and `RuleTargetType` and can be up to 50 characters long.
+        # The rule name. The rule name must be unique under a specific combination of action type and target type. The name cannot exceed 50 characters in length.
         self.rule_name = rule_name
-        # The type of the target object. Valid values:
+        # The target type of the action. Valid values:
         # 
-        # - `Table` (table)
-        # 
-        # - `Schema` (schema)
-        # 
-        # - `Database` (database)
+        # - Table: table.
+        # - Schema: schema.
+        # - Database: database.
         self.rule_target_type = rule_target_type
 
     def validate(self):
@@ -425,19 +357,17 @@ class UpdateDIJobRequestTableMappingsSourceObjectSelectionRules(DaraModel):
         expression_type: str = None,
         object_type: str = None,
     ):
-        # The selection action. Valid values: `Include` and `Exclude`.
+        # The selection action. Valid values: Include and Exclude.
         self.action = action
         # The expression.
         self.expression = expression
-        # The type of the expression. Valid values: `Exact` and `Regex`.
+        # The expression type. Valid values: Exact and Regex.
         self.expression_type = expression_type
         # The object type. Valid values:
         # 
-        # - `Table` (table)
-        # 
-        # - `Schema` (schema)
-        # 
-        # - `Database` (database)
+        # - Table: table.
+        # - Schema: schema.
+        # - Database: database.
         self.object_type = object_type
 
     def validate(self):
@@ -485,11 +415,11 @@ class UpdateDIJobRequestResourceSettings(DaraModel):
         realtime_resource_settings: main_models.UpdateDIJobRequestResourceSettingsRealtimeResourceSettings = None,
         schedule_resource_settings: main_models.UpdateDIJobRequestResourceSettingsScheduleResourceSettings = None,
     ):
-        # The resource settings for the offline synchronization job.
+        # The offline synchronization resources.
         self.offline_resource_settings = offline_resource_settings
-        # The resource settings for the real-time synchronization job.
+        # The real-time synchronization resources.
         self.realtime_resource_settings = realtime_resource_settings
-        # The scheduling resource settings.
+        # The scheduling resources.
         self.schedule_resource_settings = schedule_resource_settings
 
     def validate(self):
@@ -538,9 +468,9 @@ class UpdateDIJobRequestResourceSettingsScheduleResourceSettings(DaraModel):
         requested_cu: float = None,
         resource_group_identifier: str = None,
     ):
-        # The number of CUs for the scheduling resource group used by the offline synchronization job.
+        # The number of CUs of the scheduling resource group used for the offline synchronization task.
         self.requested_cu = requested_cu
-        # The name of the scheduling resource group used by the offline synchronization job.
+        # The name of the scheduling resource group used for the offline synchronization task.
         self.resource_group_identifier = resource_group_identifier
 
     def validate(self):
@@ -575,9 +505,9 @@ class UpdateDIJobRequestResourceSettingsRealtimeResourceSettings(DaraModel):
         requested_cu: float = None,
         resource_group_identifier: str = None,
     ):
-        # The number of CUs for the Data Integration resource group used by the real-time synchronization job.
+        # The number of CUs of the Data Integration resource group used for real-time synchronization.
         self.requested_cu = requested_cu
-        # The name of the Data Integration resource group used by the real-time synchronization job.
+        # The name of the Data Integration resource group used for real-time synchronization.
         self.resource_group_identifier = resource_group_identifier
 
     def validate(self):
@@ -612,9 +542,9 @@ class UpdateDIJobRequestResourceSettingsOfflineResourceSettings(DaraModel):
         requested_cu: float = None,
         resource_group_identifier: str = None,
     ):
-        # The number of CUs for the Data Integration resource group used by the offline synchronization job.
+        # The number of CUs of the Data Integration resource group used for offline synchronization.
         self.requested_cu = requested_cu
-        # The name of the Data Integration resource group used by the offline synchronization job.
+        # The name of the Data Integration resource group used for offline synchronization.
         self.resource_group_identifier = resource_group_identifier
 
     def validate(self):
@@ -652,34 +582,30 @@ class UpdateDIJobRequestJobSettings(DaraModel):
         ddl_handling_settings: List[main_models.UpdateDIJobRequestJobSettingsDdlHandlingSettings] = None,
         runtime_settings: List[main_models.UpdateDIJobRequestJobSettingsRuntimeSettings] = None,
     ):
-        # The job settings for specific data synchronization channels. You can apply special configurations to certain channels. Currently, `Holo2Holo` (synchronization from Hologres to Hologres) and `Holo2Kafka` (synchronization from Hologres to Kafka) are supported.
+        # The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.
         # 
-        # 1. `Holo2Kafka`
+        # 1. Holo2Kafka
+        # - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
+        # - kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.
+        # - keyColumns: the columns whose values are written to Kafka.
+        # - writeMode: the Kafka write format. Valid values: json and canal.
+        # 2. Holo2Holo
+        # - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
         # 
-        # - Example: `{"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}`
-        #   `kafkaClientProperties`: The Kafka producer parameters used when writing to Kafka.
+        # - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore the conflict).
         # 
-        # - `keyColumns`: The columns whose values are written to the key of a Kafka message.
+        # - writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).
         # 
-        # - `writeMode`: The format for writing data to Kafka. Valid values: `json` and `canal`.
-        # 
-        # 2. `Holo2Holo`
-        # 
-        # - Example: `{"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}`
-        # 
-        # - `conflictMode`: The conflict handling policy for writing data to Hologres. Valid values: `replace` (overwrite) and `ignore` (ignore).
-        # 
-        # - `writeMode`: The method for writing data to Hologres. Valid values: `replay` and `insert`.
-        # 
-        # - `dynamicColumnAction`: The action for handling dynamic columns when writing data to Hologres. Valid values: `replay`, `insert`, and `ignore`.
+        # - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).
         self.channel_settings = channel_settings
-        # An array of column data type mappings.
+        # The column data type mapping array.
         # 
         # > ["ColumnDataTypeSettings":[ { "SourceDataType":"Bigint", "DestinationDataType":"Text" } ]
         self.column_data_type_settings = column_data_type_settings
-        # The settings for periodic scheduling.
+        # The periodic scheduling settings.
         self.cycle_schedule_settings = cycle_schedule_settings
-        # An array of DDL handling settings.
+        # The DDL handling settings array.
+        # 
         # 
         # > ["DDLHandlingSettings":[ { "Type":"Insert", "Action":"Normal" } ]
         self.ddl_handling_settings = ddl_handling_settings
@@ -765,25 +691,18 @@ class UpdateDIJobRequestJobSettingsRuntimeSettings(DaraModel):
         name: str = None,
         value: str = None,
     ):
-        # The name of the setting. Valid values:
+        # The setting name. Valid values:
         # 
-        # - `src.offline.datasource.max.connection`: The maximum number of concurrent connections to the source for an offline synchronization job.
-        # 
-        # - `dst.offline.truncate`: Specifies whether to truncate the destination table before an offline synchronization job.
-        # 
-        # - `runtime.offline.speed.limit.enable`: Specifies whether to enable speed limiting for an offline synchronization job.
-        # 
-        # - `runtime.offline.concurrent`: The concurrency level for an offline synchronization job.
-        # 
-        # - `runtime.enable.auto.create.schema`: Specifies whether to automatically create a schema at the destination.
-        # 
-        # - `runtime.realtime.concurrent`: The concurrency level for a real-time synchronization job.
-        # 
-        # - `runtime.realtime.failover.minute.dataxcdc`: The number of minutes to wait before a failover retry.
-        # 
-        # - `runtime.realtime.failover.times.dataxcdc`: The number of failover retries.
+        # - src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.
+        # - dst.offline.truncate: specifies whether to truncate the destination table.
+        # - runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.
+        # - runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.
+        # - runtime.enable.auto.create.schema: specifies whether to automatically create a schema at the destination.
+        # - runtime.realtime.concurrent: the concurrency of real-time tasks.
+        # - runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.
+        # - runtime.realtime.failover.times.dataxcdc: the number of restart attempts after a failover failure.
         self.name = name
-        # The value of the setting.
+        # The setting value.
         self.value = value
 
     def validate(self):
@@ -820,14 +739,19 @@ class UpdateDIJobRequestJobSettingsDdlHandlingSettings(DaraModel):
     ):
         # The handling action. Valid values:
         # 
-        # 
-        # 
-        # 
-        # - `Ignore`: Ignores the DDL message.
-        # - `Critical`: Reports an error.
-        # - `Normal`: Processes the DDL message normally.
+        # - Ignore: ignores the DDL operation.
+        # - Critical: reports an error.
+        # - Normal: processes the DDL operation normally.
         self.action = action
-        # The DDL type. Valid values: RenameColumn (rename a column), ModifyColumn (modify a column), CreateTable (create a table), TruncateTable (clear a table), DropTable (delete a table), DropColumn (delete a column), and AddColumn (add a column).
+        # The DDL type. Valid values:
+        # 
+        # - RenameColumn: renames a column.
+        # - ModifyColumn: modifies a column.
+        # - CreateTable: creates a table.
+        # - TruncateTable: truncates a table.
+        # - DropTable: drops a table.
+        # - DropColumn: drops a column.
+        # - AddColumn: adds a column.
         self.type = type
 
     def validate(self):
@@ -890,9 +814,9 @@ class UpdateDIJobRequestJobSettingsColumnDataTypeSettings(DaraModel):
         destination_data_type: str = None,
         source_data_type: str = None,
     ):
-        # The destination data type. Examples: `bigint`, `boolean`, `string`, `text`, `datetime`, `timestamp`, `decimal`, and `binary`. The supported data types depend on the destination data source.
+        # The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.
         self.destination_data_type = destination_data_type
-        # The source data type. Examples: `bigint`, `boolean`, `string`, `text`, `datetime`, `timestamp`, `decimal`, and `binary`. The supported data types depend on the source data source.
+        # The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.
         self.source_data_type = source_data_type
 
     def validate(self):

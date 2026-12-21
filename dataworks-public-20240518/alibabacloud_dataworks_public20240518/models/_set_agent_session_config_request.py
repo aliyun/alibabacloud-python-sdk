@@ -63,11 +63,11 @@ class SetAgentSessionConfigRequestParams(DaraModel):
         reasoning_effort: str = None,
         session_id: str = None,
     ):
-        # Optional. The target execution mode. Valid values: plan, default, auto-edit, auto, and yolo. The actual valid values depend on the modes allowed for the current session.
+        # Optional. Specify `plan`, `default`, `auto-edit`, `auto`, or `yolo`, subject to the modes allowed by the current session.
         self.mode = mode
-        # The ID of the target model. Specify a model ID supported by the current session.
+        # The ID of a model supported by the current session.
         self.model_id = model_id
-        # Optional. The target reasoning effort. You can call ListAgentModels to query the reasoning effort levels supported by the target model. If you set this parameter to default, the default value of the model is used.
+        # Optional. Call `ListAgentModels` to see the reasoning effort levels supported by the target model. Use `default` to apply the model\"s default level.
         self.reasoning_effort = reasoning_effort
         # The session ID returned by CreateAgentSession.
         # 
