@@ -7737,6 +7737,84 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.list_callback_with_options_async(request, runtime)
 
+    def list_guard_access_with_options(
+        self,
+        request: main_models.ListGuardAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGuardAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.channel):
+            query['Channel'] = request.channel
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGuardAccess',
+            version = '2022-09-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGuardAccessResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_guard_access_with_options_async(
+        self,
+        request: main_models.ListGuardAccessRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListGuardAccessResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.channel):
+            query['Channel'] = request.channel
+        if not DaraCore.is_null(request.protocol):
+            query['Protocol'] = request.protocol
+        if not DaraCore.is_null(request.region_id):
+            query['RegionId'] = request.region_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListGuardAccess',
+            version = '2022-09-26',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListGuardAccessResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_guard_access(
+        self,
+        request: main_models.ListGuardAccessRequest,
+    ) -> main_models.ListGuardAccessResponse:
+        runtime = RuntimeOptions()
+        return self.list_guard_access_with_options(request, runtime)
+
+    async def list_guard_access_async(
+        self,
+        request: main_models.ListGuardAccessRequest,
+    ) -> main_models.ListGuardAccessResponse:
+        runtime = RuntimeOptions()
+        return await self.list_guard_access_with_options_async(request, runtime)
+
     def list_image_lib_with_options(
         self,
         request: main_models.ListImageLibRequest,
