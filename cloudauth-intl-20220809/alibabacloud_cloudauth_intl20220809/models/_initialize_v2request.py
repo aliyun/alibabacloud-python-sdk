@@ -79,15 +79,15 @@ class InitializeV2Request(DaraModel):
         # - Y: Enable. This is the default value.
         # - N: Disable.
         self.app_quality_check = app_quality_check
-        # Specifies whether to enable authoritative identity verification. This feature currently applies only to second-generation ID cards in the Chinese mainland. This parameter is applicable to IDV products.
+        # Specifies whether to enable authoritative identity verification. Currently, this feature applies only to the second-generation identity cards of the Chinese mainland. This parameter is applicable to IDV products.
         self.authorize = authorize
-        # The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to collect based on the specific document type code. For documents that are not configured, only the front side is collected.
+        # The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front side is captured.
         self.auto_doc_page_config = auto_doc_page_config
         # Specifies whether to enable automatic registration.
         self.auto_registration = auto_registration
         # The security token used for anti-replay and anti-tampering verification. If you specify this parameter, the CallbackToken field is displayed in the callback URL.
         self.callback_token = callback_token
-        # The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls this URL and automatically appends the transactionId, passed, and subcode fields.
+        # The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically appends the transactionId, passed, and subcode fields.
         self.callback_url = callback_url
         # Specifies whether to enable the adaptive color-changing window border. Valid values:
         # - **Y**: Enable.
@@ -95,37 +95,43 @@ class InitializeV2Request(DaraModel):
         self.chameleon_frame_enable = chameleon_frame_enable
         # Specifies whether to crop the image. This parameter is applicable to IDV products.
         self.crop = crop
-        # The date of birth on the document, in the YYMMDD format (6 digits). This parameter is required when **MRTDInput** is set to **2**.
+        # The date of birth on the document, in the YYMMDD format (6 digits).
+        # 
+        # This parameter is required when **MRTDInput** is set to **2**.
         self.date_of_birth = date_of_birth
-        # The expiration date on the document, in the YYMMDD format (6 digits). This parameter is required when **MRTDInput** is set to **2**.
+        # The expiration date on the document, in the YYMMDD format (6 digits).
+        # 
+        # This parameter is required when **MRTDInput** is set to **2**.
         self.date_of_expiry = date_of_expiry
         # The real name of the user.
         self.doc_name = doc_name
         # The document number of the user.
         self.doc_no = doc_no
-        # The custom configuration passed by the customer to specify whether to collect more pages.
+        # The custom configuration passed by the customer to specify whether to capture more pages.
         self.doc_page_config = doc_page_config
         # The photo capture mode for document collection. Valid values:
         # 
         # - manual: Manual capture.
         # - auto: Automatic capture. This is the default value.
         self.doc_scan_mode = doc_scan_mode
-        # The document type. 
-        # > For the eKYC_PRO and ID_OCR_MAX editions, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr
+        # The type of the identity document.
+        # >For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr
         # 
-        # > For the ID_OCR, eKYC, and eYKC_MIN editions, see the document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
+        # >For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
         self.doc_type = doc_type
         # Specifies whether to store a video as evidence. Valid values:
         # 
         # - N: No. This is the default value.
         # 
-        # - Y: Yes. During the authentication process, a video of the user\"s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.
+        # - Y: Yes. During the authentication process, a video of the user\"s face scanning process (a 1- to 2-second video file) is captured and returned by using the query operation.
         # 
-        # > Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.
+        # > Note: Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.
         self.doc_video = doc_video
-        # The document number. This parameter is required when **MRTDInput** is set to **2**.
+        # The document number.
+        # 
+        # This parameter is required when **MRTDInput** is set to **2**.
         self.document_number = document_number
-        # Specifies whether the recognition result page is editable during the document OCR stage. Valid values:
+        # Specifies whether the recognition result page can be edited during the document OCR phase. Valid values:
         # 
         # - **0**: Not editable.
         # 
@@ -133,22 +139,24 @@ class InitializeV2Request(DaraModel):
         self.edit_ocr_result = edit_ocr_result
         # The Indonesian email address. This field takes effect only when Authorize is set to T.
         # 
-        # > Note
-        # > This field is required only when the Indonesian data source is enabled.
+        # >Note
+        # This field is required only when the Indonesian data source is enabled.
         self.email = email
         # The experience code.
         self.experience_code = experience_code
-        # Specifies whether to return additional face attribute information. Valid values: N: Do not return. This is the default value. Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
+        # Specifies whether to return additional face attribute information. Valid values:
+        # - N: Do not return. This is the default value.
+        # - Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
         self.face_attribute_check = face_attribute_check
-        # The face databases for comparison.
+        # The face libraries to be compared.
         self.face_group_codes = face_group_codes
-        # The Base64-encoded string of the photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an excessively large photo.
+        # The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an excessively large photo.
         self.face_picture_base_64 = face_picture_base_64
         # The file stream of the face photo.
         self.face_picture_file = face_picture_file
-        # The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.
+        # The URL of the face photo. The URL must be an HTTP or HTTPS link accessible over the Internet.
         self.face_picture_url = face_picture_url
-        # The face database for registration.
+        # The face library used for registration.
         self.face_register_group_code = face_register_group_code
         # The threshold for face verification.
         self.face_verify_threshold = face_verify_threshold
@@ -163,14 +171,14 @@ class InitializeV2Request(DaraModel):
         # - 2: Loose mode.
         # - 3: Disable quality detection. This is the default value.
         self.id_threshold = id_threshold
-        # The forced centering configuration. Specifies whether to intercept the request when an off-center face is detected on the terminal. Valid values:
+        # The forced centering configuration. Specifies whether to intercept the request when the terminal detects an off-center face. Valid values:
         # 
         # - Y: Intercept. The client prompts the user to scan their face again.
-        # - N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.
+        # - N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.
         self.is_force_face_centered = is_force_face_centered
         # The language configuration. This parameter is applicable to IDV products.
         self.language_config = language_config
-        # The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
+        # The input source of the Machine Readable Travel Document (MRTD) verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
         # 
         # - **0**: User input.
         # 
@@ -178,69 +186,70 @@ class InitializeV2Request(DaraModel):
         # 
         # - **2**: API input.
         self.mrtdinput = mrtdinput
-        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.
+        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can contain letters and digits, and must be up to 32 characters in length. Make sure that the value is unique.
         self.merchant_biz_id = merchant_biz_id
         # Your custom user ID or another identifier that can identify a specific user, such as a mobile phone number or an email address. We strongly recommend that you desensitize the value of this field in advance, for example, by hashing the value.
         self.merchant_user_id = merchant_user_id
         # The Metainfo environment parameter, which must be obtained by using the client SDK.
         self.meta_info = meta_info
-        # The Indonesian phone number. The format must be verified. It must start with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
+        # The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
         # 
         # > 
         # > - This field is required only when the Indonesian data source is enabled.
         self.mobile = mobile
-        # The type of liveness detection to perform. Valid values:
+        # The type of liveness detection to be performed. Valid values:
         # 
-        # - **LIVENESS**: Liveness detection based on blinking. This is the default value.
+        # - **LIVENESS**: Liveness detection based on blinking actions. This is the default value.
         # 
-        # - **PHOTINUS_LIVENESS**: Dual liveness detection based on blinking and photinus.
+        # - **PHOTINUS_LIVENESS**: Dual liveness detection based on blinking actions and photinus liveness.
         # 
         # > 
-        # > - For supported SDK versions, see [SDK release notes](https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99).
-        # > - Dual liveness detection based on photinus is not supported on PCs.
+        # > - For the supported SDK versions for integration, see [SDK release notes](https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99).
+        # > - Dual photinus liveness detection is not supported on the PC client.
         self.model = model
-        # Specifies whether to intercept the request when multiple faces are detected on the terminal. Valid values:
+        # Specifies whether to intercept the request when the terminal detects multiple faces. Valid values:
         # 
         # - Y: Intercept. The client prompts the user to scan their face again.
-        # - N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.
+        # - N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.
         self.need_multi_face_check = need_multi_face_check
-        # Specifies whether to enable OCR. This parameter is applicable to IDV products.
+        # Specifies whether to enable optical character recognition (OCR). This parameter is applicable to IDV products.
         self.ocr = ocr
-        # Specifies whether to return additional standardized OCR recognition fields. Valid values:
+        # Specifies whether to return additional standardized format fields for OCR recognition. Valid values:
         # 
-        # - 0: No. This is the default value.
-        # - 1: Yes.
+        # 0: No. This is the default value.
+        # 
+        # 1: Yes.
         self.ocr_value_standard = ocr_value_standard
-        # The configuration of the pages to collect. Separate multiple pages with commas (,). Valid values:
-        # - **01**: The portrait side of the document.
+        # The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:
+        # - **01**: The portrait side of the identity document.
         # 
-        # - **01,02**: The portrait and back sides of the document.
+        # - **01,02**: The portrait side and the back side of the identity document.
         # 
-        # > If you set this parameter to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.
+        # > Note: When this value is set to 01,02, only Chinese and Vietnamese identity cards are currently supported.
         self.pages = pages
         # Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:
         # 
-        # - **url**: Allow degradation. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication.
+        # - **url**: Degradation is supported. The page displays the authentication URL, and the user can copy the URL to open it or switch to another browser to continue the authentication. This is the default value.
         # 
-        # - **keep**: Do not allow degradation. The system directly returns the error cause and ends the authentication process.
+        # - **keep**: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.
         # 
         # 
         # > 
-        # > - This switch is not supported on PCs.
-        # > - If the business scenario involves completing authentication in an embedded web page within an app, we recommend that you set this parameter to keep to disable URL degradation.
+        # > - This switch is not supported on the PC client.
+        # > - If your business scenario uses an in-app web page for authentication, we recommend setting this parameter to keep to prevent URL degradation.
         self.procedure_priority = procedure_priority
-        # The product edition to integrate. 
+        # The product solution to be integrated.
         # 
-        # > Note: For more information, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1
+        # >Note For more information, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1
         self.product_code = product_code
         # The sequence of document and face verification. Valid values:
         # 
         # - DOC_FACE: Document verification followed by face verification. This is the default value.
         # - FACE_DOC: Face verification followed by document verification.
         # 
-        # > Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.
+        # Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.
         self.product_flow = product_flow
-        # The number of duplicate faces returned.
+        # The number of duplicate faces to be returned.
         self.return_faces = return_faces
         # The client-side callback URL.
         self.return_url = return_url
@@ -250,10 +259,10 @@ class InitializeV2Request(DaraModel):
         self.scene_code = scene_code
         # The pattern that represents different security levels of the authentication flow. Valid values:
         # 
-        # - 01: Normal pattern. This is the default value.
-        # - 02: safe mode. This is a relatively strict pattern that is active in high-risk scenarios. This parameter is applicable to IDV products.
+        # 01: Normal pattern. This is the default value.
+        # 02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.
         self.security_level = security_level
-        # Specifies whether to display the album upload entry during the document OCR stage. Valid values:
+        # Specifies whether to display the album upload entry during the document OCR phase. Valid values:
         # 
         # - **1**: Display. This is the default value.
         # 
@@ -265,23 +274,23 @@ class InitializeV2Request(DaraModel):
         # 
         # - **0**: Do not display.
         self.show_guide_page = show_guide_page
-        # Specifies whether to display the recognition result page during the document OCR stage. Valid values:
+        # Specifies whether to display the recognition result page during the document OCR phase. Valid values:
         # 
         # - **1**: Display. This is the default value.
         # 
         # - **0**: Do not display.
         self.show_ocr_result = show_ocr_result
-        # The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this operation. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
+        # The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it by using this operation. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
         self.style_config = style_config
         # The Base64-encoded string of the portrait photo.
         self.target_face_picture = target_face_picture
-        # The file stream of the base face image.
+        # The file stream of the face photo in the base library.
         self.target_face_picture_file = target_face_picture_file
-        # The URL of the portrait photo. The URL must be a publicly accessible HTTP or HTTPS link.
+        # The URL of the portrait photo. The URL must be an HTTP or HTTPS link accessible over the Internet.
         self.target_face_picture_url = target_face_picture_url
         # The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE.
         # Configuration rules: Separate multiple action codes with commas (,). Best Practices: We recommend that you include at least one frontal face action (such as blinking) and keep the total number of actions to a maximum of 3.
-        # Action code lookup table:
+        # Action lookup table:
         # 
         # - Blink: 01
         # - Open Mouth: 02
@@ -291,13 +300,15 @@ class InitializeV2Request(DaraModel):
         # - Move Closer: 06
         # - Photinus: 07
         self.template_config = template_config
-        # **[Deprecated]** The random mode is no longer recommended. This field is deprecated.
+        # **[Deprecated]** The random mode is no longer recommended, and this field is deprecated.
         self.template_ran_count = template_ran_count
         # The execution sequence of liveness detection actions in TemplateConfig. This parameter is required when Model is set to TEMPLATE. Valid values:
         # 
         # - Seq: Execute from left to right in the sequence configured in TemplateConfig.
         self.template_type = template_type
-        # Specifies whether to overwrite the existing face with the current face if MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return a message indicating that the UserId already exists.
+        # Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:
+        # - Y: Overwrite.
+        # - N: Do not overwrite, and return a message indicating that the UserId already exists.
         self.update_face_if_user_exists = update_face_if_user_exists
         # Specifies whether to enable NFC verification when **DocType** is set to 01000000 (global passport). Valid values:
         # - **Y**: Enable.

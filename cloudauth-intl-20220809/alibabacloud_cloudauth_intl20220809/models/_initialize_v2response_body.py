@@ -15,11 +15,11 @@ class InitializeV2ResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The response message.
+        # The return message.
         self.message = message
         # Id of the request
         self.request_id = request_id
-        # The result.
+        # The return result.
         self.result = result
 
     def validate(self):
@@ -74,7 +74,7 @@ class InitializeV2ResponseBodyResult(DaraModel):
         self.client_cfg = client_cfg
         # The standard encryption protocol for authentication.
         # 
-        # > This field is required when integrating H5 web pages by using an embedded iframe.
+        # > This field is required when you integrate an H5 web page by using an embedded iframe.
         self.protocol = protocol
         # The unique identifier of the authentication request.
         self.transaction_id = transaction_id

@@ -11,8 +11,11 @@ class AddressVerifyProRequest(DaraModel):
         device_token: str = None,
         product_code: str = None,
     ):
+        # The list of allowed countries and regions. Only PHL (Philippines) is supported.
         self.allowed_country = allowed_country
+        # The device token collected by the client SDK.
         self.device_token = device_token
+        # The product solution to be integrated. Valid values: ADD_VERIFY_PRO.
         self.product_code = product_code
 
     def validate(self):

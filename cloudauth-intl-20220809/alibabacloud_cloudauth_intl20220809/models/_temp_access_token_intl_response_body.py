@@ -74,7 +74,7 @@ class TempAccessTokenIntlResponseBodyData(DaraModel):
     ):
         # The AccessKey ID of the temporary credential for file upload.
         self.access_key_id = access_key_id
-        # The AccessKey Secret of the temporary credential.
+        # The temporary authorization secret.
         self.access_key_secret = access_key_secret
         # The name of the bucket.
         self.bucket_name = bucket_name

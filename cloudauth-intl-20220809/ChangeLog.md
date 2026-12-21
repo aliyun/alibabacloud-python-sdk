@@ -1,3 +1,7 @@
+2026-12-21 Version: 3.26.0
+- Support API EkycMinVerify.
+
+
 2026-12-09 Version: 3.25.0
 - Support API AddressVerifyPro.
 

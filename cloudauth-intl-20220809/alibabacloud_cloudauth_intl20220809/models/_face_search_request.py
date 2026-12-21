@@ -15,22 +15,22 @@ class FaceSearchRequest(DaraModel):
         source_face_picture_file: str = None,
         source_face_picture_url: str = None,
     ):
-        # The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.
+        # The codes of the face libraries created in the console. You can query up to 10 face libraries at a time. Separate multiple face library codes with commas.
         # 
         # This parameter is required.
         self.face_group_codes = face_group_codes
         # Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:
         # 
-        # - N: disabled
-        # - Y: enabled
+        # - N: disables the feature.
+        # - Y: enables the feature.
         self.face_quality_check = face_quality_check
-        # The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.
+        # The custom user ID defined by the merchant, or other user identifiers such as a phone number or email address. Mask or hash this field in advance.
         self.merchant_user_id = merchant_user_id
         # The number of faces to return when multiple faces exceed the matching threshold.
         # - Default value: 1.
         # - Maximum value: 5.
         self.return_faces = return_faces
-        # The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.
+        # The Base64-encoded image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.
         self.source_face_picture = source_face_picture
         # The file stream of the face image.
         self.source_face_picture_file = source_face_picture_file

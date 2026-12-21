@@ -20,33 +20,33 @@ class FaceCrossCompareIntlRequest(DaraModel):
         source_cface_picture_url: str = None,
     ):
         # The comparison mode. Valid values:
-        # - 0: chained comparison (default). A to B and B to C.
-        # - 1: circular comparison. A to B, B to C, and C to A.
+        # - 0: chained comparison (default). Compares A with B, and B with C.
+        # - 1: circular comparison. Compares A with B, B with C, and C with A.
         self.compare_model = compare_model
-        # The face matching threshold. This parameter is reserved for the system and does not support custom values.
+        # The face matching threshold. This parameter is reserved for the system and cannot be customized.
         self.face_verify_threshold = face_verify_threshold
-        # The custom unique business identifier used for subsequent troubleshooting. It supports a combination of up to 32 letters and digits. Make sure that the value is unique.
+        # The custom unique business identifier used for subsequent troubleshooting. The value can be up to 32 characters in length and contain only letters and digits. Make sure that the value is unique.
         # 
         # This parameter is required.
         self.merchant_biz_id = merchant_biz_id
-        # The product solution to integrate. Valid values:
+        # The product solution to be integrated. Valid values:
         # FACE_CROSS_COMPARE.
         # 
         # This parameter is required.
         self.product_code = product_code
         # The custom business scenario ID.
         self.scene_code = scene_code
-        # The Base64-encoded facial photo.
+        # The Base64-encoded portrait photo.
         self.source_aface_picture = source_aface_picture
-        # The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+        # The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
         self.source_aface_picture_url = source_aface_picture_url
-        # The Base64-encoded facial photo.
+        # The Base64-encoded portrait photo.
         self.source_bface_picture = source_bface_picture
-        # The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+        # The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
         self.source_bface_picture_url = source_bface_picture_url
-        # The Base64-encoded facial photo.
+        # The Base64-encoded portrait photo.
         self.source_cface_picture = source_cface_picture
-        # The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.
+        # The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.
         self.source_cface_picture_url = source_cface_picture_url
 
     def validate(self):

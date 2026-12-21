@@ -13,9 +13,13 @@ class AddressVerifyProResponseBody(DaraModel):
         request_id: str = None,
         result: main_models.AddressVerifyProResponseBodyResult = None,
     ):
+        # The return code.
         self.code = code
+        # The return message.
         self.message = message
+        # Id of the request
         self.request_id = request_id
+        # The return result.
         self.result = result
 
     def validate(self):
@@ -64,7 +68,12 @@ class AddressVerifyProResponseBodyResult(DaraModel):
         biz_code: str = None,
         transaction_id: str = None,
     ):
+        # The verification result. Valid values:
+        # - 1: Passed.
+        # - 2: Failed (the device is located in a prohibited area). 
+        # - 3: Unable to determine.
         self.biz_code = biz_code
+        # The unique identifier of the authentication request.
         self.transaction_id = transaction_id
 
     def validate(self):

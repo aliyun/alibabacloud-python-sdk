@@ -23,9 +23,9 @@ class CredentialSubmitIntlRequest(DaraModel):
     ):
         # The field validation rule configuration, which is a JSON string.
         self.check_rule_config = check_rule_config
-        # The Base64-encoded image. If you choose this method to upload the image, check the image size and do not upload an excessively large image.
+        # The Base64-encoded image. If you choose to pass the photo in this way, check the photo size and do not pass an excessively large photo.
         self.credential_ocr_picture_base_64 = credential_ocr_picture_base_64
-        # The image URL, which must be a publicly accessible HTTP or HTTPS link.
+        # The image URL, which must be an HTTP or HTTPS link accessible over the Internet.
         self.credential_ocr_picture_url = credential_ocr_picture_url
         # The credential type. Valid values:
         # - 02: Vehicle registration certificate.
@@ -44,9 +44,11 @@ class CredentialSubmitIntlRequest(DaraModel):
         # 
         # This parameter is required.
         self.fraud_check = fraud_check
-        # Specifies whether to enable quality detection. Valid values: Y: Enabled. N: Disabled.
+        # Specifies whether to enable quality check. Valid values:
+        # - Y: Enabled.
+        # - N: Disabled.
         self.id_quality = id_quality
-        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The identifier can be up to 32 characters in length and can contain letters and digits. Make sure that the identifier is unique.
+        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
         # 
         # This parameter is required.
         self.merchant_biz_id = merchant_biz_id
@@ -56,15 +58,19 @@ class CredentialSubmitIntlRequest(DaraModel):
         # 
         # This parameter is required.
         self.ocr_area = ocr_area
-        # Specifies whether to enable translation. Valid values: 0: Disabled. 1: Enabled.
+        # Specifies whether to enable translation. Valid values:
+        # - 0: Disabled.
+        # - 1: Enabled.
         self.ocr_translation = ocr_translation
-        # Specifies whether to enable OCR result standardization. Valid values: 0: Disabled. 1: Enabled.
+        # Specifies whether to enable OCR result standardization. Valid values:
+        # - 0: Disabled.
+        # - 1: Enabled.
         self.ocr_value_standard = ocr_value_standard
         # The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.
         # 
         # This parameter is required.
         self.product_code = product_code
-        # The custom authentication scene ID, which is used to query related records in the console. The ID can be up to 10 characters in length and can contain letters, digits, and underscores (_).
+        # The custom authentication scene ID, which is used to query related records by entering this scene ID in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
         # 
         # This parameter is required.
         self.scene_code = scene_code

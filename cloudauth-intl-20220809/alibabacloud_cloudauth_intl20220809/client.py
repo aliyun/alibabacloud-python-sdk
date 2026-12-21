@@ -3859,6 +3859,344 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.download_verify_record_intl_with_options_async(request, runtime)
 
+    def ekyc_min_verify_with_options(
+        self,
+        request: main_models.EkycMinVerifyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EkycMinVerifyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.authorization_time):
+            body['AuthorizationTime'] = request.authorization_time
+        if not DaraCore.is_null(request.authorize):
+            body['Authorize'] = request.authorize
+        if not DaraCore.is_null(request.doc_type):
+            body['DocType'] = request.doc_type
+        if not DaraCore.is_null(request.email):
+            body['Email'] = request.email
+        if not DaraCore.is_null(request.face_attribute_check):
+            body['FaceAttributeCheck'] = request.face_attribute_check
+        if not DaraCore.is_null(request.face_picture):
+            body['FacePicture'] = request.face_picture
+        if not DaraCore.is_null(request.face_picture_file):
+            body['FacePictureFile'] = request.face_picture_file
+        if not DaraCore.is_null(request.face_picture_url):
+            body['FacePictureUrl'] = request.face_picture_url
+        if not DaraCore.is_null(request.face_quality_check):
+            body['FaceQualityCheck'] = request.face_quality_check
+        if not DaraCore.is_null(request.id_ocr_picture):
+            body['IdOcrPicture'] = request.id_ocr_picture
+        if not DaraCore.is_null(request.id_ocr_picture_file):
+            body['IdOcrPictureFile'] = request.id_ocr_picture_file
+        if not DaraCore.is_null(request.id_ocr_picture_url):
+            body['IdOcrPictureUrl'] = request.id_ocr_picture_url
+        if not DaraCore.is_null(request.id_spoof):
+            body['IdSpoof'] = request.id_spoof
+        if not DaraCore.is_null(request.id_threshold):
+            body['IdThreshold'] = request.id_threshold
+        if not DaraCore.is_null(request.merchant_user_id):
+            body['MerchantUserId'] = request.merchant_user_id
+        if not DaraCore.is_null(request.mobile):
+            body['Mobile'] = request.mobile
+        if not DaraCore.is_null(request.ocr_value_standard):
+            body['OcrValueStandard'] = request.ocr_value_standard
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EkycMinVerify',
+            version = '2022-08-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EkycMinVerifyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def ekyc_min_verify_with_options_async(
+        self,
+        request: main_models.EkycMinVerifyRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EkycMinVerifyResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.authorization_time):
+            body['AuthorizationTime'] = request.authorization_time
+        if not DaraCore.is_null(request.authorize):
+            body['Authorize'] = request.authorize
+        if not DaraCore.is_null(request.doc_type):
+            body['DocType'] = request.doc_type
+        if not DaraCore.is_null(request.email):
+            body['Email'] = request.email
+        if not DaraCore.is_null(request.face_attribute_check):
+            body['FaceAttributeCheck'] = request.face_attribute_check
+        if not DaraCore.is_null(request.face_picture):
+            body['FacePicture'] = request.face_picture
+        if not DaraCore.is_null(request.face_picture_file):
+            body['FacePictureFile'] = request.face_picture_file
+        if not DaraCore.is_null(request.face_picture_url):
+            body['FacePictureUrl'] = request.face_picture_url
+        if not DaraCore.is_null(request.face_quality_check):
+            body['FaceQualityCheck'] = request.face_quality_check
+        if not DaraCore.is_null(request.id_ocr_picture):
+            body['IdOcrPicture'] = request.id_ocr_picture
+        if not DaraCore.is_null(request.id_ocr_picture_file):
+            body['IdOcrPictureFile'] = request.id_ocr_picture_file
+        if not DaraCore.is_null(request.id_ocr_picture_url):
+            body['IdOcrPictureUrl'] = request.id_ocr_picture_url
+        if not DaraCore.is_null(request.id_spoof):
+            body['IdSpoof'] = request.id_spoof
+        if not DaraCore.is_null(request.id_threshold):
+            body['IdThreshold'] = request.id_threshold
+        if not DaraCore.is_null(request.merchant_user_id):
+            body['MerchantUserId'] = request.merchant_user_id
+        if not DaraCore.is_null(request.mobile):
+            body['Mobile'] = request.mobile
+        if not DaraCore.is_null(request.ocr_value_standard):
+            body['OcrValueStandard'] = request.ocr_value_standard
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'EkycMinVerify',
+            version = '2022-08-09',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.EkycMinVerifyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def ekyc_min_verify(
+        self,
+        request: main_models.EkycMinVerifyRequest,
+    ) -> main_models.EkycMinVerifyResponse:
+        runtime = RuntimeOptions()
+        return self.ekyc_min_verify_with_options(request, runtime)
+
+    async def ekyc_min_verify_async(
+        self,
+        request: main_models.EkycMinVerifyRequest,
+    ) -> main_models.EkycMinVerifyResponse:
+        runtime = RuntimeOptions()
+        return await self.ekyc_min_verify_with_options_async(request, runtime)
+
+    def ekyc_min_verify_advance(
+        self,
+        request: main_models.EkycMinVerifyAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EkycMinVerifyResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = self._credential.get_credential()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'Cloudauth-intl',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        ekyc_min_verify_req = main_models.EkycMinVerifyRequest()
+        Utils.convert(request, ekyc_min_verify_req)
+        if not DaraCore.is_null(request.face_picture_file_object):
+            auth_response = auth_client.call_api(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.face_picture_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            ekyc_min_verify_req.face_picture_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        if not DaraCore.is_null(request.id_ocr_picture_file_object):
+            auth_response = auth_client.call_api(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.id_ocr_picture_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            self._upload_ossobject(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            ekyc_min_verify_req.id_ocr_picture_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        ekyc_min_verify_resp = self.ekyc_min_verify_with_options(ekyc_min_verify_req, runtime)
+        return ekyc_min_verify_resp
+
+    async def ekyc_min_verify_advance_async(
+        self,
+        request: main_models.EkycMinVerifyAdvanceRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.EkycMinVerifyResponse:
+        # Step 0: init client
+        if DaraCore.is_null(self._credential):
+            raise open_api_exceptions.ClientException(
+                code = 'InvalidCredentials',
+                message = 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.'
+            )
+        credential_model = await self._credential.get_credential_async()
+        access_key_id = credential_model.access_key_id
+        access_key_secret = credential_model.access_key_secret
+        security_token = credential_model.security_token
+        credential_type = credential_model.type
+        open_platform_endpoint = self._open_platform_endpoint
+        if DaraCore.is_null(open_platform_endpoint) or open_platform_endpoint == '':
+            open_platform_endpoint = 'openplatform.aliyuncs.com'
+        if DaraCore.is_null(credential_type):
+            credential_type = 'access_key'
+        auth_config = open_api_util_models.Config(
+            access_key_id = access_key_id,
+            access_key_secret = access_key_secret,
+            security_token = security_token,
+            type = credential_type,
+            endpoint = open_platform_endpoint,
+            protocol = self._protocol,
+            region_id = self._region_id
+        )
+        auth_client = OpenApiClient(auth_config)
+        auth_request = {
+            'Product': 'Cloudauth-intl',
+            'RegionId': self._region_id
+        }
+        auth_req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(auth_request)
+        )
+        auth_params = open_api_util_models.Params(
+            action = 'AuthorizeFileUpload',
+            version = '2019-12-19',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        auth_response = {}
+        file_obj = FileField()
+        oss_header = {}
+        tmp_body = {}
+        use_accelerate = False
+        auth_response_body = {}
+        ekyc_min_verify_req = main_models.EkycMinVerifyRequest()
+        Utils.convert(request, ekyc_min_verify_req)
+        if not DaraCore.is_null(request.face_picture_file_object):
+            auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.face_picture_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            ekyc_min_verify_req.face_picture_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        if not DaraCore.is_null(request.id_ocr_picture_file_object):
+            auth_response = await auth_client.call_api_async(auth_params, auth_req, runtime)
+            tmp_body = auth_response.get('body')
+            use_accelerate = bool(tmp_body.get('UseAccelerate'))
+            auth_response_body = Utils.stringify_map_value(tmp_body)
+            file_obj = FileField(
+                filename = auth_response_body.get('ObjectKey'),
+                content = request.id_ocr_picture_file_object,
+                content_type = ''
+            )
+            oss_header = {
+                'host': auth_response_body.get('Endpoint'),
+                'OSSAccessKeyId': auth_response_body.get('AccessKeyId'),
+                'policy': auth_response_body.get('EncodedPolicy'),
+                'Signature': auth_response_body.get('Signature'),
+                'key': auth_response_body.get('ObjectKey'),
+                'file': file_obj,
+                'success_action_status': '201'
+            }
+            await self._upload_ossobject_async(auth_response_body.get('Bucket'), oss_header, use_accelerate, runtime)
+            ekyc_min_verify_req.id_ocr_picture_file = f"http://{auth_response_body.get('Bucket')}.{auth_response_body.get('Endpoint')}/{auth_response_body.get('ObjectKey')}"
+        ekyc_min_verify_resp = await self.ekyc_min_verify_with_options_async(ekyc_min_verify_req, runtime)
+        return ekyc_min_verify_resp
+
     def ekyc_verify_with_options(
         self,
         request: main_models.EkycVerifyRequest,

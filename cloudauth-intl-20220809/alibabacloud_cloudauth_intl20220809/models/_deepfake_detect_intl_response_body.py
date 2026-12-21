@@ -21,7 +21,7 @@ class DeepfakeDetectIntlResponseBody(DaraModel):
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The returned result information.
+        # The returned result.
         self.result_object = result_object
 
     def validate(self):
@@ -86,9 +86,10 @@ class DeepfakeDetectIntlResponseBodyResultObject(DaraModel):
         # - **SuspectPSFace**: Suspected synthetic attack.  
         # - **SuspectWarterMark**: Suspected watermark.  
         # - **SuspectTemple**: Suspected template attack.  
-        # - **SuspectAIGCFace**: Suspected AIGC-generated face.  
+        # - **SuspectAIGCFace**: Suspected AI-generated face.  
         # - **SuspectRemake**: Suspected recaptured face.
         self.risk_tag = risk_tag
+        # The unique identifier of the authentication request.
         self.transaction_id = transaction_id
 
     def validate(self):

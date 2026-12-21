@@ -88,12 +88,12 @@ class CheckResultResponseBodyResult(DaraModel):
         # The risk information.
         self.ext_risk_info = ext_risk_info
         # The detailed verification results of the data source. The following descriptions use the Indonesian data source as an example:
-        # - **govId, fullName, dob**: A comparison score of 1.0 indicates an exact match with the official data source information. A score lower than 1.0 indicates a mismatch. 
-        # - **selfiePhoto**: A comparison score greater than 0.8 indicates a match with the official data source information. A score lower than or equal to 0.8 indicates a mismatch. 
+        # - **govId, fullName, and dob**: A comparison score of 1.0 indicates that the information is completely consistent with the official data source. A score lower than 1.0 indicates inconsistency. 
+        # - **selfiePhoto**: A comparison score greater than 0.8 indicates that the information is consistent with the official data source. A score lower than or equal to 0.8 indicates inconsistency. 
         # - **liveness**: A score higher than 0.95 indicates a liveness detection risk. 
         # - **imgManipulationScore**: A score higher than 0.95 indicates an image tampering risk.
         self.ext_source_info = ext_source_info
-        # Specifies whether the authentication is passed. Valid values:
+        # Specifies whether the authentication passed. Valid values:
         # - Y: Passed.
         # - N: Not passed.
         self.passed = passed

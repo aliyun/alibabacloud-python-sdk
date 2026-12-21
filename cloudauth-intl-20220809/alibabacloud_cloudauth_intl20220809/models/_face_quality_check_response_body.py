@@ -15,11 +15,11 @@ class FaceQualityCheckResponseBody(DaraModel):
     ):
         # The return code.
         self.code = code
-        # The return message.
+        # The returned message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The return result.
+        # The returned result.
         self.result = result
 
     def validate(self):
@@ -72,13 +72,13 @@ class FaceQualityCheckResponseBodyResult(DaraModel):
     ):
         # The related result information.
         self.ext_face_info = ext_face_info
-        # Indicates whether the verification is passed. Valid values:
+        # Indicates whether the authentication is passed. Valid values:
         # - Y: Passed.
         # - N: Failed.
         self.passed = passed
-        # The description of the verification result.
+        # The description of the authentication result.
         self.sub_code = sub_code
-        # The unique identifier of the verification request.
+        # The unique identifier of the authentication request.
         self.transaction_id = transaction_id
 
     def validate(self):

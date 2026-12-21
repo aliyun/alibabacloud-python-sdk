@@ -73,19 +73,19 @@ class FaceSearchResponseBodyResult(DaraModel):
     ):
         # The duplicate face search result. This parameter is returned when a similar face is retrieved.
         # 
-        # The following fields are returned:
+        # The returned fields are defined as follows:
         # 
-        # - faceGroupCode: the code of the face database to which the similar face belongs.
+        # - faceGroupCode: the code of the face library to which the similar face belongs.
         # - faceId: the ID of the similar face.
         # - merchantUserId: the unique user ID of the similar face.
         # - score: the similarity score of the similar face.
         self.duplicate_face = duplicate_face
         # The related result information.
         self.ext_face_info = ext_face_info
-        # Indicates whether the authentication is passed. Valid values:
+        # Indicates whether the authentication is passed.
         # 
-        # - Y: passed
-        # - N: failed
+        # - Y: passed.
+        # - N: not passed.
         self.passed = passed
         # The description of the authentication result.
         self.sub_code = sub_code

@@ -14,13 +14,13 @@ class FaceAttributeCheckAdvanceRequest(DaraModel):
         source_face_picture_file_object: BinaryIO = None,
         source_face_picture_url: str = None,
     ):
-        # The custom user ID or another identifier that identifies a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.
+        # The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, for example, by hashing the value.
         self.merchant_user_id = merchant_user_id
-        # The Base64-encoded image. If you pass the face image by using Base64 encoding, check the image size and do not pass oversized images.
+        # The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload an excessively large image.
         self.source_face_picture = source_face_picture
-        # The portrait image, transmitted as a file stream.
+        # The face image transmitted as a file stream.
         self.source_face_picture_file_object = source_face_picture_file_object
-        # The URL of the portrait image, which must be an HTTP or HTTPS link accessible over the Internet.
+        # The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.
         self.source_face_picture_url = source_face_picture_url
 
     def validate(self):

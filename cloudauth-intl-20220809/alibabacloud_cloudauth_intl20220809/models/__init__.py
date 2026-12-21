@@ -87,6 +87,10 @@ from ._doc_ocr_v2response import DocOcrV2Response
 from ._download_verify_record_intl_request import DownloadVerifyRecordIntlRequest
 from ._download_verify_record_intl_response_body import DownloadVerifyRecordIntlResponseBody
 from ._download_verify_record_intl_response import DownloadVerifyRecordIntlResponse
+from ._ekyc_min_verify_request import EkycMinVerifyRequest
+from ._ekyc_min_verify_advance_request import EkycMinVerifyAdvanceRequest
+from ._ekyc_min_verify_response_body import EkycMinVerifyResponseBody
+from ._ekyc_min_verify_response import EkycMinVerifyResponse
 from ._ekyc_verify_request import EkycVerifyRequest
 from ._ekyc_verify_response_body import EkycVerifyResponseBody
 from ._ekyc_verify_response import EkycVerifyResponse
@@ -205,6 +209,7 @@ from ._doc_ocr_max_response_body import DocOcrMaxResponseBodyResult
 from ._doc_ocr_max_v2response_body import DocOcrMaxV2ResponseBodyResult
 from ._doc_ocr_v2response_body import DocOcrV2ResponseBodyResult
 from ._download_verify_record_intl_response_body import DownloadVerifyRecordIntlResponseBodyData
+from ._ekyc_min_verify_response_body import EkycMinVerifyResponseBodyResult
 from ._ekyc_verify_response_body import EkycVerifyResponseBodyResult
 from ._ekyc_verify_v2response_body import EkycVerifyV2ResponseBodyResult
 from ._face_attribute_check_response_body import FaceAttributeCheckResponseBodyResult
@@ -325,6 +330,10 @@ __all__ = [
     DownloadVerifyRecordIntlRequest,
     DownloadVerifyRecordIntlResponseBody,
     DownloadVerifyRecordIntlResponse,
+    EkycMinVerifyRequest,
+    EkycMinVerifyAdvanceRequest,
+    EkycMinVerifyResponseBody,
+    EkycMinVerifyResponse,
     EkycVerifyRequest,
     EkycVerifyResponseBody,
     EkycVerifyResponse,
@@ -443,6 +452,7 @@ __all__ = [
     DocOcrMaxV2ResponseBodyResult,
     DocOcrV2ResponseBodyResult,
     DownloadVerifyRecordIntlResponseBodyData,
+    EkycMinVerifyResponseBodyResult,
     EkycVerifyResponseBodyResult,
     EkycVerifyV2ResponseBodyResult,
     FaceAttributeCheckResponseBodyResult,

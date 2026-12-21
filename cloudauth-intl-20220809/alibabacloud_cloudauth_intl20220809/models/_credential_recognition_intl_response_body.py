@@ -74,8 +74,8 @@ class CredentialRecognitionIntlResponseBodyResult(DaraModel):
         # The description of the authentication result.
         self.sub_code = sub_code
         # The extraction result. Valid values:
-        # - S: success.
-        # - F: failure.
+        # - S: Success.
+        # - F: Failure.
         self.success = success
 
     def validate(self):

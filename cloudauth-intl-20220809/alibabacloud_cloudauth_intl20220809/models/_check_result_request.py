@@ -19,7 +19,7 @@ class CheckResultRequest(DaraModel):
         # - Y: Returns images.
         # - N: Does not return images.
         self.is_return_image = is_return_image
-        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the identifier is unique.
+        # The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.
         self.merchant_biz_id = merchant_biz_id
         # Specifies whether to return the anti-spoofing detection results.
         self.return_five_category_spoof_result = return_five_category_spoof_result

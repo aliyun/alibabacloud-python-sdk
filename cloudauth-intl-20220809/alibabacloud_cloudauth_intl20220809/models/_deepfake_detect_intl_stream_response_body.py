@@ -15,13 +15,13 @@ class DeepfakeDetectIntlStreamResponseBody(DaraModel):
         request_id: str = None,
         result_object: main_models.DeepfakeDetectIntlStreamResponseBodyResultObject = None,
     ):
-        # The return code.
+        # The response code.
         self.code = code
-        # The return message.
+        # The response message.
         self.message = message
         # The request ID.
         self.request_id = request_id
-        # The result information.
+        # The returned result information.
         self.result_object = result_object
 
     def validate(self):
@@ -73,13 +73,15 @@ class DeepfakeDetectIntlStreamResponseBodyResultObject(DaraModel):
         transaction_id: str = None,
     ):
         # The risk result. Valid values:
+        # 
         # - **0**: low risk.
         # - **1**: high risk.
         # - **2**: suspicious.
         self.result = result
         # The risk score map.
         self.risk_score = risk_score
-        # The risk tags. Multiple tags are separated by commas (,). Valid values:
+        # The risk tags. Multiple tags are separated by commas (,), including:
+        # 
         # - SuspectDeepForgery: suspected deepfake.
         # - SuspectPSFace: suspected synthetic attack.
         # - SuspectTemple: suspected template attack.
