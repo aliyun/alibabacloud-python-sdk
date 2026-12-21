@@ -11,9 +11,14 @@ class DescribeAttackProtectionCountRequest(DaraModel):
         end_timestamp: int = None,
         start_timestamp: int = None,
     ):
+        # The type of agent to retrieve.
         self.agent_type = agent_type
+        # The end time of the query, specified as a UNIX timestamp in seconds.
+        # 
         # This parameter is required.
         self.end_timestamp = end_timestamp
+        # The start time of the query, specified as a UNIX timestamp in seconds.
+        # 
         # This parameter is required.
         self.start_timestamp = start_timestamp
 

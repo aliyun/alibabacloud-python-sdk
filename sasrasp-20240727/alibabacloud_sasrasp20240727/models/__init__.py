@@ -8,8 +8,29 @@ from ._describe_attack_protection_count_response import DescribeAttackProtection
 from ._describe_attacks_request import DescribeAttacksRequest
 from ._describe_attacks_response_body import DescribeAttacksResponseBody
 from ._describe_attacks_response import DescribeAttacksResponse
+from ._describe_sae_msg_by_pod_list_request import DescribeSaeMsgByPodListRequest
+from ._describe_sae_msg_by_pod_list_response_body import DescribeSaeMsgByPodListResponseBody
+from ._describe_sae_msg_by_pod_list_response import DescribeSaeMsgByPodListResponse
+from ._describe_sas_applications_request import DescribeSasApplicationsRequest
+from ._describe_sas_applications_response_body import DescribeSasApplicationsResponseBody
+from ._describe_sas_applications_response import DescribeSasApplicationsResponse
+from ._describe_sas_attach_records_request import DescribeSasAttachRecordsRequest
+from ._describe_sas_attach_records_response_body import DescribeSasAttachRecordsResponseBody
+from ._describe_sas_attach_records_response import DescribeSasAttachRecordsResponse
+from ._describe_sas_ecs_attach_msg_request import DescribeSasEcsAttachMsgRequest
+from ._describe_sas_ecs_attach_msg_response_body import DescribeSasEcsAttachMsgResponseBody
+from ._describe_sas_ecs_attach_msg_response import DescribeSasEcsAttachMsgResponse
+from ._describe_sas_instances_request import DescribeSasInstancesRequest
+from ._describe_sas_instances_response_body import DescribeSasInstancesResponseBody
+from ._describe_sas_instances_response import DescribeSasInstancesResponse
 from ._describe_attacks_response_body import DescribeAttacksResponseBodyAttacksInputParamItemList
 from ._describe_attacks_response_body import DescribeAttacksResponseBodyAttacks
+from ._describe_sae_msg_by_pod_list_response_body import DescribeSaeMsgByPodListResponseBodyPodAccessRaspList
+from ._describe_sas_applications_response_body import DescribeSasApplicationsResponseBodyApplicationsApplicationConfig
+from ._describe_sas_applications_response_body import DescribeSasApplicationsResponseBodyApplications
+from ._describe_sas_attach_records_response_body import DescribeSasAttachRecordsResponseBodyAccessList
+from ._describe_sas_ecs_attach_msg_response_body import DescribeSasEcsAttachMsgResponseBodyEcsAttachMsgList
+from ._describe_sas_instances_response_body import DescribeSasInstancesResponseBodyInstances
 
 __all__ = [
     DescribeAttackProtectionCountRequest,
@@ -18,6 +39,27 @@ __all__ = [
     DescribeAttacksRequest,
     DescribeAttacksResponseBody,
     DescribeAttacksResponse,
+    DescribeSaeMsgByPodListRequest,
+    DescribeSaeMsgByPodListResponseBody,
+    DescribeSaeMsgByPodListResponse,
+    DescribeSasApplicationsRequest,
+    DescribeSasApplicationsResponseBody,
+    DescribeSasApplicationsResponse,
+    DescribeSasAttachRecordsRequest,
+    DescribeSasAttachRecordsResponseBody,
+    DescribeSasAttachRecordsResponse,
+    DescribeSasEcsAttachMsgRequest,
+    DescribeSasEcsAttachMsgResponseBody,
+    DescribeSasEcsAttachMsgResponse,
+    DescribeSasInstancesRequest,
+    DescribeSasInstancesResponseBody,
+    DescribeSasInstancesResponse,
     DescribeAttacksResponseBodyAttacksInputParamItemList,
-    DescribeAttacksResponseBodyAttacks
+    DescribeAttacksResponseBodyAttacks,
+    DescribeSaeMsgByPodListResponseBodyPodAccessRaspList,
+    DescribeSasApplicationsResponseBodyApplicationsApplicationConfig,
+    DescribeSasApplicationsResponseBodyApplications,
+    DescribeSasAttachRecordsResponseBodyAccessList,
+    DescribeSasEcsAttachMsgResponseBodyEcsAttachMsgList,
+    DescribeSasInstancesResponseBodyInstances
 ]

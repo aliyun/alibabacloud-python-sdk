@@ -28,27 +28,89 @@ class DescribeAttacksRequest(DaraModel):
         start_timestamp: int = None,
         union_id: str = None,
     ):
+        # The type of the agent to retrieve. Only sas is supported.
         self.agent_type = agent_type
+        # The application ID.
+        # > You can call the [DescribeSasApplications](~~DescribeSasApplications~~) operation to obtain this parameter.
         self.application_id = application_id
+        # The ID of the attacked host.
         self.attack_host_id = attack_host_id
+        # The attack type. Valid values:
+        # - file_read: Arbitrary file read.
+        # - sql: SQL injection.
+        # - xxe: XML external entity (XXE) injection.
+        # - ssrf: Malicious outbound connection.
+        # - rce: Command execute.
+        # - file: Malicious file read and write.
+        # - thread_inject: Thread injection.
+        # - file_upload: Malicious file upload.
+        # - file_list: Folder traverse.
+        # - memory_shell: In-memory webshell injection.
+        # - jni: JNI injection.
+        # - dns: Malicious DNS query.
+        # - reflect: Malicious reflection invoke.
+        # - file_delete: Arbitrary file deletion.
+        # - jndi: JNDI injection.
+        # - read_object: Deserialize sequence attack.
+        # - dangerous_protocol: Dangerous protocol usage.
+        # - attach: Malicious attach.
+        # - expression: Expression injection.
+        # - engine: DPI engine injection.
+        # - beans: Malicious beans binding.
+        # - classloader: Malicious class loading.
+        # - jstl: JSTL arbitrary file inclusion.
+        # - callable: Callback function execute.
+        # - unserialize: Deserialize sequence.
+        # - include: Malicious file inclusion.
+        # - eval: Arbitrary code execute.
         self.attack_type = attack_type
+        # The request URL.
         self.attack_url = attack_url
+        # The end time. The value is a UNIX timestamp in milliseconds.
+        # 
         # This parameter is required.
         self.end_timestamp = end_timestamp
+        # The handling status. Valid values:
+        # 
+        # - 0: Unhandled.
+        # - 1: Handled.
         self.handle_status = handle_status
+        # The handling method. Valid values:
+        # - monitor: Monitor.
+        # - block: Block.
         self.handler_type = handler_type
+        # The hostname.
         self.hostname = hostname
+        # The IP address in the alert event.
         self.ip = ip
+        # The language type of the request and response messages. Valid values:
+        # - **zh**: Chinese.
+        # - **en**: English.
         self.lang = lang
+        # The page number. Default value: 1.
         self.page_number = page_number
+        # The number of entries per page. Default value: 10.
         self.page_size = page_size
+        # The process ID.
         self.pid = pid
+        # The application language. Valid values:
+        # - java: Java.
+        # - php: PHP.
         self.rasp_type = rasp_type
+        # The region. Only cn-hangzhou is supported.
         self.region = region
+        # The IP address of the attacker.
         self.remote = remote
+        # The severity level of the attack. Valid values:
+        # - low: Low.
+        # - medium: Medium.
+        # - high: High.
         self.severity = severity
+        # The start time. The value is a UNIX timestamp in milliseconds.
+        # 
         # This parameter is required.
         self.start_timestamp = start_timestamp
+        # The unionId (employee ID) of the creator.
         self.union_id = union_id
 
     def validate(self):

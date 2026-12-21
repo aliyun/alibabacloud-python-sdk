@@ -16,13 +16,21 @@ class DescribeAttackProtectionCountResponseBody(DaraModel):
         request_id: str = None,
         total_request_count: int = None,
     ):
+        # The number of blocked high-risk alerts.
         self.block_high_count = block_high_count
+        # The number of blocked low-risk alerts.
         self.block_low_count = block_low_count
+        # The number of blocked medium-risk alerts.
         self.block_medium_count = block_medium_count
+        # The number of monitored high-risk alerts.
         self.monitor_high_count = monitor_high_count
+        # The number of monitored low-risk alerts.
         self.monitor_low_count = monitor_low_count
+        # The number of monitored medium-risk alerts.
         self.monitor_medium_count = monitor_medium_count
+        # The ID of the request.
         self.request_id = request_id
+        # The total number of requests.
         self.total_request_count = total_request_count
 
     def validate(self):

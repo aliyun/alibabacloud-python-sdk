@@ -14,8 +14,11 @@ class DescribeAttacksResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
+        # The list of attack data.
         self.attacks = attacks
+        # The request ID.
         self.request_id = request_id
+        # The total number of entries.
         self.total_count = total_count
 
     def validate(self):
@@ -108,52 +111,104 @@ class DescribeAttacksResponseBodyAttacks(DaraModel):
         union_id: str = None,
         url: str = None,
     ):
+        # The application directory.
         self.app_dir = app_dir
+        # The application ID.
         self.app_id = app_id
+        # The application name.
         self.app_name = app_name
+        # The virtual device.
         self.avd = avd
+        # The process command line.
         self.cmdline = cmdline
+        # The confidence level.
         self.confidence = confidence
+        # The detected content.
         self.content = content
+        # The content length.
         self.content_length = content_length
+        # The total number of entries.
         self.count = count
+        # The returned data.
         self.data = data
+        # The alert handling status.
         self.handle_status = handle_status
+        # The alert handling time.
         self.handle_timestamp = handle_timestamp
+        # The header name.
         self.headers = headers
+        # The host ID.
         self.host_id = host_id
+        # The hostname.
         self.hostname = hostname
+        # The list of input parameter items.
         self.input_param_item_list = input_param_item_list
+        # The installation method. Valid values:
+        # 
+        # - 1: Static installation.
+        # - 2: Dynamic installation.
+        # - 3: ACK installation.
         self.install_type = install_type
+        # The IP address information.
         self.ip = ip
+        # The JDK version.
         self.jdk = jdk
+        # The language.
         self.language = language
+        # The language version of the application descriptor.
         self.language_version = language_version
+        # Indicates whether the attack involves large language model assets.
         self.llm_asset = llm_asset
+        # The timestamp of the earliest message currently stored in the topic.
         self.max_timestamp = max_timestamp
+        # The attack information.
         self.message = message
+        # The request method.
         self.method = method
+        # The middleware instance ID.
         self.middleware_instance_id = middleware_instance_id
+        # The timestamp of the latest message currently stored in the topic.
         self.min_timestamp = min_timestamp
+        # The operating system type of the server.
         self.os = os
+        # The system architecture.
         self.os_arch = os_arch
+        # The model name.
         self.os_version = os_version
+        # The database information.
         self.param = param
+        # The response body.
         self.payload = payload
+        # The minimum packet length.
         self.payload_length = payload_length
+        # The process.
         self.pid = pid
+        # The RASP version.
         self.rasp_version = rasp_version
+        # The geographical information.
         self.region = region
+        # The IP address of the attacker.
         self.remote = remote
+        # The subject alternative name of the certificate.
         self.result = result
+        # The defense status.
         self.rule_result = rule_result
+        # The severity level of the attack. Valid values:
+        # - low: Low.
+        # - medium: Medium.
+        # - high: High.
         self.severity = severity
+        # The list of stack traces.
         self.stacktrace = stacktrace
+        # The latest occurrence time. The value is a UNIX timestamp in seconds.
         self.time = time
+        # The timestamp.
         self.timestamp = timestamp
+        # The attack type.
         self.type = type
-        # unionId。
+        # The union ID.
         self.union_id = union_id
+        # The request URL.
         self.url = url
 
     def validate(self):
@@ -463,8 +518,11 @@ class DescribeAttacksResponseBodyAttacksInputParamItemList(DaraModel):
         raw_key: str = None,
         value: str = None,
     ):
+        # The processed key.
         self.processed_key = processed_key
+        # The original key.
         self.raw_key = raw_key
+        # The value.
         self.value = value
 
     def validate(self):

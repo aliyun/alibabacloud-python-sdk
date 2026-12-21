@@ -1,3 +1,8 @@
+2026-12-21 Version: 1.0.5
+- Update API DescribeSasApplications: add response parameters Body.Applications.$.ApplicationConfig.DubboEnable.
+- Update API DescribeSasApplications: add response parameters Body.Applications.$.ApplicationConfig.URLCheckTimeout.
+
+
 2026-03-02 Version: 1.0.3
 - Update API DescribeAttacks: add response parameters Body.Attacks.$.LlmAsset.
 
