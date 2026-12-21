@@ -1281,6 +1281,8 @@ class Client(OpenApiClient):
             query['Prompt'] = request.prompt
         if not DaraCore.is_null(request.reasoning_content):
             query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1313,6 +1315,8 @@ class Client(OpenApiClient):
             query['Prompt'] = request.prompt
         if not DaraCore.is_null(request.reasoning_content):
             query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1367,6 +1371,8 @@ class Client(OpenApiClient):
             query['ReasoningCommittedBytes'] = request.reasoning_committed_bytes
         if not DaraCore.is_null(request.reasoning_content):
             query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         if not DaraCore.is_null(request.watermarked_content):
             query['WatermarkedContent'] = request.watermarked_content
         if not DaraCore.is_null(request.watermarked_reasoning_content):
@@ -1411,6 +1417,8 @@ class Client(OpenApiClient):
             query['ReasoningCommittedBytes'] = request.reasoning_committed_bytes
         if not DaraCore.is_null(request.reasoning_content):
             query['ReasoningContent'] = request.reasoning_content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         if not DaraCore.is_null(request.watermarked_content):
             query['WatermarkedContent'] = request.watermarked_content
         if not DaraCore.is_null(request.watermarked_reasoning_content):
@@ -1457,6 +1465,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.content):
             query['Content'] = request.content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1485,6 +1495,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.content):
             query['Content'] = request.content
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         req = open_api_util_models.OpenApiRequest(
             query = Utils.query(query)
         )
@@ -1527,6 +1539,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.from_start):
             query['FromStart'] = request.from_start
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         if not DaraCore.is_null(request.text):
             query['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(
@@ -1557,6 +1571,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.from_start):
             query['FromStart'] = request.from_start
+        if not DaraCore.is_null(request.subkey):
+            query['Subkey'] = request.subkey
         if not DaraCore.is_null(request.text):
             query['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(

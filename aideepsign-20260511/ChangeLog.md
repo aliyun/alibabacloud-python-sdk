@@ -1,3 +1,10 @@
+2026-12-21 Version: 3.0.1
+- Update API EmbedMultiChannelTextWatermark: add request parameters Subkey.
+- Update API EmbedStreamingTextWatermark: add request parameters Subkey.
+- Update API EmbedTextWatermark: add request parameters Subkey.
+- Update API ExtractTextWatermark: add request parameters Subkey.
+
+
 2026-12-21 Version: 3.0.0
 - Support API ListOssObject.
 - Update API CreateC2paSignTask: add request parameters IngredientFileUrl.

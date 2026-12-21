@@ -19,9 +19,9 @@ class EmbedMultiChannelTextWatermarkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. A value of "OK" is returned if the request is successful.
+        # The business error code. "OK" is returned if the request is successful.
         self.code = code
-        # The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.
+        # The watermarked content channel. The value is Base64-encoded UTF-8 text and must be decoded before publishing.
         self.content = content
         # The number of committed bytes in the content channel.
         self.content_committed_bytes = content_committed_bytes
@@ -29,17 +29,17 @@ class EmbedMultiChannelTextWatermarkResponseBody(DaraModel):
         self.content_watermarked = content_watermarked
         # The HTTP status code. A value of 200 is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The request-level description or error cause. For extraction operations, this provides the determination description upon success.
+        # The request-level description or error cause. For extraction operations, this provides the determination description when the request is successful.
         self.message = message
         # The number of committed bytes in the reasoning channel.
         self.reasoning_committed_bytes = reasoning_committed_bytes
-        # The watermarked reasoning channel. The text is Base64-encoded UTF-8.
+        # The watermarked reasoning channel. The value is Base64-encoded UTF-8 text.
         self.reasoning_content = reasoning_content
         # Indicates whether the reasoning channel was actually watermarked.
         self.reasoning_watermarked = reasoning_watermarked
         # The **request ID**.
         self.request_id = request_id
-        # **Indicates whether the request was successful**.
+        # **Indicates whether the request is successful**.
         self.success = success
 
     def validate(self):
