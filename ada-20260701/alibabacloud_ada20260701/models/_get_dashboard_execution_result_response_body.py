@@ -16,13 +16,13 @@ class GetDashboardExecutionResultResponseBody(DaraModel):
         rows: str = None,
         total_count: int = None,
     ):
-        # An ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
+        # The ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
         self.columns = columns
         # The opaque pagination token for the next page. This parameter is empty or not returned when all rows have been read.
         self.next_token = next_token
         # The unique identity of the request, used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings.
+        # The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings.
         self.rows = rows
         # The total number of rows in the result set for this query.
         self.total_count = total_count

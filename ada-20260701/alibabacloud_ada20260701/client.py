@@ -206,6 +206,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.cancel_dashboard_execution_with_options_async(request, runtime)
 
+    def cancel_embodied_operator_task_with_options(
+        self,
+        request: main_models.CancelEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelEmbodiedOperatorTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.task_id):
+            body['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelEmbodiedOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def cancel_embodied_operator_task_with_options_async(
+        self,
+        request: main_models.CancelEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.CancelEmbodiedOperatorTaskResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.task_id):
+            body['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CancelEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CancelEmbodiedOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def cancel_embodied_operator_task(
+        self,
+        request: main_models.CancelEmbodiedOperatorTaskRequest,
+    ) -> main_models.CancelEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.cancel_embodied_operator_task_with_options(request, runtime)
+
+    async def cancel_embodied_operator_task_async(
+        self,
+        request: main_models.CancelEmbodiedOperatorTaskRequest,
+    ) -> main_models.CancelEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.cancel_embodied_operator_task_with_options_async(request, runtime)
+
     def create_agent_with_options(
         self,
         request: main_models.CreateAgentRequest,
@@ -1604,6 +1674,76 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         return await self.get_dashboard_execution_result_with_options_async(request, runtime)
 
+    def get_embodied_operator_task_with_options(
+        self,
+        request: main_models.GetEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEmbodiedOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEmbodiedOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_embodied_operator_task_with_options_async(
+        self,
+        request: main_models.GetEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.GetEmbodiedOperatorTaskResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.task_id):
+            query['TaskId'] = request.task_id
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'GetEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetEmbodiedOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_embodied_operator_task(
+        self,
+        request: main_models.GetEmbodiedOperatorTaskRequest,
+    ) -> main_models.GetEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.get_embodied_operator_task_with_options(request, runtime)
+
+    async def get_embodied_operator_task_async(
+        self,
+        request: main_models.GetEmbodiedOperatorTaskRequest,
+    ) -> main_models.GetEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.get_embodied_operator_task_with_options_async(request, runtime)
+
     def get_skill_with_options(
         self,
         request: main_models.GetSkillRequest,
@@ -2179,6 +2319,92 @@ class Client(OpenApiClient):
     ) -> main_models.ListDashboardsResponse:
         runtime = RuntimeOptions()
         return await self.list_dashboards_with_options_async(request, runtime)
+
+    def list_embodied_operator_tasks_with_options(
+        self,
+        request: main_models.ListEmbodiedOperatorTasksRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEmbodiedOperatorTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.operator_id):
+            query['OperatorId'] = request.operator_id
+        if not DaraCore.is_null(request.statuses):
+            query['Statuses'] = request.statuses
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEmbodiedOperatorTasks',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEmbodiedOperatorTasksResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_embodied_operator_tasks_with_options_async(
+        self,
+        request: main_models.ListEmbodiedOperatorTasksRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListEmbodiedOperatorTasksResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.keyword):
+            query['Keyword'] = request.keyword
+        if not DaraCore.is_null(request.max_results):
+            query['MaxResults'] = request.max_results
+        if not DaraCore.is_null(request.next_token):
+            query['NextToken'] = request.next_token
+        if not DaraCore.is_null(request.operator_id):
+            query['OperatorId'] = request.operator_id
+        if not DaraCore.is_null(request.statuses):
+            query['Statuses'] = request.statuses
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListEmbodiedOperatorTasks',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListEmbodiedOperatorTasksResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_embodied_operator_tasks(
+        self,
+        request: main_models.ListEmbodiedOperatorTasksRequest,
+    ) -> main_models.ListEmbodiedOperatorTasksResponse:
+        runtime = RuntimeOptions()
+        return self.list_embodied_operator_tasks_with_options(request, runtime)
+
+    async def list_embodied_operator_tasks_async(
+        self,
+        request: main_models.ListEmbodiedOperatorTasksRequest,
+    ) -> main_models.ListEmbodiedOperatorTasksResponse:
+        runtime = RuntimeOptions()
+        return await self.list_embodied_operator_tasks_with_options_async(request, runtime)
 
     def list_models_with_options(
         self,
@@ -3113,6 +3339,116 @@ class Client(OpenApiClient):
     ) -> main_models.SetAgentSessionModelResponse:
         runtime = RuntimeOptions()
         return await self.set_agent_session_model_with_options_async(request, runtime)
+
+    def submit_embodied_operator_task_with_options(
+        self,
+        tmp_req: main_models.SubmitEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitEmbodiedOperatorTaskResponse:
+        tmp_req.validate()
+        request = main_models.SubmitEmbodiedOperatorTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        if not DaraCore.is_null(tmp_req.parameters):
+            request.parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.parameters, 'Parameters', 'json')
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.input_shrink):
+            body['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.operator_id):
+            body['OperatorId'] = request.operator_id
+        if not DaraCore.is_null(request.operator_version):
+            body['OperatorVersion'] = request.operator_version
+        if not DaraCore.is_null(request.output_uri):
+            body['OutputUri'] = request.output_uri
+        if not DaraCore.is_null(request.parameters_shrink):
+            body['Parameters'] = request.parameters_shrink
+        if not DaraCore.is_null(request.target_source_id):
+            body['TargetSourceId'] = request.target_source_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitEmbodiedOperatorTaskResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def submit_embodied_operator_task_with_options_async(
+        self,
+        tmp_req: main_models.SubmitEmbodiedOperatorTaskRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.SubmitEmbodiedOperatorTaskResponse:
+        tmp_req.validate()
+        request = main_models.SubmitEmbodiedOperatorTaskShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.input):
+            request.input_shrink = Utils.array_to_string_with_specified_style(tmp_req.input, 'Input', 'json')
+        if not DaraCore.is_null(tmp_req.parameters):
+            request.parameters_shrink = Utils.array_to_string_with_specified_style(tmp_req.parameters, 'Parameters', 'json')
+        body = {}
+        if not DaraCore.is_null(request.client_token):
+            body['ClientToken'] = request.client_token
+        if not DaraCore.is_null(request.input_shrink):
+            body['Input'] = request.input_shrink
+        if not DaraCore.is_null(request.name):
+            body['Name'] = request.name
+        if not DaraCore.is_null(request.operator_id):
+            body['OperatorId'] = request.operator_id
+        if not DaraCore.is_null(request.operator_version):
+            body['OperatorVersion'] = request.operator_version
+        if not DaraCore.is_null(request.output_uri):
+            body['OutputUri'] = request.output_uri
+        if not DaraCore.is_null(request.parameters_shrink):
+            body['Parameters'] = request.parameters_shrink
+        if not DaraCore.is_null(request.target_source_id):
+            body['TargetSourceId'] = request.target_source_id
+        req = open_api_util_models.OpenApiRequest(
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'SubmitEmbodiedOperatorTask',
+            version = '2026-07-01',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.SubmitEmbodiedOperatorTaskResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def submit_embodied_operator_task(
+        self,
+        request: main_models.SubmitEmbodiedOperatorTaskRequest,
+    ) -> main_models.SubmitEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return self.submit_embodied_operator_task_with_options(request, runtime)
+
+    async def submit_embodied_operator_task_async(
+        self,
+        request: main_models.SubmitEmbodiedOperatorTaskRequest,
+    ) -> main_models.SubmitEmbodiedOperatorTaskResponse:
+        runtime = RuntimeOptions()
+        return await self.submit_embodied_operator_task_with_options_async(request, runtime)
 
     def update_agent_with_options(
         self,

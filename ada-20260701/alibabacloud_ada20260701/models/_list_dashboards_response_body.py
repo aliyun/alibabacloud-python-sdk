@@ -15,13 +15,13 @@ class ListDashboardsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The list of metadata for accessible dashboards on the current page.
+        # The list of accessible dashboard metadata on the current page.
         self.dashboards = dashboards
-        # The actual maximum number of results per page that takes effect for this query.
+        # The actual maximum number of results per page applied in this query.
         self.max_results = max_results
-        # The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.
+        # The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.
         self.next_token = next_token
-        # The unique identity of the request, used for Tracing Analysis and troubleshooting.
+        # The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -86,23 +86,26 @@ class ListDashboardsResponseBodyDashboards(DaraModel):
     ):
         # The unique identifier of the dashboard.
         self.dashboard_id = dashboard_id
-        # The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.
+        # The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.
         self.description = description
         # The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
         # The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.
         self.gmt_modified = gmt_modified
-        # The latest saved version number of the dashboard. It monotonically increases starting from 1.
+        # The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
         self.latest_version = latest_version
-        # The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.
+        # The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.
         self.name = name
-        # The permission level of the current caller on the dashboard. Valid values: OWNER (owner, including override rights for the Alibaba Cloud account administrator), EDIT (editable), and READ (read-only).
+        # The permission level of the current caller on the dashboard. Valid values:
+        # - OWNER: Owner, including override rights for the primary account administrator.
+        # - EDIT: Editable.
+        # - READ: Read-only.
         self.permission = permission
         # The currently published version number. This field is not returned if no version has been published.
         self.published_version = published_version
-        # The concurrency control version number of the dashboard (opaque string). You must pass this value as is for ExpectedRevision when performing subsequent write operations.
+        # The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.
         self.revision = revision
-        # The display title of the dashboard. The length must be 1 to 128 characters.
+        # The display title of the dashboard. The title must be 1 to 128 characters in length.
         self.title = title
 
     def validate(self):

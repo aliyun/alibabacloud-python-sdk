@@ -17,7 +17,7 @@ class UpdateDashboardResponseBody(DaraModel):
         self.dashboard = dashboard
         # The request ID.
         self.request_id = request_id
-        # The updated concurrency control version.
+        # The updated concurrency control version number.
         self.revision = revision
         # The new version number.
         self.version = version
@@ -92,7 +92,7 @@ class UpdateDashboardResponseBodyDashboard(DaraModel):
         self.permission = permission
         # The published version number.
         self.published_version = published_version
-        # The concurrency control version.
+        # The concurrency control version number.
         self.revision = revision
         # The display title.
         self.title = title

@@ -17,7 +17,7 @@ class ListDashboardVersionsRequest(DaraModel):
         self.dashboard_id = dashboard_id
         # The maximum number of versions to return per page. Valid values: 1 to 100. Default value: 20.
         self.max_results = max_results
-        # The pagination token returned from the previous page. This opaque token is used to retrieve earlier versions. Do not specify this parameter when querying the first page.
+        # The `NextToken` (opaque pagination token) returned from the previous page, used to retrieve earlier versions. Do not pass this parameter when querying the first page.
         self.next_token = next_token
 
     def validate(self):

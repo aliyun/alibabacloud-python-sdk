@@ -15,11 +15,11 @@ class PublishDashboardVersionRequest(DaraModel):
         # 
         # This parameter is required.
         self.dashboard_id = dashboard_id
-        # The version number of the dashboard to publish externally. This value is a string representing a positive integer.
+        # The dashboard version number to publish. The value is a positive integer string.
         # 
         # This parameter is required.
         self.dashboard_version = dashboard_version
-        # Pass the current Revision of the dashboard as-is for optimistic lock validation. Returns 409 Conflict.ResourceVersion if the value does not match.
+        # Pass the current Revision of the dashboard as is for optimistic locking validation. Returns 409 Conflict.ResourceVersion if the value does not match.
         # 
         # This parameter is required.
         self.expected_revision = expected_revision

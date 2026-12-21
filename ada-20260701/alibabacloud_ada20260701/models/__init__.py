@@ -9,6 +9,9 @@ from ._cancel_agent_session_response import CancelAgentSessionResponse
 from ._cancel_dashboard_execution_request import CancelDashboardExecutionRequest
 from ._cancel_dashboard_execution_response_body import CancelDashboardExecutionResponseBody
 from ._cancel_dashboard_execution_response import CancelDashboardExecutionResponse
+from ._cancel_embodied_operator_task_request import CancelEmbodiedOperatorTaskRequest
+from ._cancel_embodied_operator_task_response_body import CancelEmbodiedOperatorTaskResponseBody
+from ._cancel_embodied_operator_task_response import CancelEmbodiedOperatorTaskResponse
 from ._create_agent_request import CreateAgentRequest
 from ._create_agent_response_body import CreateAgentResponseBody
 from ._create_agent_response import CreateAgentResponse
@@ -65,6 +68,9 @@ from ._get_dashboard_execution_response import GetDashboardExecutionResponse
 from ._get_dashboard_execution_result_request import GetDashboardExecutionResultRequest
 from ._get_dashboard_execution_result_response_body import GetDashboardExecutionResultResponseBody
 from ._get_dashboard_execution_result_response import GetDashboardExecutionResultResponse
+from ._get_embodied_operator_task_request import GetEmbodiedOperatorTaskRequest
+from ._get_embodied_operator_task_response_body import GetEmbodiedOperatorTaskResponseBody
+from ._get_embodied_operator_task_response import GetEmbodiedOperatorTaskResponse
 from ._get_skill_request import GetSkillRequest
 from ._get_skill_response_body import GetSkillResponseBody
 from ._get_skill_response import GetSkillResponse
@@ -87,6 +93,9 @@ from ._list_dashboard_versions_response import ListDashboardVersionsResponse
 from ._list_dashboards_request import ListDashboardsRequest
 from ._list_dashboards_response_body import ListDashboardsResponseBody
 from ._list_dashboards_response import ListDashboardsResponse
+from ._list_embodied_operator_tasks_request import ListEmbodiedOperatorTasksRequest
+from ._list_embodied_operator_tasks_response_body import ListEmbodiedOperatorTasksResponseBody
+from ._list_embodied_operator_tasks_response import ListEmbodiedOperatorTasksResponse
 from ._list_models_request import ListModelsRequest
 from ._list_models_response_body import ListModelsResponseBody
 from ._list_models_response import ListModelsResponse
@@ -118,6 +127,10 @@ from ._set_agent_session_model_request import SetAgentSessionModelRequest
 from ._set_agent_session_model_shrink_request import SetAgentSessionModelShrinkRequest
 from ._set_agent_session_model_response_body import SetAgentSessionModelResponseBody
 from ._set_agent_session_model_response import SetAgentSessionModelResponse
+from ._submit_embodied_operator_task_request import SubmitEmbodiedOperatorTaskRequest
+from ._submit_embodied_operator_task_shrink_request import SubmitEmbodiedOperatorTaskShrinkRequest
+from ._submit_embodied_operator_task_response_body import SubmitEmbodiedOperatorTaskResponseBody
+from ._submit_embodied_operator_task_response import SubmitEmbodiedOperatorTaskResponse
 from ._update_agent_request import UpdateAgentRequest
 from ._update_agent_response_body import UpdateAgentResponseBody
 from ._update_agent_response import UpdateAgentResponse
@@ -134,13 +147,19 @@ from ._get_dashboard_response_body import GetDashboardResponseBodyDashboard
 from ._get_dashboard_response_body import GetDashboardResponseBodyQueries
 from ._get_dashboard_execution_response_body import GetDashboardExecutionResponseBodyError
 from ._get_dashboard_execution_result_response_body import GetDashboardExecutionResultResponseBodyColumns
+from ._get_embodied_operator_task_response_body import GetEmbodiedOperatorTaskResponseBodyInput
+from ._get_embodied_operator_task_response_body import GetEmbodiedOperatorTaskResponseBodyParameters
+from ._get_embodied_operator_task_response_body import GetEmbodiedOperatorTaskResponseBodyProgress
 from ._list_agent_sessions_request import ListAgentSessionsRequestParams
 from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyJsonRpcResponseResult
 from ._list_agent_sessions_response_body import ListAgentSessionsResponseBodyJsonRpcResponse
 from ._list_dashboard_versions_response_body import ListDashboardVersionsResponseBodyVersions
 from ._list_dashboards_response_body import ListDashboardsResponseBodyDashboards
+from ._list_embodied_operator_tasks_response_body import ListEmbodiedOperatorTasksResponseBodyItems
 from ._list_models_response_body import ListModelsResponseBodyModelsCapabilities
 from ._list_models_response_body import ListModelsResponseBodyModels
+from ._submit_embodied_operator_task_request import SubmitEmbodiedOperatorTaskRequestInput
+from ._submit_embodied_operator_task_request import SubmitEmbodiedOperatorTaskRequestParameters
 from ._update_dashboard_response_body import UpdateDashboardResponseBodyDashboard
 
 __all__ = [
@@ -151,6 +170,9 @@ __all__ = [
     CancelDashboardExecutionRequest,
     CancelDashboardExecutionResponseBody,
     CancelDashboardExecutionResponse,
+    CancelEmbodiedOperatorTaskRequest,
+    CancelEmbodiedOperatorTaskResponseBody,
+    CancelEmbodiedOperatorTaskResponse,
     CreateAgentRequest,
     CreateAgentResponseBody,
     CreateAgentResponse,
@@ -207,6 +229,9 @@ __all__ = [
     GetDashboardExecutionResultRequest,
     GetDashboardExecutionResultResponseBody,
     GetDashboardExecutionResultResponse,
+    GetEmbodiedOperatorTaskRequest,
+    GetEmbodiedOperatorTaskResponseBody,
+    GetEmbodiedOperatorTaskResponse,
     GetSkillRequest,
     GetSkillResponseBody,
     GetSkillResponse,
@@ -229,6 +254,9 @@ __all__ = [
     ListDashboardsRequest,
     ListDashboardsResponseBody,
     ListDashboardsResponse,
+    ListEmbodiedOperatorTasksRequest,
+    ListEmbodiedOperatorTasksResponseBody,
+    ListEmbodiedOperatorTasksResponse,
     ListModelsRequest,
     ListModelsResponseBody,
     ListModelsResponse,
@@ -260,6 +288,10 @@ __all__ = [
     SetAgentSessionModelShrinkRequest,
     SetAgentSessionModelResponseBody,
     SetAgentSessionModelResponse,
+    SubmitEmbodiedOperatorTaskRequest,
+    SubmitEmbodiedOperatorTaskShrinkRequest,
+    SubmitEmbodiedOperatorTaskResponseBody,
+    SubmitEmbodiedOperatorTaskResponse,
     UpdateAgentRequest,
     UpdateAgentResponseBody,
     UpdateAgentResponse,
@@ -276,12 +308,18 @@ __all__ = [
     GetDashboardResponseBodyQueries,
     GetDashboardExecutionResponseBodyError,
     GetDashboardExecutionResultResponseBodyColumns,
+    GetEmbodiedOperatorTaskResponseBodyInput,
+    GetEmbodiedOperatorTaskResponseBodyParameters,
+    GetEmbodiedOperatorTaskResponseBodyProgress,
     ListAgentSessionsRequestParams,
     ListAgentSessionsResponseBodyJsonRpcResponseResult,
     ListAgentSessionsResponseBodyJsonRpcResponse,
     ListDashboardVersionsResponseBodyVersions,
     ListDashboardsResponseBodyDashboards,
+    ListEmbodiedOperatorTasksResponseBodyItems,
     ListModelsResponseBodyModelsCapabilities,
     ListModelsResponseBodyModels,
+    SubmitEmbodiedOperatorTaskRequestInput,
+    SubmitEmbodiedOperatorTaskRequestParameters,
     UpdateDashboardResponseBodyDashboard
 ]

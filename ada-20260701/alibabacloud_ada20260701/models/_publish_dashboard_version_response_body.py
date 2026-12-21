@@ -12,7 +12,7 @@ class PublishDashboardVersionResponseBody(DaraModel):
     ):
         # The unique identity of the request. This ID is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.
+        # The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.
         self.revision = revision
 
     def validate(self):

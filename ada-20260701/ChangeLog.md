@@ -1,3 +1,10 @@
+2026-12-21 Version: 1.4.0
+- Support API CancelEmbodiedOperatorTask.
+- Support API GetEmbodiedOperatorTask.
+- Support API ListEmbodiedOperatorTasks.
+- Support API SubmitEmbodiedOperatorTask.
+
+
 2026-12-18 Version: 1.3.0
 - Support API CancelDashboardExecution.
 - Support API CreateDashboard.

@@ -12,17 +12,17 @@ class GetDashboardExecutionResultRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The unique identifier of the associated dashboard.
+        # The unique identifier of the dashboard.
         # 
         # This parameter is required.
         self.dashboard_id = dashboard_id
-        # The query execution ID. This can be obtained from the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
+        # The query execution ID. This can be the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
         # 
         # This parameter is required.
         self.execution_id = execution_id
         # The maximum number of result rows to return per page. Valid values: 1 to 500. Default value: 100.
         self.max_results = max_results
-        # The `NextToken` (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.
+        # The `NextToken` (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.
         self.next_token = next_token
 
     def validate(self):

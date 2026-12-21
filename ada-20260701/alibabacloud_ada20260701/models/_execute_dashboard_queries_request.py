@@ -16,7 +16,7 @@ class ExecuteDashboardQueriesRequest(DaraModel):
         query_ids: List[str] = None,
         reuse_succeeded_results: bool = None,
     ):
-        # Default value: `false`. If this parameter is set to `true` (only allowed for `EDIT` or `OWNER`), the results are automatically pinned to the target version and the current `FilterValues` are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.
+        # Default value: false. If set to true, which is only allowed for the EDIT or OWNER role, the results are automatically pinned to the target version and the current FilterValues are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.
         self.auto_pin = auto_pin
         # The unique identifier of the target dashboard.
         # 
@@ -26,11 +26,11 @@ class ExecuteDashboardQueriesRequest(DaraModel):
         # 
         # This parameter is required.
         self.dashboard_version = dashboard_version
-        # The filter value mapping used for this execution. The value is a JSON object string where the key is `filterId`. The size cannot exceed 2 MiB. If this parameter is not specified, the saved filter values of the target version are used.
+        # The filter value mapping used for this execution. The value is a JSON object string where the keys are filterId values. The size cannot exceed 2 MiB. If this parameter is not provided, the saved filter values of the target version are used.
         self.filter_values = filter_values
-        # The array of logical query IDs to be executed. You can specify 1 to 50 items, and duplicates are not allowed. If this parameter is omitted, all queries in the target version are executed.
+        # The array of logical query IDs to execute. You can specify 1 to 50 unique IDs. If this parameter is omitted, all queries in the target version are executed.
         self.query_ids = query_ids
-        # Specifies whether to reuse pinned successful results that have identical inputs. Default value: `false`. If this parameter is set to `true` and a reuse hit occurs, the corresponding item returns `Status: "REUSED"`. Only pinned results are reused, and unpinned executions are not reused. The `READ` role does not reuse author results.
+        # Specifies whether to reuse pinned, successful results that have identical inputs. Default value: false. If set to true and a reuse match is found, the corresponding item returns Status: "REUSED". Only pinned results are reused, and unpinned executions are not reused. Users with the READ role cannot reuse author results.
         self.reuse_succeeded_results = reuse_succeeded_results
 
     def validate(self):

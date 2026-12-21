@@ -16,7 +16,7 @@ class CreateDashboardResponseBody(DaraModel):
         self.dashboard = dashboard
         # The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # The initial version number generated for the newly created dashboard, which is usually `1`.
+        # The initial version number generated for the newly created dashboard, which is typically `1`.
         self.version = version
 
     def validate(self):
@@ -71,7 +71,7 @@ class CreateDashboardResponseBodyDashboard(DaraModel):
     ):
         # The unique identifier of the dashboard.
         self.dashboard_id = dashboard_id
-        # The description of the dashboard, which can be up to 2,000 characters in length. If not set, it is an empty string.
+        # The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.
         self.description = description
         # The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
@@ -79,15 +79,15 @@ class CreateDashboardResponseBodyDashboard(DaraModel):
         self.gmt_modified = gmt_modified
         # The latest saved version number of the dashboard, which monotonically increases starting from 1.
         self.latest_version = latest_version
-        # The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and is 1 to 128 characters in length.
+        # The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.
         self.name = name
-        # The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the Alibaba Cloud account administrator), `EDIT` (editable), and `READ` (read-only).
+        # The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the primary account administrator), `EDIT` (editable), and `READ` (read-only).
         self.permission = permission
         # The currently published version number. This field is not returned if the dashboard has not been published.
         self.published_version = published_version
-        # The concurrency control version number of the dashboard, which is an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
+        # The concurrency control version number of the dashboard as an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
         self.revision = revision
-        # The display title of the dashboard, which is 1 to 128 characters in length.
+        # The display title of the dashboard. The length is 1 to 128 characters.
         self.title = title
 
     def validate(self):

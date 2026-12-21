@@ -19,25 +19,25 @@ class GetDashboardExecutionResponseBody(DaraModel):
         status: str = None,
         version: str = None,
     ):
-        # This field is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
+        # This parameter is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
         self.auto_pin_status = auto_pin_status
-        # The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is `EXPIRED`.
+        # The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is `EXPIRED`.
         self.deadline_at = deadline_at
-        # The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.
+        # The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.
         self.error = error
         # The unique identifier of the query execution.
         self.execution_id = execution_id
-        # The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.
+        # The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.
         self.finished_at = finished_at
-        # The time when the execution record is created (UNIX timestamp, in milliseconds).
+        # The time when the execution record was created. The value is a UNIX timestamp in milliseconds.
         self.gmt_create = gmt_create
-        # The logical query ID corresponding to the execution.
+        # The ID of the logical query that corresponds to the execution.
         self.query_id = query_id
-        # The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
+        # The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
         # The current execution status. Valid values: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCELLED`, and `EXPIRED`.
         self.status = status
-        # The dashboard version number specified when the execution is submitted.
+        # The dashboard version number specified when the execution was submitted.
         self.version = version
 
     def validate(self):
@@ -128,9 +128,9 @@ class GetDashboardExecutionResponseBodyError(DaraModel):
         self.code = code
         # The human-readable description of the failure cause.
         self.message = message
-        # Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that the query or configuration must be corrected.
+        # Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that you must modify the query or configuration.
         self.retryable = retryable
-        # The raw error code from the upstream.
+        # The raw error code from the upstream service.
         self.upstream_code = upstream_code
 
     def validate(self):

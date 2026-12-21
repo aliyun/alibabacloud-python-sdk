@@ -10,7 +10,7 @@ class CreateDashboardSourceUploadRequest(DaraModel):
         endpoint: str = None,
         size_bytes: int = None,
     ):
-        # The Object Storage Service (OSS) upload endpoint type. Valid values: PUBLIC (Internet endpoint, default) and VPC (Alibaba Cloud internal VPC endpoint).
+        # The Object Storage Service (OSS) upload endpoint type. Valid values: `PUBLIC` (Internet endpoint, default) and `VPC` (Alibaba Cloud internal VPC endpoint).
         self.endpoint = endpoint
         # The exact byte size of the envelope JSON file to be uploaded, in bytes. Valid values: 1 to 2097152 (2 MiB). The actual size of the uploaded file must strictly match this value.
         # 

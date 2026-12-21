@@ -14,7 +14,7 @@ class DeleteDashboardRequest(DaraModel):
         # 
         # This parameter is required.
         self.dashboard_id = dashboard_id
-        # Specifies the current `Revision` of the dashboard for optimistic locking validation. If the value does not match, a `409 Conflict.ResourceVersion` error is returned.
+        # Specifies the current `Revision` of the dashboard for optimistic lock verification. If the value does not match, a `409 Conflict.ResourceVersion` error is returned.
         # 
         # This parameter is required.
         self.expected_revision = expected_revision

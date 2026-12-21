@@ -14,7 +14,7 @@ class GetDashboardExecutionRequest(DaraModel):
         # 
         # This parameter is required.
         self.dashboard_id = dashboard_id
-        # The query execution ID returned by `ExecuteDashboardQueries`.
+        # The ID of the query execution returned by `ExecuteDashboardQueries`.
         # 
         # This parameter is required.
         self.execution_id = execution_id

@@ -15,13 +15,13 @@ class CreateDashboardSourceUploadResponseBody(DaraModel):
         upload_id: str = None,
         upload_url: str = None,
     ):
-        # The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration will return a 410 SourceUpload.Expired error.
+        # The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration return `410 SourceUpload.Expired`.
         self.expires_at = expires_at
-        # The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the file field. Keep them secure to prevent leakage.
+        # The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the `file` field. Keep them secure to prevent leakage.
         self.form_fields = form_fields
         # The unique identity of the request, used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
-        # The ID of the signed temporary upload ticket. After the upload is complete, pass this value as is to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+        # The ID of the signed temporary upload ticket. After the upload is complete, pass this ID as is to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
         self.upload_id = upload_id
         # The Object Storage Service (OSS) URL that receives the `multipart/form-data` POST upload.
         self.upload_url = upload_url

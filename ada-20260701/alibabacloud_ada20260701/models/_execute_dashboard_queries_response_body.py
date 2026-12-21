@@ -15,7 +15,7 @@ class ExecuteDashboardQueriesResponseBody(DaraModel):
     ):
         # The list of execution receipts corresponding to each target query.
         self.executions = executions
-        # The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+        # The unique identity of this request, used for Tracing Analysis and troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -59,11 +59,11 @@ class ExecuteDashboardQueriesResponseBodyExecutions(DaraModel):
         query_id: str = None,
         status: str = None,
     ):
-        # The query execution ID generated or reused for this submission. It is used to query the progress, read the results, or cancel the execution.
+        # The query execution ID generated or reused for this submission. This ID is used to query the progress, read the results, or cancel the execution.
         self.execution_id = execution_id
         # The target logical query ID.
         self.query_id = query_id
-        # The status of the submission receipt. Valid values: `QUEUED` (queued for execution) and `REUSED` (reuses an existing successful result, no waiting required).
+        # The status of the submission receipt. Valid values: QUEUED (queued for execution) and REUSED (reused an existing successful result, no waiting required).
         self.status = status
 
     def validate(self):
