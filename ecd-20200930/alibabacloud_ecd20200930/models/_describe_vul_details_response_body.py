@@ -60,9 +60,9 @@ class DescribeVulDetailsResponseBodyCves(DaraModel):
         summary: str = None,
         title: str = None,
     ):
-        # The CVE ID.
+        # The vulnerability ID.
         self.cve_id = cve_id
-        # The Common Vulnerability Scoring System (CVSS) score of the vulnerability, which evaluates the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.
+        # The CVSS impact score of the vulnerability, which is used to evaluate the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.
         self.cvss_score = cvss_score
         # The vulnerability summary.
         self.summary = summary

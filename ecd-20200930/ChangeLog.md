@@ -1,3 +1,23 @@
+2026-12-21 Version: 5.14.1
+- Update API CreateCenterPolicy: add request parameters AppScreenshotNoticeColor.
+- Update API CreateCenterPolicy: add request parameters AppScreenshotNoticeEn.
+- Update API CreateCenterPolicy: add request parameters AppScreenshotNoticeZh.
+- Update API CreateCenterPolicy: add request parameters MindCenterConfig.
+- Update API CreateSnapshot: add request parameters RetentionDays.
+- Update API DescribeCenterPolicyList: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeColor.
+- Update API DescribeCenterPolicyList: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeEn.
+- Update API DescribeCenterPolicyList: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeZh.
+- Update API DescribeCenterPolicyList: add response parameters Body.DescribePolicyGroups.$.MindCenterConfig.
+- Update API DescribePolicyGroups: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeColor.
+- Update API DescribePolicyGroups: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeEn.
+- Update API DescribePolicyGroups: add response parameters Body.DescribePolicyGroups.$.AppScreenshotNoticeZh.
+- Update API DescribePolicyGroups: add response parameters Body.DescribePolicyGroups.$.MindCenterConfig.
+- Update API ModifyCenterPolicy: add request parameters AppScreenshotNoticeColor.
+- Update API ModifyCenterPolicy: add request parameters AppScreenshotNoticeEn.
+- Update API ModifyCenterPolicy: add request parameters AppScreenshotNoticeZh.
+- Update API ModifyCenterPolicy: add request parameters MindCenterConfig.
+
+
 2026-12-09 Version: 5.14.0
 - Support API GetP2PToken.
 

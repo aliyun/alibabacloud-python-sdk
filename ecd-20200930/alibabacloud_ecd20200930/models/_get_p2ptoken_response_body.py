@@ -10,7 +10,7 @@ class GetP2PTokenResponseBody(DaraModel):
         p_2ptoken: str = None,
         request_id: str = None,
     ):
-        # The short-lived P2P token, which is valid for 10 minutes.
+        # The short-lived P2P credential, which is valid for 10 minutes.
         self.p_2ptoken = p_2ptoken
         # The request ID.
         self.request_id = request_id

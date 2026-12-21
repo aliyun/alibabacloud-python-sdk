@@ -71,6 +71,9 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
         admin_monitor: int = None,
         app_content_protection: str = None,
         app_screenshot_buckets: List[main_models.DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets] = None,
+        app_screenshot_notice_color: str = None,
+        app_screenshot_notice_en: str = None,
+        app_screenshot_notice_zh: str = None,
         authorize_access_policy_rules: List[main_models.DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules] = None,
         authorize_security_policy_rules: List[main_models.DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeSecurityPolicyRules] = None,
         auto_reconnect: str = None,
@@ -140,6 +143,7 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
         memory_rate_limit: int = None,
         memory_sample_duration: int = None,
         memory_single_rate_limit: int = None,
+        mind_center_config: str = None,
         mobile_restart: str = None,
         mobile_safe_menu: str = None,
         mobile_shutdown: str = None,
@@ -244,6 +248,12 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
         self.app_content_protection = app_content_protection
         # The list of custom OSS buckets for mobile screenshots in screen capture prevention.
         self.app_screenshot_buckets = app_screenshot_buckets
+        # The color of the mobile screenshot reminder text in hexadecimal format.
+        self.app_screenshot_notice_color = app_screenshot_notice_color
+        # The mobile screenshot reminder text in English.
+        self.app_screenshot_notice_en = app_screenshot_notice_en
+        # The mobile screenshot reminder text in Chinese.
+        self.app_screenshot_notice_zh = app_screenshot_notice_zh
         # The IP address whitelist for client access.
         self.authorize_access_policy_rules = authorize_access_policy_rules
         # The list of security group control rules.
@@ -426,6 +436,8 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
         self.memory_sample_duration = memory_sample_duration
         # The memory usage percentage for a single process. Valid values: 30 to 60.
         self.memory_single_rate_limit = memory_single_rate_limit
+        # The MindCenter policy configuration.
+        self.mind_center_config = mind_center_config
         # Specifies whether to provide a restart button on the floating ball when you connect to a cloud desktop from a mobile client (Android client<props="china"> and iOS client).
         # 
         # > This parameter applies only to mobile clients of V7.4 or later.
@@ -682,6 +694,15 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
             for k1 in self.app_screenshot_buckets:
                 result['AppScreenshotBuckets'].append(k1.to_map() if k1 else None)
 
+        if self.app_screenshot_notice_color is not None:
+            result['AppScreenshotNoticeColor'] = self.app_screenshot_notice_color
+
+        if self.app_screenshot_notice_en is not None:
+            result['AppScreenshotNoticeEn'] = self.app_screenshot_notice_en
+
+        if self.app_screenshot_notice_zh is not None:
+            result['AppScreenshotNoticeZh'] = self.app_screenshot_notice_zh
+
         result['AuthorizeAccessPolicyRules'] = []
         if self.authorize_access_policy_rules is not None:
             for k1 in self.authorize_access_policy_rules:
@@ -900,6 +921,9 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
 
         if self.memory_single_rate_limit is not None:
             result['MemorySingleRateLimit'] = self.memory_single_rate_limit
+
+        if self.mind_center_config is not None:
+            result['MindCenterConfig'] = self.mind_center_config
 
         if self.mobile_restart is not None:
             result['MobileRestart'] = self.mobile_restart
@@ -1170,6 +1194,15 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
                 temp_model = main_models.DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets()
                 self.app_screenshot_buckets.append(temp_model.from_map(k1))
 
+        if m.get('AppScreenshotNoticeColor') is not None:
+            self.app_screenshot_notice_color = m.get('AppScreenshotNoticeColor')
+
+        if m.get('AppScreenshotNoticeEn') is not None:
+            self.app_screenshot_notice_en = m.get('AppScreenshotNoticeEn')
+
+        if m.get('AppScreenshotNoticeZh') is not None:
+            self.app_screenshot_notice_zh = m.get('AppScreenshotNoticeZh')
+
         self.authorize_access_policy_rules = []
         if m.get('AuthorizeAccessPolicyRules') is not None:
             for k1 in m.get('AuthorizeAccessPolicyRules'):
@@ -1394,6 +1427,9 @@ class DescribeCenterPolicyListResponseBodyDescribePolicyGroups(DaraModel):
 
         if m.get('MemorySingleRateLimit') is not None:
             self.memory_single_rate_limit = m.get('MemorySingleRateLimit')
+
+        if m.get('MindCenterConfig') is not None:
+            self.mind_center_config = m.get('MindCenterConfig')
 
         if m.get('MobileRestart') is not None:
             self.mobile_restart = m.get('MobileRestart')

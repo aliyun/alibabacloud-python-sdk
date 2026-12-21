@@ -16,6 +16,9 @@ class CreateCenterPolicyRequest(DaraModel):
         admin_keyboard_on_windows: str = None,
         app_content_protection: str = None,
         app_screenshot_buckets: List[main_models.CreateCenterPolicyRequestAppScreenshotBuckets] = None,
+        app_screenshot_notice_color: str = None,
+        app_screenshot_notice_en: str = None,
+        app_screenshot_notice_zh: str = None,
         authorize_access_policy_rule: List[main_models.CreateCenterPolicyRequestAuthorizeAccessPolicyRule] = None,
         authorize_security_policy_rule: List[main_models.CreateCenterPolicyRequestAuthorizeSecurityPolicyRule] = None,
         auto_reconnect: str = None,
@@ -78,6 +81,7 @@ class CreateCenterPolicyRequest(DaraModel):
         memory_rate_limit: int = None,
         memory_sample_duration: int = None,
         memory_single_rate_limit: int = None,
+        mind_center_config: str = None,
         mobile_restart: str = None,
         mobile_safe_menu: str = None,
         mobile_shutdown: str = None,
@@ -176,6 +180,12 @@ class CreateCenterPolicyRequest(DaraModel):
         self.app_content_protection = app_content_protection
         # The list of custom OSS buckets for mobile screenshots in the screen capture prevention feature.
         self.app_screenshot_buckets = app_screenshot_buckets
+        # The color of the mobile screenshot reminder prompt text in hexadecimal format.
+        self.app_screenshot_notice_color = app_screenshot_notice_color
+        # The English prompt text for mobile screenshot reminders.
+        self.app_screenshot_notice_en = app_screenshot_notice_en
+        # The Chinese prompt text for mobile screenshot reminders.
+        self.app_screenshot_notice_zh = app_screenshot_notice_zh
         # The client IP address whitelist. After this parameter is configured, only IP addresses in the whitelisted CIDR blocks can access the cloud desktop.
         self.authorize_access_policy_rule = authorize_access_policy_rule
         # The list of security group control rules.
@@ -335,6 +345,8 @@ class CreateCenterPolicyRequest(DaraModel):
         self.memory_sample_duration = memory_sample_duration
         # The memory usage percentage of a single process. Valid values: 30 to 60.
         self.memory_single_rate_limit = memory_single_rate_limit
+        # The MindCenter policy configuration.
+        self.mind_center_config = mind_center_config
         # Specifies whether to provide a restart button in the floating ball of the cloud computer when you connect to the cloud computer from a mobile client (Android client<props="china"> and iOS client).
         # 
         # > This parameter applies only to mobile clients of V7.4 or later.
@@ -603,6 +615,15 @@ class CreateCenterPolicyRequest(DaraModel):
             for k1 in self.app_screenshot_buckets:
                 result['AppScreenshotBuckets'].append(k1.to_map() if k1 else None)
 
+        if self.app_screenshot_notice_color is not None:
+            result['AppScreenshotNoticeColor'] = self.app_screenshot_notice_color
+
+        if self.app_screenshot_notice_en is not None:
+            result['AppScreenshotNoticeEn'] = self.app_screenshot_notice_en
+
+        if self.app_screenshot_notice_zh is not None:
+            result['AppScreenshotNoticeZh'] = self.app_screenshot_notice_zh
+
         result['AuthorizeAccessPolicyRule'] = []
         if self.authorize_access_policy_rule is not None:
             for k1 in self.authorize_access_policy_rule:
@@ -802,6 +823,9 @@ class CreateCenterPolicyRequest(DaraModel):
 
         if self.memory_single_rate_limit is not None:
             result['MemorySingleRateLimit'] = self.memory_single_rate_limit
+
+        if self.mind_center_config is not None:
+            result['MindCenterConfig'] = self.mind_center_config
 
         if self.mobile_restart is not None:
             result['MobileRestart'] = self.mobile_restart
@@ -1068,6 +1092,15 @@ class CreateCenterPolicyRequest(DaraModel):
                 temp_model = main_models.CreateCenterPolicyRequestAppScreenshotBuckets()
                 self.app_screenshot_buckets.append(temp_model.from_map(k1))
 
+        if m.get('AppScreenshotNoticeColor') is not None:
+            self.app_screenshot_notice_color = m.get('AppScreenshotNoticeColor')
+
+        if m.get('AppScreenshotNoticeEn') is not None:
+            self.app_screenshot_notice_en = m.get('AppScreenshotNoticeEn')
+
+        if m.get('AppScreenshotNoticeZh') is not None:
+            self.app_screenshot_notice_zh = m.get('AppScreenshotNoticeZh')
+
         self.authorize_access_policy_rule = []
         if m.get('AuthorizeAccessPolicyRule') is not None:
             for k1 in m.get('AuthorizeAccessPolicyRule'):
@@ -1274,6 +1307,9 @@ class CreateCenterPolicyRequest(DaraModel):
 
         if m.get('MemorySingleRateLimit') is not None:
             self.memory_single_rate_limit = m.get('MemorySingleRateLimit')
+
+        if m.get('MindCenterConfig') is not None:
+            self.mind_center_config = m.get('MindCenterConfig')
 
         if m.get('MobileRestart') is not None:
             self.mobile_restart = m.get('MobileRestart')

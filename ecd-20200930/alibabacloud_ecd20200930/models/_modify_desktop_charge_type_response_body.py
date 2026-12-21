@@ -16,11 +16,11 @@ class ModifyDesktopChargeTypeResponseBody(DaraModel):
     ):
         # The IDs of the cloud desktops. If multiple cloud desktops are created in a single call, multiple cloud desktop IDs are returned.
         self.desktop_id = desktop_id
-        # The ID of the order.
+        # The order ID.
         self.order_id = order_id
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The ID of the file transfer task.
+        # The file transfer task ID.
         self.task_id = task_id
 
     def validate(self):

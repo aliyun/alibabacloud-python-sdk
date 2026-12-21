@@ -10,7 +10,7 @@ class DescribeUserOssPathResponseBody(DaraModel):
         oss_path: str = None,
         request_id: str = None,
     ):
-        # The OSS path associated with the current user by Elastic Desktop Service.
+        # The OSS path associated with the current user by Wuying Workspace.
         self.oss_path = oss_path
         # The ID of the request.
         self.request_id = request_id

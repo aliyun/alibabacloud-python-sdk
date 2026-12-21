@@ -12,7 +12,7 @@ class GetSamlIdpMetadataResponseBody(DaraModel):
     ):
         # The queried SAML IdP metadata.
         self.data = data
-        # The unique identifier of the request.
+        # The unique identifier of the API request.
         self.request_id = request_id
 
     def validate(self):

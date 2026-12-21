@@ -10,42 +10,27 @@ class CreateSnapshotRequest(DaraModel):
         description: str = None,
         desktop_id: str = None,
         region_id: str = None,
+        retention_days: int = None,
         snapshot_name: str = None,
         source_disk_type: str = None,
     ):
         # The description of the snapshot. The description can be up to 128 characters in length.
         self.description = description
-        # The ID of the cloud computer.
+        # The ID of the cloud desktop.
         # 
         # This parameter is required.
         self.desktop_id = desktop_id
-        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the most recent region list.
+        # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The name of the snapshot. The name must be 2 to 127 characters in length. The name must start with a letter. The name can contain letters, digits, underscores (_), and hyphens (-). The name cannot start with `auto` because snapshots whose names start with auto are recognized as automatic snapshots.
+        # The number of days for which the snapshot is retained. Valid values: 1 to 180. If you do not specify this parameter, the original retention behavior applies.
+        self.retention_days = retention_days
+        # The display name of the snapshot. The name must be 2 to 127 characters in length and start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
         # 
         # This parameter is required.
         self.snapshot_name = snapshot_name
         # The type of the disk for which you want to create a snapshot.
-        # 
-        # Valid values:
-        # 
-        # - system: system disk
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        # - data: data disk
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
-        # 
-        #   <!-- -->
         # 
         # This parameter is required.
         self.source_disk_type = source_disk_type
@@ -67,6 +52,9 @@ class CreateSnapshotRequest(DaraModel):
         if self.region_id is not None:
             result['RegionId'] = self.region_id
 
+        if self.retention_days is not None:
+            result['RetentionDays'] = self.retention_days
+
         if self.snapshot_name is not None:
             result['SnapshotName'] = self.snapshot_name
 
@@ -85,6 +73,9 @@ class CreateSnapshotRequest(DaraModel):
 
         if m.get('RegionId') is not None:
             self.region_id = m.get('RegionId')
+
+        if m.get('RetentionDays') is not None:
+            self.retention_days = m.get('RetentionDays')
 
         if m.get('SnapshotName') is not None:
             self.snapshot_name = m.get('SnapshotName')

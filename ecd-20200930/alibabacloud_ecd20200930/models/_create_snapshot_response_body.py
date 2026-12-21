@@ -10,7 +10,7 @@ class CreateSnapshotResponseBody(DaraModel):
         request_id: str = None,
         snapshot_id: str = None,
     ):
-        # The ID of the region.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the snapshot.
         self.snapshot_id = snapshot_id

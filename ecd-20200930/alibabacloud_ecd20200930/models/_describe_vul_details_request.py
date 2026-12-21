@@ -15,12 +15,12 @@ class DescribeVulDetailsRequest(DaraModel):
     ):
         # The alias of the vulnerability.
         self.alias_name = alias_name
-        # The language of the request and response. Valid values:
+        # The language of the request and response messages. Valid values:
         # 
-        # - zh: Chinese
-        # - en: English
+        # - zh: Chinese.
+        # - en: English.
         self.lang = lang
-        # The RPM name. You can call [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) to obtain this value.
+        # The RPM name.
         # 
         # This parameter is required.
         self.name = name
@@ -30,8 +30,8 @@ class DescribeVulDetailsRequest(DaraModel):
         self.region_id = region_id
         # The vulnerability type. Valid values:
         # 
-        # - cve: Linux software vulnerability
-        # - sys: Windows system vulnerability
+        # - cve: Linux software vulnerability.
+        # - sys: Windows system vulnerability.
         # 
         # This parameter is required.
         self.type = type

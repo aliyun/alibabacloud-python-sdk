@@ -3854,6 +3854,12 @@ class Client(OpenApiClient):
             query['AppContentProtection'] = request.app_content_protection
         if not DaraCore.is_null(request.app_screenshot_buckets):
             query['AppScreenshotBuckets'] = request.app_screenshot_buckets
+        if not DaraCore.is_null(request.app_screenshot_notice_color):
+            query['AppScreenshotNoticeColor'] = request.app_screenshot_notice_color
+        if not DaraCore.is_null(request.app_screenshot_notice_en):
+            query['AppScreenshotNoticeEn'] = request.app_screenshot_notice_en
+        if not DaraCore.is_null(request.app_screenshot_notice_zh):
+            query['AppScreenshotNoticeZh'] = request.app_screenshot_notice_zh
         if not DaraCore.is_null(request.authorize_access_policy_rule):
             query['AuthorizeAccessPolicyRule'] = request.authorize_access_policy_rule
         if not DaraCore.is_null(request.authorize_security_policy_rule):
@@ -3978,6 +3984,8 @@ class Client(OpenApiClient):
             query['MemorySampleDuration'] = request.memory_sample_duration
         if not DaraCore.is_null(request.memory_single_rate_limit):
             query['MemorySingleRateLimit'] = request.memory_single_rate_limit
+        if not DaraCore.is_null(request.mind_center_config):
+            query['MindCenterConfig'] = request.mind_center_config
         if not DaraCore.is_null(request.mobile_restart):
             query['MobileRestart'] = request.mobile_restart
         if not DaraCore.is_null(request.mobile_safe_menu):
@@ -4172,6 +4180,12 @@ class Client(OpenApiClient):
             query['AppContentProtection'] = request.app_content_protection
         if not DaraCore.is_null(request.app_screenshot_buckets):
             query['AppScreenshotBuckets'] = request.app_screenshot_buckets
+        if not DaraCore.is_null(request.app_screenshot_notice_color):
+            query['AppScreenshotNoticeColor'] = request.app_screenshot_notice_color
+        if not DaraCore.is_null(request.app_screenshot_notice_en):
+            query['AppScreenshotNoticeEn'] = request.app_screenshot_notice_en
+        if not DaraCore.is_null(request.app_screenshot_notice_zh):
+            query['AppScreenshotNoticeZh'] = request.app_screenshot_notice_zh
         if not DaraCore.is_null(request.authorize_access_policy_rule):
             query['AuthorizeAccessPolicyRule'] = request.authorize_access_policy_rule
         if not DaraCore.is_null(request.authorize_security_policy_rule):
@@ -4296,6 +4310,8 @@ class Client(OpenApiClient):
             query['MemorySampleDuration'] = request.memory_sample_duration
         if not DaraCore.is_null(request.memory_single_rate_limit):
             query['MemorySingleRateLimit'] = request.memory_single_rate_limit
+        if not DaraCore.is_null(request.mind_center_config):
+            query['MindCenterConfig'] = request.mind_center_config
         if not DaraCore.is_null(request.mobile_restart):
             query['MobileRestart'] = request.mobile_restart
         if not DaraCore.is_null(request.mobile_safe_menu):
@@ -7418,6 +7434,8 @@ class Client(OpenApiClient):
             query['DesktopId'] = request.desktop_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.retention_days):
+            query['RetentionDays'] = request.retention_days
         if not DaraCore.is_null(request.snapshot_name):
             query['SnapshotName'] = request.snapshot_name
         if not DaraCore.is_null(request.source_disk_type):
@@ -7454,6 +7472,8 @@ class Client(OpenApiClient):
             query['DesktopId'] = request.desktop_id
         if not DaraCore.is_null(request.region_id):
             query['RegionId'] = request.region_id
+        if not DaraCore.is_null(request.retention_days):
+            query['RetentionDays'] = request.retention_days
         if not DaraCore.is_null(request.snapshot_name):
             query['SnapshotName'] = request.snapshot_name
         if not DaraCore.is_null(request.source_disk_type):
@@ -23830,6 +23850,12 @@ class Client(OpenApiClient):
             query['AppContentProtection'] = request.app_content_protection
         if not DaraCore.is_null(request.app_screenshot_buckets):
             query['AppScreenshotBuckets'] = request.app_screenshot_buckets
+        if not DaraCore.is_null(request.app_screenshot_notice_color):
+            query['AppScreenshotNoticeColor'] = request.app_screenshot_notice_color
+        if not DaraCore.is_null(request.app_screenshot_notice_en):
+            query['AppScreenshotNoticeEn'] = request.app_screenshot_notice_en
+        if not DaraCore.is_null(request.app_screenshot_notice_zh):
+            query['AppScreenshotNoticeZh'] = request.app_screenshot_notice_zh
         if not DaraCore.is_null(request.authorize_access_policy_rule):
             query['AuthorizeAccessPolicyRule'] = request.authorize_access_policy_rule
         if not DaraCore.is_null(request.authorize_security_policy_rule):
@@ -23952,6 +23978,8 @@ class Client(OpenApiClient):
             query['MemorySampleDuration'] = request.memory_sample_duration
         if not DaraCore.is_null(request.memory_single_rate_limit):
             query['MemorySingleRateLimit'] = request.memory_single_rate_limit
+        if not DaraCore.is_null(request.mind_center_config):
+            query['MindCenterConfig'] = request.mind_center_config
         if not DaraCore.is_null(request.mobile_restart):
             query['MobileRestart'] = request.mobile_restart
         if not DaraCore.is_null(request.mobile_safe_menu):
@@ -24152,6 +24180,12 @@ class Client(OpenApiClient):
             query['AppContentProtection'] = request.app_content_protection
         if not DaraCore.is_null(request.app_screenshot_buckets):
             query['AppScreenshotBuckets'] = request.app_screenshot_buckets
+        if not DaraCore.is_null(request.app_screenshot_notice_color):
+            query['AppScreenshotNoticeColor'] = request.app_screenshot_notice_color
+        if not DaraCore.is_null(request.app_screenshot_notice_en):
+            query['AppScreenshotNoticeEn'] = request.app_screenshot_notice_en
+        if not DaraCore.is_null(request.app_screenshot_notice_zh):
+            query['AppScreenshotNoticeZh'] = request.app_screenshot_notice_zh
         if not DaraCore.is_null(request.authorize_access_policy_rule):
             query['AuthorizeAccessPolicyRule'] = request.authorize_access_policy_rule
         if not DaraCore.is_null(request.authorize_security_policy_rule):
@@ -24274,6 +24308,8 @@ class Client(OpenApiClient):
             query['MemorySampleDuration'] = request.memory_sample_duration
         if not DaraCore.is_null(request.memory_single_rate_limit):
             query['MemorySingleRateLimit'] = request.memory_single_rate_limit
+        if not DaraCore.is_null(request.mind_center_config):
+            query['MindCenterConfig'] = request.mind_center_config
         if not DaraCore.is_null(request.mobile_restart):
             query['MobileRestart'] = request.mobile_restart
         if not DaraCore.is_null(request.mobile_safe_menu):

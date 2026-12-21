@@ -19,7 +19,7 @@ class ModifyDesktopChargeTypeRequest(DaraModel):
         reseller_owner_uid: int = None,
         use_duration: int = None,
     ):
-        # Specifies whether to automatically pay for the order when you change the billing method to subscription.
+        # Specifies whether automatic payment is enabled for the order fees when you change to the subscription billing method.
         self.auto_pay = auto_pay
         # The target billing method.
         self.charge_type = charge_type
@@ -27,23 +27,23 @@ class ModifyDesktopChargeTypeRequest(DaraModel):
         # 
         # This parameter is required.
         self.desktop_id = desktop_id
-        # The subscription duration of the cloud desktop when you change the billing method to subscription. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+        # The subscription duration of the cloud desktop when you change to the subscription billing method. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
         # 
         # - If PeriodUnit is set to Week, the valid value is 1.
-        # - If PeriodUnit is set to Month, valid values for this parameter are 1, 2, 3, and 6.
-        # - If PeriodUnit is set to Year, valid values for this parameter are 1, 2, 3, 4, and 5.
+        # - If PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
+        # - If PeriodUnit is set to Year, valid values are 1, 2, 3, 4, and 5.
         self.period = period
-        # The unit of the subscription duration when you change the billing method to subscription.
+        # The unit of the subscription duration when you change to the subscription billing method.
         self.period_unit = period_unit
-        # The ID of the promotion.
+        # The promotion ID.
         self.promotion_id = promotion_id
         # The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The user ID for resource ownership in the reseller mode. You do not need to specify this parameter in the non-reseller mode.
+        # The user ID of the resource owner in reseller mode. You do not need to specify this parameter if you are not in reseller mode.
         self.reseller_owner_uid = reseller_owner_uid
-        # > This parameter is in closed beta and is not publicly available.
+        # > This parameter is in invitational preview and is not available to the public.
         self.use_duration = use_duration
 
     def validate(self):
