@@ -54,18 +54,12 @@ class Client(OpenApiClient):
     ) -> Generator[main_models.MedicalAgentChatResponse, None, None]:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -103,18 +97,12 @@ class Client(OpenApiClient):
     ) -> AsyncGenerator[main_models.MedicalAgentChatResponse, None, None]:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -152,18 +140,12 @@ class Client(OpenApiClient):
     ) -> main_models.MedicalAgentChatResponse:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -192,18 +174,12 @@ class Client(OpenApiClient):
     ) -> main_models.MedicalAgentChatResponse:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -248,18 +224,12 @@ class Client(OpenApiClient):
     ) -> Generator[main_models.MedicalModelInferenceResponse, None, None]:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -297,18 +267,12 @@ class Client(OpenApiClient):
     ) -> AsyncGenerator[main_models.MedicalModelInferenceResponse, None, None]:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -346,18 +310,12 @@ class Client(OpenApiClient):
     ) -> main_models.MedicalModelInferenceResponse:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)
@@ -386,18 +344,12 @@ class Client(OpenApiClient):
     ) -> main_models.MedicalModelInferenceResponse:
         request.validate()
         body = {}
-        if not DaraCore.is_null(request.app_id):
-            body['appId'] = request.app_id
-        if not DaraCore.is_null(request.app_scene):
-            body['appScene'] = request.app_scene
-        if not DaraCore.is_null(request.history_owner):
-            body['historyOwner'] = request.history_owner
-        if not DaraCore.is_null(request.request_id):
-            body['requestId'] = request.request_id
-        if not DaraCore.is_null(request.session_id):
-            body['sessionId'] = request.session_id
-        if not DaraCore.is_null(request.user_info):
-            body['userInfo'] = request.user_info
+        if not DaraCore.is_null(request.communication):
+            body['communication'] = request.communication
+        if not DaraCore.is_null(request.data):
+            body['data'] = request.data
+        if not DaraCore.is_null(request.params):
+            body['params'] = request.params
         req = open_api_util_models.OpenApiRequest(
             headers = headers,
             body = Utils.parse_to_map(body)

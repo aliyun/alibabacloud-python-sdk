@@ -11,11 +11,11 @@ class OpenServiceResponseBody(DaraModel):
         sp_instance_id: str = None,
         status: str = None,
     ):
-        # 关联本次开通申请的订单 ID，存在时返回。
+        # The ID of the order associated with the activation request.
         self.order_id = order_id
-        # 服务实例 ID
+        # The service instance ID.
         self.sp_instance_id = sp_instance_id
-        # 调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。
+        # The service activation status.
         # 
         # This parameter is required.
         self.status = status

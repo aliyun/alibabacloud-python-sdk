@@ -16,15 +16,15 @@ class MedicalModelInferenceResponseBody(DaraModel):
         error: main_models.MedicalModelInferenceResponseBodyError = None,
         request_id: str = None,
     ):
-        # 可选的聚合音频帧列表。若返回音频，正常帧可含 type=audio、Base64 字符串 data 和布尔值 last，正常末帧的 data 可为空字符串。失败帧可含 type=error、code、requestId、last 和可选 message。各帧字段依类型而定。
+        # The optional list of audio frames in the response. It can be empty or omitted when no audio is present.
         self.audio_frames = audio_frames
-        # 关联原请求及会话的标识。
+        # The information used to associate response frames with the original business request and session.
         self.communication = communication
-        # 本次应答的业务数据，正文位于 messages。
+        # The business data returned in this response, including messages and optional extension information.
         self.data = data
-        # 业务调用失败时返回。先检查 HTTP 状态和 error 对象。SSE 已开始时，HTTP 状态可保持 200，收到 event:error 即按失败处理。
+        # The error details returned when a business call fails.
         self.error = error
-        # 可选业务请求关联号；POP 请求号见 x-acs-request-id
+        # The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
         self.request_id = request_id
 
     def validate(self):
@@ -95,11 +95,11 @@ class MedicalModelInferenceResponseBodyError(DaraModel):
         message: str = None,
         request_id: str = None,
     ):
-        # 服务返回字符串错误码。AUTHENTICATION_ERROR 表示鉴权失败，INVALID_REQUEST_ERROR 表示请求或会话状态无效，PERMISSION_ERROR 表示权限不足，QUOTA_EXCEED_ERROR 表示触及限额，SERVER_ERROR 表示服务异常。请按 code 判断，勿匹配 message 文案。
+        # The business error code for the client to identify the failure type.
         self.code = code
-        # 业务错误的说明文本。
+        # The descriptive text of the business error.
         self.message = message
-        # 失败调用的业务请求关联号，用于定位问题。
+        # The business request correlation ID of the failed call, used for troubleshooting.
         self.request_id = request_id
 
     def validate(self):
@@ -141,11 +141,11 @@ class MedicalModelInferenceResponseBodyData(DaraModel):
         extra_info: main_models.MedicalModelInferenceResponseBodyDataExtraInfo = None,
         messages: List[main_models.MedicalModelInferenceResponseBodyDataMessages] = None,
     ):
-        # 可选业务调试信息，可为任意 JSON 值（含 null）。是否返回、返回时机和内容按实际执行结果，不保证每轮或结束事件必有；不用于判断业务完成。
+        # The optional business debug information.
         self.debug = debug
-        # 响应的可选补充信息。使用图片等资源时可读取 inputResources 中返回的对应资源信息。
+        # The business extension information, which may include inputResources.
         self.extra_info = extra_info
-        # 当前响应中的消息列表。读取消息的 mimeType、status 和 content。完整正文可通过 mimeType=multi_load/iframe 且 status=complete 的消息取得。
+        # The list of messages returned in this business response or the current streaming response frame.
         self.messages = messages
 
     def validate(self):
@@ -199,13 +199,13 @@ class MedicalModelInferenceResponseBodyDataMessages(DaraModel):
         mime_type: str = None,
         status: str = None,
     ):
-        # 消息正文，具体结构随 mimeType 变化。流式快照可能包含到当前为止的完整正文，收到新快照时更新原内容，避免重复拼接。
+        # The text or content of the corresponding message type.
         self.content = content
-        # 可选消息附加信息，按实际返回处理。当前医疗模型不承诺返回医疗 Agent 的检索进度、资料来源或业务卡片。
+        # The extension metadata associated with this message.
         self.meta_data = meta_data
-        # 该消息的内容类型，用于选择解析和展示方式。multi_load/iframe 表示正文；遇到应用不支持的类型，可跳过该消息。
+        # The message type.
         self.mime_type = mime_type
-        # 当前消息的处理状态。complete 表示这条消息已完成；流式请求是否结束以 SSE 结束事件为准。
+        # The business message status.
         self.status = status
 
     def validate(self):
@@ -257,15 +257,15 @@ class MedicalModelInferenceResponseBodyDataMessagesMetaData(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # 可选的消息附加标题，存在时按实际值使用。
+        # The optional additional title.
         self.bar_title = bar_title
-        # 可选元数据内容，按实际返回类型解释。当前医疗模型不保证返回进度模块。
+        # The metadata content.
         self.content = content
-        # 为兼容已有响应形状保留的可选列表，可为空或省略；当前医疗模型不保证生成 Agent 业务卡片。
+        # The optional additional list in compatible responses.
         self.multi_load = multi_load
-        # 可选的消息关联标识，存在时按实际值使用；本模型接口不保证返回。
+        # The optional message correlation identifier.
         self.source_seq = source_seq
-        # 可选元数据类型，存在时按实际类型解释；不据此推断模型提供 Agent 过程能力。
+        # The metadata type.
         self.type = type
 
     def validate(self):
@@ -327,11 +327,11 @@ class MedicalModelInferenceResponseBodyDataMessagesMetaDataMultiLoad(DaraModel):
         source_seq: str = None,
         type: str = None,
     ):
-        # 可选 JSON 内容，结构随实际附加项类型变化，不保证存在固定业务卡片。
+        # The optional additional item content.
         self.content = content
-        # 可选的附加项关联标识，存在时按实际值解释。
+        # The optional additional item correlation identifier.
         self.source_seq = source_seq
-        # 可选的附加项类型，遇到未识别类型可忽略该附加项。
+        # The optional additional item type.
         self.type = type
 
     def validate(self):
@@ -371,7 +371,7 @@ class MedicalModelInferenceResponseBodyDataExtraInfo(DaraModel):
         self,
         input_resources: List[main_models.MedicalModelInferenceResponseBodyDataExtraInfoInputResources] = None,
     ):
-        # 可选的资源信息数组，通过 contentIndex 与请求中的内容块对应。未返回资源信息时可省略。
+        # The transfer results of the input resources for the current round.
         self.input_resources = input_resources
 
     def validate(self):
@@ -411,15 +411,15 @@ class MedicalModelInferenceResponseBodyDataExtraInfoInputResources(DaraModel):
         type: str = None,
         url: str = None,
     ):
-        # 原请求本轮 content 数组的索引，从 0 开始。文本块也占用索引。
+        # The original content block index.
         self.content_index = content_index
-        # 上游提供时返回资源文件名。
+        # The resource file name.
         self.file_name = file_name
-        # 返回的输入资源标识，存在时可用于在业务记录中引用该资源。
+        # The resource ID after transfer.
         self.resource_id = resource_id
-        # 资源类型，例如图片引用。
+        # The input resource type.
         self.type = type
-        # 返回的资源访问地址。客户端按实际返回值使用。
+        # The resource URL after transfer.
         self.url = url
 
     def validate(self):
@@ -473,11 +473,11 @@ class MedicalModelInferenceResponseBodyCommunication(DaraModel):
         response_id: int = None,
         session_id: str = None,
     ):
-        # 存在时与业务请求 ID 相同
+        # The same as the business request ID when present.
         self.request_id = request_id
-        # 业务响应帧标识。一次完整 JSON 聚合时可为 0。SSE 按事件到达顺序处理，responseId 无需连续。
+        # The business response frame identifier.
         self.response_id = response_id
-        # 会话 ID
+        # The session ID.
         self.session_id = session_id
 
     def validate(self):
@@ -522,17 +522,17 @@ class MedicalModelInferenceResponseBodyAudioFrames(DaraModel):
         request_id: str = None,
         type: str = None,
     ):
-        # 音频失败帧（type 为 error）的错误码，与该帧 error.code 一致。正常音频帧不返回此字段。
+        # The error code.
         self.code = code
-        # 音频帧的 Base64 数据。末帧的值可以为空字符串。
+        # The encoded audio data.
         self.data = data
-        # true 表示本路音频的最后一帧。
+        # Indicates whether it is the last audio frame.
         self.last = last
-        # 音频处理失败时按实际错误返回。
+        # The error description.
         self.message = message
-        # 业务请求关联号
+        # The business request correlation ID.
         self.request_id = request_id
-        # audio 表示音频，error 表示处理失败。
+        # The audio or error frame type.
         self.type = type
 
     def validate(self):

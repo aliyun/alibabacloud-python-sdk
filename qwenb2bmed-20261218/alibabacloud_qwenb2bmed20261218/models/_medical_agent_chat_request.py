@@ -10,87 +10,90 @@ from darabonba.model import DaraModel
 class MedicalAgentChatRequest(DaraModel):
     def __init__(
         self,
-        app_id: str = None,
-        app_scene: str = None,
-        history_owner: str = None,
-        request_id: str = None,
-        session_id: str = None,
-        user_info: main_models.MedicalAgentChatRequestUserInfo = None,
-        messages: List[main_models.MedicalAgentChatRequestMessages] = None,
-        deepthink: str = None,
-        direct_agent: str = None,
-        output_audio: bool = None,
-        response_streaming: bool = None,
+        communication: main_models.MedicalAgentChatRequestCommunication = None,
+        data: main_models.MedicalAgentChatRequestData = None,
+        params: main_models.MedicalAgentChatRequestParams = None,
     ):
-        # 条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。
-        self.app_id = app_id
-        # 可选字符串，省略不补值，原样传递；不作为鉴权身份。
-        self.app_scene = app_scene
-        # 必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。
+        # Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.
         # 
         # This parameter is required.
-        self.history_owner = history_owner
-        # 必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。
+        self.communication = communication
+        # Required. Pass an object that contains messages.
         # 
         # This parameter is required.
-        self.request_id = request_id
-        # 必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。
+        self.data = data
+        # Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.
         # 
         # This parameter is required.
-        self.session_id = session_id
-        # 可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。
-        self.user_info = user_info
-        # 必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。
-        # 
-        # This parameter is required.
-        self.messages = messages
-        # 可选。支持深度思考的医疗问答使用字符串 "true" 开启，"false" 关闭。
-        self.deepthink = deepthink
-        # 必填。医疗问答用 med_qa。体检报告解读用 medical_report，须已开通该能力，并在本轮提交文字问题和 PDF。
-        # 
-        # This parameter is required.
-        self.direct_agent = direct_agent
-        # 可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。
-        self.output_audio = output_audio
-        # 建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。
-        self.response_streaming = response_streaming
+        self.params = params
 
     def validate(self):
-        if self.user_info:
-            self.user_info.validate()
-        if self.messages:
-            for v1 in self.messages:
-                 if v1:
-                    v1.validate()
+        if self.communication:
+            self.communication.validate()
+        if self.data:
+            self.data.validate()
+        if self.params:
+            self.params.validate()
 
     def to_map(self):
         result = dict()
         _map = super().to_map()
         if _map is not None:
             result = _map
-        if self.app_id is not None:
-            result['appId'] = self.app_id
+        if self.communication is not None:
+            result['communication'] = self.communication.to_map()
 
-        if self.app_scene is not None:
-            result['appScene'] = self.app_scene
+        if self.data is not None:
+            result['data'] = self.data.to_map()
 
-        if self.history_owner is not None:
-            result['historyOwner'] = self.history_owner
+        if self.params is not None:
+            result['params'] = self.params.to_map()
 
-        if self.request_id is not None:
-            result['requestId'] = self.request_id
+        return result
 
-        if self.session_id is not None:
-            result['sessionId'] = self.session_id
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('communication') is not None:
+            temp_model = main_models.MedicalAgentChatRequestCommunication()
+            self.communication = temp_model.from_map(m.get('communication'))
 
-        if self.user_info is not None:
-            result['userInfo'] = self.user_info.to_map()
+        if m.get('data') is not None:
+            temp_model = main_models.MedicalAgentChatRequestData()
+            self.data = temp_model.from_map(m.get('data'))
 
-        result['messages'] = []
-        if self.messages is not None:
-            for k1 in self.messages:
-                result['messages'].append(k1.to_map() if k1 else None)
+        if m.get('params') is not None:
+            temp_model = main_models.MedicalAgentChatRequestParams()
+            self.params = temp_model.from_map(m.get('params'))
 
+        return self
+
+class MedicalAgentChatRequestParams(DaraModel):
+    def __init__(
+        self,
+        deepthink: str = None,
+        direct_agent: str = None,
+        output_audio: bool = None,
+        response_streaming: bool = None,
+    ):
+        # Optional. For medical Q&A that supports deep thinking, set to the string "true" to enable it or "false" to disable it.
+        self.deepthink = deepthink
+        # Required. Set to med_qa for medical Q&A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.
+        # 
+        # This parameter is required.
+        self.direct_agent = direct_agent
+        # Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.
+        self.output_audio = output_audio
+        # Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.
+        self.response_streaming = response_streaming
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
         if self.deepthink is not None:
             result['deepthink'] = self.deepthink
 
@@ -107,31 +110,6 @@ class MedicalAgentChatRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
-        if m.get('appId') is not None:
-            self.app_id = m.get('appId')
-
-        if m.get('appScene') is not None:
-            self.app_scene = m.get('appScene')
-
-        if m.get('historyOwner') is not None:
-            self.history_owner = m.get('historyOwner')
-
-        if m.get('requestId') is not None:
-            self.request_id = m.get('requestId')
-
-        if m.get('sessionId') is not None:
-            self.session_id = m.get('sessionId')
-
-        if m.get('userInfo') is not None:
-            temp_model = main_models.MedicalAgentChatRequestUserInfo()
-            self.user_info = temp_model.from_map(m.get('userInfo'))
-
-        self.messages = []
-        if m.get('messages') is not None:
-            for k1 in m.get('messages'):
-                temp_model = main_models.MedicalAgentChatRequestMessages()
-                self.messages.append(temp_model.from_map(k1))
-
         if m.get('deepthink') is not None:
             self.deepthink = m.get('deepthink')
 
@@ -146,17 +124,55 @@ class MedicalAgentChatRequest(DaraModel):
 
         return self
 
-class MedicalAgentChatRequestMessages(DaraModel):
+class MedicalAgentChatRequestData(DaraModel):
+    def __init__(
+        self,
+        messages: List[main_models.MedicalAgentChatRequestDataMessages] = None,
+    ):
+        # Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.
+        # 
+        # This parameter is required.
+        self.messages = messages
+
+    def validate(self):
+        if self.messages:
+            for v1 in self.messages:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        result['messages'] = []
+        if self.messages is not None:
+            for k1 in self.messages:
+                result['messages'].append(k1.to_map() if k1 else None)
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        self.messages = []
+        if m.get('messages') is not None:
+            for k1 in m.get('messages'):
+                temp_model = main_models.MedicalAgentChatRequestDataMessages()
+                self.messages.append(temp_model.from_map(k1))
+
+        return self
+
+class MedicalAgentChatRequestDataMessages(DaraModel):
     def __init__(
         self,
         content: Any = None,
         role: str = None,
     ):
-        # 必填。医疗问答可填文本或图文内容块。报告解读使用数组，同时提供非空文本块和 type 为 file_url 的文件块，PDF 地址填写在 fileUrl.url。
+        # Required. For medical Q&A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.
         # 
         # This parameter is required.
         self.content = content
-        # 必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。
+        # Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.
         # 
         # This parameter is required.
         self.role = role
@@ -187,9 +203,90 @@ class MedicalAgentChatRequestMessages(DaraModel):
 
         return self
 
+class MedicalAgentChatRequestCommunication(DaraModel):
+    def __init__(
+        self,
+        app_id: str = None,
+        app_scene: str = None,
+        history_owner: str = None,
+        request_id: str = None,
+        session_id: str = None,
+        user_info: main_models.MedicalAgentChatRequestCommunicationUserInfo = None,
+    ):
+        # Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+        self.app_id = app_id
+        # Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.
+        self.app_scene = app_scene
+        # Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.
+        # 
+        # This parameter is required.
+        self.history_owner = history_owner
+        # Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+        # 
+        # This parameter is required.
+        self.request_id = request_id
+        # Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+        # 
+        # This parameter is required.
+        self.session_id = session_id
+        # Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.
+        self.user_info = user_info
+
+    def validate(self):
+        if self.user_info:
+            self.user_info.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.app_id is not None:
+            result['appId'] = self.app_id
+
+        if self.app_scene is not None:
+            result['appScene'] = self.app_scene
+
+        if self.history_owner is not None:
+            result['historyOwner'] = self.history_owner
+
+        if self.request_id is not None:
+            result['requestId'] = self.request_id
+
+        if self.session_id is not None:
+            result['sessionId'] = self.session_id
+
+        if self.user_info is not None:
+            result['userInfo'] = self.user_info.to_map()
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('appId') is not None:
+            self.app_id = m.get('appId')
+
+        if m.get('appScene') is not None:
+            self.app_scene = m.get('appScene')
+
+        if m.get('historyOwner') is not None:
+            self.history_owner = m.get('historyOwner')
+
+        if m.get('requestId') is not None:
+            self.request_id = m.get('requestId')
+
+        if m.get('sessionId') is not None:
+            self.session_id = m.get('sessionId')
+
+        if m.get('userInfo') is not None:
+            temp_model = main_models.MedicalAgentChatRequestCommunicationUserInfo()
+            self.user_info = temp_model.from_map(m.get('userInfo'))
+
+        return self
 
 
-class MedicalAgentChatRequestUserInfo(DaraModel):
+
+class MedicalAgentChatRequestCommunicationUserInfo(DaraModel):
     def __init__(
         self,
         device_id: str = None,
@@ -197,13 +294,13 @@ class MedicalAgentChatRequestUserInfo(DaraModel):
         user_ip: str = None,
         user_name: str = None,
     ):
-        # 可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。
+        # Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.
         self.device_id = device_id
-        # 可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。
+        # Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
         self.user_id = user_id
-        # 可选字符串，省略不补值。
+        # Optional string. If omitted, no default value is added.
         self.user_ip = user_ip
-        # 可选字符串，省略不补值。
+        # Optional string. If omitted, no default value is added.
         self.user_name = user_name
 
     def validate(self):
