@@ -1,3 +1,6 @@
+2026-12-21 Version: 1.0.18
+- Generated python 2022-02-25 for umeng-push.
+
 2026-11-04 Version: 1.0.17
 - Generated python 2022-02-25 for umeng-push.
 

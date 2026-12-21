@@ -18,6 +18,7 @@ class ChannelProperties(DaraModel):
         main_activity: str = None,
         oppo_category: str = None,
         oppo_channel_id: str = None,
+        oppo_msg_template: Dict[str, Any] = None,
         oppo_notify_level: str = None,
         use_huawei_message: str = None,
         use_huawei_plain_message: str = None,
@@ -27,6 +28,7 @@ class ChannelProperties(DaraModel):
         vivo_template_id: str = None,
         vivo_template_params: Dict[str, Any] = None,
         xiaomi_channel_id: str = None,
+        xiaomi_extra_properties: Dict[str, Any] = None,
     ):
         self.channel_activity = channel_activity
         self.channel_fcm = channel_fcm
@@ -37,6 +39,7 @@ class ChannelProperties(DaraModel):
         self.main_activity = main_activity
         self.oppo_category = oppo_category
         self.oppo_channel_id = oppo_channel_id
+        self.oppo_msg_template = oppo_msg_template
         self.oppo_notify_level = oppo_notify_level
         self.use_huawei_message = use_huawei_message
         self.use_huawei_plain_message = use_huawei_plain_message
@@ -46,6 +49,7 @@ class ChannelProperties(DaraModel):
         self.vivo_template_id = vivo_template_id
         self.vivo_template_params = vivo_template_params
         self.xiaomi_channel_id = xiaomi_channel_id
+        self.xiaomi_extra_properties = xiaomi_extra_properties
 
     def validate(self):
         pass
@@ -82,6 +86,9 @@ class ChannelProperties(DaraModel):
         if self.oppo_channel_id is not None:
             result['oppoChannelId'] = self.oppo_channel_id
 
+        if self.oppo_msg_template is not None:
+            result['oppoMsgTemplate'] = self.oppo_msg_template
+
         if self.oppo_notify_level is not None:
             result['oppoNotifyLevel'] = self.oppo_notify_level
 
@@ -108,6 +115,9 @@ class ChannelProperties(DaraModel):
 
         if self.xiaomi_channel_id is not None:
             result['xiaomiChannelId'] = self.xiaomi_channel_id
+
+        if self.xiaomi_extra_properties is not None:
+            result['xiaomiExtraProperties'] = self.xiaomi_extra_properties
 
         return result
 
@@ -140,6 +150,9 @@ class ChannelProperties(DaraModel):
         if m.get('oppoChannelId') is not None:
             self.oppo_channel_id = m.get('oppoChannelId')
 
+        if m.get('oppoMsgTemplate') is not None:
+            self.oppo_msg_template = m.get('oppoMsgTemplate')
+
         if m.get('oppoNotifyLevel') is not None:
             self.oppo_notify_level = m.get('oppoNotifyLevel')
 
@@ -166,6 +179,9 @@ class ChannelProperties(DaraModel):
 
         if m.get('xiaomiChannelId') is not None:
             self.xiaomi_channel_id = m.get('xiaomiChannelId')
+
+        if m.get('xiaomiExtraProperties') is not None:
+            self.xiaomi_extra_properties = m.get('xiaomiExtraProperties')
 
         return self
 
