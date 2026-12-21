@@ -67,7 +67,7 @@ class CreateConsumerAuthorizationRuleResponseBodyData(DaraModel):
         self,
         consumer_authorization_rule_id: str = None,
     ):
-        # Filters the API list based on a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
+        # The consumer authorization rule ID. This ID is used to filter the API list. The API list in the response contains only authorized APIs.
         self.consumer_authorization_rule_id = consumer_authorization_rule_id
 
     def validate(self):

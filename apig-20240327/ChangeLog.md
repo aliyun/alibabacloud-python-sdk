@@ -1,3 +1,15 @@
+2026-12-21 Version: 11.16.0
+- Support API GetModelConcurrencyLimit.
+- Support API UpdateModelConcurrencyLimit.
+- Update API GetConsumerAccessOverview: add request parameters includeModelConcurrency.
+- Update API GetConsumerAccessOverview: add response parameters Body.data.modelConcurrencyLimits.
+- Update API GetGateway: add response parameters Body.data.modelCardDefaultCurrency.
+- Update API GetGateway: add response parameters Body.data.modelCardDualCurrencyPricingEnabled.
+- Update API ListGateways: add response parameters Body.data.items.$.modelCardDefaultCurrency.
+- Update API ListGateways: add response parameters Body.data.items.$.modelCardDualCurrencyPricingEnabled.
+- Update API ListModelCards: add response parameters Body.data.$.pricingPerMillionTokens.
+
+
 2026-12-18 Version: 11.15.1
 - Update API GetGateway: add response parameters Body.data.networkAccessMutationEnabled.
 - Update API GetGateway: add response parameters Body.data.networkAccessOperation.

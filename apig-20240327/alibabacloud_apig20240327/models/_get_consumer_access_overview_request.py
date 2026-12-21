@@ -8,6 +8,7 @@ class GetConsumerAccessOverviewRequest(DaraModel):
     def __init__(
         self,
         gateway_id: str = None,
+        include_model_concurrency: bool = None,
         include_model_rpm: bool = None,
         include_model_tpm: bool = None,
     ):
@@ -15,6 +16,8 @@ class GetConsumerAccessOverviewRequest(DaraModel):
         # 
         # This parameter is required.
         self.gateway_id = gateway_id
+        # Specifies whether to query the model concurrency limits. Default value: false. When set to true, modelConcurrencyLimits is returned for dedicated instances.
+        self.include_model_concurrency = include_model_concurrency
         # Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.
         self.include_model_rpm = include_model_rpm
         # Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.
@@ -31,6 +34,9 @@ class GetConsumerAccessOverviewRequest(DaraModel):
         if self.gateway_id is not None:
             result['gatewayId'] = self.gateway_id
 
+        if self.include_model_concurrency is not None:
+            result['includeModelConcurrency'] = self.include_model_concurrency
+
         if self.include_model_rpm is not None:
             result['includeModelRpm'] = self.include_model_rpm
 
@@ -43,6 +49,9 @@ class GetConsumerAccessOverviewRequest(DaraModel):
         m = m or dict()
         if m.get('gatewayId') is not None:
             self.gateway_id = m.get('gatewayId')
+
+        if m.get('includeModelConcurrency') is not None:
+            self.include_model_concurrency = m.get('includeModelConcurrency')
 
         if m.get('includeModelRpm') is not None:
             self.include_model_rpm = m.get('includeModelRpm')

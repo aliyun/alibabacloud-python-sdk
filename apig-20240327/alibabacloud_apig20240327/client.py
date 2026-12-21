@@ -8780,6 +8780,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_model_concurrency):
+            query['includeModelConcurrency'] = request.include_model_concurrency
         if not DaraCore.is_null(request.include_model_rpm):
             query['includeModelRpm'] = request.include_model_rpm
         if not DaraCore.is_null(request.include_model_tpm):
@@ -8815,6 +8817,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.gateway_id):
             query['gatewayId'] = request.gateway_id
+        if not DaraCore.is_null(request.include_model_concurrency):
+            query['includeModelConcurrency'] = request.include_model_concurrency
         if not DaraCore.is_null(request.include_model_rpm):
             query['includeModelRpm'] = request.include_model_rpm
         if not DaraCore.is_null(request.include_model_tpm):
@@ -10854,6 +10858,82 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.get_model_api_with_options_async(http_api_id, request, headers, runtime)
+
+    def get_model_concurrency_limit_with_options(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelConcurrencyLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelConcurrencyLimitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelConcurrencyLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-concurrency/{DaraURL.percent_encode(model_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelConcurrencyLimitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def get_model_concurrency_limit_with_options_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelConcurrencyLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.GetModelConcurrencyLimitResponse:
+        request.validate()
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers
+        )
+        params = open_api_util_models.Params(
+            action = 'GetModelConcurrencyLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-concurrency/{DaraURL.percent_encode(model_id)}',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.GetModelConcurrencyLimitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def get_model_concurrency_limit(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelConcurrencyLimitRequest,
+    ) -> main_models.GetModelConcurrencyLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.get_model_concurrency_limit_with_options(gateway_id, model_id, request, headers, runtime)
+
+    async def get_model_concurrency_limit_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.GetModelConcurrencyLimitRequest,
+    ) -> main_models.GetModelConcurrencyLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.get_model_concurrency_limit_with_options_async(gateway_id, model_id, request, headers, runtime)
 
     def get_model_group_with_options(
         self,
@@ -23584,6 +23664,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.update_model_api_with_options_async(http_api_id, request, headers, runtime)
+
+    def update_model_concurrency_limit_with_options(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelConcurrencyLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateModelConcurrencyLimitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
+        if not DaraCore.is_null(request.consumers):
+            body['consumers'] = request.consumers
+        if not DaraCore.is_null(request.expected_revision):
+            body['expectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.global_concurrency):
+            body['globalConcurrency'] = request.global_concurrency
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateModelConcurrencyLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-concurrency/{DaraURL.percent_encode(model_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateModelConcurrencyLimitResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def update_model_concurrency_limit_with_options_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelConcurrencyLimitRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.UpdateModelConcurrencyLimitResponse:
+        request.validate()
+        body = {}
+        if not DaraCore.is_null(request.consumer_groups):
+            body['consumerGroups'] = request.consumer_groups
+        if not DaraCore.is_null(request.consumers):
+            body['consumers'] = request.consumers
+        if not DaraCore.is_null(request.expected_revision):
+            body['expectedRevision'] = request.expected_revision
+        if not DaraCore.is_null(request.global_concurrency):
+            body['globalConcurrency'] = request.global_concurrency
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            body = Utils.parse_to_map(body)
+        )
+        params = open_api_util_models.Params(
+            action = 'UpdateModelConcurrencyLimit',
+            version = '2024-03-27',
+            protocol = 'HTTPS',
+            pathname = f'/v1/gateways/{DaraURL.percent_encode(gateway_id)}/model-concurrency/{DaraURL.percent_encode(model_id)}',
+            method = 'PUT',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.UpdateModelConcurrencyLimitResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def update_model_concurrency_limit(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelConcurrencyLimitRequest,
+    ) -> main_models.UpdateModelConcurrencyLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.update_model_concurrency_limit_with_options(gateway_id, model_id, request, headers, runtime)
+
+    async def update_model_concurrency_limit_async(
+        self,
+        gateway_id: str,
+        model_id: str,
+        request: main_models.UpdateModelConcurrencyLimitRequest,
+    ) -> main_models.UpdateModelConcurrencyLimitResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.update_model_concurrency_limit_with_options_async(gateway_id, model_id, request, headers, runtime)
 
     def update_model_group_with_options(
         self,

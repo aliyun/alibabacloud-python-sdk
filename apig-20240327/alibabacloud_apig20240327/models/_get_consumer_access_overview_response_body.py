@@ -71,6 +71,7 @@ class GetConsumerAccessOverviewResponseBodyData(DaraModel):
         gateway: main_models.GetConsumerAccessOverviewResponseBodyDataGateway = None,
         identity_description: str = None,
         impacts: List[main_models.GetConsumerAccessOverviewResponseBodyDataImpacts] = None,
+        model_concurrency_limits: List[main_models.GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits] = None,
         model_rpm_limits: List[main_models.GetConsumerAccessOverviewResponseBodyDataModelRpmLimits] = None,
         model_tpm_limits: List[main_models.GetConsumerAccessOverviewResponseBodyDataModelTpmLimits] = None,
         quotas: List[main_models.GetConsumerAccessOverviewResponseBodyDataQuotas] = None,
@@ -84,6 +85,8 @@ class GetConsumerAccessOverviewResponseBodyData(DaraModel):
         self.identity_description = identity_description
         # The impact of authorization configurations for this consumer in readable gateways within the local region.
         self.impacts = impacts
+        # The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.
+        self.model_concurrency_limits = model_concurrency_limits
         # The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
         self.model_rpm_limits = model_rpm_limits
         # The list of models with configured global or consumer-specific TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true. An empty array is returned if no matching models exist.
@@ -98,6 +101,10 @@ class GetConsumerAccessOverviewResponseBodyData(DaraModel):
             self.gateway.validate()
         if self.impacts:
             for v1 in self.impacts:
+                 if v1:
+                    v1.validate()
+        if self.model_concurrency_limits:
+            for v1 in self.model_concurrency_limits:
                  if v1:
                     v1.validate()
         if self.model_rpm_limits:
@@ -135,6 +142,11 @@ class GetConsumerAccessOverviewResponseBodyData(DaraModel):
         if self.impacts is not None:
             for k1 in self.impacts:
                 result['impacts'].append(k1.to_map() if k1 else None)
+
+        result['modelConcurrencyLimits'] = []
+        if self.model_concurrency_limits is not None:
+            for k1 in self.model_concurrency_limits:
+                result['modelConcurrencyLimits'].append(k1.to_map() if k1 else None)
 
         result['modelRpmLimits'] = []
         if self.model_rpm_limits is not None:
@@ -175,6 +187,12 @@ class GetConsumerAccessOverviewResponseBodyData(DaraModel):
             for k1 in m.get('impacts'):
                 temp_model = main_models.GetConsumerAccessOverviewResponseBodyDataImpacts()
                 self.impacts.append(temp_model.from_map(k1))
+
+        self.model_concurrency_limits = []
+        if m.get('modelConcurrencyLimits') is not None:
+            for k1 in m.get('modelConcurrencyLimits'):
+                temp_model = main_models.GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits()
+                self.model_concurrency_limits.append(temp_model.from_map(k1))
 
         self.model_rpm_limits = []
         if m.get('modelRpmLimits') is not None:
@@ -955,6 +973,133 @@ class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups(Dara
 
         if m.get('rpm') is not None:
             self.rpm = m.get('rpm')
+
+        return self
+
+class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits(DaraModel):
+    def __init__(
+        self,
+        consumer_concurrency: int = None,
+        consumer_groups: List[main_models.GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups] = None,
+        effective_concurrency: int = None,
+        global_concurrency: int = None,
+        model_id: str = None,
+        pending: bool = None,
+    ):
+        # The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.
+        self.consumer_concurrency = consumer_concurrency
+        # The groups to which the current consumer belongs and that have configured limits on this model.
+        self.consumer_groups = consumer_groups
+        # The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.
+        self.effective_concurrency = effective_concurrency
+        # The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
+        self.global_concurrency = global_concurrency
+        # The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+        self.model_id = model_id
+        # Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.
+        self.pending = pending
+
+    def validate(self):
+        if self.consumer_groups:
+            for v1 in self.consumer_groups:
+                 if v1:
+                    v1.validate()
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.consumer_concurrency is not None:
+            result['consumerConcurrency'] = self.consumer_concurrency
+
+        result['consumerGroups'] = []
+        if self.consumer_groups is not None:
+            for k1 in self.consumer_groups:
+                result['consumerGroups'].append(k1.to_map() if k1 else None)
+
+        if self.effective_concurrency is not None:
+            result['effectiveConcurrency'] = self.effective_concurrency
+
+        if self.global_concurrency is not None:
+            result['globalConcurrency'] = self.global_concurrency
+
+        if self.model_id is not None:
+            result['modelId'] = self.model_id
+
+        if self.pending is not None:
+            result['pending'] = self.pending
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('consumerConcurrency') is not None:
+            self.consumer_concurrency = m.get('consumerConcurrency')
+
+        self.consumer_groups = []
+        if m.get('consumerGroups') is not None:
+            for k1 in m.get('consumerGroups'):
+                temp_model = main_models.GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups()
+                self.consumer_groups.append(temp_model.from_map(k1))
+
+        if m.get('effectiveConcurrency') is not None:
+            self.effective_concurrency = m.get('effectiveConcurrency')
+
+        if m.get('globalConcurrency') is not None:
+            self.global_concurrency = m.get('globalConcurrency')
+
+        if m.get('modelId') is not None:
+            self.model_id = m.get('modelId')
+
+        if m.get('pending') is not None:
+            self.pending = m.get('pending')
+
+        return self
+
+class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups(DaraModel):
+    def __init__(
+        self,
+        concurrency: int = None,
+        consumer_group_id: str = None,
+        name: str = None,
+    ):
+        # The maximum number of concurrent requests on this model for each member of the group.
+        self.concurrency = concurrency
+        # The stable consumer group ID corresponding to the inherited rule.
+        self.consumer_group_id = consumer_group_id
+        # The current name of the consumer group.
+        self.name = name
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.concurrency is not None:
+            result['concurrency'] = self.concurrency
+
+        if self.consumer_group_id is not None:
+            result['consumerGroupId'] = self.consumer_group_id
+
+        if self.name is not None:
+            result['name'] = self.name
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('concurrency') is not None:
+            self.concurrency = m.get('concurrency')
+
+        if m.get('consumerGroupId') is not None:
+            self.consumer_group_id = m.get('consumerGroupId')
+
+        if m.get('name') is not None:
+            self.name = m.get('name')
 
         return self
 

@@ -17,19 +17,19 @@ class ListGatewaysShrinkRequest(DaraModel):
         tag_shrink: str = None,
         vpc_id: str = None,
     ):
-        # The gateway ID for exact match.
+        # The gateway ID for exact match queries.
         self.gateway_id = gateway_id
         # The gateway type.
         self.gateway_type = gateway_type
-        # The keyword for exact match search. The search is case-insensitive.
+        # The keyword for case-insensitive full match searches.
         self.keyword = keyword
-        # The gateway name for exact match.
+        # The gateway name for exact match queries.
         self.name = name
         # The page number.
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The resource group.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         # The list of tags.
         self.tag_shrink = tag_shrink

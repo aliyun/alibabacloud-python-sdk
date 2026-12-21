@@ -118,6 +118,7 @@ from ._model_api_list_api_info_deploy_cnt_map_value import ModelApiListApiInfoDe
 from ._data_results_value import DataResultsValue
 from ._data_path_configs_field_paths_value import DataPathConfigsFieldPathsValue
 from ._data_field_paths_value import DataFieldPathsValue
+from ._data_pricing_per_million_tokens_value import DataPricingPerMillionTokensValue
 from ._add_gateway_quota_rule_request import AddGatewayQuotaRuleRequest
 from ._add_gateway_quota_rule_response_body import AddGatewayQuotaRuleResponseBody
 from ._add_gateway_quota_rule_response import AddGatewayQuotaRuleResponse
@@ -484,6 +485,9 @@ from ._get_migration_task_response import GetMigrationTaskResponse
 from ._get_model_api_request import GetModelApiRequest
 from ._get_model_api_response_body import GetModelApiResponseBody
 from ._get_model_api_response import GetModelApiResponse
+from ._get_model_concurrency_limit_request import GetModelConcurrencyLimitRequest
+from ._get_model_concurrency_limit_response_body import GetModelConcurrencyLimitResponseBody
+from ._get_model_concurrency_limit_response import GetModelConcurrencyLimitResponse
 from ._get_model_group_request import GetModelGroupRequest
 from ._get_model_group_response_body import GetModelGroupResponseBody
 from ._get_model_group_response import GetModelGroupResponse
@@ -895,6 +899,9 @@ from ._update_migration_task_response import UpdateMigrationTaskResponse
 from ._update_model_api_request import UpdateModelApiRequest
 from ._update_model_api_response_body import UpdateModelApiResponseBody
 from ._update_model_api_response import UpdateModelApiResponse
+from ._update_model_concurrency_limit_request import UpdateModelConcurrencyLimitRequest
+from ._update_model_concurrency_limit_response_body import UpdateModelConcurrencyLimitResponseBody
+from ._update_model_concurrency_limit_response import UpdateModelConcurrencyLimitResponse
 from ._update_model_group_request import UpdateModelGroupRequest
 from ._update_model_group_response_body import UpdateModelGroupResponseBody
 from ._update_model_group_response import UpdateModelGroupResponse
@@ -1257,6 +1264,8 @@ from ._get_consumer_access_overview_response_body import GetConsumerAccessOvervi
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpactsAuthorizationCounts
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpactsGateway
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataImpacts
+from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups
+from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelRpmLimits
 from ._get_consumer_access_overview_response_body import GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups
@@ -1344,6 +1353,9 @@ from ._get_migration_namespaced_services_response_body import GetMigrationNamesp
 from ._get_migration_task_response_body import GetMigrationTaskResponseBodyDataIngressConfig
 from ._get_migration_task_response_body import GetMigrationTaskResponseBodyDataVirtualServices
 from ._get_migration_task_response_body import GetMigrationTaskResponseBodyData
+from ._get_model_concurrency_limit_response_body import GetModelConcurrencyLimitResponseBodyDataConsumerGroups
+from ._get_model_concurrency_limit_response_body import GetModelConcurrencyLimitResponseBodyDataConsumers
+from ._get_model_concurrency_limit_response_body import GetModelConcurrencyLimitResponseBodyData
 from ._get_model_group_response_body import GetModelGroupResponseBodyDataConfigurationDeployment
 from ._get_model_group_response_body import GetModelGroupResponseBodyDataEntitlementState
 from ._get_model_group_response_body import GetModelGroupResponseBodyData
@@ -1663,6 +1675,11 @@ from ._update_mcp_server_request import UpdateMcpServerRequestGrayMcpServerConfi
 from ._update_mcp_server_request import UpdateMcpServerRequestGrayMcpServerConfigs
 from ._update_mcp_server_request import UpdateMcpServerRequestMcpServerConfig
 from ._update_migration_task_request import UpdateMigrationTaskRequestVirtualServices
+from ._update_model_concurrency_limit_request import UpdateModelConcurrencyLimitRequestConsumerGroups
+from ._update_model_concurrency_limit_request import UpdateModelConcurrencyLimitRequestConsumers
+from ._update_model_concurrency_limit_response_body import UpdateModelConcurrencyLimitResponseBodyDataConsumerGroups
+from ._update_model_concurrency_limit_response_body import UpdateModelConcurrencyLimitResponseBodyDataConsumers
+from ._update_model_concurrency_limit_response_body import UpdateModelConcurrencyLimitResponseBodyData
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyDataConfigurationDeployment
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyDataEntitlementState
 from ._update_model_group_response_body import UpdateModelGroupResponseBodyData
@@ -1802,6 +1819,7 @@ __all__ = [
     DataResultsValue,
     DataPathConfigsFieldPathsValue,
     DataFieldPathsValue,
+    DataPricingPerMillionTokensValue,
     AddGatewayQuotaRuleRequest,
     AddGatewayQuotaRuleResponseBody,
     AddGatewayQuotaRuleResponse,
@@ -2168,6 +2186,9 @@ __all__ = [
     GetModelApiRequest,
     GetModelApiResponseBody,
     GetModelApiResponse,
+    GetModelConcurrencyLimitRequest,
+    GetModelConcurrencyLimitResponseBody,
+    GetModelConcurrencyLimitResponse,
     GetModelGroupRequest,
     GetModelGroupResponseBody,
     GetModelGroupResponse,
@@ -2579,6 +2600,9 @@ __all__ = [
     UpdateModelApiRequest,
     UpdateModelApiResponseBody,
     UpdateModelApiResponse,
+    UpdateModelConcurrencyLimitRequest,
+    UpdateModelConcurrencyLimitResponseBody,
+    UpdateModelConcurrencyLimitResponse,
     UpdateModelGroupRequest,
     UpdateModelGroupResponseBody,
     UpdateModelGroupResponse,
@@ -2941,6 +2965,8 @@ __all__ = [
     GetConsumerAccessOverviewResponseBodyDataImpactsAuthorizationCounts,
     GetConsumerAccessOverviewResponseBodyDataImpactsGateway,
     GetConsumerAccessOverviewResponseBodyDataImpacts,
+    GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups,
+    GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits,
     GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups,
     GetConsumerAccessOverviewResponseBodyDataModelRpmLimits,
     GetConsumerAccessOverviewResponseBodyDataModelTpmLimitsConsumerGroups,
@@ -3028,6 +3054,9 @@ __all__ = [
     GetMigrationTaskResponseBodyDataIngressConfig,
     GetMigrationTaskResponseBodyDataVirtualServices,
     GetMigrationTaskResponseBodyData,
+    GetModelConcurrencyLimitResponseBodyDataConsumerGroups,
+    GetModelConcurrencyLimitResponseBodyDataConsumers,
+    GetModelConcurrencyLimitResponseBodyData,
     GetModelGroupResponseBodyDataConfigurationDeployment,
     GetModelGroupResponseBodyDataEntitlementState,
     GetModelGroupResponseBodyData,
@@ -3347,6 +3376,11 @@ __all__ = [
     UpdateMcpServerRequestGrayMcpServerConfigs,
     UpdateMcpServerRequestMcpServerConfig,
     UpdateMigrationTaskRequestVirtualServices,
+    UpdateModelConcurrencyLimitRequestConsumerGroups,
+    UpdateModelConcurrencyLimitRequestConsumers,
+    UpdateModelConcurrencyLimitResponseBodyDataConsumerGroups,
+    UpdateModelConcurrencyLimitResponseBodyDataConsumers,
+    UpdateModelConcurrencyLimitResponseBodyData,
     UpdateModelGroupResponseBodyDataConfigurationDeployment,
     UpdateModelGroupResponseBodyDataEntitlementState,
     UpdateModelGroupResponseBodyData,

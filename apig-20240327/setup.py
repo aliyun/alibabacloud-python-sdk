@@ -24,7 +24,7 @@ from setuptools import setup, find_packages
 """
 setup module for alibabacloud_apig20240327.
 
-Created on 18/12/2026
+Created on 21/12/2026
 
 @author: Alibaba Cloud SDK
 """

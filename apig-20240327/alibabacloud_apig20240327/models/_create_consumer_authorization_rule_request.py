@@ -18,9 +18,9 @@ class CreateConsumerAuthorizationRuleRequest(DaraModel):
     ):
         # The list of resource authorization information.
         self.authorization_resource_infos = authorization_resource_infos
-        # The expiration mode. Valid values: LongTerm, ShortTerm.
+        # The expiration mode. Valid values: LongTerm and ShortTerm.
         self.expire_mode = expire_mode
-        # The expiration timestamp.
+        # The expiration time.
         self.expire_timestamp = expire_timestamp
         # The parent resource type.
         self.parent_resource_type = parent_resource_type

@@ -78,23 +78,26 @@ class ListModelCardsResponseBodyData(DaraModel):
         meta: main_models.ListModelCardsResponseBodyDataMeta = None,
         model_name: str = None,
         pricing: Dict[str, Any] = None,
+        pricing_per_million_tokens: Dict[str, main_models.DataPricingPerMillionTokensValue] = None,
         provider: str = None,
         snapshots: List[Dict[str, Any]] = None,
         source: str = None,
     ):
-        # The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
+        # The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
         self.available_paths = available_paths
-        # The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.
+        # The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
         self.features = features
-        # The metadata container (meta) of the model card. Only the description member is declared in the API definition.
+        # The metadata container of the model card. The API definition in this document declares only the description member.
         self.meta = meta
         # The model name.
         self.model_name = model_name
-        # The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.
+        # The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
         self.pricing = pricing
+        # The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+        self.pricing_per_million_tokens = pricing_per_million_tokens
         # The model provider identifier corresponding to the model card.
         self.provider = provider
-        # The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
+        # The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
         self.snapshots = snapshots
         # The source identifier of the model card. The set of valid values is not declared in the API definition.
         self.source = source
@@ -106,6 +109,10 @@ class ListModelCardsResponseBodyData(DaraModel):
                     v1.validate()
         if self.meta:
             self.meta.validate()
+        if self.pricing_per_million_tokens:
+            for v1 in self.pricing_per_million_tokens.values():
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -128,6 +135,11 @@ class ListModelCardsResponseBodyData(DaraModel):
 
         if self.pricing is not None:
             result['pricing'] = self.pricing
+
+        result['pricingPerMillionTokens'] = {}
+        if self.pricing_per_million_tokens is not None:
+            for k1, v1 in self.pricing_per_million_tokens.items():
+                result['pricingPerMillionTokens'][k1] = v1.to_map() if v1 else None
 
         if self.provider is not None:
             result['provider'] = self.provider
@@ -160,6 +172,12 @@ class ListModelCardsResponseBodyData(DaraModel):
 
         if m.get('pricing') is not None:
             self.pricing = m.get('pricing')
+
+        self.pricing_per_million_tokens = {}
+        if m.get('pricingPerMillionTokens') is not None:
+            for k1, v1 in m.get('pricingPerMillionTokens').items():
+                temp_model = main_models.DataPricingPerMillionTokensValue()
+                self.pricing_per_million_tokens[k1] = temp_model.from_map(v1)
 
         if m.get('provider') is not None:
             self.provider = m.get('provider')
@@ -208,7 +226,7 @@ class ListModelCardsResponseBodyDataAvailablePaths(DaraModel):
     ):
         # The request path of the API.
         self.path = path
-        # The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.
+        # The type identifier of the available path record. The set of valid values is not declared in the API definition.
         self.type = type
 
     def validate(self):

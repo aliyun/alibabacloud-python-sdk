@@ -78,7 +78,7 @@ class ListConsumerAuthorizationRulesResponseBodyData(DaraModel):
         self.page_number = page_number
         # The page size.
         self.page_size = page_size
-        # The total number of items.
+        # The total number of entries.
         self.total_size = total_size
 
     def validate(self):
@@ -156,7 +156,7 @@ class ListConsumerAuthorizationRulesResponseBodyDataItems(DaraModel):
         self.deploy_status = deploy_status
         # The environment context.
         self.environment_info = environment_info
-        # The expiration mode. Valid values: LongTerm, ShortTerm.
+        # The expiration mode. Valid values: LongTerm and ShortTerm.
         self.expire_mode = expire_mode
         # The expiration status.
         self.expire_status = expire_status
