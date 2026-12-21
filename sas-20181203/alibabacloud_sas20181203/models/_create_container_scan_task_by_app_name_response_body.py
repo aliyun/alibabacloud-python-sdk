@@ -66,14 +66,14 @@ class CreateContainerScanTaskByAppNameResponseBodyData(DaraModel):
         task_id: str = None,
         total_count: int = None,
     ):
-        # Indicates whether you can continue to create scan tasks. Valid values:
+        # Specifies whether you can continue to create scan tasks. Valid values:
         # 
         # - **true**: You can continue to create scan tasks.
         # - **false**: You cannot continue to create scan tasks.
         self.can_create = can_create
-        # The timestamp when image information was collected. Unit: milliseconds.
+        # The timestamp when the image information was collected. Unit: milliseconds.
         self.collect_time = collect_time
-        # The timestamp when the scan task started running. Unit: milliseconds.
+        # The timestamp when the scan task started to run. Unit: milliseconds.
         self.exec_time = exec_time
         # The number of containers that have been scanned.
         self.finish_count = finish_count
@@ -81,21 +81,21 @@ class CreateContainerScanTaskByAppNameResponseBodyData(DaraModel):
         self.progress = progress
         # The execution result of the scan task. Valid values:
         # 
-        # - **SUCCESS**: The scan task was executed successfully.
+        # - **SUCCESS**: The scan task is executed successfully.
         # - **TASK_NOT_SUPPORT_REGION**: The image is in a region that does not support scanning.
         # 
-        # > For the regions that support image security scanning, see the table of supported regions after the response parameters table in this topic.
+        # > For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.
         self.result = result
         # The status of the scan task. Valid values:
         # 
-        # - **INIT**: Initializing.
-        # - **PRE_ANALYZER**: Pre-analyzing.
-        # - **SUCCESS**: Succeeded.
-        # - **FAIL**: Failed.
+        # - **INIT**: Initializing
+        # - **PRE_ANALYZER**: Pre-analyzing
+        # - **SUCCESS**: Succeeded
+        # - **FAIL**: Failed
         self.status = status
         # The ID of the scan task.
         self.task_id = task_id
-        # The total number of containers to scan.
+        # The total number of containers to be scanned.
         self.total_count = total_count
 
     def validate(self):

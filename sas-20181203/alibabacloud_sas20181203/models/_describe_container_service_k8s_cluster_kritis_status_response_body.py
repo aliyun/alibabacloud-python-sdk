@@ -11,7 +11,7 @@ class DescribeContainerServiceK8sClusterKritisStatusResponseBody(DaraModel):
         kritis_status: main_models.DescribeContainerServiceK8sClusterKritisStatusResponseBodyKritisStatus = None,
         request_id: str = None,
     ):
-        # The Kritis status information of the Container Service for Kubernetes cluster.
+        # The Kritis status information of the ACK cluster.
         self.kritis_status = kritis_status
         # The ID of the request.
         self.request_id = request_id

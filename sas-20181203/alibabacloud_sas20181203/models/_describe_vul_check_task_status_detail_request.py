@@ -14,8 +14,8 @@ class DescribeVulCheckTaskStatusDetailRequest(DaraModel):
         types: List[str] = None,
         uuid: str = None,
     ):
-        # The Alibaba Cloud account ID of the member accounts in the resource folder.
-        # >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+        # The ID of the Alibaba Cloud account to which the member accounts of the resource folder belong.
+        # > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
         self.resource_directory_account_id = resource_directory_account_id
         # The list of task IDs.
         self.task_ids = task_ids
@@ -23,7 +23,7 @@ class DescribeVulCheckTaskStatusDetailRequest(DaraModel):
         self.types = types
         # The UUID of the server to query.
         # 
-        # This parameter is required. If this parameter is not specified, the API returns HTTP 503 with the error code ServiceUnavailable.
+        # This parameter is required. If this parameter is not provided, the API returns HTTP 503 with the error code ServiceUnavailable.
         self.uuid = uuid
 
     def validate(self):

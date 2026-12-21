@@ -15,7 +15,7 @@ class GetCheckAiAnalysisRequest(DaraModel):
         # The ID of the check item.
         # > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain this parameter. This parameter is not required when Types includes only recommendation.
         self.check_id = check_id
-        # The list of analysis types. If this parameter is not specified or is empty, all types are returned.
+        # The list of analysis types. If this parameter is not specified or is left empty, all types are returned.
         self.types = types
 
     def validate(self):

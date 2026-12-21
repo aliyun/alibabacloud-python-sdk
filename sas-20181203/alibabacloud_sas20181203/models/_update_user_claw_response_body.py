@@ -49,7 +49,7 @@ class UpdateUserClawResponseBodyData(DaraModel):
         self,
         claw_id: str = None,
     ):
-        # The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal string without hyphens, formatted as a UUID.
+        # The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal UUID without hyphens.
         self.claw_id = claw_id
 
     def validate(self):

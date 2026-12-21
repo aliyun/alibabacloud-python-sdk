@@ -15,8 +15,8 @@ class GetOssBucketScanStatisticRequest(DaraModel):
         # The list of bucket names.
         self.bucket_name_list = bucket_name_list
         # The data source. Valid values:
-        # - **API**: API-based scan.
-        # - **OSS**: OSS-based scan.
+        # - **API**: API detection.
+        # - **OSS**: OSS detection.
         self.source = source
 
     def validate(self):

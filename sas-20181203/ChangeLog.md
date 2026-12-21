@@ -1,3 +1,11 @@
+2026-12-21 Version: 12.3.1
+- Update API GetObjectScanEvent: add response parameters Body.Data.DeepAnalyzeInfo.
+- Update API GetObjectScanEvent: add response parameters Body.Data.DeepAnalyzeStatus.
+- Update API GetOssBucketScanStatistic: add response parameters Body.Data.DeepAnalyzeCount.
+- Update API ListObjectScanEvent: add request parameters DeepAnalyzeStatus.
+- Update API ListObjectScanEvent: add response parameters Body.Data.$.DeepAnalyzeStatus.
+
+
 2026-12-17 Version: 12.3.0
 - Support API CreateFileDetectCustomEventName.
 - Support API DeleteFileDetectCustomEventName.

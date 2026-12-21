@@ -63816,6 +63816,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.deep_analyze_status):
+            query['DeepAnalyzeStatus'] = request.deep_analyze_status
         if not DaraCore.is_null(request.event_id):
             query['EventId'] = request.event_id
         if not DaraCore.is_null(request.event_name):
@@ -63874,6 +63876,8 @@ class Client(OpenApiClient):
             query['BucketName'] = request.bucket_name
         if not DaraCore.is_null(request.current_page):
             query['CurrentPage'] = request.current_page
+        if not DaraCore.is_null(request.deep_analyze_status):
+            query['DeepAnalyzeStatus'] = request.deep_analyze_status
         if not DaraCore.is_null(request.event_id):
             query['EventId'] = request.event_id
         if not DaraCore.is_null(request.event_name):

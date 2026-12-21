@@ -20,14 +20,14 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         uni_region_id: str = None,
         uuid: str = None,
     ):
-        # The username of the database account.
+        # The name of the database account.
         self.account_name = account_name
         # The password of the database account.
         self.account_password = account_password
         # Specifies whether the database is manually added by the user. Valid values:
         # 
-        # - **true**: The database is manually added.
-        # - **false**: The database is not manually added.
+        # - **true**: Yes.
+        # - **false**: No.
         self.database_add_by_user = database_add_by_user
         # The type of the database. Valid values:
         # 
@@ -40,22 +40,22 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         # The full backup policy. The value is in JSON format and contains the following fields:
         # 
         # - **start**: the start time of the backup.
-        # - **interval**: the interval between backups.
+        # - **interval**: the interval.
         # - **type**: the unit of the interval.
-        # - **days**: the days of the week on which backups are performed.
+        # - **days**: the days of the week on which the backup is executed.
         # 
         # This parameter is required.
         self.full_plan_shrink = full_plan_shrink
         # The incremental backup policy. The value is in JSON format and contains the following fields:
         # - **start**: the start time of the backup.
-        # - **interval**: the interval between backups.
+        # - **interval**: the interval.
         # - **type**: the unit of the interval.
-        # - **days**: the days of the week on which backups are performed.
+        # - **days**: the days of the week on which the backup is executed.
         # 
         # This parameter is required.
         self.inc_plan_shrink = inc_plan_shrink
         # The ID of the ECS instance.
-        # >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
+        # > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
         # 
         # This parameter is required.
         self.instance_id = instance_id
@@ -63,15 +63,15 @@ class CreateUniBackupPolicyShrinkRequest(DaraModel):
         # 
         # This parameter is required.
         self.policy_name = policy_name
-        # The number of days for which backup data is retained.
+        # The number of days for which backups are retained.
         # 
         # This parameter is required.
         self.retention = retention
-        # The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+        # The network bandwidth limit for backups. Unit: bytes.
         # 
         # This parameter is required.
         self.speed_limiter = speed_limiter
-        # The region in which the server protected by the backup policy resides.
+        # The region where the server protected by the backup policy resides.
         # 
         # This parameter is required.
         self.uni_region_id = uni_region_id

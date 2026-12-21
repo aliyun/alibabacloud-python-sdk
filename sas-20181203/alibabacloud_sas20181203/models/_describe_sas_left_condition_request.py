@@ -13,36 +13,36 @@ class DescribeSasLeftConditionRequest(DaraModel):
         source_ip: str = None,
     ):
         # The filter condition type. Valid values:
-        # - **region**: region
-        # - **assetType**: asset type
-        # - **tag**: asset tag
-        # - **clientStatus**: client status
-        # - **os**: operating system
-        # - **safeStatus**: security risk status (baseline check, vulnerability, and security alert)
-        # - **groupId**: asset group
-        # - **status**: ECS instance running status
+        # - **region**: Region.
+        # - **assetType**: Asset type.
+        # - **tag**: Asset tag.
+        # - **clientStatus**: Agent status.
+        # - **os**: Operating system.
+        # - **safeStatus**: Security risk status (baseline check, vulnerability, and security alert).
+        # - **groupId**: Asset group.
+        # - **status**: ECS instance running status.
         # 
         # This parameter is required.
         self.condition_type = condition_type
-        # The additional filter conditions. The value is a JSON string. Supported keys:
-        # - **assetType**: the asset type code.
-        # - **tag**: the asset tag ID.
-        # - **safeStatus**: the security risk type. Valid values: healthCheck (baseline check), vul (vulnerability), and suspicious (security alert).
-        # - **region**: the region ID.
-        # - **clientStatus**: the client status.
-        # - **groupId**: the asset group ID.
-        # - **os**: the operating system.
-        # - **remark**: the asset remark.
-        # - **status**: the ECS instance status.
-        # - **importentAssetName**: the asset importance.
-        # The assetType, tag, region, clientStatus, groupId, and os keys support multiple values separated by commas (,).
+        # The additional filter conditions. The value is a JSON-formatted string. Supported keys:
+        # - **assetType**: The asset type code.
+        # - **tag**: The asset tag ID.
+        # - **safeStatus**: The security risk type. Valid values: healthCheck (baseline check), vul (vulnerability), and suspicious (security alert).
+        # - **region**: The region ID.
+        # - **clientStatus**: The agent status.
+        # - **groupId**: The asset group ID.
+        # - **os**: The operating system.
+        # - **remark**: The asset remark.
+        # - **status**: The ECS instance status.
+        # - **importentAssetName**: The asset importance.
+        # The assetType, tag, region, clientStatus, groupId, and os parameters support multiple values, which are separated by commas (,).
         self.filter_conditions = filter_conditions
-        # The language type of the request and response. Default value: **zh**. Valid values:
+        # The language of the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese
         # - **en**: English
         self.lang = lang
-        # The source IP address of the request. You do not need to specify this parameter because the system automatically obtains it.
+        # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
         self.source_ip = source_ip
 
     def validate(self):

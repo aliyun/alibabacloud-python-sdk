@@ -15,7 +15,7 @@ class ListUnfinishedOnceTaskResponseBody(DaraModel):
     ):
         # The list of task details.
         self.once_tasks = once_tasks
-        # The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):
@@ -74,13 +74,13 @@ class ListUnfinishedOnceTaskResponseBodyOnceTasks(DaraModel):
     ):
         # The end time. The value is a UNIX timestamp in milliseconds.
         self.end_time = end_time
-        # Indicates whether the task is completed.
+        # Indicates whether the task is completed. Valid values:
         # - **0**: Not completed.
         # - **1**: Completed.
         self.finish = finish
         # The number of completed records.
         self.finish_count = finish_count
-        # The export progress percentage (%).
+        # The export progress in percentage.
         self.progress = progress
         # The task execution time. The value is a UNIX timestamp in milliseconds.
         self.real_run_time = real_run_time
@@ -98,19 +98,19 @@ class ListUnfinishedOnceTaskResponseBodyOnceTasks(DaraModel):
         self.status_text = status_text
         # The task target.
         self.target = target
-        # The scan object type. Valid values:
+        # The scanned object type. Valid values:
         # - **IMAGE_REPO**: Image repository.
         # - **IMAGE**: Image.
         self.target_type = target_type
         # The task ID.
         self.task_id = task_id
-        # The image scan information.
+        # The information related to the image scan.
         self.task_image_info = task_image_info
         # The task name.
         self.task_name = task_name
         # The task type.
         self.task_type = task_type
-        # The total count. This parameter takes effect during paged query with paging.
+        # The total count. This parameter takes effect during paging in a paged query.
         self.total_count = total_count
 
     def validate(self):
@@ -246,29 +246,29 @@ class ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo(DaraModel):
     ):
         # The application name.
         self.app_name = app_name
-        # The cluster ID.
+        # The ID of the cluster.
         self.cluster_id = cluster_id
-        # The cluster name. This parameter is required to query the instance list of a specific cluster under the service.
+        # The parameter required to query the list of instances in a cluster under the service.
         self.cluster_name = cluster_name
         # The image digest.
         self.digest = digest
         # The container image.
         self.image = image
-        # The node instance ID.
+        # The instance ID of the node.
         self.node_instance_id = node_instance_id
-        # The node IP address.
+        # The IP address of the node.
         self.node_ip = node_ip
-        # The node name.
+        # The name of the node.
         self.node_name = node_name
-        # The image pod information.
+        # The pod information of the image.
         self.pod = pod
-        # The region where the server image resides.
+        # The region where the server image is located.
         self.region_id = region_id
-        # The image repository ID.
+        # The ID of the image repository.
         self.repo_id = repo_id
-        # The image repository name.
+        # The name of the image repository.
         self.repo_name = repo_name
-        # The image namespace.
+        # The namespace of the image.
         self.repo_namespace = repo_namespace
         # The region ID of the image repository.
         self.repo_region_id = repo_region_id

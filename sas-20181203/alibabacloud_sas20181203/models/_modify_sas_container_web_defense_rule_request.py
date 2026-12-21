@@ -14,7 +14,7 @@ class ModifySasContainerWebDefenseRuleRequest(DaraModel):
         rule_id: int = None,
         rule_name: str = None,
     ):
-        # The list of defense paths for the rule.
+        # The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
         self.path_conf_dtolist = path_conf_dtolist
         # The rule ID.
         # 

@@ -10,7 +10,9 @@ class DataEndpointsValue(DaraModel):
         share_endpoint: str = None,
         vpc_endpoint: str = None,
     ):
+        # The shared public network access endpoint domain name, which is used to call the service API of the management center over the Internet.
         self.share_endpoint = share_endpoint
+        # The VPC internal network access endpoint domain name, which is used to call the service API of the management center from the VPC internal network. This endpoint is paired with the ShareEndpoint.
         self.vpc_endpoint = vpc_endpoint
 
     def validate(self):

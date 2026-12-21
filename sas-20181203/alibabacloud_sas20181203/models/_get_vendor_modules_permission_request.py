@@ -9,7 +9,7 @@ class GetVendorModulesPermissionRequest(DaraModel):
         self,
         vendor: str = None,
     ):
-        # The cloud vendor identifier. Required. The value is validated against the vendor enumeration in a case-insensitive manner. If the value is invalid, -101 (InvalidParameter) is returned. Valid values:
+        # The cloud provider identifier. Required. The value is validated against the provider enumeration in a case-insensitive manner. If the value is invalid, the error code -101 (InvalidParameter) is returned. Valid values:
         # - **ALIYUN**: Alibaba Cloud
         # - **OUT**: Off-cloud
         # - **IDC**: IDC
@@ -42,21 +42,21 @@ class GetVendorModulesPermissionRequest(DaraModel):
         # - **SASE_EDR**: SASE_EDR
         # - **ACS**: ACS
         # - **VOLCENGINE**: Volcengine
-        # - **RDS_CUSTOM**: RDS Custom
+        # - **RDS_CUSTOM**: Semi-managed RDS
         # - **google**: Google Cloud
-        # - **StateCloud**: China Telecom Cloud
+        # - **StateCloud**: e-Surfing Cloud
         # - **BaiduCloud**: Baidu AI Cloud
         # - **UCloud**: UCloud
         # - **KingsoftCloud**: Kingsoft Cloud
         # - **OracleCloud**: Oracle Cloud
         # - **ALIYUN_ENS**: Alibaba Cloud ENS
         # - **Dify**: Dify
-        # - **Bailian**: Model Studio
+        # - **Bailian**: Bailian
         # - **PAIAgent**: PAIAgent
         # - **VolcanoCloud**: VolcanoCloud
         # - **OpenClaw**: OpenClaw
         # - **AgentRun**: AgentRun
-        # Only vendors configured in the server-side permission configuration (for multi-cloud authorization scenarios) return permission data. For other valid values, Data is empty.
+        # Permission data is returned only for providers configured in the server-side permission configuration for multi-cloud authorization scenarios. For other valid values, the Data parameter is empty.
         # 
         # This parameter is required.
         self.vendor = vendor

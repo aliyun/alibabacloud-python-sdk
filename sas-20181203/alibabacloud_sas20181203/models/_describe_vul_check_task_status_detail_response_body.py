@@ -18,7 +18,7 @@ class DescribeVulCheckTaskStatusDetailResponseBody(DaraModel):
         self.request_id = request_id
         # The list of vulnerability task statuses for the server.
         self.task_statuses = task_statuses
-        # The total number of vulnerability subtasks for the server.
+        # The total number of vulnerability subtasks corresponding to the server.
         self.total_count = total_count
 
     def validate(self):
@@ -115,7 +115,7 @@ class DescribeVulCheckTaskStatusDetailResponseBodyTaskStatusesTaskStatusList(Dar
     ):
         # The failure code.
         self.code = code
-        # The check completion status. Valid values:
+        # The completion status of the check. Valid values:
         # 
         # - **0**: Unprocessed.
         # - **1**: Collecting.
@@ -124,10 +124,10 @@ class DescribeVulCheckTaskStatusDetailResponseBodyTaskStatusesTaskStatusList(Dar
         # - **4**: Completed.
         self.status = status
         # The vulnerability type. Valid values:
-        # - **cve**: Linux software vulnerability
-        # - **sys**: Windows system vulnerability
-        # - **cms**: Web-CMS vulnerability
-        # - **sca**: SCA vulnerability
+        # - **cve**: Linux software vulnerability.
+        # - **sys**: Windows system vulnerability.
+        # - **cms**: Web-CMS vulnerability.
+        # - **sca**: SCA vulnerability.
         self.type = type
 
     def validate(self):

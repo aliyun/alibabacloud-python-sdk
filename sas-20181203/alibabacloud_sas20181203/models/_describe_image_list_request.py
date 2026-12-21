@@ -12,15 +12,15 @@ class DescribeImageListRequest(DaraModel):
         repo_name: str = None,
         risk_status: str = None,
     ):
-        # The page number of the current page. Pages start from 1. Default value: 1.
+        # The page number of the page to return. Pages start from 1. Default value: 1.
         self.current_page = current_page
         # The number of entries to return on each page. Default value: 20.
         self.page_size = page_size
-        # The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.
+        # The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.
         self.repo_name = repo_name
         # The risk status of the image for exact match filtering. Valid values:
-        # - **YES**: Risks exist.
-        # - **NO**: No risks exist.
+        # - **YES**: The image has risks.
+        # - **NO**: The image has no risks.
         self.risk_status = risk_status
 
     def validate(self):

@@ -11,11 +11,11 @@ class ExportCspmAiReportRequest(DaraModel):
         idempotent_key: str = None,
         report_id: str = None,
     ):
-        # **Specifies whether to forcibly re-export.** Default value: `false`.
+        # Specifies whether to forcibly re-export the report. Default value: `false`.
         self.force = force
-        # **The idempotency key.**
+        # The idempotency key.
         self.idempotent_key = idempotent_key
-        # **The CSPM AI report task ID.**
+        # The task ID of the CSPM AI report.
         # 
         # This parameter is required.
         self.report_id = report_id

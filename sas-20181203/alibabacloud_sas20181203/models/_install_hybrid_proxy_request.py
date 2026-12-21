@@ -13,11 +13,17 @@ class InstallHybridProxyRequest(DaraModel):
         install_code: str = None,
         yundun_uuids: List[str] = None,
     ):
-        # The cluster name.
+        # The name of the cluster.
+        # 
+        # This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
         self.cluster_name = cluster_name
-        # The installation code.
+        # The client installation code.
+        # 
+        # This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
         self.install_code = install_code
-        # The UUIDs of the proxy servers.
+        # The list of UUIDs for the proxy machines.
+        # 
+        # This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
         self.yundun_uuids = yundun_uuids
 
     def validate(self):

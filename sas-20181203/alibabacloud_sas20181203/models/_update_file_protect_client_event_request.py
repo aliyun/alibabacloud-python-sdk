@@ -30,11 +30,11 @@ class UpdateFileProtectClientEventRequest(DaraModel):
     ):
         # The list of alert notification levels.
         self.alert_levels = alert_levels
-        # The timestamp of the end time.
+        # The end time. The value is a UNIX timestamp.
         self.end_time = end_time
         # The list of excluded event IDs.
         self.exclude_id_list = exclude_id_list
-        # The file path.
+        # The path of the file.
         self.file_path = file_path
         # The list of event IDs.
         self.id_list = id_list
@@ -47,6 +47,7 @@ class UpdateFileProtectClientEventRequest(DaraModel):
         # The internal IP address.
         self.intranet_ip = intranet_ip
         # The new status. Valid values:
+        # 
         # - **0**: Unhandled.
         # - **1**: Handled.
         # - **2**: Whitelisted.
@@ -55,9 +56,11 @@ class UpdateFileProtectClientEventRequest(DaraModel):
         self.new_status = new_status
         # The type of the current operation.
         self.operation = operation
-        # The process path.
+        # The path of the process.
         self.proc_path = proc_path
-        # The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+        # The remark.
+        # 
+        # This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
         self.remark = remark
         # The name of the rule.
         self.rule_name = rule_name

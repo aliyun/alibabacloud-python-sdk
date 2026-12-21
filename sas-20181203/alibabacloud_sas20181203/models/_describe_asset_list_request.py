@@ -13,9 +13,9 @@ class DescribeAssetListRequest(DaraModel):
         page_size: int = None,
         source_ip: str = None,
     ):
-        # The page number of the current page. Pages start from 1. Default value: 1.
+        # The page number of the current page. Pages start from page 1. Default value: 1.
         self.current_page = current_page
-        # The advanced filter conditions. The value is a JSON string. Supported keys: **assetType** (the machine_type encoding of the asset type, multiple values separated by commas), **tag** (the tag ID, multiple values separated by commas), **safeStatus** (healthCheck for baseline risks, vul for vulnerabilities, or suspicious for alerts, used to filter risky assets), **region** (the region, multiple values separated by commas), **clientStatus** (online, offline, or pause, multiple values separated by commas), **groupId** (the group ID, multiple values separated by commas), **os** (linux or windows, multiple values separated by commas), **remark** (fuzzy match for public or private IP addresses or instance names), **status** (the running status of the instance, such as Running), and **importentAssetName** (the enumeration constant name for importance: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).
+        # The advanced filter conditions. The value is a JSON string. Supported keys: **assetType** (the asset type, which is the machine_type code. Separate multiple values with commas), **tag** (the tag ID. Separate multiple values with commas), **safeStatus** (healthCheck=baseline/vul=vulnerability/suspicious=alert. Filters risky assets), **region** (the region. Separate multiple values with commas), **clientStatus** (online/offline/pause. Separate multiple values with commas), **groupId** (the group ID. Separate multiple values with commas), **os** (linux/windows. Separate multiple values with commas), **remark** (the public IP, private IP, or instance name for fuzzy match), **status** (the running status of the instance, such as Running), and **importentAssetName** (the importance enumeration constant name: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).
         self.filter_conditions = filter_conditions
         # The language of the request and response. Default value: **zh**. Valid values:
         # 

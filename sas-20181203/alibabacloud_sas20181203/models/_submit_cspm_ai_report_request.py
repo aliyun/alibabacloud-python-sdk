@@ -33,13 +33,13 @@ class SubmitCspmAiReportRequest(DaraModel):
         # 
         # This parameter is required.
         self.mode = mode
-        # The report name. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
+        # The name of the report. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
         self.report_name = report_name
         # The start time of the statistical scope for the report data. The value is a UNIX timestamp in milliseconds. This parameter is required and must be earlier than the value of EndTime. Otherwise, the system returns InvalidParam. This parameter is used to filter historical check data within the specified time range.
         self.start_time = start_time
         # The reserved parameter. The server in the current version does not consume this parameter. Specifying this parameter does not take effect.
         self.task_id = task_id
-        # The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative values:
+        # The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative valid values:
         # - **ALIYUN**: Alibaba Cloud
         # - **TENCENT**: Tencent Cloud
         # - **HUAWEICLOUD**: Huawei Cloud

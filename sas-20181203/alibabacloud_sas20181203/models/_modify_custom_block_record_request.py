@@ -17,7 +17,7 @@ class ModifyCustomBlockRecordRequest(DaraModel):
         # 
         # This parameter is required.
         self.block_ip = block_ip
-        # The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:
+        # The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
         # - **in**: Inbound.
         # - **out**: Outbound.
         # 

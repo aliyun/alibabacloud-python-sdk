@@ -10,15 +10,9 @@ class DescribeQuaraFileDownloadInfoRequest(DaraModel):
         from_: str = None,
         quara_file_id: int = None,
     ):
-        # The identifier of the request source. Set the value to sas.
+        # The source identifier of the request. Set the value to sas.
         self.from_ = from_
-        # The ID of the quarantined file.
-        # 
-        # > If you do not specify this parameter, calling the RollbackSuspEventQuaraFile operation does not cancel the quarantine of the file in the quarantine box, which means the call does not take effect. Call the [DescribeSuspEventQuaraFiles](~~DescribeSuspEventQuaraFiles~~) operation to obtain the quarantined file ID (the value of the Id parameter).
-        # 
-        # QuaraFileId depends on the following prerequisite chain: (1) The SAS Agent must be installed on the ECS instance and be online. (2) The Agent must detect a malicious file and generate a security alert. (3) The alert must be quarantined by calling the HandleSecurityEvents operation (OperationCode=quara). (4) Call the DescribeSuspEventQuaraFiles operation to obtain the QuaraFileId.
-        # 
-        # Note: This parameter is actually required. If it is not provided, the API returns error code -101 (400) with the message "The ID of the file to be rolled back is not provided".
+        # The ID of the quarantined file. If you do not specify this parameter, calling the RollbackSuspEventQuaraFile operation does not cancel the quarantine of the file in the quarantine box, which means the call does not take effect. You can call the [DescribeSuspEventQuaraFiles](~~DescribeSuspEventQuaraFiles~~) operation to obtain the ID of the quarantined file, which is the value of the Id parameter. The QuaraFileId parameter depends on the following prerequisites: (1) The Security Center agent is installed on the ECS instance and is online. (2) The agent detects a malicious file and generates a security alert. (3) The alert is quarantined by calling the HandleSecurityEvents operation with the OperationCode parameter set to quara. (4) The QuaraFileId is obtained by calling the DescribeSuspEventQuaraFiles operation. Note: This parameter is actually required. If it is not provided, the API returns error code -101 (400) with the message "The ID of the file to roll back is not provided."
         self.quara_file_id = quara_file_id
 
     def validate(self):

@@ -17,7 +17,7 @@ class ListFileDetectCustomRuleRequest(DaraModel):
         source: str = None,
         status: int = None,
     ):
-        # The current page number. Default value: 1.
+        # The page number. Default value: 1.
         self.current_page = current_page
         # The name of the threat tag.
         self.event_name = event_name
@@ -27,22 +27,22 @@ class ListFileDetectCustomRuleRequest(DaraModel):
         self.page_size = page_size
         # The risk level. Valid values:
         # 
-        # - **high**: High-risk.
+        # - **high**: high risk
         # 
-        # - **medium**: Medium-risk.
+        # - **medium**: medium risk
         # 
-        # - **low**: Low-risk.
+        # - **low**: low risk
         self.risk_level = risk_level
         # The product type for which the rule takes effect. Valid values:
-        # - **OSS**: Object Storage Service (OSS) file detection.
-        # - **NAS**: File Storage NAS file detection.
-        # If this parameter is not specified, rules are not filtered by product.
+        # - **OSS**: Object Storage Service (OSS) file detection
+        # - **NAS**: File Storage NAS file detection
+        # If you do not specify this parameter, the rules are not filtered by product type.
         self.source = source
         # The enabling status. Valid values:
         # 
-        # - **0**: Disabled.
+        # - **0**: disabled
         # 
-        # - **1**: Enabled.
+        # - **1**: enabled
         self.status = status
 
     def validate(self):

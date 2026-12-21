@@ -3829,6 +3829,7 @@ from ._get_module_config_status_response_body import GetModuleConfigStatusRespon
 from ._get_module_config_status_response_body import GetModuleConfigStatusResponseBodyData
 from ._get_module_trial_auth_info_response_body import GetModuleTrialAuthInfoResponseBodyDataTrialRecordList
 from ._get_module_trial_auth_info_response_body import GetModuleTrialAuthInfoResponseBodyData
+from ._get_object_scan_event_response_body import GetObjectScanEventResponseBodyDataDeepAnalyzeInfo
 from ._get_object_scan_event_response_body import GetObjectScanEventResponseBodyDataDetails
 from ._get_object_scan_event_response_body import GetObjectScanEventResponseBodyData
 from ._get_once_task_result_info_response_body import GetOnceTaskResultInfoResponseBodyTaskInfo
@@ -8134,6 +8135,7 @@ __all__ = [
     GetModuleConfigStatusResponseBodyData,
     GetModuleTrialAuthInfoResponseBodyDataTrialRecordList,
     GetModuleTrialAuthInfoResponseBodyData,
+    GetObjectScanEventResponseBodyDataDeepAnalyzeInfo,
     GetObjectScanEventResponseBodyDataDetails,
     GetObjectScanEventResponseBodyData,
     GetOnceTaskResultInfoResponseBodyTaskInfo,

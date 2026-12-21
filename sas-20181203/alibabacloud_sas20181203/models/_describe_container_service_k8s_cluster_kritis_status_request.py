@@ -12,6 +12,7 @@ class DescribeContainerServiceK8sClusterKritisStatusRequest(DaraModel):
         source_ip: str = None,
     ):
         # The cluster ID.
+        # > Note: This parameter is actually required. If it is not provided, the operation returns InvalidParam (HTTP 400) with the error message The parameter ClusterId should not be empty.
         self.cluster_id = cluster_id
         self.resource_owner_id = resource_owner_id
         # The source IP address.

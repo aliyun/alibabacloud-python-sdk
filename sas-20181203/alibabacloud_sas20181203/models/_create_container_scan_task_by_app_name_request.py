@@ -11,7 +11,7 @@ class CreateContainerScanTaskByAppNameRequest(DaraModel):
         cluster_id: str = None,
         lang: str = None,
     ):
-        # The container application names.
+        # The names of the container applications.
         self.app_names = app_names
         # The cluster ID.
         self.cluster_id = cluster_id

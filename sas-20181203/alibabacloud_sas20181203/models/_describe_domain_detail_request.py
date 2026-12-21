@@ -12,11 +12,11 @@ class DescribeDomainDetailRequest(DaraModel):
     ):
         # The domain name or website name to query.
         # 
-        # > Fuzzy search is not supported. You must enter the complete domain name or website name.
+        # > Fuzzy match is not supported. You must enter the complete domain name or website name.
         # 
         # This parameter is required.
         self.domain_name = domain_name
-        # The source IP address.
+        # The IP address of the access source.
         self.source_ip = source_ip
 
     def validate(self):

@@ -12,17 +12,17 @@ class ModifyModuleConfigRequest(DaraModel):
         source_ip: str = None,
         uuid_list: str = None,
     ):
-        # The name of the configuration item. This is a legacy Server Guard parameter. The current implementation does not differentiate configuration items by this parameter.
+        # The configuration item name. This is a legacy parameter of Server Guard. The current implementation does not distinguish configuration items by this parameter.
         # 
         # This parameter is required.
         self.config_name = config_name
-        # The name of the module. This is a legacy Server Guard parameter. The current implementation does not differentiate modules by this parameter.
+        # The module name. This is a legacy parameter of Server Guard. The current implementation does not distinguish modules by this parameter.
         # 
         # This parameter is required.
         self.module_name = module_name
         # The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
         self.source_ip = source_ip
-        # The list of server UUIDs for which you want to enable the configuration. The value is a string in JSON array format. The scheduled webshell scan feature is enabled for the assets in the list and disabled for all other assets within the account. If the format is invalid, the list_102 (Invalid server list) error is returned.
+        # The list of server UUIDs for which you want to enable the configuration. The value is a string in the JSON array format. The scheduled Webshell scan switch is enabled for the assets in the list and disabled for the remaining assets under the account. If the format is invalid, the list_102 (server list error) error code is returned.
         self.uuid_list = uuid_list
 
     def validate(self):

@@ -10,12 +10,11 @@ class GetObjectScanEventRequest(DaraModel):
         event_id: str = None,
         lang: str = None,
     ):
-        # The ID of the alert event.
+        # The event ID.
         self.event_id = event_id
-        # The language of the content in the request and response. Default value: **zh**. Valid values:
+        # Specifies the language for the request and response. Default value: **zh**. Valid values:
         # 
         # - **zh**: Chinese.
-        # 
         # - **en**: English.
         self.lang = lang
 
