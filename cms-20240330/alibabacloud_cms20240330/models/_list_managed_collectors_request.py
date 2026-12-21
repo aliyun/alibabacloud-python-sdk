@@ -13,15 +13,15 @@ class ListManagedCollectorsRequest(DaraModel):
         status: str = None,
         vpc_id: str = None,
     ):
-        # The maximum number of instances to return per page. Default value: 20. A value of 0 indicates the default value. A value greater than 100 is treated as 100.
+        # The maximum number of instances to return on the current page. Default value: 20. A value of 0 specifies the default value. A value greater than 100 is processed as 100.
         self.max_results = max_results
-        # Filters instances by name. If you omit this parameter, instances are not filtered by name.
+        # Filters instances by name. If this parameter is omitted, instances are not filtered by name.
         self.name = name
-        # The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.
+        # The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.
         self.next_token = next_token
-        # The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. A status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+        # The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
         self.status = status
-        # The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+        # The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
         self.vpc_id = vpc_id
 
     def validate(self):

@@ -18,7 +18,7 @@ class GetEntityPortraitGraphResponseBody(DaraModel):
     ):
         # The edges between facts. These edges connect only the nodes returned in the current request.
         self.edges = edges
-        # The maximum number of nodes actually returned in the current request.
+        # The actual maximum number of nodes returned in the current request.
         self.limit = limit
         # The fact nodes.
         self.nodes = nodes
@@ -106,11 +106,11 @@ class GetEntityPortraitGraphResponseBodyNodes(DaraModel):
     ):
         # The context.
         self.context = context
-        # The time when the fact was written. This value is null if the write time is not available.
+        # The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.
         self.created_at = created_at
         # The entities.
         self.entities = entities
-        # The event date of the fact. This value is null if the event date is not available.
+        # The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.
         self.event_date = event_date
         # The fact type. This value is null if the node does not have a type.
         self.fact_type = fact_type
@@ -118,7 +118,7 @@ class GetEntityPortraitGraphResponseBodyNodes(DaraModel):
         self.id = id
         # The node label.
         self.label = label
-        # The time when the fact was mentioned. This value is null if the mentioned time is not available.
+        # The time when the fact was mentioned. This value is null if the mention time is not available.
         self.mentioned_at = mentioned_at
         # The time when the fact occurrence ended. This value is null if the end time is not available.
         self.occurred_end = occurred_end

@@ -17,7 +17,7 @@ class QueryEntityPortraitResponseBody(DaraModel):
     ):
         # The evidence.
         self.items = items
-        # The raw evidence chunks. This field is empty if need_raw_evidence is set to false.
+        # The raw evidence chunks. This field is empty if needRawEvidence is set to false.
         self.raw_chunks = raw_chunks
         # The source facts corresponding to the evidence.
         self.source_facts = source_facts
@@ -90,7 +90,7 @@ class QueryEntityPortraitResponseBodyItems(DaraModel):
         self.tags = tags
         # The evidence text.
         self.text = text
-        # The fact timestamp. This value is null if the evidence has no timestamp.
+        # The fact time in ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the evidence has no time.
         self.timestamp = timestamp
 
     def validate(self):

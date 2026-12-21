@@ -515,11 +515,11 @@ class CreateDataPipelineRequestProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
         self.license_key = license_key
         # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        # The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -837,9 +837,9 @@ class CreateDataPipelineRequestProcessorsConfigRules(DaraModel):
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the prefix to retain.
+        # The length of the retained prefix.
         self.keep_prefix = keep_prefix
-        # The length of the suffix to retain.
+        # The length of the retained suffix.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys
@@ -980,7 +980,7 @@ class CreateDataPipelineRequestOutputs(DaraModel):
         name: str = None,
         processors: List[main_models.CreateDataPipelineRequestOutputsProcessors] = None,
     ):
-        # The name of the output.
+        # The output name.
         self.name = name
         # The branch processors.
         self.processors = processors
@@ -1228,11 +1228,11 @@ class CreateDataPipelineRequestOutputsProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
         self.license_key = license_key
         # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        # The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -1550,9 +1550,9 @@ class CreateDataPipelineRequestOutputsProcessorsConfigRules(DaraModel):
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the prefix to retain.
+        # The length of the retained prefix.
         self.keep_prefix = keep_prefix
-        # The length of the suffix to retain.
+        # The length of the retained suffix.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys

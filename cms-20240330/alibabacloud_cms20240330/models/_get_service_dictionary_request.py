@@ -14,7 +14,7 @@ class GetServiceDictionaryRequest(DaraModel):
     ):
         # The metadata dictionary codes to query. The key of the object is the application ID (PID), and the value is a list of dictionary code strings to query for the application.
         self.meta_keys = meta_keys
-        # The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL), and `api` (API).
+        # The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL statement), and `api` (API operation).
         # 
         # This parameter is required.
         self.meta_type = meta_type

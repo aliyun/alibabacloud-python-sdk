@@ -24,39 +24,38 @@ class CountAlertHistoriesByFieldsShrinkRequest(DaraModel):
         status: str = None,
         workspace: str = None,
     ):
-        # The ID of the alert rule used to filter the alert history.
+        # The ID of the alert rule used to filter alert history records.
         self.alert_rule_id = alert_rule_id
-        # The business source, such as CI--CloudInsight.
+        # The business source, such as CI for CloudInsight.
         self.biz_source = biz_source
         # The keyword in the display name of the alert rule.
         self.display_name_key_word = display_name_key_word
         # The names of the fields used for aggregation. Supported fields:
         # maxLevel, latestLevel, bizSource, status, and workspace.
         self.field_list_shrink = field_list_shrink
-        # The unique identifier of the alert object.
+        # The unique identifier of the alerted object.
         self.instance_key = instance_key
         # The label filter conditions.
         self.label_filter_shrink = label_filter_shrink
-        # The latest alert level of the alert record.
+        # The latest alert level of the alert history records.
         self.latest_level = latest_level
-        # The maximum alert level of the alert record.
+        # The maximum alert level of the alert history records.
         self.max_level = max_level
-        # Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.
+        # The notification filter used to filter the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
         self.notification_filter_shrink = notification_filter_shrink
-        # Specifies whether to filter the alert history by the global monitoring scope. Valid values:
-        # - true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.
-        # - false: Filters by instance. You must also specify observeResourceInstanceId.
-        # You must explicitly specify this parameter when specifying an instance ID.
+        # Specifies whether to filter alert history records based on the global monitoring scope. Valid values:
+        # - true: Counts only alert history records within the global monitoring scope and ignores observeResourceInstanceId.
+        # - false: Filters by instance. You must also specify observeResourceInstanceId. When you specify an instance ID, you must explicitly pass this parameter.
         self.observe_resource_global_scope = observe_resource_global_scope
-        # The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
+        # The IDs of the resource instances used to filter alert history records. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the records are filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
         self.observe_resource_instance_id = observe_resource_instance_id
-        # The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.
+        # The type of the observable resource used to filter alert history records. For example, apm.service indicates the application monitoring service.
         self.observe_resource_type = observe_resource_type
-        # The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.
+        # The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is 30 days ago.
         self.start_time_from = start_time_from
-        # The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+        # The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.
         self.start_time_to = start_time_to
-        # The status used to filter the alert history.
+        # The status used to filter alert history records.
         self.status = status
         # The name of the workspace.
         self.workspace = workspace

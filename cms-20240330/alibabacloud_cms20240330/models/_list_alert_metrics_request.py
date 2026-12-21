@@ -20,7 +20,7 @@ class ListAlertMetricsRequest(DaraModel):
         self.group = group
         # Specifies whether to include detail fields such as exprTemplate, params, and filters.
         self.include_details = include_details
-        # Specifies the language for the alert metric text. If you pass `en` (case-insensitive), English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
+        # Specifies the language for the alert metric text. If you pass `en` (case-insensitive), the English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
         self.lang = lang
         # The maximum number of results to return.
         self.max_results = max_results

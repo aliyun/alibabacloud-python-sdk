@@ -93,7 +93,7 @@ class ListWorkspaceAddonReleasesResponseBodyReleases(DaraModel):
         self.entity_queries = entity_queries
         # The environment type to which this release belongs, which is the same as the envType in the request.
         self.env_type = env_type
-        # The ID of the integration policy used to install this release.
+        # The ID of the access policy used to install this release.
         self.policy_id = policy_id
         # The region where the release resides, which is the same as the endpoint region of this request.
         self.region_id = region_id
@@ -101,7 +101,7 @@ class ListWorkspaceAddonReleasesResponseBodyReleases(DaraModel):
         self.release_id = release_id
         # The name of the add-on release.
         self.release_name = release_name
-        # The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
+        # The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
         self.status = status
         # The storage instances associated with this release.
         self.storages = storages
@@ -294,11 +294,11 @@ class ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus(DaraModel):
         self.instance_id = instance_id
         # The public network access endpoint of the storage instance.
         self.inter_url = inter_url
-        # The internal network access endpoint of the storage instance.
+        # The internal access endpoint of the storage instance.
         self.intra_url = intra_url
         # The name of the storage status record.
         self.name = name
-        # The actual project to which data is written.
+        # The project to which data is actually written.
         self.project = project
         # The name of the Prometheus metric store. This field is empty for non-Prometheus storage.
         self.prom_metric_store = prom_metric_store
@@ -520,9 +520,9 @@ class ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries(DaraModel):
         entity_type: str = None,
         spl: str = None,
     ):
-        # The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+        # The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
         self.entity_type = entity_type
-        # The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
+        # The SPL query for this entity type. Filter conditions are retained in this statement.
         self.spl = spl
 
     def validate(self):

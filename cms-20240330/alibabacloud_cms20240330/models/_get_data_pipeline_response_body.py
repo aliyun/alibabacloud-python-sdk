@@ -63,7 +63,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
+        # The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
@@ -91,7 +91,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         # 
         # This parameter is required.
         self.signal_type = signal_type
-        # The output destinations.
+        # The output destination.
         # 
         # This parameter is required.
         self.sinks = sinks
@@ -105,7 +105,7 @@ class GetDataPipelineResponseBodyPipeline(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
+        # The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -502,7 +502,7 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfig(DaraModel):
         self.projections = projections
         # The data masking rule list.
         self.rules = rules
-        # The effective scope of the pipeline processing.
+        # The effective scope of pipeline processing.
         self.scope = scope
         # The SPL script.
         self.script = script
@@ -634,11 +634,11 @@ class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
         self.license_key = license_key
         # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -1347,11 +1347,11 @@ class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraModel
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
         self.license_key = license_key
         # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace

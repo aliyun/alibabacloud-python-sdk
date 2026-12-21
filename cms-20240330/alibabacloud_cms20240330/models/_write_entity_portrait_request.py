@@ -24,19 +24,19 @@ class WriteEntityPortraitRequest(DaraModel):
         # 
         # This parameter is required.
         self.dimension = dimension
-        # The stable name of the architecture document within the dimension. This parameter is required for arch and a 422 error is returned if it is missing. This parameter is ignored when inspection is passed.
+        # The stable name of the architecture document within the dimension. This parameter is required for arch and returns a 422 error if missing. This parameter is ignored when inspection is passed.
         self.doc_slug = doc_slug
         # The material type. inspection indicates inspection raw text, and arch indicates architecture documents.
         # 
         # This parameter is required.
         self.kind = kind
-        # The inspection time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.
+        # The inspection occurrence time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.
         self.occurred_at = occurred_at
         # The source of the architecture document, such as gitops, wiki, or manual. This parameter is used only for arch. Default value: manual. This parameter is ignored when inspection is passed.
         self.source = source
-        # Retained for compatibility. Architecture fact extraction is always completed before the call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet completed.
+        # Retained for compatibility. Architecture fact extraction is always completed before this call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet fully written.
         self.sync_ingest = sync_ingest
-        # The architecture document title. This parameter is used only for arch and is ignored when inspection is passed.
+        # The title of the architecture document. This parameter is used only for arch and is ignored when inspection is passed.
         self.title = title
 
     def validate(self):

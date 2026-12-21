@@ -533,7 +533,7 @@ class PreviewDataPipelineRequestProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
         self.license_key = license_key
         # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
@@ -855,9 +855,9 @@ class PreviewDataPipelineRequestProcessorsConfigRules(DaraModel):
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the retained prefix.
+        # The length of the prefix to retain.
         self.keep_prefix = keep_prefix
-        # The length of the retained suffix.
+        # The length of the suffix to retain.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys
@@ -865,7 +865,7 @@ class PreviewDataPipelineRequestProcessorsConfigRules(DaraModel):
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive types.
+        # The built-in sensitive data types.
         self.types = types
 
     def validate(self):
@@ -1246,7 +1246,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
         self.license_key = license_key
         # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
@@ -1568,9 +1568,9 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigRules(DaraModel):
         mode: str = None,
         types: List[str] = None,
     ):
-        # The length of the retained prefix.
+        # The length of the prefix to retain.
         self.keep_prefix = keep_prefix
-        # The length of the retained suffix.
+        # The length of the suffix to retain.
         self.keep_suffix = keep_suffix
         # The sensitive keywords.
         self.keys = keys
@@ -1578,7 +1578,7 @@ class PreviewDataPipelineRequestOutputsProcessorsConfigRules(DaraModel):
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive types.
+        # The built-in sensitive data types.
         self.types = types
 
     def validate(self):

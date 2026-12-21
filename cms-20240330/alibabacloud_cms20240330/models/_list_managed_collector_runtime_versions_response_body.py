@@ -15,13 +15,13 @@ class ListManagedCollectorRuntimeVersionsResponseBody(DaraModel):
         next_token: str = None,
         request_id: str = None,
     ):
-        # The query results on the current page. To query the next page, use the nextToken value in the response.
+        # The query results on the current page. To query the next page, use the nextToken value returned in the response.
         self.items = items
         # The actual page size used. If this parameter is omitted or set to 0, the default value 20 is used. The maximum value is 100.
         self.max_results = max_results
-        # An empty value indicates that no more pages are available.
+        # The pagination token for the next page. An empty value indicates that no more pages are available.
         self.next_token = next_token
-        # The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
+        # The unique identifier of the request. You can use this ID to locate the request on the server and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -78,13 +78,13 @@ class ListManagedCollectorRuntimeVersionsResponseBodyItems(DaraModel):
         example_yaml: str = None,
         recommended: bool = None,
     ):
-        # The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
+        # The open-source version number of the Collector. The available values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
         self.collector_version = collector_version
         # The list of component names supported by the current Collector version.
         self.components = components
-        # The initial native YAML example for this version. Before creating an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
+        # The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
         self.example_yaml = example_yaml
-        # Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates other available versions.
+        # Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates that the version is available but not recommended.
         self.recommended = recommended
 
     def validate(self):

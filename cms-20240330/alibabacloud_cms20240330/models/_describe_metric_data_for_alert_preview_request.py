@@ -49,7 +49,7 @@ class DescribeMetricDataForAlertPreviewRequest(DaraModel):
         self.query_index = query_index
         # The start timestamp of the query.
         self.start_time = start_time
-        # The playback threshold.
+        # The replay threshold.
         self.threshold = threshold
         # The workspace.
         self.workspace = workspace

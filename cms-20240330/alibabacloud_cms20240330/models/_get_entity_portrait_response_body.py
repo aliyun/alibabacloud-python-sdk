@@ -15,11 +15,11 @@ class GetEntityPortraitResponseBody(DaraModel):
         sections: List[main_models.GetEntityPortraitResponseBodySections] = None,
         workspace: str = None,
     ):
-        # The entity identifier.
+        # The entity ID.
         self.entity_id = entity_id
         # The entity type.
         self.entity_type = entity_type
-        # The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.
+        # The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.
         self.sections = sections
         # The workspace.
         self.workspace = workspace
@@ -88,34 +88,29 @@ class GetEntityPortraitResponseBodySections(DaraModel):
         tags: List[str] = None,
         unconsolidated_updates: List[str] = None,
     ):
-        # The profile content, which is the same text as the context.
+        # The main profile text, which is identical to the context.
         self.content = content
-        # The profile context after extraction and summarization. This is an empty string if the summary has not been generated.
+        # The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.
         self.context = context
-        # The dimension identifier.
+        # The dimension ID.
         self.dimension = dimension
-        # The extraction progress. Valid values:
-        # - none: No original architecture text is available.
-        # - pending: The original text is saved, but fact extraction is not complete.
-        # - extracting: Facts are extracted, but the summary is not up to date.
-        # - ready: The summary is up to date.
-        # - failed: The most recent summary refresh failed.
+        # The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).
         self.extraction_status = extraction_status
-        # The fact types read for this dimension.
+        # The types of facts read for this dimension.
         self.fact_types = fact_types
-        # Specifies whether the profile is stale.
+        # Indicates whether the profile is stale.
         self.is_stale = is_stale
-        # The memory watermark read by the profile. This is null if the profile has not been refreshed.
+        # The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.
         self.last_memory_seen_at = last_memory_seen_at
-        # The time of the last refresh. This is null if the profile has not been refreshed.
+        # The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.
         self.last_refreshed_at = last_refreshed_at
         # The dimension name.
         self.name = name
-        # Specifies whether the profile refresh is paused.
+        # Indicates whether the profile refresh is paused.
         self.refresh_paused = refresh_paused
-        # The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+        # The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
         self.source_documents = source_documents
-        # The structured output. This is null if no structured results are available.
+        # The structured output. If no structured result is available, this parameter is null.
         self.structured_output = structured_output
         # The mental model tags, such as layer:arch and dim:security.
         self.tags = tags
@@ -236,13 +231,13 @@ class GetEntityPortraitResponseBodySectionsSourceDocuments(DaraModel):
         source: str = None,
         title: str = None,
     ):
-        # The original architecture text at the time of writing.
+        # The original text of the architecture document at the time of writing.
         self.content = content
         # The stable name of the architecture document within the dimension.
         self.doc_slug = doc_slug
-        # The source of the architecture document. This is null if no source is provided.
+        # The source of the architecture document. If no source is provided, this parameter is null.
         self.source = source
-        # The title of the architecture document. This is null if no title is provided.
+        # The title of the architecture document. If no title is provided, this parameter is null.
         self.title = title
 
     def validate(self):

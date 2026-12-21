@@ -17,7 +17,7 @@ class ListArtifactsResponseBody(DaraModel):
     ):
         # The list of artifacts returned by this query.
         self.artifacts = artifacts
-        # The maximum number of results used in this paging query.
+        # The maximum number of results used in this paged query.
         self.max_results = max_results
         # The token used to query the next page.
         self.next_token = next_token
@@ -80,7 +80,7 @@ class ListArtifactsResponseBodyArtifacts(DaraModel):
     ):
         # Indicates whether the artifact entry is a directory.
         self.is_directory = is_directory
-        # The last modification time of the current artifact entry.
+        # The last modified time of the current artifact entry.
         self.last_modified = last_modified
         # The path of the current artifact entry.
         self.path = path

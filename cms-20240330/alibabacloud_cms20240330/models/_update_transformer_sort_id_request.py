@@ -10,7 +10,7 @@ class UpdateTransformerSortIdRequest(DaraModel):
         sort_id: int = None,
         workspace: str = None,
     ):
-        # The execution sort order.
+        # The execution sort ID.
         self.sort_id = sort_id
         # The name of the workspace.
         self.workspace = workspace

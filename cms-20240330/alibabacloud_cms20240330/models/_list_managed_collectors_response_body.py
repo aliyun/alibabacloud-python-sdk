@@ -17,11 +17,11 @@ class ListManagedCollectorsResponseBody(DaraModel):
     ):
         # The query results on the current page. To query the next page, use the nextToken value in the response.
         self.items = items
-        # The actual page size used. If omitted or set to 0, the default value 20 is used. The maximum value is 100.
+        # The actual page size used. If omitted or set to 0, the default value is 20. The maximum value is 100.
         self.max_results = max_results
-        # The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.
+        # The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.
         self.next_token = next_token
-        # The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.
+        # The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):
@@ -88,33 +88,33 @@ class ListManagedCollectorsResponseBodyItems(DaraModel):
         vpc_id: str = None,
         workspace: str = None,
     ):
-        # Indicates whether the current active configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
+        # Indicates whether the current effective configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
         self.arms_export_enabled = arms_export_enabled
-        # The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+        # The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
         self.collector_id = collector_id
-        # The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
+        # The open-source version number of the collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
         self.collector_version = collector_version
-        # The active native YAML configuration provided by the customer. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an active configuration exists. List queries do not return the configuration content.
+        # The effective native customer YAML. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.
         self.config_yaml = config_yaml
-        # The private access address, protocol ports, and TLS server name provided by the instance to the customer VPC.
+        # The private access endpoint, protocol ports, and TLS server name provided by the instance to the customer VPC.
         self.endpoint = endpoint
-        # The accepted revision, processing result, and desensitized reason for the latest runtime configuration change.
+        # The accepted revision, processing result, and desensitized reason of the latest runtime configuration change.
         self.last_change = last_change
-        # The name of the managed Collector instance.
+        # The name of the managed collector instance.
         self.name = name
         # The customer VPC, vSwitch, security group, OTLP receiving protocols, and TLS credential references used by the instance.
         self.network = network
         # The Alibaba Cloud region ID.
         self.region_id = region_id
-        # The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+        # The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
         self.revision = revision
-        # Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+        # The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
         self.status = status
-        # The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
+        # The configuration or result of delivering collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
         self.telemetry = telemetry
-        # The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+        # The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
         self.vpc_id = vpc_id
-        # The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.
+        # The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.
         self.workspace = workspace
 
     def validate(self):
@@ -235,15 +235,15 @@ class ListManagedCollectorsResponseBodyItemsTelemetry(DaraModel):
         project: str = None,
         region_id: str = None,
     ):
-        # Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
+        # Specifies whether to deliver collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
         self.enabled = enabled
         # The target storage, status, success time, and diagnostic reason for self-monitoring log delivery.
         self.logs = logs
-        # The target storage, status, success time, and diagnostic reason for the delivery of monitoring metrics for self-monitoring.
+        # The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring metrics.
         self.metrics = metrics
         # The name of the target SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
         self.project = project
-        # The region ID of the target SLS project for self-monitoring. This must match the actual region of the specified project.
+        # The region ID of the target SLS project for self-monitoring. This must be consistent with the actual region of the specified project.
         self.region_id = region_id
 
     def validate(self):
@@ -303,13 +303,13 @@ class ListManagedCollectorsResponseBodyItemsTelemetryMetrics(DaraModel):
         reason: str = None,
         store: str = None,
     ):
-        # The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+        # The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
         self.delivery_status = delivery_status
         # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
         self.last_delivered_at = last_delivered_at
-        # The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+        # The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
         self.reason = reason
-        # The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+        # The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
         self.store = store
 
     def validate(self):
@@ -358,13 +358,13 @@ class ListManagedCollectorsResponseBodyItemsTelemetryLogs(DaraModel):
         reason: str = None,
         store: str = None,
     ):
-        # The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+        # The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
         self.delivery_status = delivery_status
         # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
         self.last_delivered_at = last_delivered_at
-        # The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+        # The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
         self.reason = reason
-        # The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+        # The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
         self.store = store
 
     def validate(self):
@@ -415,17 +415,17 @@ class ListManagedCollectorsResponseBodyItemsNetwork(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The set of enabled OTLP receiving protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.
+        # The set of enabled OTLP receiving protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
         self.protocols = protocols
-        # The resource profile for running the Collector. Currently, only standard is supported. If omitted, the platform standard profile is used.
+        # The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.
         self.resource_profile = resource_profile
-        # The ID of the security group in the customer VPC. It must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
+        # The ID of the security group in the customer VPC. The security group must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
         self.security_group_id = security_group_id
         # The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
         self.tls_secret_ref = tls_secret_ref
-        # The ID of the vSwitch in the customer VPC. This vSwitch is used to allocate network interface addresses for accessing the customer network. It must belong to the specified vpcId.
+        # The ID of the vSwitch in the customer VPC, which is used to allocate the ENI address for accessing the customer network. The vSwitch must belong to the specified vpcId.
         self.v_switch_id = v_switch_id
-        # The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+        # The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
         self.vpc_id = vpc_id
 
     def validate(self):
@@ -485,11 +485,11 @@ class ListManagedCollectorsResponseBodyItemsLastChange(DaraModel):
         result: str = None,
         revision: int = None,
     ):
-        # The reason for the result or the desensitized diagnostic information. This field can be empty if no diagnostic reason is available.
+        # The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.
         self.reason = reason
-        # The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
+        # The result of the latest runtime configuration change. Valid values: Pending (processing), Succeeded (successful), and Failed (failed). If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
         self.result = result
-        # The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+        # The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
         self.revision = revision
 
     def validate(self):
@@ -531,11 +531,11 @@ class ListManagedCollectorsResponseBodyItemsEndpoint(DaraModel):
         ports: Dict[str, int] = None,
         tls_server_name: str = None,
     ):
-        # The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this value and the protocol ports in ports to establish a connection. The actual address is subject to the value returned by the instance.
+        # The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this return value and the protocol ports in ports to connect. The actual address is subject to the value returned by the instance.
         self.host = host
-        # The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to port 4317, and the http protocol corresponds to port 4318.
+        # The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to 4317, and the http protocol corresponds to 4318.
         self.ports = ports
-        # The server name used by the client to validate the TLS certificate of the receiver. This is used in conjunction with the private access address.
+        # The server name used by the client to verify the TLS certificate of the receiver. This is used in conjunction with the private access address.
         self.tls_server_name = tls_server_name
 
     def validate(self):

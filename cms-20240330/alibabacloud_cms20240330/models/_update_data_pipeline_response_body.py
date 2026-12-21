@@ -63,7 +63,7 @@ class UpdateDataPipelineResponseBodyPipeline(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
+        # The creation time in UTC in ISO 8601 format, such as 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
@@ -91,7 +91,7 @@ class UpdateDataPipelineResponseBodyPipeline(DaraModel):
         # 
         # This parameter is required.
         self.signal_type = signal_type
-        # The output destination.
+        # The output destinations.
         # 
         # This parameter is required.
         self.sinks = sinks
@@ -105,7 +105,7 @@ class UpdateDataPipelineResponseBodyPipeline(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
+        # The update time in UTC in ISO 8601 format, such as 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -285,7 +285,7 @@ class UpdateDataPipelineResponseBodyPipelineSourceConfig(DaraModel):
     ):
         # The run mode.
         self.run_mode = run_mode
-        # The read start point.
+        # The start position.
         self.start_from = start_from
         # The backfill time range.
         self.time_range = time_range
@@ -634,11 +634,11 @@ class UpdateDataPipelineResponseBodyPipelineProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
         self.license_key = license_key
-        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        # The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -718,7 +718,7 @@ class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScope(DaraModel):
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The scope of the metric name.
+        # The scope of metric names.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -775,7 +775,7 @@ class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeServiceName(Dar
         match_type: str = None,
         values: List[str] = None,
     ):
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The match values.
         self.values = values
@@ -812,7 +812,7 @@ class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName(Dara
         match_type: str = None,
         values: List[str] = None,
     ):
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The metric name.
         self.values = values
@@ -852,7 +852,7 @@ class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditions(Dara
     ):
         # The field reference.
         self.field = field
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The match values.
         self.values = values
@@ -1215,7 +1215,7 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfig(DaraModel):
         self.projections = projections
         # The list of data masking rules.
         self.rules = rules
-        # The effective scope of the pipeline processing processor.
+        # The effective scope of pipeline processing.
         self.scope = scope
         # The SPL script.
         self.script = script
@@ -1347,11 +1347,11 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget(DaraMo
         user_id: str = None,
         workspace: str = None,
     ):
-        # The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
         self.license_key = license_key
-        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+        # The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -1431,7 +1431,7 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope(DaraMod
     ):
         # The additional field conditions.
         self.conditions = conditions
-        # The scope of the metric name.
+        # The scope of metric names.
         self.metric_name = metric_name
         # The service name scope.
         self.service_name = service_name
@@ -1488,7 +1488,7 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeServiceN
         match_type: str = None,
         values: List[str] = None,
     ):
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The match values.
         self.values = values
@@ -1525,7 +1525,7 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricNa
         match_type: str = None,
         values: List[str] = None,
     ):
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The metric name.
         self.values = values
@@ -1565,7 +1565,7 @@ class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditio
     ):
         # The field reference.
         self.field = field
-        # The match type.
+        # The matching method.
         self.match_type = match_type
         # The match values.
         self.values = values

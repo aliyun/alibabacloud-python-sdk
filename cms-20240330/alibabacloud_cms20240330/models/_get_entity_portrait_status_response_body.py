@@ -25,9 +25,9 @@ class GetEntityPortraitStatusResponseBody(DaraModel):
         self.dimensions = dimensions
         # The number of failed operations.
         self.failed_operations = failed_operations
-        # Indicates whether a refresh failure alert exists.
+        # Specifies whether a refresh failure alert exists.
         self.has_refresh_alert = has_refresh_alert
-        # Indicates whether the portrait template is ready.
+        # Specifies whether the portrait template is ready.
         self.initialized = initialized
         # The number of portraits with paused refresh.
         self.paused_mental_models = paused_mental_models
@@ -132,13 +132,13 @@ class GetEntityPortraitStatusResponseBodyDimensions(DaraModel):
         last_refresh_failed_at: str = None,
         last_refreshed_at: str = None,
     ):
-        # The dimension ID.
+        # The dimension identifier.
         self.dimension = dimension
-        # Indicates whether the portrait is stale.
+        # Specifies whether the portrait is stale.
         self.is_stale = is_stale
-        # The last refresh failure time. This value is null if there are no failure records.
+        # The time of the last refresh failure. The value is null if there are no failure records.
         self.last_refresh_failed_at = last_refresh_failed_at
-        # The last refresh time. This value is null if the portrait has not been refreshed.
+        # The time of the last refresh. The value is null if the portrait has not been refreshed.
         self.last_refreshed_at = last_refreshed_at
 
     def validate(self):

@@ -18,7 +18,7 @@ class ListAlertMetricsResponseBody(DaraModel):
     ):
         # The list of alert metrics.
         self.data = data
-        # The maximum number of results to return.
+        # The maximum number of results returned.
         self.max_results = max_results
         # The pagination token.
         self.next_token = next_token
@@ -122,16 +122,15 @@ class ListAlertMetricsResponseBodyData(DaraModel):
         self.duration = duration
         # The query statement template.
         self.expr_template = expr_template
-        # The extended properties related to business scenarios:
-        # - previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
-        # - previewPromLabel: Used to generate label filter options in the preview chart.
+        # Contains extended properties related to business scenarios:
+        # - previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
+        # - previewPromLabel: used to generate label filter options in the preview chart.
         self.ext_info = ext_info
         # The shared filter conditions for metrics under the group. Metrics automatically inherit these filter conditions without the need for redundant definitions at the metric level.
         self.filters = filters
         # The key of the group to which the metric belongs.
         self.group = group
-        # The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.
-        # - If a parameter value references other parameters, the referenced parameters must be defined first.
+        # The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
         self.params = params
         # The Chinese unit of the metric.
         self.unit_cn = unit_cn

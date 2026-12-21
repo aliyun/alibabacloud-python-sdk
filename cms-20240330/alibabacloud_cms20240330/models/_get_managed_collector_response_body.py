@@ -90,7 +90,7 @@ class GetManagedCollectorResponseBodyCollector(DaraModel):
         self.telemetry = telemetry
         # The ID of the customer VPC. The VPC must be the same as the vSwitch and security group, and the region must be the same as the instance region.
         self.vpc_id = vpc_id
-        # The name of the workspace. The workspace must exist under the current account and in the requested region. For the default workspace, use default.
+        # The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default to use the default workspace.
         self.workspace = workspace
 
     def validate(self):
@@ -215,11 +215,11 @@ class GetManagedCollectorResponseBodyCollectorTelemetry(DaraModel):
         self.enabled = enabled
         # The target storage, status, success time, and diagnostic reason for self-monitoring log delivery.
         self.logs = logs
-        # The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring monitoring metrics.
+        # The target storage, status, success time, and diagnostic reason for self-monitoring metrics delivery.
         self.metrics = metrics
         # The name of the target Simple Log Service project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
         self.project = project
-        # The region ID of the target Simple Log Service project for self-monitoring. It must be the same as the actual region of the specified project.
+        # The region ID of the target Simple Log Service project for self-monitoring. The region ID must be the same as the actual region of the specified project.
         self.region_id = region_id
 
     def validate(self):
@@ -281,11 +281,11 @@ class GetManagedCollectorResponseBodyCollectorTelemetryMetrics(DaraModel):
     ):
         # The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The latest successful delivery time is separately indicated by lastDeliveredAt.
         self.delivery_status = delivery_status
-        # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
+        # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.
         self.last_delivered_at = last_delivered_at
-        # The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+        # The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.
         self.reason = reason
-        # The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.
+        # The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.
         self.store = store
 
     def validate(self):
@@ -336,11 +336,11 @@ class GetManagedCollectorResponseBodyCollectorTelemetryLogs(DaraModel):
     ):
         # The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The latest successful delivery time is separately indicated by lastDeliveredAt.
         self.delivery_status = delivery_status
-        # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
+        # The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.
         self.last_delivered_at = last_delivered_at
-        # The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+        # The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.
         self.reason = reason
-        # The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.
+        # The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.
         self.store = store
 
     def validate(self):
@@ -391,9 +391,9 @@ class GetManagedCollectorResponseBodyCollectorNetwork(DaraModel):
         v_switch_id: str = None,
         vpc_id: str = None,
     ):
-        # The enabled OTLP receiving protocols, which can include grpc and http, corresponding to ports 4317 and 4318 respectively.
+        # The enabled OTLP receiving protocols. The collection can include grpc and http, which correspond to ports 4317 and 4318 respectively.
         self.protocols = protocols
-        # The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.
+        # The resource specifications for running the collector. Currently, standard is supported. If omitted, the platform standard specifications are used.
         self.resource_profile = resource_profile
         # The ID of the security group in the customer VPC. The security group must belong to the specified VPC and have corresponding network rules configured based on the receiving protocols and access sources.
         self.security_group_id = security_group_id
@@ -461,7 +461,7 @@ class GetManagedCollectorResponseBodyCollectorLastChange(DaraModel):
         result: str = None,
         revision: int = None,
     ):
-        # The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.
+        # The reason for the result or the desensitized diagnostic information. This parameter can be empty if there is no diagnostic reason.
         self.reason = reason
         # The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
         self.result = result
@@ -511,7 +511,7 @@ class GetManagedCollectorResponseBodyCollectorEndpoint(DaraModel):
         self.host = host
         # The mapping from enabled OTLP protocols to TCP port numbers. grpc corresponds to 4317, and http corresponds to 4318.
         self.ports = ports
-        # The server name used by the client to verify the TLS certificate of the receiver. It is used in conjunction with the private access address.
+        # The server name used by the client to validate the receiver TLS certificate. It is used in conjunction with the private access address.
         self.tls_server_name = tls_server_name
 
     def validate(self):

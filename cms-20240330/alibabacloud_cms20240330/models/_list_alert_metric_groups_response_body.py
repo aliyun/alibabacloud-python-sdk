@@ -92,7 +92,7 @@ class ListAlertMetricGroupsResponseBodyData(DaraModel):
         order_index: int = None,
         params: List[main_models.AlertRuleAlertMetricParamDef] = None,
     ):
-        # The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the hierarchical structure.
+        # The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the structure.
         self.alert_metric_group_id = alert_metric_group_id
         # The list of supported data source types.
         self.datasource_types = datasource_types
@@ -108,7 +108,7 @@ class ListAlertMetricGroupsResponseBodyData(DaraModel):
         self.filters = filters
         # The sort priority. A larger value indicates a higher priority among items at the same level.
         self.order_index = order_index
-        # The shared parameters for the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
+        # The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
         self.params = params
 
     def validate(self):

@@ -20,21 +20,21 @@ class UpdateManagedCollectorRequest(DaraModel):
         telemetry: main_models.UpdateManagedCollectorRequestTelemetry = None,
         tls_secret_ref: str = None,
     ):
-        # The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.
+        # The idempotency token. It is required for create and update requests that are not dry runs. The length is 1 to 64 printable ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.
         self.client_token = client_token
-        # The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.
+        # The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
         self.collector_version = collector_version
-        # The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
+        # The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
         self.config_yaml = config_yaml
-        # Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.
+        # Specifies whether to perform a control plane dry run only. A value of true returns only the dry run results without creating or updating the instance. A value of false accepts the actual changes. Default value: false.
         self.dry_run = dry_run
-        # The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.
+        # The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. If the revision does not match, the current update is not accepted.
         self.expected_version = expected_version
-        # The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
+        # The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.
         self.protocols = protocols
-        # Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.
+        # Specifies whether to restore the previous running configuration. If set to true, do not submit it together with new values for collectorVersion, configYaml, protocols, or tlsSecretRef. Default value: false.
         self.restore_previous = restore_previous
-        # The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.
+        # The configurations or results of delivering Collector self-monitoring logs and metrics to the customer\"s Simple Log Service (SLS) project.
         self.telemetry = telemetry
         # The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
         self.tls_secret_ref = tls_secret_ref
@@ -122,7 +122,7 @@ class UpdateManagedCollectorRequestTelemetry(DaraModel):
         self.enabled = enabled
         # The name of the destination SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
         self.project = project
-        # The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.
+        # The region ID of the destination SLS project for self-monitoring. It must be consistent with the actual region of the specified project.
         self.region_id = region_id
 
     def validate(self):

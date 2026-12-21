@@ -12,13 +12,13 @@ class GetEntityPortraitGraphRequest(DaraModel):
         limit: int = None,
         q: str = None,
     ):
-        # Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+        # Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
         self.dimension = dimension
         # The fact type. Valid values: world, experience, and observation.
         self.fact_type = fact_type
         # The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. You cannot use offset for pagination.
         self.limit = limit
-        # The text used to filter facts.
+        # Filters facts by text.
         self.q = q
 
     def validate(self):

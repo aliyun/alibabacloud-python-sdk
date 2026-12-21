@@ -1006,6 +1006,84 @@ class Client(OpenApiClient):
         headers = {}
         return await self.create_alert_action_with_options_async(request, headers, runtime)
 
+    def create_alert_event_integration_policy_with_options(
+        self,
+        request: main_models.CreateAlertEventIntegrationPolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAlertEventIntegrationPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.workspace):
+            query['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAlertEventIntegrationPolicy',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertEventIntegrationPolicies',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAlertEventIntegrationPolicyResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def create_alert_event_integration_policy_with_options_async(
+        self,
+        request: main_models.CreateAlertEventIntegrationPolicyRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.CreateAlertEventIntegrationPolicyResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.workspace):
+            query['workspace'] = request.workspace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query),
+            body = Utils.parse_to_map(request.body)
+        )
+        params = open_api_util_models.Params(
+            action = 'CreateAlertEventIntegrationPolicy',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/alertEventIntegrationPolicies',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.CreateAlertEventIntegrationPolicyResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def create_alert_event_integration_policy(
+        self,
+        request: main_models.CreateAlertEventIntegrationPolicyRequest,
+    ) -> main_models.CreateAlertEventIntegrationPolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.create_alert_event_integration_policy_with_options(request, headers, runtime)
+
+    async def create_alert_event_integration_policy_async(
+        self,
+        request: main_models.CreateAlertEventIntegrationPolicyRequest,
+    ) -> main_models.CreateAlertEventIntegrationPolicyResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.create_alert_event_integration_policy_with_options_async(request, headers, runtime)
+
     def create_alert_notify_template_with_options(
         self,
         request: main_models.CreateAlertNotifyTemplateRequest,
@@ -16577,6 +16655,102 @@ class Client(OpenApiClient):
         runtime = RuntimeOptions()
         headers = {}
         return await self.list_integration_policy_pod_monitors_with_options_async(policy_id, request, headers, runtime)
+
+    def list_integration_policy_resources_with_options(
+        self,
+        policy_id: str,
+        tmp_req: main_models.ListIntegrationPolicyResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListIntegrationPolicyResourcesResponse:
+        tmp_req.validate()
+        request = main_models.ListIntegrationPolicyResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.label_selectors):
+            request.label_selectors_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_selectors, 'labelSelectors', 'json')
+        query = {}
+        if not DaraCore.is_null(request.kind):
+            query['kind'] = request.kind
+        if not DaraCore.is_null(request.label_selectors_shrink):
+            query['labelSelectors'] = request.label_selectors_shrink
+        if not DaraCore.is_null(request.namespace):
+            query['namespace'] = request.namespace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListIntegrationPolicyResources',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/integration-policies/{DaraURL.percent_encode(policy_id)}/resources',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListIntegrationPolicyResourcesResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_integration_policy_resources_with_options_async(
+        self,
+        policy_id: str,
+        tmp_req: main_models.ListIntegrationPolicyResourcesRequest,
+        headers: Dict[str, str],
+        runtime: RuntimeOptions,
+    ) -> main_models.ListIntegrationPolicyResourcesResponse:
+        tmp_req.validate()
+        request = main_models.ListIntegrationPolicyResourcesShrinkRequest()
+        Utils.convert(tmp_req, request)
+        if not DaraCore.is_null(tmp_req.label_selectors):
+            request.label_selectors_shrink = Utils.array_to_string_with_specified_style(tmp_req.label_selectors, 'labelSelectors', 'json')
+        query = {}
+        if not DaraCore.is_null(request.kind):
+            query['kind'] = request.kind
+        if not DaraCore.is_null(request.label_selectors_shrink):
+            query['labelSelectors'] = request.label_selectors_shrink
+        if not DaraCore.is_null(request.namespace):
+            query['namespace'] = request.namespace
+        req = open_api_util_models.OpenApiRequest(
+            headers = headers,
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListIntegrationPolicyResources',
+            version = '2024-03-30',
+            protocol = 'HTTPS',
+            pathname = f'/integration-policies/{DaraURL.percent_encode(policy_id)}/resources',
+            method = 'GET',
+            auth_type = 'AK',
+            style = 'ROA',
+            req_body_type = 'json',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListIntegrationPolicyResourcesResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_integration_policy_resources(
+        self,
+        policy_id: str,
+        request: main_models.ListIntegrationPolicyResourcesRequest,
+    ) -> main_models.ListIntegrationPolicyResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return self.list_integration_policy_resources_with_options(policy_id, request, headers, runtime)
+
+    async def list_integration_policy_resources_async(
+        self,
+        policy_id: str,
+        request: main_models.ListIntegrationPolicyResourcesRequest,
+    ) -> main_models.ListIntegrationPolicyResourcesResponse:
+        runtime = RuntimeOptions()
+        headers = {}
+        return await self.list_integration_policy_resources_with_options_async(policy_id, request, headers, runtime)
 
     def list_integration_policy_service_monitors_with_options(
         self,

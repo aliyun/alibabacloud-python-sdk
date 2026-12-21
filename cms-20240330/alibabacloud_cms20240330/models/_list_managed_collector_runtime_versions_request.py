@@ -10,7 +10,7 @@ class ListManagedCollectorRuntimeVersionsRequest(DaraModel):
         max_results: int = None,
         next_token: str = None,
     ):
-        # The maximum number of versions to return on the current page. Default value: 20. If the value is 0, the default value is used. If the value is greater than 100, a maximum of 100 versions are returned.
+        # The maximum number of versions to return on the current page. Default value: 20. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 100, a maximum of 100 versions are returned.
         self.max_results = max_results
         # The pagination token returned from the previous page. Do not specify this parameter for the first query.
         self.next_token = next_token

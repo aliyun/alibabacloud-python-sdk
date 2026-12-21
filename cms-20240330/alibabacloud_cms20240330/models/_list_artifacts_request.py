@@ -17,7 +17,7 @@ class ListArtifactsRequest(DaraModel):
         self.artifact_path = artifact_path
         # The maximum number of artifact entries to return per page.
         self.max_results = max_results
-        # The token used to query the next page. Use the nextToken value from the previous response.
+        # The token used to query the next page. Use the `nextToken` value from the previous response.
         self.next_token = next_token
 
     def validate(self):

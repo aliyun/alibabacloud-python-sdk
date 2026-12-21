@@ -13,15 +13,15 @@ class DeleteRumSymbolFilesResponseBody(DaraModel):
         requested_object_count: int = None,
         success: bool = None,
     ):
-        # The number of objects that are successfully deleted.
+        # The number of objects that were successfully deleted.
         self.deleted_object_count = deleted_object_count
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The number of file paths requested for deletion.
         self.requested_file_count = requested_file_count
         # The total number of deduplicated objects to be deleted.
         self.requested_object_count = requested_object_count
-        # Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.
+        # Indicates whether all delete operations are successful. A value of true is returned only when all deduplicated objects to be deleted are successfully deleted. If a partial deletion fails or an exception occurs, the API directly returns an error.
         self.success = success
 
     def validate(self):

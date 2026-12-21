@@ -14,7 +14,7 @@ class ReflectEntityPortraitRequest(DaraModel):
         question: str = None,
         response_schema: Dict[str, Any] = None,
     ):
-        # Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.
+        # Specifies the cognitive dimension for inference. Only one dimension can be specified. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
         self.dimension = dimension
         # The maximum number of tokens for the answer. Default value: 3000.
         self.max_tokens = max_tokens
@@ -22,7 +22,7 @@ class ReflectEntityPortraitRequest(DaraModel):
         # 
         # This parameter is required.
         self.question = question
-        # The required JSON Schema for the answer.
+        # The JSON Schema that the answer is required to conform to.
         self.response_schema = response_schema
 
     def validate(self):

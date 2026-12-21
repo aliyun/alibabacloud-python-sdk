@@ -20,9 +20,9 @@ class ReflectEntityPortraitResponseBody(DaraModel):
         self.answer = answer
         # The evidence cited in the answer.
         self.citations = citations
-        # The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.
+        # The structured answer parsed based on the JSON Schema. The value is null if no structured answer is available.
         self.structured_output = structured_output
-        # Indicates whether the answer lacks supporting evidence.
+        # Indicates whether the answer lacks evidence support.
         self.ungrounded_warning = ungrounded_warning
         # The workspace.
         self.workspace = workspace
@@ -80,11 +80,11 @@ class ReflectEntityPortraitResponseBodyCitations(DaraModel):
         memory_ids: List[str] = None,
         mental_model_ids: List[str] = None,
     ):
-        # The names of the cited directives.
+        # The cited behavioral directives.
         self.directive_names = directive_names
         # The IDs of the cited facts.
         self.memory_ids = memory_ids
-        # The IDs of the cited mental models.
+        # The IDs of the cited portraits.
         self.mental_model_ids = mental_model_ids
 
     def validate(self):

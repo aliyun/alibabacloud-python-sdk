@@ -12,9 +12,9 @@ class GetServiceDictionaryResponseBody(DaraModel):
         data: Dict[str, Any] = None,
         request_id: str = None,
     ):
-        # The dictionary query result. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
+        # The dictionary query results. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
         self.data = data
-        # The ID of the request. You can use the request ID to locate and troubleshoot issues.
+        # The ID of the request, which can be used to locate and troubleshoot issues.
         self.request_id = request_id
 
     def validate(self):

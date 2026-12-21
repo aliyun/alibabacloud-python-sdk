@@ -14,15 +14,15 @@ class QueryEntityPortraitRequest(DaraModel):
         symptom: str = None,
         token_budget: int = None,
     ):
-        # Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+        # Restricts retrieval to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
         self.dimension = dimension
         # The number of days to look back. Default value: 90.
         self.lookback_days = lookback_days
         # Specifies whether to return raw evidence chunks.
         self.need_raw_evidence = need_raw_evidence
-        # Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.
+        # Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, results are only weighted by time sorting.
         self.strict_time_filter = strict_time_filter
-        # The observed anomaly or issue to verify.
+        # The observed anomaly or issue to investigate.
         # 
         # This parameter is required.
         self.symptom = symptom

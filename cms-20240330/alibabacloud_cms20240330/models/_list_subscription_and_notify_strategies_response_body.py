@@ -18,7 +18,7 @@ class ListSubscriptionAndNotifyStrategiesResponseBody(DaraModel):
     ):
         # The maximum number of entries returned in the current request.
         self.max_results = max_results
-        # The pagination token used to query the next page. To query the next page, pass this value as the `nextToken` parameter in the next request. If an empty string is returned, no more pages are available.
+        # The pagination token used to query the next page. To query the next page, pass this value as the nextToken parameter in the next request. If an empty string is returned, no more pages are available.
         self.next_token = next_token
         # Id of the request
         self.request_id = request_id

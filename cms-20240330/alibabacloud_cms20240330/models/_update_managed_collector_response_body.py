@@ -14,15 +14,15 @@ class UpdateManagedCollectorResponseBody(DaraModel):
         status: str = None,
         validation: main_models.UpdateManagedCollectorResponseBodyValidation = None,
     ):
-        # The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+        # The managed Collector instance identity. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
         self.collector_id = collector_id
-        # The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.
+        # The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
         self.request_id = request_id
-        # The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.
+        # The instance revision number, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.
         self.revision = revision
-        # Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+        # The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
         self.status = status
-        # The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.
+        # The control plane dry run results. This is returned only for dry run requests and does not start the Collector.
         self.validation = validation
 
     def validate(self):
@@ -78,15 +78,15 @@ class UpdateManagedCollectorResponseBodyValidation(DaraModel):
         pod_replacement: bool = None,
         valid: bool = None,
     ):
-        # Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:
-        # - true: Adjustment is required.
-        # - false: Adjustment is not required.
+        # Specifies whether the current change involves listener adjustments for the private network receiving protocols. Valid values:
+        # - true: Required.
+        # - false: Not required.
         self.listeners_change = listeners_change
-        # Specifies whether this change involves workload replacement. Valid values:
-        # - true: Replacement is required.
-        # - false: Replacement is not required.
+        # Specifies whether the current change involves workload replacement. Valid values:
+        # - true: Required.
+        # - false: Not required.
         self.pod_replacement = pod_replacement
-        # Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.
+        # Specifies whether the current control plane dry run is passed. A value of true indicates that the validation is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version is running.
         self.valid = valid
 
     def validate(self):

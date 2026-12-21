@@ -16,9 +16,9 @@ class ListDataPipelinesResponseBody(DaraModel):
         request_id: str = None,
         total_count: int = None,
     ):
-        # The maximum number of results per page.
+        # The maximum number of items per page.
         self.max_results = max_results
-        # The next page token.
+        # The token for the next page.
         self.next_token = next_token
         # The list of data pipelines.
         self.pipelines = pipelines
@@ -96,7 +96,7 @@ class ListDataPipelinesResponseBodyPipelines(DaraModel):
         update_time: str = None,
         version: int = None,
     ):
-        # The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
+        # The creation time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
         # 
         # This parameter is required.
         # 
@@ -138,7 +138,7 @@ class ListDataPipelinesResponseBodyPipelines(DaraModel):
         self.status = status
         # The status message.
         self.status_message = status_message
-        # The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
+        # The update time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
         # 
         # This parameter is required.
         # 
@@ -318,9 +318,9 @@ class ListDataPipelinesResponseBodyPipelinesSourceConfig(DaraModel):
     ):
         # The run mode.
         self.run_mode = run_mode
-        # The start point for reading.
+        # The read start point.
         self.start_from = start_from
-        # The time range for backfilling.
+        # The backfill time range.
         self.time_range = time_range
 
     def validate(self):
@@ -465,7 +465,7 @@ class ListDataPipelinesResponseBodyPipelinesProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The configuration of the processor.
+        # The processor configuration.
         self.config = config
         # The name of the processor.
         self.name = name
@@ -667,11 +667,11 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget(DaraModel):
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
         self.license_key = license_key
-        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+        # The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -999,7 +999,7 @@ class ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules(DaraModel):
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive data types.
+        # The built-in sensitive types.
         self.types = types
 
     def validate(self):
@@ -1178,7 +1178,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessors(DaraModel):
         name: str = None,
         type: str = None,
     ):
-        # The configuration of the processor.
+        # The processor configuration.
         self.config = config
         # The name of the processor.
         self.name = name
@@ -1248,7 +1248,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig(DaraModel):
         self.projections = projections
         # The list of data masking rules.
         self.rules = rules
-        # The effective scope of pipeline processing.
+        # The effective scope of the pipeline processing.
         self.scope = scope
         # The SPL script.
         self.script = script
@@ -1380,11 +1380,11 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget(DaraMo
         user_id: str = None,
         workspace: str = None,
     ):
-        # The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+        # The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
         self.license_key = license_key
-        # The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+        # The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
         self.region_id = region_id
-        # The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+        # The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
         self.user_id = user_id
         # The target workspace.
         self.workspace = workspace
@@ -1712,7 +1712,7 @@ class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules(DaraMod
         self.mask_char = mask_char
         # The data masking mode.
         self.mode = mode
-        # The built-in sensitive data types.
+        # The built-in sensitive types.
         self.types = types
 
     def validate(self):
