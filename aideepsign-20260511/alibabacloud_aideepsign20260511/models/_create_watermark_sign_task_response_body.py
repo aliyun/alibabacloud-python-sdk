@@ -16,7 +16,7 @@ class CreateWatermarkSignTaskResponseBody(DaraModel):
     ):
         # The status code. A value of 200 indicates success.
         self.code = code
-        # The HTTP status code. If the request is successful, `200` is returned.
+        # The HTTP status code. If the request is successful, 200 is returned.
         self.http_status_code = http_status_code
         # The details of the backend exception.
         self.message = message
@@ -24,7 +24,7 @@ class CreateWatermarkSignTaskResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.
+        # The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.
         self.task_id = task_id
 
     def validate(self):

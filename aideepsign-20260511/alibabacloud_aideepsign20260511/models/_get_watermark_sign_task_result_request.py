@@ -10,9 +10,9 @@ class GetWatermarkSignTaskResultRequest(DaraModel):
         client_token: str = None,
         task_id: str = None,
     ):
-        # The idempotency parameter.
+        # The idempotency token.
         self.client_token = client_token
-        # The ID of the merged task returned by the CreateWatermarkSignTask operation.
+        # The ID of the combined task returned by the CreateWatermarkSignTask operation.
         # 
         # This parameter is required.
         self.task_id = task_id

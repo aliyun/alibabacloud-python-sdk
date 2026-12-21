@@ -26,14 +26,18 @@ class GetWatermarkExtractTaskResultResponseBody(DaraModel):
         self.detected = detected
         # The HTTP status code. A value of 200 is returned if the request is successful.
         self.http_status_code = http_status_code
-        # The cause of the task failure. This parameter is returned only when Status is failed.
+        # The cause of the failure when the task fails. This parameter is returned only when Status is failed.
         self.message = message
         # Id of the request
         self.request_id = request_id
         # The task status. Valid values:
+        # - queueing: The task is queued.
+        # - submitting: The task is being submitted.
         # - running: The task is running.
-        # - succeeded: The task is completed.
-        # - failed: The task failed.
+        # - succeeded: The task is successful. This is a **final state**.
+        # - failed: The task fails. This is a **final state**.
+        # 
+        # The normal lifecycle of a task: queueing -> submitting -> running -> succeeded.
         self.status = status
         # Indicates whether the request is successful.
         self.success = success

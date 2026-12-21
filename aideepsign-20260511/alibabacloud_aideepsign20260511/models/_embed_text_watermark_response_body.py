@@ -18,9 +18,9 @@ class EmbedTextWatermarkResponseBody(DaraModel):
     ):
         # The business error code. "OK" is returned if the request is successful.
         self.code = code
-        # The number of input bytes committed as confirmed by the algorithm.
+        # The number of input bytes confirmed as committed by the algorithm.
         self.committed_bytes = committed_bytes
-        # The watermarked text in Base64-encoded UTF-8 format. You can pass this directly as the Text parameter to ExtractTextWatermark. Decode the text before publishing.
+        # The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. You must decode it before publishing.
         self.content = content
         # The HTTP status code. A value of 200 is returned if the request is successful.
         self.http_status_code = http_status_code
@@ -30,7 +30,7 @@ class EmbedTextWatermarkResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short, which is not a failure.
+        # Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short to provide sufficient embedding positions. This is not a failure.
         self.watermarked = watermarked
 
     def validate(self):

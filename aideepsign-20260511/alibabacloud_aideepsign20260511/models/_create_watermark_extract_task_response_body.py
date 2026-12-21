@@ -24,7 +24,7 @@ class CreateWatermarkExtractTaskResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.
+        # The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the results.
         self.task_id = task_id
 
     def validate(self):

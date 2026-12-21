@@ -86,6 +86,9 @@ from ._get_watermark_extract_task_result_response import GetWatermarkExtractTask
 from ._get_watermark_sign_task_result_request import GetWatermarkSignTaskResultRequest
 from ._get_watermark_sign_task_result_response_body import GetWatermarkSignTaskResultResponseBody
 from ._get_watermark_sign_task_result_response import GetWatermarkSignTaskResultResponse
+from ._list_oss_object_request import ListOssObjectRequest
+from ._list_oss_object_response_body import ListOssObjectResponseBody
+from ._list_oss_object_response import ListOssObjectResponse
 from ._pause_c2pa_bucket_sign_task_request import PauseC2paBucketSignTaskRequest
 from ._pause_c2pa_bucket_sign_task_response_body import PauseC2paBucketSignTaskResponseBody
 from ._pause_c2pa_bucket_sign_task_response import PauseC2paBucketSignTaskResponse
@@ -100,7 +103,6 @@ from ._verify_image_signature_response_body import VerifyImageSignatureResponseB
 from ._verify_image_signature_response import VerifyImageSignatureResponse
 from ._create_video_task_request import CreateVideoTaskRequestMedia
 from ._detect_aigc_image_response_body import DetectAigcImageResponseBodyBody
-from ._extract_text_watermark_response_body import ExtractTextWatermarkResponseBodyPointSummary
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyLabels
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyTamperBaseResultsAigc
 from ._get_image_detection_task_result_response_body import GetImageDetectionTaskResultResponseBodyTamperBaseResultsAips
@@ -206,6 +208,9 @@ __all__ = [
     GetWatermarkSignTaskResultRequest,
     GetWatermarkSignTaskResultResponseBody,
     GetWatermarkSignTaskResultResponse,
+    ListOssObjectRequest,
+    ListOssObjectResponseBody,
+    ListOssObjectResponse,
     PauseC2paBucketSignTaskRequest,
     PauseC2paBucketSignTaskResponseBody,
     PauseC2paBucketSignTaskResponse,
@@ -220,7 +225,6 @@ __all__ = [
     VerifyImageSignatureResponse,
     CreateVideoTaskRequestMedia,
     DetectAigcImageResponseBodyBody,
-    ExtractTextWatermarkResponseBodyPointSummary,
     GetImageDetectionTaskResultResponseBodyLabels,
     GetImageDetectionTaskResultResponseBodyTamperBaseResultsAigc,
     GetImageDetectionTaskResultResponseBodyTamperBaseResultsAips,

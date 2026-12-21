@@ -10,9 +10,9 @@ class GetWatermarkEmbedTaskResultRequest(DaraModel):
         client_token: str = None,
         task_id: str = None,
     ):
-        # The reserved idempotency field, which is not currently supported. Passing this field does not cause an error, but it does not produce an idempotent effect.
+        # The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not take effect.
         self.client_token = client_token
-        # The ID of the invisible watermark task, which is returned by the CreateWatermarkEmbedTask operation.
+        # The ID of the invisible watermark task. The ID is returned by the CreateWatermarkEmbedTask operation.
         # 
         # This parameter is required.
         self.task_id = task_id

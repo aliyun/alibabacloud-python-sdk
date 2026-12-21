@@ -14,9 +14,9 @@ class CreateWatermarkEmbedTaskResponseBody(DaraModel):
         success: bool = None,
         task_id: str = None,
     ):
-        # The **business error code**. "OK" is returned if the request is successful.
+        # The **business error code**. If the request is successful, "OK" is returned.
         self.code = code
-        # The **HTTP status code**. 200 is returned if the request is successful.
+        # The **HTTP status code**. If the request is successful, 200 is returned.
         self.http_status_code = http_status_code
         # The returned message.
         self.message = message
@@ -24,7 +24,7 @@ class CreateWatermarkEmbedTaskResponseBody(DaraModel):
         self.request_id = request_id
         # Indicates whether the request is successful.
         self.success = success
-        # The ID of the invisible watermark embedding task, which is used to call the GetWatermarkEmbedTaskResult operation to query the result.
+        # The ID of the invisible watermark embedding task. You can use this ID to call the GetWatermarkEmbedTaskResult operation to query the result.
         self.task_id = task_id
 
     def validate(self):

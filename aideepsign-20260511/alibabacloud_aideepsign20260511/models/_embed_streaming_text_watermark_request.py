@@ -17,21 +17,21 @@ class EmbedStreamingTextWatermarkRequest(DaraModel):
         watermarked_content: str = None,
         watermarked_reasoning_content: str = None,
     ):
-        # The cumulative original body text up to the current point, Base64-encoded. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.
+        # The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must not exceed 256 KiB.
         self.content = content
         # The body text cursor from the previous frame response. Set this parameter to 0 for the first frame.
         self.content_committed_bytes = content_committed_bytes
-        # Specifies whether the current frame is the final frame. This parameter must be set to true for the final frame. The algorithm will finalize and flush all buffered content.
+        # Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
         self.is_final = is_final
-        # The prompt, Base64-encoded, up to 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
+        # The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
         self.prompt = prompt
-        # The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in every frame. Set this parameter to false for the first frame.
+        # Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
         self.reasoning_closed = reasoning_closed
         # The reasoning cursor from the previous frame response. Set this parameter to 0 for the first frame.
         self.reasoning_committed_bytes = reasoning_committed_bytes
-        # The cumulative original reasoning text up to the current point, Base64-encoded.
+        # The cumulative original reasoning text up to the current point, encoded in Base64.
         self.reasoning_content = reasoning_content
-        # The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The maximum size is 260 KiB.
+        # The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.
         self.watermarked_content = watermarked_content
         # The cumulative watermarked reasoning text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame.
         self.watermarked_reasoning_content = watermarked_reasoning_content

@@ -223,6 +223,8 @@ class Client(OpenApiClient):
             query['CustomAssertions'] = request.custom_assertions
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.ingredient_file_url):
+            query['IngredientFileUrl'] = request.ingredient_file_url
         if not DaraCore.is_null(request.object_key):
             query['ObjectKey'] = request.object_key
         if not DaraCore.is_null(request.software_agent):
@@ -273,6 +275,8 @@ class Client(OpenApiClient):
             query['CustomAssertions'] = request.custom_assertions
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.ingredient_file_url):
+            query['IngredientFileUrl'] = request.ingredient_file_url
         if not DaraCore.is_null(request.object_key):
             query['ObjectKey'] = request.object_key
         if not DaraCore.is_null(request.software_agent):
@@ -1019,6 +1023,8 @@ class Client(OpenApiClient):
             query['FileType'] = request.file_type
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.ingredient_file_url):
+            query['IngredientFileUrl'] = request.ingredient_file_url
         if not DaraCore.is_null(request.level):
             query['Level'] = request.level
         if not DaraCore.is_null(request.reserved):
@@ -1071,6 +1077,8 @@ class Client(OpenApiClient):
             query['FileType'] = request.file_type
         if not DaraCore.is_null(request.file_url):
             query['FileUrl'] = request.file_url
+        if not DaraCore.is_null(request.ingredient_file_url):
+            query['IngredientFileUrl'] = request.ingredient_file_url
         if not DaraCore.is_null(request.level):
             query['Level'] = request.level
         if not DaraCore.is_null(request.reserved):
@@ -1519,8 +1527,6 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.from_start):
             query['FromStart'] = request.from_start
-        if not DaraCore.is_null(request.include_points):
-            query['IncludePoints'] = request.include_points
         if not DaraCore.is_null(request.text):
             query['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(
@@ -1551,8 +1557,6 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.from_start):
             query['FromStart'] = request.from_start
-        if not DaraCore.is_null(request.include_points):
-            query['IncludePoints'] = request.include_points
         if not DaraCore.is_null(request.text):
             query['Text'] = request.text
         req = open_api_util_models.OpenApiRequest(
@@ -2311,6 +2315,84 @@ class Client(OpenApiClient):
     ) -> main_models.GetWatermarkSignTaskResultResponse:
         runtime = RuntimeOptions()
         return await self.get_watermark_sign_task_result_with_options_async(request, runtime)
+
+    def list_oss_object_with_options(
+        self,
+        request: main_models.ListOssObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOssObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.source_prefix):
+            query['SourcePrefix'] = request.source_prefix
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOssObject',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOssObjectResponse(),
+            self.call_api(params, req, runtime)
+        )
+
+    async def list_oss_object_with_options_async(
+        self,
+        request: main_models.ListOssObjectRequest,
+        runtime: RuntimeOptions,
+    ) -> main_models.ListOssObjectResponse:
+        request.validate()
+        query = {}
+        if not DaraCore.is_null(request.bucket_name):
+            query['BucketName'] = request.bucket_name
+        if not DaraCore.is_null(request.bucket_region_id):
+            query['BucketRegionId'] = request.bucket_region_id
+        if not DaraCore.is_null(request.source_prefix):
+            query['SourcePrefix'] = request.source_prefix
+        req = open_api_util_models.OpenApiRequest(
+            query = Utils.query(query)
+        )
+        params = open_api_util_models.Params(
+            action = 'ListOssObject',
+            version = '2026-05-11',
+            protocol = 'HTTPS',
+            pathname = '/',
+            method = 'POST',
+            auth_type = 'AK',
+            style = 'RPC',
+            req_body_type = 'formData',
+            body_type = 'json'
+        )
+        return DaraCore.from_map(
+            main_models.ListOssObjectResponse(),
+            await self.call_api_async(params, req, runtime)
+        )
+
+    def list_oss_object(
+        self,
+        request: main_models.ListOssObjectRequest,
+    ) -> main_models.ListOssObjectResponse:
+        runtime = RuntimeOptions()
+        return self.list_oss_object_with_options(request, runtime)
+
+    async def list_oss_object_async(
+        self,
+        request: main_models.ListOssObjectRequest,
+    ) -> main_models.ListOssObjectResponse:
+        runtime = RuntimeOptions()
+        return await self.list_oss_object_with_options_async(request, runtime)
 
     def pause_c2pa_bucket_sign_task_with_options(
         self,

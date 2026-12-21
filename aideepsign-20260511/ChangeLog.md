@@ -1,3 +1,12 @@
+2026-12-21 Version: 3.0.0
+- Support API ListOssObject.
+- Update API CreateC2paSignTask: add request parameters IngredientFileUrl.
+- Update API CreateWatermarkSignTask: add request parameters IngredientFileUrl.
+- Update API ExtractTextWatermark: delete request parameters IncludePoints.
+- Update API ExtractTextWatermark: delete response parameters Body.PointSummary.
+- Update API ExtractTextWatermark: delete response parameters Body.PointsDetailJson.
+
+
 2026-12-08 Version: 2.2.0
 - Support API EmbedMultiChannelTextWatermark.
 - Support API EmbedStreamingTextWatermark.

@@ -18,9 +18,9 @@ class EmbedStreamingTextWatermarkResponseBody(DaraModel):
         request_id: str = None,
         success: bool = None,
     ):
-        # The business error code. "OK" is returned if the request is successful.
+        # The business error code. A value of "OK" is returned if the request is successful.
         self.code = code
-        # The cumulative watermarked body text, Base64-encoded. Use this content to entirely replace the published text.
+        # The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.
         self.content = content
         # The new body text cursor. Pass this value back exactly as received in the next frame.
         self.content_committed_bytes = content_committed_bytes
@@ -32,7 +32,7 @@ class EmbedStreamingTextWatermarkResponseBody(DaraModel):
         self.reasoning_closed = reasoning_closed
         # The new reasoning cursor. Pass this value back exactly as received in the next frame.
         self.reasoning_committed_bytes = reasoning_committed_bytes
-        # The cumulative watermarked reasoning text, Base64-encoded.
+        # The cumulative watermarked reasoning text, encoded in Base64.
         self.reasoning_content = reasoning_content
         # The request ID.
         self.request_id = request_id

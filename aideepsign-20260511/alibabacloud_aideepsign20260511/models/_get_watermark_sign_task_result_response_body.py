@@ -24,7 +24,7 @@ class GetWatermarkSignTaskResultResponseBody(DaraModel):
         self.code = code
         # The error code of the task. This parameter is returned when Status is FAILED.
         self.error_code = error_code
-        # The error message of the task. The return condition is the same as that of ErrorCode.
+        # The error message of the task. This parameter is returned under the same conditions as ErrorCode.
         self.error_message = error_message
         # The HTTP status code.
         self.http_status_code = http_status_code
@@ -36,13 +36,19 @@ class GetWatermarkSignTaskResultResponseBody(DaraModel):
         self.request_id = request_id
         # The temporary download URL of the signed file. This parameter is returned when the task succeeds in internal bucket mode.
         self.signed_file_url = signed_file_url
-        # The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).
+        # The current processing stage. Valid values:
+        # - WATERMARK: The invisible watermark embedding stage.
+        # - SIGNING: The C2PA signing stage.
         self.stage = stage
-        # The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.
+        # The status of the task. Valid values:
+        # - PROCESSING: The task is being processed.
+        # - SUCCEEDED: The task succeeded. This is a terminal state.
+        # - FAILED: The task failed. This is a terminal state.
+        # - CANCELED: The task is canceled. This is a terminal state.
         self.status = status
-        # Indicates whether the request is successful.
+        # Indicates whether the request succeeded.
         self.success = success
-        # The ID of the merged task.
+        # The ID of the combined task.
         self.task_id = task_id
 
     def validate(self):

@@ -12,7 +12,7 @@ class GetImageDefectDetectionTaskResultRequest(DaraModel):
     ):
         # The idempotency parameter.
         self.client_token = client_token
-        # The task ID returned by `CreateImageDefectDetectionTask`.
+        # The task ID returned by CreateImageDefectDetectionTask.
         # 
         # This parameter is required.
         self.task_id = task_id
