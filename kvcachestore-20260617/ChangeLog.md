@@ -1,3 +1,7 @@
+2026-12-21 Version: 1.1.7
+- Update API ListKVCacheStoreAttachInfo: add request parameters InstanceId.
+
+
 2026-12-15 Version: 1.1.6
 - Update API DescribeRegions: add request parameters ResourceType.
 - Update API DescribeRegions: add response parameters Body.Regions.$.ResourceTypes.

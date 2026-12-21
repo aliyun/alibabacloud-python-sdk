@@ -617,6 +617,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListKVCacheStoreAttachInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.kvcs_ids):
             query['KvcsIds'] = request.kvcs_ids
         if not DaraCore.is_null(request.max_results):
@@ -657,6 +659,8 @@ class Client(OpenApiClient):
     ) -> main_models.ListKVCacheStoreAttachInfoResponse:
         request.validate()
         query = {}
+        if not DaraCore.is_null(request.instance_id):
+            query['InstanceId'] = request.instance_id
         if not DaraCore.is_null(request.kvcs_ids):
             query['KvcsIds'] = request.kvcs_ids
         if not DaraCore.is_null(request.max_results):

@@ -9,6 +9,7 @@ from darabonba.model import DaraModel
 class ListKVCacheStoreAttachInfoRequest(DaraModel):
     def __init__(
         self,
+        instance_id: str = None,
         kvcs_ids: List[str] = None,
         max_results: int = None,
         next_token: str = None,
@@ -17,7 +18,9 @@ class ListKVCacheStoreAttachInfoRequest(DaraModel):
         region_id: str = None,
         vsc_id: str = None,
     ):
-        # The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.
+        # The compute instance ID.
+        self.instance_id = instance_id
+        # The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.
         # 
         # This parameter is required.
         self.kvcs_ids = kvcs_ids
@@ -25,17 +28,17 @@ class ListKVCacheStoreAttachInfoRequest(DaraModel):
         # 
         # Default value: 10.
         self.max_results = max_results
-        # The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
+        # The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
         self.next_token = next_token
-        # The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.
+        # The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.
         self.page_number = page_number
-        # The settings for the number of entries per page for paging in a paged query.
+        # The settings for the number of entries per page in paging.
         self.page_size = page_size
-        # The region ID, such as cn-hangzhou.
+        # The region ID. Example: cn-hangzhou.
         # 
         # This parameter is required.
         self.region_id = region_id
-        # The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.
+        # The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.
         self.vsc_id = vsc_id
 
     def validate(self):
@@ -46,6 +49,9 @@ class ListKVCacheStoreAttachInfoRequest(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.instance_id is not None:
+            result['InstanceId'] = self.instance_id
+
         if self.kvcs_ids is not None:
             result['KvcsIds'] = self.kvcs_ids
 
@@ -71,6 +77,9 @@ class ListKVCacheStoreAttachInfoRequest(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('InstanceId') is not None:
+            self.instance_id = m.get('InstanceId')
+
         if m.get('KvcsIds') is not None:
             self.kvcs_ids = m.get('KvcsIds')
 

@@ -19,7 +19,7 @@ class ListKVCacheStoreAttachInfoResponseBody(DaraModel):
     ):
         # The list of mount information.
         self.attach_infos = attach_infos
-        # The query token, which is used to query the next batch of data.
+        # The query token. This token is used to query the next batch of data.
         self.next_token = next_token
         # The page number.
         self.page_number = page_number
@@ -27,7 +27,7 @@ class ListKVCacheStoreAttachInfoResponseBody(DaraModel):
         self.page_size = page_size
         # The request ID. This ID is returned regardless of whether the call is successful.
         self.request_id = request_id
-        # The total number of entries returned for paging in a paged query.
+        # The total number of entries returned for paging.
         self.total_count = total_count
 
     def validate(self):
@@ -105,11 +105,11 @@ class ListKVCacheStoreAttachInfoResponseBodyAttachInfos(DaraModel):
         vsc_id: str = None,
         zone_id: str = None,
     ):
-        # The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
+        # The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.
         self.attached_at = attached_at
         # The capacity of the file system. Unit: GiB.
         self.capacity = capacity
-        # The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
+        # The NVMe controller SN. This parameter is returned only when protocol is set to nvme.
         self.control_sn = control_sn
         # The compute-side instance ID.
         self.instance_id = instance_id
@@ -117,17 +117,17 @@ class ListKVCacheStoreAttachInfoResponseBodyAttachInfos(DaraModel):
         self.kvcs_id = kvcs_id
         # The ID of the file system-level mount point.
         self.mount_point_id = mount_point_id
-        # The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
+        # The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.
         self.nguid = nguid
         # The access channel protocol. Valid values: vsc and nvme.
         self.protocol = protocol
         # The region where the instance is deployed.
         self.region_id = region_id
-        # The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
+        # The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.
         self.status = status
         # The instance type. Valid value: kvcs.
         self.type = type
-        # The ID of the compute-side VSC.
+        # The compute-side VSC ID.
         self.vsc_id = vsc_id
         # The zone where the instance is deployed.
         self.zone_id = zone_id
