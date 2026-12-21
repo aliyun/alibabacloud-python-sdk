@@ -17,12 +17,12 @@ class GetDataConnectorRequest(DaraModel):
         self.data_connector_id = data_connector_id
         # The name of the data connector.
         self.data_connector_name = data_connector_name
-        # The language of the returned message. Valid values:
+        # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
-        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Select this value if your assets are located in the Chinese mainland or Hong Kong (China).
+        # The region where the data management center of Threat Analysis is located. You must select the region based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
         # - ap-southeast-1: Select this value if your assets are located outside China.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.

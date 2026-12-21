@@ -10,7 +10,7 @@ class CreateDataConnectorResponseBody(DaraModel):
         data_connector_id: str = None,
         request_id: str = None,
     ):
-        # The ID of the data connector.
+        # The ID of the collector.
         self.data_connector_id = data_connector_id
         # Id of the request
         self.request_id = request_id

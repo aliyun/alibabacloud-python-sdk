@@ -102,10 +102,12 @@ class ListResponseRulesResponseBody(DaraModel):
 class ListResponseRulesResponseBodyResponseRules(DaraModel):
     def __init__(
         self,
+        content_hash: str = None,
         create_time: int = None,
         response_action_config: str = None,
         response_action_type: str = None,
         response_execution_condition: str = None,
+        response_execution_mode: str = None,
         response_rule_id: str = None,
         response_rule_name: str = None,
         response_rule_priority: int = None,
@@ -115,6 +117,8 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
         response_trigger_type: str = None,
         update_time: int = None,
     ):
+        # The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.
+        self.content_hash = content_hash
         # The creation time. The value is a UNIX timestamp in milliseconds.
         self.create_time = create_time
         # The action configuration of the automatic response rule.
@@ -129,6 +133,8 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
         self.response_action_type = response_action_type
         # The trigger condition configuration of the rule.
         self.response_execution_condition = response_execution_condition
+        # The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.
+        self.response_execution_mode = response_execution_mode
         # The ID of the automatic response rule.
         self.response_rule_id = response_rule_id
         # The name of the automatic response rule.
@@ -161,6 +167,9 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
         _map = super().to_map()
         if _map is not None:
             result = _map
+        if self.content_hash is not None:
+            result['ContentHash'] = self.content_hash
+
         if self.create_time is not None:
             result['CreateTime'] = self.create_time
 
@@ -172,6 +181,9 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
 
         if self.response_execution_condition is not None:
             result['ResponseExecutionCondition'] = self.response_execution_condition
+
+        if self.response_execution_mode is not None:
+            result['ResponseExecutionMode'] = self.response_execution_mode
 
         if self.response_rule_id is not None:
             result['ResponseRuleId'] = self.response_rule_id
@@ -201,6 +213,9 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
 
     def from_map(self, m: dict = None):
         m = m or dict()
+        if m.get('ContentHash') is not None:
+            self.content_hash = m.get('ContentHash')
+
         if m.get('CreateTime') is not None:
             self.create_time = m.get('CreateTime')
 
@@ -212,6 +227,9 @@ class ListResponseRulesResponseBodyResponseRules(DaraModel):
 
         if m.get('ResponseExecutionCondition') is not None:
             self.response_execution_condition = m.get('ResponseExecutionCondition')
+
+        if m.get('ResponseExecutionMode') is not None:
+            self.response_execution_mode = m.get('ResponseExecutionMode')
 
         if m.get('ResponseRuleId') is not None:
             self.response_rule_id = m.get('ResponseRuleId')

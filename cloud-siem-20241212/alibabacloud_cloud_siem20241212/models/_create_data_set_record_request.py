@@ -12,13 +12,13 @@ class CreateDataSetRecordRequest(DaraModel):
         data_set_record_values: str = None,
         lang: str = None,
     ):
-        # An optional request token. This operation checks for duplicate records based on the primary key of the dataset.
+        # The optional request token. This operation detects duplicate records based on the primary key of the dataset.
         self.client_token = client_token
         # The ID of the dataset to which the record is written.
         # 
         # This parameter is required.
         self.data_set_id = data_set_id
-        # The JSON object string, which must contain the primary key field of the dataset and its value.
+        # The JSON object string that must contain the primary key field of the dataset and its value.
         # 
         # This parameter is required.
         self.data_set_record_values = data_set_record_values

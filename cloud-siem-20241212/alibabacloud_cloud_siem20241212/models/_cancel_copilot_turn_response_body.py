@@ -12,7 +12,7 @@ class CancelCopilotTurnResponseBody(DaraModel):
         request_id: str = None,
         turn: main_models.CancelCopilotTurnResponseBodyTurn = None,
     ):
-        # The API version number, which is "1.0.0".
+        # The API version, which is "1.0.0".
         self.api_version = api_version
         # The request ID.
         self.request_id = request_id
@@ -74,7 +74,7 @@ class CancelCopilotTurnResponseBodyTurn(DaraModel):
         self.client_message_id = client_message_id
         # The conversation ID.
         self.conversation_id = conversation_id
-        # The creation time in ISO 8601 format and the UTC time zone.
+        # The creation time in ISO 8601 format in the UTC time zone.
         self.created_at = created_at
         # The returned conversation information.
         self.feedback = feedback
@@ -86,7 +86,7 @@ class CancelCopilotTurnResponseBodyTurn(DaraModel):
         self.output_tokens = output_tokens
         # The number of reasoning tokens used on the current day.
         self.reasoning_tokens = reasoning_tokens
-        # Specifies whether retries are allowed.
+        # Indicates whether retries are allowed.
         self.retry_allowed = retry_allowed
         # The status.
         self.status = status

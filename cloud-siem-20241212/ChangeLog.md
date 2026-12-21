@@ -1,3 +1,13 @@
+2026-12-21 Version: 2.10.1
+- Update API CreateResponseRule: add request parameters ResponseExecutionMode.
+- Update API ListResponseRules: add request parameters ReadOnly.
+- Update API ListResponseRules: add request parameters ResponseExecutionMode.
+- Update API ListResponseRules: add request parameters ResponseRuleId.
+- Update API ListResponseRules: add response parameters Body.ResponseRules.$.ContentHash.
+- Update API ListResponseRules: add response parameters Body.ResponseRules.$.ResponseExecutionMode.
+- Update API UpdateResponseRule: add request parameters ResponseExecutionMode.
+
+
 2026-12-15 Version: 2.10.0
 - Support API CreateDataConnector.
 - Support API DeleteDataConnector.

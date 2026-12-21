@@ -26,32 +26,32 @@ class ListDataSetRecordsRequest(DaraModel):
         self.data_set_id = data_set_id
         # The ID of the dataset record.
         self.data_set_record_id = data_set_record_id
-        # The fuzzy match filter for fields. The value is a JSON string. Example:
+        # The fuzzy match condition for fields, specified as a JSON string. Example:
         # {"field1":"value1","field2":"value2"}
         self.filter = filter
         # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
-        # The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+        # The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
         self.max_results = max_results
         # The token used to start the next query.
         self.next_token = next_token
-        # The sort direction. Valid values:
-        # - desc (default)
-        # - asc
+        # The sort order. Valid values:
+        # - desc (default): Descending order.
+        # - asc: Ascending order.
         self.order = order
         # The field by which to sort the results. Valid values:
-        # - updatetime (default)
-        # - createtime
+        # - updatetime (default): Update time.
+        # - createtime: Creation time.
         self.order_field = order_field
         # The current page number.
         self.page_number = page_number
         # The number of entries to return on each page.
         self.page_size = page_size
-        # The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside China.
+        # The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+        # - cn-hangzhou: The assets are located in the Chinese mainland.
+        # - ap-southeast-1: The assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for

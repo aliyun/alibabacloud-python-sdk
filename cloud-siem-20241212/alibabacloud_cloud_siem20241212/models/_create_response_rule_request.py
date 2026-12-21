@@ -14,6 +14,7 @@ class CreateResponseRuleRequest(DaraModel):
         response_action_config: str = None,
         response_action_type: str = None,
         response_execution_condition: str = None,
+        response_execution_mode: str = None,
         response_rule_name: str = None,
         response_rule_priority: str = None,
         response_rule_remark: str = None,
@@ -45,6 +46,8 @@ class CreateResponseRuleRequest(DaraModel):
         self.response_action_type = response_action_type
         # The trigger condition configuration of the rule.
         self.response_execution_condition = response_execution_condition
+        # The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+        self.response_execution_mode = response_execution_mode
         # The name of the automated response rule.
         self.response_rule_name = response_rule_name
         # The execution priority of the automated response rule.
@@ -92,6 +95,9 @@ class CreateResponseRuleRequest(DaraModel):
         if self.response_execution_condition is not None:
             result['ResponseExecutionCondition'] = self.response_execution_condition
 
+        if self.response_execution_mode is not None:
+            result['ResponseExecutionMode'] = self.response_execution_mode
+
         if self.response_rule_name is not None:
             result['ResponseRuleName'] = self.response_rule_name
 
@@ -134,6 +140,9 @@ class CreateResponseRuleRequest(DaraModel):
 
         if m.get('ResponseExecutionCondition') is not None:
             self.response_execution_condition = m.get('ResponseExecutionCondition')
+
+        if m.get('ResponseExecutionMode') is not None:
+            self.response_execution_mode = m.get('ResponseExecutionMode')
 
         if m.get('ResponseRuleName') is not None:
             self.response_rule_name = m.get('ResponseRuleName')

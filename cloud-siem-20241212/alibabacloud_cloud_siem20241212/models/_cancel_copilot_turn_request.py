@@ -21,13 +21,13 @@ class CancelCopilotTurnRequest(DaraModel):
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
-        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland.
-        # - ap-southeast-1: Assets are located outside the Chinese mainland.
+        # - ap-southeast-1: Assets are located in regions outside China.
         self.region_id = region_id
         # The trace ID used to track the service request.
         self.trace_id = trace_id
-        # The turn ID, which is obtained from the streaming response of CreateCopilotChat.
+        # The ID of the conversation turn, obtained from the streaming response of CreateCopilotChat.
         # 
         # This parameter is required.
         self.turn_id = turn_id

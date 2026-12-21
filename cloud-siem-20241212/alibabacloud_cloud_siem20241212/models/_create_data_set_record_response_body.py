@@ -12,7 +12,7 @@ class CreateDataSetRecordResponseBody(DaraModel):
     ):
         # The primary key value of the created record.
         self.data = data
-        # The unique identifier of the request.
+        # The ID of the request.
         self.request_id = request_id
 
     def validate(self):

@@ -12,15 +12,17 @@ class GetDataIngestionRequest(DaraModel):
         region_id: str = None,
         role_for: int = None,
     ):
-        # The ID of the data ingestion to query.
+        # The ID of the data ingestion that you want to query.
         # 
         # This parameter is required.
         self.data_ingestion_id = data_ingestion_id
-        # The display language of the response. Valid values: zh: Chinese. en: English.
+        # The display language of the returned content. Valid values:
+        # - zh: Chinese.
+        # - en: English.
         self.lang = lang
         # The region ID.
         self.region_id = region_id
-        # The user ID of the member.
+        # The user ID for the member perspective.
         self.role_for = role_for
 
     def validate(self):

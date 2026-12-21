@@ -78,16 +78,16 @@ class GetDataIngestionResponseBodyDataIngestion(DaraModel):
         self.data_ingestion_id = data_ingestion_id
         # The data ingestion mode. Valid values:
         # - realtime
-        # - scan.
+        # - scan
         self.data_ingestion_mode = data_ingestion_mode
         # Specifies whether the data ingestion mode can be edited.
         self.data_ingestion_mode_editable = data_ingestion_mode_editable
         # The data ingestion state. Valid values:
         # - ingested
         # - uningested
-        # - abnormal.
+        # - abnormal
         self.data_ingestion_state = data_ingestion_state
-        # The status code for the abnormal data ingestion state.
+        # The state code for the abnormal data ingestion.
         self.data_ingestion_state_code = data_ingestion_state_code
         # The accessed state of the data ingestion. Valid values:
         # - enabled: Enabled.
@@ -97,7 +97,7 @@ class GetDataIngestionResponseBodyDataIngestion(DaraModel):
         self.data_ingestion_template_id = data_ingestion_template_id
         # The data ingestion type. Valid values:
         # - preset
-        # - custom.
+        # - custom
         self.data_ingestion_type = data_ingestion_type
         # Specifies whether the data source can be edited.
         self.data_source_editable = data_source_editable

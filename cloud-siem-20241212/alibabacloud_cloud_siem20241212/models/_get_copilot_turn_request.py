@@ -17,15 +17,15 @@ class GetCopilotTurnRequest(DaraModel):
         # 
         # This parameter is required.
         self.conversation_id = conversation_id
-        # The language of the returned messages. Valid values:
+        # The language of the response message. Valid values:
         # - **zh** (default): Chinese.
         # - **en**: English.
         self.lang = lang
-        # The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+        # The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
         # - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
         # - ap-southeast-1: Assets are located outside China.
         self.region_id = region_id
-        # The trace ID used to accurately query call information.
+        # The trace ID used to precisely query call information.
         self.trace_id = trace_id
         # The primary key ID.
         # 

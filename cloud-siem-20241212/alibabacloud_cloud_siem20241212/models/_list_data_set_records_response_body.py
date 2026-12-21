@@ -20,7 +20,7 @@ class ListDataSetRecordsResponseBody(DaraModel):
     ):
         # The list of dataset records.
         self.data_set_records = data_set_records
-        # The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+        # The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
         self.max_results = max_results
         # The token used to start the next query.
         self.next_token = next_token

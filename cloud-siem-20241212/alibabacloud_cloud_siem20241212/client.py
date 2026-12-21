@@ -2048,6 +2048,8 @@ class Client(OpenApiClient):
             body['ResponseActionType'] = request.response_action_type
         if not DaraCore.is_null(request.response_execution_condition):
             body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
         if not DaraCore.is_null(request.response_rule_name):
             body['ResponseRuleName'] = request.response_rule_name
         if not DaraCore.is_null(request.response_rule_priority):
@@ -2100,6 +2102,8 @@ class Client(OpenApiClient):
             body['ResponseActionType'] = request.response_action_type
         if not DaraCore.is_null(request.response_execution_condition):
             body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
         if not DaraCore.is_null(request.response_rule_name):
             body['ResponseRuleName'] = request.response_rule_name
         if not DaraCore.is_null(request.response_rule_priority):
@@ -8290,10 +8294,16 @@ class Client(OpenApiClient):
             body['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
             body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.read_only):
+            body['ReadOnly'] = request.read_only
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
         if not DaraCore.is_null(request.response_action_type):
             body['ResponseActionType'] = request.response_action_type
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
         if not DaraCore.is_null(request.response_rule_name):
             body['ResponseRuleName'] = request.response_rule_name
         if not DaraCore.is_null(request.response_rule_status):
@@ -8342,10 +8352,16 @@ class Client(OpenApiClient):
             body['PageNumber'] = request.page_number
         if not DaraCore.is_null(request.page_size):
             body['PageSize'] = request.page_size
+        if not DaraCore.is_null(request.read_only):
+            body['ReadOnly'] = request.read_only
         if not DaraCore.is_null(request.region_id):
             body['RegionId'] = request.region_id
         if not DaraCore.is_null(request.response_action_type):
             body['ResponseActionType'] = request.response_action_type
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
+        if not DaraCore.is_null(request.response_rule_id):
+            body['ResponseRuleId'] = request.response_rule_id
         if not DaraCore.is_null(request.response_rule_name):
             body['ResponseRuleName'] = request.response_rule_name
         if not DaraCore.is_null(request.response_rule_status):
@@ -11222,6 +11238,8 @@ class Client(OpenApiClient):
             body['ResponseActionType'] = request.response_action_type
         if not DaraCore.is_null(request.response_execution_condition):
             body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
         if not DaraCore.is_null(request.response_rule_id):
             body['ResponseRuleId'] = request.response_rule_id
         if not DaraCore.is_null(request.response_rule_name):
@@ -11274,6 +11292,8 @@ class Client(OpenApiClient):
             body['ResponseActionType'] = request.response_action_type
         if not DaraCore.is_null(request.response_execution_condition):
             body['ResponseExecutionCondition'] = request.response_execution_condition
+        if not DaraCore.is_null(request.response_execution_mode):
+            body['ResponseExecutionMode'] = request.response_execution_mode
         if not DaraCore.is_null(request.response_rule_id):
             body['ResponseRuleId'] = request.response_rule_id
         if not DaraCore.is_null(request.response_rule_name):

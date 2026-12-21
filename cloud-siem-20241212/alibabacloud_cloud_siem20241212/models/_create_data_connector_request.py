@@ -22,26 +22,26 @@ class CreateDataConnectorRequest(DaraModel):
         role_for: int = None,
         src_data_type: str = None,
     ):
-        # The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.
+        # The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.
         self.auth_config_id = auth_config_id
         # The cloud service to which the authentication configuration belongs.
         self.auth_config_product = auth_config_product
         # The name of the authentication vendor.
         self.auth_config_vendor = auth_config_vendor
-        # The configuration information of the data connector.
+        # The configuration information of the collector.
         # 
         # This parameter is required.
         self.data_connector_config = data_connector_config
-        # The enabling status. Valid values:
-        # - "enabled"
-        # - "disabled"
+        # The enabled status. Valid values:
+        # - enabled
+        # - disabled
         # 
-        # Default value: "enabled".
+        # Default value: enabled.
         self.data_connector_status = data_connector_status
-        # The type of the data connector. Valid values:
-        # ● "oss"
-        # ● "s3"
-        # ● "kafka"
+        # The type of the collector. Valid values:
+        # - oss
+        # - s3
+        # - kafka
         # 
         # This parameter is required.
         self.data_connector_type = data_connector_type
@@ -65,16 +65,16 @@ class CreateDataConnectorRequest(DaraModel):
         # 
         # This parameter is required.
         self.log_store_name = log_store_name
-        # The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-        # - cn-hangzhou: The assets are located in the Chinese mainland.
-        # - ap-southeast-1: The assets are located outside the Chinese mainland.
+        # The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+        # - cn-hangzhou: Assets are located in the Chinese mainland.
+        # - ap-southeast-1: Assets are located outside the Chinese mainland.
         self.region_id = region_id
         # The ID of the user whose perspective the administrator switches to.
         self.role_for = role_for
         # The type of the source data source. Examples:
-        # - "oss"
-        # - "kafka"
-        # - "s3"
+        # - oss
+        # - kafka
+        # - s3
         # 
         # This parameter is required.
         self.src_data_type = src_data_type
