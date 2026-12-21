@@ -676,7 +676,7 @@ class PushRequest(DaraModel):
         # The thread ID used to group iOS remote notifications and mark the identifier of the collapsed group.
         # This parameter is supported only in iOS 12.0 and later.
         self.i_osnotification_thread_id = i_osnotification_thread_id
-        # The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\\].
+        # The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].
         self.i_osrelevance_score = i_osrelevance_score
         # Specifies whether to convert a message into a notification and deliver it through the APNs channel when the device is offline (the persistent connection channel to the Mobile Push server is disconnected) during a message push.
         # 
