@@ -1,3 +1,7 @@
+2026-12-21 Version: 16.4.4
+- Update API DescribeAuditStoragePrice: add request parameters CommodityCode.
+
+
 2026-12-16 Version: 16.4.3
 - Generated python 2014-08-15 for Rds.
 

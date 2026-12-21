@@ -14,10 +14,10 @@ class DescribeSQLCollectorPolicyResponseBody(DaraModel):
         # The ID of the request.
         self.request_id = request_id
         # The status of the SQL Explorer (SQL Audit) feature. Valid values:
-        # * **Enable**: Enabled.
-        # * **Disabled**: Disabled.
+        # * **Enable**: The feature is enabled.
+        # * **Disabled**: The feature is disabled.
         self.sqlcollector_status = sqlcollector_status
-        # A reserved parameter.
+        # The reserved parameter.
         self.storage_period = storage_period
 
     def validate(self):

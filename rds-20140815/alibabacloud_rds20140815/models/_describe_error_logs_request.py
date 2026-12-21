@@ -27,7 +27,7 @@ class DescribeErrorLogsRequest(DaraModel):
         self.end_time = end_time
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+        # The page number. Valid values: an integer greater than 0 and up to the maximum value of the Integer type.
         # 
         # Default value: **1**.
         self.page_number = page_number

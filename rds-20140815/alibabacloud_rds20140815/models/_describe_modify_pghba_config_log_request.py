@@ -17,9 +17,9 @@ class DescribeModifyPGHbaConfigLogRequest(DaraModel):
         resource_owner_id: int = None,
         start_time: str = None,
     ):
-        # The reserved parameter. You do not need to configure this parameter.
+        # A reserved parameter. No configuration is required.
         self.client_token = client_token
-        # The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+        # Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
@@ -27,7 +27,7 @@ class DescribeModifyPGHbaConfigLogRequest(DaraModel):
         self.end_time = end_time
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The resource group ID.
+        # The ID of the resource group.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id

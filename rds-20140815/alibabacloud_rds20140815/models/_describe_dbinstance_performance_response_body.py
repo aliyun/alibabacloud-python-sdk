@@ -19,14 +19,14 @@ class DescribeDBInstancePerformanceResponseBody(DaraModel):
     ):
         # The instance ID.
         self.dbinstance_id = dbinstance_id
-        # The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.
+        # The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
         self.end_time = end_time
         # The database engine type.
         self.engine = engine
         self.performance_keys = performance_keys
-        # The ID of the request.
+        # The request ID.
         self.request_id = request_id
-        # The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.
+        # The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
         self.start_time = start_time
 
     def validate(self):

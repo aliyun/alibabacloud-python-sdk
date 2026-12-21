@@ -27,7 +27,7 @@ class DescribeADInfoResponseBody(DaraModel):
         self.abnormal_reason = abnormal_reason
         # The ID of the request.
         self.request_id = request_id
-        # The username for the AD domain.
+        # The username of the AD domain.
         self.user_name = user_name
 
     def validate(self):

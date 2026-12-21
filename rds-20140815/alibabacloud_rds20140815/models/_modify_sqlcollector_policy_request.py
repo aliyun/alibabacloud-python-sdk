@@ -15,17 +15,17 @@ class ModifySQLCollectorPolicyRequest(DaraModel):
         resource_owner_id: int = None,
         sqlcollector_status: str = None,
     ):
-        # Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+        # Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+        # The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
         self.resource_group_id = resource_group_id
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # Specifies whether to enable or disable the SQL Explorer (SQL Audit) feature. Valid values:
+        # Specifies whether to enable or disable SQL Explorer (SQL Audit). Valid values:
         # - **Enable**
         # - **Disabled**
         # 

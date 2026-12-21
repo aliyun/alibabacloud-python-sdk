@@ -19,28 +19,29 @@ class DescribeDBProxyPerformanceRequest(DaraModel):
         resource_owner_id: int = None,
         start_time: str = None,
     ):
-        # The instance ID. You can call the DescribeDBInstances operation to query the ID.
+        # The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The reserved parameter. You do not need to configure this parameter.
+        # A reserved parameter. No configuration is required.
         self.dbproxy_engine_type = dbproxy_engine_type
         # The type of the database proxy instance. Valid values:
         # - common: general-purpose database proxy
         # - exclusive: dedicated database proxy
         self.dbproxy_instance_type = dbproxy_instance_type
-        # The aggregation dimension. Valid values:
-        # - service: aggregates monitoring metrics by proxy endpoint.
-        # - node: aggregates monitoring metrics by proxy node.
-        # - server: aggregates monitoring metrics by database node.
+        # The aggregation dimension. You cannot specify both service and server at the same time. Valid values:
         # 
-        # You cannot specify both service and server at the same time.
+        # - service: aggregates monitoring metrics by proxy endpoint.
+        # 
+        # - node: aggregates monitoring metrics by proxy node.
+        # 
+        # - server: aggregates monitoring metrics by database node.
         self.dimension = dimension
         # The end time of the query. The end time must be later than or equal to the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
         # 
         # This parameter is required.
         self.end_time = end_time
-        # The performance metric.
+        # The performance metrics.
         # 
         # ApsaraDB RDS for MySQL supports only **Maxscale_CpuUsage**: CPU utilization.
         # 
@@ -59,7 +60,7 @@ class DescribeDBProxyPerformanceRequest(DaraModel):
         # This parameter is required.
         self.metrics_name = metrics_name
         self.owner_id = owner_id
-        # The region ID. You can call the DescribeRegions operation to query the ID.
+        # The region ID. You can call the DescribeRegions operation to obtain the region ID.
         # 
         # This parameter is required.
         self.region_id = region_id

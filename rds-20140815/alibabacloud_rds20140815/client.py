@@ -10838,6 +10838,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.assumed_storage_gb):
             query['AssumedStorageGB'] = request.assumed_storage_gb
+        if not DaraCore.is_null(request.commodity_code):
+            query['CommodityCode'] = request.commodity_code
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.estimate_hours):
@@ -10870,6 +10872,8 @@ class Client(OpenApiClient):
         query = {}
         if not DaraCore.is_null(request.assumed_storage_gb):
             query['AssumedStorageGB'] = request.assumed_storage_gb
+        if not DaraCore.is_null(request.commodity_code):
+            query['CommodityCode'] = request.commodity_code
         if not DaraCore.is_null(request.dbinstance_id):
             query['DBInstanceId'] = request.dbinstance_id
         if not DaraCore.is_null(request.estimate_hours):

@@ -23,17 +23,17 @@ class DescribeSQLLogRecordsRequest(DaraModel):
         start_time: str = None,
         user: str = None,
     ):
-        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+        # The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
         self.client_token = client_token
-        # The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
+        # Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
-        # The database name. By default, all databases are queried. You can also enter a specific database name to query. You can enter only one database name at a time.
+        # The name of the database. By default, all databases are queried. You can also enter a database name to query a specific database. You can enter only one database name at a time.
         self.database = database
         # The end time of the query. The end time must be later than the start time, and the interval between the start time and the end time must be less than or equal to 7 days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
         # 
-        # > If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activation information of the Enterprise Edition.
+        # > If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
         # 
         # This parameter is required.
         self.end_time = end_time
@@ -41,11 +41,11 @@ class DescribeSQLLogRecordsRequest(DaraModel):
         # * **File**: triggers the generation of an audit file and returns only common parameters. You must call the DescribeSQLLogFiles operation to obtain the final download URL of the file.
         # * **Stream**: returns a list of SQL records. This is the default value.
         # 
-        # > If this parameter is set to **File**, only ApsaraDB RDS for MySQL instances with Premium Local SSDs and ApsaraDB RDS for SQL Server instances are supported, and up to 1 million log entries are recorded.
+        # > When this parameter is set to **File**, only MySQL instances with Premium Local SSDs and SQL Server instances are supported, and up to 1 million log entries are recorded.
         self.form = form
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Valid values: any integer greater than 0 and up to the maximum value of the Integer type.
+        # The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer data type.
         # 
         # Default value: **1**.
         self.page_number = page_number
@@ -59,19 +59,19 @@ class DescribeSQLLogRecordsRequest(DaraModel):
         # 
         # - If a field name in the SQL statement is enclosed in backticks (\`), you must also include the backticks when using the field name as a query keyword. For example, if the field name is \`id\`, enter \`id\` instead of id.
         # 
-        # > After you enter keywords, the system matches the keywords against the **Database**, **User**, and **QueryKeywords** parameters simultaneously. The logical relationship among these three request parameters is **AND**.
+        # > After you enter keywords, the system matches the keywords based on the **Database**, **User**, and **QueryKeywords** parameters at the same time. The logical relationship among these three request parameters is **AND**.
         self.query_keywords = query_keywords
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
         # The reserved parameter.
         self.sqlid = sqlid
-        # The start time of the query. You can query data within 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+        # The start time of the query. You can query data within the last 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
         # 
-        # > If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activation information of the Enterprise Edition.
+        # > If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
         # 
         # This parameter is required.
         self.start_time = start_time
-        # The username. By default, all users are queried. You can also enter a specific username to query. You can enter only one username at a time.
+        # The name of the user. By default, all users are queried. You can also enter a username to query a specific user. You can enter only one username at a time.
         self.user = user
 
     def validate(self):

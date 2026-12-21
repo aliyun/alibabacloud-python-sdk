@@ -40,9 +40,9 @@ class DescribeDBProxyResponseBody(DaraModel):
         self.dbproxy_instance_minor_versions = dbproxy_instance_minor_versions
         # The name of the proxy instance.
         self.dbproxy_instance_name = dbproxy_instance_name
-        # The number of proxy instances that are enabled.
+        # The number of enabled proxy instances.
         self.dbproxy_instance_num = dbproxy_instance_num
-        # This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
+        # This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
         # 
         # Format: `CPU cores/Memory`.
         # 
@@ -55,26 +55,26 @@ class DescribeDBProxyResponseBody(DaraModel):
         # - Deleting: The instance is being deleted.
         self.dbproxy_instance_status = dbproxy_instance_status
         # The type of the proxy service. Valid values:
-        # - 1: Shared proxy.
-        # - 2: Dedicated proxy.
-        # - 3: General-purpose database proxy.
+        # - 1: shared database proxy
+        # - 2: dedicated database proxy
+        # - 3: general-purpose database proxy
         # 
-        # > ApsaraDB RDS for PostgreSQL does not support shared proxies.
+        # > ApsaraDB RDS for PostgreSQL does not support shared database proxies.
         self.dbproxy_instance_type = dbproxy_instance_type
         # An internal parameter. You can ignore this parameter.
         self.dbproxy_kind_code = dbproxy_kind_code
         self.dbproxy_nodes = dbproxy_nodes
         # The connection keep-alive status. Valid values:
-        # - **Enabled**: Enabled.
-        # - **Disabled**: Disabled.
-        # - **Unsupported**: The instance does not support connection keep-alive.
+        # - **Enabled**: The feature is enabled.
+        # - **Disabled**: The feature is disabled.
+        # - **Unsupported**: The instance does not support the connection keep-alive feature.
         self.dbproxy_persistent_connection_status = dbproxy_persistent_connection_status
         # The status of the database proxy feature. Valid values:
-        # - Shutdown: Disabled.
-        # - Startup: Enabled.
+        # - Shutdown: The feature is disabled.
+        # - Startup: The feature is enabled.
         self.dbproxy_service_status = dbproxy_service_status
         self.db_proxy_endpoint_items = db_proxy_endpoint_items
-        # The request ID.
+        # The ID of the request.
         self.request_id = request_id
         # The ID of the resource group.
         self.resource_group_id = resource_group_id

@@ -20,7 +20,7 @@ class DescribeSlowLogRecordsRequest(DaraModel):
         sqlhash: str = None,
         start_time: str = None,
     ):
-        # The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+        # The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
         # 
         # This parameter is required.
         self.dbinstance_id = dbinstance_id
@@ -35,7 +35,7 @@ class DescribeSlowLogRecordsRequest(DaraModel):
         self.node_id = node_id
         self.owner_account = owner_account
         self.owner_id = owner_id
-        # The page number. Valid values: any positive integer up to the maximum value of the Integer data type.
+        # The page number. Valid values: any positive integer up to the maximum value of the Integer type.
         # 
         # > Default value: **1**.
         self.page_number = page_number
@@ -45,7 +45,7 @@ class DescribeSlowLogRecordsRequest(DaraModel):
         self.page_size = page_size
         self.resource_owner_account = resource_owner_account
         self.resource_owner_id = resource_owner_id
-        # The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the slow query log details of the SQL statement.
+        # The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the details of the slow query log for the SQL statement.
         self.sqlhash = sqlhash
         # The start time of the query. The start time cannot be more than 30 days earlier than the current time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
         # 
