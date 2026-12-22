@@ -87,6 +87,8 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         artifacts: List[main_models.DescribeAgentTaskResponseBodyTasksArtifacts] = None,
         current_status: str = None,
         digest_source: str = None,
+        failed_reason: str = None,
+        input_files: List[main_models.DescribeAgentTaskResponseBodyTasksInputFiles] = None,
         instance_id: str = None,
         reason: str = None,
         running_at: str = None,
@@ -123,6 +125,10 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         # 
         # - USER: Edited by the user.
         self.digest_source = digest_source
+        # The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.
+        self.failed_reason = failed_reason
+        # The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.
+        self.input_files = input_files
         # The ID of the mobile node.
         self.instance_id = instance_id
         # The reason for the task status.
@@ -147,6 +153,10 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
             for v1 in self.artifacts:
                  if v1:
                     v1.validate()
+        if self.input_files:
+            for v1 in self.input_files:
+                 if v1:
+                    v1.validate()
 
     def to_map(self):
         result = dict()
@@ -169,6 +179,14 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
 
         if self.digest_source is not None:
             result['DigestSource'] = self.digest_source
+
+        if self.failed_reason is not None:
+            result['FailedReason'] = self.failed_reason
+
+        result['InputFiles'] = []
+        if self.input_files is not None:
+            for k1 in self.input_files:
+                result['InputFiles'].append(k1.to_map() if k1 else None)
 
         if self.instance_id is not None:
             result['InstanceId'] = self.instance_id
@@ -219,6 +237,15 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
         if m.get('DigestSource') is not None:
             self.digest_source = m.get('DigestSource')
 
+        if m.get('FailedReason') is not None:
+            self.failed_reason = m.get('FailedReason')
+
+        self.input_files = []
+        if m.get('InputFiles') is not None:
+            for k1 in m.get('InputFiles'):
+                temp_model = main_models.DescribeAgentTaskResponseBodyTasksInputFiles()
+                self.input_files.append(temp_model.from_map(k1))
+
         if m.get('InstanceId') is not None:
             self.instance_id = m.get('InstanceId')
 
@@ -248,6 +275,88 @@ class DescribeAgentTaskResponseBodyTasks(DaraModel):
 
         return self
 
+class DescribeAgentTaskResponseBodyTasksInputFiles(DaraModel):
+    def __init__(
+        self,
+        bucket: str = None,
+        download_url: str = None,
+        name: str = None,
+        object_key: str = None,
+        source_type: str = None,
+        type: str = None,
+        uri: str = None,
+    ):
+        # The name of the OSS bucket. This field is not returned for device attachments.
+        self.bucket = bucket
+        # The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.
+        self.download_url = download_url
+        # The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.
+        self.name = name
+        # The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.
+        self.object_key = object_key
+        # The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.
+        self.source_type = source_type
+        # The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).
+        self.type = type
+        # The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.
+        self.uri = uri
+
+    def validate(self):
+        pass
+
+    def to_map(self):
+        result = dict()
+        _map = super().to_map()
+        if _map is not None:
+            result = _map
+        if self.bucket is not None:
+            result['Bucket'] = self.bucket
+
+        if self.download_url is not None:
+            result['DownloadUrl'] = self.download_url
+
+        if self.name is not None:
+            result['Name'] = self.name
+
+        if self.object_key is not None:
+            result['ObjectKey'] = self.object_key
+
+        if self.source_type is not None:
+            result['SourceType'] = self.source_type
+
+        if self.type is not None:
+            result['Type'] = self.type
+
+        if self.uri is not None:
+            result['Uri'] = self.uri
+
+        return result
+
+    def from_map(self, m: dict = None):
+        m = m or dict()
+        if m.get('Bucket') is not None:
+            self.bucket = m.get('Bucket')
+
+        if m.get('DownloadUrl') is not None:
+            self.download_url = m.get('DownloadUrl')
+
+        if m.get('Name') is not None:
+            self.name = m.get('Name')
+
+        if m.get('ObjectKey') is not None:
+            self.object_key = m.get('ObjectKey')
+
+        if m.get('SourceType') is not None:
+            self.source_type = m.get('SourceType')
+
+        if m.get('Type') is not None:
+            self.type = m.get('Type')
+
+        if m.get('Uri') is not None:
+            self.uri = m.get('Uri')
+
+        return self
+
 class DescribeAgentTaskResponseBodyTasksArtifacts(DaraModel):
     def __init__(
         self,
@@ -255,18 +364,24 @@ class DescribeAgentTaskResponseBodyTasksArtifacts(DaraModel):
         download_url: str = None,
         name: str = None,
         size: int = None,
+        storage_type: str = None,
         updated_time: str = None,
+        uri: str = None,
     ):
         # The MIME type.
         self.content_type = content_type
-        # The presigned OSS download URL.
+        # The OSS presigned download URL.
         self.download_url = download_url
         # The name of the file.
         self.name = name
         # The size of the file, in bytes.
         self.size = size
+        # The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.
+        self.storage_type = storage_type
         # The time when the artifact was uploaded, in ISO 8601 format.
         self.updated_time = updated_time
+        # The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.
+        self.uri = uri
 
     def validate(self):
         pass
@@ -288,8 +403,14 @@ class DescribeAgentTaskResponseBodyTasksArtifacts(DaraModel):
         if self.size is not None:
             result['Size'] = self.size
 
+        if self.storage_type is not None:
+            result['StorageType'] = self.storage_type
+
         if self.updated_time is not None:
             result['UpdatedTime'] = self.updated_time
+
+        if self.uri is not None:
+            result['Uri'] = self.uri
 
         return result
 
@@ -307,8 +428,14 @@ class DescribeAgentTaskResponseBodyTasksArtifacts(DaraModel):
         if m.get('Size') is not None:
             self.size = m.get('Size')
 
+        if m.get('StorageType') is not None:
+            self.storage_type = m.get('StorageType')
+
         if m.get('UpdatedTime') is not None:
             self.updated_time = m.get('UpdatedTime')
+
+        if m.get('Uri') is not None:
+            self.uri = m.get('Uri')
 
         return self
 

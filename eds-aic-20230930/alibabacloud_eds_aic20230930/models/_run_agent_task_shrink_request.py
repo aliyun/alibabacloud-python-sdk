@@ -29,7 +29,7 @@ class RunAgentTaskShrinkRequest(DaraModel):
         self.max_steps = max_steps
         # The runtime configuration that contains the runtime parameters for the current task, such as skills.
         self.run_config_shrink = run_config_shrink
-        # Specifies whether to write the task artifacts to your OSS.
+        # Specifies whether to write the task artifacts to the user\"s OSS.
         self.save_artifacts = save_artifacts
         # The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
         self.schedule_id = schedule_id

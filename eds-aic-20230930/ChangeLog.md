@@ -1,3 +1,12 @@
+2026-12-22 Version: 4.38.7
+- Update API DescribeAgentTask: add response parameters Body.Tasks.$.FailedReason.
+- Update API DescribeAgentTask: add response parameters Body.Tasks.$.InputFiles.
+- Update API DescribeAgentTask: add response parameters Body.Tasks.$.Artifacts.$.StorageType.
+- Update API DescribeAgentTask: add response parameters Body.Tasks.$.Artifacts.$.Uri.
+- Update API RunAgentTask: add request parameters RunConfig.Artifact.
+- Update API RunAgentTask: add request parameters RunConfig.InputFiles.
+
+
 2026-12-10 Version: 4.38.6
 - Update API BackupAndroidInstance: add request parameters BackupType.
 - Update API BackupFile: add request parameters BackupType.

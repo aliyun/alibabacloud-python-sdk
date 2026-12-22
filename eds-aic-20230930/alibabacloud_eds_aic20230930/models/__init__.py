@@ -471,6 +471,7 @@ from ._create_system_property_template_request import CreateSystemPropertyTempla
 from ._delete_images_response_body import DeleteImagesResponseBodyData
 from ._delete_scheduled_task_response_body import DeleteScheduledTaskResponseBodyTasks
 from ._describe_agent_task_response_body import DescribeAgentTaskResponseBodyTasksArtifacts
+from ._describe_agent_task_response_body import DescribeAgentTaskResponseBodyTasksInputFiles
 from ._describe_agent_task_response_body import DescribeAgentTaskResponseBodyTasks
 from ._describe_android_instance_groups_request import DescribeAndroidInstanceGroupsRequestTags
 from ._describe_android_instance_groups_response_body import DescribeAndroidInstanceGroupsResponseBodyInstanceGroupModelBindQosRulesInstanceQosRule
@@ -616,6 +617,8 @@ from ._reset_android_instances_in_group_response_body import ResetAndroidInstanc
 from ._reset_android_instances_in_group_response_body import ResetAndroidInstancesInGroupResponseBodyTasks
 from ._resume_agent_task_request import ResumeAgentTaskRequestClarificationAnswers
 from ._resume_agent_task_response_body import ResumeAgentTaskResponseBodyTasks
+from ._run_agent_task_request import RunAgentTaskRequestRunConfigArtifact
+from ._run_agent_task_request import RunAgentTaskRequestRunConfigInputFiles
 from ._run_agent_task_request import RunAgentTaskRequestRunConfig
 from ._run_agent_task_request import RunAgentTaskRequestTargets
 from ._run_agent_task_shrink_request import RunAgentTaskShrinkRequestTargets
@@ -1101,6 +1104,7 @@ __all__ = [
     DeleteImagesResponseBodyData,
     DeleteScheduledTaskResponseBodyTasks,
     DescribeAgentTaskResponseBodyTasksArtifacts,
+    DescribeAgentTaskResponseBodyTasksInputFiles,
     DescribeAgentTaskResponseBodyTasks,
     DescribeAndroidInstanceGroupsRequestTags,
     DescribeAndroidInstanceGroupsResponseBodyInstanceGroupModelBindQosRulesInstanceQosRule,
@@ -1246,6 +1250,8 @@ __all__ = [
     ResetAndroidInstancesInGroupResponseBodyTasks,
     ResumeAgentTaskRequestClarificationAnswers,
     ResumeAgentTaskResponseBodyTasks,
+    RunAgentTaskRequestRunConfigArtifact,
+    RunAgentTaskRequestRunConfigInputFiles,
     RunAgentTaskRequestRunConfig,
     RunAgentTaskRequestTargets,
     RunAgentTaskShrinkRequestTargets,
